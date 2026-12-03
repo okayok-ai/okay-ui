@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/base/ui/button"
 import {
   Card,
@@ -28,11 +30,13 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function ReceivingMethod() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardDescription>Payout Preferences</CardDescription>
-        <CardTitle>Receiving Method</CardTitle>
+        <CardDescription>{copyText("Payout Preferences")}</CardDescription>
+        <CardTitle>{copyText("Receiving Method")}</CardTitle>
         <CardAction>
           <Button variant="ghost" size="icon-sm" className="bg-muted">
             <IconPlaceholder
@@ -49,15 +53,14 @@ export function ReceivingMethod() {
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="account-holder">
-              Account Holder Name
-            </FieldLabel>
+              {copyText("Account Holder Name")} </FieldLabel>
             <Input
               id="account-holder"
               defaultValue="Synthetic Horizons Music LLC"
             />
           </Field>
           <FieldSet>
-            <FieldLegend variant="label">Receiving Method</FieldLegend>
+            <FieldLegend variant="label">{copyText("Receiving Method")}</FieldLegend>
             <RadioGroup
               defaultValue="bank"
               className="grid grid-cols-1 items-start gap-3 md:grid-cols-2 style-sera:grid-cols-1"
@@ -66,8 +69,8 @@ export function ReceivingMethod() {
                 <Field orientation="horizontal" className="pb-2.5">
                   <RadioGroupItem value="bank" id="method-bank" />
                   <FieldContent>
-                    <FieldTitle>Bank Transfer</FieldTitle>
-                    <FieldDescription>SWIFT / IBAN</FieldDescription>
+                    <FieldTitle>{copyText("Bank Transfer")}</FieldTitle>
+                    <FieldDescription>{copyText("SWIFT / IBAN")}</FieldDescription>
                   </FieldContent>
                 </Field>
               </FieldLabel>
@@ -77,23 +80,21 @@ export function ReceivingMethod() {
                   <FieldContent>
                     <FieldTitle>PayPal</FieldTitle>
                     <FieldDescription className="line-clamp-1">
-                      Instant Payout
-                    </FieldDescription>
+                      {copyText("Instant Payout")} </FieldDescription>
                   </FieldContent>
                 </Field>
               </FieldLabel>
             </RadioGroup>
           </FieldSet>
           <Field>
-            <FieldLabel htmlFor="iban">IBAN / Account Number</FieldLabel>
+            <FieldLabel htmlFor="iban">{copyText("IBAN / Account Number")}</FieldLabel>
             <Input id="iban" placeholder="DE89 3704 0044 ...." />
           </Field>
         </FieldGroup>
       </CardContent>
       <CardFooter>
         <Button className="w-full" disabled>
-          Save Payout Settings
-        </Button>
+          {copyText("Save Payout Settings")} </Button>
       </CardFooter>
     </Card>
   )

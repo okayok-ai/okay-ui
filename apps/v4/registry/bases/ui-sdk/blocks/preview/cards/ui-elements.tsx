@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import {
@@ -51,6 +53,8 @@ import { Textarea } from "@/registry/bases/ui-sdk/ui/textarea"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function UIElements() {
+  const copyText = useCopy()
+
   const [sliderValue, setSliderValue] = React.useState<number[]>([500])
   const handleSliderValueChange = React.useCallback(
     (value: number | readonly number[]) => {
@@ -68,22 +72,20 @@ export function UIElements() {
       <CardContent className="flex flex-col gap-6">
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap gap-2">
-            <Button>Button</Button>
-            <Button variant="secondary">Secondary</Button>
-            <Button variant="outline">Outline</Button>
-            <Button variant="ghost">Ghost</Button>
+            <Button>{copyText("Button")}</Button>
+            <Button variant="secondary">{copyText("Secondary")}</Button>
+            <Button variant="outline">{copyText("Outline")}</Button>
+            <Button variant="ghost">{copyText("Ghost")}</Button>
           </div>
           <Item variant="outline">
             <ItemContent>
-              <ItemTitle>Two-factor authentication</ItemTitle>
+              <ItemTitle>{copyText("Two-factor authentication")}</ItemTitle>
               <ItemDescription className="text-pretty xl:hidden 2xl:block">
-                Verify via email or phone number.
-              </ItemDescription>
+                {copyText("Verify via email or phone number.")} </ItemDescription>
             </ItemContent>
             <ItemActions className="hidden md:flex">
               <Button size="sm" variant="secondary">
-                Enable
-              </Button>
+                {copyText("Enable")} </Button>
             </ItemActions>
           </Item>
         </div>
@@ -94,12 +96,12 @@ export function UIElements() {
           min={0}
           step={10}
           className="flex-1"
-          aria-label="Slider"
+          aria-label={copyText("Slider")}
         />
         <FieldGroup>
           <Field>
             <InputGroup>
-              <InputGroupInput placeholder="Name" />
+              <InputGroupInput placeholder={copyText("Name")} />
               <InputGroupAddon align="inline-end">
                 <InputGroupText>
                   <IconPlaceholder
@@ -114,14 +116,14 @@ export function UIElements() {
             </InputGroup>
           </Field>
           <Field className="flex-1">
-            <Textarea placeholder="Message" className="resize-none" />
+            <Textarea placeholder={copyText("Message")} className="resize-none" />
           </Field>
         </FieldGroup>
         <div className="flex items-center gap-2">
           <div className="flex gap-2">
-            <Badge>Badge</Badge>
-            <Badge variant="secondary">Secondary</Badge>
-            <Badge variant="outline">Outline</Badge>
+            <Badge>{copyText("Badge")}</Badge>
+            <Badge variant="secondary">{copyText("Secondary")}</Badge>
+            <Badge variant="outline">{copyText("Outline")}</Badge>
           </div>
           <RadioGroup defaultValue="apple" className="ml-auto flex w-fit gap-3">
             <RadioGroupItem value="apple" />
@@ -136,28 +138,25 @@ export function UIElements() {
           <AlertDialog>
             <AlertDialogTrigger render={<Button variant="outline" />}>
               <span className="hidden md:flex style-sera:md:hidden">
-                Alert Dialog
-              </span>
-              <span className="flex md:hidden style-sera:md:flex">Dialog</span>
+                {copyText("Alert Dialog")} </span>
+              <span className="flex md:hidden style-sera:md:flex">{copyText("Dialog")}</span>
             </AlertDialogTrigger>
             <AlertDialogContent size="sm">
               <AlertDialogHeader>
-                <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
+                <AlertDialogTitle>{copyText("Allow accessory to connect?")}</AlertDialogTitle>
                 <AlertDialogDescription>
-                  Do you want to allow the USB accessory to connect to this
-                  device and your data?
-                </AlertDialogDescription>
+                  {copyText("Do you want to allow the USB accessory to connect to this device and your data?")} </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Don&apos;t allow</AlertDialogCancel>
-                <AlertDialogAction>Allow</AlertDialogAction>
+                <AlertDialogCancel>{copyText("Don't allow")}</AlertDialogCancel>
+                <AlertDialogAction>{copyText("Allow")}</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
           <ButtonGroup>
             <Button variant="outline">
-              <span className="style-sera:hidden">Button Group</span>
-              <span className="hidden style-sera:block">Group</span>
+              <span className="style-sera:hidden">{copyText("Button Group")}</span>
+              <span className="hidden style-sera:block">{copyText("Group")}</span>
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger
@@ -173,23 +172,22 @@ export function UIElements() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" side="top" className="w-fit">
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
-                  <DropdownMenuItem>Mute Conversation</DropdownMenuItem>
-                  <DropdownMenuItem>Mark as Read</DropdownMenuItem>
-                  <DropdownMenuItem>Block User</DropdownMenuItem>
+                  <DropdownMenuLabel>{copyText("Quick Actions")}</DropdownMenuLabel>
+                  <DropdownMenuItem>{copyText("Mute Conversation")}</DropdownMenuItem>
+                  <DropdownMenuItem>{copyText("Mark as Read")}</DropdownMenuItem>
+                  <DropdownMenuItem>{copyText("Block User")}</DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>Conversation</DropdownMenuLabel>
-                  <DropdownMenuItem>Share Conversation</DropdownMenuItem>
-                  <DropdownMenuItem>Copy Conversation</DropdownMenuItem>
-                  <DropdownMenuItem>Report Conversation</DropdownMenuItem>
+                  <DropdownMenuLabel>{copyText("Conversation")}</DropdownMenuLabel>
+                  <DropdownMenuItem>{copyText("Share Conversation")}</DropdownMenuItem>
+                  <DropdownMenuItem>{copyText("Copy Conversation")}</DropdownMenuItem>
+                  <DropdownMenuItem>{copyText("Report Conversation")}</DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                   <DropdownMenuItem variant="destructive">
-                    Delete Conversation
-                  </DropdownMenuItem>
+                    {copyText("Delete Conversation")} </DropdownMenuItem>
                 </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>

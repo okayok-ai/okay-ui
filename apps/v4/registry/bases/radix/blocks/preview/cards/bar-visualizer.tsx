@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { cn } from "cn"
@@ -435,15 +437,16 @@ const BarVisualizer = React.memo(
 BarVisualizer.displayName = "BarVisualizer"
 
 export function BarVisualizerCard() {
+  const copyText = useCopy()
+
   const [state, setState] = useState<AgentState>("speaking")
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Audio Frequency Visualizer</CardTitle>
+        <CardTitle>{copyText("Audio Frequency Visualizer")}</CardTitle>
         <CardDescription>
-          Real-time frequency band visualization with animated state transitions
-        </CardDescription>
+          {copyText("Real-time frequency band visualization with animated state transitions")} </CardDescription>
       </CardHeader>
       <CardContent>
         <BarVisualizer
@@ -461,22 +464,19 @@ export function BarVisualizerCard() {
           variant={state === "connecting" ? "default" : "outline"}
           onClick={() => setState("connecting")}
         >
-          Connecting
-        </Button>
+          {copyText("Connecting")} </Button>
         <Button
           size="sm"
           variant={state === "listening" ? "default" : "outline"}
           onClick={() => setState("listening")}
         >
-          Listening
-        </Button>
+          {copyText("Listening")} </Button>
         <Button
           size="sm"
           variant={state === "speaking" ? "default" : "outline"}
           onClick={() => setState("speaking")}
         >
-          Speaking
-        </Button>
+          {copyText("Speaking")} </Button>
       </CardFooter>
     </Card>
   )

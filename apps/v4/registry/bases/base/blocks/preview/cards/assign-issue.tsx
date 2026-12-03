@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import {
@@ -47,14 +49,15 @@ const users = [
 ]
 
 export function AssignIssue() {
+  const copyText = useCopy()
+
   const anchor = useComboboxAnchor()
   return (
     <Card className="w-full max-w-sm" size="sm">
       <CardHeader className="border-b">
-        <CardTitle className="text-sm">Assign Issue</CardTitle>
+        <CardTitle className="text-sm">{copyText("Assign Issue")}</CardTitle>
         <CardDescription className="text-sm">
-          Select users to assign to this issue.
-        </CardDescription>
+          {copyText("Select users to assign to this issue.")} </CardDescription>
         <CardAction>
           <Tooltip>
             <TooltipTrigger
@@ -68,7 +71,7 @@ export function AssignIssue() {
                 remixicon="RiAddLine"
               />
             </TooltipTrigger>
-            <TooltipContent>Add user</TooltipContent>
+            <TooltipContent>{copyText("Add user")}</TooltipContent>
           </Tooltip>
         </CardAction>
       </CardHeader>
@@ -97,7 +100,7 @@ export function AssignIssue() {
                   ))}
                   <ComboboxChipsInput
                     placeholder={
-                      values.length > 0 ? undefined : "Select a item..."
+                      values.length > 0 ? undefined : copyText("Select a item...")
                     }
                   />
                 </React.Fragment>
@@ -105,7 +108,7 @@ export function AssignIssue() {
             </ComboboxValue>
           </ComboboxChips>
           <ComboboxContent anchor={anchor}>
-            <ComboboxEmpty>No users found.</ComboboxEmpty>
+            <ComboboxEmpty>{copyText("No users found.")}</ComboboxEmpty>
             <ComboboxList>
               {(username: string) => (
                 <ComboboxItem key={username} value={username}>

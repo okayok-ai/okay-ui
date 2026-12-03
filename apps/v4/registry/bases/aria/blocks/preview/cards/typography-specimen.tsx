@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import { Button } from "@/registry/bases/aria/ui/button"
@@ -28,6 +30,8 @@ import { FONTS } from "@/app/(create)/lib/fonts"
 import { useDesignSystemSearchParams } from "@/app/(create)/lib/search-params"
 
 export function TypographySpecimen() {
+  const copyText = useCopy()
+
   const [params] = useDesignSystemSearchParams()
 
   const currentFont = React.useMemo(
@@ -52,37 +56,30 @@ export function TypographySpecimen() {
           {headingLabel} - {bodyLabel}
         </div>
         <p className="cn-font-heading text-2xl font-medium style-sera:text-lg style-sera:font-semibold style-sera:tracking-wider style-sera:uppercase">
-          Designing with rhythm and hierarchy.
-        </p>
+          {copyText("Designing with rhythm and hierarchy.")} </p>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          A strong body style keeps long-form content readable and balances the
-          visual weight of headings.
-        </p>
+          {copyText("A strong body style keeps long-form content readable and balances the visual weight of headings.")} </p>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Thoughtful spacing and cadence help paragraphs scan quickly without
-          feeling dense.
-        </p>
+          {copyText("Thoughtful spacing and cadence help paragraphs scan quickly without feeling dense.")} </p>
       </CardContent>
       <CardFooter>
         <DialogTrigger>
           <Button variant="outline" className="w-full">
-            Share Feedback
-          </Button>
+            {copyText("Share Feedback")} </Button>
           <Dialog>
             <DialogHeader>
-              <DialogTitle>Share Feedback</DialogTitle>
+              <DialogTitle>{copyText("Share Feedback")}</DialogTitle>
               <DialogDescription>
-                Let us know how we can improve your experience.
-              </DialogDescription>
+                {copyText("Let us know how we can improve your experience.")} </DialogDescription>
             </DialogHeader>
             <FieldGroup>
               <div className="grid grid-cols-2 gap-3">
                 <Field>
-                  <FieldLabel htmlFor="feedback-name">Name</FieldLabel>
-                  <Input id="feedback-name" placeholder="Your name" />
+                  <FieldLabel htmlFor="feedback-name">{copyText("Name")}</FieldLabel>
+                  <Input id="feedback-name" placeholder={copyText("Your name")} />
                 </Field>
                 <Field>
-                  <FieldLabel htmlFor="feedback-email">Email</FieldLabel>
+                  <FieldLabel htmlFor="feedback-email">{copyText("Email")}</FieldLabel>
                   <Input
                     id="feedback-email"
                     type="email"
@@ -91,33 +88,33 @@ export function TypographySpecimen() {
                 </Field>
               </div>
               <Field>
-                <FieldLabel htmlFor="feedback-category">Category</FieldLabel>
+                <FieldLabel htmlFor="feedback-category">{copyText("Category")}</FieldLabel>
                 <Select defaultValue="general">
                   <SelectTrigger id="feedback-category" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      <SelectItem id="general">General</SelectItem>
-                      <SelectItem id="bug">Bug Report</SelectItem>
-                      <SelectItem id="feature">Feature Request</SelectItem>
-                      <SelectItem id="improvement">Improvement</SelectItem>
+                      <SelectItem id="general">{copyText("General")}</SelectItem>
+                      <SelectItem id="bug">{copyText("Bug Report")}</SelectItem>
+                      <SelectItem id="feature">{copyText("Feature Request")}</SelectItem>
+                      <SelectItem id="improvement">{copyText("Improvement")}</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>
               </Field>
               <Field>
-                <FieldLabel htmlFor="feedback-message">Message</FieldLabel>
+                <FieldLabel htmlFor="feedback-message">{copyText("Message")}</FieldLabel>
                 <Textarea
                   id="feedback-message"
-                  placeholder="Tell us what's on your mind..."
+                  placeholder={copyText("Tell us what's on your mind...")}
                   className="min-h-24 resize-none"
                 />
               </Field>
             </FieldGroup>
             <DialogFooter>
-              <DialogClose variant="outline">Cancel</DialogClose>
-              <Button>Submit</Button>
+              <DialogClose variant="outline">{copyText("Cancel")}</DialogClose>
+              <Button>{copyText("Submit")}</Button>
             </DialogFooter>
           </Dialog>
         </DialogTrigger>

@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/base/ui/button"
 import { Card, CardContent } from "@/registry/bases/base/ui/card"
 import {
@@ -11,6 +15,8 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function EmptyExploreCatalog() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardContent>
@@ -25,14 +31,12 @@ export function EmptyExploreCatalog() {
             />
           </EmptyMedia>
           <EmptyHeader>
-            <EmptyTitle>Explore Catalog</EmptyTitle>
+            <EmptyTitle>{copyText("Explore Catalog")}</EmptyTitle>
             <EmptyDescription>
-              Check your ISRC codes, metadata, and visual assets before going
-              live.
-            </EmptyDescription>
+              {copyText("Check your ISRC codes, metadata, and visual assets before going live.")} </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button>View Catalog</Button>
+            <Button>{copyText("View Catalog")}</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

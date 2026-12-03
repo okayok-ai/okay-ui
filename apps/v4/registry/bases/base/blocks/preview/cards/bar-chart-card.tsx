@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
@@ -50,17 +52,17 @@ const desktopDelta = Math.round(
 const desktopDeltaPrefix = desktopDelta > 0 ? "+" : ""
 
 export function BarChartCard() {
+  const copyText = useCopy()
+
   const [params] = useDesignSystemSearchParams()
   const isRounded = !["lyra", "sera"].includes(params.style)
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-lg">Traffic channels</CardTitle>
+        <CardTitle className="text-lg">{copyText("Traffic channels")}</CardTitle>
         <CardDescription className="line-clamp-2 text-sm leading-snug">
-          Monthly desktop and mobile traffic for the last six months—compare
-          volume and mix across platforms and devices at a glance.
-        </CardDescription>
+          {copyText("Monthly desktop and mobile traffic for the last six months—compare volume and mix across platforms and devices at a glance.")} </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4 pt-0">
         <ChartContainer
@@ -100,24 +102,21 @@ export function BarChartCard() {
         <div className="grid w-full grid-cols-3 divide-x divide-border/60">
           <div className="px-2 text-center">
             <div className="text-[0.65rem] text-muted-foreground uppercase">
-              Desktop
-            </div>
+              {copyText("Desktop")} </div>
             <div className="text-sm font-medium tabular-nums">
               {desktopTotal.toLocaleString()}
             </div>
           </div>
           <div className="px-2 text-center">
             <div className="text-[0.65rem] text-muted-foreground uppercase">
-              Mobile
-            </div>
+              {copyText("Mobile")} </div>
             <div className="text-sm font-medium tabular-nums">
               {mobileTotal.toLocaleString()}
             </div>
           </div>
           <div className="px-2 text-center">
             <div className="text-[0.65rem] text-muted-foreground uppercase">
-              Mix Delta
-            </div>
+              {copyText("Mix Delta")} </div>
             <div className="text-sm font-medium tabular-nums">
               {desktopDeltaPrefix}
               {desktopDelta}%
@@ -126,7 +125,7 @@ export function BarChartCard() {
         </div>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">View report</Button>
+        <Button className="w-full">{copyText("View report")}</Button>
       </CardFooter>
     </Card>
   )

@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import { Button } from "@/registry/bases/radix/ui/button"
@@ -48,6 +50,8 @@ const NOTIFICATIONS = [
 ]
 
 export function NotificationSettings() {
+  const copyText = useCopy()
+
   const [checked, setChecked] = React.useState<Record<string, boolean>>(
     Object.fromEntries(NOTIFICATIONS.map((n) => [n.id, n.defaultChecked]))
   )
@@ -66,10 +70,9 @@ export function NotificationSettings() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Notifications</CardTitle>
+        <CardTitle>{copyText("Notifications")}</CardTitle>
         <CardDescription>
-          Choose what you want to be notified about.
-        </CardDescription>
+          {copyText("Choose what you want to be notified about.")} </CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup>
@@ -80,7 +83,7 @@ export function NotificationSettings() {
               onCheckedChange={(v) => handleSelectAll(!!v)}
             />
             <FieldContent>
-              <FieldLabel htmlFor="notify-all">Select all</FieldLabel>
+              <FieldLabel htmlFor="notify-all">{copyText("Select all")}</FieldLabel>
             </FieldContent>
           </Field>
           {NOTIFICATIONS.map((n) => (
@@ -91,15 +94,15 @@ export function NotificationSettings() {
                 onCheckedChange={(v) => handleToggle(n.id, !!v)}
               />
               <FieldContent>
-                <FieldLabel htmlFor={`notify-${n.id}`}>{n.label}</FieldLabel>
-                <FieldDescription>{n.description}</FieldDescription>
+                <FieldLabel htmlFor={`notify-${n.id}`}>{copyText(n.label)}</FieldLabel>
+                <FieldDescription>{copyText(n.description)}</FieldDescription>
               </FieldContent>
             </Field>
           ))}
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">Save Preferences</Button>
+        <Button className="w-full">{copyText("Save Preferences")}</Button>
       </CardFooter>
     </Card>
   )

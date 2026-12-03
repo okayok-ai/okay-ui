@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   Card,
@@ -15,15 +19,17 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function SocialLinks() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Social Links</CardTitle>
+        <CardTitle>{copyText("Social Links")}</CardTitle>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="spotify-url">Spotify Artist URL</FieldLabel>
+            <FieldLabel htmlFor="spotify-url">{copyText("Spotify Artist URL")}</FieldLabel>
             <InputGroup>
               <InputGroupAddon>
                 <IconPlaceholder
@@ -41,7 +47,7 @@ export function SocialLinks() {
             </InputGroup>
           </Field>
           <Field>
-            <FieldLabel htmlFor="instagram-handle">Instagram Handle</FieldLabel>
+            <FieldLabel htmlFor="instagram-handle">{copyText("Instagram Handle")}</FieldLabel>
             <InputGroup>
               <InputGroupAddon>
                 <IconPlaceholder
@@ -59,7 +65,7 @@ export function SocialLinks() {
             </InputGroup>
           </Field>
           <Field>
-            <FieldLabel htmlFor="soundcloud-url">SoundCloud URL</FieldLabel>
+            <FieldLabel htmlFor="soundcloud-url">{copyText("SoundCloud URL")}</FieldLabel>
             <InputGroup>
               <InputGroupAddon>
                 <IconPlaceholder
@@ -77,7 +83,7 @@ export function SocialLinks() {
             </InputGroup>
           </Field>
           <Field>
-            <FieldLabel htmlFor="website-url">Website</FieldLabel>
+            <FieldLabel htmlFor="website-url">{copyText("Website")}</FieldLabel>
             <InputGroup>
               <InputGroupAddon>
                 <IconPlaceholder
@@ -98,9 +104,8 @@ export function SocialLinks() {
       </CardContent>
       <CardFooter className="justify-end gap-2 style-sera:justify-center">
         <Button variant="secondary" className="style-sera:flex-1">
-          Discard
-        </Button>
-        <Button className="style-sera:flex-1">Save Changes</Button>
+          {copyText("Discard")} </Button>
+        <Button className="style-sera:flex-1">{copyText("Save Changes")}</Button>
       </CardFooter>
     </Card>
   )

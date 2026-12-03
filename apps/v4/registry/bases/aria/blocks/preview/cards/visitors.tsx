@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Area, AreaChart, XAxis } from "recharts"
 
 import { Badge } from "@/registry/bases/aria/ui/badge"
@@ -44,16 +46,17 @@ const trendPercent =
 const trendPrefix = trendPercent > 0 ? "+" : ""
 
 export function Visitors() {
+  const copyText = useCopy()
+
   return (
     <Card className="pb-0">
       <CardHeader>
-        <CardTitle>Visitors</CardTitle>
-        <CardDescription>Last 6 months </CardDescription>
+        <CardTitle>{copyText("Visitors")}</CardTitle>
+        <CardDescription>{copyText("Last 6 months")} </CardDescription>
         <CardAction>
           <Badge variant={trendPercent >= 0 ? "secondary" : "destructive"}>
             {trendPrefix}
-            {trendPercent}% vs last month
-          </Badge>
+            {trendPercent}{copyText("% vs last month")} </Badge>
         </CardAction>
       </CardHeader>
       <CardContent className="px-0">

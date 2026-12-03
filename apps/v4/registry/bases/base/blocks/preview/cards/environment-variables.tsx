@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/base/ui/button"
 import {
   Card,
@@ -11,11 +13,13 @@ import {
 } from "@/registry/bases/base/ui/card"
 
 export function EnvironmentVariables() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Environment Variables</CardTitle>
-        <CardDescription>Production · 8 variables</CardDescription>
+        <CardTitle>{copyText("Environment Variables")}</CardTitle>
+        <CardDescription>{copyText("Production · 8 variables")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
         {[
@@ -35,8 +39,8 @@ export function EnvironmentVariables() {
         ))}
       </CardContent>
       <CardFooter>
-        <Button variant="outline">Edit</Button>
-        <Button className="ml-auto">Deploy</Button>
+        <Button variant="outline">{copyText("Edit")}</Button>
+        <Button className="ml-auto">{copyText("Deploy")}</Button>
       </CardFooter>
     </Card>
   )

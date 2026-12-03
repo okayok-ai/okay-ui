@@ -1,3 +1,9 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 export default function Preview03() {
-  return <div>Preview 03</div>
+  const copyText = useCopy()
+
+  return <div>{copyText("Preview 03")}</div>
 }

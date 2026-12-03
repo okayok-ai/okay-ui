@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import QRCode from "react-qr-code"
 
 import { Button } from "@/registry/bases/base/ui/button"
@@ -13,6 +15,8 @@ import {
 } from "@/registry/bases/base/ui/card"
 
 export function QrConnect() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardContent className="flex justify-center pt-6">
@@ -25,15 +29,13 @@ export function QrConnect() {
         </div>
       </CardContent>
       <CardHeader className="text-center">
-        <CardTitle>Scan to connect your mobile device</CardTitle>
+        <CardTitle>{copyText("Scan to connect your mobile device")}</CardTitle>
         <CardDescription>
-          Open the Ledger mobile app and scan this code to link your device.
-        </CardDescription>
+          {copyText("Open the Ledger mobile app and scan this code to link your device.")} </CardDescription>
       </CardHeader>
       <CardFooter>
         <Button variant="secondary" className="w-full">
-          Got it
-        </Button>
+          {copyText("Got it")} </Button>
       </CardFooter>
     </Card>
   )

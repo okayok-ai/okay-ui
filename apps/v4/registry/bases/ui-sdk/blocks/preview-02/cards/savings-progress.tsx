@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Label, Pie, PieChart } from "recharts"
 
 import { Card, CardContent, CardFooter } from "@/registry/bases/ui-sdk/ui/card"
@@ -28,6 +30,8 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function SavingsProgress() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardContent>
@@ -72,8 +76,7 @@ export function SavingsProgress() {
                           y={(viewBox.cy || 0) + 12}
                           className="fill-muted-foreground text-xs"
                         >
-                          80% of $30,000
-                        </tspan>
+                          {copyText("80% of $30,000")} </tspan>
                       </text>
                     )
                   }
@@ -86,19 +89,18 @@ export function SavingsProgress() {
       <CardFooter className="flex-col gap-0">
         <div className="flex w-full items-center justify-between py-3">
           <span className="text-sm text-muted-foreground">
-            Projected Finish
-          </span>
+            {copyText("Projected Finish")} </span>
           <span className="text-sm font-semibold">October 2024</span>
         </div>
         <Separator />
         <div className="flex w-full items-center justify-between py-3">
-          <span className="text-sm text-muted-foreground">Monthly Average</span>
+          <span className="text-sm text-muted-foreground">{copyText("Monthly Average")}</span>
           <span className="text-sm font-semibold tabular-nums">$1,250</span>
         </div>
         <Separator />
         <div className="flex w-full items-center justify-between py-3">
-          <span className="text-sm text-muted-foreground">Top Contributor</span>
-          <span className="text-sm font-semibold">Auto-Transfer</span>
+          <span className="text-sm text-muted-foreground">{copyText("Top Contributor")}</span>
+          <span className="text-sm font-semibold">{copyText("Auto-Transfer")}</span>
         </div>
       </CardFooter>
     </Card>

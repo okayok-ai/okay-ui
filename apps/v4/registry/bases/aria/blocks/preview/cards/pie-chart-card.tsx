@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Label, Pie, PieChart } from "recharts"
 
 import { Badge } from "@/registry/bases/aria/ui/badge"
@@ -52,6 +54,8 @@ const pieChartConfig = {
 } satisfies ChartConfig
 
 export function PieChartCard() {
+  const copyText = useCopy()
+
   const totalVisitors = pieChartData.reduce(
     (sum, item) => sum + item.visitors,
     0
@@ -69,7 +73,7 @@ export function PieChartCard() {
   return (
     <Card>
       <CardHeader className="pb-0">
-        <CardTitle>Browser Share</CardTitle>
+        <CardTitle>{copyText("Browser Share")}</CardTitle>
         <CardDescription>January - June 2026</CardDescription>
         <CardAction>
           <Badge variant="outline">{topBrowserLabel}</Badge>
@@ -115,8 +119,7 @@ export function PieChartCard() {
                           y={(viewBox.cy || 0) + 4}
                           className="fill-muted-foreground text-xs"
                         >
-                          Visitors
-                        </tspan>
+                          {copyText("Visitors")} </tspan>
                       </text>
                     )
                   }

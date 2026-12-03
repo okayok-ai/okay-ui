@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Card } from "@/registry/bases/base/ui/card"
 import {
   Sidebar,
@@ -16,6 +18,8 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function SidebarNav() {
+  const copyText = useCopy()
+
   return (
     <div className="grid grid-cols-2 items-start gap-6">
       <Card className="overflow-hidden py-0">
@@ -23,7 +27,7 @@ export function SidebarNav() {
           <Sidebar collapsible="none" className="w-full bg-transparent">
             <SidebarContent className="gap-0">
               <SidebarGroup className="pb-1">
-                <SidebarGroupLabel>Overview</SidebarGroupLabel>
+                <SidebarGroupLabel>{copyText("Overview")}</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
                     <SidebarMenuItem>
@@ -35,8 +39,7 @@ export function SidebarNav() {
                           phosphor="SquaresFourIcon"
                           remixicon="RiDashboardLine"
                         />
-                        Dashboard
-                      </SidebarMenuButton>
+                        {copyText("Dashboard")} </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton>
@@ -47,8 +50,7 @@ export function SidebarNav() {
                           phosphor="ArrowsLeftRightIcon"
                           remixicon="RiArrowLeftRightLine"
                         />
-                        Transactions
-                      </SidebarMenuButton>
+                        {copyText("Transactions")} </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton>
@@ -59,8 +61,7 @@ export function SidebarNav() {
                           phosphor="TrendUpIcon"
                           remixicon="RiLineChartLine"
                         />
-                        Investments
-                      </SidebarMenuButton>
+                        {copyText("Investments")} </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton>
@@ -71,8 +72,7 @@ export function SidebarNav() {
                           phosphor="BankIcon"
                           remixicon="RiBankLine"
                         />
-                        Accounts
-                      </SidebarMenuButton>
+                        {copyText("Accounts")} </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton>
@@ -83,15 +83,14 @@ export function SidebarNav() {
                           phosphor="ChartPieIcon"
                           remixicon="RiPieChartLine"
                         />
-                        Spending
-                      </SidebarMenuButton>
+                        {copyText("Spending")} </SidebarMenuButton>
                     </SidebarMenuItem>
                   </SidebarMenu>
                 </SidebarGroupContent>
               </SidebarGroup>
               <SidebarSeparator className="w-auto!" />
               <SidebarGroup className="pt-1">
-                <SidebarGroupLabel>Planning</SidebarGroupLabel>
+                <SidebarGroupLabel>{copyText("Planning")}</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
                     <SidebarMenuItem>
@@ -103,8 +102,7 @@ export function SidebarNav() {
                           phosphor="TargetIcon"
                           remixicon="RiFocus3Line"
                         />
-                        Goals
-                      </SidebarMenuButton>
+                        {copyText("Goals")} </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton>
@@ -115,8 +113,7 @@ export function SidebarNav() {
                           phosphor="WalletIcon"
                           remixicon="RiWalletLine"
                         />
-                        Budget
-                      </SidebarMenuButton>
+                        {copyText("Budget")} </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton>
@@ -127,8 +124,7 @@ export function SidebarNav() {
                           phosphor="ChartBarIcon"
                           remixicon="RiBarChartLine"
                         />
-                        Reports
-                      </SidebarMenuButton>
+                        {copyText("Reports")} </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton>
@@ -139,8 +135,7 @@ export function SidebarNav() {
                           phosphor="FileTextIcon"
                           remixicon="RiFileTextLine"
                         />
-                        Documents
-                      </SidebarMenuButton>
+                        {copyText("Documents")} </SidebarMenuButton>
                     </SidebarMenuItem>
                   </SidebarMenu>
                 </SidebarGroupContent>
@@ -154,7 +149,7 @@ export function SidebarNav() {
           <Sidebar collapsible="none" className="w-full bg-transparent">
             <SidebarContent className="gap-0">
               <SidebarGroup className="pb-1">
-                <SidebarGroupLabel>Account</SidebarGroupLabel>
+                <SidebarGroupLabel>{copyText("Account")}</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
                     <SidebarMenuItem>
@@ -166,8 +161,7 @@ export function SidebarNav() {
                           phosphor="UserIcon"
                           remixicon="RiUserLine"
                         />
-                        Profile
-                      </SidebarMenuButton>
+                        {copyText("Profile")} </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton isActive>
@@ -178,8 +172,7 @@ export function SidebarNav() {
                           phosphor="CreditCardIcon"
                           remixicon="RiBankCardLine"
                         />
-                        Billing
-                      </SidebarMenuButton>
+                        {copyText("Billing")} </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton>
@@ -190,8 +183,7 @@ export function SidebarNav() {
                           phosphor="BellIcon"
                           remixicon="RiBellLine"
                         />
-                        Notifications
-                      </SidebarMenuButton>
+                        {copyText("Notifications")} </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton>
@@ -202,8 +194,7 @@ export function SidebarNav() {
                           phosphor="ShieldIcon"
                           remixicon="RiShieldLine"
                         />
-                        Security
-                      </SidebarMenuButton>
+                        {copyText("Security")} </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton>
@@ -214,15 +205,14 @@ export function SidebarNav() {
                           phosphor="PaletteIcon"
                           remixicon="RiPaletteLine"
                         />
-                        Appearance
-                      </SidebarMenuButton>
+                        {copyText("Appearance")} </SidebarMenuButton>
                     </SidebarMenuItem>
                   </SidebarMenu>
                 </SidebarGroupContent>
               </SidebarGroup>
               <SidebarSeparator className="w-auto!" />
               <SidebarGroup className="pt-1">
-                <SidebarGroupLabel>Support</SidebarGroupLabel>
+                <SidebarGroupLabel>{copyText("Support")}</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
                     <SidebarMenuItem>
@@ -234,8 +224,7 @@ export function SidebarNav() {
                           phosphor="QuestionIcon"
                           remixicon="RiQuestionLine"
                         />
-                        Help Center
-                      </SidebarMenuButton>
+                        {copyText("Help Center")} </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton>
@@ -246,8 +235,7 @@ export function SidebarNav() {
                           phosphor="ChatIcon"
                           remixicon="RiChat1Line"
                         />
-                        Contact Us
-                      </SidebarMenuButton>
+                        {copyText("Contact Us")} </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton>
@@ -258,8 +246,7 @@ export function SidebarNav() {
                           phosphor="BookOpenIcon"
                           remixicon="RiBookOpenLine"
                         />
-                        Documentation
-                      </SidebarMenuButton>
+                        {copyText("Documentation")} </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton>
@@ -270,8 +257,7 @@ export function SidebarNav() {
                           phosphor="ActivityIcon"
                           remixicon="RiPulseLine"
                         />
-                        Status
-                      </SidebarMenuButton>
+                        {copyText("Status")} </SidebarMenuButton>
                     </SidebarMenuItem>
                   </SidebarMenu>
                 </SidebarGroupContent>

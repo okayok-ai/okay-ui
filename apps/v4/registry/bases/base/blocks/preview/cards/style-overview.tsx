@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import { Card, CardContent } from "@/registry/bases/base/ui/card"
@@ -8,6 +10,8 @@ import { FONTS } from "@/app/(create)/lib/fonts"
 import { useDesignSystemSearchParams } from "@/app/(create)/lib/search-params"
 
 export function StyleOverview() {
+  const copyText = useCopy()
+
   const [params] = useDesignSystemSearchParams()
 
   const currentFont = React.useMemo(
@@ -30,16 +34,14 @@ export function StyleOverview() {
       <CardContent className="flex flex-col gap-6 style-lyra:gap-4 style-mira:gap-4">
         <div className="flex flex-col gap-1">
           <div className="cn-font-heading text-2xl font-medium style-lyra:text-lg style-mira:text-lg style-sera:text-lg style-sera:font-semibold style-sera:tracking-wide style-sera:uppercase">
-            {currentStyle?.title} -{" "}
+            {copyText(currentStyle?.title)} -{" "}
             {currentFontHeading?.name &&
             currentFontHeading.name !== currentFont?.name
               ? currentFontHeading.name
               : currentFont?.name}
           </div>
           <div className="line-clamp-2 text-base text-muted-foreground style-lyra:text-sm style-mira:text-sm style-sera:text-sm style-sera:leading-relaxed">
-            Designers love packing quirky glyphs into test phrases. This is a
-            preview of the typography styles.
-          </div>
+            {copyText("Designers love packing quirky glyphs into test phrases. This is a preview of the typography styles.")} </div>
         </div>
         <div className="grid grid-cols-6 gap-3">
           {[

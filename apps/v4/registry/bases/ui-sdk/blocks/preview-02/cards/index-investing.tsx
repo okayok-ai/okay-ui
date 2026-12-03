@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   Card,
@@ -10,13 +14,14 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function IndexInvesting() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Dollar-Cost Averaging</CardTitle>
+        <CardTitle>{copyText("Dollar-Cost Averaging")}</CardTitle>
         <CardDescription>
-          A strategy for building wealth over time.
-        </CardDescription>
+          {copyText("A strategy for building wealth over time.")} </CardDescription>
       </CardHeader>
       <CardContent>
         <CardDescription className="mt-3 text-sm leading-relaxed style-sera:mt-0">
@@ -24,13 +29,8 @@ export function IndexInvesting() {
             href="#"
             className="underline underline-offset-4 hover:text-primary"
           >
-            Over time
-          </a>
-          , this smooths out the average cost of your investments. When prices
-          drop, your fixed amount buys more shares. When prices rise, you buy
-          fewer. The result is a lower average cost per share compared to
-          lump-sum investing during volatile periods.
-        </CardDescription>
+            {copyText("Over time")} </a>
+          {copyText(", this smooths out the average cost of your investments. When prices drop, your fixed amount buys more shares. When prices rise, you buy fewer. The result is a lower average cost per share compared to lump-sum investing during volatile periods.")} </CardDescription>
       </CardContent>
     </Card>
   )

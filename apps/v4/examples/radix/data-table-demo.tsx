@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
@@ -208,6 +210,8 @@ export const columns = columnHelper.columns([
 ])
 
 export function DataTableDemo() {
+  const copyText = useCopy()
+
   const { t } = useTranslations()
 
   const [sorting, setSorting] = React.useState<SortingState>([])
@@ -311,7 +315,7 @@ export function DataTableDemo() {
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {copyText("No results.")}
                 </TableCell>
               </TableRow>
             )}
@@ -320,8 +324,9 @@ export function DataTableDemo() {
       </div>
       <div className="flex items-center justify-end space-x-2 py-4">
         <div className="flex-1 text-sm text-muted-foreground">
-          {table.getFilteredSelectedRowModel().rows.length} of{" "}
-          {table.getFilteredRowModel().rows.length} row(s) selected.
+          {copyText("{selected} of {total} row(s) selected.")
+            .replace("{selected}", String(table.getFilteredSelectedRowModel().rows.length))
+            .replace("{total}", String(table.getFilteredRowModel().rows.length))}
         </div>
         <div className="space-x-2">
           <Button

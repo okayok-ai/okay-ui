@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Bar, BarChart, XAxis } from "recharts"
 
 import { Button } from "@/registry/bases/radix/ui/button"
@@ -82,16 +84,17 @@ const miniChartConfig = {
 } satisfies ChartConfig
 
 export function DividendIncome() {
+  const copyText = useCopy()
+
   const [params] = useDesignSystemSearchParams()
   const isRounded = !["lyra", "sera"].includes(params.style)
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Q2 Dividend Income</CardTitle>
+        <CardTitle>{copyText("Q2 Dividend Income")}</CardTitle>
         <CardDescription>
-          Quarterly dividend payouts across your portfolio holdings.
-        </CardDescription>
+          {copyText("Quarterly dividend payouts across your portfolio holdings.")} </CardDescription>
         <CardAction>
           <Button variant="ghost" size="icon-sm" className="bg-muted">
             <IconPlaceholder

@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/base/ui/button"
 import {
   Card,
@@ -29,25 +31,27 @@ import { Separator } from "@/registry/bases/base/ui/separator"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function InviteTeam() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Invite Team</CardTitle>
-        <CardDescription>Add members to your workspace</CardDescription>
+        <CardTitle>{copyText("Invite Team")}</CardTitle>
+        <CardDescription>{copyText("Add members to your workspace")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <div className="flex flex-col gap-3">
           {[
-            { email: "alex@example.com", role: "Editor" },
-            { email: "sam@example.com", role: "Viewer" },
+            { email: "alex@example.com", role: copyText("Editor") },
+            { email: "sam@example.com", role: copyText("Viewer") },
           ].map((invite) => (
             <div key={invite.email} className="flex items-center gap-2">
               <Input defaultValue={invite.email} className="flex-1" />
               <Select
                 items={[
-                  { label: "Admin", value: "admin" },
-                  { label: "Editor", value: "editor" },
-                  { label: "Viewer", value: "viewer" },
+                  { label: copyText("Admin"), value: "admin" },
+                  { label: copyText("Editor"), value: "editor" },
+                  { label: copyText("Viewer"), value: "viewer" },
                 ]}
                 defaultValue={invite.role.toLowerCase()}
               >
@@ -56,9 +60,9 @@ export function InviteTeam() {
                 </SelectTrigger>
                 <SelectContent alignItemWithTrigger={false} align="end">
                   <SelectGroup>
-                    <SelectItem value="admin">Admin</SelectItem>
-                    <SelectItem value="editor">Editor</SelectItem>
-                    <SelectItem value="viewer">Viewer</SelectItem>
+                    <SelectItem value="admin">{copyText("Admin")}</SelectItem>
+                    <SelectItem value="editor">{copyText("Editor")}</SelectItem>
+                    <SelectItem value="viewer">{copyText("Viewer")}</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>
@@ -74,11 +78,10 @@ export function InviteTeam() {
             remixicon="RiAddLine"
             data-icon="inline-start"
           />
-          Add another
-        </Button>
+          {copyText("Add another")} </Button>
         <Separator />
         <Field>
-          <FieldLabel htmlFor="invite-link">Or share invite link</FieldLabel>
+          <FieldLabel htmlFor="invite-link">{copyText("Or share invite link")}</FieldLabel>
           <InputGroup>
             <InputGroupInput
               id="invite-link"
@@ -86,7 +89,7 @@ export function InviteTeam() {
               readOnly
             />
             <InputGroupAddon align="inline-end">
-              <InputGroupButton size="icon-xs" aria-label="Copy link">
+              <InputGroupButton size="icon-xs" aria-label={copyText("Copy link")}>
                 <IconPlaceholder
                   lucide="CopyIcon"
                   tabler="IconCopy"
@@ -100,7 +103,7 @@ export function InviteTeam() {
         </Field>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">Send Invites</Button>
+        <Button className="w-full">{copyText("Send Invites")}</Button>
       </CardFooter>
     </Card>
   )

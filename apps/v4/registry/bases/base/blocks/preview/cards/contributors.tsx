@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   Avatar,
   AvatarFallback,
@@ -35,11 +37,13 @@ const usernames = [
 ]
 
 export function Contributors() {
+  const copyText = useCopy()
+
   return (
     <Card className="max-w-sm">
       <CardHeader>
         <CardTitle>
-          Contributors <Badge variant="secondary">312</Badge>
+          {copyText("Contributors")} <Badge variant="secondary">312</Badge>
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -57,8 +61,7 @@ export function Contributors() {
       </CardContent>
       <CardFooter>
         <a href="#" className="text-sm underline underline-offset-4">
-          + 810 contributors
-        </a>
+          {copyText("+ 810 contributors")} </a>
       </CardFooter>
     </Card>
   )

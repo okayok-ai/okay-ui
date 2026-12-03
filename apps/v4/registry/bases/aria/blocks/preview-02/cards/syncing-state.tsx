@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/aria/ui/button"
 import { Card, CardContent } from "@/registry/bases/aria/ui/card"
 import {
@@ -11,6 +15,8 @@ import {
 import { Spinner } from "@/registry/bases/aria/ui/spinner"
 
 export function SyncingState() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardContent className="p-0">
@@ -19,14 +25,12 @@ export function SyncingState() {
             <EmptyMedia variant="icon">
               <Spinner />
             </EmptyMedia>
-            <EmptyTitle>Syncing your accounts</EmptyTitle>
+            <EmptyTitle>{copyText("Syncing your accounts")}</EmptyTitle>
             <EmptyDescription>
-              We&apos;re pulling in your latest transactions. This usually takes
-              a few seconds.
-            </EmptyDescription>
+              {copyText("We're pulling in your latest transactions. This usually takes a few seconds.")} </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">{copyText("Cancel")}</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

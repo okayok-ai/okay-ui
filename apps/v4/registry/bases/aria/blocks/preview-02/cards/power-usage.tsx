@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Bar, BarChart, XAxis } from "recharts"
 
 import {
@@ -39,13 +41,15 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function PowerUsage() {
+  const copyText = useCopy()
+
   const [params] = useDesignSystemSearchParams()
   const isRounded = !["lyra", "sera"].includes(params.style)
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Power Usage</CardTitle>
-        <CardDescription>Whole Home</CardDescription>
+        <CardTitle>{copyText("Power Usage")}</CardTitle>
+        <CardDescription>{copyText("Whole Home")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <ChartContainer config={chartConfig} className="h-[140px] w-full">
@@ -75,20 +79,18 @@ export function PowerUsage() {
         <div className="grid grid-cols-2 gap-4">
           <div className="flex flex-col gap-0.5">
             <span className="text-sm text-muted-foreground">
-              Currently Using
-            </span>
-            <span className="text-lg font-semibold tabular-nums">3.4 kW</span>
+              {copyText("Currently Using")} </span>
+            <span className="text-lg font-semibold tabular-nums">{copyText("3.4 kW")}</span>
           </div>
           <div className="flex flex-col gap-0.5">
-            <span className="text-sm text-muted-foreground">Solar Gen</span>
+            <span className="text-sm text-muted-foreground">{copyText("Solar Gen")}</span>
             <span className="text-lg font-semibold text-chart-1 tabular-nums">
-              +1.2 kW
-            </span>
+              {copyText("+1.2 kW")} </span>
           </div>
         </div>
       </CardContent>
       <CardFooter className="flex-col items-start gap-1">
-        <span className="text-sm text-muted-foreground">Battery Level</span>
+        <span className="text-sm text-muted-foreground">{copyText("Battery Level")}</span>
         <div className="flex w-full items-center gap-2">
           <Progress value={85} className="flex-1" />
           <span className="text-sm font-medium tabular-nums">85%</span>

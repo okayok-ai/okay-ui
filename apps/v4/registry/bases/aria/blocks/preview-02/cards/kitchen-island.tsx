@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import {
@@ -34,6 +36,8 @@ const SCENES = {
 } as const
 
 export function KitchenIsland() {
+  const copyText = useCopy()
+
   const [enabled, setEnabled] = React.useState(true)
   const [scene, setScene] = React.useState("cooking")
   const [brightness, setBrightness] = React.useState([90])
@@ -54,15 +58,15 @@ export function KitchenIsland() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Kitchen Island</CardTitle>
-        <CardDescription>Hue Color Ambient</CardDescription>
+        <CardTitle>{copyText("Kitchen Island")}</CardTitle>
+        <CardDescription>{copyText("Hue Color Ambient")}</CardDescription>
         <CardAction>
           <Switch isSelected={enabled} onChange={setEnabled} />
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
-          <span className="sr-only">Scenes</span>
+          <span className="sr-only">{copyText("Scenes")}</span>
           <ToggleGroup
             selectedKeys={[scene]}
             onSelectionChange={(value) =>
@@ -73,17 +77,13 @@ export function KitchenIsland() {
             className="flex-wrap"
           >
             <ToggleGroupItem id="cooking" isDisabled={!enabled}>
-              Cooking
-            </ToggleGroupItem>
+              {copyText("Cooking")} </ToggleGroupItem>
             <ToggleGroupItem id="dining" isDisabled={!enabled}>
-              Dining
-            </ToggleGroupItem>
+              {copyText("Dining")} </ToggleGroupItem>
             <ToggleGroupItem id="nightlight" isDisabled={!enabled}>
-              Nightlight
-            </ToggleGroupItem>
+              {copyText("Nightlight")} </ToggleGroupItem>
             <ToggleGroupItem id="focus" isDisabled={!enabled}>
-              Focus
-            </ToggleGroupItem>
+              {copyText("Focus")} </ToggleGroupItem>
           </ToggleGroup>
         </div>
         <ItemGroup>
@@ -98,7 +98,7 @@ export function KitchenIsland() {
               />
             </ItemMedia>
             <ItemContent className="flex-row items-center gap-3">
-              <ItemTitle className="shrink-0">Brightness</ItemTitle>
+              <ItemTitle className="shrink-0">{copyText("Brightness")}</ItemTitle>
             </ItemContent>
             <ItemActions className="flex-1">
               <Slider
@@ -123,7 +123,7 @@ export function KitchenIsland() {
               />
             </ItemMedia>
             <ItemContent className="flex-row items-center gap-3">
-              <ItemTitle className="shrink-0">Color Temp</ItemTitle>
+              <ItemTitle className="shrink-0">{copyText("Color Temp")}</ItemTitle>
             </ItemContent>
             <ItemActions className="flex-1">
               <Slider
@@ -147,7 +147,7 @@ export function KitchenIsland() {
               />
             </ItemMedia>
             <ItemContent className="flex-row items-center gap-3">
-              <ItemTitle className="shrink-0">Volume</ItemTitle>
+              <ItemTitle className="shrink-0">{copyText("Volume")}</ItemTitle>
             </ItemContent>
             <ItemActions className="flex-1">
               <Slider
@@ -171,7 +171,7 @@ export function KitchenIsland() {
               />
             </ItemMedia>
             <ItemContent className="flex-row items-center gap-3">
-              <ItemTitle className="shrink-0">Fade</ItemTitle>
+              <ItemTitle className="shrink-0">{copyText("Fade")}</ItemTitle>
             </ItemContent>
             <ItemActions className="flex-1">
               <Slider

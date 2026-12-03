@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Bar, BarChart } from "recharts"
 
 import { Badge } from "@/registry/bases/aria/ui/badge"
@@ -45,11 +47,13 @@ const sleepChartConfig = {
 } satisfies ChartConfig
 
 export function SleepReport() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Sleep Report</CardTitle>
-        <CardDescription>Last night · 7h 24m</CardDescription>
+        <CardTitle>{copyText("Sleep Report")}</CardTitle>
+        <CardDescription>{copyText("Last night · 7h 24m")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <ChartContainer config={sleepChartConfig} className="h-32 w-full">
@@ -81,23 +85,22 @@ export function SleepReport() {
         </ChartContainer>
         <div className="grid grid-cols-4 gap-2">
           {[
-            { label: "Deep", value: "2h 10m" },
-            { label: "Light", value: "3h 48m" },
+            { label: copyText("Deep"), value: "2h 10m" },
+            { label: copyText("Light"), value: "3h 48m" },
             { label: "REM", value: "1h 26m" },
-            { label: "Score", value: "84" },
+            { label: copyText("Score"), value: "84" },
           ].map((s) => (
             <div key={s.label} className="text-center">
               <div className="text-sm font-medium tabular-nums">{s.value}</div>
-              <div className="text-xs text-muted-foreground">{s.label}</div>
+              <div className="text-xs text-muted-foreground">{copyText(s.label)}</div>
             </div>
           ))}
         </div>
       </CardContent>
       <CardFooter>
-        <Badge variant="outline">Good</Badge>
+        <Badge variant="outline">{copyText("Good")}</Badge>
         <Button variant="outline" size="sm" className="ml-auto">
-          Details
-        </Button>
+          {copyText("Details")} </Button>
       </CardFooter>
     </Card>
   )

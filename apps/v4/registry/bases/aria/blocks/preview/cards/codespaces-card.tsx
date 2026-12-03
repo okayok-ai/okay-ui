@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import { Button } from "@/registry/bases/aria/ui/button"
@@ -49,20 +51,22 @@ import { Tooltip, TooltipTrigger } from "@/registry/bases/aria/ui/tooltip"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function CodespacesCard() {
+  const copyText = useCopy()
+
   const [isCreatingCodespace, setIsCreatingCodespace] = React.useState(false)
   return (
     <Card>
       <CardContent>
         <Tabs defaultSelectedKey="codespaces">
           <TabsList className="w-full">
-            <TabsTrigger id="codespaces">Codespaces</TabsTrigger>
-            <TabsTrigger id="local">Local</TabsTrigger>
+            <TabsTrigger id="codespaces">{copyText("Codespaces")}</TabsTrigger>
+            <TabsTrigger id="local">{copyText("Local")}</TabsTrigger>
           </TabsList>
           <TabsContent id="codespaces">
             <Item size="sm" className="px-1 pt-2">
               <ItemContent>
-                <ItemTitle>Codespaces</ItemTitle>
-                <ItemDescription>Your workspaces in the cloud</ItemDescription>
+                <ItemTitle>{copyText("Codespaces")}</ItemTitle>
+                <ItemDescription>{copyText("Your workspaces in the cloud")}</ItemDescription>
               </ItemContent>
               <ItemActions>
                 <TooltipTrigger>
@@ -76,8 +80,7 @@ export function CodespacesCard() {
                     />
                   </Button>
                   <Tooltip placement="bottom">
-                    Create a codespace on main
-                  </Tooltip>
+                    {copyText("Create a codespace on main")} </Tooltip>
                 </TooltipTrigger>
                 <DropdownMenuTrigger>
                   <Button variant="ghost" size="icon-sm">
@@ -99,8 +102,7 @@ export function CodespacesCard() {
                           phosphor="PlusIcon"
                           remixicon="RiAddLine"
                         />
-                        New with options...
-                      </DropdownMenuItem>
+                        {copyText("New with options...")} </DropdownMenuItem>
                       <DropdownMenuItem>
                         <IconPlaceholder
                           lucide="ContainerIcon"
@@ -109,8 +111,7 @@ export function CodespacesCard() {
                           phosphor="CubeIcon"
                           remixicon="RiBox1Line"
                         />
-                        Configure container
-                      </DropdownMenuItem>
+                        {copyText("Configure container")} </DropdownMenuItem>
                       <DropdownMenuItem>
                         <IconPlaceholder
                           lucide="ZapIcon"
@@ -119,8 +120,7 @@ export function CodespacesCard() {
                           phosphor="LightningIcon"
                           remixicon="RiFlashlightLine"
                         />
-                        Set up prebuilds
-                      </DropdownMenuItem>
+                        {copyText("Set up prebuilds")} </DropdownMenuItem>
                     </DropdownMenuGroup>
                     <DropdownMenuSeparator />
                     <DropdownMenuGroup>
@@ -132,8 +132,7 @@ export function CodespacesCard() {
                           phosphor="HardDrivesIcon"
                           remixicon="RiHardDriveLine"
                         />
-                        Manage codespaces
-                      </DropdownMenuItem>
+                        {copyText("Manage codespaces")} </DropdownMenuItem>
                       <DropdownMenuItem>
                         <IconPlaceholder
                           lucide="ShareIcon"
@@ -142,8 +141,7 @@ export function CodespacesCard() {
                           phosphor="ShareIcon"
                           remixicon="RiShareLine"
                         />
-                        Share deep link
-                      </DropdownMenuItem>
+                        {copyText("Share deep link")} </DropdownMenuItem>
                       <DropdownMenuItem>
                         <IconPlaceholder
                           lucide="InfoIcon"
@@ -152,8 +150,7 @@ export function CodespacesCard() {
                           phosphor="InfoIcon"
                           remixicon="RiInformationLine"
                         />
-                        What are codespaces?
-                      </DropdownMenuItem>
+                        {copyText("What are codespaces?")} </DropdownMenuItem>
                     </DropdownMenuGroup>
                   </DropdownMenu>
                 </DropdownMenuTrigger>
@@ -171,11 +168,9 @@ export function CodespacesCard() {
                     remixicon="RiHardDriveLine"
                   />
                 </EmptyMedia>
-                <EmptyTitle>No codespaces</EmptyTitle>
+                <EmptyTitle>{copyText("No codespaces")}</EmptyTitle>
                 <EmptyDescription>
-                  You don&apos;t have any codespaces with this repository
-                  checked out
-                </EmptyDescription>
+                  {copyText("You don't have any codespaces with this repository checked out")} </EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
                 <Button
@@ -193,19 +188,17 @@ export function CodespacesCard() {
                   ) : (
                     ""
                   )}
-                  Create Codespace
-                </Button>
+                  {copyText("Create Codespace")} </Button>
                 <a
                   href="#learn-more"
                   className="text-xs text-muted-foreground underline underline-offset-4"
                 >
-                  Learn more about codespaces
-                </a>
+                  {copyText("Learn more about codespaces")} </a>
               </EmptyContent>
             </Empty>
             <Separator className="-mx-2 my-2 w-auto!" />
             <div className="p-1.5 text-xs text-muted-foreground">
-              Codespace usage for this repository is paid for by{" "}
+              {copyText("Codespace usage for this repository is paid for by")}{" "}
               <span className="font-medium">shadcn</span>.
             </div>
           </TabsContent>
@@ -221,8 +214,7 @@ export function CodespacesCard() {
                     remixicon="RiTerminalBoxLine"
                     className="size-4"
                   />
-                  Clone
-                </ItemTitle>
+                  {copyText("Clone")} </ItemTitle>
               </ItemContent>
               <ItemActions>
                 <TooltipTrigger>
@@ -236,8 +228,7 @@ export function CodespacesCard() {
                     />
                   </Button>
                   <Tooltip placement="left">
-                    Which remote URL should I use?
-                  </Tooltip>
+                    {copyText("Which remote URL should I use?")} </Tooltip>
                 </TooltipTrigger>
               </ItemActions>
             </Item>
@@ -248,14 +239,13 @@ export function CodespacesCard() {
               >
                 <TabsTrigger id="https">HTTPS</TabsTrigger>
                 <TabsTrigger id="ssh">SSH</TabsTrigger>
-                <TabsTrigger id="cli">GitHub CLI</TabsTrigger>
+                <TabsTrigger id="cli">{copyText("GitHub CLI")}</TabsTrigger>
               </TabsList>
               <div className="rounded-md border bg-muted/30 p-2">
                 <TabsContent id="https">
                   <Field className="gap-2">
                     <FieldLabel htmlFor="https-url" className="sr-only">
-                      HTTPS URL
-                    </FieldLabel>
+                      {copyText("HTTPS URL")} </FieldLabel>
                     <InputGroup>
                       <InputGroupAddon align="inline-end">
                         <InputGroupButton variant="ghost" size="icon-xs">
@@ -275,15 +265,13 @@ export function CodespacesCard() {
                       />
                     </InputGroup>
                     <FieldDescription>
-                      Clone using the web URL.
-                    </FieldDescription>
+                      {copyText("Clone using the web URL.")} </FieldDescription>
                   </Field>
                 </TabsContent>
                 <TabsContent id="ssh">
                   <Field className="gap-2">
                     <FieldLabel htmlFor="ssh-url" className="sr-only">
-                      SSH URL
-                    </FieldLabel>
+                      {copyText("SSH URL")} </FieldLabel>
                     <InputGroup>
                       <InputGroupAddon align="inline-end">
                         <InputGroupButton variant="ghost" size="icon-xs">
@@ -303,15 +291,13 @@ export function CodespacesCard() {
                       />
                     </InputGroup>
                     <FieldDescription>
-                      Use a password-protected SSH key.
-                    </FieldDescription>
+                      {copyText("Use a password-protected SSH key.")} </FieldDescription>
                   </Field>
                 </TabsContent>
                 <TabsContent id="cli">
                   <Field className="gap-2">
                     <FieldLabel htmlFor="cli-command" className="sr-only">
-                      CLI Command
-                    </FieldLabel>
+                      {copyText("CLI Command")} </FieldLabel>
                     <InputGroup>
                       <InputGroupAddon align="inline-end">
                         <InputGroupButton variant="ghost" size="icon-xs">
@@ -331,8 +317,8 @@ export function CodespacesCard() {
                       />
                     </InputGroup>
                     <FieldDescription>
-                      Work fast with our official CLI.{" "}
-                      <a href="#learn-more">Learn more</a>
+                      {copyText("Work fast with our official CLI.")}{" "}
+                      <a href="#learn-more">{copyText("Learn more")}</a>
                     </FieldDescription>
                   </Field>
                 </TabsContent>
@@ -353,8 +339,7 @@ export function CodespacesCard() {
                   remixicon="RiComputerLine"
                   data-icon="inline-start"
                 />
-                Open with GitHub Desktop
-              </Button>
+                {copyText("Open with GitHub Desktop")} </Button>
               <Button
                 variant="ghost"
                 size="sm"
@@ -368,8 +353,7 @@ export function CodespacesCard() {
                   remixicon="RiDownloadLine"
                   data-icon="inline-start"
                 />
-                Download ZIP
-              </Button>
+                {copyText("Download ZIP")} </Button>
             </div>
           </TabsContent>
         </Tabs>

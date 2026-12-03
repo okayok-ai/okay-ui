@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Area, AreaChart } from "recharts"
 
 import { Badge } from "@/registry/bases/base/ui/badge"
@@ -37,17 +39,18 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function AnalyticsCard() {
+  const copyText = useCopy()
+
   return (
     <Card className="mx-auto w-full max-w-sm data-[size=sm]:pb-0" size="sm">
       <CardHeader>
-        <CardTitle>Analytics</CardTitle>
+        <CardTitle>{copyText("Analytics")}</CardTitle>
         <CardDescription>
-          418.2K Visitors <Badge>+10%</Badge>
+          {copyText("418.2K Visitors")} <Badge>+10%</Badge>
         </CardDescription>
         <CardAction>
           <Button variant="outline" size="sm">
-            View Analytics
-          </Button>
+            {copyText("View Analytics")} </Button>
         </CardAction>
       </CardHeader>
       <ChartContainer config={chartConfig} className="aspect-[1/0.35]">

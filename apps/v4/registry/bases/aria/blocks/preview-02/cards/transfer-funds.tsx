@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/aria/ui/button"
 import {
   Card,
@@ -38,13 +42,14 @@ const TO_ACCOUNTS = [
 ]
 
 export function TransferFunds() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Transfer Funds</CardTitle>
+        <CardTitle>{copyText("Transfer Funds")}</CardTitle>
         <CardDescription>
-          Move money between your connected accounts.
-        </CardDescription>
+          {copyText("Move money between your connected accounts.")} </CardDescription>
         <CardAction>
           <Button variant="ghost" size="icon-sm" className="bg-muted">
             <IconPlaceholder
@@ -61,8 +66,7 @@ export function TransferFunds() {
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="transfer-amount">
-              Amount to Transfer
-            </FieldLabel>
+              {copyText("Amount to Transfer")} </FieldLabel>
             <InputGroup>
               <InputGroupAddon>
                 <InputGroupText>$</InputGroupText>
@@ -71,7 +75,7 @@ export function TransferFunds() {
             </InputGroup>
           </Field>
           <Field>
-            <FieldLabel htmlFor="from-account">From Account</FieldLabel>
+            <FieldLabel htmlFor="from-account">{copyText("From Account")}</FieldLabel>
             <Select defaultValue="checking">
               <SelectTrigger id="from-account" className="w-full">
                 <SelectValue />
@@ -80,7 +84,7 @@ export function TransferFunds() {
                 <SelectGroup>
                   {FROM_ACCOUNTS.map((item) => (
                     <SelectItem key={item.value} id={item.value}>
-                      {item.label}
+                      {copyText(item.label)}
                     </SelectItem>
                   ))}
                 </SelectGroup>
@@ -88,7 +92,7 @@ export function TransferFunds() {
             </Select>
           </Field>
           <Field>
-            <FieldLabel htmlFor="to-account">To Account</FieldLabel>
+            <FieldLabel htmlFor="to-account">{copyText("To Account")}</FieldLabel>
             <Select defaultValue="savings">
               <SelectTrigger id="to-account" className="w-full">
                 <SelectValue />
@@ -97,7 +101,7 @@ export function TransferFunds() {
                 <SelectGroup>
                   {TO_ACCOUNTS.map((item) => (
                     <SelectItem key={item.value} id={item.value}>
-                      {item.label}
+                      {copyText(item.label)}
                     </SelectItem>
                   ))}
                 </SelectGroup>
@@ -108,20 +112,18 @@ export function TransferFunds() {
             <ItemContent className="gap-3">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">
-                  Estimated arrival
-                </span>
-                <span className="text-sm font-medium">Today, Apr 14</span>
+                  {copyText("Estimated arrival")} </span>
+                <span className="text-sm font-medium">{copyText("Today, Apr 14")}</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">
-                  Transaction fee
-                </span>
+                  {copyText("Transaction fee")} </span>
                 <span className="text-sm font-medium tabular-nums">$0.00</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Total amount</span>
+                <span className="text-sm font-medium">{copyText("Total amount")}</span>
                 <span className="text-sm font-semibold tabular-nums">
                   $1,200.00
                 </span>
@@ -131,7 +133,7 @@ export function TransferFunds() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">Confirm Transfer</Button>
+        <Button className="w-full">{copyText("Confirm Transfer")}</Button>
       </CardFooter>
     </Card>
   )

@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Alert, AlertDescription } from "@/registry/bases/base/ui/alert"
 import { Badge } from "@/registry/bases/base/ui/badge"
 import { Button } from "@/registry/bases/base/ui/button"
@@ -55,14 +57,16 @@ const agentFeatures = [
 ]
 
 export function ActivateAgentDialog() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Ship faster & safer with Vercel Agent</CardTitle>
+        <CardTitle>{copyText("Ship faster & safer with Vercel Agent")}</CardTitle>
         <CardDescription>
-          Your use is subject to Vercel&apos;s{" "}
-          <a href="#">Public Beta Agreement</a> and{" "}
-          <a href="#">AI Product Terms</a>.
+          {copyText("Your use is subject to Vercel's")}{" "}
+          <a href="#">{copyText("Public Beta Agreement")}</a> {copyText("and")}{" "}
+          <a href="#">{copyText("AI Product Terms")}</a>.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -89,16 +93,13 @@ export function ActivateAgentDialog() {
         </ItemGroup>
         <Alert>
           <AlertDescription>
-            Pro teams get $100 in Vercel Agent trial credit for 2 weeks after
-            activation.
-          </AlertDescription>
+            {copyText("Pro teams get $100 in Vercel Agent trial credit for 2 weeks after activation.")} </AlertDescription>
         </Alert>
       </CardContent>
       <CardFooter className="justify-end gap-2">
         <Button variant="outline" className="style-sera:hidden">
-          Cancel
-        </Button>
-        <Button className="style-sera:w-full">Enable with $100 credits</Button>
+          {copyText("Cancel")} </Button>
+        <Button className="style-sera:w-full">{copyText("Enable with $100 credits")}</Button>
       </CardFooter>
     </Card>
   )

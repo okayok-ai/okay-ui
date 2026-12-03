@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   Accordion,
   AccordionContent,
@@ -72,12 +74,14 @@ function QuestionList({
 }: {
   questions: { q: string; a: string }[]
 }) {
+  const copyText = useCopy()
+
   return (
     <Accordion>
       {questions.map((item, index) => (
         <AccordionItem key={index} id={`question-${index}`}>
-          <AccordionTrigger>{item.q}</AccordionTrigger>
-          <AccordionContent>{item.a}</AccordionContent>
+          <AccordionTrigger>{copyText(item.q)}</AccordionTrigger>
+          <AccordionContent>{copyText(item.a)}</AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>
@@ -85,20 +89,19 @@ function QuestionList({
 }
 
 export function Faq() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardContent>
         <Tabs defaultSelectedKey="general">
           <TabsList className="w-full">
             <TabsTrigger id="general" className="flex-1">
-              General
-            </TabsTrigger>
+              {copyText("General")} </TabsTrigger>
             <TabsTrigger id="billing" className="flex-1">
-              Billing
-            </TabsTrigger>
+              {copyText("Billing")} </TabsTrigger>
             <TabsTrigger id="goals" className="flex-1">
-              Goals
-            </TabsTrigger>
+              {copyText("Goals")} </TabsTrigger>
           </TabsList>
           <TabsContent id="general">
             <QuestionList questions={GENERAL_QUESTIONS} />
@@ -113,11 +116,9 @@ export function Faq() {
       </CardContent>
       <CardFooter>
         <Button variant="outline" className="w-full">
-          Contact Support
-        </Button>
+          {copyText("Contact Support")} </Button>
         <Button variant="link" className="w-full">
-          Learn More
-        </Button>
+          {copyText("Learn More")} </Button>
       </CardFooter>
     </Card>
   )

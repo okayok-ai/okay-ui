@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { type ChatStatus } from "ai"
 import { cn } from "cn"
@@ -35,6 +37,8 @@ export function PromptInput({
   className?: string
   defaultValue?: string
 }) {
+  const copyText = useCopy()
+
   const [value, setValue] = React.useState(defaultValue ?? "")
 
   React.useEffect(() => {
@@ -61,7 +65,7 @@ export function PromptInput({
       <FieldGroup className="gap-1">
         <InputGroup>
           <InputGroupTextarea
-            placeholder="Ask me anything..."
+            placeholder={copyText("Ask me anything...")}
             className="h-10 min-h-10 overflow-y-auto transition-all"
             value={value}
             onChange={(event) => setValue(event.target.value)}
@@ -77,7 +81,7 @@ export function PromptInput({
                     phosphor="PlusIcon"
                     remixicon="RiAddLine"
                   />
-                  <span className="sr-only">Add</span>
+                  <span className="sr-only">{copyText("Add")}</span>
                 </InputGroupButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-fit">
@@ -90,8 +94,7 @@ export function PromptInput({
                       phosphor="PaperclipIcon"
                       remixicon="RiAttachmentLine"
                     />
-                    Add Photos and Files
-                  </DropdownMenuItem>
+                    {copyText("Add Photos and Files")} </DropdownMenuItem>
                   <DropdownMenuItem>
                     <IconPlaceholder
                       lucide="MonitorIcon"
@@ -100,8 +103,7 @@ export function PromptInput({
                       phosphor="MonitorIcon"
                       remixicon="RiComputerLine"
                     />
-                    Take a Screenshot
-                  </DropdownMenuItem>
+                    {copyText("Take a Screenshot")} </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
@@ -113,8 +115,7 @@ export function PromptInput({
                       phosphor="ImageIcon"
                       remixicon="RiImageLine"
                     />
-                    Create Image
-                  </DropdownMenuItem>
+                    {copyText("Create Image")} </DropdownMenuItem>
                   <DropdownMenuItem>
                     <IconPlaceholder
                       lucide="BrainIcon"
@@ -123,8 +124,7 @@ export function PromptInput({
                       phosphor="BrainIcon"
                       remixicon="RiBrainLine"
                     />
-                    Deep Research
-                  </DropdownMenuItem>
+                    {copyText("Deep Research")} </DropdownMenuItem>
                   <DropdownMenuItem>
                     <IconPlaceholder
                       lucide="GlobeIcon"
@@ -133,8 +133,7 @@ export function PromptInput({
                       phosphor="GlobeIcon"
                       remixicon="RiGlobeLine"
                     />
-                    Web Search
-                  </DropdownMenuItem>
+                    {copyText("Web Search")} </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
@@ -147,8 +146,7 @@ export function PromptInput({
                         phosphor="DotsThreeOutlineIcon"
                         remixicon="RiMoreLine"
                       />
-                      More
-                    </DropdownMenuSubTrigger>
+                      {copyText("More")} </DropdownMenuSubTrigger>
                     <DropdownMenuSubContent>
                       <DropdownMenuItem>
                         <IconPlaceholder
@@ -158,8 +156,7 @@ export function PromptInput({
                           phosphor="RobotIcon"
                           remixicon="RiRobotLine"
                         />
-                        Agent Mode
-                      </DropdownMenuItem>
+                        {copyText("Agent Mode")} </DropdownMenuItem>
                       <DropdownMenuItem>
                         <IconPlaceholder
                           lucide="BookOpenIcon"
@@ -168,8 +165,7 @@ export function PromptInput({
                           phosphor="BookOpenIcon"
                           remixicon="RiBookOpenLine"
                         />
-                        Add Sources
-                      </DropdownMenuItem>
+                        {copyText("Add Sources")} </DropdownMenuItem>
                       <DropdownMenuItem>
                         <IconPlaceholder
                           lucide="CheckIcon"
@@ -178,8 +174,7 @@ export function PromptInput({
                           phosphor="CheckIcon"
                           remixicon="RiCheckLine"
                         />
-                        Create Tasks
-                      </DropdownMenuItem>
+                        {copyText("Create Tasks")} </DropdownMenuItem>
                     </DropdownMenuSubContent>
                   </DropdownMenuSub>
                 </DropdownMenuGroup>
@@ -200,7 +195,7 @@ export function PromptInput({
                 phosphor="ArrowUpIcon"
                 remixicon="RiArrowUpLine"
               />
-              <span className="sr-only">Send</span>
+              <span className="sr-only">{copyText("Send")}</span>
             </InputGroupButton>
             <InputGroupButton
               size="icon-sm"
@@ -217,7 +212,7 @@ export function PromptInput({
                 remixicon="RiStopCircleLine"
                 className="fill-foreground"
               />
-              <span className="sr-only">Stop</span>
+              <span className="sr-only">{copyText("Stop")}</span>
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>

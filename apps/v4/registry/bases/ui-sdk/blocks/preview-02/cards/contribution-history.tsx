@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Bar, BarChart, XAxis } from "recharts"
 
 import { Badge } from "@/registry/bases/ui-sdk/ui/badge"
@@ -43,14 +45,16 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ContributionHistory() {
+  const copyText = useCopy()
+
   const [params] = useDesignSystemSearchParams()
   const isRounded = !["lyra", "sera"].includes(params.style)
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Contribution History</CardTitle>
-        <CardDescription>Last 6 months of activity</CardDescription>
+        <CardTitle>{copyText("Contribution History")}</CardTitle>
+        <CardDescription>{copyText("Last 6 months of activity")}</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="h-[200px] w-full">
@@ -83,33 +87,28 @@ export function ContributionHistory() {
           <Item variant="muted" className="flex-col items-stretch">
             <ItemContent className="gap-1">
               <ItemDescription className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                Upcoming
-              </ItemDescription>
+                {copyText("Upcoming")} </ItemDescription>
               <span className="cn-font-heading text-lg font-semibold">
                 May 25, 2024
               </span>
               <span className="text-sm text-muted-foreground">
-                $1,000 scheduled
-              </span>
+                {copyText("$1,000 scheduled")} </span>
             </ItemContent>
           </Item>
           <Item variant="muted" className="flex-col items-stretch">
             <ItemContent className="gap-1">
               <ItemDescription className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                Auto-Save Plan
-              </ItemDescription>
+                {copyText("Auto-Save Plan")} </ItemDescription>
               <span className="cn-font-heading text-lg font-semibold">
-                Accelerated
-              </span>
+                {copyText("Accelerated")} </span>
               <span className="text-sm text-muted-foreground">
-                Recurring weekly
-              </span>
+                {copyText("Recurring weekly")} </span>
             </ItemContent>
           </Item>
         </div>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">View Full Report</Button>
+        <Button className="w-full">{copyText("View Full Report")}</Button>
       </CardFooter>
     </Card>
   )

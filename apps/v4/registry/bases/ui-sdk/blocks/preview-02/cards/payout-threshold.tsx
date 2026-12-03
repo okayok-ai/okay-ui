@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
@@ -38,15 +40,16 @@ const CURRENCIES = [
 ]
 
 export function PayoutThreshold() {
+  const copyText = useCopy()
+
   const [amount, setAmount] = React.useState([2500])
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Payout Threshold</CardTitle>
+        <CardTitle>{copyText("Payout Threshold")}</CardTitle>
         <CardDescription>
-          Set the minimum balance required before a payout is triggered.
-        </CardDescription>
+          {copyText("Set the minimum balance required before a payout is triggered.")} </CardDescription>
         <CardAction>
           <Button variant="ghost" size="icon-sm" className="bg-muted">
             <IconPlaceholder
@@ -63,8 +66,7 @@ export function PayoutThreshold() {
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="preferred-currency">
-              Preferred Currency
-            </FieldLabel>
+              {copyText("Preferred Currency")} </FieldLabel>
             <Select items={CURRENCIES} defaultValue="usd">
               <SelectTrigger id="preferred-currency" className="w-full">
                 <SelectValue />
@@ -73,7 +75,7 @@ export function PayoutThreshold() {
                 <SelectGroup>
                   {CURRENCIES.map((item) => (
                     <SelectItem key={item.value} value={item.value}>
-                      {item.label}
+                      {copyText(item.label)}
                     </SelectItem>
                   ))}
                 </SelectGroup>
@@ -83,8 +85,7 @@ export function PayoutThreshold() {
           <Field>
             <div className="flex items-baseline justify-between">
               <FieldLabel htmlFor="min-payout">
-                Minimum Payout Amount
-              </FieldLabel>
+                {copyText("Minimum Payout Amount")} </FieldLabel>
               <span className="text-2xl font-semibold tabular-nums">
                 ${amount[0].toFixed(2)}
               </span>
@@ -105,17 +106,17 @@ export function PayoutThreshold() {
             </div>
           </Field>
           <Field>
-            <FieldLabel htmlFor="payout-notes">Notes</FieldLabel>
+            <FieldLabel htmlFor="payout-notes">{copyText("Notes")}</FieldLabel>
             <Textarea
               id="payout-notes"
-              placeholder="Add any notes for this payout configuration..."
+              placeholder={copyText("Add any notes for this payout configuration...")}
               className="min-h-[100px]"
             />
           </Field>
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">Save Threshold</Button>
+        <Button className="w-full">{copyText("Save Threshold")}</Button>
       </CardFooter>
     </Card>
   )

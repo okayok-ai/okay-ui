@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { useEffect, useRef, useState } from "react"
 import { cn } from "cn"
@@ -59,6 +61,8 @@ const LiveWaveform = ({
   onStreamReady?: (stream: MediaStream) => void
   onStreamEnd?: () => void
 }) => {
+  const copyText = useCopy()
+
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const historyRef = useRef<number[]>([])
@@ -468,10 +472,10 @@ const LiveWaveform = ({
       style={{ height: heightStyle }}
       aria-label={
         active
-          ? "Live audio waveform"
+          ? copyText("Live audio waveform")
           : processing
-            ? "Processing audio"
-            : "Audio waveform idle"
+            ? copyText("Processing audio")
+            : copyText("Audio waveform idle")
       }
       role="img"
       {...props}
@@ -489,6 +493,8 @@ const LiveWaveform = ({
 }
 
 export function LiveWaveformCard() {
+  const copyText = useCopy()
+
   const [active, setActive] = useState(false)
   const [processing, setProcessing] = useState(true)
   const [mode, setMode] = useState<"static" | "scrolling">("static")
@@ -510,10 +516,9 @@ export function LiveWaveformCard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Live Audio Waveform</CardTitle>
+        <CardTitle>{copyText("Live Audio Waveform")}</CardTitle>
         <CardDescription>
-          Real-time microphone input visualization with audio reactivity
-        </CardDescription>
+          {copyText("Real-time microphone input visualization with audio reactivity")} </CardDescription>
       </CardHeader>
       <CardContent>
         <LiveWaveform
@@ -534,21 +539,19 @@ export function LiveWaveformCard() {
           variant={active ? "default" : "outline"}
           onClick={handleToggleActive}
         >
-          {active ? "Stop" : "Start"} Listening
-        </Button>
+          {active ? copyText("Stop") : copyText("Start")} {copyText("Listening")} </Button>
         <Button
           size="sm"
           variant={processing ? "default" : "outline"}
           onClick={handleToggleProcessing}
         >
-          {processing ? "Stop" : "Start"} Processing
-        </Button>
+          {processing ? copyText("Stop") : copyText("Start")} {copyText("Processing")} </Button>
         <Button
           size="sm"
           variant="outline"
           onClick={() => setMode(mode === "static" ? "scrolling" : "static")}
         >
-          {mode === "static" ? "Static" : "Scrolling"}
+          {mode === "static" ? copyText("Static") : copyText("Scrolling")}
         </Button>
       </CardFooter>
     </Card>

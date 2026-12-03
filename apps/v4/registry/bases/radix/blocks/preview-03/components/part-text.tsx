@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { type TextUIPart } from "ai"
 
@@ -22,15 +26,17 @@ export function PartText({
   React.ComponentProps<typeof Bubble>,
   "children" | "part" | "variant"
 >) {
+  const copyText = useCopy()
+
   if (part.type !== "text") {
     return null
   }
 
   const content =
     role === "user" || variant === "bubble" ? (
-      part.text
+      copyText(part.text)
     ) : (
-      <Markdown animated>{part.text}</Markdown>
+      <Markdown animated>{copyText(part.text)}</Markdown>
     )
   const bubbleVariant =
     variant === "bubble"

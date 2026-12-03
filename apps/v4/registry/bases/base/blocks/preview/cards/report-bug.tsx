@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/base/ui/button"
 import {
   Card,
@@ -22,30 +24,32 @@ import {
 import { Textarea } from "@/registry/bases/base/ui/textarea"
 
 export function ReportBug() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Report Bug</CardTitle>
-        <CardDescription>Help us fix issues faster.</CardDescription>
+        <CardTitle>{copyText("Report Bug")}</CardTitle>
+        <CardDescription>{copyText("Help us fix issues faster.")}</CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="bug-title">Title</FieldLabel>
+            <FieldLabel htmlFor="bug-title">{copyText("Title")}</FieldLabel>
             <Input
               id="bug-title"
-              placeholder="Brief description of the issue"
+              placeholder={copyText("Brief description of the issue")}
             />
           </Field>
           <div className="grid grid-cols-2 gap-3">
             <Field>
-              <FieldLabel htmlFor="bug-severity">Severity</FieldLabel>
+              <FieldLabel htmlFor="bug-severity">{copyText("Severity")}</FieldLabel>
               <Select
                 items={[
-                  { label: "Critical", value: "critical" },
-                  { label: "High", value: "high" },
-                  { label: "Medium", value: "medium" },
-                  { label: "Low", value: "low" },
+                  { label: copyText("Critical"), value: "critical" },
+                  { label: copyText("High"), value: "high" },
+                  { label: copyText("Medium"), value: "medium" },
+                  { label: copyText("Low"), value: "low" },
                 ]}
                 defaultValue="medium"
               >
@@ -54,22 +58,22 @@ export function ReportBug() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem value="critical">Critical</SelectItem>
-                    <SelectItem value="high">High</SelectItem>
-                    <SelectItem value="medium">Medium</SelectItem>
-                    <SelectItem value="low">Low</SelectItem>
+                    <SelectItem value="critical">{copyText("Critical")}</SelectItem>
+                    <SelectItem value="high">{copyText("High")}</SelectItem>
+                    <SelectItem value="medium">{copyText("Medium")}</SelectItem>
+                    <SelectItem value="low">{copyText("Low")}</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>
             </Field>
             <Field>
-              <FieldLabel htmlFor="bug-component">Component</FieldLabel>
+              <FieldLabel htmlFor="bug-component">{copyText("Component")}</FieldLabel>
               <Select
                 items={[
-                  { label: "Dashboard", value: "dashboard" },
-                  { label: "Auth", value: "auth" },
+                  { label: copyText("Dashboard"), value: "dashboard" },
+                  { label: copyText("Auth"), value: "auth" },
                   { label: "API", value: "api" },
-                  { label: "Billing", value: "billing" },
+                  { label: copyText("Billing"), value: "billing" },
                 ]}
                 defaultValue="dashboard"
               >
@@ -78,20 +82,20 @@ export function ReportBug() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem value="dashboard">Dashboard</SelectItem>
-                    <SelectItem value="auth">Auth</SelectItem>
+                    <SelectItem value="dashboard">{copyText("Dashboard")}</SelectItem>
+                    <SelectItem value="auth">{copyText("Auth")}</SelectItem>
                     <SelectItem value="api">API</SelectItem>
-                    <SelectItem value="billing">Billing</SelectItem>
+                    <SelectItem value="billing">{copyText("Billing")}</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>
             </Field>
           </div>
           <Field>
-            <FieldLabel htmlFor="bug-steps">Steps to reproduce</FieldLabel>
+            <FieldLabel htmlFor="bug-steps">{copyText("Steps to reproduce")}</FieldLabel>
             <Textarea
               id="bug-steps"
-              placeholder="1. Go to&#10;2. Click on&#10;3. Observe..."
+              placeholder={copyText("1. Go to 2. Click on 3. Observe...")}
               className="min-h-24 resize-none"
             />
           </Field>
@@ -103,9 +107,8 @@ export function ReportBug() {
           className="justify-end style-sera:justify-center"
         >
           <Button variant="outline" className="style-sera:flex-1">
-            Attach File
-          </Button>
-          <Button className="style-sera:flex-1">Submit Bug</Button>
+            {copyText("Attach File")} </Button>
+          <Button className="style-sera:flex-1">{copyText("Submit Bug")}</Button>
         </Field>
       </CardFooter>
     </Card>

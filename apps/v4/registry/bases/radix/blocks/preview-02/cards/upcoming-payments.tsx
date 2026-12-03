@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import { Badge } from "@/registry/bases/radix/ui/badge"
@@ -21,15 +23,16 @@ import {
 } from "@/registry/bases/radix/ui/item"
 
 export function UpcomingPayments() {
+  const copyText = useCopy()
+
   const [date, setDate] = React.useState<Date | undefined>(new Date())
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Upcoming Payments</CardTitle>
+        <CardTitle>{copyText("Upcoming Payments")}</CardTitle>
         <CardDescription>
-          Select a date to view scheduled payments.
-        </CardDescription>
+          {copyText("Select a date to view scheduled payments.")} </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <Item variant="outline" className="justify-center">
@@ -43,21 +46,21 @@ export function UpcomingPayments() {
         <ItemGroup className="w-full">
           <Item variant="muted">
             <ItemContent>
-              <ItemTitle>Netflix Subscription</ItemTitle>
+              <ItemTitle>{copyText("Netflix Subscription")}</ItemTitle>
               <ItemDescription>Apr 15, 2024</ItemDescription>
             </ItemContent>
             <Badge variant="secondary">$19.99</Badge>
           </Item>
           <Item variant="muted">
             <ItemContent>
-              <ItemTitle>Rent Payment</ItemTitle>
+              <ItemTitle>{copyText("Rent Payment")}</ItemTitle>
               <ItemDescription>Apr 1, 2024</ItemDescription>
             </ItemContent>
             <Badge variant="secondary">$2,400.00</Badge>
           </Item>
           <Item variant="muted">
             <ItemContent>
-              <ItemTitle>Auto Insurance</ItemTitle>
+              <ItemTitle>{copyText("Auto Insurance")}</ItemTitle>
               <ItemDescription>Apr 22, 2024</ItemDescription>
             </ItemContent>
             <Badge variant="secondary">$186.00</Badge>

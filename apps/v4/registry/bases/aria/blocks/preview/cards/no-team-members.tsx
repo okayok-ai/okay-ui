@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   Avatar,
   AvatarFallback,
@@ -18,6 +20,8 @@ import {
 } from "@/registry/bases/aria/ui/empty"
 
 export function NoTeamMembers() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardContent>
@@ -48,13 +52,12 @@ export function NoTeamMembers() {
                 </Avatar>
               </AvatarGroup>
             </EmptyMedia>
-            <EmptyTitle>No Team Members</EmptyTitle>
+            <EmptyTitle>{copyText("No Team Members")}</EmptyTitle>
             <EmptyDescription>
-              Invite your team to collaborate on this project.
-            </EmptyDescription>
+              {copyText("Invite your team to collaborate on this project.")} </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button size="sm">Invite Members</Button>
+            <Button size="sm">{copyText("Invite Members")}</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

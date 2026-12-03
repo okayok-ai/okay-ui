@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -214,6 +216,8 @@ function QuestionnaireCard() {
 }
 
 function QuestionnaireDialog() {
+  const copyText = useCopy()
+
   return (
     <Example
       title="Dialog"
@@ -239,7 +243,9 @@ function QuestionnaireDialog() {
                 className="font-semibold tracking-widest text-foreground uppercase"
                 render={(props, state) => (
                   <span {...props}>
-                    Question {state.current} of {state.total}
+                    {copyText("Question {current} of {total}")
+                      .replace("{current}", String(state.current))
+                      .replace("{total}", String(state.total))}
                   </span>
                 )}
               />

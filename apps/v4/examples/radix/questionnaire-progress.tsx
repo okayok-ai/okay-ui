@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -27,6 +29,8 @@ const items = [
 ] as const
 
 export function QuestionnaireProgressExample() {
+  const copyText = useCopy()
+
   const { t } = useTranslations()
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -62,7 +66,9 @@ export function QuestionnaireProgressExample() {
               ))}
             </div>
             <span>
-              Checkpoint {state.current} of {state.total}
+              {copyText("Checkpoint {current} of {total}")
+                .replace("{current}", String(state.current))
+                .replace("{total}", String(state.total))}
             </span>
           </div>
         )}

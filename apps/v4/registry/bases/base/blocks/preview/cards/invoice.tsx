@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Badge } from "@/registry/bases/base/ui/badge"
 import { Button } from "@/registry/bases/base/ui/button"
 import {
@@ -43,29 +45,31 @@ function formatCurrency(value: number) {
 }
 
 export function Invoice() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Invoice #INV-2847</CardTitle>
-        <CardDescription>Due March 30, 2026</CardDescription>
+        <CardTitle>{copyText("Invoice #INV-2847")}</CardTitle>
+        <CardDescription>{copyText("Due March 30, 2026")}</CardDescription>
         <CardAction>
-          <Badge variant="secondary">Pending</Badge>
+          <Badge variant="secondary">{copyText("Pending")}</Badge>
         </CardAction>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Item</TableHead>
-              <TableHead className="text-right">Qty</TableHead>
-              <TableHead className="text-right">Rate</TableHead>
-              <TableHead className="text-right">Amount</TableHead>
+              <TableHead>{copyText("Item")}</TableHead>
+              <TableHead className="text-right">{copyText("Qty")}</TableHead>
+              <TableHead className="text-right">{copyText("Rate")}</TableHead>
+              <TableHead className="text-right">{copyText("Amount")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {INVOICE_ITEMS.map((row) => (
               <TableRow key={row.item}>
-                <TableCell>{row.item}</TableCell>
+                <TableCell>{copyText(row.item)}</TableCell>
                 <TableCell className="text-right tabular-nums">
                   {row.qty}
                 </TableCell>
@@ -79,22 +83,19 @@ export function Invoice() {
             ))}
             <TableRow>
               <TableCell colSpan={3} className="text-right">
-                Subtotal
-              </TableCell>
+                {copyText("Subtotal")} </TableCell>
               <TableCell className="text-right tabular-nums">
                 {formatCurrency(subtotal)}
               </TableCell>
             </TableRow>
             <TableRow>
               <TableCell colSpan={3} className="text-right">
-                Tax
-              </TableCell>
+                {copyText("Tax")} </TableCell>
               <TableCell className="text-right tabular-nums">$0.00</TableCell>
             </TableRow>
             <TableRow>
               <TableCell colSpan={3} className="text-right">
-                Total Due
-              </TableCell>
+                {copyText("Total Due")} </TableCell>
               <TableCell className="text-right tabular-nums">
                 {formatCurrency(totalDue)}
               </TableCell>
@@ -104,11 +105,9 @@ export function Invoice() {
       </CardContent>
       <CardFooter>
         <Button variant="outline" size="sm">
-          Download PDF
-        </Button>
+          {copyText("Download PDF")} </Button>
         <Button size="sm" className="ml-auto">
-          Pay Now
-        </Button>
+          {copyText("Pay Now")} </Button>
       </CardFooter>
     </Card>
   )

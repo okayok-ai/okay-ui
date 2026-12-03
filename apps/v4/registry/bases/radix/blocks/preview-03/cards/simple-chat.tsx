@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 
@@ -64,6 +66,8 @@ const initialMessages = chat.get(0)
 const transport = chat.transport()
 
 export function SimpleChat() {
+  const copyText = useCopy()
+
   const { status, messages, sendMessage, setMessages } = useChat({
     messages: initialMessages,
     transport,
@@ -82,14 +86,14 @@ export function SimpleChat() {
 
   return (
     <Example
-      title="Simple Chat"
+      title={copyText("Simple Chat")}
       className="bg-transparent p-0"
       containerClassName="flex-1"
     >
       <Card className="max-h-140 min-h-0 flex-1">
         <CardHeader>
-          <CardTitle>What can I help you with today?</CardTitle>
-          <CardDescription>A simple chat example.</CardDescription>
+          <CardTitle>{copyText("What can I help you with today?")}</CardTitle>
+          <CardDescription>{copyText("A simple chat example.")}</CardDescription>
           <CardAction>
             <Button
               variant="outline"
@@ -141,7 +145,7 @@ export function SimpleChat() {
                         <MarkerIcon>
                           <Spinner />
                         </MarkerIcon>
-                        <MarkerContent>Thinking...</MarkerContent>
+                        <MarkerContent>{copyText("Thinking...")}</MarkerContent>
                       </Marker>
                     </MessageScrollerItem>
                   ) : null}
@@ -156,7 +160,7 @@ export function SimpleChat() {
             onSubmit={onSubmit}
             status={status}
             defaultValue={
-              isBusy ? "" : nextMessage ? getMessageText(nextMessage) : ""
+              isBusy ? "" : nextMessage ? copyText(getMessageText(nextMessage)) : ""
             }
           />
         </CardFooter>

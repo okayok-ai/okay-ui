@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/base/ui/button"
 import { Card, CardContent, CardFooter } from "@/registry/bases/base/ui/card"
 import { Field, FieldGroup, FieldLabel } from "@/registry/bases/base/ui/field"
@@ -10,47 +12,42 @@ import {
 import { Textarea } from "@/registry/bases/base/ui/textarea"
 
 export function FeedbackForm() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardContent>
         <form id="feedback-form">
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="topic">Topic</FieldLabel>
+              <FieldLabel htmlFor="topic">{copyText("Topic")}</FieldLabel>
               <NativeSelect id="topic">
-                <NativeSelectOption value="">Select a topic</NativeSelectOption>
+                <NativeSelectOption value="">{copyText("Select a topic")}</NativeSelectOption>
                 <NativeSelectOption value="ai">AI</NativeSelectOption>
                 <NativeSelectOption value="accounts-and-access-controls">
-                  Accounts and Access Controls
-                </NativeSelectOption>
-                <NativeSelectOption value="billing">Billing</NativeSelectOption>
+                  {copyText("Accounts and Access Controls")} </NativeSelectOption>
+                <NativeSelectOption value="billing">{copyText("Billing")}</NativeSelectOption>
                 <NativeSelectOption value="cdn">
-                  CDN (Firewall, Caching)
-                </NativeSelectOption>
+                  {copyText("CDN (Firewall, Caching)")} </NativeSelectOption>
                 <NativeSelectOption value="ci-cd">
-                  CI/CD (Builds, Deployments, Environment Variables)
-                </NativeSelectOption>
+                  {copyText("CI/CD (Builds, Deployments, Environment Variables)")} </NativeSelectOption>
                 <NativeSelectOption value="dashboard-interface">
-                  Dashboard Interface (Navigation, UI Issues)
-                </NativeSelectOption>
-                <NativeSelectOption value="domains">Domains</NativeSelectOption>
+                  {copyText("Dashboard Interface (Navigation, UI Issues)")} </NativeSelectOption>
+                <NativeSelectOption value="domains">{copyText("Domains")}</NativeSelectOption>
                 <NativeSelectOption value="frameworks">
-                  Frameworks
-                </NativeSelectOption>
+                  {copyText("Frameworks")} </NativeSelectOption>
                 <NativeSelectOption value="marketplace-and-integrations">
-                  Marketplace and Integrations
-                </NativeSelectOption>
+                  {copyText("Marketplace and Integrations")} </NativeSelectOption>
                 <NativeSelectOption value="observability">
-                  Observability (Observability, Logs, Monitoring)
-                </NativeSelectOption>
-                <NativeSelectOption value="storage">Storage</NativeSelectOption>
+                  {copyText("Observability (Observability, Logs, Monitoring)")} </NativeSelectOption>
+                <NativeSelectOption value="storage">{copyText("Storage")}</NativeSelectOption>
               </NativeSelect>
             </Field>
             <Field>
-              <FieldLabel htmlFor="feedback">Feedback</FieldLabel>
+              <FieldLabel htmlFor="feedback">{copyText("Feedback")}</FieldLabel>
               <Textarea
                 id="feedback"
-                placeholder="Your feedback helps us improve..."
+                placeholder={copyText("Your feedback helps us improve...")}
               />
             </Field>
           </FieldGroup>
@@ -62,8 +59,7 @@ export function FeedbackForm() {
           form="feedback-form"
           className="style-sera:w-full"
         >
-          Submit
-        </Button>
+          {copyText("Submit")} </Button>
       </CardFooter>
     </Card>
   )

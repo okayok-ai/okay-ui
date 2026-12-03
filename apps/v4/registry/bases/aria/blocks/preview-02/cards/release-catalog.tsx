@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Badge } from "@/registry/bases/aria/ui/badge"
 import { Card, CardContent, CardHeader } from "@/registry/bases/aria/ui/card"
 import {
@@ -57,6 +59,8 @@ const HOLDINGS = [
 ]
 
 export function ReleaseCatalog() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
@@ -71,16 +75,16 @@ export function ReleaseCatalog() {
                 remixicon="RiSearchLine"
               />
             </InputGroupAddon>
-            <InputGroupInput placeholder="Search holdings or tickers..." />
+            <InputGroupInput placeholder={copyText("Search holdings or tickers...")} />
           </InputGroup>
           <ToggleGroup
             defaultSelectedKeys={["etfs"]}
             variant="outline"
             spacing={1}
           >
-            <ToggleGroupItem id="stocks">Stocks</ToggleGroupItem>
-            <ToggleGroupItem id="etfs">ETFs</ToggleGroupItem>
-            <ToggleGroupItem id="reits">REITs</ToggleGroupItem>
+            <ToggleGroupItem id="stocks">{copyText("Stocks")}</ToggleGroupItem>
+            <ToggleGroupItem id="etfs">{copyText("ETFs")}</ToggleGroupItem>
+            <ToggleGroupItem id="reits">{copyText("REITs")}</ToggleGroupItem>
           </ToggleGroup>
         </div>
       </CardHeader>
@@ -96,15 +100,14 @@ export function ReleaseCatalog() {
               <ItemContent>
                 <ItemTitle>{holding.name}</ItemTitle>
                 <ItemDescription className="text-xs tracking-wider uppercase">
-                  {holding.shares} Shares · {holding.added}
+                  {holding.shares} {copyText("Shares ·")} {holding.added}
                 </ItemDescription>
               </ItemContent>
               <div className="flex shrink-0 items-center gap-6">
                 <Badge variant="outline">{holding.type}</Badge>
                 <div className="flex flex-col items-end gap-0.5">
                   <span className="text-xs tracking-wider text-muted-foreground uppercase">
-                    Value
-                  </span>
+                    {copyText("Value")} </span>
                   <span className="font-medium tabular-nums">
                     {holding.value}
                   </span>

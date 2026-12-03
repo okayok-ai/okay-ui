@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import { Button } from "@/registry/bases/radix/ui/button"
@@ -27,15 +29,16 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function RecentTransactions() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Recent Transactions</CardTitle>
-        <CardDescription>Your latest account activity.</CardDescription>
+        <CardTitle>{copyText("Recent Transactions")}</CardTitle>
+        <CardDescription>{copyText("Your latest account activity.")}</CardDescription>
         <CardAction>
           <Button variant="outline" size="sm">
-            View All
-          </Button>
+            {copyText("View All")} </Button>
         </CardAction>
       </CardHeader>
       <CardContent>
@@ -58,13 +61,11 @@ export function RecentTransactions() {
                 <div className="flex flex-col">
                   <span className="font-medium">Blue Bottle Coffee</span>
                   <span className="text-sm text-muted-foreground">
-                    Food & Drink
-                  </span>
+                    {copyText("Food & Drink")} </span>
                 </div>
               </TableCell>
               <TableCell className="text-sm text-muted-foreground">
-                Today, 10:24 AM
-              </TableCell>
+                {copyText("Today, 10:24 AM")} </TableCell>
               <TableCell className="text-right">
                 <span className="text-sm font-semibold tabular-nums">
                   -$6.50
@@ -84,11 +85,11 @@ export function RecentTransactions() {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem>View details</DropdownMenuItem>
-                    <DropdownMenuItem>Add note</DropdownMenuItem>
-                    <DropdownMenuItem>Categorize</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("View details")}</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Add note")}</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Categorize")}</DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>Dispute</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Dispute")}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </TableCell>
@@ -110,13 +111,11 @@ export function RecentTransactions() {
                 <div className="flex flex-col">
                   <span className="font-medium">Whole Foods Market</span>
                   <span className="text-sm text-muted-foreground">
-                    Groceries
-                  </span>
+                    {copyText("Groceries")} </span>
                 </div>
               </TableCell>
               <TableCell className="text-sm text-muted-foreground">
-                Yesterday
-              </TableCell>
+                {copyText("Yesterday")} </TableCell>
               <TableCell className="text-right">
                 <span className="text-sm font-semibold tabular-nums">
                   -$142.30
@@ -136,11 +135,11 @@ export function RecentTransactions() {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem>View details</DropdownMenuItem>
-                    <DropdownMenuItem>Add note</DropdownMenuItem>
-                    <DropdownMenuItem>Categorize</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("View details")}</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Add note")}</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Categorize")}</DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>Dispute</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Dispute")}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </TableCell>
@@ -160,8 +159,8 @@ export function RecentTransactions() {
               </TableCell>
               <TableCell>
                 <div className="flex flex-col">
-                  <span className="font-medium">Stripe Payout</span>
-                  <span className="text-sm text-muted-foreground">Income</span>
+                  <span className="font-medium">{copyText("Stripe Payout")}</span>
+                  <span className="text-sm text-muted-foreground">{copyText("Income")}</span>
                 </div>
               </TableCell>
               <TableCell className="text-sm text-muted-foreground">
@@ -186,11 +185,11 @@ export function RecentTransactions() {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem>View details</DropdownMenuItem>
-                    <DropdownMenuItem>Add note</DropdownMenuItem>
-                    <DropdownMenuItem>Categorize</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("View details")}</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Add note")}</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Categorize")}</DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>Dispute</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Dispute")}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </TableCell>
@@ -212,8 +211,7 @@ export function RecentTransactions() {
                 <div className="flex flex-col">
                   <span className="font-medium">Uber Technologies</span>
                   <span className="text-sm text-muted-foreground">
-                    Transport
-                  </span>
+                    {copyText("Transport")} </span>
                 </div>
               </TableCell>
               <TableCell className="text-sm text-muted-foreground">
@@ -238,11 +236,11 @@ export function RecentTransactions() {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem>View details</DropdownMenuItem>
-                    <DropdownMenuItem>Add note</DropdownMenuItem>
-                    <DropdownMenuItem>Categorize</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("View details")}</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Add note")}</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Categorize")}</DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>Dispute</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Dispute")}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </TableCell>
@@ -262,10 +260,9 @@ export function RecentTransactions() {
               </TableCell>
               <TableCell>
                 <div className="flex flex-col">
-                  <span className="font-medium">Netflix Subscription</span>
+                  <span className="font-medium">{copyText("Netflix Subscription")}</span>
                   <span className="text-sm text-muted-foreground">
-                    Entertainment
-                  </span>
+                    {copyText("Entertainment")} </span>
                 </div>
               </TableCell>
               <TableCell className="text-sm text-muted-foreground">
@@ -290,11 +287,11 @@ export function RecentTransactions() {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem>View details</DropdownMenuItem>
-                    <DropdownMenuItem>Add note</DropdownMenuItem>
-                    <DropdownMenuItem>Categorize</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("View details")}</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Add note")}</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Categorize")}</DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>Dispute</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Dispute")}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </TableCell>

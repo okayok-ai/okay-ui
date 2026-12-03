@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { type ReasoningUIPart } from "ai"
 import { cn } from "cn"
@@ -19,6 +21,8 @@ export function getReasoningLevelLabel(index: number) {
 }
 
 function PartReasoningTrigger({ label }: { label?: string }) {
+  const copyText = useCopy()
+
   return (
     <div>
       <IconPlaceholder
@@ -34,7 +38,7 @@ function PartReasoningTrigger({ label }: { label?: string }) {
         data-slot="reasoning-trigger-label"
         className="cn-reasoning-trigger-label min-w-0 flex-1"
       >
-        {label}
+        {copyText(label)}
       </span>
     </div>
   )
@@ -48,6 +52,8 @@ export function PartReasoning({
   React.ComponentProps<"div">,
   "part"
 >) {
+  const copyText = useCopy()
+
   if (part.type !== "reasoning") {
     return null
   }
@@ -60,7 +66,7 @@ export function PartReasoning({
       className={cn("w-full max-w-full min-w-0", className)}
     >
       <div className="w-full shimmer">
-        <span className="whitespace-pre-wrap">{part.text}</span>
+        <span className="whitespace-pre-wrap">{copyText(part.text)}</span>
       </div>
     </div>
   )

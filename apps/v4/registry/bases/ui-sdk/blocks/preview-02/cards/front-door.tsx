@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Badge } from "@/registry/bases/ui-sdk/ui/badge"
 import {
   Card,
@@ -10,15 +14,16 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function FrontDoor() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Front Door</CardTitle>
-        <CardDescription>Smart Lock Pro</CardDescription>
+        <CardTitle>{copyText("Front Door")}</CardTitle>
+        <CardDescription>{copyText("Smart Lock Pro")}</CardDescription>
         <CardAction>
           <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-            Locked
-            <IconPlaceholder
+            {copyText("Locked")} <IconPlaceholder
               lucide="LockIcon"
               tabler="IconLock"
               hugeicons="SquareLock02Icon"
@@ -32,8 +37,7 @@ export function FrontDoor() {
       <CardContent>
         <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-muted bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,var(--border)_10px,var(--border)_11px)]">
           <Badge variant="destructive" className="absolute top-2 right-2">
-            Live
-          </Badge>
+            {copyText("Live")} </Badge>
         </div>
       </CardContent>
     </Card>

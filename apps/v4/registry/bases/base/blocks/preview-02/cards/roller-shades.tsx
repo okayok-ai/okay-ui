@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import {
@@ -17,6 +19,8 @@ import {
 } from "@/registry/bases/base/ui/toggle-group"
 
 export function RollerShades() {
+  const copyText = useCopy()
+
   const [position, setPosition] = React.useState([50])
 
   const preset =
@@ -25,8 +29,8 @@ export function RollerShades() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Living Room</CardTitle>
-        <CardDescription>Roller Shades</CardDescription>
+        <CardTitle>{copyText("Living Room")}</CardTitle>
+        <CardDescription>{copyText("Roller Shades")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <div className="flex h-32 flex-col overflow-hidden rounded-lg border bg-muted">
@@ -37,8 +41,7 @@ export function RollerShades() {
         </div>
         <div className="flex items-center gap-3">
           <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Open
-          </span>
+            {copyText("Open")} </span>
           <Slider
             value={position}
             onValueChange={(value) =>
@@ -48,8 +51,7 @@ export function RollerShades() {
             className="flex-1"
           />
           <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            Close
-          </span>
+            {copyText("Close")} </span>
         </div>
       </CardContent>
       <CardFooter>
@@ -66,14 +68,11 @@ export function RollerShades() {
           className="w-full"
         >
           <ToggleGroupItem value="open" className="flex-1">
-            Open
-          </ToggleGroupItem>
+            {copyText("Open")} </ToggleGroupItem>
           <ToggleGroupItem value="half" className="flex-1">
-            Half
-          </ToggleGroupItem>
+            {copyText("Half")} </ToggleGroupItem>
           <ToggleGroupItem value="closed" className="flex-1">
-            Closed
-          </ToggleGroupItem>
+            {copyText("Closed")} </ToggleGroupItem>
         </ToggleGroup>
       </CardFooter>
     </Card>

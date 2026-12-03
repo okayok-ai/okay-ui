@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/radix/ui/button"
 import {
   Card,
@@ -10,6 +14,8 @@ import { Label } from "@/registry/bases/radix/ui/label"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function CoverArt() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardContent className="flex flex-col gap-3">
@@ -17,8 +23,7 @@ export function CoverArt() {
           htmlFor="cover-art"
           className="text-center text-xs font-normal tracking-wider text-muted-foreground uppercase"
         >
-          Cover Art
-        </Label>
+          {copyText("Cover Art")} </Label>
         <Item className="aspect-square" variant="outline">
           <label
             htmlFor="cover-art"
@@ -44,14 +49,11 @@ export function CoverArt() {
       <CardFooter className="flex-col gap-2">
         <Button variant="secondary" className="w-full" asChild>
           <label htmlFor="cover-art" className="cursor-pointer">
-            Upload Artwork
-          </label>
+            {copyText("Upload Artwork")} </label>
         </Button>
         <CardDescription className="text-center text-xs">
-          Minimum 3000 × 3000px
-          <br />
-          JPEG or PNG only
-        </CardDescription>
+          {copyText("Minimum 3000 × 3000px")} <br />
+          {copyText("JPEG or PNG only")} </CardDescription>
       </CardFooter>
     </Card>
   )

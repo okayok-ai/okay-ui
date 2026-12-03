@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/aria/ui/button"
 import { Card, CardContent } from "@/registry/bases/aria/ui/card"
 import {
@@ -11,19 +13,19 @@ import {
 } from "@/registry/bases/aria/ui/empty"
 
 export function AnomalyAlert() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardContent>
         <Empty className="h-48">
           <EmptyHeader>
-            <EmptyTitle>Get alerted for anomalies</EmptyTitle>
+            <EmptyTitle>{copyText("Get alerted for anomalies")}</EmptyTitle>
             <EmptyDescription>
-              Automatically monitor your projects for anomalies and get
-              notified.
-            </EmptyDescription>
+              {copyText("Automatically monitor your projects for anomalies and get notified.")} </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button>Upgrade to Observability Plus</Button>
+            <Button>{copyText("Upgrade to Observability Plus")}</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   Alert,
   AlertDescription,
@@ -22,16 +24,18 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function BookAppointment() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Book Appointment</CardTitle>
-        <CardDescription>Dr. Sarah Chen · Cardiology</CardDescription>
+        <CardTitle>{copyText("Book Appointment")}</CardTitle>
+        <CardDescription>{copyText("Dr. Sarah Chen · Cardiology")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <FieldGroup>
           <Field>
-            <FieldLabel>Available on March 18, 2026</FieldLabel>
+            <FieldLabel>{copyText("Available on March 18, 2026")}</FieldLabel>
             <ToggleGroup type="multiple" spacing={2} defaultValue={["slot-0"]}>
               {["9:00 AM", "10:30 AM", "11:00 AM", "1:30 PM"].map(
                 (time, index) => (
@@ -44,12 +48,12 @@ export function BookAppointment() {
           </Field>
         </FieldGroup>
         <Alert>
-          <AlertTitle>New patient?</AlertTitle>
-          <AlertDescription>Please arrive 15 minutes early.</AlertDescription>
+          <AlertTitle>{copyText("New patient?")}</AlertTitle>
+          <AlertDescription>{copyText("Please arrive 15 minutes early.")}</AlertDescription>
         </Alert>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">Book Appointment</Button>
+        <Button className="w-full">{copyText("Book Appointment")}</Button>
       </CardFooter>
     </Card>
   )

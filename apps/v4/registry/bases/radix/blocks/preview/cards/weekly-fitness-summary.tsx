@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import { Button } from "@/registry/bases/radix/ui/button"
@@ -23,11 +25,13 @@ const FITNESS_WEEKLY_LOAD = [
 ]
 
 export function WeeklyFitnessSummary() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Weekly Fitness Summary</CardTitle>
-        <CardDescription>Calories and workout load by day</CardDescription>
+        <CardTitle>{copyText("Weekly Fitness Summary")}</CardTitle>
+        <CardDescription>{copyText("Calories and workout load by day")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <div className="grid grid-cols-7 gap-1.5">
@@ -52,7 +56,7 @@ export function WeeklyFitnessSummary() {
         </div>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">View details</Button>
+        <Button className="w-full">{copyText("View details")}</Button>
       </CardFooter>
     </Card>
   )

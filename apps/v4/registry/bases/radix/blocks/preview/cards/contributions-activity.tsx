@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/radix/ui/button"
 import {
   Card,
@@ -21,33 +23,29 @@ import {
 } from "@/registry/bases/radix/ui/field"
 
 export function ContributionsActivity() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Contributions & Activity</CardTitle>
+        <CardTitle>{copyText("Contributions & Activity")}</CardTitle>
         <CardDescription>
-          Manage your contributions and activity visibility.
-        </CardDescription>
+          {copyText("Manage your contributions and activity visibility.")} </CardDescription>
       </CardHeader>
       <CardContent>
         <form id="contributions-activity">
           <FieldGroup>
             <FieldSet>
               <FieldLegend className="sr-only">
-                Contributions & activity
-              </FieldLegend>
+                {copyText("Contributions & activity")} </FieldLegend>
               <FieldGroup>
                 <Field orientation="horizontal">
                   <Checkbox id="activity-private-profile" />
                   <FieldContent>
                     <FieldLabel htmlFor="activity-private-profile">
-                      Make profile private and hide activity
-                    </FieldLabel>
+                      {copyText("Make profile private and hide activity")} </FieldLabel>
                     <FieldDescription>
-                      Enabling this will hide your contributions and activity
-                      from your GitHub profile and from social features like
-                      followers, stars, feeds, leaderboards and releases.
-                    </FieldDescription>
+                      {copyText("Enabling this will hide your contributions and activity from your GitHub profile and from social features like followers, stars, feeds, leaderboards and releases.")} </FieldDescription>
                   </FieldContent>
                 </Field>
               </FieldGroup>
@@ -57,8 +55,7 @@ export function ContributionsActivity() {
       </CardContent>
       <CardFooter>
         <Button form="contributions-activity" className="style-sera:w-full">
-          Save Changes
-        </Button>
+          {copyText("Save Changes")} </Button>
       </CardFooter>
     </Card>
   )

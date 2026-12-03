@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import { Card, CardContent } from "@/registry/bases/ui-sdk/ui/card"
 import {
@@ -11,6 +15,8 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function EmptyDistributeTrack() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardContent>
@@ -25,14 +31,12 @@ export function EmptyDistributeTrack() {
             />
           </EmptyMedia>
           <EmptyHeader>
-            <EmptyTitle>Distribute Track</EmptyTitle>
+            <EmptyTitle>{copyText("Distribute Track")}</EmptyTitle>
             <EmptyDescription>
-              Upload your first master to start reaching listeners on Spotify,
-              Apple Music, and more.
-            </EmptyDescription>
+              {copyText("Upload your first master to start reaching listeners on Spotify, Apple Music, and more.")} </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button>Create Release</Button>
+            <Button>{copyText("Create Release")}</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

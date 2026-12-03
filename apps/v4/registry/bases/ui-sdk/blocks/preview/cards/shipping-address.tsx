@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   Card,
@@ -22,34 +24,36 @@ import {
 } from "@/registry/bases/ui-sdk/ui/select"
 
 export function ShippingAddress() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Shipping Address</CardTitle>
-        <CardDescription>Where should we deliver?</CardDescription>
+        <CardTitle>{copyText("Shipping Address")}</CardTitle>
+        <CardDescription>{copyText("Where should we deliver?")}</CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="shipping-street">Street address</FieldLabel>
-            <Input id="shipping-street" placeholder="123 Main Street" />
+            <FieldLabel htmlFor="shipping-street">{copyText("Street address")}</FieldLabel>
+            <Input id="shipping-street" placeholder={copyText("123 Main Street")} />
           </Field>
           <Field>
-            <FieldLabel htmlFor="shipping-apt">Apt / Suite</FieldLabel>
-            <Input id="shipping-apt" placeholder="Apt 4B" />
+            <FieldLabel htmlFor="shipping-apt">{copyText("Apt / Suite")}</FieldLabel>
+            <Input id="shipping-apt" placeholder={copyText("Apt 4B")} />
           </Field>
           <FieldGroup className="grid grid-cols-2">
             <Field>
-              <FieldLabel htmlFor="shipping-city">City</FieldLabel>
-              <Input id="shipping-city" placeholder="San Francisco" />
+              <FieldLabel htmlFor="shipping-city">{copyText("City")}</FieldLabel>
+              <Input id="shipping-city" placeholder={copyText("San Francisco")} />
             </Field>
             <Field>
-              <FieldLabel htmlFor="shipping-state">State</FieldLabel>
+              <FieldLabel htmlFor="shipping-state">{copyText("State")}</FieldLabel>
               <Select
                 items={[
-                  { label: "California", value: "CA" },
-                  { label: "New York", value: "NY" },
-                  { label: "Texas", value: "TX" },
+                  { label: copyText("California"), value: "CA" },
+                  { label: copyText("New York"), value: "NY" },
+                  { label: copyText("Texas"), value: "TX" },
                 ]}
                 defaultValue="CA"
               >
@@ -58,9 +62,9 @@ export function ShippingAddress() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem value="CA">California</SelectItem>
-                    <SelectItem value="NY">New York</SelectItem>
-                    <SelectItem value="TX">Texas</SelectItem>
+                    <SelectItem value="CA">{copyText("California")}</SelectItem>
+                    <SelectItem value="NY">{copyText("New York")}</SelectItem>
+                    <SelectItem value="TX">{copyText("Texas")}</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>
@@ -68,16 +72,16 @@ export function ShippingAddress() {
           </FieldGroup>
           <FieldGroup className="grid grid-cols-2">
             <Field>
-              <FieldLabel htmlFor="shipping-zip">ZIP Code</FieldLabel>
+              <FieldLabel htmlFor="shipping-zip">{copyText("ZIP Code")}</FieldLabel>
               <Input id="shipping-zip" placeholder="94102" />
             </Field>
             <Field>
-              <FieldLabel htmlFor="shipping-country">Country</FieldLabel>
+              <FieldLabel htmlFor="shipping-country">{copyText("Country")}</FieldLabel>
               <Select
                 items={[
-                  { label: "United States", value: "US" },
-                  { label: "Canada", value: "CA" },
-                  { label: "United Kingdom", value: "UK" },
+                  { label: copyText("United States"), value: "US" },
+                  { label: copyText("Canada"), value: "CA" },
+                  { label: copyText("United Kingdom"), value: "UK" },
                 ]}
                 defaultValue="US"
               >
@@ -86,9 +90,9 @@ export function ShippingAddress() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem value="US">United States</SelectItem>
-                    <SelectItem value="CA">Canada</SelectItem>
-                    <SelectItem value="UK">United Kingdom</SelectItem>
+                    <SelectItem value="US">{copyText("United States")}</SelectItem>
+                    <SelectItem value="CA">{copyText("Canada")}</SelectItem>
+                    <SelectItem value="UK">{copyText("United Kingdom")}</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>
@@ -97,18 +101,15 @@ export function ShippingAddress() {
           <Field orientation="horizontal">
             <Checkbox id="shipping-save" defaultChecked />
             <FieldLabel htmlFor="shipping-save" className="font-normal">
-              Save as default address
-            </FieldLabel>
+              {copyText("Save as default address")} </FieldLabel>
           </Field>
         </FieldGroup>
       </CardContent>
       <CardFooter>
         <Button variant="outline" size="sm">
-          Cancel
-        </Button>
+          {copyText("Cancel")} </Button>
         <Button size="sm" className="ml-auto">
-          Save Address
-        </Button>
+          {copyText("Save Address")} </Button>
       </CardFooter>
     </Card>
   )

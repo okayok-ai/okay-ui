@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import {
@@ -42,13 +44,14 @@ const users = [
 ]
 
 export function AssignIssue() {
+  const copyText = useCopy()
+
   return (
     <Card className="w-full max-w-sm" size="sm">
       <CardHeader className="border-b">
-        <CardTitle className="text-sm">Assign Issue</CardTitle>
+        <CardTitle className="text-sm">{copyText("Assign Issue")}</CardTitle>
         <CardDescription className="text-sm">
-          Select users to assign to this issue.
-        </CardDescription>
+          {copyText("Select users to assign to this issue.")} </CardDescription>
         <CardAction>
           <TooltipTrigger>
             <Button variant="outline" size="icon-xs">
@@ -60,7 +63,7 @@ export function AssignIssue() {
                 remixicon="RiAddLine"
               />
             </Button>
-            <Tooltip>Add user</Tooltip>
+            <Tooltip>{copyText("Add user")}</Tooltip>
           </TooltipTrigger>
         </CardAction>
       </CardHeader>
@@ -85,12 +88,12 @@ export function AssignIssue() {
                 </ComboboxChip>
               )}
             </ComboboxChipList>
-            <ComboboxChipsInput placeholder="Select a item..." />
+            <ComboboxChipsInput placeholder={copyText("Select a item...")} />
           </ComboboxChips>
           <ComboboxContent>
             <ComboboxList
               renderEmptyState={() => (
-                <ComboboxEmpty>No users found.</ComboboxEmpty>
+                <ComboboxEmpty>{copyText("No users found.")}</ComboboxEmpty>
               )}
             >
               {users.map((username) => (

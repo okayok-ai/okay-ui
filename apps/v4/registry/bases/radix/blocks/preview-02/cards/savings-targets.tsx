@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/radix/ui/button"
 import {
   Card,
@@ -34,16 +38,17 @@ import {
 import { Progress } from "@/registry/bases/radix/ui/progress"
 
 export function SavingsTargets() {
+  const copyText = useCopy()
+
   return (
     <div className="grid grid-cols-2 gap-(--gap)">
       <Card>
         <CardHeader>
-          <CardTitle>Savings Targets</CardTitle>
-          <CardDescription>Active milestones for 2024</CardDescription>
+          <CardTitle>{copyText("Savings Targets")}</CardTitle>
+          <CardDescription>{copyText("Active milestones for 2024")}</CardDescription>
           <CardAction>
             <Button variant="outline" size="sm">
-              New Goal
-            </Button>
+              {copyText("New Goal")} </Button>
           </CardAction>
         </CardHeader>
         <CardContent>
@@ -51,8 +56,7 @@ export function SavingsTargets() {
             <Item variant="muted" className="flex-col items-stretch">
               <ItemContent className="gap-3">
                 <ItemDescription className="cn-font-heading text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                  Retirement
-                </ItemDescription>
+                  {copyText("Retirement")} </ItemDescription>
                 <span className="text-3xl font-semibold tabular-nums">
                   $420,000
                 </span>
@@ -60,8 +64,7 @@ export function SavingsTargets() {
               </ItemContent>
               <ItemFooter>
                 <span className="text-sm text-muted-foreground">
-                  65% achieved
-                </span>
+                  {copyText("65% achieved")} </span>
                 <span className="text-sm font-medium tabular-nums">
                   $273,000
                 </span>
@@ -70,8 +73,7 @@ export function SavingsTargets() {
             <Item variant="muted" className="flex-col items-stretch">
               <ItemContent className="gap-3">
                 <ItemDescription className="cn-font-heading text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                  Real Estate
-                </ItemDescription>
+                  {copyText("Real Estate")} </ItemDescription>
                 <span className="text-3xl font-semibold tabular-nums">
                   $85,000
                 </span>
@@ -79,8 +81,7 @@ export function SavingsTargets() {
               </ItemContent>
               <ItemFooter>
                 <span className="text-sm text-muted-foreground">
-                  32% achieved
-                </span>
+                  {copyText("32% achieved")} </span>
                 <span className="text-sm font-medium tabular-nums">
                   $27,200
                 </span>
@@ -90,18 +91,17 @@ export function SavingsTargets() {
         </CardContent>
         <CardFooter>
           <CardDescription className="text-center">
-            You have not met your targets for this year.
-          </CardDescription>
+            {copyText("You have not met your targets for this year.")} </CardDescription>
         </CardFooter>
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle>Buy Investment</CardTitle>
+          <CardTitle>{copyText("Buy Investment")}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-1 flex-col gap-3">
           <FieldGroup className="flex-1">
             <Field>
-              <FieldLabel htmlFor="invest-amount">Amount to Invest</FieldLabel>
+              <FieldLabel htmlFor="invest-amount">{copyText("Amount to Invest")}</FieldLabel>
               <InputGroup>
                 <InputGroupAddon>
                   <InputGroupText>$</InputGroupText>
@@ -110,31 +110,26 @@ export function SavingsTargets() {
               </InputGroup>
             </Field>
             <Field>
-              <FieldLabel htmlFor="invest-type">Order Type</FieldLabel>
+              <FieldLabel htmlFor="invest-type">{copyText("Order Type")}</FieldLabel>
               <NativeSelect id="invest-type" defaultValue="market">
                 <NativeSelectOption value="market">
-                  Market Order
-                </NativeSelectOption>
+                  {copyText("Market Order")} </NativeSelectOption>
                 <NativeSelectOption value="limit">
-                  Limit Order
-                </NativeSelectOption>
-                <NativeSelectOption value="stop">Stop Order</NativeSelectOption>
+                  {copyText("Limit Order")} </NativeSelectOption>
+                <NativeSelectOption value="stop">{copyText("Stop Order")}</NativeSelectOption>
               </NativeSelect>
               <FieldDescription>
-                Market orders execute at the current price.
-              </FieldDescription>
+                {copyText("Market orders execute at the current price.")} </FieldDescription>
             </Field>
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">
-                  Estimated Shares
-                </span>
+                  {copyText("Estimated Shares")} </span>
                 <span className="text-sm font-semibold tabular-nums">1.95</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">
-                  Buying Power
-                </span>
+                  {copyText("Buying Power")} </span>
                 <span className="text-sm font-semibold tabular-nums">
                   $12,450.00
                 </span>
@@ -143,10 +138,9 @@ export function SavingsTargets() {
           </FieldGroup>
         </CardContent>
         <CardFooter className="flex-col gap-3">
-          <Button className="w-full">Review Order</Button>
+          <Button className="w-full">{copyText("Review Order")}</Button>
           <CardDescription className="text-center">
-            Trades are typically executed within minutes during market hours.
-          </CardDescription>
+            {copyText("Trades are typically executed within minutes during market hours.")} </CardDescription>
         </CardFooter>
       </Card>
     </div>

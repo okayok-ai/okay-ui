@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import type { UIMessage } from "ai"
@@ -135,6 +137,8 @@ const initialMessages = chat.get(INITIAL_MESSAGE_COUNT)
 const transport = chat.transport()
 
 export function GroupChat() {
+  const copyText = useCopy()
+
   const eventRunRef = React.useRef(0)
   const [events, setEvents] = React.useState<ScriptedChatEvent[]>(() =>
     scriptedEvents.filter((event) => event.order < INITIAL_MESSAGE_COUNT)
@@ -152,7 +156,7 @@ export function GroupChat() {
       return
     }
 
-    if (nextMessage && input === getMessageText(nextMessage)) {
+    if (nextMessage && (input === getMessageText(nextMessage) || input === copyText(getMessageText(nextMessage)))) {
       const message = nextMessage
       const messageIndex = messages.length
       const eventRun = eventRunRef.current + 1
@@ -224,22 +228,20 @@ export function GroupChat() {
 
   return (
     <Example
-      title="Group Chat"
+      title={copyText("Group Chat")}
       className="bg-transparent p-0"
       containerClassName="flex-1"
     >
       <Card className="max-h-140 min-h-0 flex-1">
         <CardHeader>
-          <CardTitle>Saturday dinner plans</CardTitle>
+          <CardTitle>{copyText("Saturday dinner plans")}</CardTitle>
           <CardDescription className="leading-relaxed">
-            A group chat with multiple users. Includes tinted bubbles for user
-            messages.
-          </CardDescription>
+            {copyText("A group chat with multiple users. Includes tinted bubbles for user messages.")} </CardDescription>
           <CardAction>
             <Button
               variant="outline"
               size="icon"
-              aria-label="Start over"
+              aria-label={copyText("Start over")}
               onClick={() => {
                 eventRunRef.current += 1
                 setMessages(initialMessages)
@@ -287,8 +289,8 @@ export function GroupChat() {
                             {!isOwnMessage && (
                               <MessageHeader>
                                 {message.role === "assistant"
-                                  ? "Chat"
-                                  : message.metadata?.name || "Unknown"}
+                                  ? copyText("Chat")
+                                  : message.metadata?.name || copyText("Unknown")}
                               </MessageHeader>
                             )}
                             <MessageContent>
@@ -349,7 +351,7 @@ export function GroupChat() {
                         <MarkerIcon>
                           <Spinner />
                         </MarkerIcon>
-                        <MarkerContent>Thinking...</MarkerContent>
+                        <MarkerContent>{copyText("Thinking...")}</MarkerContent>
                       </Marker>
                     </MessageScrollerItem>
                   ) : null}
@@ -361,13 +363,13 @@ export function GroupChat() {
         </CardContent>
         <CardFooter className="flex-col items-stretch gap-2">
           <p className="px-1 text-xs text-muted-foreground">
-            Posting as {senderName}.
+            {copyText("Posting as")} {senderName}.
           </p>
           <PromptInput
             onSubmit={onSubmit}
             status={status}
             defaultValue={
-              isBusy ? "" : nextMessage ? getMessageText(nextMessage) : ""
+              isBusy ? "" : nextMessage ? copyText(getMessageText(nextMessage)) : ""
             }
           />
         </CardFooter>

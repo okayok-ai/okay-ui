@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   Card,
   CardContent,
@@ -98,12 +100,13 @@ function CircularGauge({ percentage }: { percentage: number }) {
 }
 
 export function UsageCard() {
+  const copyText = useCopy()
+
   return (
     <Card className="w-full max-w-sm gap-4">
       <CardHeader>
         <CardTitle className="px-1 text-sm">
-          5 days remaining in cycle
-        </CardTitle>
+          {copyText("5 days remaining in cycle")} </CardTitle>
       </CardHeader>
       <CardContent>
         <ItemGroup className="gap-0">

@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -28,13 +30,15 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function Payments() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader className="flex flex-col gap-3">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="#">Home</BreadcrumbLink>
+              <BreadcrumbLink href="#">{copyText("Home")}</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -48,21 +52,21 @@ export function Payments() {
                       phosphor="DotsThreeIcon"
                       remixicon="RiMoreLine"
                     />
-                    <span className="sr-only">Account options</span>
+                    <span className="sr-only">{copyText("Account options")}</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start">
                   <DropdownMenuGroup>
-                    <DropdownMenuItem>Profile</DropdownMenuItem>
-                    <DropdownMenuItem>Statements</DropdownMenuItem>
-                    <DropdownMenuItem>Documents</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Profile")}</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Statements")}</DropdownMenuItem>
+                    <DropdownMenuItem>{copyText("Documents")}</DropdownMenuItem>
                   </DropdownMenuGroup>
                 </DropdownMenuContent>
               </DropdownMenu>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>Payments</BreadcrumbPage>
+              <BreadcrumbPage>{copyText("Payments")}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -81,10 +85,9 @@ export function Payments() {
                 />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>Change transfer limit</ItemTitle>
+                <ItemTitle>{copyText("Change transfer limit")}</ItemTitle>
                 <ItemDescription>
-                  Adjust how much you can send from your balance.
-                </ItemDescription>
+                  {copyText("Adjust how much you can send from your balance.")} </ItemDescription>
               </ItemContent>
               <IconPlaceholder
                 lucide="ChevronRightIcon"
@@ -108,10 +111,9 @@ export function Payments() {
                 />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>Scheduled transfers</ItemTitle>
+                <ItemTitle>{copyText("Scheduled transfers")}</ItemTitle>
                 <ItemDescription>
-                  Set up a transfer to send at a later date.
-                </ItemDescription>
+                  {copyText("Set up a transfer to send at a later date.")} </ItemDescription>
               </ItemContent>
               <IconPlaceholder
                 lucide="ChevronRightIcon"
@@ -135,10 +137,9 @@ export function Payments() {
                 />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>Direct Debits</ItemTitle>
+                <ItemTitle>{copyText("Direct Debits")}</ItemTitle>
                 <ItemDescription>
-                  Set up and manage regular payments.
-                </ItemDescription>
+                  {copyText("Set up and manage regular payments.")} </ItemDescription>
               </ItemContent>
               <IconPlaceholder
                 lucide="ChevronRightIcon"
@@ -162,10 +163,9 @@ export function Payments() {
                 />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>Recurring card payments</ItemTitle>
+                <ItemTitle>{copyText("Recurring card payments")}</ItemTitle>
                 <ItemDescription>
-                  Manage your repeated card transactions.
-                </ItemDescription>
+                  {copyText("Manage your repeated card transactions.")} </ItemDescription>
               </ItemContent>
               <IconPlaceholder
                 lucide="ChevronRightIcon"

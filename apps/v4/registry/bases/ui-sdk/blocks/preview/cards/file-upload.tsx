@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   Card,
@@ -19,11 +21,13 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function FileUpload() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>File Upload</CardTitle>
-        <CardDescription>Drag and drop or browse</CardDescription>
+        <CardTitle>{copyText("File Upload")}</CardTitle>
+        <CardDescription>{copyText("Drag and drop or browse")}</CardDescription>
       </CardHeader>
       <CardContent>
         <Empty className="border">
@@ -37,11 +41,11 @@ export function FileUpload() {
                 remixicon="RiUploadCloudLine"
               />
             </EmptyMedia>
-            <EmptyTitle>Upload files</EmptyTitle>
-            <EmptyDescription>PNG, JPG, PDF up to 10MB</EmptyDescription>
+            <EmptyTitle>{copyText("Upload files")}</EmptyTitle>
+            <EmptyDescription>{copyText("PNG, JPG, PDF up to 10MB")}</EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button>Browse Files</Button>
+            <Button>{copyText("Browse Files")}</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

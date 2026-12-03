@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 
@@ -101,6 +103,8 @@ const initialMessages = chat.get(0)
 const transport = chat.transport()
 
 export function ReasoningChat() {
+  const copyText = useCopy()
+
   const { status, messages, sendMessage, setMessages } = useChat({
     messages: initialMessages,
     transport,
@@ -113,7 +117,7 @@ export function ReasoningChat() {
       return
     }
 
-    if (nextMessage && input === getMessageText(nextMessage)) {
+    if (nextMessage && (input === getMessageText(nextMessage) || input === copyText(getMessageText(nextMessage)))) {
       void sendMessage(nextMessage)
       return
     }
@@ -123,21 +127,20 @@ export function ReasoningChat() {
 
   return (
     <Example
-      title="Reasoning"
+      title={copyText("Reasoning")}
       className="bg-transparent p-0"
       containerClassName="flex-1"
     >
       <Card className="max-h-140 min-h-0 flex-1">
         <CardHeader>
-          <CardTitle>Reasoning trace</CardTitle>
+          <CardTitle>{copyText("Reasoning trace")}</CardTitle>
           <CardDescription>
-            Layered reasoning traces across multiple assistant turns.
-          </CardDescription>
+            {copyText("Layered reasoning traces across multiple assistant turns.")} </CardDescription>
           <CardAction>
             <Button
               variant="outline"
               size="icon"
-              aria-label="Start over"
+              aria-label={copyText("Start over")}
               onClick={() => setMessages(initialMessages)}
             >
               <IconPlaceholder
@@ -197,9 +200,9 @@ export function ReasoningChat() {
                                 ) : part.type === "reasoning" ? (
                                   <PartReasoning
                                     part={part}
-                                    label={getReasoningLevelLabel(
+                                    label={copyText(getReasoningLevelLabel(
                                       reasoningIndex
-                                    )}
+                                    ))}
                                   />
                                 ) : null}
                               </React.Fragment>
@@ -215,7 +218,7 @@ export function ReasoningChat() {
                         <MarkerIcon>
                           <Spinner />
                         </MarkerIcon>
-                        <MarkerContent>Thinking...</MarkerContent>
+                        <MarkerContent>{copyText("Thinking...")}</MarkerContent>
                       </Marker>
                     </MessageScrollerItem>
                   ) : null}
@@ -230,7 +233,7 @@ export function ReasoningChat() {
             onSubmit={onSubmit}
             status={status}
             defaultValue={
-              isBusy ? "" : nextMessage ? getMessageText(nextMessage) : ""
+              isBusy ? "" : nextMessage ? copyText(getMessageText(nextMessage)) : ""
             }
           />
         </CardFooter>

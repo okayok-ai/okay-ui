@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { type SourceDocumentUIPart, type SourceUrlUIPart } from "ai"
 import { cn } from "cn"
@@ -21,6 +23,8 @@ export function PartSource({
   part,
   className,
 }: { part: SourcePart } & Omit<React.ComponentProps<"div">, "part">) {
+  const copyText = useCopy()
+
   if (part.type === "source-url") {
     return (
       <a
@@ -46,7 +50,7 @@ export function PartSource({
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium">
-            {part.title ?? part.url}
+            {copyText(part.title) ?? part.url}
           </span>
           <span className="block truncate text-xs text-muted-foreground">
             {getHostname(part.url)}
@@ -81,18 +85,17 @@ export function PartSource({
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium">
-            {part.title ?? part.filename ?? "Document source"}
+            {copyText(part.title) ?? part.filename ?? copyText("Document source")}
           </span>
           <span className="mt-0.5 block truncate text-xs text-muted-foreground">
             {[part.filename, part.mediaType].filter(Boolean).join(" / ")}
           </span>
           <span className="mt-2 block text-xs text-muted-foreground">
-            Source ID: {part.sourceId}
+            {copyText("Source ID:")} {part.sourceId}
           </span>
         </span>
         <Badge variant="outline" className="shrink-0">
-          Document
-        </Badge>
+          {copyText("Document")} </Badge>
       </div>
     )
   }

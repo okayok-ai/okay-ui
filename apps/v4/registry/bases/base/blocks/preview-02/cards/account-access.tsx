@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/base/ui/button"
 import {
   Card,
@@ -21,18 +23,19 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function AccountAccess() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Account Access</CardTitle>
+        <CardTitle>{copyText("Account Access")}</CardTitle>
         <CardDescription>
-          Update your credentials or re-authenticate.
-        </CardDescription>
+          {copyText("Update your credentials or re-authenticate.")} </CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="email-address">Email Address</FieldLabel>
+            <FieldLabel htmlFor="email-address">{copyText("Email Address")}</FieldLabel>
             <Input
               id="email-address"
               type="email"
@@ -42,14 +45,12 @@ export function AccountAccess() {
           <Field>
             <div className="flex items-center justify-between">
               <FieldLabel htmlFor="current-password">
-                Current Password
-              </FieldLabel>
+                {copyText("Current Password")} </FieldLabel>
               <a
                 href="#"
                 className="text-xs font-medium tracking-wider text-muted-foreground uppercase hover:text-foreground"
               >
-                Forgot?
-              </a>
+                {copyText("Forgot?")} </a>
             </div>
             <Input
               id="current-password"
@@ -68,8 +69,7 @@ export function AccountAccess() {
             phosphor="LockKeyIcon"
             remixicon="RiLockLine"
           />
-          Update Security
-        </Button>
+          {copyText("Update Security")} </Button>
         <Item variant="muted" render={<a href="#" />}>
           <ItemMedia variant="icon">
             <IconPlaceholder
@@ -82,10 +82,9 @@ export function AccountAccess() {
             />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>Danger Zone</ItemTitle>
+            <ItemTitle>{copyText("Danger Zone")}</ItemTitle>
             <ItemDescription className="line-clamp-1">
-              Archive account and remove catalog
-            </ItemDescription>
+              {copyText("Archive account and remove catalog")} </ItemDescription>
           </ItemContent>
           <IconPlaceholder
             lucide="ArrowRightIcon"

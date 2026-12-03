@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
 
@@ -65,6 +67,8 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function StockPerformance() {
+  const copyText = useCopy()
+
   const [ticker, setTicker] = React.useState("VOO")
 
   const data = CHART_DATA[ticker] ?? DEFAULT_DATA
@@ -72,13 +76,13 @@ export function StockPerformance() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Stock Performance</CardTitle>
-        <CardDescription>6-month price history.</CardDescription>
+        <CardTitle>{copyText("Stock Performance")}</CardTitle>
+        <CardDescription>{copyText("6-month price history.")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="ticker-select">Ticker</FieldLabel>
+            <FieldLabel htmlFor="ticker-select">{copyText("Ticker")}</FieldLabel>
             <Combobox
               selectedKey={ticker}
               onSelectionChange={(key) => {
@@ -87,10 +91,10 @@ export function StockPerformance() {
             >
               <ComboboxInput
                 id="ticker-select"
-                placeholder="Search ticker..."
+                placeholder={copyText("Search ticker...")}
               />
               <ComboboxContent>
-                <ComboboxEmpty>No tickers found.</ComboboxEmpty>
+                <ComboboxEmpty>{copyText("No tickers found.")}</ComboboxEmpty>
                 <ComboboxList>
                   {TICKERS.map((item) => (
                     <ComboboxItem key={item} id={item}>

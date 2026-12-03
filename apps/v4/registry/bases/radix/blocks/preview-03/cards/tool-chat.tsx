@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import type { UIMessage } from "ai"
@@ -91,6 +93,8 @@ function isToolPart(part: {
 }
 
 export function ToolChat() {
+  const copyText = useCopy()
+
   const { status, messages, sendMessage, setMessages } = useChat({
     messages: initialMessages,
     transport,
@@ -103,7 +107,7 @@ export function ToolChat() {
       return
     }
 
-    if (nextMessage && input === getMessageText(nextMessage)) {
+    if (nextMessage && (input === getMessageText(nextMessage) || input === copyText(getMessageText(nextMessage)))) {
       void sendMessage(nextMessage)
       return
     }
@@ -113,21 +117,20 @@ export function ToolChat() {
 
   return (
     <Example
-      title="Reasoning + Tool"
+      title={copyText("Reasoning + Tool")}
       className="bg-transparent p-0"
       containerClassName="flex-1"
     >
       <Card className="max-h-140 min-h-0 flex-1">
         <CardHeader>
-          <CardTitle>Deployment check</CardTitle>
+          <CardTitle>{copyText("Deployment check")}</CardTitle>
           <CardDescription>
-            Reasoning followed by a tool call and result.
-          </CardDescription>
+            {copyText("Reasoning followed by a tool call and result.")} </CardDescription>
           <CardAction>
             <Button
               variant="outline"
               size="icon"
-              aria-label="Start over"
+              aria-label={copyText("Start over")}
               onClick={() => setMessages(initialMessages)}
             >
               <IconPlaceholder
@@ -190,7 +193,7 @@ export function ToolChat() {
                         <MarkerIcon>
                           <Spinner />
                         </MarkerIcon>
-                        <MarkerContent>Thinking...</MarkerContent>
+                        <MarkerContent>{copyText("Thinking...")}</MarkerContent>
                       </Marker>
                     </MessageScrollerItem>
                   ) : null}
@@ -205,7 +208,7 @@ export function ToolChat() {
             onSubmit={onSubmit}
             status={status}
             defaultValue={
-              isBusy ? "" : nextMessage ? getMessageText(nextMessage) : ""
+              isBusy ? "" : nextMessage ? copyText(getMessageText(nextMessage)) : ""
             }
           />
         </CardFooter>

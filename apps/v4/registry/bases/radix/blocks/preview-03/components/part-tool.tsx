@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { cn } from "cn"
 
@@ -47,6 +49,8 @@ export function PartTool({
   part,
   className,
 }: { part: ToolPart } & Omit<React.ComponentProps<"div">, "part">) {
+  const copyText = useCopy()
+
   if (part.type !== "dynamic-tool" && !part.type.startsWith("tool-")) {
     return null
   }
@@ -77,7 +81,7 @@ export function PartTool({
           />
         </span>
         <div className="min-w-0 flex-1">
-          <div className="truncate font-medium">{getToolTitle(part)}</div>
+          <div className="truncate font-medium">{copyText(getToolTitle(part))}</div>
           <div className="truncate text-xs text-muted-foreground">
             {getToolName(part)}
           </div>
@@ -93,8 +97,7 @@ export function PartTool({
             {input !== undefined ? (
               <div className="grid gap-1">
                 <div className="text-xs font-medium text-muted-foreground">
-                  Input
-                </div>
+                  {copyText("Input")} </div>
                 <pre className="max-h-32 overflow-auto rounded-md bg-background p-2 text-xs leading-relaxed">
                   {formatValue(input)}
                 </pre>
@@ -103,8 +106,7 @@ export function PartTool({
             {output !== undefined ? (
               <div className="grid gap-1">
                 <div className="text-xs font-medium text-muted-foreground">
-                  Output
-                </div>
+                  {copyText("Output")} </div>
                 <pre className="max-h-40 overflow-auto rounded-md bg-background p-2 text-xs leading-relaxed">
                   {formatValue(output)}
                 </pre>

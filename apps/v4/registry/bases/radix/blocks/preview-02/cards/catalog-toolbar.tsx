@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/radix/ui/button"
 import {
   InputGroup,
@@ -13,6 +15,8 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function CatalogToolbar() {
+  const copyText = useCopy()
+
   return (
     <div className="flex items-center gap-3">
       <InputGroup className="flex-1">
@@ -25,7 +29,7 @@ export function CatalogToolbar() {
             remixicon="RiSearchLine"
           />
         </InputGroupAddon>
-        <InputGroupInput placeholder="Search releases or catalog..." />
+        <InputGroupInput placeholder={copyText("Search releases or catalog...")} />
       </InputGroup>
       <Button>
         <IconPlaceholder
@@ -35,12 +39,11 @@ export function CatalogToolbar() {
           phosphor="PlusIcon"
           remixicon="RiAddLine"
         />
-        Upload New Release
-      </Button>
+        {copyText("Upload New Release")} </Button>
       <ToggleGroup type="single" defaultValue="releases" variant="outline">
-        <ToggleGroupItem value="all-tracks">All Tracks</ToggleGroupItem>
-        <ToggleGroupItem value="releases">Releases</ToggleGroupItem>
-        <ToggleGroupItem value="top-earners">Top Earners</ToggleGroupItem>
+        <ToggleGroupItem value="all-tracks">{copyText("All Tracks")}</ToggleGroupItem>
+        <ToggleGroupItem value="releases">{copyText("Releases")}</ToggleGroupItem>
+        <ToggleGroupItem value="top-earners">{copyText("Top Earners")}</ToggleGroupItem>
       </ToggleGroup>
     </div>
   )

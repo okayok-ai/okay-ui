@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/radix/ui/button"
 import {
   Card,
@@ -28,13 +32,14 @@ import { Switch } from "@/registry/bases/radix/ui/switch"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function Preferences() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Preferences</CardTitle>
+        <CardTitle>{copyText("Preferences")}</CardTitle>
         <CardDescription>
-          Manage your account settings and notifications.
-        </CardDescription>
+          {copyText("Manage your account settings and notifications.")} </CardDescription>
         <CardAction>
           <Button variant="ghost" size="icon-sm" className="bg-muted">
             <IconPlaceholder
@@ -50,7 +55,7 @@ export function Preferences() {
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="default-currency">Default Currency</FieldLabel>
+            <FieldLabel htmlFor="default-currency">{copyText("Default Currency")}</FieldLabel>
             <Select defaultValue="usd">
               <SelectTrigger id="default-currency" className="w-full">
                 <SelectValue />
@@ -58,11 +63,10 @@ export function Preferences() {
               <SelectContent>
                 <SelectGroup>
                   <SelectItem value="usd">
-                    USD — United States Dollar
-                  </SelectItem>
-                  <SelectItem value="eur">EUR — Euro</SelectItem>
-                  <SelectItem value="gbp">GBP — British Pound</SelectItem>
-                  <SelectItem value="jpy">JPY — Japanese Yen</SelectItem>
+                    {copyText("USD — United States Dollar")} </SelectItem>
+                  <SelectItem value="eur">{copyText("EUR — Euro")}</SelectItem>
+                  <SelectItem value="gbp">{copyText("GBP — British Pound")}</SelectItem>
+                  <SelectItem value="jpy">{copyText("JPY — Japanese Yen")}</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
@@ -71,12 +75,9 @@ export function Preferences() {
           <Field orientation="horizontal">
             <FieldContent>
               <FieldLabel htmlFor="public-statistics">
-                Public Statistics
-              </FieldLabel>
+                {copyText("Public Statistics")} </FieldLabel>
               <FieldDescription>
-                Allow others to see your total stream count and listening
-                activity
-              </FieldDescription>
+                {copyText("Allow others to see your total stream count and listening activity")} </FieldDescription>
             </FieldContent>
             <Switch id="public-statistics" defaultChecked />
           </Field>
@@ -84,19 +85,17 @@ export function Preferences() {
           <Field orientation="horizontal">
             <FieldContent>
               <FieldLabel htmlFor="email-notifications">
-                Email Notifications
-              </FieldLabel>
+                {copyText("Email Notifications")} </FieldLabel>
               <FieldDescription>
-                Monthly royalty reports and distribution updates
-              </FieldDescription>
+                {copyText("Monthly royalty reports and distribution updates")} </FieldDescription>
             </FieldContent>
             <Switch id="email-notifications" defaultChecked />
           </Field>
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button variant="outline">Reset</Button>
-        <Button className="ml-auto">Save Preferences</Button>
+        <Button variant="outline">{copyText("Reset")}</Button>
+        <Button className="ml-auto">{copyText("Save Preferences")}</Button>
       </CardFooter>
     </Card>
   )

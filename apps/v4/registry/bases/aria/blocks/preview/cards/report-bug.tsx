@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/aria/ui/button"
 import {
   Card,
@@ -22,60 +24,62 @@ import {
 import { Textarea } from "@/registry/bases/aria/ui/textarea"
 
 export function ReportBug() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Report Bug</CardTitle>
-        <CardDescription>Help us fix issues faster.</CardDescription>
+        <CardTitle>{copyText("Report Bug")}</CardTitle>
+        <CardDescription>{copyText("Help us fix issues faster.")}</CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="bug-title">Title</FieldLabel>
+            <FieldLabel htmlFor="bug-title">{copyText("Title")}</FieldLabel>
             <Input
               id="bug-title"
-              placeholder="Brief description of the issue"
+              placeholder={copyText("Brief description of the issue")}
             />
           </Field>
           <div className="grid grid-cols-2 gap-3">
             <Field>
-              <FieldLabel htmlFor="bug-severity">Severity</FieldLabel>
+              <FieldLabel htmlFor="bug-severity">{copyText("Severity")}</FieldLabel>
               <Select defaultValue="medium">
                 <SelectTrigger id="bug-severity" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem id="critical">Critical</SelectItem>
-                    <SelectItem id="high">High</SelectItem>
-                    <SelectItem id="medium">Medium</SelectItem>
-                    <SelectItem id="low">Low</SelectItem>
+                    <SelectItem id="critical">{copyText("Critical")}</SelectItem>
+                    <SelectItem id="high">{copyText("High")}</SelectItem>
+                    <SelectItem id="medium">{copyText("Medium")}</SelectItem>
+                    <SelectItem id="low">{copyText("Low")}</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>
             </Field>
             <Field>
-              <FieldLabel htmlFor="bug-component">Component</FieldLabel>
+              <FieldLabel htmlFor="bug-component">{copyText("Component")}</FieldLabel>
               <Select defaultValue="dashboard">
                 <SelectTrigger id="bug-component" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem id="dashboard">Dashboard</SelectItem>
-                    <SelectItem id="auth">Auth</SelectItem>
+                    <SelectItem id="dashboard">{copyText("Dashboard")}</SelectItem>
+                    <SelectItem id="auth">{copyText("Auth")}</SelectItem>
                     <SelectItem id="api">API</SelectItem>
-                    <SelectItem id="billing">Billing</SelectItem>
+                    <SelectItem id="billing">{copyText("Billing")}</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>
             </Field>
           </div>
           <Field>
-            <FieldLabel htmlFor="bug-steps">Steps to reproduce</FieldLabel>
+            <FieldLabel htmlFor="bug-steps">{copyText("Steps to reproduce")}</FieldLabel>
             <Textarea
               id="bug-steps"
-              placeholder="1. Go to&#10;2. Click on&#10;3. Observe..."
+              placeholder={copyText("1. Go to 2. Click on 3. Observe...")}
               className="min-h-24 resize-none"
             />
           </Field>
@@ -87,9 +91,8 @@ export function ReportBug() {
           className="justify-end style-sera:justify-center"
         >
           <Button variant="outline" className="style-sera:flex-1">
-            Attach File
-          </Button>
-          <Button className="style-sera:flex-1">Submit Bug</Button>
+            {copyText("Attach File")} </Button>
+          <Button className="style-sera:flex-1">{copyText("Submit Bug")}</Button>
         </Field>
       </CardFooter>
     </Card>

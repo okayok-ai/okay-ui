@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import { Card, CardContent } from "@/registry/bases/aria/ui/card"
@@ -20,11 +24,13 @@ const shortcuts = [
 ] as const
 
 export function Shortcuts() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardContent>
         <div className="flex flex-col gap-3">
-          <div className="text-sm font-medium">Shortcuts</div>
+          <div className="text-sm font-medium">{copyText("Shortcuts")}</div>
           <ItemGroup className="gap-2 text-muted-foreground" data-size="xs">
             {shortcuts.map(({ label, keys }, i) => (
               <React.Fragment key={label}>
@@ -35,7 +41,7 @@ export function Shortcuts() {
                   className="border-0 px-0 py-0"
                 >
                   <ItemHeader>
-                    <ItemTitle className="font-normal">{label}</ItemTitle>
+                    <ItemTitle className="font-normal">{copyText(label)}</ItemTitle>
                     <ItemActions>
                       <div className="flex gap-1">
                         {keys.map((key) => (
