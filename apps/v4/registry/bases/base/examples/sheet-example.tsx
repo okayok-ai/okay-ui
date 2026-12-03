@@ -31,13 +31,14 @@ export default function SheetExample() {
 }
 
 function SheetWithForm() {
+  const { t } = useTranslations()
   return (
     <Example title="With Form">
       <Sheet>
         <SheetTrigger render={<Button variant="outline" />}>Open</SheetTrigger>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>Edit profile</SheetTitle>
+            <SheetTitle>{t("examples.editProfile")}</SheetTitle>
             <SheetDescription>
               Make changes to your profile here. Click save when you&apos;re
               done.
@@ -46,17 +47,17 @@ function SheetWithForm() {
           <div className="style-vega:px-4 style-nova:px-4 style-lyra:px-4 style-maia:px-6 style-mira:px-6 style-luma:px-6 style-rhea:px-6">
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="sheet-demo-name">Name</FieldLabel>
+                <FieldLabel htmlFor="sheet-demo-name">{t("examples.name")}</FieldLabel>
                 <Input id="sheet-demo-name" defaultValue="Pedro Duarte" />
               </Field>
               <Field>
-                <FieldLabel htmlFor="sheet-demo-username">Username</FieldLabel>
+                <FieldLabel htmlFor="sheet-demo-username">{t("examples.username")}</FieldLabel>
                 <Input id="sheet-demo-username" defaultValue="@peduarte" />
               </Field>
             </FieldGroup>
           </div>
           <SheetFooter>
-            <Button type="submit">Save changes</Button>
+            <Button type="submit">{t("examples.saveChanges")}</Button>
             <SheetClose render={<Button variant="outline" />}>Close</SheetClose>
           </SheetFooter>
         </SheetContent>
@@ -66,15 +67,16 @@ function SheetWithForm() {
 }
 
 function SheetNoCloseButton() {
+  const { t } = useTranslations()
   return (
-    <Example title="No Close Button">
+    <Example title={t("examples.noCloseButton")}>
       <Sheet>
         <SheetTrigger render={<Button variant="outline" />}>
-          No Close Button
+          {t("examples.noCloseButton")}
         </SheetTrigger>
         <SheetContent showCloseButton={false}>
           <SheetHeader>
-            <SheetTitle>No Close Button</SheetTitle>
+            <SheetTitle>{t("examples.noCloseButton")}</SheetTitle>
             <SheetDescription>
               This sheet doesn&apos;t have a close button in the top-right
               corner. You can only close it using the button below.
@@ -105,7 +107,7 @@ function SheetWithSides() {
               className="data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh]"
             >
               <SheetHeader>
-                <SheetTitle>Edit profile</SheetTitle>
+                <SheetTitle>{t("examples.editProfile")}</SheetTitle>
                 <SheetDescription>
                   Make changes to your profile here. Click save when you&apos;re
                   done.
@@ -122,9 +124,9 @@ function SheetWithSides() {
                 ))}
               </div>
               <SheetFooter>
-                <Button type="submit">Save changes</Button>
+                <Button type="submit">{t("examples.saveChanges")}</Button>
                 <SheetClose render={<Button variant="outline" />}>
-                  Cancel
+                  {t("common.cancel")}
                 </SheetClose>
               </SheetFooter>
             </SheetContent>

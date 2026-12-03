@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -34,8 +38,9 @@ export default function SpinnerExample() {
 }
 
 function SpinnerBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <div className="flex items-center gap-6">
         <Spinner />
         <Spinner className="size-6" />
@@ -45,6 +50,7 @@ function SpinnerBasic() {
 }
 
 function SpinnerInButtons() {
+  const { t } = useTranslations()
   return (
     <Example title="In Buttons">
       <div className="flex flex-wrap items-center gap-4">
@@ -59,7 +65,7 @@ function SpinnerInButtons() {
         </Button>
         <Button variant="outline" size="icon" disabled>
           <Spinner data-icon="inline-start" />
-          <span className="sr-only">Loading...</span>
+          <span className="sr-only">{t("visitor.loading")}</span>
         </Button>
       </div>
     </Example>
@@ -67,24 +73,25 @@ function SpinnerInButtons() {
 }
 
 function SpinnerInBadges() {
+  const { t } = useTranslations()
   return (
     <Example title="In Badges" className="items-center justify-center">
       <div className="flex flex-wrap items-center justify-center gap-4">
         <Badge>
           <Spinner data-icon="inline-start" />
-          Badge
+          {t("examples.shared.badge")}
         </Badge>
         <Badge variant="secondary">
           <Spinner data-icon="inline-start" />
-          Badge
+          {t("examples.shared.badge")}
         </Badge>
         <Badge variant="destructive">
           <Spinner data-icon="inline-start" />
-          Badge
+          {t("examples.shared.badge")}
         </Badge>
         <Badge variant="outline">
           <Spinner data-icon="inline-start" />
-          Badge
+          {t("examples.shared.badge")}
         </Badge>
       </div>
     </Example>
@@ -92,10 +99,11 @@ function SpinnerInBadges() {
 }
 
 function SpinnerInInputGroup() {
+  const { t } = useTranslations()
   return (
     <Example title="In Input Group">
       <Field>
-        <FieldLabel htmlFor="input-group-spinner">Input Group</FieldLabel>
+        <FieldLabel htmlFor="input-group-spinner">{t("examples.inputGroup.inputGroup")}</FieldLabel>
         <InputGroup>
           <InputGroupInput id="input-group-spinner" />
           <InputGroupAddon>
@@ -108,6 +116,7 @@ function SpinnerInInputGroup() {
 }
 
 function SpinnerInEmpty() {
+  const { t } = useTranslations()
   return (
     <Example title="In Empty State" containerClassName="lg:col-span-full">
       <Empty className="min-h-[300px]">
@@ -115,7 +124,7 @@ function SpinnerInEmpty() {
           <EmptyMedia variant="icon">
             <Spinner />
           </EmptyMedia>
-          <EmptyTitle>No projects yet</EmptyTitle>
+          <EmptyTitle>{t("examples.empty.noProjectsYet")}</EmptyTitle>
           <EmptyDescription>
             You haven&apos;t created any projects yet. Get started by creating
             your first project.
@@ -124,9 +133,9 @@ function SpinnerInEmpty() {
         <EmptyContent>
           <div className="flex gap-2">
             <Button asChild>
-              <a href="#">Create project</a>
+              <a href="#">{t("examples.empty.createProject2")}</a>
             </Button>
-            <Button variant="outline">Import project</Button>
+            <Button variant="outline">{t("examples.empty.importProject")}</Button>
           </div>
           <Button variant="link" asChild className="text-muted-foreground">
             <a href="#">

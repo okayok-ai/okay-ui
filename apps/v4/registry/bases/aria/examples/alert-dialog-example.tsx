@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -38,21 +42,22 @@ export default function AlertDialogExample() {
 }
 
 function AlertDialogBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic" className="items-center">
+    <Example title={t("visitor.basic")} className="items-center">
       <AlertDialogTrigger>
-        <Button variant="outline">Default</Button>
+        <Button variant="outline">{t("create.default")}</Button>
         <AlertDialog>
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogTitle>{t("examples.sure")}</AlertDialogTitle>
             <AlertDialogDescription>
               This action cannot be undone. This will permanently delete your
               account and remove your data from our servers.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction>Continue</AlertDialogAction>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction>{t("examples.continue")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialog>
       </AlertDialogTrigger>
@@ -61,20 +66,21 @@ function AlertDialogBasic() {
 }
 
 function AlertDialogSmall() {
+  const { t } = useTranslations()
   return (
-    <Example title="Small" className="items-center">
+    <Example title={t("examples.small")} className="items-center">
       <AlertDialogTrigger>
-        <Button variant="outline">Small</Button>
+        <Button variant="outline">{t("examples.small")}</Button>
         <AlertDialog size="sm">
           <AlertDialogHeader>
-            <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
+            <AlertDialogTitle>{t("homeCards.allowAccessory")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Do you want to allow the USB accessory to connect to this device?
+              {t("visitor.doYouWantToAllowThe")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Don&apos;t allow</AlertDialogCancel>
-            <AlertDialogAction>Allow</AlertDialogAction>
+            <AlertDialogAction>{t("homeCards.allow")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialog>
       </AlertDialogTrigger>
@@ -83,6 +89,7 @@ function AlertDialogSmall() {
 }
 
 function AlertDialogWithMedia() {
+  const { t } = useTranslations()
   return (
     <Example title="With Media" className="items-center">
       <AlertDialogTrigger>
@@ -98,15 +105,15 @@ function AlertDialogWithMedia() {
                 remixicon="RiBluetoothLine"
               />
             </AlertDialogMedia>
-            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogTitle>{t("examples.sure")}</AlertDialogTitle>
             <AlertDialogDescription>
               This will permanently delete your account and remove your data
               from our servers.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction>Continue</AlertDialogAction>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction>{t("examples.continue")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialog>
       </AlertDialogTrigger>
@@ -115,6 +122,7 @@ function AlertDialogWithMedia() {
 }
 
 function AlertDialogSmallWithMedia() {
+  const { t } = useTranslations()
   return (
     <Example title="Small With Media" className="items-center">
       <AlertDialogTrigger>
@@ -131,14 +139,14 @@ function AlertDialogSmallWithMedia() {
                 remixicon="RiBluetoothLine"
               />
             </AlertDialogMedia>
-            <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
+            <AlertDialogTitle>{t("homeCards.allowAccessory")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Do you want to allow the USB accessory to connect to this device?
+              {t("visitor.doYouWantToAllowThe")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Don&apos;t allow</AlertDialogCancel>
-            <AlertDialogAction>Allow</AlertDialogAction>
+            <AlertDialogAction>{t("homeCards.allow")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialog>
       </AlertDialogTrigger>
@@ -147,10 +155,11 @@ function AlertDialogSmallWithMedia() {
 }
 
 function AlertDialogDestructive() {
+  const { t } = useTranslations()
   return (
-    <Example title="Destructive" className="items-center">
+    <Example title={t("examples.destructive")} className="items-center">
       <AlertDialogTrigger>
-        <Button variant="destructive">Delete Chat</Button>
+        <Button variant="destructive">{t("examples.alertDialog.deleteChat")}</Button>
         <AlertDialog size="sm">
           <AlertDialogHeader>
             <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
@@ -162,16 +171,16 @@ function AlertDialogDestructive() {
                 remixicon="RiDeleteBinLine"
               />
             </AlertDialogMedia>
-            <AlertDialogTitle>Delete chat?</AlertDialogTitle>
+            <AlertDialogTitle>{t("examples.alertDialog.deleteChat2")}</AlertDialogTitle>
             <AlertDialogDescription>
               This will permanently delete this chat conversation. View{" "}
-              <a href="#">Settings</a> delete any memories saved during this
+              <a href="#">{t("examples.settings")}</a> delete any memories saved during this
               chat.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel variant="ghost">Cancel</AlertDialogCancel>
-            <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
+            <AlertDialogCancel variant="ghost">{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction variant="destructive">{t("examples.delete")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialog>
       </AlertDialogTrigger>
@@ -180,10 +189,11 @@ function AlertDialogDestructive() {
 }
 
 function AlertDialogInDialog() {
+  const { t } = useTranslations()
   return (
     <Example title="In Dialog" className="items-center">
       <DialogTrigger>
-        <Button variant="outline">Open Dialog</Button>
+        <Button variant="outline">{t("examples.openDialog")}</Button>
         <Dialog>
           <DialogHeader>
             <DialogTitle>Alert Dialog Example</DialogTitle>
@@ -196,15 +206,15 @@ function AlertDialogInDialog() {
               <Button>Open Alert Dialog</Button>
               <AlertDialog size="sm">
                 <AlertDialogHeader>
-                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                  <AlertDialogTitle>{t("examples.sure")}</AlertDialogTitle>
                   <AlertDialogDescription>
                     This action cannot be undone. This will permanently delete
                     your account and remove your data from our servers.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
-                  <AlertDialogAction>Continue</AlertDialogAction>
+                  <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+                  <AlertDialogAction>{t("examples.continue")}</AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialog>
             </AlertDialogTrigger>

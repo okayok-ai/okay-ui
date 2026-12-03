@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -25,11 +29,12 @@ export default function SwitchExample() {
 }
 
 function SwitchBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <Field orientation="horizontal">
         <Switch id="switch-basic" />
-        <FieldLabel htmlFor="switch-basic">Airplane Mode</FieldLabel>
+        <FieldLabel htmlFor="switch-basic">{t("examples.switch.airplaneMode")}</FieldLabel>
       </Field>
     </Example>
   )
@@ -47,12 +52,13 @@ function SwitchWithLabel() {
 }
 
 function SwitchWithDescription() {
+  const { t } = useTranslations()
   return (
     <Example title="With Description">
       <FieldLabel htmlFor="switch-focus-mode">
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldTitle>Share across devices</FieldTitle>
+            <FieldTitle>{t("examples.switch.shareAcrossDevices")}</FieldTitle>
             <FieldDescription>
               Focus is shared across devices, and turns off when you leave the
               app.
@@ -66,8 +72,9 @@ function SwitchWithDescription() {
 }
 
 function SwitchDisabled() {
+  const { t } = useTranslations()
   return (
-    <Example title="Disabled">
+    <Example title={t("examples.disabled")}>
       <div className="flex flex-col gap-12">
         <div className="flex items-center gap-2">
           <Switch id="switch-disabled-unchecked" isDisabled />
@@ -85,16 +92,17 @@ function SwitchDisabled() {
 }
 
 function SwitchSizes() {
+  const { t } = useTranslations()
   return (
     <Example title="Sizes">
       <div className="flex flex-col gap-12">
         <div className="flex items-center gap-2">
           <Switch id="switch-size-sm" size="sm" />
-          <Label htmlFor="switch-size-sm">Small</Label>
+          <Label htmlFor="switch-size-sm">{t("examples.small")}</Label>
         </div>
         <div className="flex items-center gap-2">
           <Switch id="switch-size-default" size="default" />
-          <Label htmlFor="switch-size-default">Default</Label>
+          <Label htmlFor="switch-size-default">{t("create.default")}</Label>
         </div>
       </div>
     </Example>

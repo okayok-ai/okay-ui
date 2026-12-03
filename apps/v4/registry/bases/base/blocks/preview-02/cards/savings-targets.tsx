@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/base/ui/button"
@@ -38,6 +40,8 @@ import {
 import { Progress } from "@/registry/bases/base/ui/progress"
 
 export function SavingsTargets() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

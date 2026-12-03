@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 
@@ -41,6 +43,7 @@ import { Spinner } from "@/registry/bases/base/ui/spinner"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export default function MessageScrollerExample() {
+  const { t } = useTranslations()
   return (
     <ExampleWrapper>
       <MessageScrollerDemo />
@@ -121,6 +124,7 @@ const transport = chat.transport({
 })
 
 function MessageScrollerDemo() {
+  const { t } = useTranslations()
   const { messages, sendMessage, status, stop } = useChat({
     messages: initialMessages,
     transport,
@@ -138,10 +142,10 @@ function MessageScrollerDemo() {
   }
 
   return (
-    <Example title="Chat" containerClassName="self-start">
+    <Example title={t("typeset.item.chat")} containerClassName="self-start">
       <Card className="h-140">
         <CardHeader>
-          <CardTitle>How can I help you today?</CardTitle>
+          <CardTitle>{t("examples.helpToday")}</CardTitle>
           <CardDescription>Status: {status}</CardDescription>
         </CardHeader>
         <CardContent className="min-h-0 flex-1 overflow-hidden p-0">
@@ -187,7 +191,7 @@ function MessageScrollerDemo() {
                         <MarkerIcon>
                           <Spinner />
                         </MarkerIcon>
-                        <MarkerContent>Thinking...</MarkerContent>
+                        <MarkerContent>{t("examples.thinking")}</MarkerContent>
                       </Marker>
                     </MessageScrollerItem>
                   ) : null}
@@ -201,7 +205,7 @@ function MessageScrollerDemo() {
           <form onSubmit={handleFormSubmit} className="w-full" id="chat-form">
             <InputGroup>
               <InputGroupTextarea
-                placeholder="Ask me anything..."
+                placeholder={t("ui.preview.askMeAnything")}
                 className="h-10 min-h-10 overflow-y-auto"
                 value={
                   isBusy ? "" : nextMessage ? getMessageText(nextMessage) : ""
@@ -224,7 +228,7 @@ function MessageScrollerDemo() {
                     phosphor="ArrowUpIcon"
                     remixicon="RiArrowUpLine"
                   />
-                  <span className="sr-only">Send</span>
+                  <span className="sr-only">{t("examples.send")}</span>
                 </InputGroupButton>
                 <InputGroupButton
                   size="icon-sm"
@@ -240,7 +244,7 @@ function MessageScrollerDemo() {
                     phosphor="StopCircleIcon"
                     remixicon="RiStopCircleLine"
                   />
-                  <span className="sr-only">Stop</span>
+                  <span className="sr-only">{t("ui.stop")}</span>
                 </InputGroupButton>
               </InputGroupAddon>
             </InputGroup>

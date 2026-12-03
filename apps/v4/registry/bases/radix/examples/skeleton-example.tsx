@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -32,8 +36,9 @@ function SkeletonAvatar() {
 }
 
 function SkeletonCard() {
+  const { t } = useTranslations()
   return (
-    <Example title="Card">
+    <Example title={t("examples.questionnaire.card")}>
       <Card className="w-full">
         <CardHeader>
           <Skeleton className="h-4 w-2/3" />

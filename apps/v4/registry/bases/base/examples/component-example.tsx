@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -77,18 +79,19 @@ export function ComponentExample() {
 }
 
 function CardExample() {
+  const { t } = useTranslations()
   return (
-    <Example title="Card" className="items-center justify-center">
+    <Example title={t("examples.questionnaire.card")} className="items-center justify-center">
       <Card className="relative w-full max-w-sm overflow-hidden pt-0">
         <div className="absolute inset-0 z-30 aspect-video bg-primary opacity-50 mix-blend-color" />
         <img
           src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
           alt="Photo by mymind on Unsplash"
-          title="Photo by mymind on Unsplash"
+          title={t("ui.observabilityCard.photoMymindUnsplash")}
           className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
         />
         <CardHeader>
-          <CardTitle>Observability Plus is replacing Monitoring</CardTitle>
+          <CardTitle>{t("ui.observabilityCard.observabilityPlusReplacingMonitoring")}</CardTitle>
           <CardDescription>
             Switch to the improved way to explore your data, with natural
             language. Monitoring will no longer be available on the Pro plan in
@@ -106,7 +109,7 @@ function CardExample() {
                 remixicon="RiAddLine"
                 data-icon="inline-start"
               />
-              Show Dialog
+              {t("examples.showDialog")}
             </AlertDialogTrigger>
             <AlertDialogContent size="sm">
               <AlertDialogHeader>
@@ -119,7 +122,7 @@ function CardExample() {
                     remixicon="RiBluetoothLine"
                   />
                 </AlertDialogMedia>
-                <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
+                <AlertDialogTitle>{t("homeCards.allowAccessory")}</AlertDialogTitle>
                 <AlertDialogDescription>
                   Do you want to allow the USB accessory to connect to this
                   device?
@@ -127,12 +130,12 @@ function CardExample() {
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Don&apos;t allow</AlertDialogCancel>
-                <AlertDialogAction>Allow</AlertDialogAction>
+                <AlertDialogAction>{t("homeCards.allow")}</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
           <Badge variant="secondary" className="ml-auto">
-            Warning
+            {t("ui.observabilityCard.warning")}
           </Badge>
         </CardFooter>
       </Card>
@@ -156,6 +159,7 @@ const roleItems = [
 ]
 
 function FormExample() {
+  const { t } = useTranslations()
   const [notifications, setNotifications] = React.useState({
     email: true,
     sms: false,
@@ -181,11 +185,11 @@ function FormExample() {
                   phosphor="DotsThreeVerticalIcon"
                   remixicon="RiMore2Line"
                 />
-                <span className="sr-only">More options</span>
+                <span className="sr-only">{t("examples.dropdownMenu.moreOptions")}</span>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>File</DropdownMenuLabel>
+                  <DropdownMenuLabel>{t("examples.file")}</DropdownMenuLabel>
                   <DropdownMenuItem>
                     <IconPlaceholder
                       lucide="FileIcon"
@@ -194,7 +198,7 @@ function FormExample() {
                       phosphor="FileIcon"
                       remixicon="RiFileLine"
                     />
-                    New File
+                    {t("examples.command.newFile")}
                     <DropdownMenuShortcut>⌘N</DropdownMenuShortcut>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
@@ -205,7 +209,7 @@ function FormExample() {
                       phosphor="FolderIcon"
                       remixicon="RiFolderLine"
                     />
-                    New Folder
+                    {t("examples.command.newFolder")}
                     <DropdownMenuShortcut>⇧⌘N</DropdownMenuShortcut>
                   </DropdownMenuItem>
                   <DropdownMenuSub>
@@ -217,12 +221,12 @@ function FormExample() {
                         phosphor="FolderOpenIcon"
                         remixicon="RiFolderOpenLine"
                       />
-                      Open Recent
+                      {t("visitor.openRecent")}
                     </DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
                       <DropdownMenuSubContent>
                         <DropdownMenuGroup>
-                          <DropdownMenuLabel>Recent Projects</DropdownMenuLabel>
+                          <DropdownMenuLabel>{t("examples.dropdownMenu.recentProjects")}</DropdownMenuLabel>
                           <DropdownMenuItem>
                             <IconPlaceholder
                               lucide="FileCodeIcon"
@@ -252,7 +256,7 @@ function FormExample() {
                                 phosphor="DotsThreeOutlineIcon"
                                 remixicon="RiMoreLine"
                               />
-                              More Projects
+                              {t("visitor.moreProjects")}
                             </DropdownMenuSubTrigger>
                             <DropdownMenuPortal>
                               <DropdownMenuSubContent>
@@ -290,7 +294,7 @@ function FormExample() {
                               phosphor="MagnifyingGlassIcon"
                               remixicon="RiSearchLine"
                             />
-                            Browse...
+                            {t("visitor.browse")}
                           </DropdownMenuItem>
                         </DropdownMenuGroup>
                       </DropdownMenuSubContent>
@@ -305,7 +309,7 @@ function FormExample() {
                       phosphor="FloppyDiskIcon"
                       remixicon="RiSaveLine"
                     />
-                    Save
+                    {t("examples.save")}
                     <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
@@ -316,13 +320,13 @@ function FormExample() {
                       phosphor="DownloadIcon"
                       remixicon="RiDownloadLine"
                     />
-                    Export
+                    {t("ui.sidebar.export")}
                     <DropdownMenuShortcut>⇧⌘E</DropdownMenuShortcut>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>View</DropdownMenuLabel>
+                  <DropdownMenuLabel>{t("examples.view")}</DropdownMenuLabel>
                   <DropdownMenuCheckboxItem
                     checked={notifications.email}
                     onCheckedChange={(checked) =>
@@ -339,7 +343,7 @@ function FormExample() {
                       phosphor="EyeIcon"
                       remixicon="RiEyeLine"
                     />
-                    Show Sidebar
+                    {t("visitor.showSidebar")}
                   </DropdownMenuCheckboxItem>
                   <DropdownMenuCheckboxItem
                     checked={notifications.sms}
@@ -357,7 +361,7 @@ function FormExample() {
                       phosphor="LayoutIcon"
                       remixicon="RiLayoutLine"
                     />
-                    Show Status Bar
+                    {t("visitor.showStatusBar")}
                   </DropdownMenuCheckboxItem>
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
@@ -368,12 +372,12 @@ function FormExample() {
                         phosphor="PaletteIcon"
                         remixicon="RiPaletteLine"
                       />
-                      Theme
+                      {t("create.theme")}
                     </DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
                       <DropdownMenuSubContent>
                         <DropdownMenuGroup>
-                          <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+                          <DropdownMenuLabel>{t("create.appearance")}</DropdownMenuLabel>
                           <DropdownMenuRadioGroup
                             value={theme}
                             onValueChange={setTheme}
@@ -386,7 +390,7 @@ function FormExample() {
                                 phosphor="SunIcon"
                                 remixicon="RiSunLine"
                               />
-                              Light
+                              {t("examples.light")}
                             </DropdownMenuRadioItem>
                             <DropdownMenuRadioItem value="dark">
                               <IconPlaceholder
@@ -396,7 +400,7 @@ function FormExample() {
                                 phosphor="MoonIcon"
                                 remixicon="RiMoonLine"
                               />
-                              Dark
+                              {t("examples.dark")}
                             </DropdownMenuRadioItem>
                             <DropdownMenuRadioItem value="system">
                               <IconPlaceholder
@@ -406,7 +410,7 @@ function FormExample() {
                                 phosphor="MonitorIcon"
                                 remixicon="RiComputerLine"
                               />
-                              System
+                              {t("examples.system")}
                             </DropdownMenuRadioItem>
                           </DropdownMenuRadioGroup>
                         </DropdownMenuGroup>
@@ -416,7 +420,7 @@ function FormExample() {
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>Account</DropdownMenuLabel>
+                  <DropdownMenuLabel>{t("examples.account")}</DropdownMenuLabel>
                   <DropdownMenuItem>
                     <IconPlaceholder
                       lucide="UserIcon"
@@ -425,7 +429,7 @@ function FormExample() {
                       phosphor="UserIcon"
                       remixicon="RiUserLine"
                     />
-                    Profile
+                    {t("examples.profile")}
                     <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
@@ -436,7 +440,7 @@ function FormExample() {
                       phosphor="CreditCardIcon"
                       remixicon="RiBankCardLine"
                     />
-                    Billing
+                    {t("examples.billing")}
                   </DropdownMenuItem>
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
@@ -447,7 +451,7 @@ function FormExample() {
                         phosphor="GearIcon"
                         remixicon="RiSettingsLine"
                       />
-                      Settings
+                      {t("examples.settings")}
                     </DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
                       <DropdownMenuSubContent>
@@ -461,7 +465,7 @@ function FormExample() {
                               phosphor="KeyboardIcon"
                               remixicon="RiKeyboardLine"
                             />
-                            Keyboard Shortcuts
+                            {t("visitor.keyboardShortcuts")}
                           </DropdownMenuItem>
                           <DropdownMenuItem>
                             <IconPlaceholder
@@ -471,7 +475,7 @@ function FormExample() {
                               phosphor="TranslateIcon"
                               remixicon="RiTranslate"
                             />
-                            Language
+                            {t("visitor.language")}
                           </DropdownMenuItem>
                           <DropdownMenuSub>
                             <DropdownMenuSubTrigger>
@@ -482,13 +486,13 @@ function FormExample() {
                                 phosphor="BellIcon"
                                 remixicon="RiNotificationLine"
                               />
-                              Notifications
+                              {t("examples.notifications")}
                             </DropdownMenuSubTrigger>
                             <DropdownMenuPortal>
                               <DropdownMenuSubContent>
                                 <DropdownMenuGroup>
                                   <DropdownMenuLabel>
-                                    Notification Types
+                                    {t("examples.dropdownMenu.notificationTypes")}
                                   </DropdownMenuLabel>
                                   <DropdownMenuCheckboxItem
                                     checked={notifications.push}
@@ -506,7 +510,7 @@ function FormExample() {
                                       phosphor="BellIcon"
                                       remixicon="RiNotificationLine"
                                     />
-                                    Push Notifications
+                                    {t("visitor.pushNotifications2")}
                                   </DropdownMenuCheckboxItem>
                                   <DropdownMenuCheckboxItem
                                     checked={notifications.email}
@@ -524,7 +528,7 @@ function FormExample() {
                                       phosphor="EnvelopeIcon"
                                       remixicon="RiMailLine"
                                     />
-                                    Email Notifications
+                                    {t("ui.preferences.emailNotifications")}
                                   </DropdownMenuCheckboxItem>
                                 </DropdownMenuGroup>
                               </DropdownMenuSubContent>
@@ -541,7 +545,7 @@ function FormExample() {
                               phosphor="ShieldIcon"
                               remixicon="RiShieldLine"
                             />
-                            Privacy & Security
+                            {t("visitor.privacySecurity")}
                           </DropdownMenuItem>
                         </DropdownMenuGroup>
                       </DropdownMenuSubContent>
@@ -558,7 +562,7 @@ function FormExample() {
                       phosphor="QuestionIcon"
                       remixicon="RiQuestionLine"
                     />
-                    Help & Support
+                    {t("examples.command.helpAndSupport")}
                   </DropdownMenuItem>
                   <DropdownMenuItem>
                     <IconPlaceholder
@@ -568,7 +572,7 @@ function FormExample() {
                       phosphor="FileTextIcon"
                       remixicon="RiFileTextLine"
                     />
-                    Documentation
+                    {t("common.documentation")}
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
@@ -581,7 +585,7 @@ function FormExample() {
                       phosphor="SignOutIcon"
                       remixicon="RiLogoutBoxLine"
                     />
-                    Sign Out
+                    {t("visitor.signOut")}
                     <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
@@ -594,15 +598,15 @@ function FormExample() {
             <FieldGroup>
               <div className="grid grid-cols-2 gap-4">
                 <Field>
-                  <FieldLabel htmlFor="small-form-name">Name</FieldLabel>
+                  <FieldLabel htmlFor="small-form-name">{t("examples.name")}</FieldLabel>
                   <Input
                     id="small-form-name"
-                    placeholder="Enter your name"
+                    placeholder={t("examples.inputGroup.enterYourName")}
                     required
                   />
                 </Field>
                 <Field>
-                  <FieldLabel htmlFor="small-form-role">Role</FieldLabel>
+                  <FieldLabel htmlFor="small-form-role">{t("examples.checkbox.role")}</FieldLabel>
                   <Select items={roleItems} defaultValue={null}>
                     <SelectTrigger id="small-form-role">
                       <SelectValue />
@@ -621,12 +625,12 @@ function FormExample() {
               </div>
               <Field>
                 <FieldLabel htmlFor="small-form-framework">
-                  Framework
+                  {t("examples.combobox.framework")}
                 </FieldLabel>
                 <Combobox items={frameworks}>
                   <ComboboxInput
                     id="small-form-framework"
-                    placeholder="Select a framework"
+                    placeholder={t("examples.combobox.selectAFramework")}
                     required
                   />
                   <ComboboxContent>
@@ -642,16 +646,16 @@ function FormExample() {
                 </Combobox>
               </Field>
               <Field>
-                <FieldLabel htmlFor="small-form-comments">Comments</FieldLabel>
+                <FieldLabel htmlFor="small-form-comments">{t("visitor.comments")}</FieldLabel>
                 <Textarea
                   id="small-form-comments"
-                  placeholder="Add any additional comments"
+                  placeholder={t("examples.field.addAnyAdditionalComments")}
                 />
               </Field>
               <Field orientation="horizontal">
-                <Button type="submit">Submit</Button>
+                <Button type="submit">{t("examples.submit")}</Button>
                 <Button variant="outline" type="button">
-                  Cancel
+                  {t("common.cancel")}
                 </Button>
               </Field>
             </FieldGroup>

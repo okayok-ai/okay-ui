@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/aria/ui/button"
@@ -12,6 +14,8 @@ import {
 import { Textarea } from "@/registry/bases/aria/ui/textarea"
 
 export function FeedbackForm() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

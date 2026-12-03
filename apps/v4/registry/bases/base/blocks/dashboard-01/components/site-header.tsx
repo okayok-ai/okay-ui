@@ -1,11 +1,15 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Separator } from "@/registry/bases/base/ui/separator"
 import { SidebarTrigger } from "@/registry/bases/base/ui/sidebar"
 
 export function SiteHeader() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

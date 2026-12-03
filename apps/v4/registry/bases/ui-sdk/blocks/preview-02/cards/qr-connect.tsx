@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import QRCode from "react-qr-code"
@@ -15,6 +17,8 @@ import {
 } from "@/registry/bases/ui-sdk/ui/card"
 
 export function QrConnect() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

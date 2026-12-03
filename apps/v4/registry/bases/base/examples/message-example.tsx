@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import type { UIMessage } from "ai"
 
 import { createChat } from "@/lib/ai"
@@ -168,13 +172,14 @@ function MessageTextPart({
 }
 
 function MessageDefault() {
+  const { t } = useTranslations()
   return (
-    <Example title="Message">
+    <Example title={t("examples.message")}>
       <div className="flex w-full max-w-md min-w-0 flex-col gap-10">
         <Message align="end">
           <MessageContent>
             <Bubble>
-              <BubbleContent>Deploying to prod real quick.</BubbleContent>
+              <BubbleContent>{t("examples.message.deployingProdRealQuick")}</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>
@@ -308,6 +313,7 @@ function MessageWithAvatar() {
 }
 
 function MessageGroupExample() {
+  const { t } = useTranslations()
   return (
     <Example title="Group">
       <div className="flex w-full max-w-md flex-col gap-10">
@@ -315,7 +321,7 @@ function MessageGroupExample() {
           <Message>
             <MessageContent>
               <Bubble variant="muted">
-                <BubbleContent>I checked the registry addresses.</BubbleContent>
+                <BubbleContent>{t("examples.message.checkedTheRegistryAddresses")}</BubbleContent>
               </Bubble>
             </MessageContent>
           </Message>
@@ -323,7 +329,7 @@ function MessageGroupExample() {
             <MessageContent>
               <Bubble variant="muted">
                 <BubbleContent>
-                  The component and example JSON now live under the UI registry.
+                  {t("visitor.theComponentAndExampleJsonNow")}
                 </BubbleContent>
               </Bubble>
             </MessageContent>
@@ -333,7 +339,7 @@ function MessageGroupExample() {
           <Message align="end">
             <MessageContent>
               <Bubble variant="muted">
-                <BubbleContent>I checked the registry addresses.</BubbleContent>
+                <BubbleContent>{t("examples.message.checkedTheRegistryAddresses")}</BubbleContent>
               </Bubble>
             </MessageContent>
           </Message>
@@ -341,7 +347,7 @@ function MessageGroupExample() {
             <MessageContent>
               <Bubble variant="muted">
                 <BubbleContent>
-                  The component and example JSON now live under the UI registry.
+                  {t("visitor.theComponentAndExampleJsonNow")}
                 </BubbleContent>
               </Bubble>
             </MessageContent>
@@ -352,7 +358,7 @@ function MessageGroupExample() {
             <MessageAvatar />
             <MessageContent>
               <Bubble variant="muted">
-                <BubbleContent>I checked the registry addresses.</BubbleContent>
+                <BubbleContent>{t("examples.message.checkedTheRegistryAddresses")}</BubbleContent>
               </Bubble>
             </MessageContent>
           </Message>
@@ -369,7 +375,7 @@ function MessageGroupExample() {
             <MessageContent>
               <Bubble variant="muted">
                 <BubbleContent>
-                  The component and example JSON now live under the UI registry.
+                  {t("visitor.theComponentAndExampleJsonNow")}
                 </BubbleContent>
               </Bubble>
             </MessageContent>
@@ -380,7 +386,7 @@ function MessageGroupExample() {
             <MessageAvatar />
             <MessageContent>
               <Bubble variant="muted">
-                <BubbleContent>I checked the registry addresses.</BubbleContent>
+                <BubbleContent>{t("examples.message.checkedTheRegistryAddresses")}</BubbleContent>
               </Bubble>
             </MessageContent>
           </Message>
@@ -397,7 +403,7 @@ function MessageGroupExample() {
             <MessageContent>
               <Bubble variant="muted">
                 <BubbleContent>
-                  The component and example JSON now live under the UI registry.
+                  {t("visitor.theComponentAndExampleJsonNow")}
                 </BubbleContent>
               </Bubble>
             </MessageContent>
@@ -409,8 +415,9 @@ function MessageGroupExample() {
 }
 
 function MessageGroupChat() {
+  const { t } = useTranslations()
   return (
-    <Example title="Group Chat">
+    <Example title={t("examples.messageScroller.groupChat")}>
       <div className="flex w-full max-w-md flex-col gap-10">
         <Message align="end">
           <MessageContent>
@@ -489,6 +496,7 @@ Can you check if the users are being created?`}
 }
 
 function MessageHeaderFooter() {
+  const { t } = useTranslations()
   return (
     <Example title="Header and Footer">
       <div className="flex w-full max-w-md flex-col gap-12">
@@ -501,9 +509,9 @@ function MessageHeaderFooter() {
               </BubbleContent>
             </Bubble>
             <MessageFooter className="gap-2">
-              <span>Delivered</span>
+              <span>{t("examples.message.delivered")}</span>
               <Button variant="ghost" size="xs">
-                Undo
+                {t("create.undo")}
               </Button>
             </MessageFooter>
           </MessageContent>
@@ -528,7 +536,7 @@ function MessageHeaderFooter() {
             <MessageFooter className="gap-2">
               <span>From Support queue</span>
               <Button variant="ghost" size="xs">
-                Copy
+                {t("common.copy")}
               </Button>
             </MessageFooter>
           </MessageContent>
@@ -545,9 +553,9 @@ function MessageHeaderFooter() {
             <MessageFooter className="gap-2">
               <span>Draft ready</span>
               <Button variant="outline" size="xs">
-                Review
+                {t("visitor.review")}
               </Button>
-              <Button size="xs">Send</Button>
+              <Button size="xs">{t("examples.send")}</Button>
             </MessageFooter>
           </MessageContent>
         </Message>
@@ -593,6 +601,7 @@ function MessageHeaderFooter() {
 }
 
 function MessageAttachment() {
+  const { t } = useTranslations()
   return (
     <Example title="Attachment">
       <div className="flex w-full max-w-sm flex-col gap-8">
@@ -639,8 +648,8 @@ function MessageAttachment() {
               <AttachmentActions>
                 <AttachmentAction
                   type="button"
-                  title="Download"
-                  aria-label="Download"
+                  title={t("examples.download")}
+                  aria-label={t("examples.download")}
                   size="icon-sm"
                   variant="secondary"
                 >
@@ -659,7 +668,7 @@ function MessageAttachment() {
         <Message align="end">
           <MessageContent>
             <Bubble>
-              <BubbleContent>Thanks. Looks good.</BubbleContent>
+              <BubbleContent>{t("examples.message.thanksLooksGood")}</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>
@@ -669,6 +678,7 @@ function MessageAttachment() {
 }
 
 function MessageAttachmentGroup() {
+  const { t } = useTranslations()
   return (
     <Example title="Attachment Group">
       <div className="flex w-full max-w-sm flex-col gap-8">
@@ -732,7 +742,7 @@ function MessageAttachmentGroup() {
                 <AttachmentActions>
                   <AttachmentAction
                     type="button"
-                    title="Download"
+                    title={t("examples.download")}
                     aria-label="Download brand-deck.pdf"
                     size="icon-sm"
                     variant="secondary"
@@ -764,7 +774,7 @@ function MessageAttachmentGroup() {
                 <AttachmentActions>
                   <AttachmentAction
                     type="button"
-                    title="Download"
+                    title={t("examples.download")}
                     aria-label="Download brand-deck.key"
                     size="icon-sm"
                     variant="secondary"
@@ -796,7 +806,7 @@ function MessageAttachmentGroup() {
                 <AttachmentActions>
                   <AttachmentAction
                     type="button"
-                    title="Download"
+                    title={t("examples.download")}
                     aria-label="Download brand-assets.zip"
                     size="icon-sm"
                     variant="secondary"
@@ -820,8 +830,9 @@ function MessageAttachmentGroup() {
 }
 
 function MessageActions() {
+  const { t } = useTranslations()
   return (
-    <Example title="Actions">
+    <Example title={t("examples.actions")}>
       <div className="flex w-full max-w-md flex-col gap-10">
         <Message align="end">
           <MessageContent>
@@ -834,8 +845,8 @@ function MessageActions() {
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="Copy"
-                title="Copy"
+                aria-label={t("common.copy")}
+                title={t("common.copy")}
               >
                 <IconPlaceholder
                   lucide="CopyIcon"
@@ -848,8 +859,8 @@ function MessageActions() {
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="Retry"
-                title="Retry"
+                aria-label={t("examples.retry")}
+                title={t("examples.retry")}
               >
                 <IconPlaceholder
                   lucide="RefreshCcwIcon"
@@ -883,8 +894,8 @@ function MessageActions() {
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="Copy"
-                title="Copy"
+                aria-label={t("common.copy")}
+                title={t("common.copy")}
               >
                 <IconPlaceholder
                   lucide="CopyIcon"
@@ -934,10 +945,10 @@ function MessageActions() {
             </Bubble>
             <MessageFooter className="gap-2">
               <span className="font-normal text-destructive">
-                Failed to send
+                {t("examples.message.failedToSend")}
               </span>
               <Button variant="secondary" size="xs">
-                Retry
+                {t("examples.retry")}
               </Button>
             </MessageFooter>
           </MessageContent>

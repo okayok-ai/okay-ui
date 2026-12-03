@@ -1,11 +1,15 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { LoginForm } from "@/registry/bases/base/blocks/login-02/components/login-form"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export default function LoginPage() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

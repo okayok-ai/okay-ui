@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -211,6 +213,7 @@ Use this for content that needs the whole row.`}
 }
 
 function BubbleWithReactions() {
+  const { t } = useTranslations()
   return (
     <Example title="Reaction Placement">
       <div className="flex w-full max-w-md flex-col gap-12">
@@ -223,7 +226,7 @@ function BubbleWithReactions() {
             side="bottom"
             align="end"
             role="img"
-            aria-label="Reaction: thumbs up"
+            aria-label={t("examples.bubble.reactionThumbsUp")}
           >
             <span>👍</span>
           </BubbleReactions>
@@ -237,7 +240,7 @@ function BubbleWithReactions() {
             side="bottom"
             align="start"
             role="img"
-            aria-label="Reactions: thumbs up, surprised"
+            aria-label={t("examples.bubble.reactionsThumbsUpSurprised")}
           >
             <span>👍</span>
             <span>😮</span>
@@ -270,7 +273,7 @@ function BubbleWithReactions() {
             side="bottom"
             align="start"
             role="img"
-            aria-label="Reaction: fire"
+            aria-label={t("examples.bubble.reactionFire")}
           >
             <span>🔥</span>
           </BubbleReactions>
@@ -301,7 +304,7 @@ function BubbleWithReactions() {
             side="top"
             align="start"
             role="img"
-            aria-label="Reaction: fire"
+            aria-label={t("examples.bubble.reactionFire")}
           >
             <span>🔥</span>
           </BubbleReactions>
@@ -332,7 +335,7 @@ function BubbleWithReactions() {
             side="top"
             align="end"
             role="img"
-            aria-label="Reaction: thumbs up"
+            aria-label={t("examples.bubble.reactionThumbsUp")}
           >
             <span>👍</span>
           </BubbleReactions>
@@ -360,6 +363,7 @@ function BubbleWithReactions() {
 }
 
 function BubbleReactionsButtons() {
+  const { t } = useTranslations()
   return (
     <Example title="Reactions Buttons">
       <div className="flex w-full max-w-md flex-col gap-8">
@@ -373,7 +377,7 @@ function BubbleReactionsButtons() {
                 toast("You clicked the button in the bubble reaction")
               }
             >
-              Button
+              {t("examples.button")}
             </Button>
           </BubbleReactions>
         </Bubble>
@@ -474,6 +478,7 @@ const quickReplies = [
 ]
 
 function BubbleButtonLinks() {
+  const { t } = useTranslations()
   return (
     <Example title="Button & Links">
       <div className="flex w-full max-w-md flex-col gap-8">
@@ -498,7 +503,7 @@ function BubbleButtonLinks() {
           <MarkerContent>Chat Suggestions</MarkerContent>
         </Marker>
         <Bubble>
-          <BubbleContent>How can I help you today?</BubbleContent>
+          <BubbleContent>{t("examples.helpToday")}</BubbleContent>
         </Bubble>
         <BubbleGroup>
           {quickReplies.map((reply) => (

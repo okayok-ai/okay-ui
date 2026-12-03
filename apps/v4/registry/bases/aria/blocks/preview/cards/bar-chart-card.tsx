@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
@@ -51,6 +53,8 @@ const desktopDelta = Math.round(
 const desktopDeltaPrefix = desktopDelta > 0 ? "+" : ""
 
 export function BarChartCard() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [params] = useDesignSystemSearchParams()

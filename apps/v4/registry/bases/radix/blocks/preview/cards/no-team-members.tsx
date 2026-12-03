@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import {
@@ -20,6 +22,8 @@ import {
 } from "@/registry/bases/radix/ui/empty"
 
 export function NoTeamMembers() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import type { Layout } from "react-resizable-panels"
 
@@ -26,6 +28,7 @@ export default function ResizableExample() {
 }
 
 function ResizableHorizontal() {
+  const { t } = useTranslations()
   return (
     <Example title="Horizontal">
       <ResizablePanelGroup
@@ -34,13 +37,13 @@ function ResizableHorizontal() {
       >
         <ResizablePanel defaultSize="25%">
           <div className="flex h-full items-center justify-center p-6">
-            <span className="font-semibold">Sidebar</span>
+            <span className="font-semibold">{t("blocks.sidebar")}</span>
           </div>
         </ResizablePanel>
         <ResizableHandle />
         <ResizablePanel defaultSize="75%">
           <div className="flex h-full items-center justify-center p-6">
-            <span className="font-semibold">Content</span>
+            <span className="font-semibold">{t("examples.resizable.content")}</span>
           </div>
         </ResizablePanel>
       </ResizablePanelGroup>
@@ -49,6 +52,7 @@ function ResizableHorizontal() {
 }
 
 function ResizableVertical() {
+  const { t } = useTranslations()
   return (
     <Example title="Vertical">
       <ResizablePanelGroup
@@ -57,13 +61,13 @@ function ResizableVertical() {
       >
         <ResizablePanel defaultSize="25%">
           <div className="flex h-full items-center justify-center p-6">
-            <span className="font-semibold">Header</span>
+            <span className="font-semibold">{t("examples.resizable.header")}</span>
           </div>
         </ResizablePanel>
         <ResizableHandle />
         <ResizablePanel defaultSize="75%">
           <div className="flex h-full items-center justify-center p-6">
-            <span className="font-semibold">Content</span>
+            <span className="font-semibold">{t("examples.resizable.content")}</span>
           </div>
         </ResizablePanel>
       </ResizablePanelGroup>
@@ -72,6 +76,7 @@ function ResizableVertical() {
 }
 
 function ResizableWithHandle() {
+  const { t } = useTranslations()
   return (
     <Example title="With Handle">
       <ResizablePanelGroup
@@ -80,13 +85,13 @@ function ResizableWithHandle() {
       >
         <ResizablePanel defaultSize="25%">
           <div className="flex h-full items-center justify-center p-6">
-            <span className="font-semibold">Sidebar</span>
+            <span className="font-semibold">{t("blocks.sidebar")}</span>
           </div>
         </ResizablePanel>
         <ResizableHandle withHandle />
         <ResizablePanel defaultSize="75%">
           <div className="flex h-full items-center justify-center p-6">
-            <span className="font-semibold">Content</span>
+            <span className="font-semibold">{t("examples.resizable.content")}</span>
           </div>
         </ResizablePanel>
       </ResizablePanelGroup>
@@ -95,6 +100,7 @@ function ResizableWithHandle() {
 }
 
 function ResizableNested() {
+  const { t } = useTranslations()
   return (
     <Example title="Nested">
       <ResizablePanelGroup
@@ -103,7 +109,7 @@ function ResizableNested() {
       >
         <ResizablePanel defaultSize="50%">
           <div className="flex h-[200px] items-center justify-center p-6">
-            <span className="font-semibold">One</span>
+            <span className="font-semibold">{t("examples.resizable.one")}</span>
           </div>
         </ResizablePanel>
         <ResizableHandle />
@@ -111,13 +117,13 @@ function ResizableNested() {
           <ResizablePanelGroup orientation="vertical">
             <ResizablePanel defaultSize="25%">
               <div className="flex h-full items-center justify-center p-6">
-                <span className="font-semibold">Two</span>
+                <span className="font-semibold">{t("examples.resizable.two")}</span>
               </div>
             </ResizablePanel>
             <ResizableHandle />
             <ResizablePanel defaultSize="75%">
               <div className="flex h-full items-center justify-center p-6">
-                <span className="font-semibold">Three</span>
+                <span className="font-semibold">{t("examples.resizable.three")}</span>
               </div>
             </ResizablePanel>
           </ResizablePanelGroup>

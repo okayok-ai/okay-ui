@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import {
@@ -234,6 +236,7 @@ const chatbot = createChat<ChatbotMessage>()
 const chatbotTransport = chatbot.transport({ delayMs: 20 })
 
 function TraceChat() {
+  const { t } = useTranslations()
   const {
     messages,
     sendMessage,
@@ -259,7 +262,7 @@ function TraceChat() {
   }
 
   return (
-    <Example title="Chat" containerClassName="md:col-span-2">
+    <Example title={t("typeset.item.chat")} containerClassName="md:col-span-2">
       <div className="flex min-h-96 w-full max-w-xl flex-col gap-6 text-sm">
         {messages.map((message) => (
           <ChatbotMessageItem
@@ -675,6 +678,7 @@ function ActivityRow({
   title: React.ReactNode
   children?: React.ReactNode
 }) {
+  const { t } = useTranslations()
   if (!children) {
     return (
       <TraceLine status={status}>
@@ -706,6 +710,8 @@ function ToolApproval({
   part: ToolPart
   onApprovalResponse: (response: ApprovalResponse) => void
 }) {
+  const { t } = useTranslations()
+
   if (part.state !== "approval-requested" || part.type !== "tool-runCommand") {
     return null
   }
@@ -719,7 +725,7 @@ function ToolApproval({
       </ItemMedia>
       <ItemContent>
         <ItemTitle>Run {part.input.command}?</ItemTitle>
-        <ItemDescription>The command runs in this project.</ItemDescription>
+        <ItemDescription>{t("visitor.theCommandRunsInThisProject")}</ItemDescription>
       </ItemContent>
       <ItemActions>
         <Button
@@ -727,13 +733,13 @@ function ToolApproval({
           variant="outline"
           onPress={() => onApprovalResponse({ id, approved: false })}
         >
-          Deny
+          {t("visitor.deny")}
         </Button>
         <Button
           size="sm"
           onPress={() => onApprovalResponse({ id, approved: true })}
         >
-          Approve
+          {t("visitor.approve")}
         </Button>
       </ItemActions>
     </Item>
@@ -741,6 +747,7 @@ function ToolApproval({
 }
 
 function LinkActivity({ href, title }: { href: string; title: string }) {
+  const { t } = useTranslations()
   return (
     <a href={href} target="_blank" rel="noreferrer">
       <TraceLine>
@@ -749,7 +756,7 @@ function LinkActivity({ href, title }: { href: string; title: string }) {
         </TraceIcon>
         <TraceTitle>
           {title}
-          <span className="sr-only"> (opens in a new tab)</span>
+          <span className="sr-only">{t("examples.opensInNewTab")}</span>
         </TraceTitle>
         <TraceIcon>
           <ArrowUpRightGlyph />
@@ -760,6 +767,7 @@ function LinkActivity({ href, title }: { href: string; title: string }) {
 }
 
 function FileActivity({ path, content }: { path: string; content: string }) {
+  const { t } = useTranslations()
   return (
     <SheetTrigger>
       <ButtonPrimitive>
@@ -795,11 +803,12 @@ function ToolInputOutput({
   input: unknown
   output: string
 }) {
+  const { t } = useTranslations()
   return (
     <div className="flex flex-col gap-2">
       <CodeBlock size="sm">
         <CodeBlockHeader>
-          <CodeBlockTitle>Input</CodeBlockTitle>
+          <CodeBlockTitle>{t("examples.input")}</CodeBlockTitle>
         </CodeBlockHeader>
         <CodeBlockContent wrap className="max-h-64">
           {JSON.stringify(input)}
@@ -807,7 +816,7 @@ function ToolInputOutput({
       </CodeBlock>
       <CodeBlock size="sm">
         <CodeBlockHeader>
-          <CodeBlockTitle>Output</CodeBlockTitle>
+          <CodeBlockTitle>{t("ui.preview.output")}</CodeBlockTitle>
         </CodeBlockHeader>
         <CodeBlockContent wrap className="max-h-64">
           {output}
@@ -818,6 +827,7 @@ function ToolInputOutput({
 }
 
 function TraceRows() {
+  const { t } = useTranslations()
   return (
     <Example title="Rows">
       <Trace className="max-w-md">
@@ -833,7 +843,7 @@ function TraceRows() {
               <TraceIcon>
                 <TerminalGlyph />
               </TraceIcon>
-              <TraceTitle>Ran node --version</TraceTitle>
+              <TraceTitle>{t("examples.ranNode")}</TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
@@ -849,7 +859,7 @@ function TraceRows() {
             <TraceIcon>
               <FileGlyph />
             </TraceIcon>
-            <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>
+            <TraceTitle>{t("examples.trace.readAppsV4Lib")}</TraceTitle>
             <TraceIcon>
               <ChevronRightGlyph />
             </TraceIcon>
@@ -861,7 +871,7 @@ function TraceRows() {
               <TraceIcon>
                 <FileSearchGlyph />
               </TraceIcon>
-              <TraceTitle>Explored 4 files</TraceTitle>
+              <TraceTitle>{t("examples.exploredFiles")}</TraceTitle>
               <TraceIcon>
                 <ChevronRightGlyph />
               </TraceIcon>
@@ -869,9 +879,9 @@ function TraceRows() {
           </ButtonPrimitive>
           <Sheet>
             <SheetHeader>
-              <SheetTitle>Explored 4 files</SheetTitle>
+              <SheetTitle>{t("examples.exploredFiles")}</SheetTitle>
               <SheetDescription>
-                Files read while preparing the response.
+                {t("visitor.filesReadWhilePreparingTheResponse")}
               </SheetDescription>
             </SheetHeader>
             <ul className="flex flex-col gap-2 px-4 font-mono text-xs">
@@ -888,7 +898,7 @@ function TraceRows() {
               <TraceIcon>
                 <GlobeGlyph />
               </TraceIcon>
-              <TraceTitle>Searched the web for cache keys</TraceTitle>
+              <TraceTitle>{t("examples.trace.searchedWebCacheKeys")}</TraceTitle>
               <TraceIcon>
                 <ChevronRightGlyph />
               </TraceIcon>
@@ -896,9 +906,9 @@ function TraceRows() {
           </ButtonPrimitive>
           <Dialog>
             <DialogHeader>
-              <DialogTitle>Searched the web for cache keys</DialogTitle>
+              <DialogTitle>{t("examples.trace.searchedWebCacheKeys")}</DialogTitle>
               <DialogDescription>
-                Three results were used in the response.
+                {t("visitor.threeResultsWereUsedInThe")}
               </DialogDescription>
             </DialogHeader>
             <ul className="flex flex-col gap-2 text-sm">
@@ -914,6 +924,7 @@ function TraceRows() {
 }
 
 function TraceToolCalls() {
+  const { t } = useTranslations()
   return (
     <Example title="Tool Calls">
       <Trace className="max-w-md">
@@ -954,7 +965,7 @@ function TraceToolCalls() {
           <TraceIcon>
             <SearchGlyph />
           </TraceIcon>
-          <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
+          <TraceTitle>{t("examples.trace.searchedMinimumReleaseAge")}</TraceTitle>
         </TraceLine>
         <TraceCollapsible defaultExpanded>
           <TraceCollapsibleTrigger>
@@ -962,7 +973,7 @@ function TraceToolCalls() {
               <TraceIcon>
                 <TerminalGlyph />
               </TraceIcon>
-              <TraceTitle>Ran node --version</TraceTitle>
+              <TraceTitle>{t("examples.ranNode")}</TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
@@ -979,13 +990,13 @@ function TraceToolCalls() {
               <TraceIcon>
                 <TerminalGlyph />
               </TraceIcon>
-              <TraceTitle>Failed to run pnpm --version</TraceTitle>
+              <TraceTitle>{t("examples.trace.failedRunPnpmVersion")}</TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
             <CodeBlock size="sm" variant="destructive">
               <CodeBlockContent wrap className="max-h-64">
-                command not found: pnpm
+                {t("visitor.commandNotFoundPnpm")}
               </CodeBlockContent>
             </CodeBlock>
           </TraceCollapsibleContent>
@@ -1031,6 +1042,7 @@ function ThinkingTrace({ text, running }: { text: string; running: boolean }) {
 }
 
 function TraceReasoning() {
+  const { t } = useTranslations()
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: initialMessages,
     transport,
@@ -1048,7 +1060,7 @@ function TraceReasoning() {
   }
 
   return (
-    <Example title="Reasoning">
+    <Example title={t("ui.reasoningChat.reasoning")}>
       <div className="flex w-full max-w-md flex-col gap-8">
         <TraceCollapsible>
           <TraceCollapsibleTrigger>
@@ -1132,12 +1144,13 @@ function TraceReasoning() {
 }
 
 function TraceChainOfThought() {
+  const { t } = useTranslations()
   return (
     <Example title="Chain of Thought">
       <TraceCollapsible className="max-w-md" defaultExpanded>
         <TraceCollapsibleTrigger>
           <TraceLine status="running">
-            <TraceTitle>Looking into the slow deploy</TraceTitle>
+            <TraceTitle>{t("examples.trace.lookingSlowDeploy")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -1148,7 +1161,7 @@ function TraceChainOfThought() {
                   <TraceIcon>
                     <SearchGlyph />
                   </TraceIcon>
-                  <TraceTitle>Searched for the checkout build log</TraceTitle>
+                  <TraceTitle>{t("examples.trace.searchedCheckoutBuildLog")}</TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent className="flex flex-wrap gap-1.5">
@@ -1163,7 +1176,7 @@ function TraceChainOfThought() {
                   <TraceIcon>
                     <FileGlyph />
                   </TraceIcon>
-                  <TraceTitle>Read the last twelve deploys</TraceTitle>
+                  <TraceTitle>{t("examples.trace.readLastTwelveDeploys")}</TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent>
@@ -1177,13 +1190,13 @@ function TraceChainOfThought() {
                   <TraceIcon>
                     <SearchGlyph />
                   </TraceIcon>
-                  <TraceTitle>Searching for the cache key</TraceTitle>
+                  <TraceTitle>{t("examples.trace.searchingCacheKey")}</TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent>
                 <CodeBlock size="sm">
                   <CodeBlockContent wrap className="max-h-64">
-                    cache key image optimization
+                    {t("visitor.cacheKeyImageOptimization")}
                   </CodeBlockContent>
                 </CodeBlock>
               </TraceCollapsibleContent>
@@ -1196,12 +1209,13 @@ function TraceChainOfThought() {
 }
 
 function TraceTask() {
+  const { t } = useTranslations()
   return (
-    <Example title="Task">
+    <Example title={t("ui.tasks.task")}>
       <TraceCollapsible className="max-w-md" defaultExpanded>
         <TraceCollapsibleTrigger>
           <TraceLine>
-            <TraceTitle>Found the project files</TraceTitle>
+            <TraceTitle>{t("examples.task.foundTheProjectFiles")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -1210,14 +1224,14 @@ function TraceTask() {
               <TraceIcon>
                 <SearchGlyph />
               </TraceIcon>
-              <TraceTitle>Searched for app/page.tsx</TraceTitle>
+              <TraceTitle>{t("examples.task.searchedAppPageTsx")}</TraceTitle>
             </TraceLine>
             <a href="#task">
               <TraceLine>
                 <TraceIcon>
                   <FileGlyph />
                 </TraceIcon>
-                <TraceTitle>Read app/page.tsx</TraceTitle>
+                <TraceTitle>{t("examples.task.readAppPageTsx")}</TraceTitle>
                 <TraceIcon>
                   <ChevronRightGlyph />
                 </TraceIcon>
@@ -1227,14 +1241,14 @@ function TraceTask() {
               <TraceIcon>
                 <FileSearchGlyph />
               </TraceIcon>
-              <TraceTitle>Scanned 52 files</TraceTitle>
+              <TraceTitle>{t("examples.task.scanned52Files")}</TraceTitle>
             </TraceLine>
             <a href="#task">
               <TraceLine>
                 <TraceIcon>
                   <FileGlyph />
                 </TraceIcon>
-                <TraceTitle>Read app/layout.tsx</TraceTitle>
+                <TraceTitle>{t("examples.task.readAppLayoutTsx")}</TraceTitle>
                 <TraceIcon>
                   <ChevronRightGlyph />
                 </TraceIcon>
@@ -1263,8 +1277,9 @@ const SOURCES = [
 ]
 
 function TraceSources() {
+  const { t } = useTranslations()
   return (
-    <Example title="Sources">
+    <Example title={t("ui.sourcesChat.sources")}>
       <TraceCollapsible className="max-w-md" defaultExpanded>
         <TraceCollapsibleTrigger>
           <TraceLine>
@@ -1286,7 +1301,7 @@ function TraceSources() {
                   </TraceIcon>
                   <TraceTitle>
                     {source.title}
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    <span className="sr-only">{t("examples.opensInNewTab")}</span>
                   </TraceTitle>
                   <TraceIcon>
                     <ArrowUpRightGlyph />
@@ -1302,12 +1317,13 @@ function TraceSources() {
 }
 
 function TraceTurn() {
+  const { t } = useTranslations()
   return (
     <Example title="Whole Turn" containerClassName="md:col-span-2">
       <TraceCollapsible className="max-w-md" defaultExpanded>
         <TraceCollapsibleTrigger>
           <TraceLine status="error">
-            <TraceTitle>Worked for 2m 4s, 1 command failed</TraceTitle>
+            <TraceTitle>{t("examples.trace.worked2m4s1")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent className="flex flex-col gap-2">
@@ -1342,7 +1358,7 @@ function TraceTurn() {
                         <TraceIcon>
                           <TerminalGlyph />
                         </TraceIcon>
-                        <TraceTitle>Ran node --version</TraceTitle>
+                        <TraceTitle>{t("examples.ranNode")}</TraceTitle>
                       </TraceLine>
                     </TraceCollapsibleTrigger>
                     <TraceCollapsibleContent>
@@ -1365,13 +1381,13 @@ function TraceTurn() {
                         <TraceIcon>
                           <TerminalGlyph />
                         </TraceIcon>
-                        <TraceTitle>Failed to run pnpm --version</TraceTitle>
+                        <TraceTitle>{t("examples.trace.failedRunPnpmVersion")}</TraceTitle>
                       </TraceLine>
                     </TraceCollapsibleTrigger>
                     <TraceCollapsibleContent>
                       <CodeBlock size="sm" variant="destructive">
                         <CodeBlockContent wrap className="max-h-64">
-                          command not found: pnpm
+                          {t("visitor.commandNotFoundPnpm")}
                         </CodeBlockContent>
                       </CodeBlock>
                     </TraceCollapsibleContent>
@@ -1380,14 +1396,14 @@ function TraceTurn() {
               </TraceCollapsibleContent>
             </TraceCollapsible>
           </Trace>
-          <p>Node is installed and pnpm is not. Reading the docs config.</p>
+          <p>{t("examples.trace.nodeInstalledPnpmReading")}</p>
           <Trace>
             <a href="#whole-turn">
               <TraceLine>
                 <TraceIcon>
                   <FileGlyph />
                 </TraceIcon>
-                <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>
+                <TraceTitle>{t("examples.trace.readAppsV4Lib")}</TraceTitle>
                 <TraceIcon>
                   <ChevronRightGlyph />
                 </TraceIcon>

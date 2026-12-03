@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -18,8 +20,9 @@ export default function ToastExample() {
 }
 
 function ToastBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic" className="items-center justify-center">
+    <Example title={t("visitor.basic")} className="items-center justify-center">
       <Button
         variant="outline"
         className="w-fit"
@@ -30,13 +33,14 @@ function ToastBasic() {
           })
         }
       >
-        Show Toast
+        {t("visitor.showToast")}
       </Button>
     </Example>
   )
 }
 
 function ToastWithAction() {
+  const { t } = useTranslations()
   function showToast() {
     const id = toast.add({
       title: "Event created",
@@ -56,13 +60,14 @@ function ToastWithAction() {
   return (
     <Example title="With Action" className="items-center justify-center">
       <Button variant="outline" className="w-fit" onClick={showToast}>
-        Show Toast
+        {t("visitor.showToast")}
       </Button>
     </Example>
   )
 }
 
 function ToastPromise() {
+  const { t } = useTranslations()
   function showToast() {
     toast.promise(
       new Promise<{ name: string }>((resolve) => {
@@ -77,9 +82,9 @@ function ToastPromise() {
   }
 
   return (
-    <Example title="Promise" className="items-center justify-center">
+    <Example title={t("visitor.promise")} className="items-center justify-center">
       <Button variant="outline" className="w-fit" onClick={showToast}>
-        Create Event
+        {t("visitor.createEvent")}
       </Button>
     </Example>
   )

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Area, AreaChart, XAxis } from "recharts"
@@ -46,6 +48,8 @@ const trendPercent =
 const trendPrefix = trendPercent > 0 ? "+" : ""
 
 export function Visitors() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

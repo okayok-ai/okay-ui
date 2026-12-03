@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/aria/ui/button"
@@ -19,6 +21,8 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function SocialLinks() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

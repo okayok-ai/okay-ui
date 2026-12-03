@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -22,29 +26,32 @@ export default function TextareaExample() {
 }
 
 function TextareaBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
-      <Textarea placeholder="Type your message here." />
+    <Example title={t("visitor.basic")}>
+      <Textarea placeholder={t("examples.textarea.typeYourMessageHere")} />
     </Example>
   )
 }
 
 function TextareaInvalid() {
+  const { t } = useTranslations()
   return (
-    <Example title="Invalid">
-      <Textarea placeholder="Type your message here." aria-invalid="true" />
+    <Example title={t("examples.inputGroup.invalid")}>
+      <Textarea placeholder={t("examples.textarea.typeYourMessageHere")} aria-invalid="true" />
     </Example>
   )
 }
 
 function TextareaWithLabel() {
+  const { t } = useTranslations()
   return (
     <Example title="With Label">
       <Field>
-        <FieldLabel htmlFor="textarea-demo-message">Message</FieldLabel>
+        <FieldLabel htmlFor="textarea-demo-message">{t("examples.message")}</FieldLabel>
         <Textarea
           id="textarea-demo-message"
-          placeholder="Type your message here."
+          placeholder={t("examples.textarea.typeYourMessageHere")}
           rows={6}
         />
       </Field>
@@ -53,13 +60,14 @@ function TextareaWithLabel() {
 }
 
 function TextareaWithDescription() {
+  const { t } = useTranslations()
   return (
     <Example title="With Description">
       <Field>
-        <FieldLabel htmlFor="textarea-demo-message-2">Message</FieldLabel>
+        <FieldLabel htmlFor="textarea-demo-message-2">{t("examples.message")}</FieldLabel>
         <Textarea
           id="textarea-demo-message-2"
-          placeholder="Type your message here."
+          placeholder={t("examples.textarea.typeYourMessageHere")}
           rows={6}
         />
         <FieldDescription>
@@ -71,13 +79,14 @@ function TextareaWithDescription() {
 }
 
 function TextareaDisabled() {
+  const { t } = useTranslations()
   return (
-    <Example title="Disabled">
+    <Example title={t("examples.disabled")}>
       <Field>
-        <FieldLabel htmlFor="textarea-demo-disabled">Message</FieldLabel>
+        <FieldLabel htmlFor="textarea-demo-disabled">{t("examples.message")}</FieldLabel>
         <Textarea
           id="textarea-demo-disabled"
-          placeholder="Type your message here."
+          placeholder={t("examples.textarea.typeYourMessageHere")}
           disabled
         />
       </Field>

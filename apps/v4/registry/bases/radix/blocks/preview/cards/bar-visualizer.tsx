@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -437,6 +439,8 @@ const BarVisualizer = React.memo(
 BarVisualizer.displayName = "BarVisualizer"
 
 export function BarVisualizerCard() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [state, setState] = useState<AgentState>("speaking")

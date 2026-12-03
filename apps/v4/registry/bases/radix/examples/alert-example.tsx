@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -50,8 +54,9 @@ export default function AlertExample() {
 }
 
 function AlertExample1() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic" className="style-sera:bg-transparent">
+    <Example title={t("visitor.basic")} className="style-sera:bg-transparent">
       <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
         <Alert>
           <AlertTitle>Success! Your changes have been saved.</AlertTitle>
@@ -73,6 +78,7 @@ function AlertExample1() {
 }
 
 function AlertExample2() {
+  const { t } = useTranslations()
   return (
     <Example title="With Icons" className="style-sera:bg-transparent">
       <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
@@ -110,9 +116,9 @@ function AlertExample2() {
             phosphor="WarningCircleIcon"
             remixicon="RiErrorWarningLine"
           />
-          <AlertTitle>Success! Your changes have been saved</AlertTitle>
+          <AlertTitle>{t("visitor.successYourChangesHaveBeenSaved")}</AlertTitle>
           <AlertDescription>
-            This is an alert with icon, title and description.
+            {t("visitor.thisIsAnAlertWithIcon")}
           </AlertDescription>
         </Alert>
         <Alert>
@@ -171,8 +177,9 @@ function AlertExample2() {
 }
 
 function AlertExample3() {
+  const { t } = useTranslations()
   return (
-    <Example title="Destructive" className="style-sera:bg-transparent">
+    <Example title={t("examples.destructive")} className="style-sera:bg-transparent">
       <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
         <Alert variant="destructive">
           <IconPlaceholder
@@ -184,7 +191,7 @@ function AlertExample3() {
           />
           <AlertTitle>Something went wrong!</AlertTitle>
           <AlertDescription>
-            Your session has expired. Please log in again.
+            {t("visitor.yourSessionHasExpiredPleaseLog")}
           </AlertDescription>
         </Alert>
         <Alert variant="destructive">
@@ -195,16 +202,16 @@ function AlertExample3() {
             phosphor="WarningCircleIcon"
             remixicon="RiErrorWarningLine"
           />
-          <AlertTitle>Unable to process your payment.</AlertTitle>
+          <AlertTitle>{t("visitor.unableToProcessYourPayment")}</AlertTitle>
           <AlertDescription>
             <p>
               Please verify your <a href="#">billing information</a> and try
               again.
             </p>
             <ul className="list-inside list-disc">
-              <li>Check your card details</li>
-              <li>Ensure sufficient funds</li>
-              <li>Verify billing address</li>
+              <li>{t("visitor.checkYourCardDetails")}</li>
+              <li>{t("visitor.ensureSufficientFunds")}</li>
+              <li>{t("visitor.verifyBillingAddress")}</li>
             </ul>
           </AlertDescription>
         </Alert>
@@ -214,6 +221,7 @@ function AlertExample3() {
 }
 
 function AlertExample4() {
+  const { t } = useTranslations()
   return (
     <Example title="With Actions" className="style-sera:bg-transparent">
       <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
@@ -227,7 +235,7 @@ function AlertExample4() {
           />
           <AlertTitle>The selected emails have been marked as spam.</AlertTitle>
           <AlertAction>
-            <Button size="xs">Undo</Button>
+            <Button size="xs">{t("create.undo")}</Button>
           </AlertAction>
         </Alert>
         <Alert>
@@ -244,7 +252,7 @@ function AlertExample4() {
             handles extended text content.
           </AlertDescription>
           <AlertAction>
-            <Badge variant="secondary">Badge</Badge>
+            <Badge variant="secondary">{t("examples.shared.badge")}</Badge>
           </AlertAction>
         </Alert>
       </div>
@@ -253,11 +261,12 @@ function AlertExample4() {
 }
 
 function AlertExample5() {
+  const { t } = useTranslations()
   return (
     <Example title="Inside Card" className="style-sera:bg-transparent">
       <Card className="mx-auto w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Create project</CardTitle>
+          <CardTitle>{t("examples.empty.createProject2")}</CardTitle>
           <CardDescription>
             Fill in the form below to create a new project.
           </CardDescription>
@@ -280,14 +289,14 @@ function AlertExample5() {
           </Alert>
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="project-name">Name</FieldLabel>
+              <FieldLabel htmlFor="project-name">{t("examples.name")}</FieldLabel>
               <Input id="project-name" placeholder="My project" />
             </Field>
             <Field>
-              <FieldLabel htmlFor="project-framework">Framework</FieldLabel>
+              <FieldLabel htmlFor="project-framework">{t("examples.combobox.framework")}</FieldLabel>
               <Select>
                 <SelectTrigger id="project-framework">
-                  <SelectValue placeholder="Select a framework" />
+                  <SelectValue placeholder={t("examples.combobox.selectAFramework")} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
@@ -317,7 +326,7 @@ function AlertExample5() {
           </Item>
         </CardContent>
         <CardFooter>
-          <Button className="w-full">Create project</Button>
+          <Button className="w-full">{t("examples.empty.createProject2")}</Button>
         </CardFooter>
       </Card>
     </Example>

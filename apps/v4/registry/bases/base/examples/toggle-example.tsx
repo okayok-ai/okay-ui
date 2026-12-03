@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -22,10 +26,11 @@ export default function ToggleExample() {
 }
 
 function ToggleBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <div className="flex flex-wrap items-center gap-2">
-        <Toggle aria-label="Toggle bold" defaultPressed>
+        <Toggle aria-label={t("examples.toggle.bold")} defaultPressed>
           <IconPlaceholder
             lucide="BoldIcon"
             tabler="IconBold"
@@ -34,7 +39,7 @@ function ToggleBasic() {
             remixicon="RiBold"
           />
         </Toggle>
-        <Toggle aria-label="Toggle italic">
+        <Toggle aria-label={t("examples.toggle.italic")}>
           <IconPlaceholder
             lucide="ItalicIcon"
             tabler="IconItalic"
@@ -43,7 +48,7 @@ function ToggleBasic() {
             remixicon="RiItalic"
           />
         </Toggle>
-        <Toggle aria-label="Toggle underline">
+        <Toggle aria-label={t("examples.toggleGroup.toggleUnderline")}>
           <IconPlaceholder
             lucide="UnderlineIcon"
             tabler="IconUnderline"
@@ -58,10 +63,11 @@ function ToggleBasic() {
 }
 
 function ToggleOutline() {
+  const { t } = useTranslations()
   return (
-    <Example title="Outline">
+    <Example title={t("examples.outline")}>
       <div className="flex flex-wrap items-center gap-2">
-        <Toggle variant="outline" aria-label="Toggle italic">
+        <Toggle variant="outline" aria-label={t("examples.toggle.italic")}>
           <IconPlaceholder
             lucide="ItalicIcon"
             tabler="IconItalic"
@@ -69,9 +75,9 @@ function ToggleOutline() {
             phosphor="TextItalicIcon"
             remixicon="RiItalic"
           />
-          Italic
+          {t("ui.italic")}
         </Toggle>
-        <Toggle variant="outline" aria-label="Toggle bold">
+        <Toggle variant="outline" aria-label={t("examples.toggle.bold")}>
           <IconPlaceholder
             lucide="BoldIcon"
             tabler="IconBold"
@@ -79,7 +85,7 @@ function ToggleOutline() {
             phosphor="TextBIcon"
             remixicon="RiBold"
           />
-          Bold
+          {t("examples.toggleGroup.bold")}
         </Toggle>
       </div>
     </Example>
@@ -87,17 +93,18 @@ function ToggleOutline() {
 }
 
 function ToggleSizes() {
+  const { t } = useTranslations()
   return (
     <Example title="Sizes">
       <div className="flex flex-wrap items-center gap-2">
-        <Toggle variant="outline" aria-label="Toggle small" size="sm">
-          Small
+        <Toggle variant="outline" aria-label={t("examples.toggle.small")} size="sm">
+          {t("examples.small")}
         </Toggle>
-        <Toggle variant="outline" aria-label="Toggle default" size="default">
-          Default
+        <Toggle variant="outline" aria-label={t("examples.toggle.default")} size="default">
+          {t("create.default")}
         </Toggle>
-        <Toggle variant="outline" aria-label="Toggle large" size="lg">
-          Large
+        <Toggle variant="outline" aria-label={t("examples.toggle.large")} size="lg">
+          {t("examples.large")}
         </Toggle>
       </div>
     </Example>
@@ -105,31 +112,32 @@ function ToggleSizes() {
 }
 
 function ToggleWithButtonText() {
+  const { t } = useTranslations()
   return (
     <Example title="With Button Text">
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
           <Button size="sm" variant="outline">
-            Button
+            {t("examples.button")}
           </Button>
           <Toggle variant="outline" aria-label="Toggle sm" size="sm">
-            Toggle
+            {t("ui.sidebar.toggle")}
           </Toggle>
         </div>
         <div className="flex items-center gap-2">
           <Button size="default" variant="outline">
-            Button
+            {t("examples.button")}
           </Button>
-          <Toggle variant="outline" aria-label="Toggle default" size="default">
-            Toggle
+          <Toggle variant="outline" aria-label={t("examples.toggle.default")} size="default">
+            {t("ui.sidebar.toggle")}
           </Toggle>
         </div>
         <div className="flex items-center gap-2">
           <Button size="lg" variant="outline">
-            Button
+            {t("examples.button")}
           </Button>
           <Toggle variant="outline" aria-label="Toggle lg" size="lg">
-            Toggle
+            {t("ui.sidebar.toggle")}
           </Toggle>
         </div>
       </div>
@@ -211,6 +219,7 @@ function ToggleWithButtonIcon() {
 }
 
 function ToggleWithButtonIconText() {
+  const { t } = useTranslations()
   return (
     <Example title="With Button Icon + Text">
       <div className="flex flex-col gap-4">
@@ -224,7 +233,7 @@ function ToggleWithButtonIconText() {
               remixicon="RiBold"
               data-icon="inline-start"
             />
-            Button
+            {t("examples.button")}
           </Button>
           <Toggle variant="outline" aria-label="Toggle sm icon text" size="sm">
             <IconPlaceholder
@@ -234,7 +243,7 @@ function ToggleWithButtonIconText() {
               phosphor="TextBIcon"
               remixicon="RiBold"
             />
-            Toggle
+            {t("ui.sidebar.toggle")}
           </Toggle>
         </div>
         <div className="flex items-center gap-2">
@@ -247,7 +256,7 @@ function ToggleWithButtonIconText() {
               remixicon="RiItalic"
               data-icon="inline-start"
             />
-            Button
+            {t("examples.button")}
           </Button>
           <Toggle
             variant="outline"
@@ -261,7 +270,7 @@ function ToggleWithButtonIconText() {
               phosphor="TextItalicIcon"
               remixicon="RiItalic"
             />
-            Toggle
+            {t("ui.sidebar.toggle")}
           </Toggle>
         </div>
         <div className="flex items-center gap-2">
@@ -274,7 +283,7 @@ function ToggleWithButtonIconText() {
               remixicon="RiUnderline"
               data-icon="inline-start"
             />
-            Button
+            {t("examples.button")}
           </Button>
           <Toggle variant="outline" aria-label="Toggle lg icon text" size="lg">
             <IconPlaceholder
@@ -284,7 +293,7 @@ function ToggleWithButtonIconText() {
               phosphor="TextUnderlineIcon"
               remixicon="RiUnderline"
             />
-            Toggle
+            {t("ui.sidebar.toggle")}
           </Toggle>
         </div>
       </div>
@@ -293,14 +302,15 @@ function ToggleWithButtonIconText() {
 }
 
 function ToggleDisabled() {
+  const { t } = useTranslations()
   return (
-    <Example title="Disabled">
+    <Example title={t("examples.disabled")}>
       <div className="flex flex-wrap items-center gap-2">
-        <Toggle aria-label="Toggle disabled" disabled>
-          Disabled
+        <Toggle aria-label={t("examples.toggle.disabled")} disabled>
+          {t("examples.disabled")}
         </Toggle>
-        <Toggle variant="outline" aria-label="Toggle disabled outline" disabled>
-          Disabled
+        <Toggle variant="outline" aria-label={t("examples.toggle.disabledOutline")} disabled>
+          {t("examples.disabled")}
         </Toggle>
       </div>
     </Example>
@@ -308,10 +318,11 @@ function ToggleDisabled() {
 }
 
 function ToggleWithIcon() {
+  const { t } = useTranslations()
   return (
-    <Example title="With Icon">
+    <Example title={t("examples.navigationMenu.withIcon")}>
       <div className="flex flex-wrap items-center gap-2">
-        <Toggle aria-label="Toggle bookmark" defaultPressed>
+        <Toggle aria-label={t("examples.toggle.bookmark")} defaultPressed>
           <IconPlaceholder
             lucide="BookmarkIcon"
             tabler="IconBookmark"
@@ -330,7 +341,7 @@ function ToggleWithIcon() {
             remixicon="RiBookmarkLine"
             className="group-data-[state=on]/toggle:fill-accent-foreground"
           />
-          Bookmark
+          {t("visitor.bookmark")}
         </Toggle>
       </div>
     </Example>

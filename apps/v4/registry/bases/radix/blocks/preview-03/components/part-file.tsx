@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { type FileUIPart } from "ai"
 import { cn } from "cn"
@@ -18,6 +20,8 @@ import { Badge } from "@/registry/bases/radix/ui/badge"
 import { IconPlaceholder } from "@/app/(app)/create/components/icon-placeholder"
 
 function getFilename(part: FileUIPart) {
+  const { t } = useTranslations()
+
   if (part.filename) {
     return part.filename
   }

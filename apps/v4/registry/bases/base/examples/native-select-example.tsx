@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -27,36 +31,38 @@ export default function NativeSelectExample() {
 }
 
 function NativeSelectBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <NativeSelect>
-        <NativeSelectOption value="">Select a fruit</NativeSelectOption>
-        <NativeSelectOption value="apple">Apple</NativeSelectOption>
-        <NativeSelectOption value="banana">Banana</NativeSelectOption>
-        <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
+        <NativeSelectOption value="">{t("examples.select.aFruit")}</NativeSelectOption>
+        <NativeSelectOption value="apple">{t("homeCards.apple")}</NativeSelectOption>
+        <NativeSelectOption value="banana">{t("homeCards.banana")}</NativeSelectOption>
+        <NativeSelectOption value="blueberry">{t("examples.shared.blueberry")}</NativeSelectOption>
         <NativeSelectOption value="grapes" disabled>
-          Grapes
+          {t("examples.select.grapes")}
         </NativeSelectOption>
-        <NativeSelectOption value="pineapple">Pineapple</NativeSelectOption>
+        <NativeSelectOption value="pineapple">{t("examples.select.pineapple")}</NativeSelectOption>
       </NativeSelect>
     </Example>
   )
 }
 
 function NativeSelectWithGroups() {
+  const { t } = useTranslations()
   return (
     <Example title="With Groups">
       <NativeSelect>
         <NativeSelectOption value="">Select a food</NativeSelectOption>
-        <NativeSelectOptGroup label="Fruits">
-          <NativeSelectOption value="apple">Apple</NativeSelectOption>
-          <NativeSelectOption value="banana">Banana</NativeSelectOption>
-          <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
+        <NativeSelectOptGroup label={t("examples.select.fruits")}>
+          <NativeSelectOption value="apple">{t("homeCards.apple")}</NativeSelectOption>
+          <NativeSelectOption value="banana">{t("homeCards.banana")}</NativeSelectOption>
+          <NativeSelectOption value="blueberry">{t("examples.shared.blueberry")}</NativeSelectOption>
         </NativeSelectOptGroup>
-        <NativeSelectOptGroup label="Vegetables">
-          <NativeSelectOption value="carrot">Carrot</NativeSelectOption>
-          <NativeSelectOption value="broccoli">Broccoli</NativeSelectOption>
-          <NativeSelectOption value="spinach">Spinach</NativeSelectOption>
+        <NativeSelectOptGroup label={t("examples.select.vegetables")}>
+          <NativeSelectOption value="carrot">{t("examples.select.carrot")}</NativeSelectOption>
+          <NativeSelectOption value="broccoli">{t("examples.select.broccoli")}</NativeSelectOption>
+          <NativeSelectOption value="spinach">{t("examples.select.spinach")}</NativeSelectOption>
         </NativeSelectOptGroup>
       </NativeSelect>
     </Example>
@@ -64,20 +70,21 @@ function NativeSelectWithGroups() {
 }
 
 function NativeSelectSizes() {
+  const { t } = useTranslations()
   return (
     <Example title="Sizes">
       <div className="flex flex-col gap-4">
         <NativeSelect size="sm">
-          <NativeSelectOption value="">Select a fruit</NativeSelectOption>
-          <NativeSelectOption value="apple">Apple</NativeSelectOption>
-          <NativeSelectOption value="banana">Banana</NativeSelectOption>
-          <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
+          <NativeSelectOption value="">{t("examples.select.aFruit")}</NativeSelectOption>
+          <NativeSelectOption value="apple">{t("homeCards.apple")}</NativeSelectOption>
+          <NativeSelectOption value="banana">{t("homeCards.banana")}</NativeSelectOption>
+          <NativeSelectOption value="blueberry">{t("examples.shared.blueberry")}</NativeSelectOption>
         </NativeSelect>
         <NativeSelect size="default">
-          <NativeSelectOption value="">Select a fruit</NativeSelectOption>
-          <NativeSelectOption value="apple">Apple</NativeSelectOption>
-          <NativeSelectOption value="banana">Banana</NativeSelectOption>
-          <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
+          <NativeSelectOption value="">{t("examples.select.aFruit")}</NativeSelectOption>
+          <NativeSelectOption value="apple">{t("homeCards.apple")}</NativeSelectOption>
+          <NativeSelectOption value="banana">{t("homeCards.banana")}</NativeSelectOption>
+          <NativeSelectOption value="blueberry">{t("examples.shared.blueberry")}</NativeSelectOption>
         </NativeSelect>
       </div>
     </Example>
@@ -85,15 +92,16 @@ function NativeSelectSizes() {
 }
 
 function NativeSelectWithField() {
+  const { t } = useTranslations()
   return (
     <Example title="With Field">
       <Field>
-        <FieldLabel htmlFor="native-select-country">Country</FieldLabel>
+        <FieldLabel htmlFor="native-select-country">{t("examples.shared.country")}</FieldLabel>
         <NativeSelect id="native-select-country">
           <NativeSelectOption value="">Select a country</NativeSelectOption>
-          <NativeSelectOption value="us">United States</NativeSelectOption>
-          <NativeSelectOption value="uk">United Kingdom</NativeSelectOption>
-          <NativeSelectOption value="ca">Canada</NativeSelectOption>
+          <NativeSelectOption value="us">{t("examples.input.unitedStates")}</NativeSelectOption>
+          <NativeSelectOption value="uk">{t("examples.input.unitedKingdom")}</NativeSelectOption>
+          <NativeSelectOption value="ca">{t("examples.input.canada")}</NativeSelectOption>
           <NativeSelectOption value="au">Australia</NativeSelectOption>
         </NativeSelect>
         <FieldDescription>Select your country of residence.</FieldDescription>
@@ -103,26 +111,28 @@ function NativeSelectWithField() {
 }
 
 function NativeSelectDisabled() {
+  const { t } = useTranslations()
   return (
-    <Example title="Disabled">
+    <Example title={t("examples.disabled")}>
       <NativeSelect disabled>
-        <NativeSelectOption value="">Disabled</NativeSelectOption>
-        <NativeSelectOption value="apple">Apple</NativeSelectOption>
-        <NativeSelectOption value="banana">Banana</NativeSelectOption>
-        <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
+        <NativeSelectOption value="">{t("examples.disabled")}</NativeSelectOption>
+        <NativeSelectOption value="apple">{t("homeCards.apple")}</NativeSelectOption>
+        <NativeSelectOption value="banana">{t("homeCards.banana")}</NativeSelectOption>
+        <NativeSelectOption value="blueberry">{t("examples.shared.blueberry")}</NativeSelectOption>
       </NativeSelect>
     </Example>
   )
 }
 
 function NativeSelectInvalid() {
+  const { t } = useTranslations()
   return (
-    <Example title="Invalid">
+    <Example title={t("examples.inputGroup.invalid")}>
       <NativeSelect aria-invalid="true">
-        <NativeSelectOption value="">Error state</NativeSelectOption>
-        <NativeSelectOption value="apple">Apple</NativeSelectOption>
-        <NativeSelectOption value="banana">Banana</NativeSelectOption>
-        <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
+        <NativeSelectOption value="">{t("examples.nativeSelect.errorState")}</NativeSelectOption>
+        <NativeSelectOption value="apple">{t("homeCards.apple")}</NativeSelectOption>
+        <NativeSelectOption value="banana">{t("homeCards.banana")}</NativeSelectOption>
+        <NativeSelectOption value="blueberry">{t("examples.shared.blueberry")}</NativeSelectOption>
       </NativeSelect>
     </Example>
   )

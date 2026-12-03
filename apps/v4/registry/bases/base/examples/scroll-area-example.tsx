@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import Image from "next/image"
 
@@ -37,11 +41,12 @@ export default function ScrollAreaExample() {
 }
 
 function ScrollAreaVertical() {
+  const { t } = useTranslations()
   return (
     <Example title="Vertical">
       <ScrollArea className="mx-auto h-72 w-48 rounded-md border style-luma:rounded-2xl style-rhea:rounded-2xl">
         <div className="p-4">
-          <h4 className="mb-4 text-sm leading-none font-medium">Tags</h4>
+          <h4 className="mb-4 text-sm leading-none font-medium">{t("examples.scrollArea.tags")}</h4>
           {tags.map((tag) => (
             <React.Fragment key={tag}>
               <div className="text-sm">{tag}</div>

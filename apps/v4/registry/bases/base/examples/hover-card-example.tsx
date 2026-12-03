@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -36,6 +40,7 @@ const HOVER_CARD_SIDES = [
 ] as const
 
 function HoverCardSides() {
+  const { t } = useTranslations()
   return (
     <Example title="Sides" containerClassName="col-span-2">
       <div className="flex flex-wrap items-center justify-center gap-2">
@@ -50,7 +55,7 @@ function HoverCardSides() {
             </HoverCardTrigger>
             <HoverCardContent side={side}>
               <div className="flex flex-col style-vega:gap-2 style-nova:gap-1.5 style-lyra:gap-1 style-maia:gap-2 style-mira:gap-1 style-luma:gap-2">
-                <h4 className="font-medium">Hover Card</h4>
+                <h4 className="font-medium">{t("examples.hoverCard.hoverCard")}</h4>
                 <p>
                   This hover card appears on the {side.replace("-", " ")} side
                   of the trigger.
@@ -65,11 +70,12 @@ function HoverCardSides() {
 }
 
 function HoverCardInDialog() {
+  const { t } = useTranslations()
   return (
     <Example title="In Dialog">
       <Dialog>
         <DialogTrigger render={<Button variant="outline" />}>
-          Open Dialog
+          {t("examples.openDialog")}
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
@@ -88,7 +94,7 @@ function HoverCardInDialog() {
             </HoverCardTrigger>
             <HoverCardContent>
               <div className="flex flex-col style-vega:gap-2 style-nova:gap-1.5 style-lyra:gap-1 style-maia:gap-2 style-mira:gap-1 style-luma:gap-2">
-                <h4 className="font-medium">Hover Card</h4>
+                <h4 className="font-medium">{t("examples.hoverCard.hoverCard")}</h4>
                 <p>
                   This hover card appears inside a dialog. Hover over the button
                   to see it.

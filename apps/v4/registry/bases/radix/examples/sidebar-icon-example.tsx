@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -51,6 +53,7 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export default function SidebarIconExample() {
+  const { t } = useTranslations()
   const data = {
     user: {
       name: "shadcn",
@@ -298,7 +301,7 @@ export default function SidebarIconExample() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
                   <DropdownMenuGroup>
-                    <DropdownMenuLabel>Teams</DropdownMenuLabel>
+                    <DropdownMenuLabel>{t("ui.sidebar.teams")}</DropdownMenuLabel>
                     {data.teams.map((team) => (
                       <DropdownMenuItem
                         key={team.name}
@@ -315,7 +318,7 @@ export default function SidebarIconExample() {
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Platform</SidebarGroupLabel>
+            <SidebarGroupLabel>{t("examples.sidebar.platform")}</SidebarGroupLabel>
             <SidebarMenu>
               {data.navMain.map((item) => (
                 <Collapsible
@@ -356,7 +359,7 @@ export default function SidebarIconExample() {
             </SidebarMenu>
           </SidebarGroup>
           <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-            <SidebarGroupLabel>Projects</SidebarGroupLabel>
+            <SidebarGroupLabel>{t("examples.projects")}</SidebarGroupLabel>
             <SidebarMenu>
               {data.projects.map((item) => (
                 <SidebarMenuItem key={item.name}>
@@ -426,13 +429,13 @@ export default function SidebarIconExample() {
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    <DropdownMenuItem>Account</DropdownMenuItem>
-                    <DropdownMenuItem>Billing</DropdownMenuItem>
-                    <DropdownMenuItem>Settings</DropdownMenuItem>
+                    <DropdownMenuItem>{t("examples.account")}</DropdownMenuItem>
+                    <DropdownMenuItem>{t("examples.billing")}</DropdownMenuItem>
+                    <DropdownMenuItem>{t("examples.settings")}</DropdownMenuItem>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    <DropdownMenuItem>Log out</DropdownMenuItem>
+                    <DropdownMenuItem>{t("examples.logOut")}</DropdownMenuItem>
                   </DropdownMenuGroup>
                 </DropdownMenuContent>
               </DropdownMenu>

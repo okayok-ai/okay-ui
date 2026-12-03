@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -52,17 +54,18 @@ export default function ContextMenuExample() {
 }
 
 function ContextMenuBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
-          Right click here
+          {t("visitor.rightClickHere")}
         </ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuGroup>
-            <ContextMenuItem>Back</ContextMenuItem>
-            <ContextMenuItem disabled>Forward</ContextMenuItem>
-            <ContextMenuItem>Reload</ContextMenuItem>
+            <ContextMenuItem>{t("examples.back")}</ContextMenuItem>
+            <ContextMenuItem disabled>{t("examples.forward")}</ContextMenuItem>
+            <ContextMenuItem>{t("examples.reload")}</ContextMenuItem>
           </ContextMenuGroup>
         </ContextMenuContent>
       </ContextMenu>
@@ -71,11 +74,12 @@ function ContextMenuBasic() {
 }
 
 function ContextMenuWithIcons() {
+  const { t } = useTranslations()
   return (
     <Example title="With Icons">
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
-          Right click here
+          {t("visitor.rightClickHere")}
         </ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuGroup>
@@ -87,7 +91,7 @@ function ContextMenuWithIcons() {
                 phosphor="CopyIcon"
                 remixicon="RiFileCopyLine"
               />
-              Copy
+              {t("common.copy")}
             </ContextMenuItem>
             <ContextMenuItem>
               <IconPlaceholder
@@ -97,7 +101,7 @@ function ContextMenuWithIcons() {
                 phosphor="ScissorsIcon"
                 remixicon="RiScissorsLine"
               />
-              Cut
+              {t("examples.shared.cut")}
             </ContextMenuItem>
             <ContextMenuItem>
               <IconPlaceholder
@@ -107,7 +111,7 @@ function ContextMenuWithIcons() {
                 phosphor="ClipboardIcon"
                 remixicon="RiClipboardLine"
               />
-              Paste
+              {t("examples.shared.paste")}
             </ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
@@ -120,7 +124,7 @@ function ContextMenuWithIcons() {
                 phosphor="TrashIcon"
                 remixicon="RiDeleteBinLine"
               />
-              Delete
+              {t("examples.delete")}
             </ContextMenuItem>
           </ContextMenuGroup>
         </ContextMenuContent>
@@ -130,35 +134,36 @@ function ContextMenuWithIcons() {
 }
 
 function ContextMenuWithShortcuts() {
+  const { t } = useTranslations()
   return (
     <Example title="With Shortcuts">
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
-          Right click here
+          {t("visitor.rightClickHere")}
         </ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuGroup>
             <ContextMenuItem>
-              Back
+              {t("examples.back")}
               <ContextMenuShortcut>⌘[</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem disabled>
-              Forward
+              {t("examples.forward")}
               <ContextMenuShortcut>⌘]</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem>
-              Reload
+              {t("examples.reload")}
               <ContextMenuShortcut>⌘R</ContextMenuShortcut>
             </ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuGroup>
             <ContextMenuItem>
-              Save
+              {t("examples.save")}
               <ContextMenuShortcut>⌘S</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem>
-              Save As...
+              {t("visitor.saveAs")}
               <ContextMenuShortcut>⇧⌘S</ContextMenuShortcut>
             </ContextMenuItem>
           </ContextMenuGroup>
@@ -169,38 +174,39 @@ function ContextMenuWithShortcuts() {
 }
 
 function ContextMenuWithSubmenu() {
+  const { t } = useTranslations()
   return (
     <Example title="With Submenu">
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
-          Right click here
+          {t("visitor.rightClickHere")}
         </ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuGroup>
             <ContextMenuItem>
-              Copy
+              {t("common.copy")}
               <ContextMenuShortcut>⌘C</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem>
-              Cut
+              {t("examples.shared.cut")}
               <ContextMenuShortcut>⌘X</ContextMenuShortcut>
             </ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSub>
-            <ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>
+            <ContextMenuSubTrigger>{t("examples.contextMenu.moreTools")}</ContextMenuSubTrigger>
             <ContextMenuSubContent>
               <ContextMenuGroup>
-                <ContextMenuItem>Save Page...</ContextMenuItem>
-                <ContextMenuItem>Create Shortcut...</ContextMenuItem>
-                <ContextMenuItem>Name Window...</ContextMenuItem>
+                <ContextMenuItem>{t("examples.contextMenu.savePage")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.contextMenu.createShortcut")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.contextMenu.nameWindow")}</ContextMenuItem>
               </ContextMenuGroup>
               <ContextMenuSeparator />
               <ContextMenuGroup>
-                <ContextMenuItem>Developer Tools</ContextMenuItem>
+                <ContextMenuItem>{t("examples.contextMenu.developerTools")}</ContextMenuItem>
               </ContextMenuGroup>
               <ContextMenuSeparator />
               <ContextMenuGroup>
-                <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
+                <ContextMenuItem variant="destructive">{t("examples.delete")}</ContextMenuItem>
               </ContextMenuGroup>
             </ContextMenuSubContent>
           </ContextMenuSub>
@@ -211,59 +217,60 @@ function ContextMenuWithSubmenu() {
 }
 
 function ContextMenuWithGroups() {
+  const { t } = useTranslations()
   return (
     <Example title="With Groups, Labels & Separators">
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
-          Right click here
+          {t("visitor.rightClickHere")}
         </ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuGroup>
-            <ContextMenuLabel>File</ContextMenuLabel>
+            <ContextMenuLabel>{t("examples.file")}</ContextMenuLabel>
             <ContextMenuItem>
-              New File
+              {t("examples.command.newFile")}
               <ContextMenuShortcut>⌘N</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem>
-              Open File
+              {t("visitor.openFile")}
               <ContextMenuShortcut>⌘O</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem>
-              Save
+              {t("examples.save")}
               <ContextMenuShortcut>⌘S</ContextMenuShortcut>
             </ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuGroup>
-            <ContextMenuLabel>Edit</ContextMenuLabel>
+            <ContextMenuLabel>{t("examples.edit")}</ContextMenuLabel>
             <ContextMenuItem>
-              Undo
+              {t("create.undo")}
               <ContextMenuShortcut>⌘Z</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem>
-              Redo
+              {t("create.redo")}
               <ContextMenuShortcut>⇧⌘Z</ContextMenuShortcut>
             </ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuGroup>
             <ContextMenuItem>
-              Cut
+              {t("examples.shared.cut")}
               <ContextMenuShortcut>⌘X</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem>
-              Copy
+              {t("common.copy")}
               <ContextMenuShortcut>⌘C</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem>
-              Paste
+              {t("examples.shared.paste")}
               <ContextMenuShortcut>⌘V</ContextMenuShortcut>
             </ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuGroup>
             <ContextMenuItem variant="destructive">
-              Delete
+              {t("examples.delete")}
               <ContextMenuShortcut>⌫</ContextMenuShortcut>
             </ContextMenuItem>
           </ContextMenuGroup>
@@ -274,20 +281,21 @@ function ContextMenuWithGroups() {
 }
 
 function ContextMenuWithCheckboxes() {
+  const { t } = useTranslations()
   return (
     <Example title="With Checkboxes">
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
-          Right click here
+          {t("visitor.rightClickHere")}
         </ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuGroup>
             <ContextMenuCheckboxItem defaultChecked>
-              Show Bookmarks Bar
+              {t("visitor.showBookmarksBar")}
             </ContextMenuCheckboxItem>
-            <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
+            <ContextMenuCheckboxItem>{t("examples.contextMenu.showFullUrLs")}</ContextMenuCheckboxItem>
             <ContextMenuCheckboxItem defaultChecked>
-              Show Developer Tools
+              {t("visitor.showDeveloperTools")}
             </ContextMenuCheckboxItem>
           </ContextMenuGroup>
         </ContextMenuContent>
@@ -297,6 +305,7 @@ function ContextMenuWithCheckboxes() {
 }
 
 function ContextMenuWithRadio() {
+  const { t } = useTranslations()
   const [user, setUser] = React.useState("pedro")
   const [theme, setTheme] = React.useState("light")
 
@@ -304,11 +313,11 @@ function ContextMenuWithRadio() {
     <Example title="With Radio Group">
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
-          Right click here
+          {t("visitor.rightClickHere")}
         </ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuGroup>
-            <ContextMenuLabel>People</ContextMenuLabel>
+            <ContextMenuLabel>{t("examples.contextMenu.people")}</ContextMenuLabel>
             <ContextMenuRadioGroup value={user} onValueChange={setUser}>
               <ContextMenuRadioItem value="pedro">
                 Pedro Duarte
@@ -320,11 +329,11 @@ function ContextMenuWithRadio() {
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuGroup>
-            <ContextMenuLabel>Theme</ContextMenuLabel>
+            <ContextMenuLabel>{t("create.theme")}</ContextMenuLabel>
             <ContextMenuRadioGroup value={theme} onValueChange={setTheme}>
-              <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>
-              <ContextMenuRadioItem value="dark">Dark</ContextMenuRadioItem>
-              <ContextMenuRadioItem value="system">System</ContextMenuRadioItem>
+              <ContextMenuRadioItem value="light">{t("examples.light")}</ContextMenuRadioItem>
+              <ContextMenuRadioItem value="dark">{t("examples.dark")}</ContextMenuRadioItem>
+              <ContextMenuRadioItem value="system">{t("examples.system")}</ContextMenuRadioItem>
             </ContextMenuRadioGroup>
           </ContextMenuGroup>
         </ContextMenuContent>
@@ -334,11 +343,12 @@ function ContextMenuWithRadio() {
 }
 
 function ContextMenuWithDestructive() {
+  const { t } = useTranslations()
   return (
     <Example title="With Destructive Items">
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
-          Right click here
+          {t("visitor.rightClickHere")}
         </ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuGroup>
@@ -350,7 +360,7 @@ function ContextMenuWithDestructive() {
                 phosphor="PencilIcon"
                 remixicon="RiPencilLine"
               />
-              Edit
+              {t("examples.edit")}
             </ContextMenuItem>
             <ContextMenuItem>
               <IconPlaceholder
@@ -360,7 +370,7 @@ function ContextMenuWithDestructive() {
                 phosphor="ShareIcon"
                 remixicon="RiShareLine"
               />
-              Share
+              {t("create.share")}
             </ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
@@ -373,7 +383,7 @@ function ContextMenuWithDestructive() {
                 phosphor="ArchiveIcon"
                 remixicon="RiArchiveLine"
               />
-              Archive
+              {t("examples.archive")}
             </ContextMenuItem>
             <ContextMenuItem variant="destructive">
               <IconPlaceholder
@@ -383,7 +393,7 @@ function ContextMenuWithDestructive() {
                 phosphor="TrashIcon"
                 remixicon="RiDeleteBinLine"
               />
-              Delete
+              {t("examples.delete")}
             </ContextMenuItem>
           </ContextMenuGroup>
         </ContextMenuContent>
@@ -393,6 +403,7 @@ function ContextMenuWithDestructive() {
 }
 
 function ContextMenuWithSides() {
+  const { t } = useTranslations()
   return (
     <Example title="With Sides" containerClassName="col-span-2">
       <div className="flex flex-wrap justify-center gap-2">
@@ -412,9 +423,9 @@ function ContextMenuWithSides() {
             </ContextMenuTrigger>
             <ContextMenuContent side={side}>
               <ContextMenuGroup>
-                <ContextMenuItem>Back</ContextMenuItem>
-                <ContextMenuItem>Forward</ContextMenuItem>
-                <ContextMenuItem>Reload</ContextMenuItem>
+                <ContextMenuItem>{t("examples.back")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.forward")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.reload")}</ContextMenuItem>
               </ContextMenuGroup>
             </ContextMenuContent>
           </ContextMenu>
@@ -425,11 +436,12 @@ function ContextMenuWithSides() {
 }
 
 function ContextMenuInDialog() {
+  const { t } = useTranslations()
   return (
     <Example title="In Dialog">
       <Dialog>
         <DialogTrigger render={<Button variant="outline" />}>
-          Open Dialog
+          {t("examples.openDialog")}
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
@@ -440,7 +452,7 @@ function ContextMenuInDialog() {
           </DialogHeader>
           <ContextMenu>
             <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
-              Right click here
+              {t("visitor.rightClickHere")}
             </ContextMenuTrigger>
             <ContextMenuContent>
               <ContextMenuGroup>
@@ -452,7 +464,7 @@ function ContextMenuInDialog() {
                     phosphor="CopyIcon"
                     remixicon="RiFileCopyLine"
                   />
-                  Copy
+                  {t("common.copy")}
                 </ContextMenuItem>
                 <ContextMenuItem>
                   <IconPlaceholder
@@ -462,7 +474,7 @@ function ContextMenuInDialog() {
                     phosphor="ScissorsIcon"
                     remixicon="RiScissorsLine"
                   />
-                  Cut
+                  {t("examples.shared.cut")}
                 </ContextMenuItem>
                 <ContextMenuItem>
                   <IconPlaceholder
@@ -472,21 +484,21 @@ function ContextMenuInDialog() {
                     phosphor="ClipboardIcon"
                     remixicon="RiClipboardLine"
                   />
-                  Paste
+                  {t("examples.shared.paste")}
                 </ContextMenuItem>
               </ContextMenuGroup>
               <ContextMenuSeparator />
               <ContextMenuSub>
-                <ContextMenuSubTrigger>More Options</ContextMenuSubTrigger>
+                <ContextMenuSubTrigger>{t("examples.buttonGroup.moreOptions")}</ContextMenuSubTrigger>
                 <ContextMenuSubContent>
                   <ContextMenuGroup>
-                    <ContextMenuItem>Save Page...</ContextMenuItem>
-                    <ContextMenuItem>Create Shortcut...</ContextMenuItem>
-                    <ContextMenuItem>Name Window...</ContextMenuItem>
+                    <ContextMenuItem>{t("examples.contextMenu.savePage")}</ContextMenuItem>
+                    <ContextMenuItem>{t("examples.contextMenu.createShortcut")}</ContextMenuItem>
+                    <ContextMenuItem>{t("examples.contextMenu.nameWindow")}</ContextMenuItem>
                   </ContextMenuGroup>
                   <ContextMenuSeparator />
                   <ContextMenuGroup>
-                    <ContextMenuItem>Developer Tools</ContextMenuItem>
+                    <ContextMenuItem>{t("examples.contextMenu.developerTools")}</ContextMenuItem>
                   </ContextMenuGroup>
                 </ContextMenuSubContent>
               </ContextMenuSub>
@@ -500,7 +512,7 @@ function ContextMenuInDialog() {
                     phosphor="TrashIcon"
                     remixicon="RiDeleteBinLine"
                   />
-                  Delete
+                  {t("examples.delete")}
                 </ContextMenuItem>
               </ContextMenuGroup>
             </ContextMenuContent>
@@ -512,6 +524,7 @@ function ContextMenuInDialog() {
 }
 
 function ContextMenuWithInset() {
+  const { t } = useTranslations()
   const [showBookmarks, setShowBookmarks] = React.useState(true)
   const [showUrls, setShowUrls] = React.useState(false)
   const [theme, setTheme] = React.useState("system")
@@ -520,11 +533,11 @@ function ContextMenuWithInset() {
     <Example title="With Inset">
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
-          Right click here
+          {t("visitor.rightClickHere")}
         </ContextMenuTrigger>
         <ContextMenuContent className="w-44">
           <ContextMenuGroup>
-            <ContextMenuLabel>Actions</ContextMenuLabel>
+            <ContextMenuLabel>{t("examples.actions")}</ContextMenuLabel>
             <ContextMenuItem>
               <IconPlaceholder
                 lucide="CopyIcon"
@@ -533,7 +546,7 @@ function ContextMenuWithInset() {
                 phosphor="CopyIcon"
                 remixicon="RiFileCopyLine"
               />
-              Copy
+              {t("common.copy")}
             </ContextMenuItem>
             <ContextMenuItem>
               <IconPlaceholder
@@ -543,13 +556,13 @@ function ContextMenuWithInset() {
                 phosphor="ScissorsIcon"
                 remixicon="RiScissorsLine"
               />
-              Cut
+              {t("examples.shared.cut")}
             </ContextMenuItem>
-            <ContextMenuItem inset>Paste</ContextMenuItem>
+            <ContextMenuItem inset>{t("examples.shared.paste")}</ContextMenuItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuGroup>
-            <ContextMenuLabel inset>Appearance</ContextMenuLabel>
+            <ContextMenuLabel inset>{t("create.appearance")}</ContextMenuLabel>
             <ContextMenuCheckboxItem
               inset
               checked={showBookmarks}
@@ -562,31 +575,31 @@ function ContextMenuWithInset() {
               checked={showUrls}
               onCheckedChange={setShowUrls}
             >
-              Full URLs
+              {t("examples.menubar.fullUrLs")}
             </ContextMenuCheckboxItem>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuGroup>
-            <ContextMenuLabel inset>Theme</ContextMenuLabel>
+            <ContextMenuLabel inset>{t("create.theme")}</ContextMenuLabel>
             <ContextMenuRadioGroup value={theme} onValueChange={setTheme}>
               <ContextMenuRadioItem inset value="light">
-                Light
+                {t("examples.light")}
               </ContextMenuRadioItem>
               <ContextMenuRadioItem inset value="dark">
-                Dark
+                {t("examples.dark")}
               </ContextMenuRadioItem>
               <ContextMenuRadioItem inset value="system">
-                System
+                {t("examples.system")}
               </ContextMenuRadioItem>
             </ContextMenuRadioGroup>
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuSub>
-            <ContextMenuSubTrigger inset>More Options</ContextMenuSubTrigger>
+            <ContextMenuSubTrigger inset>{t("examples.buttonGroup.moreOptions")}</ContextMenuSubTrigger>
             <ContextMenuSubContent>
               <ContextMenuGroup>
-                <ContextMenuItem>Save Page...</ContextMenuItem>
-                <ContextMenuItem>Create Shortcut...</ContextMenuItem>
+                <ContextMenuItem>{t("examples.contextMenu.savePage")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.contextMenu.createShortcut")}</ContextMenuItem>
               </ContextMenuGroup>
             </ContextMenuSubContent>
           </ContextMenuSub>

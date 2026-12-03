@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -30,6 +32,8 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function RecentTransactions() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { useState } from "react"
 import { REGEXP_ONLY_DIGITS } from "input-otp"
 
@@ -65,20 +67,21 @@ export default function FieldExample() {
 }
 
 function InputFields() {
+  const { t } = useTranslations()
   return (
     <Example title="Input Fields">
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="input-basic">Basic Input</FieldLabel>
-          <Input id="input-basic" placeholder="Enter text" />
+          <Input id="input-basic" placeholder={t("examples.input.enterText")} />
         </Field>
         <Field>
           <FieldLabel htmlFor="input-with-desc">
             Input with Description
           </FieldLabel>
-          <Input id="input-with-desc" placeholder="Enter your username" />
+          <Input id="input-with-desc" placeholder={t("examples.input.enterYourUsername")} />
           <FieldDescription>
-            Choose a unique username for your account.
+            {t("visitor.chooseAUniqueUsernameForYour")}
           </FieldDescription>
         </Field>
         <Field>
@@ -98,15 +101,15 @@ function InputFields() {
           </FieldLabel>
           <Input
             id="input-required"
-            placeholder="This field is required"
+            placeholder={t("examples.input.thisFieldIsRequired")}
             required
           />
-          <FieldDescription>This field must be filled out.</FieldDescription>
+          <FieldDescription>{t("examples.input.fieldMustFilledOut")}</FieldDescription>
         </Field>
         <Field>
           <FieldLabel htmlFor="input-disabled">Disabled Input</FieldLabel>
           <Input id="input-disabled" placeholder="Cannot edit" disabled />
-          <FieldDescription>This field is currently disabled.</FieldDescription>
+          <FieldDescription>{t("examples.input.fieldCurrentlyDisabled")}</FieldDescription>
         </Field>
         <Field>
           <FieldLabel htmlFor="input-badge">
@@ -118,20 +121,20 @@ function InputFields() {
           <Input id="input-badge" placeholder="Enter value" />
         </Field>
         <Field data-invalid>
-          <FieldLabel htmlFor="input-invalid">Invalid Input</FieldLabel>
+          <FieldLabel htmlFor="input-invalid">{t("examples.input.invalidInput")}</FieldLabel>
           <Input
             id="input-invalid"
             placeholder="This field has an error"
             aria-invalid
           />
           <FieldDescription>
-            This field contains validation errors.
+            {t("visitor.thisFieldContainsValidationErrors")}
           </FieldDescription>
         </Field>
         <Field data-disabled>
           <FieldLabel htmlFor="input-disabled-field">Disabled Field</FieldLabel>
           <Input id="input-disabled-field" placeholder="Cannot edit" disabled />
-          <FieldDescription>This field is currently disabled.</FieldDescription>
+          <FieldDescription>{t("examples.input.fieldCurrentlyDisabled")}</FieldDescription>
         </Field>
       </FieldGroup>
     </Example>
@@ -139,24 +142,25 @@ function InputFields() {
 }
 
 function TextareaFields() {
+  const { t } = useTranslations()
   return (
     <Example title="Textarea Fields">
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="textarea-basic">Basic Textarea</FieldLabel>
-          <Textarea id="textarea-basic" placeholder="Enter your message" />
+          <Textarea id="textarea-basic" placeholder={t("examples.inputGroup.enterYourMessage")} />
         </Field>
         <Field>
-          <FieldLabel htmlFor="textarea-comments">Comments</FieldLabel>
+          <FieldLabel htmlFor="textarea-comments">{t("visitor.comments")}</FieldLabel>
           <Textarea
             id="textarea-comments"
-            placeholder="Share your thoughts..."
+            placeholder={t("examples.inputGroup.shareYourThoughts")}
             className="min-h-[100px]"
           />
           <FieldDescription>Maximum 500 characters allowed.</FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="textarea-bio">Bio</FieldLabel>
+          <FieldLabel htmlFor="textarea-bio">{t("ui.githubProfile.bio")}</FieldLabel>
           <FieldDescription>
             Tell us about yourself in a few sentences.
           </FieldDescription>
@@ -167,8 +171,8 @@ function TextareaFields() {
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="textarea-desc-after">Message</FieldLabel>
-          <Textarea id="textarea-desc-after" placeholder="Enter your message" />
+          <FieldLabel htmlFor="textarea-desc-after">{t("examples.message")}</FieldLabel>
+          <Textarea id="textarea-desc-after" placeholder={t("examples.inputGroup.enterYourMessage")} />
           <FieldDescription>
             Enter your message so it is long enough to test the layout.
           </FieldDescription>
@@ -181,7 +185,7 @@ function TextareaFields() {
             aria-invalid
           />
           <FieldDescription>
-            This field contains validation errors.
+            {t("visitor.thisFieldContainsValidationErrors")}
           </FieldDescription>
         </Field>
         <Field data-disabled>
@@ -193,7 +197,7 @@ function TextareaFields() {
             placeholder="Cannot edit"
             disabled
           />
-          <FieldDescription>This field is currently disabled.</FieldDescription>
+          <FieldDescription>{t("examples.input.fieldCurrentlyDisabled")}</FieldDescription>
         </Field>
       </FieldGroup>
     </Example>
@@ -201,6 +205,7 @@ function TextareaFields() {
 }
 
 function SelectFields() {
+  const { t } = useTranslations()
   const basicItems = [
     { label: "Option 1", value: "option1" },
     { label: "Option 2", value: "option2" },
@@ -248,7 +253,7 @@ function SelectFields() {
           </Select>
         </Field>
         <Field>
-          <FieldLabel htmlFor="select-country">Country</FieldLabel>
+          <FieldLabel htmlFor="select-country">{t("examples.shared.country")}</FieldLabel>
           <Select placeholder="Select your country">
             <SelectTrigger id="select-country">
               <SelectValue />
@@ -268,7 +273,7 @@ function SelectFields() {
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="select-timezone">Timezone</FieldLabel>
+          <FieldLabel htmlFor="select-timezone">{t("examples.combobox.timezone")}</FieldLabel>
           <FieldDescription>
             Choose your local timezone for accurate scheduling.
           </FieldDescription>
@@ -304,7 +309,7 @@ function SelectFields() {
             </SelectContent>
           </Select>
           <FieldDescription>
-            This field contains validation errors.
+            {t("visitor.thisFieldContainsValidationErrors")}
           </FieldDescription>
         </Field>
         <Field data-disabled>
@@ -325,7 +330,7 @@ function SelectFields() {
               </SelectGroup>
             </SelectContent>
           </Select>
-          <FieldDescription>This field is currently disabled.</FieldDescription>
+          <FieldDescription>{t("examples.input.fieldCurrentlyDisabled")}</FieldDescription>
         </Field>
       </FieldGroup>
     </Example>
@@ -333,6 +338,7 @@ function SelectFields() {
 }
 
 function NativeSelectFields() {
+  const { t } = useTranslations()
   return (
     <Example title="Native Select Fields">
       <FieldGroup>
@@ -343,26 +349,26 @@ function NativeSelectFields() {
           <NativeSelect id="native-select-basic">
             <NativeSelectOption value="">Choose an option</NativeSelectOption>
             <NativeSelectOption value="option1">Option 1</NativeSelectOption>
-            <NativeSelectOption value="option2">Option 2</NativeSelectOption>
-            <NativeSelectOption value="option3">Option 3</NativeSelectOption>
+            <NativeSelectOption value="option2">{t("visitor.option2")}</NativeSelectOption>
+            <NativeSelectOption value="option3">{t("visitor.option3")}</NativeSelectOption>
           </NativeSelect>
         </Field>
         <Field>
-          <FieldLabel htmlFor="native-select-country">Country</FieldLabel>
+          <FieldLabel htmlFor="native-select-country">{t("examples.shared.country")}</FieldLabel>
           <NativeSelect id="native-select-country">
             <NativeSelectOption value="">
               Select your country
             </NativeSelectOption>
-            <NativeSelectOption value="us">United States</NativeSelectOption>
-            <NativeSelectOption value="uk">United Kingdom</NativeSelectOption>
-            <NativeSelectOption value="ca">Canada</NativeSelectOption>
+            <NativeSelectOption value="us">{t("examples.input.unitedStates")}</NativeSelectOption>
+            <NativeSelectOption value="uk">{t("examples.input.unitedKingdom")}</NativeSelectOption>
+            <NativeSelectOption value="ca">{t("examples.input.canada")}</NativeSelectOption>
           </NativeSelect>
           <FieldDescription>
             Select the country where you currently reside.
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="native-select-timezone">Timezone</FieldLabel>
+          <FieldLabel htmlFor="native-select-timezone">{t("examples.combobox.timezone")}</FieldLabel>
           <FieldDescription>
             Choose your local timezone for accurate scheduling.
           </FieldDescription>
@@ -379,13 +385,13 @@ function NativeSelectFields() {
           </FieldLabel>
           <NativeSelect id="native-select-grouped">
             <NativeSelectOption value="">Select a region</NativeSelectOption>
-            <NativeSelectOptGroup label="North America">
-              <NativeSelectOption value="us">United States</NativeSelectOption>
-              <NativeSelectOption value="ca">Canada</NativeSelectOption>
+            <NativeSelectOptGroup label={t("examples.select.northAmerica")}>
+              <NativeSelectOption value="us">{t("examples.input.unitedStates")}</NativeSelectOption>
+              <NativeSelectOption value="ca">{t("examples.input.canada")}</NativeSelectOption>
               <NativeSelectOption value="mx">Mexico</NativeSelectOption>
             </NativeSelectOptGroup>
             <NativeSelectOptGroup label="Europe">
-              <NativeSelectOption value="uk">United Kingdom</NativeSelectOption>
+              <NativeSelectOption value="uk">{t("examples.input.unitedKingdom")}</NativeSelectOption>
               <NativeSelectOption value="fr">France</NativeSelectOption>
               <NativeSelectOption value="de">Germany</NativeSelectOption>
             </NativeSelectOptGroup>
@@ -403,11 +409,11 @@ function NativeSelectFields() {
               This field has an error
             </NativeSelectOption>
             <NativeSelectOption value="option1">Option 1</NativeSelectOption>
-            <NativeSelectOption value="option2">Option 2</NativeSelectOption>
-            <NativeSelectOption value="option3">Option 3</NativeSelectOption>
+            <NativeSelectOption value="option2">{t("visitor.option2")}</NativeSelectOption>
+            <NativeSelectOption value="option3">{t("visitor.option3")}</NativeSelectOption>
           </NativeSelect>
           <FieldDescription>
-            This field contains validation errors.
+            {t("visitor.thisFieldContainsValidationErrors")}
           </FieldDescription>
         </Field>
         <Field data-disabled>
@@ -417,10 +423,10 @@ function NativeSelectFields() {
           <NativeSelect id="native-select-disabled-field" disabled>
             <NativeSelectOption value="">Cannot select</NativeSelectOption>
             <NativeSelectOption value="option1">Option 1</NativeSelectOption>
-            <NativeSelectOption value="option2">Option 2</NativeSelectOption>
-            <NativeSelectOption value="option3">Option 3</NativeSelectOption>
+            <NativeSelectOption value="option2">{t("visitor.option2")}</NativeSelectOption>
+            <NativeSelectOption value="option3">{t("visitor.option3")}</NativeSelectOption>
           </NativeSelect>
-          <FieldDescription>This field is currently disabled.</FieldDescription>
+          <FieldDescription>{t("examples.input.fieldCurrentlyDisabled")}</FieldDescription>
         </Field>
       </FieldGroup>
     </Example>
@@ -428,6 +434,7 @@ function NativeSelectFields() {
 }
 
 function CheckboxFields() {
+  const { t } = useTranslations()
   return (
     <Example title="Checkbox Fields">
       <FieldGroup>
@@ -439,7 +446,7 @@ function CheckboxFields() {
         </Field>
         <Field orientation="horizontal">
           <FieldLabel htmlFor="checkbox-right">
-            Accept terms and conditions
+            {t("examples.shared.acceptTermsAndConditions")}
           </FieldLabel>
           <Checkbox id="checkbox-right" />
         </Field>
@@ -458,9 +465,9 @@ function CheckboxFields() {
           <Field orientation="horizontal">
             <Checkbox id="checkbox-with-title" />
             <FieldContent>
-              <FieldTitle>Enable Touch ID</FieldTitle>
+              <FieldTitle>{t("examples.radio.enableTouchId")}</FieldTitle>
               <FieldDescription>
-                Enable Touch ID to quickly unlock your device.
+                {t("visitor.enableTouchIdToQuicklyUnlock")}
               </FieldDescription>
             </FieldContent>
           </Field>
@@ -482,7 +489,7 @@ function CheckboxFields() {
             <Field orientation="horizontal">
               <Checkbox id="pref-notifications" />
               <FieldLabel htmlFor="pref-notifications">
-                Enable notifications
+                {t("examples.enableNotifications")}
               </FieldLabel>
             </Field>
           </FieldGroup>
@@ -503,43 +510,44 @@ function CheckboxFields() {
 }
 
 function RadioFields() {
+  const { t } = useTranslations()
   return (
     <Example title="Radio Fields">
       <FieldGroup>
         <FieldSet>
-          <FieldLegend variant="label">Subscription Plan</FieldLegend>
+          <FieldLegend variant="label">{t("examples.subscriptionPlan")}</FieldLegend>
           <RadioGroup defaultValue="free">
             <Field orientation="horizontal">
               <RadioGroupItem value="free" id="radio-free" />
-              <FieldLabel htmlFor="radio-free">Free Plan</FieldLabel>
+              <FieldLabel htmlFor="radio-free">{t("visitor.freePlan")}</FieldLabel>
             </Field>
             <Field orientation="horizontal">
               <RadioGroupItem value="pro" id="radio-pro" />
-              <FieldLabel htmlFor="radio-pro">Pro Plan</FieldLabel>
+              <FieldLabel htmlFor="radio-pro">{t("visitor.proPlan")}</FieldLabel>
             </Field>
             <Field orientation="horizontal">
               <RadioGroupItem value="enterprise" id="radio-enterprise" />
-              <FieldLabel htmlFor="radio-enterprise">Enterprise</FieldLabel>
+              <FieldLabel htmlFor="radio-enterprise">{t("examples.radioGroup.enterprise")}</FieldLabel>
             </Field>
           </RadioGroup>
         </FieldSet>
         <FieldSet>
           <FieldLegend variant="label">Battery Level</FieldLegend>
           <FieldDescription>
-            Choose your preferred battery level.
+            {t("visitor.chooseYourPreferredBatteryLevel")}
           </FieldDescription>
           <RadioGroup>
             <Field orientation="horizontal">
               <RadioGroupItem value="high" id="battery-high" />
-              <FieldLabel htmlFor="battery-high">High</FieldLabel>
+              <FieldLabel htmlFor="battery-high">{t("examples.radio.high")}</FieldLabel>
             </Field>
             <Field orientation="horizontal">
               <RadioGroupItem value="medium" id="battery-medium" />
-              <FieldLabel htmlFor="battery-medium">Medium</FieldLabel>
+              <FieldLabel htmlFor="battery-medium">{t("examples.shared.medium")}</FieldLabel>
             </Field>
             <Field orientation="horizontal">
               <RadioGroupItem value="low" id="battery-low" />
-              <FieldLabel htmlFor="battery-low">Low</FieldLabel>
+              <FieldLabel htmlFor="battery-low">{t("examples.radio.low")}</FieldLabel>
             </Field>
           </RadioGroup>
         </FieldSet>
@@ -547,9 +555,9 @@ function RadioFields() {
           <Field orientation="horizontal">
             <RadioGroupItem value="option1" id="radio-content-1" />
             <FieldContent>
-              <FieldLabel htmlFor="radio-content-1">Enable Touch ID</FieldLabel>
+              <FieldLabel htmlFor="radio-content-1">{t("examples.radio.enableTouchId")}</FieldLabel>
               <FieldDescription>
-                Enable Touch ID to quickly unlock your device.
+                {t("visitor.enableTouchIdToQuicklyUnlock")}
               </FieldDescription>
             </FieldContent>
           </Field>
@@ -559,44 +567,44 @@ function RadioFields() {
             <Field orientation="horizontal">
               <RadioGroupItem value="title1" id="radio-title-1" />
               <FieldContent>
-                <FieldTitle>Enable Touch ID</FieldTitle>
+                <FieldTitle>{t("examples.radio.enableTouchId")}</FieldTitle>
                 <FieldDescription>
-                  Enable Touch ID to quickly unlock your device.
+                  {t("visitor.enableTouchIdToQuicklyUnlock")}
                 </FieldDescription>
               </FieldContent>
             </Field>
           </FieldLabel>
         </RadioGroup>
         <FieldSet>
-          <FieldLegend variant="label">Invalid Radio Group</FieldLegend>
+          <FieldLegend variant="label">{t("examples.radio.invalidRadioGroup")}</FieldLegend>
           <RadioGroup isInvalid>
             <Field data-invalid orientation="horizontal">
               <RadioGroupItem value="invalid1" id="radio-invalid-1" />
               <FieldLabel htmlFor="radio-invalid-1">
-                Invalid Option 1
+                {t("examples.radio.invalidOption1")}
               </FieldLabel>
             </Field>
             <Field data-invalid orientation="horizontal">
               <RadioGroupItem value="invalid2" id="radio-invalid-2" />
               <FieldLabel htmlFor="radio-invalid-2">
-                Invalid Option 2
+                {t("examples.radio.invalidOption2")}
               </FieldLabel>
             </Field>
           </RadioGroup>
         </FieldSet>
         <FieldSet>
-          <FieldLegend variant="label">Disabled Radio Group</FieldLegend>
+          <FieldLegend variant="label">{t("examples.radio.disabledRadioGroup")}</FieldLegend>
           <RadioGroup isDisabled>
             <Field data-disabled orientation="horizontal">
               <RadioGroupItem value="disabled1" id="radio-disabled-1" />
               <FieldLabel htmlFor="radio-disabled-1">
-                Disabled Option 1
+                {t("visitor.disabledOption1")}
               </FieldLabel>
             </Field>
             <Field data-disabled orientation="horizontal">
               <RadioGroupItem value="disabled2" id="radio-disabled-2" />
               <FieldLabel htmlFor="radio-disabled-2">
-                Disabled Option 2
+                {t("visitor.disabledOption2")}
               </FieldLabel>
             </Field>
           </RadioGroup>
@@ -607,12 +615,13 @@ function RadioFields() {
 }
 
 function SwitchFields() {
+  const { t } = useTranslations()
   return (
     <Example title="Switch Fields">
       <FieldGroup>
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldLabel htmlFor="switch-airplane">Airplane Mode</FieldLabel>
+            <FieldLabel htmlFor="switch-airplane">{t("examples.switch.airplaneMode")}</FieldLabel>
             <FieldDescription>
               Turn on airplane mode to disable all connections.
             </FieldDescription>
@@ -674,6 +683,7 @@ function SwitchFields() {
 }
 
 function SliderFields() {
+  const { t } = useTranslations()
   const [volume, setVolume] = useState([50])
   const [brightness, setBrightness] = useState([75])
   const [temperature, setTemperature] = useState([0.3, 0.7])
@@ -684,7 +694,7 @@ function SliderFields() {
     <Example title="Slider Fields">
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="slider-volume">Volume</FieldLabel>
+          <FieldLabel htmlFor="slider-volume">{t("ui.kitchenIsland.volume")}</FieldLabel>
           <Slider
             id="slider-volume"
             value={volume}
@@ -736,7 +746,7 @@ function SliderFields() {
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="slider-price-range">Price Range</FieldLabel>
+          <FieldLabel htmlFor="slider-price-range">{t("examples.field.priceRange")}</FieldLabel>
           <Slider
             id="slider-price-range"
             value={priceRange}
@@ -913,6 +923,7 @@ function InputOTPFields() {
 }
 
 function HorizontalFields() {
+  const { t } = useTranslations()
   const basicItems = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -924,14 +935,14 @@ function HorizontalFields() {
       <FieldGroup className="**:data-[slot=field-content]:min-w-48">
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldLabel htmlFor="horizontal-input">Username</FieldLabel>
+            <FieldLabel htmlFor="horizontal-input">{t("examples.username")}</FieldLabel>
             <FieldDescription>Enter your preferred username.</FieldDescription>
           </FieldContent>
           <Input id="horizontal-input" placeholder="johndoe" />
         </Field>
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldLabel htmlFor="horizontal-textarea">Bio</FieldLabel>
+            <FieldLabel htmlFor="horizontal-textarea">{t("ui.githubProfile.bio")}</FieldLabel>
             <FieldDescription>
               Write a short description about yourself.
             </FieldDescription>
@@ -944,7 +955,7 @@ function HorizontalFields() {
         <Field orientation="horizontal">
           <FieldContent>
             <FieldLabel htmlFor="horizontal-switch">
-              Email Notifications
+              {t("ui.preferences.emailNotifications")}
             </FieldLabel>
             <FieldDescription>
               Receive email updates about your account.
@@ -957,7 +968,7 @@ function HorizontalFields() {
             <FieldLabel htmlFor="horizontal-select">Favorite Fruit</FieldLabel>
             <FieldDescription>Choose your favorite fruit.</FieldDescription>
           </FieldContent>
-          <Select placeholder="Select a fruit">
+          <Select placeholder={t("examples.select.aFruit")}>
             <SelectTrigger id="horizontal-select">
               <SelectValue />
             </SelectTrigger>
@@ -974,19 +985,19 @@ function HorizontalFields() {
         </Field>
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldLabel htmlFor="horizontal-native-select">Country</FieldLabel>
+            <FieldLabel htmlFor="horizontal-native-select">{t("examples.shared.country")}</FieldLabel>
             <FieldDescription>Select your country.</FieldDescription>
           </FieldContent>
           <NativeSelect id="horizontal-native-select">
             <NativeSelectOption value="">Select a country</NativeSelectOption>
-            <NativeSelectOption value="us">United States</NativeSelectOption>
-            <NativeSelectOption value="uk">United Kingdom</NativeSelectOption>
-            <NativeSelectOption value="ca">Canada</NativeSelectOption>
+            <NativeSelectOption value="us">{t("examples.input.unitedStates")}</NativeSelectOption>
+            <NativeSelectOption value="uk">{t("examples.input.unitedKingdom")}</NativeSelectOption>
+            <NativeSelectOption value="ca">{t("examples.input.canada")}</NativeSelectOption>
           </NativeSelect>
         </Field>
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldLabel htmlFor="horizontal-slider">Volume</FieldLabel>
+            <FieldLabel htmlFor="horizontal-slider">{t("ui.kitchenIsland.volume")}</FieldLabel>
             <FieldDescription>Adjust the volume level.</FieldDescription>
           </FieldContent>
           <Slider id="horizontal-slider" defaultValue={[50]} maxValue={100} />

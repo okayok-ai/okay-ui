@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -31,6 +35,7 @@ export default function AccordionExample() {
 }
 
 function AccordionBasic() {
+  const { t } = useTranslations()
   const items = [
     {
       value: "item-1",
@@ -52,7 +57,7 @@ function AccordionBasic() {
   ]
 
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <Accordion className="mx-auto max-w-lg">
         {items.map((item) => (
           <AccordionItem key={item.value} value={item.value}>
@@ -153,6 +158,7 @@ function AccordionWithBorders() {
 }
 
 function AccordionInCard() {
+  const { t } = useTranslations()
   const items = [
     {
       value: "plans",
@@ -263,7 +269,7 @@ function AccordionInCard() {
     <Example title="In Card">
       <Card className="mx-auto w-full max-w-lg gap-4">
         <CardHeader>
-          <CardTitle>Subscription & Billing</CardTitle>
+          <CardTitle>{t("examples.accordion.subscriptionAndBilling")}</CardTitle>
           <CardDescription>
             Common questions about your account, plans, and payments
           </CardDescription>

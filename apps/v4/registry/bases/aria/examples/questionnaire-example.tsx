@@ -128,6 +128,8 @@ function useQuestionnaireForm() {
   const { locale, t } = useTranslations()
 
   function submitQuestionnaire(event: React.FormEvent<HTMLFormElement>) {
+  const { t } = useTranslations()
+
     event.preventDefault()
 
     const formData = new FormData(event.currentTarget)
@@ -161,6 +163,7 @@ export default function QuestionnaireExample() {
 }
 
 function QuestionnaireDisabled() {
+  const { t } = useTranslations()
   const { t, submitQuestionnaire } = useQuestionnaireForm()
 
   return (
@@ -178,19 +181,19 @@ function QuestionnaireDisabled() {
           </QuestionnaireDescription>
           <QuestionnaireChoices>
             <QuestionnaireChoice value="plus">
-              <span className="font-medium">Plus</span>
+              <span className="font-medium">{t("examples.radioGroup.plus")}</span>
               <QuestionnaireChoiceDescription>
                 {t("examples.questionnaire.individualsSmallTeams")}
               </QuestionnaireChoiceDescription>
             </QuestionnaireChoice>
             <QuestionnaireChoice value="pro">
-              <span className="font-medium">Pro</span>
+              <span className="font-medium">{t("examples.radioGroup.pro")}</span>
               <QuestionnaireChoiceDescription>
                 {t("examples.questionnaire.forGrowingBusinesses")}
               </QuestionnaireChoiceDescription>
             </QuestionnaireChoice>
             <QuestionnaireChoice value="enterprise" disabled>
-              <span className="font-medium">Enterprise</span>
+              <span className="font-medium">{t("examples.radioGroup.enterprise")}</span>
               <QuestionnaireChoiceDescription>
                 {t("examples.questionnaire.largeTeamsEnterprises")}
               </QuestionnaireChoiceDescription>
@@ -205,6 +208,7 @@ function QuestionnaireDisabled() {
 }
 
 function QuestionnaireNoDescription() {
+  const { t } = useTranslations()
   const { t, submitQuestionnaire } = useQuestionnaireForm()
 
   return (
@@ -239,6 +243,7 @@ function QuestionnaireNoDescription() {
 }
 
 function QuestionnaireStandalone() {
+  const { t } = useTranslations()
   const { t, submitQuestionnaire } = useQuestionnaireForm()
 
   return (
@@ -259,6 +264,7 @@ function QuestionnaireStandalone() {
 }
 
 function QuestionnaireCard() {
+  const { t } = useTranslations()
   const { t, submitQuestionnaire } = useQuestionnaireForm()
 
   return (
@@ -276,6 +282,7 @@ function QuestionnaireCard() {
 }
 
 function QuestionnaireDialog() {
+  const { t } = useTranslations()
   const copyText = useCopy()
   const { t, submitQuestionnaire } = useQuestionnaireForm()
 

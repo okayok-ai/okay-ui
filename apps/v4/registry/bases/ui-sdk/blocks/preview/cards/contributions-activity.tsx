@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
@@ -23,6 +25,8 @@ import {
 } from "@/registry/bases/ui-sdk/ui/field"
 
 export function ContributionsActivity() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/aria/ui/button"
@@ -39,6 +41,8 @@ const CURRENCIES = [
 ]
 
 export function Preferences() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

@@ -1,11 +1,15 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { SignupForm } from "@/registry/bases/base/blocks/signup-02/components/signup-form"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export default function SignupPage() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

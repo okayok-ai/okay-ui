@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -33,6 +35,8 @@ import { Textarea } from "@/registry/bases/radix/ui/textarea"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function PayoutThreshold() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [amount, setAmount] = React.useState([2500])

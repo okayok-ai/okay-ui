@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -29,8 +33,9 @@ export default function KbdExample() {
 }
 
 function KbdBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <div className="flex items-center gap-2">
         <Kbd>Ctrl</Kbd>
         <Kbd>⌘K</Kbd>
@@ -113,6 +118,7 @@ function KbdWithIcons() {
 }
 
 function KbdWithIconsAndText() {
+  const { t } = useTranslations()
   return (
     <Example title="With Icons and Text">
       <KbdGroup>
@@ -124,7 +130,7 @@ function KbdWithIconsAndText() {
             phosphor="ArrowLeftIcon"
             remixicon="RiArrowLeftLine"
           />
-          Left
+          {t("visitor.left")}
         </Kbd>
         <Kbd>
           <IconPlaceholder
@@ -178,10 +184,11 @@ function KbdInTooltip() {
 }
 
 function KbdWithSamp() {
+  const { t } = useTranslations()
   return (
     <Example title="With samp">
       <Kbd>
-        <samp>File</samp>
+        <samp>{t("examples.file")}</samp>
       </Kbd>
     </Example>
   )

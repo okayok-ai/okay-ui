@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -45,11 +47,12 @@ function ProgressValues() {
 }
 
 function ProgressWithLabel() {
+  const { t } = useTranslations()
   return (
     <Example title="With Label">
       <Field>
         <FieldLabel htmlFor="progress-upload">
-          <span>Upload progress</span>
+          <span>{t("examples.progress.uploadProgress")}</span>
           <span className="ml-auto">66%</span>
         </FieldLabel>
         <Progress value={66} className="w-full" id="progress-upload" />

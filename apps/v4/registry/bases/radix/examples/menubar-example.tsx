@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -53,11 +55,12 @@ export default function MenubarExample() {
 }
 
 function MenubarBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <Menubar>
         <MenubarMenu>
-          <MenubarTrigger>File</MenubarTrigger>
+          <MenubarTrigger>{t("examples.file")}</MenubarTrigger>
           <MenubarContent>
             <MenubarGroup>
               <MenubarItem>
@@ -66,7 +69,7 @@ function MenubarBasic() {
               <MenubarItem>
                 New Window <MenubarShortcut>⌘N</MenubarShortcut>
               </MenubarItem>
-              <MenubarItem disabled>New Incognito Window</MenubarItem>
+              <MenubarItem disabled>{t("examples.menubar.newIncognitoWindow")}</MenubarItem>
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarGroup>
@@ -77,7 +80,7 @@ function MenubarBasic() {
           </MenubarContent>
         </MenubarMenu>
         <MenubarMenu>
-          <MenubarTrigger>Edit</MenubarTrigger>
+          <MenubarTrigger>{t("examples.edit")}</MenubarTrigger>
           <MenubarContent>
             <MenubarGroup>
               <MenubarItem>
@@ -89,9 +92,9 @@ function MenubarBasic() {
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarGroup>
-              <MenubarItem>Cut</MenubarItem>
-              <MenubarItem>Copy</MenubarItem>
-              <MenubarItem>Paste</MenubarItem>
+              <MenubarItem>{t("examples.shared.cut")}</MenubarItem>
+              <MenubarItem>{t("common.copy")}</MenubarItem>
+              <MenubarItem>{t("examples.shared.paste")}</MenubarItem>
             </MenubarGroup>
           </MenubarContent>
         </MenubarMenu>
@@ -101,18 +104,19 @@ function MenubarBasic() {
 }
 
 function MenubarWithSubmenu() {
+  const { t } = useTranslations()
   return (
     <Example title="With Submenu">
       <Menubar>
         <MenubarMenu>
-          <MenubarTrigger>File</MenubarTrigger>
+          <MenubarTrigger>{t("examples.file")}</MenubarTrigger>
           <MenubarContent>
             <MenubarSub>
-              <MenubarSubTrigger>Share</MenubarSubTrigger>
+              <MenubarSubTrigger>{t("create.share")}</MenubarSubTrigger>
               <MenubarSubContent>
                 <MenubarGroup>
-                  <MenubarItem>Email link</MenubarItem>
-                  <MenubarItem>Messages</MenubarItem>
+                  <MenubarItem>{t("examples.menubar.emailLink")}</MenubarItem>
+                  <MenubarItem>{t("examples.menubar.messages")}</MenubarItem>
                   <MenubarItem>Notes</MenubarItem>
                 </MenubarGroup>
               </MenubarSubContent>
@@ -126,7 +130,7 @@ function MenubarWithSubmenu() {
           </MenubarContent>
         </MenubarMenu>
         <MenubarMenu>
-          <MenubarTrigger>Edit</MenubarTrigger>
+          <MenubarTrigger>{t("examples.edit")}</MenubarTrigger>
           <MenubarContent>
             <MenubarGroup>
               <MenubarItem>
@@ -138,20 +142,20 @@ function MenubarWithSubmenu() {
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarSub>
-              <MenubarSubTrigger>Find</MenubarSubTrigger>
+              <MenubarSubTrigger>{t("examples.menubar.find2")}</MenubarSubTrigger>
               <MenubarSubContent>
                 <MenubarGroup>
-                  <MenubarItem>Find...</MenubarItem>
-                  <MenubarItem>Find Next</MenubarItem>
-                  <MenubarItem>Find Previous</MenubarItem>
+                  <MenubarItem>{t("examples.menubar.find")}</MenubarItem>
+                  <MenubarItem>{t("examples.menubar.findNext")}</MenubarItem>
+                  <MenubarItem>{t("examples.menubar.findPrevious")}</MenubarItem>
                 </MenubarGroup>
               </MenubarSubContent>
             </MenubarSub>
             <MenubarSeparator />
             <MenubarGroup>
-              <MenubarItem>Cut</MenubarItem>
-              <MenubarItem>Copy</MenubarItem>
-              <MenubarItem>Paste</MenubarItem>
+              <MenubarItem>{t("examples.shared.cut")}</MenubarItem>
+              <MenubarItem>{t("common.copy")}</MenubarItem>
+              <MenubarItem>{t("examples.shared.paste")}</MenubarItem>
             </MenubarGroup>
           </MenubarContent>
         </MenubarMenu>
@@ -161,18 +165,19 @@ function MenubarWithSubmenu() {
 }
 
 function MenubarWithCheckboxes() {
+  const { t } = useTranslations()
   return (
     <Example title="With Checkboxes">
       <Menubar>
         <MenubarMenu>
-          <MenubarTrigger>View</MenubarTrigger>
+          <MenubarTrigger>{t("examples.view")}</MenubarTrigger>
           <MenubarContent className="w-64">
             <MenubarGroup>
               <MenubarCheckboxItem>
-                Always Show Bookmarks Bar
+                {t("examples.menubar.alwaysShowBookmarksBar")}
               </MenubarCheckboxItem>
               <MenubarCheckboxItem checked>
-                Always Show Full URLs
+                {t("visitor.alwaysShowFullUrls")}
               </MenubarCheckboxItem>
             </MenubarGroup>
             <MenubarSeparator />
@@ -187,11 +192,11 @@ function MenubarWithCheckboxes() {
           </MenubarContent>
         </MenubarMenu>
         <MenubarMenu>
-          <MenubarTrigger>Format</MenubarTrigger>
+          <MenubarTrigger>{t("examples.menubar.format")}</MenubarTrigger>
           <MenubarContent>
-            <MenubarCheckboxItem checked>Strikethrough</MenubarCheckboxItem>
-            <MenubarCheckboxItem>Code</MenubarCheckboxItem>
-            <MenubarCheckboxItem>Superscript</MenubarCheckboxItem>
+            <MenubarCheckboxItem checked>{t("examples.menubar.strikethrough")}</MenubarCheckboxItem>
+            <MenubarCheckboxItem>{t("common.code")}</MenubarCheckboxItem>
+            <MenubarCheckboxItem>{t("examples.menubar.superscript")}</MenubarCheckboxItem>
           </MenubarContent>
         </MenubarMenu>
       </Menubar>
@@ -200,6 +205,7 @@ function MenubarWithCheckboxes() {
 }
 
 function MenubarWithRadio() {
+  const { t } = useTranslations()
   const [user, setUser] = React.useState("benoit")
   const [theme, setTheme] = React.useState("system")
 
@@ -207,7 +213,7 @@ function MenubarWithRadio() {
     <Example title="With Radio">
       <Menubar>
         <MenubarMenu>
-          <MenubarTrigger>Profiles</MenubarTrigger>
+          <MenubarTrigger>{t("examples.menubar.profiles")}</MenubarTrigger>
           <MenubarContent>
             <MenubarRadioGroup value={user} onValueChange={setUser}>
               <MenubarRadioItem value="andy">Andy</MenubarRadioItem>
@@ -216,18 +222,18 @@ function MenubarWithRadio() {
             </MenubarRadioGroup>
             <MenubarSeparator />
             <MenubarGroup>
-              <MenubarItem inset>Edit...</MenubarItem>
-              <MenubarItem inset>Add Profile...</MenubarItem>
+              <MenubarItem inset>{t("examples.menubar.edit")}</MenubarItem>
+              <MenubarItem inset>{t("examples.menubar.addProfile")}</MenubarItem>
             </MenubarGroup>
           </MenubarContent>
         </MenubarMenu>
         <MenubarMenu>
-          <MenubarTrigger>Theme</MenubarTrigger>
+          <MenubarTrigger>{t("create.theme")}</MenubarTrigger>
           <MenubarContent>
             <MenubarRadioGroup value={theme} onValueChange={setTheme}>
-              <MenubarRadioItem value="light">Light</MenubarRadioItem>
-              <MenubarRadioItem value="dark">Dark</MenubarRadioItem>
-              <MenubarRadioItem value="system">System</MenubarRadioItem>
+              <MenubarRadioItem value="light">{t("examples.light")}</MenubarRadioItem>
+              <MenubarRadioItem value="dark">{t("examples.dark")}</MenubarRadioItem>
+              <MenubarRadioItem value="system">{t("examples.system")}</MenubarRadioItem>
             </MenubarRadioGroup>
           </MenubarContent>
         </MenubarMenu>
@@ -237,11 +243,12 @@ function MenubarWithRadio() {
 }
 
 function MenubarWithIcons() {
+  const { t } = useTranslations()
   return (
     <Example title="With Icons">
       <Menubar>
         <MenubarMenu>
-          <MenubarTrigger>File</MenubarTrigger>
+          <MenubarTrigger>{t("examples.file")}</MenubarTrigger>
           <MenubarContent>
             <MenubarGroup>
               <MenubarItem>
@@ -262,7 +269,7 @@ function MenubarWithIcons() {
                   phosphor="FolderIcon"
                   remixicon="RiFolderLine"
                 />
-                Open Folder
+                {t("visitor.openFolder")}
               </MenubarItem>
             </MenubarGroup>
             <MenubarSeparator />
@@ -281,7 +288,7 @@ function MenubarWithIcons() {
           </MenubarContent>
         </MenubarMenu>
         <MenubarMenu>
-          <MenubarTrigger>More</MenubarTrigger>
+          <MenubarTrigger>{t("examples.more")}</MenubarTrigger>
           <MenubarContent>
             <MenubarGroup>
               <MenubarItem>
@@ -292,7 +299,7 @@ function MenubarWithIcons() {
                   phosphor="CircleDashedIcon"
                   remixicon="RiLoaderLine"
                 />
-                Settings
+                {t("examples.settings")}
               </MenubarItem>
               <MenubarItem>
                 <IconPlaceholder
@@ -302,7 +309,7 @@ function MenubarWithIcons() {
                   phosphor="CircleDashedIcon"
                   remixicon="RiLoaderLine"
                 />
-                Help
+                {t("examples.shared.help")}
               </MenubarItem>
               <MenubarSeparator />
               <MenubarItem variant="destructive">
@@ -313,7 +320,7 @@ function MenubarWithIcons() {
                   phosphor="CircleDashedIcon"
                   remixicon="RiLoaderLine"
                 />
-                Delete
+                {t("examples.delete")}
               </MenubarItem>
             </MenubarGroup>
           </MenubarContent>
@@ -324,11 +331,12 @@ function MenubarWithIcons() {
 }
 
 function MenubarWithShortcuts() {
+  const { t } = useTranslations()
   return (
     <Example title="With Shortcuts">
       <Menubar>
         <MenubarMenu>
-          <MenubarTrigger>File</MenubarTrigger>
+          <MenubarTrigger>{t("examples.file")}</MenubarTrigger>
           <MenubarContent>
             <MenubarGroup>
               <MenubarItem>
@@ -344,7 +352,7 @@ function MenubarWithShortcuts() {
           </MenubarContent>
         </MenubarMenu>
         <MenubarMenu>
-          <MenubarTrigger>Edit</MenubarTrigger>
+          <MenubarTrigger>{t("examples.edit")}</MenubarTrigger>
           <MenubarContent>
             <MenubarGroup>
               <MenubarItem>
@@ -374,11 +382,12 @@ function MenubarWithShortcuts() {
 }
 
 function MenubarFormat() {
+  const { t } = useTranslations()
   return (
-    <Example title="Format">
+    <Example title={t("examples.menubar.format")}>
       <Menubar>
         <MenubarMenu>
-          <MenubarTrigger>Format</MenubarTrigger>
+          <MenubarTrigger>{t("examples.menubar.format")}</MenubarTrigger>
           <MenubarContent>
             <MenubarGroup>
               <MenubarItem>
@@ -414,20 +423,20 @@ function MenubarFormat() {
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarGroup>
-              <MenubarCheckboxItem checked>Strikethrough</MenubarCheckboxItem>
-              <MenubarCheckboxItem>Code</MenubarCheckboxItem>
+              <MenubarCheckboxItem checked>{t("examples.menubar.strikethrough")}</MenubarCheckboxItem>
+              <MenubarCheckboxItem>{t("common.code")}</MenubarCheckboxItem>
             </MenubarGroup>
           </MenubarContent>
         </MenubarMenu>
         <MenubarMenu>
-          <MenubarTrigger>View</MenubarTrigger>
+          <MenubarTrigger>{t("examples.view")}</MenubarTrigger>
           <MenubarContent>
             <MenubarCheckboxItem>Show Ruler</MenubarCheckboxItem>
             <MenubarCheckboxItem checked>Show Grid</MenubarCheckboxItem>
             <MenubarSeparator />
             <MenubarGroup>
-              <MenubarItem inset>Zoom In</MenubarItem>
-              <MenubarItem inset>Zoom Out</MenubarItem>
+              <MenubarItem inset>{t("examples.command.zoomIn")}</MenubarItem>
+              <MenubarItem inset>{t("examples.command.zoomOut")}</MenubarItem>
             </MenubarGroup>
           </MenubarContent>
         </MenubarMenu>
@@ -437,11 +446,12 @@ function MenubarFormat() {
 }
 
 function MenubarInsert() {
+  const { t } = useTranslations()
   return (
-    <Example title="Insert">
+    <Example title={t("ui.playground.insert")}>
       <Menubar>
         <MenubarMenu>
-          <MenubarTrigger>Insert</MenubarTrigger>
+          <MenubarTrigger>{t("ui.playground.insert")}</MenubarTrigger>
           <MenubarContent>
             <MenubarSub>
               <MenubarSubTrigger>
@@ -456,7 +466,7 @@ function MenubarInsert() {
               </MenubarSubTrigger>
               <MenubarSubContent>
                 <MenubarGroup>
-                  <MenubarItem>Image</MenubarItem>
+                  <MenubarItem>{t("ui.image")}</MenubarItem>
                   <MenubarItem>Video</MenubarItem>
                   <MenubarItem>Audio</MenubarItem>
                 </MenubarGroup>
@@ -520,11 +530,12 @@ function MenubarInsert() {
 }
 
 function MenubarDestructive() {
+  const { t } = useTranslations()
   return (
-    <Example title="Destructive">
+    <Example title={t("examples.destructive")}>
       <Menubar>
         <MenubarMenu>
-          <MenubarTrigger>File</MenubarTrigger>
+          <MenubarTrigger>{t("examples.file")}</MenubarTrigger>
           <MenubarContent className="w-40">
             <MenubarGroup>
               <MenubarItem>
@@ -545,7 +556,7 @@ function MenubarDestructive() {
                   phosphor="FolderIcon"
                   remixicon="RiFolderLine"
                 />
-                Open Folder
+                {t("visitor.openFolder")}
               </MenubarItem>
             </MenubarGroup>
             <MenubarSeparator />
@@ -564,7 +575,7 @@ function MenubarDestructive() {
           </MenubarContent>
         </MenubarMenu>
         <MenubarMenu>
-          <MenubarTrigger>Account</MenubarTrigger>
+          <MenubarTrigger>{t("examples.account")}</MenubarTrigger>
           <MenubarContent>
             <MenubarGroup>
               <MenubarItem>
@@ -575,7 +586,7 @@ function MenubarDestructive() {
                   phosphor="UserIcon"
                   remixicon="RiUserLine"
                 />
-                Profile
+                {t("examples.profile")}
               </MenubarItem>
               <MenubarItem>
                 <IconPlaceholder
@@ -585,7 +596,7 @@ function MenubarDestructive() {
                   phosphor="GearIcon"
                   remixicon="RiSettingsLine"
                 />
-                Settings
+                {t("examples.settings")}
               </MenubarItem>
             </MenubarGroup>
             <MenubarSeparator />
@@ -598,7 +609,7 @@ function MenubarDestructive() {
                   phosphor="SignOutIcon"
                   remixicon="RiLogoutBoxLine"
                 />
-                Sign out
+                {t("examples.signOut")}
               </MenubarItem>
             </MenubarGroup>
             <MenubarSeparator />
@@ -611,7 +622,7 @@ function MenubarDestructive() {
                   phosphor="TrashIcon"
                   remixicon="RiDeleteBinLine"
                 />
-                Delete
+                {t("examples.delete")}
               </MenubarItem>
             </MenubarGroup>
           </MenubarContent>
@@ -622,11 +633,12 @@ function MenubarDestructive() {
 }
 
 function MenubarInDialog() {
+  const { t } = useTranslations()
   return (
     <Example title="In Dialog">
       <Dialog>
         <DialogTrigger asChild>
-          <Button variant="outline">Open Dialog</Button>
+          <Button variant="outline">{t("examples.openDialog")}</Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
@@ -637,7 +649,7 @@ function MenubarInDialog() {
           </DialogHeader>
           <Menubar>
             <MenubarMenu>
-              <MenubarTrigger>File</MenubarTrigger>
+              <MenubarTrigger>{t("examples.file")}</MenubarTrigger>
               <MenubarContent>
                 <MenubarGroup>
                   <MenubarItem>
@@ -648,7 +660,7 @@ function MenubarInDialog() {
                       phosphor="CopyIcon"
                       remixicon="RiFileCopyLine"
                     />
-                    Copy
+                    {t("common.copy")}
                   </MenubarItem>
                   <MenubarItem>
                     <IconPlaceholder
@@ -658,7 +670,7 @@ function MenubarInDialog() {
                       phosphor="ScissorsIcon"
                       remixicon="RiScissorsLine"
                     />
-                    Cut
+                    {t("examples.shared.cut")}
                   </MenubarItem>
                   <MenubarItem>
                     <IconPlaceholder
@@ -668,21 +680,21 @@ function MenubarInDialog() {
                       phosphor="ClipboardIcon"
                       remixicon="RiClipboardLine"
                     />
-                    Paste
+                    {t("examples.shared.paste")}
                   </MenubarItem>
                 </MenubarGroup>
                 <MenubarSeparator />
                 <MenubarSub>
-                  <MenubarSubTrigger>More Options</MenubarSubTrigger>
+                  <MenubarSubTrigger>{t("examples.buttonGroup.moreOptions")}</MenubarSubTrigger>
                   <MenubarSubContent>
                     <MenubarGroup>
-                      <MenubarItem>Save Page...</MenubarItem>
-                      <MenubarItem>Create Shortcut...</MenubarItem>
-                      <MenubarItem>Name Window...</MenubarItem>
+                      <MenubarItem>{t("examples.contextMenu.savePage")}</MenubarItem>
+                      <MenubarItem>{t("examples.contextMenu.createShortcut")}</MenubarItem>
+                      <MenubarItem>{t("examples.contextMenu.nameWindow")}</MenubarItem>
                     </MenubarGroup>
                     <MenubarSeparator />
                     <MenubarGroup>
-                      <MenubarItem>Developer Tools</MenubarItem>
+                      <MenubarItem>{t("examples.contextMenu.developerTools")}</MenubarItem>
                     </MenubarGroup>
                   </MenubarSubContent>
                 </MenubarSub>
@@ -696,13 +708,13 @@ function MenubarInDialog() {
                       phosphor="TrashIcon"
                       remixicon="RiDeleteBinLine"
                     />
-                    Delete
+                    {t("examples.delete")}
                   </MenubarItem>
                 </MenubarGroup>
               </MenubarContent>
             </MenubarMenu>
             <MenubarMenu>
-              <MenubarTrigger>Edit</MenubarTrigger>
+              <MenubarTrigger>{t("examples.edit")}</MenubarTrigger>
               <MenubarContent>
                 <MenubarGroup>
                   <MenubarItem>
@@ -722,6 +734,7 @@ function MenubarInDialog() {
 }
 
 function MenubarWithInset() {
+  const { t } = useTranslations()
   const [showBookmarks, setShowBookmarks] = React.useState(true)
   const [showUrls, setShowUrls] = React.useState(false)
   const [theme, setTheme] = React.useState("system")
@@ -730,10 +743,10 @@ function MenubarWithInset() {
     <Example title="With Inset">
       <Menubar>
         <MenubarMenu>
-          <MenubarTrigger>View</MenubarTrigger>
+          <MenubarTrigger>{t("examples.view")}</MenubarTrigger>
           <MenubarContent className="w-44">
             <MenubarGroup>
-              <MenubarLabel>Actions</MenubarLabel>
+              <MenubarLabel>{t("examples.actions")}</MenubarLabel>
               <MenubarItem>
                 <IconPlaceholder
                   lucide="CopyIcon"
@@ -742,7 +755,7 @@ function MenubarWithInset() {
                   phosphor="CopyIcon"
                   remixicon="RiFileCopyLine"
                 />
-                Copy
+                {t("common.copy")}
               </MenubarItem>
               <MenubarItem>
                 <IconPlaceholder
@@ -752,13 +765,13 @@ function MenubarWithInset() {
                   phosphor="ScissorsIcon"
                   remixicon="RiScissorsLine"
                 />
-                Cut
+                {t("examples.shared.cut")}
               </MenubarItem>
-              <MenubarItem inset>Paste</MenubarItem>
+              <MenubarItem inset>{t("examples.shared.paste")}</MenubarItem>
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarGroup>
-              <MenubarLabel inset>Appearance</MenubarLabel>
+              <MenubarLabel inset>{t("create.appearance")}</MenubarLabel>
               <MenubarCheckboxItem
                 inset
                 checked={showBookmarks}
@@ -771,31 +784,31 @@ function MenubarWithInset() {
                 checked={showUrls}
                 onCheckedChange={setShowUrls}
               >
-                Full URLs
+                {t("examples.menubar.fullUrLs")}
               </MenubarCheckboxItem>
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarGroup>
-              <MenubarLabel inset>Theme</MenubarLabel>
+              <MenubarLabel inset>{t("create.theme")}</MenubarLabel>
               <MenubarRadioGroup value={theme} onValueChange={setTheme}>
                 <MenubarRadioItem inset value="light">
-                  Light
+                  {t("examples.light")}
                 </MenubarRadioItem>
                 <MenubarRadioItem inset value="dark">
-                  Dark
+                  {t("examples.dark")}
                 </MenubarRadioItem>
                 <MenubarRadioItem inset value="system">
-                  System
+                  {t("examples.system")}
                 </MenubarRadioItem>
               </MenubarRadioGroup>
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarSub>
-              <MenubarSubTrigger inset>More Options</MenubarSubTrigger>
+              <MenubarSubTrigger inset>{t("examples.buttonGroup.moreOptions")}</MenubarSubTrigger>
               <MenubarSubContent>
                 <MenubarGroup>
-                  <MenubarItem>Save Page...</MenubarItem>
-                  <MenubarItem>Create Shortcut...</MenubarItem>
+                  <MenubarItem>{t("examples.contextMenu.savePage")}</MenubarItem>
+                  <MenubarItem>{t("examples.contextMenu.createShortcut")}</MenubarItem>
                 </MenubarGroup>
               </MenubarSubContent>
             </MenubarSub>

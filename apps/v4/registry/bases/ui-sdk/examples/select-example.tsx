@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -46,6 +48,7 @@ export default function SelectExample() {
 }
 
 function SelectBasic() {
+  const { t } = useTranslations()
   const items = [
     { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
@@ -55,7 +58,7 @@ function SelectBasic() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <Select items={items}>
         <SelectTrigger>
           <SelectValue />
@@ -179,6 +182,7 @@ function SelectWithIcons() {
 }
 
 function SelectWithGroups() {
+  const { t } = useTranslations()
   const fruits = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -202,7 +206,7 @@ function SelectWithGroups() {
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectLabel>Fruits</SelectLabel>
+            <SelectLabel>{t("examples.select.fruits")}</SelectLabel>
             {fruits.map((item) => (
               <SelectItem key={item.value} value={item.value}>
                 {item.label}
@@ -211,7 +215,7 @@ function SelectWithGroups() {
           </SelectGroup>
           <SelectSeparator />
           <SelectGroup>
-            <SelectLabel>Vegetables</SelectLabel>
+            <SelectLabel>{t("examples.select.vegetables")}</SelectLabel>
             {vegetables.map((item) => (
               <SelectItem key={item.value} value={item.value}>
                 {item.label}
@@ -296,6 +300,7 @@ function SelectSizes() {
 }
 
 function SelectWithButton() {
+  const { t } = useTranslations()
   const items = [
     { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
@@ -321,7 +326,7 @@ function SelectWithButton() {
             </SelectContent>
           </Select>
           <Button variant="outline" size="sm">
-            Submit
+            {t("examples.submit")}
           </Button>
         </div>
         <div className="flex items-center gap-2">
@@ -339,7 +344,7 @@ function SelectWithButton() {
               </SelectGroup>
             </SelectContent>
           </Select>
-          <Button variant="outline">Submit</Button>
+          <Button variant="outline">{t("examples.submit")}</Button>
         </div>
       </div>
     </Example>
@@ -380,6 +385,7 @@ function SelectItemAligned() {
 }
 
 function SelectDisabled() {
+  const { t } = useTranslations()
   const items = [
     { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
@@ -389,7 +395,7 @@ function SelectDisabled() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Example title="Disabled">
+    <Example title={t("examples.disabled")}>
       <Select items={items} disabled>
         <SelectTrigger>
           <SelectValue />
@@ -469,6 +475,7 @@ function SelectMultiple() {
 }
 
 function SelectInDialog() {
+  const { t } = useTranslations()
   const items = [
     { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
@@ -481,7 +488,7 @@ function SelectInDialog() {
     <Example title="In Dialog">
       <Dialog>
         <DialogTrigger render={<Button variant="outline" />}>
-          Open Dialog
+          {t("examples.openDialog")}
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>

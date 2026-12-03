@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/radix/ui/button"
@@ -14,6 +16,8 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function IndexInvesting() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/base/ui/button"
@@ -25,6 +27,8 @@ import {
 import { Textarea } from "@/registry/bases/base/ui/textarea"
 
 export function GithubProfile() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

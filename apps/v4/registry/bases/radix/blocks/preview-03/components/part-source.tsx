@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -23,6 +25,8 @@ export function PartSource({
   part,
   className,
 }: { part: SourcePart } & Omit<React.ComponentProps<"div">, "part">) {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   if (part.type === "source-url") {

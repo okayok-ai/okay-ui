@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import {
   Area,
@@ -73,13 +75,14 @@ export default function ChartExample() {
 }
 
 function ChartAreaExample() {
+  const { t } = useTranslations()
   return (
-    <Example title="Area Chart">
+    <Example title={t("charts.kind.area")}>
       <Card className="w-full">
         <CardHeader>
-          <CardTitle>Area Chart</CardTitle>
+          <CardTitle>{t("charts.kind.area")}</CardTitle>
           <CardDescription>
-            Showing total visitors for the last 6 months
+            {t("charts.showingLast6")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -160,14 +163,15 @@ const barChartConfig = {
 } satisfies ChartConfig
 
 function ChartBarExample() {
+  const { t } = useTranslations()
   const [params] = useDesignSystemSearchParams()
   const isRounded = !["lyra", "sera"].includes(params.style)
 
   return (
-    <Example title="Bar Chart">
+    <Example title={t("charts.kind.bar")}>
       <Card className="w-full">
         <CardHeader>
-          <CardTitle>Bar Chart - Multiple</CardTitle>
+          <CardTitle>{t("charts.card.barChartMultiple")}</CardTitle>
           <CardDescription>January - June 2024</CardDescription>
         </CardHeader>
         <CardContent>
@@ -211,7 +215,7 @@ function ChartBarExample() {
             />
           </div>
           <div className="leading-none text-muted-foreground">
-            Showing total visitors for the last 6 months
+            {t("charts.showingLast6")}
           </div>
         </CardFooter>
       </Card>
@@ -240,11 +244,12 @@ const lineChartConfig = {
 } satisfies ChartConfig
 
 function ChartLineExample() {
+  const { t } = useTranslations()
   return (
-    <Example title="Line Chart">
+    <Example title={t("charts.kind.line")}>
       <Card className="w-full">
         <CardHeader>
-          <CardTitle>Line Chart - Multiple</CardTitle>
+          <CardTitle>{t("charts.card.lineChartMultiple")}</CardTitle>
           <CardDescription>January - June 2024</CardDescription>
         </CardHeader>
         <CardContent>
@@ -298,7 +303,7 @@ function ChartLineExample() {
                 />
               </div>
               <div className="flex items-center gap-2 leading-none text-muted-foreground">
-                Showing total visitors for the last 6 months
+                {t("charts.showingLast6")}
               </div>
             </div>
           </div>
@@ -343,15 +348,16 @@ const pieChartConfig = {
 } satisfies ChartConfig
 
 function ChartPieExample() {
+  const { t } = useTranslations()
   const totalVisitors = React.useMemo(() => {
     return pieChartData.reduce((acc, curr) => acc + curr.visitors, 0)
   }, [])
 
   return (
-    <Example title="Pie Chart">
+    <Example title={t("charts.kind.pie")}>
       <Card className="w-full">
         <CardHeader className="items-center pb-0">
-          <CardTitle>Pie Chart - Donut with Text</CardTitle>
+          <CardTitle>{t("charts.card.pieChartDonutWithText")}</CardTitle>
           <CardDescription>January - June 2024</CardDescription>
         </CardHeader>
         <CardContent className="flex-1 pb-0">
@@ -393,7 +399,7 @@ function ChartPieExample() {
                             y={(viewBox.cy || 0) + 24}
                             className="fill-muted-foreground"
                           >
-                            Visitors
+                            {t("homeCards.visitors")}
                           </tspan>
                         </text>
                       )
@@ -417,7 +423,7 @@ function ChartPieExample() {
             />
           </div>
           <div className="leading-none text-muted-foreground">
-            Showing total visitors for the last 6 months
+            {t("charts.showingLast6")}
           </div>
         </CardFooter>
       </Card>
@@ -446,13 +452,14 @@ const radarChartConfig = {
 } satisfies ChartConfig
 
 function ChartRadarExample() {
+  const { t } = useTranslations()
   return (
-    <Example title="Radar Chart">
+    <Example title={t("charts.kind.radar")}>
       <Card className="w-full">
         <CardHeader className="items-center pb-4">
-          <CardTitle>Radar Chart - Multiple</CardTitle>
+          <CardTitle>{t("charts.card.radarChartMultiple")}</CardTitle>
           <CardDescription>
-            Showing total visitors for the last 6 months
+            {t("charts.showingLast6")}
           </CardDescription>
         </CardHeader>
         <CardContent className="pb-0">
@@ -512,11 +519,12 @@ const radialChartConfig = {
 } satisfies ChartConfig
 
 function ChartRadialExample() {
+  const { t } = useTranslations()
   return (
-    <Example title="Radial Chart">
+    <Example title={t("charts.kind.radial")}>
       <Card className="w-full">
         <CardHeader>
-          <CardTitle>Radial Chart - Shape</CardTitle>
+          <CardTitle>{t("charts.card.radialChartShape")}</CardTitle>
           <CardDescription>January - June 2024</CardDescription>
         </CardHeader>
         <CardContent className="flex-1 pb-0">
@@ -561,7 +569,7 @@ function ChartRadialExample() {
                             y={(viewBox.cy || 0) + 24}
                             className="fill-muted-foreground"
                           >
-                            Visitors
+                            {t("homeCards.visitors")}
                           </tspan>
                         </text>
                       )
@@ -585,7 +593,7 @@ function ChartRadialExample() {
             />
           </div>
           <div className="leading-none text-muted-foreground">
-            Showing total visitors for the last 6 months
+            {t("charts.showingLast6")}
           </div>
         </CardFooter>
       </Card>

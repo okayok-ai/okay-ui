@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { SidebarLeft } from "@/registry/bases/base/blocks/sidebar-15/components/sidebar-left"
@@ -18,6 +20,8 @@ import {
 } from "@/registry/bases/base/ui/sidebar"
 
 export default function Page() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

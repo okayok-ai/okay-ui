@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -20,44 +24,48 @@ export default function LabelExample() {
 }
 
 function LabelWithCheckbox() {
+  const { t } = useTranslations()
   return (
     <Example title="With Checkbox">
       <Field orientation="horizontal">
         <Checkbox id="label-demo-terms" />
-        <Label htmlFor="label-demo-terms">Accept terms and conditions</Label>
+        <Label htmlFor="label-demo-terms">{t("examples.shared.acceptTermsAndConditions")}</Label>
       </Field>
     </Example>
   )
 }
 
 function LabelWithInput() {
+  const { t } = useTranslations()
   return (
     <Example title="With Input">
       <Field>
-        <Label htmlFor="label-demo-username">Username</Label>
-        <Input id="label-demo-username" placeholder="Username" />
+        <Label htmlFor="label-demo-username">{t("examples.username")}</Label>
+        <Input id="label-demo-username" placeholder={t("examples.username")} />
       </Field>
     </Example>
   )
 }
 
 function LabelDisabled() {
+  const { t } = useTranslations()
   return (
-    <Example title="Disabled">
+    <Example title={t("examples.disabled")}>
       <Field data-disabled={true}>
-        <Label htmlFor="label-demo-disabled">Disabled</Label>
-        <Input id="label-demo-disabled" placeholder="Disabled" disabled />
+        <Label htmlFor="label-demo-disabled">{t("examples.disabled")}</Label>
+        <Input id="label-demo-disabled" placeholder={t("examples.disabled")} disabled />
       </Field>
     </Example>
   )
 }
 
 function LabelWithTextarea() {
+  const { t } = useTranslations()
   return (
     <Example title="With Textarea">
       <Field>
-        <Label htmlFor="label-demo-message">Message</Label>
-        <Textarea id="label-demo-message" placeholder="Message" />
+        <Label htmlFor="label-demo-message">{t("examples.message")}</Label>
+        <Textarea id="label-demo-message" placeholder={t("examples.message")} />
       </Field>
     </Example>
   )

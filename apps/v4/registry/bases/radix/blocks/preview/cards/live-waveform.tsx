@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -493,6 +495,8 @@ const LiveWaveform = ({
 }
 
 export function LiveWaveformCard() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [active, setActive] = useState(false)

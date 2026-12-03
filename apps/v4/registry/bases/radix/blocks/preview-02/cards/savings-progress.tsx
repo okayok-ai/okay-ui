@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Label, Pie, PieChart } from "recharts"
@@ -30,6 +32,8 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function SavingsProgress() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -53,6 +55,8 @@ import { Textarea } from "@/registry/bases/base/ui/textarea"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function UIElements() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [sliderValue, setSliderValue] = React.useState<number[]>([500])

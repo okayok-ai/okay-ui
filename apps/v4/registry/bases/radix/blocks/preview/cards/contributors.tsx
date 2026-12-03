@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import {
@@ -37,6 +39,8 @@ const usernames = [
 ]
 
 export function Contributors() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

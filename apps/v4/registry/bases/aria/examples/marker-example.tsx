@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { toast } from "sonner"
 
 import {
@@ -44,6 +46,7 @@ export default function MarkerExamples() {
 }
 
 function MarkerExample() {
+  const { t } = useTranslations()
   return (
     <Example title="Markers" className="gap-8">
       <Marker>
@@ -76,7 +79,7 @@ function MarkerExample() {
         </MarkerContent>
       </Marker>
       <Marker role="status">
-        <MarkerContent className="shimmer">Thinking...</MarkerContent>
+        <MarkerContent className="shimmer">{t("examples.thinking")}</MarkerContent>
       </Marker>
       <Marker render={(props) => <a href="#" {...props} />}>
         <MarkerIcon>
@@ -152,6 +155,7 @@ function MarkerExample() {
 }
 
 function MarkerBorder() {
+  const { t } = useTranslations()
   return (
     <Example title="Border" className="gap-3">
       <Marker variant="border">
@@ -164,7 +168,7 @@ function MarkerBorder() {
             remixicon="RiGitBranchLine"
           />
         </MarkerIcon>
-        <MarkerContent>Switched to release-candidate</MarkerContent>
+        <MarkerContent>{t("examples.marker.switchedToReleaseCandidate")}</MarkerContent>
       </Marker>
       <Marker variant="border">
         <MarkerIcon>
@@ -176,7 +180,7 @@ function MarkerBorder() {
             remixicon="RiSearchLine"
           />
         </MarkerIcon>
-        <MarkerContent>Reviewed 8 related files</MarkerContent>
+        <MarkerContent>{t("examples.marker.reviewed8RelatedFiles")}</MarkerContent>
       </Marker>
       <Marker variant="border">
         <MarkerIcon>
@@ -188,26 +192,27 @@ function MarkerBorder() {
             remixicon="RiFileTextLine"
           />
         </MarkerIcon>
-        <MarkerContent>Opened implementation notes</MarkerContent>
+        <MarkerContent>{t("examples.marker.openedImplementationNotes")}</MarkerContent>
       </Marker>
     </Example>
   )
 }
 
 function MarkerSeparator() {
+  const { t } = useTranslations()
   return (
     <Example title="Separator" className="gap-8">
       <Marker variant="separator">
-        <MarkerContent>Worked for 42s</MarkerContent>
+        <MarkerContent>{t("examples.marker.workedFor42s")}</MarkerContent>
       </Marker>
       <Marker variant="separator" role="status">
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent>Compacting conversation</MarkerContent>
+        <MarkerContent>{t("examples.marker.compactingConversation")}</MarkerContent>
       </Marker>
       <Marker variant="separator" role="status">
-        <MarkerContent className="shimmer">Reading 4 files</MarkerContent>
+        <MarkerContent className="shimmer">{t("examples.shared.reading4Files")}</MarkerContent>
       </Marker>
       <Marker variant="separator">
         <MarkerIcon>
@@ -219,7 +224,7 @@ function MarkerSeparator() {
             remixicon="RiCheckLine"
           />
         </MarkerIcon>
-        <MarkerContent>Conversation compacted</MarkerContent>
+        <MarkerContent>{t("examples.marker.conversationCompacted")}</MarkerContent>
       </Marker>
       <Marker variant="separator">
         <MarkerContent>
@@ -236,7 +241,7 @@ function MarkerSeparator() {
               phosphor="GitBranchIcon"
               remixicon="RiGitBranchLine"
             />
-            Button
+            {t("examples.button")}
           </Button>
         </MarkerContent>
       </Marker>
@@ -245,6 +250,7 @@ function MarkerSeparator() {
 }
 
 function MarkerAccordion() {
+  const { t } = useTranslations()
   return (
     <Example title="Accordion" containerClassName="min-h-72">
       <Accordion>
@@ -260,7 +266,7 @@ function MarkerAccordion() {
                   remixicon="RiTimeLine"
                 />
               </MarkerIcon>
-              <MarkerContent>Worked for 42s</MarkerContent>
+              <MarkerContent>{t("examples.marker.workedFor42s")}</MarkerContent>
             </Marker>
           </AccordionTrigger>
           <AccordionContent>
@@ -277,8 +283,9 @@ function MarkerAccordion() {
 }
 
 function MarkerDrawer() {
+  const { t } = useTranslations()
   return (
-    <Example title="Drawer">
+    <Example title={t("examples.drawer.drawer")}>
       <Drawer swipeDirection="right">
         <Marker variant="separator">
           <DrawerTrigger render={<Button variant="outline" />}>
@@ -290,14 +297,14 @@ function MarkerDrawer() {
               remixicon="RiSearchLine"
               data-icon="inline-start"
             />
-            Explored 4 files
+            {t("examples.exploredFiles")}
           </DrawerTrigger>
         </Marker>
         <DrawerContent>
           <DrawerHeader>
             <DrawerTitle>File Activity</DrawerTitle>
             <DrawerDescription>
-              Files read while preparing the response.
+              {t("visitor.filesReadWhilePreparingTheResponse")}
             </DrawerDescription>
           </DrawerHeader>
           <div className="grid gap-3 px-4 text-sm">
@@ -316,7 +323,7 @@ function MarkerDrawer() {
           </div>
           <DrawerFooter>
             <DrawerClose render={<Button variant="outline" />}>
-              Close
+              {t("examples.close")}
             </DrawerClose>
           </DrawerFooter>
         </DrawerContent>

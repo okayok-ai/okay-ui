@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -28,6 +30,7 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export default function SidebarInsetExample() {
+  const { t } = useTranslations()
   const data = {
     navMain: [
       {
@@ -202,7 +205,7 @@ export default function SidebarInsetExample() {
       <Sidebar variant="inset">
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Dashboard</SidebarGroupLabel>
+            <SidebarGroupLabel>{t("home.dashboardAlt")}</SidebarGroupLabel>
             <SidebarMenu>
               {data.navMain.map((item) => (
                 <Collapsible
@@ -227,7 +230,7 @@ export default function SidebarInsetExample() {
                           phosphor="CaretRightIcon"
                           remixicon="RiArrowRightSLine"
                         />
-                        <span className="sr-only">Toggle</span>
+                        <span className="sr-only">{t("ui.sidebar.toggle")}</span>
                       </SidebarMenuAction>
                       <CollapsibleContent>
                         <SidebarMenuSub>

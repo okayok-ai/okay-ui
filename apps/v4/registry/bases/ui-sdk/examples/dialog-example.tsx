@@ -123,14 +123,14 @@ function DialogNoCloseButton() {
   const { t } = useTranslations()
 
   return (
-    <Example title="No Close Button" className="items-center justify-center">
+    <Example title={t("examples.noCloseButton")} className="items-center justify-center">
       <Dialog>
         <DialogTrigger render={<Button variant="outline" />}>
-          No Close Button
+          {t("examples.noCloseButton")}
         </DialogTrigger>
         <DialogContent showCloseButton={false}>
           <DialogHeader>
-            <DialogTitle>No Close Button</DialogTitle>
+            <DialogTitle>{t("examples.noCloseButton")}</DialogTitle>
             <DialogDescription>
               This dialog doesn&apos;t have a close button in the top-right
               corner.

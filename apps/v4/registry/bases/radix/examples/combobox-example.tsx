@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -547,12 +549,13 @@ const timezones = [
 ] as const
 
 function ComboboxBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <Combobox items={frameworks}>
-        <ComboboxInput placeholder="Select a framework" />
+        <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} />
         <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
+          <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
             {(item) => (
               <ComboboxItem key={item} value={item}>
@@ -567,12 +570,13 @@ function ComboboxBasic() {
 }
 
 function ComboboxDisabled() {
+  const { t } = useTranslations()
   return (
-    <Example title="Disabled">
+    <Example title={t("examples.disabled")}>
       <Combobox items={frameworks}>
-        <ComboboxInput placeholder="Select a framework" disabled />
+        <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} disabled />
         <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
+          <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
             {(item) => (
               <ComboboxItem key={item} value={item}>
@@ -589,12 +593,13 @@ function ComboboxDisabled() {
 const disabledFrameworks = ["Nuxt.js", "Remix"]
 
 function ComboboxDisabledItems() {
+  const { t } = useTranslations()
   return (
     <Example title="Disabled Items">
       <Combobox items={frameworks}>
-        <ComboboxInput placeholder="Select a framework" />
+        <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} />
         <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
+          <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
             {(item) => (
               <ComboboxItem
@@ -613,13 +618,14 @@ function ComboboxDisabledItems() {
 }
 
 function ComboboxInvalid() {
+  const { t } = useTranslations()
   return (
-    <Example title="Invalid">
+    <Example title={t("examples.inputGroup.invalid")}>
       <div className="flex flex-col gap-4">
         <Combobox items={frameworks}>
-          <ComboboxInput placeholder="Select a framework" aria-invalid="true" />
+          <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} aria-invalid="true" />
           <ComboboxContent>
-            <ComboboxEmpty>No items found.</ComboboxEmpty>
+            <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
             <ComboboxList>
               {(item) => (
                 <ComboboxItem key={item} value={item}>
@@ -631,16 +637,16 @@ function ComboboxInvalid() {
         </Combobox>
         <Field data-invalid>
           <FieldLabel htmlFor="combobox-framework-invalid">
-            Framework
+            {t("examples.combobox.framework")}
           </FieldLabel>
           <Combobox items={frameworks}>
             <ComboboxInput
               id="combobox-framework-invalid"
-              placeholder="Select a framework"
+              placeholder={t("examples.combobox.selectAFramework")}
               aria-invalid
             />
             <ComboboxContent>
-              <ComboboxEmpty>No items found.</ComboboxEmpty>
+              <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
               <ComboboxList>
                 {(item) => (
                   <ComboboxItem key={item} value={item}>
@@ -659,12 +665,13 @@ function ComboboxInvalid() {
 }
 
 function ComboboxWithClear() {
+  const { t } = useTranslations()
   return (
     <Example title="With Clear Button">
       <Combobox items={frameworks} defaultValue={frameworks[0]}>
-        <ComboboxInput placeholder="Select a framework" showClear />
+        <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} showClear />
         <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
+          <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
             {(item) => (
               <ComboboxItem key={item} value={item}>
@@ -679,12 +686,13 @@ function ComboboxWithClear() {
 }
 
 function ComboboxWithGroups() {
+  const { t } = useTranslations()
   return (
     <Example title="With Groups">
       <Combobox items={timezones}>
-        <ComboboxInput placeholder="Select a timezone" />
+        <ComboboxInput placeholder={t("examples.shared.selectATimezone")} />
         <ComboboxContent>
-          <ComboboxEmpty>No timezones found.</ComboboxEmpty>
+          <ComboboxEmpty>{t("examples.combobox.noTimezonesFound")}</ComboboxEmpty>
           <ComboboxList>
             {(group) => (
               <ComboboxGroup key={group.value} items={group.items}>
@@ -706,12 +714,13 @@ function ComboboxWithGroups() {
 }
 
 function ComboboxWithGroupsAndSeparator() {
+  const { t } = useTranslations()
   return (
     <Example title="With Groups and Separator">
       <Combobox items={timezones}>
-        <ComboboxInput placeholder="Select a timezone" />
+        <ComboboxInput placeholder={t("examples.shared.selectATimezone")} />
         <ComboboxContent>
-          <ComboboxEmpty>No timezones found.</ComboboxEmpty>
+          <ComboboxEmpty>{t("examples.combobox.noTimezonesFound")}</ComboboxEmpty>
           <ComboboxList>
             {(group) => (
               <ComboboxGroup key={group.value} items={group.items}>
@@ -734,6 +743,7 @@ function ComboboxWithGroupsAndSeparator() {
 }
 
 function ComboboxWithForm() {
+  const { t } = useTranslations()
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const formData = new FormData(event.target as HTMLFormElement)
@@ -752,16 +762,16 @@ function ComboboxWithForm() {
           >
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="framework">Framework</FieldLabel>
+                <FieldLabel htmlFor="framework">{t("examples.combobox.framework")}</FieldLabel>
                 <Combobox items={frameworks}>
                   <ComboboxInput
                     id="framework"
                     name="framework"
-                    placeholder="Select a framework"
+                    placeholder={t("examples.combobox.selectAFramework")}
                     required
                   />
                   <ComboboxContent>
-                    <ComboboxEmpty>No items found.</ComboboxEmpty>
+                    <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
                     <ComboboxList>
                       {(item) => (
                         <ComboboxItem key={item} value={item}>
@@ -777,7 +787,7 @@ function ComboboxWithForm() {
         </CardContent>
         <CardFooter>
           <Button type="submit" form="form-with-combobox">
-            Submit
+            {t("examples.submit")}
           </Button>
         </CardFooter>
       </Card>
@@ -788,12 +798,13 @@ function ComboboxWithForm() {
 const largeListItems = Array.from({ length: 100 }, (_, i) => `Item ${i + 1}`)
 
 function ComboboxLargeList() {
+  const { t } = useTranslations()
   return (
     <Example title="Large List (100 items)">
       <Combobox items={largeListItems}>
         <ComboboxInput placeholder="Search from 100 items" />
         <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
+          <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
             {(item) => (
               <ComboboxItem key={item} value={item}>
@@ -808,12 +819,13 @@ function ComboboxLargeList() {
 }
 
 function ComboboxAutoHighlight() {
+  const { t } = useTranslations()
   return (
     <Example title="With Auto Highlight">
       <Combobox items={frameworks} autoHighlight>
-        <ComboboxInput placeholder="Select a framework" />
+        <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} />
         <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
+          <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
             {(item) => (
               <ComboboxItem key={item} value={item}>
@@ -828,10 +840,11 @@ function ComboboxAutoHighlight() {
 }
 
 function ComboxboxInputAddon() {
+  const { t } = useTranslations()
   return (
     <Example title="With Icon Addon">
       <Combobox items={timezones}>
-        <ComboboxInput placeholder="Select a timezone">
+        <ComboboxInput placeholder={t("examples.shared.selectATimezone")}>
           <InputGroupAddon>
             <IconPlaceholder
               lucide="GlobeIcon"
@@ -843,7 +856,7 @@ function ComboxboxInputAddon() {
           </InputGroupAddon>
         </ComboboxInput>
         <ComboboxContent alignOffset={-28} className="w-60">
-          <ComboboxEmpty>No timezones found.</ComboboxEmpty>
+          <ComboboxEmpty>{t("examples.combobox.noTimezonesFound")}</ComboboxEmpty>
           <ComboboxList>
             {(group) => (
               <ComboboxGroup key={group.value} items={group.items}>
@@ -865,6 +878,7 @@ function ComboxboxInputAddon() {
 }
 
 function ComboboxInPopup() {
+  const { t } = useTranslations()
   return (
     <Example title="Combobox in Popup">
       <Combobox items={countries} defaultValue={countries[0]}>
@@ -879,8 +893,8 @@ function ComboboxInPopup() {
           <ComboboxValue />
         </ComboboxTrigger>
         <ComboboxContent>
-          <ComboboxInput showTrigger={false} placeholder="Search" />
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
+          <ComboboxInput showTrigger={false} placeholder={t("create.search")} />
+          <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
             {(item) => (
               <ComboboxItem key={item.code} value={item}>
@@ -895,6 +909,7 @@ function ComboboxInPopup() {
 }
 
 function ComboboxMultiple() {
+  const { t } = useTranslations()
   const anchor = useComboboxAnchor()
 
   return (
@@ -918,7 +933,7 @@ function ComboboxMultiple() {
           </ComboboxValue>
         </ComboboxChips>
         <ComboboxContent anchor={anchor}>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
+          <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
             {(item) => (
               <ComboboxItem key={item} value={item}>
@@ -933,6 +948,7 @@ function ComboboxMultiple() {
 }
 
 function ComboboxMultipleDisabled() {
+  const { t } = useTranslations()
   const anchor = useComboboxAnchor()
 
   return (
@@ -957,7 +973,7 @@ function ComboboxMultipleDisabled() {
           </ComboboxValue>
         </ComboboxChips>
         <ComboboxContent anchor={anchor}>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
+          <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
             {(item) => (
               <ComboboxItem key={item} value={item}>
@@ -972,6 +988,7 @@ function ComboboxMultipleDisabled() {
 }
 
 function ComboboxMultipleInvalid() {
+  const { t } = useTranslations()
   const anchor1 = useComboboxAnchor()
   const anchor2 = useComboboxAnchor()
 
@@ -997,7 +1014,7 @@ function ComboboxMultipleInvalid() {
             </ComboboxValue>
           </ComboboxChips>
           <ComboboxContent anchor={anchor1}>
-            <ComboboxEmpty>No items found.</ComboboxEmpty>
+            <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
             <ComboboxList>
               {(item) => (
                 <ComboboxItem key={item} value={item}>
@@ -1009,7 +1026,7 @@ function ComboboxMultipleInvalid() {
         </Combobox>
         <Field data-invalid>
           <FieldLabel htmlFor="combobox-multiple-invalid">
-            Frameworks
+            {t("examples.combobox.frameworks")}
           </FieldLabel>
           <Combobox
             multiple
@@ -1033,7 +1050,7 @@ function ComboboxMultipleInvalid() {
               </ComboboxValue>
             </ComboboxChips>
             <ComboboxContent anchor={anchor2}>
-              <ComboboxEmpty>No items found.</ComboboxEmpty>
+              <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
               <ComboboxList>
                 {(item) => (
                   <ComboboxItem key={item} value={item}>
@@ -1054,6 +1071,7 @@ function ComboboxMultipleInvalid() {
 }
 
 function ComboboxMultipleNoRemove() {
+  const { t } = useTranslations()
   const anchor = useComboboxAnchor()
 
   return (
@@ -1079,7 +1097,7 @@ function ComboboxMultipleNoRemove() {
           </ComboboxValue>
         </ComboboxChips>
         <ComboboxContent anchor={anchor}>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
+          <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
             {(item) => (
               <ComboboxItem key={item} value={item}>
@@ -1094,6 +1112,7 @@ function ComboboxMultipleNoRemove() {
 }
 
 function ComboboxWithCustomItems() {
+  const { t } = useTranslations()
   return (
     <Example title="With Custom Item Rendering">
       <Combobox
@@ -1102,9 +1121,9 @@ function ComboboxWithCustomItems() {
           country.label
         }
       >
-        <ComboboxInput placeholder="Search countries..." />
+        <ComboboxInput placeholder={t("examples.combobox.searchCountries")} />
         <ComboboxContent>
-          <ComboboxEmpty>No countries found.</ComboboxEmpty>
+          <ComboboxEmpty>{t("examples.combobox.noCountriesFound")}</ComboboxEmpty>
           <ComboboxList>
             {(country) => (
               <ComboboxItem key={country.code} value={country}>
@@ -1128,13 +1147,14 @@ function ComboboxWithCustomItems() {
 }
 
 function ComboboxInDialog() {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState(false)
 
   return (
     <Example title="Combobox in Dialog">
       <Dialog open={open} onOpenChange={setOpen} modal={false}>
         <DialogTrigger asChild>
-          <Button variant="outline">Open Dialog</Button>
+          <Button variant="outline">{t("examples.openDialog")}</Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
@@ -1145,15 +1165,15 @@ function ComboboxInDialog() {
           </DialogHeader>
           <Field>
             <FieldLabel htmlFor="framework-dialog" className="sr-only">
-              Framework
+              {t("examples.combobox.framework")}
             </FieldLabel>
             <Combobox items={frameworks}>
               <ComboboxInput
                 id="framework-dialog"
-                placeholder="Select a framework"
+                placeholder={t("examples.combobox.selectAFramework")}
               />
               <ComboboxContent>
-                <ComboboxEmpty>No items found.</ComboboxEmpty>
+                <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
                 <ComboboxList>
                   {(item) => (
                     <ComboboxItem key={item} value={item}>
@@ -1170,7 +1190,7 @@ function ComboboxInDialog() {
               variant="outline"
               onClick={() => setOpen(false)}
             >
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button
               type="button"
@@ -1179,7 +1199,7 @@ function ComboboxInDialog() {
                 setOpen(false)
               }}
             >
-              Confirm
+              {t("examples.confirm")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -1189,12 +1209,13 @@ function ComboboxInDialog() {
 }
 
 function ComboboxWithOtherInputs() {
+  const { t } = useTranslations()
   return (
     <Example title="With Other Inputs">
       <Combobox items={frameworks}>
-        <ComboboxInput placeholder="Select a framework" className="w-52" />
+        <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} className="w-52" />
         <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
+          <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
             {(item) => (
               <ComboboxItem key={item} value={item}>
@@ -1206,7 +1227,7 @@ function ComboboxWithOtherInputs() {
       </Combobox>
       <Select>
         <SelectTrigger className="w-52">
-          <SelectValue placeholder="Select a framework" />
+          <SelectValue placeholder={t("examples.combobox.selectAFramework")} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
@@ -1222,7 +1243,7 @@ function ComboboxWithOtherInputs() {
         variant="outline"
         className="w-52 justify-between font-normal text-muted-foreground style-sera:hidden"
       >
-        Select a framework
+        {t("examples.combobox.selectAFramework")}
         <IconPlaceholder
           lucide="ChevronDownIcon"
           tabler="IconSelector"
@@ -1231,9 +1252,9 @@ function ComboboxWithOtherInputs() {
           remixicon="RiArrowDownSLine"
         />
       </Button>
-      <Input placeholder="Select a framework" className="w-52" />
+      <Input placeholder={t("examples.combobox.selectAFramework")} className="w-52" />
       <InputGroup className="w-52">
-        <InputGroupInput placeholder="Select a framework" />
+        <InputGroupInput placeholder={t("examples.combobox.selectAFramework")} />
         <InputGroupAddon align="inline-end">
           <IconPlaceholder
             lucide="ChevronDownIcon"

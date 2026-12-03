@@ -131,6 +131,8 @@ export const schema = z.object({
 
 // Create a separate component for the drag handle
 function DragHandle({ id }: { id: number }) {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const { attributes, listeners } = useSortable({
@@ -159,6 +161,8 @@ function DragHandle({ id }: { id: number }) {
 }
 
 function buildColumns(copyText: (text: string) => string) {
+  const { t } = useTranslations()
+
   return columnHelper.columns([
   columnHelper.display({
     id: "drag",
@@ -381,6 +385,8 @@ export function DataTable({
 }: {
   data: z.infer<typeof schema>[]
 }) {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [data, setData] = React.useState(() => initialData)
@@ -715,6 +721,8 @@ const chartData = [
 ]
 
 function buildChartConfig(copyText: (text: string) => string) {
+  const { t } = useTranslations()
+
   return {
   desktop: {
     label: copyText("Desktop"),

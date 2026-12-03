@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -35,6 +37,7 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export default function SidebarExample() {
+  const { t } = useTranslations()
   const data = {
     versions: ["1.0.1", "1.1.0-alpha", "2.0.0-beta1"],
     navMain: [
@@ -185,7 +188,7 @@ export default function SidebarExample() {
                 >
                   <Item className="p-0" size="xs">
                     <ItemContent>
-                      <ItemTitle className="text-sm">Documentation</ItemTitle>
+                      <ItemTitle className="text-sm">{t("common.documentation")}</ItemTitle>
                       <ItemDescription>v{selectedVersion}</ItemDescription>
                     </ItemContent>
                     <ItemActions>
@@ -226,11 +229,11 @@ export default function SidebarExample() {
             <SidebarGroup className="py-0">
               <SidebarGroupContent className="relative">
                 <Label htmlFor="search" className="sr-only">
-                  Search
+                  {t("create.search")}
                 </Label>
                 <SidebarInput
                   id="search"
-                  placeholder="Search the docs..."
+                  placeholder={t("ui.sidebar.searchTheDocs")}
                   className="pl-8"
                 />
                 <IconPlaceholder

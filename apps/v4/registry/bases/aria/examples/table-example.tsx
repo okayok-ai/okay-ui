@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -92,17 +94,18 @@ export default function TableExample() {
 }
 
 function TableBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <figure>
         <Table>
           <TableHeader>
             <TableHead isRowHeader className="w-[100px]">
-              Invoice
+              {t("examples.table.invoice")}
             </TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead>Method</TableHead>
-            <TableHead className="text-right">Amount</TableHead>
+            <TableHead>{t("examples.status")}</TableHead>
+            <TableHead>{t("examples.table.method")}</TableHead>
+            <TableHead className="text-right">{t("examples.amount")}</TableHead>
           </TableHeader>
           <TableBody>
             {invoices.slice(0, 3).map((invoice) => (
@@ -117,24 +120,25 @@ function TableBasic() {
             ))}
           </TableBody>
         </Table>
-        <TableCaption>A list of your recent invoices.</TableCaption>
+        <TableCaption>{t("examples.table.listRecentInvoices")}</TableCaption>
       </figure>
     </Example>
   )
 }
 
 function TableWithFooter() {
+  const { t } = useTranslations()
   return (
     <Example title="With Footer">
       <figure>
         <Table>
           <TableHeader>
             <TableHead isRowHeader className="w-[100px]">
-              Invoice
+              {t("examples.table.invoice")}
             </TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead>Method</TableHead>
-            <TableHead className="text-right">Amount</TableHead>
+            <TableHead>{t("examples.status")}</TableHead>
+            <TableHead>{t("examples.table.method")}</TableHead>
+            <TableHead className="text-right">{t("examples.amount")}</TableHead>
           </TableHeader>
           <TableBody>
             {invoices.slice(0, 3).map((invoice) => (
@@ -150,41 +154,42 @@ function TableWithFooter() {
           </TableBody>
           <TableFooter>
             <TableRow>
-              <TableCell colSpan={3}>Total</TableCell>
+              <TableCell colSpan={3}>{t("examples.table.total")}</TableCell>
               <TableCell className="text-right">$2,500.00</TableCell>
             </TableRow>
           </TableFooter>
         </Table>
-        <TableCaption>A list of your recent invoices.</TableCaption>
+        <TableCaption>{t("examples.table.listRecentInvoices")}</TableCaption>
       </figure>
     </Example>
   )
 }
 
 function TableSimple() {
+  const { t } = useTranslations()
   return (
-    <Example title="Simple">
+    <Example title={t("visitor.simple")}>
       <Table>
         <TableHeader>
-          <TableHead isRowHeader>Name</TableHead>
-          <TableHead>Email</TableHead>
-          <TableHead className="text-right">Role</TableHead>
+          <TableHead isRowHeader>{t("examples.name")}</TableHead>
+          <TableHead>{t("examples.email")}</TableHead>
+          <TableHead className="text-right">{t("examples.checkbox.role")}</TableHead>
         </TableHeader>
         <TableBody>
           <TableRow>
             <TableCell className="font-medium">Alex Morgan</TableCell>
             <TableCell>alex@example.com</TableCell>
-            <TableCell className="text-right">Admin</TableCell>
+            <TableCell className="text-right">{t("ui.inviteTeam.admin")}</TableCell>
           </TableRow>
           <TableRow>
             <TableCell className="font-medium">Jordan Lee</TableCell>
             <TableCell>jordan@example.com</TableCell>
-            <TableCell className="text-right">User</TableCell>
+            <TableCell className="text-right">{t("visitor.user")}</TableCell>
           </TableRow>
           <TableRow>
             <TableCell className="font-medium">Taylor Kim</TableCell>
             <TableCell>taylor@example.com</TableCell>
-            <TableCell className="text-right">User</TableCell>
+            <TableCell className="text-right">{t("visitor.user")}</TableCell>
           </TableRow>
         </TableBody>
       </Table>
@@ -193,13 +198,14 @@ function TableSimple() {
 }
 
 function TableWithBadges() {
+  const { t } = useTranslations()
   return (
     <Example title="With Badges">
       <Table>
         <TableHeader>
-          <TableHead isRowHeader>Task</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead className="text-right">Priority</TableHead>
+          <TableHead isRowHeader>{t("ui.tasks.task")}</TableHead>
+          <TableHead>{t("examples.status")}</TableHead>
+          <TableHead className="text-right">{t("ui.tasks.priority")}</TableHead>
         </TableHeader>
         <TableBody>
           <TableRow>
@@ -211,7 +217,7 @@ function TableWithBadges() {
             </TableCell>
             <TableCell className="text-right">
               <span className="inline-flex items-center rounded-full bg-blue-500/10 px-2 py-1 text-xs font-medium text-blue-700 dark:text-blue-400">
-                High
+                {t("examples.radio.high")}
               </span>
             </TableCell>
           </TableRow>
@@ -219,12 +225,12 @@ function TableWithBadges() {
             <TableCell className="font-medium">Implement API</TableCell>
             <TableCell>
               <span className="inline-flex items-center rounded-full bg-yellow-500/10 px-2 py-1 text-xs font-medium text-yellow-700 dark:text-yellow-400">
-                In Progress
+                {t("examples.nativeSelect.inProgress")}
               </span>
             </TableCell>
             <TableCell className="text-right">
               <span className="inline-flex items-center rounded-full bg-gray-500/10 px-2 py-1 text-xs font-medium text-gray-700 dark:text-gray-400">
-                Medium
+                {t("examples.shared.medium")}
               </span>
             </TableCell>
           </TableRow>
@@ -232,12 +238,12 @@ function TableWithBadges() {
             <TableCell className="font-medium">Write tests</TableCell>
             <TableCell>
               <span className="inline-flex items-center rounded-full bg-gray-500/10 px-2 py-1 text-xs font-medium text-gray-700 dark:text-gray-400">
-                Pending
+                {t("ui.invoice.pending")}
               </span>
             </TableCell>
             <TableCell className="text-right">
               <span className="inline-flex items-center rounded-full bg-gray-500/10 px-2 py-1 text-xs font-medium text-gray-700 dark:text-gray-400">
-                Low
+                {t("examples.radio.low")}
               </span>
             </TableCell>
           </TableRow>
@@ -248,17 +254,18 @@ function TableWithBadges() {
 }
 
 function TableWithActions() {
+  const { t } = useTranslations()
   return (
     <Example title="With Actions">
       <Table>
         <TableHeader>
-          <TableHead isRowHeader>Product</TableHead>
-          <TableHead>Price</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
+          <TableHead isRowHeader>{t("examples.table.product")}</TableHead>
+          <TableHead>{t("examples.table.price")}</TableHead>
+          <TableHead className="text-right">{t("examples.actions")}</TableHead>
         </TableHeader>
         <TableBody>
           <TableRow>
-            <TableCell className="font-medium">Wireless Mouse</TableCell>
+            <TableCell className="font-medium">{t("examples.table.wirelessMouse")}</TableCell>
             <TableCell>$29.99</TableCell>
             <TableCell className="text-right">
               <DropdownMenuTrigger>
@@ -270,21 +277,21 @@ function TableWithActions() {
                     phosphor="DotsThreeOutlineIcon"
                     remixicon="RiMoreLine"
                   />
-                  <span className="sr-only">Open menu</span>
+                  <span className="sr-only">{t("examples.openMenu")}</span>
                 </Button>
                 <DropdownMenu placement="bottom end">
-                  <DropdownMenuItem>Edit</DropdownMenuItem>
-                  <DropdownMenuItem>Duplicate</DropdownMenuItem>
+                  <DropdownMenuItem>{t("examples.edit")}</DropdownMenuItem>
+                  <DropdownMenuItem>{t("examples.duplicate")}</DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem variant="destructive">
-                    Delete
+                    {t("examples.delete")}
                   </DropdownMenuItem>
                 </DropdownMenu>
               </DropdownMenuTrigger>
             </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Mechanical Keyboard</TableCell>
+            <TableCell className="font-medium">{t("examples.table.mechanicalKeyboard")}</TableCell>
             <TableCell>$129.99</TableCell>
             <TableCell className="text-right">
               <DropdownMenuTrigger>
@@ -296,21 +303,21 @@ function TableWithActions() {
                     phosphor="DotsThreeOutlineIcon"
                     remixicon="RiMoreLine"
                   />
-                  <span className="sr-only">Open menu</span>
+                  <span className="sr-only">{t("examples.openMenu")}</span>
                 </Button>
                 <DropdownMenu placement="bottom end">
-                  <DropdownMenuItem>Edit</DropdownMenuItem>
-                  <DropdownMenuItem>Duplicate</DropdownMenuItem>
+                  <DropdownMenuItem>{t("examples.edit")}</DropdownMenuItem>
+                  <DropdownMenuItem>{t("examples.duplicate")}</DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem variant="destructive">
-                    Delete
+                    {t("examples.delete")}
                   </DropdownMenuItem>
                 </DropdownMenu>
               </DropdownMenuTrigger>
             </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">USB-C Hub</TableCell>
+            <TableCell className="font-medium">{t("examples.table.usbCHub")}</TableCell>
             <TableCell>$49.99</TableCell>
             <TableCell className="text-right">
               <DropdownMenuTrigger>
@@ -322,14 +329,14 @@ function TableWithActions() {
                     phosphor="DotsThreeOutlineIcon"
                     remixicon="RiMoreLine"
                   />
-                  <span className="sr-only">Open menu</span>
+                  <span className="sr-only">{t("examples.openMenu")}</span>
                 </Button>
                 <DropdownMenu placement="bottom end">
-                  <DropdownMenuItem>Edit</DropdownMenuItem>
-                  <DropdownMenuItem>Duplicate</DropdownMenuItem>
+                  <DropdownMenuItem>{t("examples.edit")}</DropdownMenuItem>
+                  <DropdownMenuItem>{t("examples.duplicate")}</DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem variant="destructive">
-                    Delete
+                    {t("examples.delete")}
                   </DropdownMenuItem>
                 </DropdownMenu>
               </DropdownMenuTrigger>
@@ -367,13 +374,14 @@ const tasks = [
 ]
 
 function TableWithSelect() {
+  const { t } = useTranslations()
   return (
     <Example title="With Select">
       <Table>
         <TableHeader>
-          <TableHead isRowHeader>Task</TableHead>
+          <TableHead isRowHeader>{t("ui.tasks.task")}</TableHead>
           <TableHead>Assignee</TableHead>
-          <TableHead>Status</TableHead>
+          <TableHead>{t("examples.status")}</TableHead>
         </TableHeader>
         <TableBody>
           {tasks.map((item) => (
@@ -405,17 +413,18 @@ function TableWithSelect() {
 }
 
 function TableWithInput() {
+  const { t } = useTranslations()
   return (
     <Example title="With Input">
       <Table>
         <TableHeader>
-          <TableHead isRowHeader>Product</TableHead>
+          <TableHead isRowHeader>{t("examples.table.product")}</TableHead>
           <TableHead>Quantity</TableHead>
-          <TableHead>Price</TableHead>
+          <TableHead>{t("examples.table.price")}</TableHead>
         </TableHeader>
         <TableBody>
           <TableRow>
-            <TableCell className="font-medium">Wireless Mouse</TableCell>
+            <TableCell className="font-medium">{t("examples.table.wirelessMouse")}</TableCell>
             <TableCell>
               <Input
                 type="number"
@@ -427,7 +436,7 @@ function TableWithInput() {
             <TableCell>$29.99</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Mechanical Keyboard</TableCell>
+            <TableCell className="font-medium">{t("examples.table.mechanicalKeyboard")}</TableCell>
             <TableCell>
               <Input
                 type="number"
@@ -439,7 +448,7 @@ function TableWithInput() {
             <TableCell>$129.99</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">USB-C Hub</TableCell>
+            <TableCell className="font-medium">{t("examples.table.usbCHub")}</TableCell>
             <TableCell>
               <Input
                 type="number"

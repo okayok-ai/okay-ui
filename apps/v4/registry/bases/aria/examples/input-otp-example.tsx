@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
 
@@ -46,10 +48,11 @@ export default function InputOTPExample() {
 }
 
 function InputOTPSimple() {
+  const { t } = useTranslations()
   return (
-    <Example title="Simple">
+    <Example title={t("visitor.simple")}>
       <Field>
-        <FieldLabel htmlFor="simple">Simple</FieldLabel>
+        <FieldLabel htmlFor="simple">{t("visitor.simple")}</FieldLabel>
         <InputOTP id="simple" maxLength={6}>
           <InputOTPGroup>
             <InputOTPSlot index={0} />
@@ -69,10 +72,11 @@ function InputOTPSimple() {
 }
 
 function InputOTPPattern() {
+  const { t } = useTranslations()
   return (
-    <Example title="Digits Only">
+    <Example title={t("examples.inputOtp.digitsOnly")}>
       <Field>
-        <FieldLabel htmlFor="digits-only">Digits Only</FieldLabel>
+        <FieldLabel htmlFor="digits-only">{t("examples.inputOtp.digitsOnly")}</FieldLabel>
         <InputOTP id="digits-only" maxLength={6} pattern={REGEXP_ONLY_DIGITS}>
           <InputOTPGroup>
             <InputOTPSlot index={0} />
@@ -150,10 +154,11 @@ function InputOTPAlphanumeric() {
 }
 
 function InputOTPDisabled() {
+  const { t } = useTranslations()
   return (
-    <Example title="Disabled">
+    <Example title={t("examples.disabled")}>
       <Field>
-        <FieldLabel htmlFor="disabled">Disabled</FieldLabel>
+        <FieldLabel htmlFor="disabled">{t("examples.disabled")}</FieldLabel>
         <InputOTP id="disabled" maxLength={6} disabled value="123456">
           <InputOTPGroup>
             <InputOTPSlot index={0} />
@@ -224,11 +229,12 @@ function InputOTPInvalid() {
 }
 
 function InputOTPForm() {
+  const { t } = useTranslations()
   return (
     <Example title="Form">
       <Card className="mx-auto max-w-md">
         <CardHeader>
-          <CardTitle>Verify your login</CardTitle>
+          <CardTitle>{t("examples.inputOtp.verifyYourLogin")}</CardTitle>
           <CardDescription>
             Enter the verification code we sent to your email address:{" "}
             <span className="font-medium">m@example.com</span>.
@@ -239,7 +245,7 @@ function InputOTPForm() {
             <Field>
               <div className="flex items-center justify-between">
                 <FieldLabel htmlFor="otp-verification">
-                  Verification code
+                  {t("visitor.verificationCode")}
                 </FieldLabel>
                 <Button variant="outline" size="xs">
                   <IconPlaceholder
@@ -250,7 +256,7 @@ function InputOTPForm() {
                     remixicon="RiRefreshLine"
                     data-icon="inline-start"
                   />
-                  Resend Code
+                  {t("visitor.resendCode")}
                 </Button>
               </div>
               <InputOTP maxLength={6} id="otp-verification" required>
@@ -267,14 +273,14 @@ function InputOTPForm() {
                 </InputOTPGroup>
               </InputOTP>
               <FieldDescription>
-                <a href="#">I no longer have access to this email address.</a>
+                <a href="#">{t("examples.inputOtp.noLongerHaveAccess")}</a>
               </FieldDescription>
             </Field>
           </form>
         </CardContent>
         <CardFooter className="flex-col gap-2">
           <Button type="submit" className="w-full">
-            Verify
+            {t("visitor.verify")}
           </Button>
           <div className="text-sm text-muted-foreground">
             Having trouble signing in?{" "}
@@ -282,7 +288,7 @@ function InputOTPForm() {
               href="#"
               className="underline underline-offset-4 transition-colors hover:text-primary"
             >
-              Contact support
+              {t("examples.empty.contactSupport")}
             </a>
           </div>
         </CardFooter>

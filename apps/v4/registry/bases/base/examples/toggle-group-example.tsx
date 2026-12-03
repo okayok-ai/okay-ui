@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -49,10 +51,11 @@ export default function ToggleGroupExample() {
 }
 
 function ToggleGroupBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <ToggleGroup multiple spacing={1}>
-        <ToggleGroupItem value="bold" aria-label="Toggle bold">
+        <ToggleGroupItem value="bold" aria-label={t("examples.toggle.bold")}>
           <IconPlaceholder
             lucide="BoldIcon"
             tabler="IconBold"
@@ -61,7 +64,7 @@ function ToggleGroupBasic() {
             remixicon="RiBold"
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="italic" aria-label="Toggle italic">
+        <ToggleGroupItem value="italic" aria-label={t("examples.toggle.italic")}>
           <IconPlaceholder
             lucide="ItalicIcon"
             tabler="IconItalic"
@@ -70,7 +73,7 @@ function ToggleGroupBasic() {
             remixicon="RiItalic"
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="underline" aria-label="Toggle underline">
+        <ToggleGroupItem value="underline" aria-label={t("examples.toggleGroup.toggleUnderline")}>
           <IconPlaceholder
             lucide="UnderlineIcon"
             tabler="IconUnderline"
@@ -85,14 +88,15 @@ function ToggleGroupBasic() {
 }
 
 function ToggleGroupOutline() {
+  const { t } = useTranslations()
   return (
-    <Example title="Outline">
+    <Example title={t("examples.outline")}>
       <ToggleGroup variant="outline" defaultValue={["all"]}>
-        <ToggleGroupItem value="all" aria-label="Toggle all">
-          All
+        <ToggleGroupItem value="all" aria-label={t("examples.toggleGroup.toggleAll")}>
+          {t("visitor.all")}
         </ToggleGroupItem>
-        <ToggleGroupItem value="missed" aria-label="Toggle missed">
-          Missed
+        <ToggleGroupItem value="missed" aria-label={t("examples.toggleGroup.toggleMissed")}>
+          {t("visitor.missed")}
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
@@ -100,10 +104,11 @@ function ToggleGroupOutline() {
 }
 
 function ToggleGroupOutlineWithIcons() {
+  const { t } = useTranslations()
   return (
     <Example title="Outline With Icons">
       <ToggleGroup variant="outline" multiple size="sm">
-        <ToggleGroupItem value="bold" aria-label="Toggle bold">
+        <ToggleGroupItem value="bold" aria-label={t("examples.toggle.bold")}>
           <IconPlaceholder
             lucide="BoldIcon"
             tabler="IconBold"
@@ -112,7 +117,7 @@ function ToggleGroupOutlineWithIcons() {
             remixicon="RiBold"
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="italic" aria-label="Toggle italic">
+        <ToggleGroupItem value="italic" aria-label={t("examples.toggle.italic")}>
           <IconPlaceholder
             lucide="ItalicIcon"
             tabler="IconItalic"
@@ -121,7 +126,7 @@ function ToggleGroupOutlineWithIcons() {
             remixicon="RiItalic"
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="underline" aria-label="Toggle underline">
+        <ToggleGroupItem value="underline" aria-label={t("examples.toggleGroup.toggleUnderline")}>
           <IconPlaceholder
             lucide="UnderlineIcon"
             tabler="IconUnderline"
@@ -136,35 +141,36 @@ function ToggleGroupOutlineWithIcons() {
 }
 
 function ToggleGroupSizes() {
+  const { t } = useTranslations()
   return (
     <Example title="Sizes">
       <div className="flex flex-col gap-4">
         <ToggleGroup size="sm" defaultValue={["top"]} variant="outline">
-          <ToggleGroupItem value="top" aria-label="Toggle top">
-            Top
+          <ToggleGroupItem value="top" aria-label={t("examples.toggleGroup.toggleTop")}>
+            {t("examples.dropdownMenu.top")}
           </ToggleGroupItem>
-          <ToggleGroupItem value="bottom" aria-label="Toggle bottom">
-            Bottom
+          <ToggleGroupItem value="bottom" aria-label={t("examples.toggleGroup.toggleBottom")}>
+            {t("examples.dropdownMenu.bottom")}
           </ToggleGroupItem>
-          <ToggleGroupItem value="left" aria-label="Toggle left">
-            Left
+          <ToggleGroupItem value="left" aria-label={t("examples.toggleGroup.toggleLeft")}>
+            {t("visitor.left")}
           </ToggleGroupItem>
-          <ToggleGroupItem value="right" aria-label="Toggle right">
-            Right
+          <ToggleGroupItem value="right" aria-label={t("examples.toggleGroup.toggleRight")}>
+            {t("examples.dropdownMenu.right")}
           </ToggleGroupItem>
         </ToggleGroup>
         <ToggleGroup defaultValue={["top"]} variant="outline">
-          <ToggleGroupItem value="top" aria-label="Toggle top">
-            Top
+          <ToggleGroupItem value="top" aria-label={t("examples.toggleGroup.toggleTop")}>
+            {t("examples.dropdownMenu.top")}
           </ToggleGroupItem>
-          <ToggleGroupItem value="bottom" aria-label="Toggle bottom">
-            Bottom
+          <ToggleGroupItem value="bottom" aria-label={t("examples.toggleGroup.toggleBottom")}>
+            {t("examples.dropdownMenu.bottom")}
           </ToggleGroupItem>
-          <ToggleGroupItem value="left" aria-label="Toggle left">
-            Left
+          <ToggleGroupItem value="left" aria-label={t("examples.toggleGroup.toggleLeft")}>
+            {t("visitor.left")}
           </ToggleGroupItem>
-          <ToggleGroupItem value="right" aria-label="Toggle right">
-            Right
+          <ToggleGroupItem value="right" aria-label={t("examples.toggleGroup.toggleRight")}>
+            {t("examples.dropdownMenu.right")}
           </ToggleGroupItem>
         </ToggleGroup>
       </div>
@@ -173,20 +179,21 @@ function ToggleGroupSizes() {
 }
 
 function ToggleGroupSpacing() {
+  const { t } = useTranslations()
   return (
     <Example title="With Spacing">
       <ToggleGroup size="sm" defaultValue={["top"]} spacing={2}>
-        <ToggleGroupItem value="top" aria-label="Toggle top">
-          Top
+        <ToggleGroupItem value="top" aria-label={t("examples.toggleGroup.toggleTop")}>
+          {t("examples.dropdownMenu.top")}
         </ToggleGroupItem>
-        <ToggleGroupItem value="bottom" aria-label="Toggle bottom">
-          Bottom
+        <ToggleGroupItem value="bottom" aria-label={t("examples.toggleGroup.toggleBottom")}>
+          {t("examples.dropdownMenu.bottom")}
         </ToggleGroupItem>
-        <ToggleGroupItem value="left" aria-label="Toggle left">
-          Left
+        <ToggleGroupItem value="left" aria-label={t("examples.toggleGroup.toggleLeft")}>
+          {t("visitor.left")}
         </ToggleGroupItem>
-        <ToggleGroupItem value="right" aria-label="Toggle right">
-          Right
+        <ToggleGroupItem value="right" aria-label={t("examples.toggleGroup.toggleRight")}>
+          {t("examples.dropdownMenu.right")}
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
@@ -194,6 +201,7 @@ function ToggleGroupSpacing() {
 }
 
 function ToggleGroupWithIcons() {
+  const { t } = useTranslations()
   return (
     <Example title="With Icons">
       <ToggleGroup multiple variant="outline" spacing={2} size="sm">
@@ -209,7 +217,7 @@ function ToggleGroupWithIcons() {
             phosphor="StarIcon"
             remixicon="RiStarLine"
           />
-          Star
+          {t("visitor.star")}
         </ToggleGroupItem>
         <ToggleGroupItem
           value="heart"
@@ -223,11 +231,11 @@ function ToggleGroupWithIcons() {
             phosphor="HeartIcon"
             remixicon="RiHeartLine"
           />
-          Heart
+          {t("visitor.heart")}
         </ToggleGroupItem>
         <ToggleGroupItem
           value="bookmark"
-          aria-label="Toggle bookmark"
+          aria-label={t("examples.toggle.bookmark")}
           className="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
         >
           <IconPlaceholder
@@ -237,7 +245,7 @@ function ToggleGroupWithIcons() {
             phosphor="BookmarkIcon"
             remixicon="RiBookmarkLine"
           />
-          Bookmark
+          {t("visitor.bookmark")}
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
@@ -245,11 +253,12 @@ function ToggleGroupWithIcons() {
 }
 
 function ToggleGroupFilter() {
+  const { t } = useTranslations()
   return (
-    <Example title="Filter">
+    <Example title={t("examples.filter")}>
       <ToggleGroup defaultValue={["all"]} variant="outline" size="sm">
-        <ToggleGroupItem value="all" aria-label="All">
-          All
+        <ToggleGroupItem value="all" aria-label={t("visitor.all")}>
+          {t("visitor.all")}
         </ToggleGroupItem>
         <ToggleGroupItem value="active" aria-label="Active">
           Active
@@ -257,8 +266,8 @@ function ToggleGroupFilter() {
         <ToggleGroupItem value="completed" aria-label="Completed">
           Completed
         </ToggleGroupItem>
-        <ToggleGroupItem value="archived" aria-label="Archived">
-          Archived
+        <ToggleGroupItem value="archived" aria-label={t("ui.archived")}>
+          {t("ui.archived")}
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
@@ -266,6 +275,7 @@ function ToggleGroupFilter() {
 }
 
 function ToggleGroupDateRange() {
+  const { t } = useTranslations()
   return (
     <Example title="Date Range">
       <ToggleGroup
@@ -274,8 +284,8 @@ function ToggleGroupDateRange() {
         size="sm"
         spacing={2}
       >
-        <ToggleGroupItem value="today" aria-label="Today">
-          Today
+        <ToggleGroupItem value="today" aria-label={t("examples.marker.today")}>
+          {t("examples.marker.today")}
         </ToggleGroupItem>
         <ToggleGroupItem value="week" aria-label="This Week">
           This Week
@@ -331,6 +341,7 @@ function ToggleGroupSort() {
 }
 
 function ToggleGroupWithInputAndSelect() {
+  const { t } = useTranslations()
   const items = [
     { label: "All", value: "all" },
     { label: "Active", value: "active" },
@@ -339,7 +350,7 @@ function ToggleGroupWithInputAndSelect() {
   return (
     <Example title="With Input and Select">
       <div className="flex items-center gap-2">
-        <Input type="search" placeholder="Search..." className="flex-1" />
+        <Input type="search" placeholder={t("command.search")} className="flex-1" />
         <Select items={items} defaultValue={items[0]}>
           <SelectTrigger className="w-32">
             <SelectValue />
@@ -359,7 +370,7 @@ function ToggleGroupWithInputAndSelect() {
             Grid
           </ToggleGroupItem>
           <ToggleGroupItem value="list" aria-label="List view">
-            List
+            {t("visitor.list")}
           </ToggleGroupItem>
         </ToggleGroup>
       </div>
@@ -368,10 +379,11 @@ function ToggleGroupWithInputAndSelect() {
 }
 
 function ToggleGroupVertical() {
+  const { t } = useTranslations()
   return (
     <Example title="Vertical">
       <ToggleGroup multiple orientation="vertical" spacing={1}>
-        <ToggleGroupItem value="bold" aria-label="Toggle bold">
+        <ToggleGroupItem value="bold" aria-label={t("examples.toggle.bold")}>
           <IconPlaceholder
             lucide="BoldIcon"
             tabler="IconBold"
@@ -380,7 +392,7 @@ function ToggleGroupVertical() {
             remixicon="RiBold"
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="italic" aria-label="Toggle italic">
+        <ToggleGroupItem value="italic" aria-label={t("examples.toggle.italic")}>
           <IconPlaceholder
             lucide="ItalicIcon"
             tabler="IconItalic"
@@ -389,7 +401,7 @@ function ToggleGroupVertical() {
             remixicon="RiItalic"
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="underline" aria-label="Toggle underline">
+        <ToggleGroupItem value="underline" aria-label={t("examples.toggleGroup.toggleUnderline")}>
           <IconPlaceholder
             lucide="UnderlineIcon"
             tabler="IconUnderline"
@@ -404,6 +416,7 @@ function ToggleGroupVertical() {
 }
 
 function ToggleGroupVerticalOutline() {
+  const { t } = useTranslations()
   return (
     <Example title="Vertical Outline">
       <ToggleGroup
@@ -412,8 +425,8 @@ function ToggleGroupVerticalOutline() {
         orientation="vertical"
         size="sm"
       >
-        <ToggleGroupItem value="all" aria-label="Toggle all">
-          All
+        <ToggleGroupItem value="all" aria-label={t("examples.toggleGroup.toggleAll")}>
+          {t("visitor.all")}
         </ToggleGroupItem>
         <ToggleGroupItem value="active" aria-label="Toggle active">
           Active
@@ -422,7 +435,7 @@ function ToggleGroupVerticalOutline() {
           Completed
         </ToggleGroupItem>
         <ToggleGroupItem value="archived" aria-label="Toggle archived">
-          Archived
+          {t("ui.archived")}
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
@@ -430,10 +443,11 @@ function ToggleGroupVerticalOutline() {
 }
 
 function ToggleGroupVerticalOutlineWithIcons() {
+  const { t } = useTranslations()
   return (
     <Example title="Vertical Outline With Icons">
       <ToggleGroup variant="outline" multiple orientation="vertical" size="sm">
-        <ToggleGroupItem value="bold" aria-label="Toggle bold">
+        <ToggleGroupItem value="bold" aria-label={t("examples.toggle.bold")}>
           <IconPlaceholder
             lucide="BoldIcon"
             tabler="IconBold"
@@ -442,7 +456,7 @@ function ToggleGroupVerticalOutlineWithIcons() {
             remixicon="RiBold"
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="italic" aria-label="Toggle italic">
+        <ToggleGroupItem value="italic" aria-label={t("examples.toggle.italic")}>
           <IconPlaceholder
             lucide="ItalicIcon"
             tabler="IconItalic"
@@ -451,7 +465,7 @@ function ToggleGroupVerticalOutlineWithIcons() {
             remixicon="RiItalic"
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="underline" aria-label="Toggle underline">
+        <ToggleGroupItem value="underline" aria-label={t("examples.toggleGroup.toggleUnderline")}>
           <IconPlaceholder
             lucide="UnderlineIcon"
             tabler="IconUnderline"
@@ -466,11 +480,12 @@ function ToggleGroupVerticalOutlineWithIcons() {
 }
 
 function ToggleGroupFontWeightSelector() {
+  const { t } = useTranslations()
   const [fontWeight, setFontWeight] = React.useState("normal")
   return (
     <Example title="Font Weight Selector">
       <Field>
-        <FieldLabel>Font Weight</FieldLabel>
+        <FieldLabel>{t("examples.toggleGroup.fontWeight")}</FieldLabel>
         <ToggleGroup
           value={[fontWeight]}
           onValueChange={(value) => setFontWeight(value[0])}
@@ -480,35 +495,35 @@ function ToggleGroupFontWeightSelector() {
         >
           <ToggleGroupItem
             value="light"
-            aria-label="Light"
+            aria-label={t("examples.light")}
             className="flex size-16 flex-col items-center justify-center rounded-xl"
           >
             <span className="text-2xl leading-none font-light">Aa</span>
-            <span className="text-xs text-muted-foreground">Light</span>
+            <span className="text-xs text-muted-foreground">{t("examples.light")}</span>
           </ToggleGroupItem>
           <ToggleGroupItem
             value="normal"
-            aria-label="Normal"
+            aria-label={t("examples.toggleGroup.normal")}
             className="flex size-16 flex-col items-center justify-center rounded-xl"
           >
             <span className="text-2xl leading-none font-normal">Aa</span>
-            <span className="text-xs text-muted-foreground">Normal</span>
+            <span className="text-xs text-muted-foreground">{t("examples.toggleGroup.normal")}</span>
           </ToggleGroupItem>
           <ToggleGroupItem
             value="medium"
-            aria-label="Medium"
+            aria-label={t("examples.shared.medium")}
             className="flex size-16 flex-col items-center justify-center rounded-xl"
           >
             <span className="text-2xl leading-none font-medium">Aa</span>
-            <span className="text-xs text-muted-foreground">Medium</span>
+            <span className="text-xs text-muted-foreground">{t("examples.shared.medium")}</span>
           </ToggleGroupItem>
           <ToggleGroupItem
             value="bold"
-            aria-label="Bold"
+            aria-label={t("examples.toggleGroup.bold")}
             className="flex size-16 flex-col items-center justify-center rounded-xl"
           >
             <span className="text-2xl leading-none font-bold">Aa</span>
-            <span className="text-xs text-muted-foreground">Bold</span>
+            <span className="text-xs text-muted-foreground">{t("examples.toggleGroup.bold")}</span>
           </ToggleGroupItem>
         </ToggleGroup>
         <FieldDescription>
@@ -524,6 +539,7 @@ function ToggleGroupFontWeightSelector() {
 }
 
 function ToggleGroupVerticalWithSpacing() {
+  const { t } = useTranslations()
   return (
     <Example title="Vertical With Spacing">
       <ToggleGroup
@@ -532,17 +548,17 @@ function ToggleGroupVerticalWithSpacing() {
         orientation="vertical"
         spacing={1}
       >
-        <ToggleGroupItem value="top" aria-label="Toggle top">
-          Top
+        <ToggleGroupItem value="top" aria-label={t("examples.toggleGroup.toggleTop")}>
+          {t("examples.dropdownMenu.top")}
         </ToggleGroupItem>
-        <ToggleGroupItem value="bottom" aria-label="Toggle bottom">
-          Bottom
+        <ToggleGroupItem value="bottom" aria-label={t("examples.toggleGroup.toggleBottom")}>
+          {t("examples.dropdownMenu.bottom")}
         </ToggleGroupItem>
-        <ToggleGroupItem value="left" aria-label="Toggle left">
-          Left
+        <ToggleGroupItem value="left" aria-label={t("examples.toggleGroup.toggleLeft")}>
+          {t("visitor.left")}
         </ToggleGroupItem>
-        <ToggleGroupItem value="right" aria-label="Toggle right">
-          Right
+        <ToggleGroupItem value="right" aria-label={t("examples.toggleGroup.toggleRight")}>
+          {t("examples.dropdownMenu.right")}
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>

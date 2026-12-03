@@ -51,9 +51,9 @@ function DrawerWithSides() {
             </DrawerTrigger>
             <DrawerContent className="data-[vaul-drawer-direction=bottom]:max-h-[50vh] data-[vaul-drawer-direction=top]:max-h-[50vh]">
               <DrawerHeader>
-                <DrawerTitle>Move Goal</DrawerTitle>
+                <DrawerTitle>{t("examples.drawer.moveGoal")}</DrawerTitle>
                 <DrawerDescription>
-                  Set your daily activity goal.
+                  {t("examples.drawer.setDailyActivityGoal")}
                 </DrawerDescription>
               </DrawerHeader>
               <div className="no-scrollbar overflow-y-auto px-4">
@@ -67,9 +67,9 @@ function DrawerWithSides() {
                 ))}
               </div>
               <DrawerFooter>
-                <Button>Submit</Button>
+                <Button>{t("examples.submit")}</Button>
                 <DrawerClose asChild>
-                  <Button variant="outline">Cancel</Button>
+                  <Button variant="outline">{t("common.cancel")}</Button>
                 </DrawerClose>
               </DrawerFooter>
             </DrawerContent>
@@ -84,15 +84,15 @@ function DrawerScrollableContent() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Scrollable Content">
+    <Example title={t("examples.scrollableContent")}>
       <Drawer direction="right">
         <DrawerTrigger asChild>
-          <Button variant="outline">Scrollable Content</Button>
+          <Button variant="outline">{t("examples.scrollableContent")}</Button>
         </DrawerTrigger>
         <DrawerContent>
           <DrawerHeader>
-            <DrawerTitle>Move Goal</DrawerTitle>
-            <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+            <DrawerTitle>{t("examples.drawer.moveGoal")}</DrawerTitle>
+            <DrawerDescription>{t("examples.drawer.setDailyActivityGoal")}</DrawerDescription>
           </DrawerHeader>
           <div className="no-scrollbar overflow-y-auto px-4">
             {Array.from({ length: 10 }).map((_, index) => (
@@ -105,9 +105,9 @@ function DrawerScrollableContent() {
             ))}
           </div>
           <DrawerFooter>
-            <Button>Submit</Button>
+            <Button>{t("examples.submit")}</Button>
             <DrawerClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">{t("common.cancel")}</Button>
             </DrawerClose>
           </DrawerFooter>
         </DrawerContent>

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -55,6 +57,7 @@ import { Textarea } from "@/registry/bases/aria/ui/textarea"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function Demo() {
+  const { t } = useTranslations()
   const [sliderValue, setSliderValue] = React.useState<number[]>([500])
   const handleSliderValueChange = React.useCallback(
     (value: number | readonly number[]) => {
@@ -271,21 +274,21 @@ export function Demo() {
             <CardContent className="flex flex-col gap-6">
               <div className="flex flex-col gap-4">
                 <div className="flex flex-wrap gap-2">
-                  <Button>Button</Button>
-                  <Button variant="secondary">Secondary</Button>
-                  <Button variant="outline">Outline</Button>
-                  <Button variant="ghost">Ghost</Button>
+                  <Button>{t("examples.button")}</Button>
+                  <Button variant="secondary">{t("examples.secondary")}</Button>
+                  <Button variant="outline">{t("examples.outline")}</Button>
+                  <Button variant="ghost">{t("examples.ghost")}</Button>
                 </div>
                 <Item variant="outline">
                   <ItemContent>
-                    <ItemTitle>Two-factor authentication</ItemTitle>
+                    <ItemTitle>{t("ui.uiElements.twoFactorAuthentication")}</ItemTitle>
                     <ItemDescription className="text-pretty xl:hidden 2xl:block">
-                      Verify via email or phone number.
+                      {t("ui.uiElements.verifyEmailPhoneNumber")}
                     </ItemDescription>
                   </ItemContent>
                   <ItemActions className="hidden md:flex">
                     <Button size="sm" variant="secondary">
-                      Enable
+                      {t("ui.uiElements.enable")}
                     </Button>
                   </ItemActions>
                 </Item>
@@ -297,12 +300,12 @@ export function Demo() {
                 minValue={0}
                 step={10}
                 className="flex-1"
-                aria-label="Slider"
+                aria-label={t("examples.slider.slider")}
               />
               <FieldGroup>
                 <Field>
                   <InputGroup>
-                    <InputGroupInput placeholder="Name" />
+                    <InputGroupInput placeholder={t("examples.name")} />
                     <InputGroupAddon align="inline-end">
                       <InputGroupText>
                         <IconPlaceholder
@@ -317,14 +320,14 @@ export function Demo() {
                   </InputGroup>
                 </Field>
                 <Field className="flex-1">
-                  <Textarea placeholder="Message" className="resize-none" />
+                  <Textarea placeholder={t("examples.message")} className="resize-none" />
                 </Field>
               </FieldGroup>
               <div className="flex items-center gap-2">
                 <div className="flex gap-2">
-                  <Badge>Badge</Badge>
-                  <Badge variant="secondary">Secondary</Badge>
-                  <Badge variant="outline">Outline</Badge>
+                  <Badge>{t("examples.shared.badge")}</Badge>
+                  <Badge variant="secondary">{t("examples.secondary")}</Badge>
+                  <Badge variant="outline">{t("examples.outline")}</Badge>
                 </div>
                 <RadioGroup
                   defaultValue="apple"
@@ -341,13 +344,13 @@ export function Demo() {
               <div className="flex items-center gap-4">
                 <AlertDialogTrigger>
                   <Button variant="outline">
-                    <span className="hidden md:block">Alert Dialog</span>
-                    <span className="block md:hidden">Dialog</span>
+                    <span className="hidden md:block">{t("homeCards.alertDialog")}</span>
+                    <span className="block md:hidden">{t("homeCards.dialog")}</span>
                   </Button>
                   <AlertDialog size="sm">
                     <AlertDialogHeader>
                       <AlertDialogTitle>
-                        Allow accessory to connect?
+                        {t("homeCards.allowAccessory")}
                       </AlertDialogTitle>
                       <AlertDialogDescription>
                         Do you want to allow the USB accessory to connect to
@@ -356,12 +359,12 @@ export function Demo() {
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                       <AlertDialogCancel>Don&apos;t allow</AlertDialogCancel>
-                      <AlertDialogAction>Allow</AlertDialogAction>
+                      <AlertDialogAction>{t("homeCards.allow")}</AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialog>
                 </AlertDialogTrigger>
                 <ButtonGroup>
-                  <Button variant="outline">Button Group</Button>
+                  <Button variant="outline">{t("examples.shared.buttonGroup")}</Button>
                   <DropdownMenuTrigger>
                     <Button variant="outline" size="icon">
                       <IconPlaceholder
@@ -374,17 +377,17 @@ export function Demo() {
                     </Button>
                     <DropdownMenu placement="top end" className="w-fit">
                       <DropdownMenuGroup>
-                        <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
+                        <DropdownMenuLabel>{t("homeCards.quickActions")}</DropdownMenuLabel>
                         <DropdownMenuItem>Mute Conversation</DropdownMenuItem>
-                        <DropdownMenuItem>Mark as Read</DropdownMenuItem>
-                        <DropdownMenuItem>Block User</DropdownMenuItem>
+                        <DropdownMenuItem>{t("homeCards.markAsRead")}</DropdownMenuItem>
+                        <DropdownMenuItem>{t("homeCards.blockUser")}</DropdownMenuItem>
                       </DropdownMenuGroup>
                       <DropdownMenuSeparator />
                       <DropdownMenuGroup>
-                        <DropdownMenuLabel>Conversation</DropdownMenuLabel>
-                        <DropdownMenuItem>Share Conversation</DropdownMenuItem>
-                        <DropdownMenuItem>Copy Conversation</DropdownMenuItem>
-                        <DropdownMenuItem>Report Conversation</DropdownMenuItem>
+                        <DropdownMenuLabel>{t("ui.uiElements.conversation")}</DropdownMenuLabel>
+                        <DropdownMenuItem>{t("ui.uiElements.shareConversation")}</DropdownMenuItem>
+                        <DropdownMenuItem>{t("ui.uiElements.copyConversation")}</DropdownMenuItem>
+                        <DropdownMenuItem>{t("ui.uiElements.reportConversation")}</DropdownMenuItem>
                       </DropdownMenuGroup>
                       <DropdownMenuSeparator />
                       <DropdownMenuGroup>

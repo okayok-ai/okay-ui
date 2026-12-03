@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -68,8 +72,9 @@ function AvatarSizes() {
 }
 
 function AvatarWithBadge() {
+  const { t } = useTranslations()
   return (
-    <Example title="Badge">
+    <Example title={t("examples.shared.badge")}>
       <div className="flex flex-wrap items-center gap-2">
         <Avatar size="sm">
           <AvatarImage
@@ -447,6 +452,7 @@ function AvatarGroupWithIconCount() {
 }
 
 function AvatarInEmpty() {
+  const { t } = useTranslations()
   return (
     <Example title="In Empty">
       <Empty className="w-full flex-none border">
@@ -488,9 +494,9 @@ function AvatarInEmpty() {
               </AvatarGroupCount>
             </AvatarGroup>
           </EmptyMedia>
-          <EmptyTitle>No Team Members</EmptyTitle>
+          <EmptyTitle>{t("examples.shared.noTeamMembers")}</EmptyTitle>
           <EmptyDescription>
-            Invite your team to collaborate on this project.
+            {t("ui.noTeamMembers.inviteTeamCollaborateProject")}
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
@@ -502,7 +508,7 @@ function AvatarInEmpty() {
               phosphor="PlusIcon"
               remixicon="RiAddLine"
             />
-            Invite Members
+            {t("ui.noTeamMembers.inviteMembers")}
           </Button>
         </EmptyContent>
       </Empty>

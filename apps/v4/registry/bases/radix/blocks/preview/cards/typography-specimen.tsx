@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -31,6 +33,8 @@ import { FONTS } from "@/app/(create)/lib/fonts"
 import { useDesignSystemSearchParams } from "@/app/(create)/lib/search-params"
 
 export function TypographySpecimen() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [params] = useDesignSystemSearchParams()

@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -34,17 +38,18 @@ export default function PopoverExample() {
 }
 
 function PopoverBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <Popover>
         <PopoverTrigger asChild>
-          <Button variant="outline">Open Popover</Button>
+          <Button variant="outline">{t("examples.shared.openPopover")}</Button>
         </PopoverTrigger>
         <PopoverContent align="start">
           <PopoverHeader>
-            <PopoverTitle>Dimensions</PopoverTitle>
+            <PopoverTitle>{t("examples.dimensions")}</PopoverTitle>
             <PopoverDescription>
-              Set the dimensions for the layer.
+              {t("visitor.setTheDimensionsForTheLayer")}
             </PopoverDescription>
           </PopoverHeader>
         </PopoverContent>
@@ -54,29 +59,30 @@ function PopoverBasic() {
 }
 
 function PopoverWithForm() {
+  const { t } = useTranslations()
   return (
     <Example title="With Form">
       <Popover>
         <PopoverTrigger asChild>
-          <Button variant="outline">Open Popover</Button>
+          <Button variant="outline">{t("examples.shared.openPopover")}</Button>
         </PopoverTrigger>
         <PopoverContent className="w-64" align="start">
           <PopoverHeader>
-            <PopoverTitle>Dimensions</PopoverTitle>
+            <PopoverTitle>{t("examples.dimensions")}</PopoverTitle>
             <PopoverDescription>
-              Set the dimensions for the layer.
+              {t("visitor.setTheDimensionsForTheLayer")}
             </PopoverDescription>
           </PopoverHeader>
           <FieldGroup className="gap-4">
             <Field orientation="horizontal">
               <FieldLabel htmlFor="width" className="w-1/2">
-                Width
+                {t("examples.popover.width")}
               </FieldLabel>
               <Input id="width" defaultValue="100%" />
             </Field>
             <Field orientation="horizontal">
               <FieldLabel htmlFor="height" className="w-1/2">
-                Height
+                {t("examples.popover.height")}
               </FieldLabel>
               <Input id="height" defaultValue="25px" />
             </Field>
@@ -88,37 +94,38 @@ function PopoverWithForm() {
 }
 
 function PopoverAlignments() {
+  const { t } = useTranslations()
   return (
     <Example title="Alignments">
       <div className="flex gap-6">
         <Popover>
           <PopoverTrigger asChild>
             <Button variant="outline" size="sm">
-              Start
+              {t("ui.liveWaveform.start")}
             </Button>
           </PopoverTrigger>
           <PopoverContent align="start" className="w-40">
-            Aligned to start
+            {t("visitor.alignedToStart")}
           </PopoverContent>
         </Popover>
         <Popover>
           <PopoverTrigger asChild>
             <Button variant="outline" size="sm">
-              Center
+              {t("visitor.center")}
             </Button>
           </PopoverTrigger>
           <PopoverContent align="center" className="w-40">
-            Aligned to center
+            {t("visitor.alignedToCenter")}
           </PopoverContent>
         </Popover>
         <Popover>
           <PopoverTrigger asChild>
             <Button variant="outline" size="sm">
-              End
+              {t("visitor.end")}
             </Button>
           </PopoverTrigger>
           <PopoverContent align="end" className="w-40">
-            Aligned to end
+            {t("visitor.alignedToEnd")}
           </PopoverContent>
         </Popover>
       </div>
@@ -127,11 +134,12 @@ function PopoverAlignments() {
 }
 
 function PopoverInDialog() {
+  const { t } = useTranslations()
   return (
     <Example title="In Dialog">
       <Dialog>
         <DialogTrigger asChild>
-          <Button variant="outline">Open Dialog</Button>
+          <Button variant="outline">{t("examples.openDialog")}</Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
@@ -143,7 +151,7 @@ function PopoverInDialog() {
           <Popover>
             <PopoverTrigger asChild>
               <Button variant="outline" className="w-fit">
-                Open Popover
+                {t("examples.shared.openPopover")}
               </Button>
             </PopoverTrigger>
             <PopoverContent align="start">

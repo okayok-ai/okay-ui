@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Badge } from "@/registry/bases/ui-sdk/ui/badge"
@@ -13,6 +15,8 @@ import {
 import { Separator } from "@/registry/bases/ui-sdk/ui/separator"
 
 export function AlbumCard() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

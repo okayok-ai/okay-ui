@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -23,8 +25,9 @@ export default function SliderExample() {
 }
 
 function SliderBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <Slider
         aria-label="Basic slider"
         defaultValue={50}
@@ -36,8 +39,9 @@ function SliderBasic() {
 }
 
 function SliderRange() {
+  const { t } = useTranslations()
   return (
-    <Example title="Range">
+    <Example title={t("examples.slider.range")}>
       <Slider
         aria-label="Range slider"
         defaultValue={[25, 50]}
@@ -62,11 +66,12 @@ function SliderMultiple() {
 }
 
 function SliderVertical() {
+  const { t } = useTranslations()
   return (
     <Example title="Vertical">
       <div className="flex items-center gap-6">
         <Slider
-          aria-label="Vertical slider"
+          aria-label={t("examples.slider.verticalSlider")}
           defaultValue={[50]}
           maxValue={100}
           step={1}
@@ -74,7 +79,7 @@ function SliderVertical() {
           className="h-40"
         />
         <Slider
-          aria-label="Vertical slider"
+          aria-label={t("examples.slider.verticalSlider")}
           defaultValue={[25]}
           maxValue={100}
           step={1}
@@ -87,13 +92,14 @@ function SliderVertical() {
 }
 
 function SliderControlled() {
+  const { t } = useTranslations()
   const [value, setValue] = React.useState([0.3, 0.7])
 
   return (
     <Example title="Controlled">
       <div className="grid w-full gap-3">
         <div className="flex items-center justify-between gap-2">
-          <Label htmlFor="slider-demo-temperature">Temperature</Label>
+          <Label htmlFor="slider-demo-temperature">{t("examples.slider.temperature")}</Label>
           <span className="text-sm text-muted-foreground">
             {value.join(", ")}
           </span>
@@ -113,10 +119,11 @@ function SliderControlled() {
 }
 
 function SliderDisabled() {
+  const { t } = useTranslations()
   return (
-    <Example title="Disabled">
+    <Example title={t("examples.disabled")}>
       <Slider
-        aria-label="Disabled slider"
+        aria-label={t("examples.slider.disabledSlider")}
         defaultValue={[50]}
         maxValue={100}
         step={1}

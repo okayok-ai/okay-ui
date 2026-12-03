@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Badge } from "@/registry/bases/radix/ui/badge"
@@ -37,6 +39,8 @@ const tax = 0
 const totalDue = subtotal + tax
 
 function formatCurrency(value: number) {
+  const { t } = useTranslations()
+
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
@@ -45,6 +49,8 @@ function formatCurrency(value: number) {
 }
 
 export function Invoice() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

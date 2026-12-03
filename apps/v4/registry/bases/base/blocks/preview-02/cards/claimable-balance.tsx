@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Badge } from "@/registry/bases/base/ui/badge"
@@ -15,6 +17,8 @@ import { Item, ItemContent } from "@/registry/bases/base/ui/item"
 import { Separator } from "@/registry/bases/base/ui/separator"
 
 export function ClaimableBalance() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

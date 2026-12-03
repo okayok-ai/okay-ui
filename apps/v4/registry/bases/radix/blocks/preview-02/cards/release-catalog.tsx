@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Badge } from "@/registry/bases/radix/ui/badge"
@@ -59,6 +61,8 @@ const HOLDINGS = [
 ]
 
 export function ReleaseCatalog() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -23,6 +25,8 @@ import {
 } from "@/registry/bases/radix/ui/item"
 
 export function UpcomingPayments() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [date, setDate] = React.useState<Date | undefined>(new Date())

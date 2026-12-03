@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { Link } from "react-aria-components"
 
 import {
@@ -27,14 +29,15 @@ export default function TooltipExample() {
 }
 
 function TooltipBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <TooltipTrigger>
         <Button variant="outline" className="w-fit">
           Show Tooltip
         </Button>
         <Tooltip>
-          <p>Add to library</p>
+          <p>{t("examples.tooltip.addToLibrary")}</p>
         </Tooltip>
       </TooltipTrigger>
     </Example>
@@ -42,6 +45,7 @@ function TooltipBasic() {
 }
 
 function TooltipSides() {
+  const { t } = useTranslations()
   return (
     <Example title="Sides">
       <div className="flex flex-wrap gap-2">
@@ -52,7 +56,7 @@ function TooltipSides() {
                 {placement}
               </Button>
               <Tooltip placement={placement}>
-                <p>Add to library</p>
+                <p>{t("examples.tooltip.addToLibrary")}</p>
               </Tooltip>
             </TooltipTrigger>
           )
@@ -63,8 +67,9 @@ function TooltipSides() {
 }
 
 function TooltipWithIcon() {
+  const { t } = useTranslations()
   return (
-    <Example title="With Icon">
+    <Example title={t("examples.navigationMenu.withIcon")}>
       <TooltipTrigger>
         <Button variant="ghost" size="icon">
           <IconPlaceholder
@@ -74,7 +79,7 @@ function TooltipWithIcon() {
             phosphor="InfoIcon"
             remixicon="RiInformationLine"
           />
-          <span className="sr-only">Info</span>
+          <span className="sr-only">{t("examples.inputGroup.info")}</span>
         </Button>
         <Tooltip>
           <p>Additional information</p>
@@ -101,16 +106,17 @@ function TooltipLongContent() {
 }
 
 function TooltipDisabled() {
+  const { t } = useTranslations()
   return (
-    <Example title="Disabled">
+    <Example title={t("examples.disabled")}>
       <TooltipTrigger>
         <span className="inline-block w-fit">
           <Button variant="outline" isDisabled>
-            Disabled
+            {t("examples.disabled")}
           </Button>
         </span>
         <Tooltip>
-          <p>This feature is currently unavailable</p>
+          <p>{t("examples.tooltip.featureCurrentlyUnavailable")}</p>
         </Tooltip>
       </TooltipTrigger>
     </Example>
@@ -139,6 +145,7 @@ function TooltipWithKeyboard() {
 }
 
 function TooltipOnLink() {
+  const { t } = useTranslations()
   return (
     <Example title="On Link">
       <TooltipTrigger>
@@ -147,7 +154,7 @@ function TooltipOnLink() {
           className="w-fit text-sm text-primary underline-offset-4 hover:underline"
           onClick={(e) => e.preventDefault()}
         >
-          Learn more
+          {t("examples.learnMore")}
         </Link>
         <Tooltip>
           <p>Click to read the documentation</p>
@@ -158,11 +165,12 @@ function TooltipOnLink() {
 }
 
 function TooltipFormatted() {
+  const { t } = useTranslations()
   return (
     <Example title="Formatted Content">
       <TooltipTrigger>
         <Button variant="outline" className="w-fit">
-          Status
+          {t("examples.status")}
         </Button>
         <Tooltip>
           <div className="flex flex-col gap-1">

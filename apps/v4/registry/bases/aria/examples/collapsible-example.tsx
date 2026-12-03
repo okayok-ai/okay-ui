@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -36,6 +38,7 @@ export default function CollapsibleExample() {
 type FileTreeItem = { name: string } | { name: string; items: FileTreeItem[] }
 
 function CollapsibleFileTree() {
+  const { t } = useTranslations()
   const fileTree: FileTreeItem[] = [
     {
       name: "components",
@@ -150,8 +153,8 @@ function CollapsibleFileTree() {
         <CardHeader>
           <Tabs defaultSelectedKey="explorer">
             <TabsList className="w-full">
-              <TabsTrigger id="explorer">Explorer</TabsTrigger>
-              <TabsTrigger id="settings">Outline</TabsTrigger>
+              <TabsTrigger id="explorer">{t("examples.collapsible.explorer")}</TabsTrigger>
+              <TabsTrigger id="settings">{t("examples.outline")}</TabsTrigger>
             </TabsList>
           </Tabs>
         </CardHeader>
@@ -166,15 +169,16 @@ function CollapsibleFileTree() {
 }
 
 function CollapsibleSettings() {
+  const { t } = useTranslations()
   const [isOpen, setIsOpen] = React.useState(false)
 
   return (
-    <Example title="Settings" className="items-center">
+    <Example title={t("examples.settings")} className="items-center">
       <Card className="mx-auto w-full max-w-xs" size="sm">
         <CardHeader>
-          <CardTitle>Radius</CardTitle>
+          <CardTitle>{t("create.radius")}</CardTitle>
           <CardDescription>
-            Set the corner radius of the element.
+            {t("examples.collapsible.setCornerRadiusElement")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -186,26 +190,26 @@ function CollapsibleSettings() {
             <FieldGroup className="grid w-full grid-cols-2 gap-2">
               <Field>
                 <FieldLabel htmlFor="radius-x" className="sr-only">
-                  Radius X
+                  {t("visitor.radiusX")}
                 </FieldLabel>
                 <Input id="radius" placeholder="0" defaultValue={0} />
               </Field>
               <Field>
                 <FieldLabel htmlFor="radius-y" className="sr-only">
-                  Radius Y
+                  {t("visitor.radiusY")}
                 </FieldLabel>
                 <Input id="radius" placeholder="0" defaultValue={0} />
               </Field>
               <CollapsibleContent className="col-span-full grid grid-cols-subgrid gap-2">
                 <Field>
                   <FieldLabel htmlFor="radius-x" className="sr-only">
-                    Radius X
+                    {t("visitor.radiusX")}
                   </FieldLabel>
                   <Input id="radius" placeholder="0" defaultValue={0} />
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="radius-y" className="sr-only">
-                    Radius Y
+                    {t("visitor.radiusY")}
                   </FieldLabel>
                   <Input id="radius" placeholder="0" defaultValue={0} />
                 </Field>

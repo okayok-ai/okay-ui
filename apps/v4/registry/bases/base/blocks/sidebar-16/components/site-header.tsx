@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { SearchForm } from "@/registry/bases/base/blocks/sidebar-16/components/search-form"
@@ -17,6 +19,8 @@ import { useSidebar } from "@/registry/bases/base/ui/sidebar"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function SiteHeader() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const { toggleSidebar } = useSidebar()

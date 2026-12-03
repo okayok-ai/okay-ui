@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/aria/ui/button"
@@ -19,6 +21,8 @@ import {
 import { Input } from "@/registry/bases/aria/ui/input"
 
 export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

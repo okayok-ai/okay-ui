@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/base/ui/button"
@@ -42,6 +44,8 @@ const TO_ACCOUNTS = [
 ]
 
 export function TransferFunds() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

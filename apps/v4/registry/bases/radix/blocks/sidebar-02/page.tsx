@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { AppSidebar } from "@/registry/bases/radix/blocks/sidebar-02/components/app-sidebar"
@@ -19,6 +21,8 @@ import {
 } from "@/registry/bases/radix/ui/sidebar"
 
 export default function Page() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

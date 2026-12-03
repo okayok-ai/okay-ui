@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -23,16 +25,18 @@ export default function SliderExample() {
 }
 
 function SliderBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <Slider defaultValue={[50]} max={100} step={1} />
     </Example>
   )
 }
 
 function SliderRange() {
+  const { t } = useTranslations()
   return (
-    <Example title="Range">
+    <Example title={t("examples.slider.range")}>
       <Slider defaultValue={[25, 50]} max={100} step={5} />
     </Example>
   )
@@ -70,13 +74,14 @@ function SliderVertical() {
 }
 
 function SliderControlled() {
+  const { t } = useTranslations()
   const [value, setValue] = React.useState([0.3, 0.7])
 
   return (
     <Example title="Controlled">
       <div className="grid w-full gap-3">
         <div className="flex items-center justify-between gap-2">
-          <Label htmlFor="slider-demo-temperature">Temperature</Label>
+          <Label htmlFor="slider-demo-temperature">{t("examples.slider.temperature")}</Label>
           <span className="text-sm text-muted-foreground">
             {value.join(", ")}
           </span>
@@ -95,8 +100,9 @@ function SliderControlled() {
 }
 
 function SliderDisabled() {
+  const { t } = useTranslations()
   return (
-    <Example title="Disabled">
+    <Example title={t("examples.disabled")}>
       <Slider defaultValue={[50]} max={100} step={1} disabled />
     </Example>
   )

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import {
   Streamdown,
@@ -104,6 +106,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 export function Chat() {
+  const { t } = useTranslations()
   const [input, setInput] = React.useState("")
   const { messages, sendMessage, status } = useChat()
 
@@ -124,7 +127,7 @@ export function Chat() {
         }}
       >
         <Input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask anything" />
-        <Button disabled={status !== "ready"}>Send</Button>
+        <Button disabled={status !== "ready"}>{t("examples.send")}</Button>
       </form>
     </div>
   )
@@ -220,8 +223,9 @@ function CodeBlockLineNumbers() {
 }
 
 function CodeBlockWithHeader() {
+  const { t } = useTranslations()
   return (
-    <Example title="Header">
+    <Example title={t("examples.resizable.header")}>
       <CodeBlock>
         <CodeBlockHeader>
           <CodeBlockTitle>
@@ -232,7 +236,7 @@ function CodeBlockWithHeader() {
               phosphor="TerminalIcon"
               remixicon="RiTerminalBoxLine"
             />
-            Terminal
+            {t("visitor.terminal")}
           </CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={install} />
@@ -245,11 +249,12 @@ function CodeBlockWithHeader() {
 }
 
 function CodeBlockDestructive() {
+  const { t } = useTranslations()
   return (
-    <Example title="Destructive">
+    <Example title={t("examples.destructive")}>
       <CodeBlock variant="destructive">
         <CodeBlockHeader>
-          <CodeBlockTitle>Error</CodeBlockTitle>
+          <CodeBlockTitle>{t("examples.shared.error")}</CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={error} />
           </CodeBlockActions>
@@ -306,11 +311,12 @@ function CodeBlockHighlightedLines() {
 }
 
 function CodeBlockHeight() {
+  const { t } = useTranslations()
   return (
-    <Example title="Height">
+    <Example title={t("examples.popover.height")}>
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle>Logs</CodeBlockTitle>
+          <CodeBlockTitle>{t("examples.codeBlock.logs")}</CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={log} />
           </CodeBlockActions>
@@ -355,8 +361,9 @@ function CodeBlockHighlighted() {
 }
 
 function CodeBlockEmpty() {
+  const { t } = useTranslations()
   return (
-    <Example title="Empty">
+    <Example title={t("ui.typography.empty")}>
       <CodeBlock>
         <CodeBlockContent>{""}</CodeBlockContent>
       </CodeBlock>
@@ -365,8 +372,9 @@ function CodeBlockEmpty() {
 }
 
 function CodeBlockSmall() {
+  const { t } = useTranslations()
   return (
-    <Example title="Small">
+    <Example title={t("examples.small")}>
       <CodeBlock size="sm">
         <CodeBlockHeader>
           <CodeBlockTitle>
@@ -400,6 +408,7 @@ function CodeBlockSmallDestructive() {
 }
 
 function CodeBlockTrace() {
+  const { t } = useTranslations()
   return (
     <Example title="Trace">
       <Trace>
@@ -438,7 +447,7 @@ function CodeBlockTrace() {
                   remixicon="RiTerminalBoxLine"
                 />
               </TraceIcon>
-              <TraceTitle>Failed to run pnpm dev</TraceTitle>
+              <TraceTitle>{t("examples.shared.failedRunPnpmDev")}</TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
@@ -455,13 +464,14 @@ function CodeBlockTrace() {
 }
 
 function CodeBlockTypeset() {
+  const { t } = useTranslations()
   const lines = useHighlightedCode(source, "ts")
   const command = useHighlightedCode("pnpm add ai @ai-sdk/react zod", "bash")
 
   return (
-    <Example title="Typeset">
+    <Example title={t("nav.typeset")}>
       <div className="typeset max-w-2xl">
-        <h3>Stream a response</h3>
+        <h3>{t("examples.codeBlock.streamAResponse2")}</h3>
         <p>
           Create a route handler that calls <code>streamText</code> and returns
           the stream to the client. The <code>useChat</code> hook reads it on
@@ -507,11 +517,12 @@ function CodeBlockTypeset() {
 }
 
 function CodeBlockWithActions() {
+  const { t } = useTranslations()
   const [wrap, setWrap] = React.useState(false)
   const lines = useHighlightedCode(source, "ts")
 
   return (
-    <Example title="Actions">
+    <Example title={t("examples.actions")}>
       <CodeBlock>
         <CodeBlockHeader>
           <CodeBlockTitle>app/api/chat/route.ts</CodeBlockTitle>
@@ -519,7 +530,7 @@ function CodeBlockWithActions() {
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label="Wrap lines"
+              aria-label={t("examples.codeBlock.wrapLines")}
               aria-pressed={wrap}
               className="aria-pressed:text-foreground"
               onPress={() => setWrap(!wrap)}
@@ -535,7 +546,7 @@ function CodeBlockWithActions() {
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label="Download"
+              aria-label={t("examples.download")}
               onPress={() => download(source, "route.ts")}
             >
               <IconPlaceholder
@@ -560,6 +571,7 @@ function CodeBlockWithActions() {
 }
 
 function download(code: string, filename: string) {
+  const { t } = useTranslations()
   const url = URL.createObjectURL(new Blob([code], { type: "text/plain" }))
   const link = document.createElement("a")
   link.href = url
@@ -618,6 +630,7 @@ function CodeBlockShowMore() {
 }
 
 function CodeBlockShowMoreScroll() {
+  const { t } = useTranslations()
   const [expanded, setExpanded] = React.useState(false)
   const lines = useHighlightedCode(chat, "tsx")
   const id = React.useId()
@@ -914,6 +927,7 @@ function CodeBlockSmallest() {
 }
 
 function CodeBlockSmallCombinations() {
+  const { t } = useTranslations()
   const lines = useHighlightedCode(
     diff.map((line) => line.text).join("\n"),
     "tsx"
@@ -999,6 +1013,8 @@ function StreamedBlock({
   block: (typeof streamed)[number]
   code: string
 }) {
+  const { t } = useTranslations()
+
   const rows = code.split("\n")
   const text = block.diff ? rows.map((row) => row.slice(1)).join("\n") : code
   const lines = useHighlightedCode(text, block.language)
@@ -1056,6 +1072,7 @@ function useStream(length: number) {
 }
 
 function CodeBlockStreamed() {
+  const { t } = useTranslations()
   const [position, replay] = useStream(streamedLength)
 
   return (
@@ -1078,7 +1095,7 @@ function CodeBlockStreamed() {
           isDisabled={position < streamedLength}
           onPress={replay}
         >
-          Replay
+          {t("visitor.replay")}
         </Button>
       </div>
     </Example>
@@ -1125,6 +1142,7 @@ function MarkdownCode({
 const markdownComponents = { code: MarkdownCode }
 
 function CodeBlockMarkdown() {
+  const { t } = useTranslations()
   const [position, replay] = useStream(answer.length)
 
   return (
@@ -1144,7 +1162,7 @@ function CodeBlockMarkdown() {
           isDisabled={position < answer.length}
           onPress={replay}
         >
-          Replay
+          {t("visitor.replay")}
         </Button>
       </div>
     </Example>
@@ -1181,6 +1199,7 @@ function CodeBlockLanguages() {
 }
 
 function CodeBlockInCard() {
+  const { t } = useTranslations()
   return (
     <Example title="Card and Dialog">
       <div className="flex flex-col items-start gap-4">
@@ -1192,7 +1211,7 @@ function CodeBlockInCard() {
           <CardContent>
             <CodeBlock>
               <CodeBlockHeader>
-                <CodeBlockTitle>Terminal</CodeBlockTitle>
+                <CodeBlockTitle>{t("visitor.terminal")}</CodeBlockTitle>
                 <CodeBlockActions>
                   <CodeBlockCopyButton value="pnpm add ai @ai-sdk/react zod" />
                 </CodeBlockActions>
@@ -1224,19 +1243,20 @@ function CodeBlockInCard() {
 }
 
 function CodeBlockInMessage() {
+  const { t } = useTranslations()
   return (
     <Example title="Chat Answer">
       <div className="flex flex-col gap-4 text-sm">
         <Message align="end">
           <MessageContent>
             <Bubble>
-              <BubbleContent>How do I stream a response?</BubbleContent>
+              <BubbleContent>{t("examples.codeBlock.streamAResponse")}</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>
         <Message>
           <MessageContent className="gap-3">
-            <p>Create a route handler that returns the stream:</p>
+            <p>{t("examples.codeBlock.createRouteHandlerReturns")}</p>
             <CodeBlock>
               <CodeBlockHeader>
                 <CodeBlockTitle>app/api/chat/route.ts</CodeBlockTitle>
@@ -1246,7 +1266,7 @@ function CodeBlockInMessage() {
               </CodeBlockHeader>
               <Highlighted code={source} language="ts" />
             </CodeBlock>
-            <p>The client reads it with useChat.</p>
+            <p>{t("examples.codeBlock.clientReadsUseChat")}</p>
           </MessageContent>
         </Message>
       </div>
@@ -1255,6 +1275,7 @@ function CodeBlockInMessage() {
 }
 
 function CodeBlockTabs() {
+  const { t } = useTranslations()
   return (
     <Example title="Tabs">
       <Tabs defaultSelectedKey="route">
@@ -1288,8 +1309,9 @@ function CodeBlockTabs() {
 }
 
 function CodeBlockRtl() {
+  const { t } = useTranslations()
   return (
-    <Example title="RTL">
+    <Example title={t("nav.rtl")}>
       <div dir="rtl" className="flex flex-col gap-3 text-sm">
         <p>أنشئ ملف المسار وأعد البث إلى العميل.</p>
         <CodeBlock>

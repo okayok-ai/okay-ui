@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -45,8 +47,9 @@ export default function AttachmentExample() {
 }
 
 function AttachmentFiles() {
+  const { t } = useTranslations()
   return (
-    <Example title="Files" className="gap-8">
+    <Example title={t("ui.files")} className="gap-8">
       <div className="flex w-full flex-col gap-2">
         <div className="px-1 text-xs font-medium text-muted-foreground">
           Horizontal
@@ -119,7 +122,7 @@ function AttachmentFiles() {
               <AttachmentDescription>TypeScript · 12 KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove message-renderer.tsx">
+              <AttachmentAction aria-label={t("examples.attachment.removeMessageRendererTsx")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -204,7 +207,7 @@ function AttachmentFiles() {
               <AttachmentDescription>TypeScript · 12 KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove message-renderer.tsx">
+              <AttachmentAction aria-label={t("examples.attachment.removeMessageRendererTsx")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -274,11 +277,12 @@ function AttachmentFiles() {
 }
 
 function AttachmentContentOnly() {
+  const { t } = useTranslations()
   return (
     <Example title="Content Only" className="gap-8">
       <div className="flex w-full flex-col gap-2">
         <div className="px-1 text-xs font-medium text-muted-foreground">
-          Title
+          {t("examples.title")}
         </div>
         <div className="flex flex-col gap-3">
           <Attachment className="w-full">
@@ -394,6 +398,7 @@ function AttachmentContentOnly() {
 }
 
 function AttachmentStates() {
+  const { t } = useTranslations()
   return (
     <Example title="States" className="gap-8">
       <div className="flex w-full flex-col gap-3">
@@ -413,10 +418,10 @@ function AttachmentStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>selected-file.pdf</AttachmentTitle>
-              <AttachmentDescription>Ready to upload</AttachmentDescription>
+              <AttachmentDescription>{t("examples.attachment.readyToUpload")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove selected-file.pdf">
+              <AttachmentAction aria-label={t("examples.attachment.removeSelectedFilePdf")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -433,7 +438,7 @@ function AttachmentStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>design-system.zip</AttachmentTitle>
-              <AttachmentDescription>Uploading · 64%</AttachmentDescription>
+              <AttachmentDescription>{t("examples.attachment.uploading64")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove design-system.zip">
@@ -459,10 +464,10 @@ function AttachmentStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>market-research.pdf</AttachmentTitle>
-              <AttachmentDescription>Processing document</AttachmentDescription>
+              <AttachmentDescription>{t("examples.attachment.processingDocument")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove market-research.pdf">
+              <AttachmentAction aria-label={t("examples.attachment.removeMarketResearchPdf")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -486,11 +491,11 @@ function AttachmentStates() {
             <AttachmentContent>
               <AttachmentTitle>financial-model.xlsx</AttachmentTitle>
               <AttachmentDescription>
-                Upload failed. Try again.
+                {t("visitor.uploadFailedTryAgain")}
               </AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Retry upload">
+              <AttachmentAction aria-label={t("examples.attachment.retryUpload")}>
                 <IconPlaceholder
                   lucide="RefreshCwIcon"
                   tabler="IconRefresh"
@@ -522,10 +527,10 @@ function AttachmentStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>uploaded-report.pdf</AttachmentTitle>
-              <AttachmentDescription>Uploaded · 1.8 MB</AttachmentDescription>
+              <AttachmentDescription>{t("examples.attachment.uploaded18Mb")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove uploaded-report.pdf">
+              <AttachmentAction aria-label={t("examples.attachment.removeUploadedReportPdf")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -558,7 +563,7 @@ function AttachmentStates() {
               <AttachmentDescription>Ready</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove selected-file.pdf">
+              <AttachmentAction aria-label={t("examples.attachment.removeSelectedFilePdf")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -601,10 +606,10 @@ function AttachmentStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>market-research.pdf</AttachmentTitle>
-              <AttachmentDescription>Processing</AttachmentDescription>
+              <AttachmentDescription>{t("ui.liveWaveform.processing")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove market-research.pdf">
+              <AttachmentAction aria-label={t("examples.attachment.removeMarketResearchPdf")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -639,7 +644,7 @@ function AttachmentStates() {
                   remixicon="RiRefreshLine"
                 />
               </AttachmentAction>
-              <AttachmentAction aria-label="Remove financial-model.xlsx">
+              <AttachmentAction aria-label={t("examples.attachment.removeFinancialModelXlsx")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -662,10 +667,10 @@ function AttachmentStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>uploaded-report.pdf</AttachmentTitle>
-              <AttachmentDescription>Done</AttachmentDescription>
+              <AttachmentDescription>{t("common.done")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove uploaded-report.pdf">
+              <AttachmentAction aria-label={t("examples.attachment.removeUploadedReportPdf")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -968,6 +973,7 @@ function AttachmentImages() {
 }
 
 function AttachmentImageStates() {
+  const { t } = useTranslations()
   return (
     <Example title="Image States" className="gap-8">
       <div className="flex w-full flex-col gap-3">
@@ -984,7 +990,7 @@ function AttachmentImageStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>office-reference.jpg</AttachmentTitle>
-              <AttachmentDescription>Ready to upload</AttachmentDescription>
+              <AttachmentDescription>{t("examples.attachment.readyToUpload")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove office-reference.jpg">
@@ -1161,7 +1167,7 @@ function AttachmentImageStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>desk-reference.jpg</AttachmentTitle>
-              <AttachmentDescription>Processing</AttachmentDescription>
+              <AttachmentDescription>{t("ui.liveWaveform.processing")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove desk-reference.jpg">
@@ -1216,7 +1222,7 @@ function AttachmentImageStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>workspace.png</AttachmentTitle>
-              <AttachmentDescription>Done</AttachmentDescription>
+              <AttachmentDescription>{t("common.done")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove workspace.png">
@@ -1237,6 +1243,7 @@ function AttachmentImageStates() {
 }
 
 function AttachmentSizes() {
+  const { t } = useTranslations()
   return (
     <Example title="Sizes" className="gap-3">
       <Attachment size="default" className="w-full">
@@ -1250,7 +1257,7 @@ function AttachmentSizes() {
           />
         </AttachmentMedia>
         <AttachmentContent>
-          <AttachmentTitle>Default attachment</AttachmentTitle>
+          <AttachmentTitle>{t("examples.attachment.defaultAttachment")}</AttachmentTitle>
           <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
         </AttachmentContent>
       </Attachment>
@@ -1265,7 +1272,7 @@ function AttachmentSizes() {
           />
         </AttachmentMedia>
         <AttachmentContent>
-          <AttachmentTitle>Small attachment</AttachmentTitle>
+          <AttachmentTitle>{t("examples.attachment.smallAttachment")}</AttachmentTitle>
           <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
         </AttachmentContent>
       </Attachment>
@@ -1280,7 +1287,7 @@ function AttachmentSizes() {
           />
         </AttachmentMedia>
         <AttachmentContent>
-          <AttachmentTitle>Extra small attachment</AttachmentTitle>
+          <AttachmentTitle>{t("examples.attachment.extraSmallAttachment")}</AttachmentTitle>
         </AttachmentContent>
       </Attachment>
     </Example>
@@ -1524,6 +1531,7 @@ function AttachmentScrollableGroup() {
 }
 
 function AttachmentTriggers() {
+  const { t } = useTranslations()
   const [isVisible, setIsVisible] = React.useState(true)
 
   return (
@@ -1595,10 +1603,10 @@ function AttachmentTriggers() {
           </AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>research-summary.pdf</AttachmentTitle>
-            <AttachmentDescription>Open preview dialog</AttachmentDescription>
+            <AttachmentDescription>{t("examples.attachment.openPreviewDialog")}</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label="Copy link">
+            <AttachmentAction aria-label={t("examples.attachment.copyLink")}>
               <IconPlaceholder
                 lucide="CopyIcon"
                 tabler="IconCopy"
@@ -1607,7 +1615,7 @@ function AttachmentTriggers() {
                 remixicon="RiFileCopyLine"
               />
             </AttachmentAction>
-            <AttachmentAction aria-label="Remove research-summary.pdf">
+            <AttachmentAction aria-label={t("examples.attachment.removeResearchSummaryPdf")}>
               <IconPlaceholder
                 lucide="XIcon"
                 tabler="IconX"
@@ -1619,7 +1627,7 @@ function AttachmentTriggers() {
           </AttachmentActions>
           <DialogTrigger
             render={
-              <AttachmentTrigger aria-label="Preview research-summary.pdf" />
+              <AttachmentTrigger aria-label={t("examples.attachment.previewResearchSummaryPdf")} />
             }
           />
         </Attachment>

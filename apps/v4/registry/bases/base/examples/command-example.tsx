@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -34,14 +36,15 @@ export default function CommandExample() {
 }
 
 function CommandInline() {
+  const { t } = useTranslations()
   return (
     <Example title="Inline">
       <Card className="w-full p-0">
         <CardContent className="p-0">
           <Command>
-            <CommandInput placeholder="Type a command or search..." />
+            <CommandInput placeholder={t("examples.command.typeCommandSearch")} />
             <CommandList>
-              <CommandEmpty>No results found.</CommandEmpty>
+              <CommandEmpty>{t("command.noResults")}</CommandEmpty>
               <CommandGroup heading="Suggestions">
                 <CommandItem>
                   <IconPlaceholder
@@ -51,7 +54,7 @@ function CommandInline() {
                     phosphor="CalendarBlankIcon"
                     remixicon="RiCalendarLine"
                   />
-                  <span>Calendar</span>
+                  <span>{t("examples.calendar")}</span>
                 </CommandItem>
                 <CommandItem>
                   <IconPlaceholder
@@ -61,7 +64,7 @@ function CommandInline() {
                     phosphor="SmileyIcon"
                     remixicon="RiEmotionLine"
                   />
-                  <span>Search Emoji</span>
+                  <span>{t("examples.searchEmoji")}</span>
                 </CommandItem>
                 <CommandItem>
                   <IconPlaceholder
@@ -71,7 +74,7 @@ function CommandInline() {
                     phosphor="CalculatorIcon"
                     remixicon="RiCalculatorLine"
                   />
-                  <span>Calculator</span>
+                  <span>{t("examples.calculator")}</span>
                 </CommandItem>
               </CommandGroup>
               <CommandSeparator />
@@ -84,7 +87,7 @@ function CommandInline() {
                     phosphor="UserIcon"
                     remixicon="RiUserLine"
                   />
-                  <span>Profile</span>
+                  <span>{t("examples.profile")}</span>
                   <CommandShortcut>⌘P</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -95,7 +98,7 @@ function CommandInline() {
                     phosphor="CreditCardIcon"
                     remixicon="RiBankCardLine"
                   />
-                  <span>Billing</span>
+                  <span>{t("examples.billing")}</span>
                   <CommandShortcut>⌘B</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -106,7 +109,7 @@ function CommandInline() {
                     phosphor="GearIcon"
                     remixicon="RiSettingsLine"
                   />
-                  <span>Settings</span>
+                  <span>{t("examples.settings")}</span>
                   <CommandShortcut>⌘S</CommandShortcut>
                 </CommandItem>
               </CommandGroup>
@@ -119,27 +122,28 @@ function CommandInline() {
 }
 
 function CommandBasic() {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState(false)
 
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <div className="flex flex-col gap-4">
         <Button
           onClick={() => setOpen(true)}
           variant="outline"
           className="w-fit"
         >
-          Open Menu
+          {t("examples.openMenuCapital")}
         </Button>
         <CommandDialog open={open} onOpenChange={setOpen}>
           <Command>
-            <CommandInput placeholder="Type a command or search..." />
+            <CommandInput placeholder={t("examples.command.typeCommandSearch")} />
             <CommandList>
-              <CommandEmpty>No results found.</CommandEmpty>
+              <CommandEmpty>{t("command.noResults")}</CommandEmpty>
               <CommandGroup heading="Suggestions">
-                <CommandItem>Calendar</CommandItem>
-                <CommandItem>Search Emoji</CommandItem>
-                <CommandItem>Calculator</CommandItem>
+                <CommandItem>{t("examples.calendar")}</CommandItem>
+                <CommandItem>{t("examples.searchEmoji")}</CommandItem>
+                <CommandItem>{t("examples.calculator")}</CommandItem>
               </CommandGroup>
             </CommandList>
           </Command>
@@ -150,6 +154,7 @@ function CommandBasic() {
 }
 
 function CommandWithShortcuts() {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState(false)
 
   return (
@@ -160,13 +165,13 @@ function CommandWithShortcuts() {
           variant="outline"
           className="w-fit"
         >
-          Open Menu
+          {t("examples.openMenuCapital")}
         </Button>
         <CommandDialog open={open} onOpenChange={setOpen}>
           <Command>
-            <CommandInput placeholder="Type a command or search..." />
+            <CommandInput placeholder={t("examples.command.typeCommandSearch")} />
             <CommandList>
-              <CommandEmpty>No results found.</CommandEmpty>
+              <CommandEmpty>{t("command.noResults")}</CommandEmpty>
               <CommandGroup heading="Settings">
                 <CommandItem>
                   <IconPlaceholder
@@ -176,7 +181,7 @@ function CommandWithShortcuts() {
                     phosphor="UserIcon"
                     remixicon="RiUserLine"
                   />
-                  <span>Profile</span>
+                  <span>{t("examples.profile")}</span>
                   <CommandShortcut>⌘P</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -187,7 +192,7 @@ function CommandWithShortcuts() {
                     phosphor="CreditCardIcon"
                     remixicon="RiBankCardLine"
                   />
-                  <span>Billing</span>
+                  <span>{t("examples.billing")}</span>
                   <CommandShortcut>⌘B</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -198,7 +203,7 @@ function CommandWithShortcuts() {
                     phosphor="GearIcon"
                     remixicon="RiSettingsLine"
                   />
-                  <span>Settings</span>
+                  <span>{t("examples.settings")}</span>
                   <CommandShortcut>⌘S</CommandShortcut>
                 </CommandItem>
               </CommandGroup>
@@ -211,6 +216,7 @@ function CommandWithShortcuts() {
 }
 
 function CommandWithGroups() {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState(false)
 
   return (
@@ -221,13 +227,13 @@ function CommandWithGroups() {
           variant="outline"
           className="w-fit"
         >
-          Open Menu
+          {t("examples.openMenuCapital")}
         </Button>
         <CommandDialog open={open} onOpenChange={setOpen}>
           <Command>
-            <CommandInput placeholder="Type a command or search..." />
+            <CommandInput placeholder={t("examples.command.typeCommandSearch")} />
             <CommandList>
-              <CommandEmpty>No results found.</CommandEmpty>
+              <CommandEmpty>{t("command.noResults")}</CommandEmpty>
               <CommandGroup heading="Suggestions">
                 <CommandItem>
                   <IconPlaceholder
@@ -237,7 +243,7 @@ function CommandWithGroups() {
                     phosphor="CalendarBlankIcon"
                     remixicon="RiCalendarLine"
                   />
-                  <span>Calendar</span>
+                  <span>{t("examples.calendar")}</span>
                 </CommandItem>
                 <CommandItem>
                   <IconPlaceholder
@@ -247,7 +253,7 @@ function CommandWithGroups() {
                     phosphor="SmileyIcon"
                     remixicon="RiEmotionLine"
                   />
-                  <span>Search Emoji</span>
+                  <span>{t("examples.searchEmoji")}</span>
                 </CommandItem>
                 <CommandItem>
                   <IconPlaceholder
@@ -257,7 +263,7 @@ function CommandWithGroups() {
                     phosphor="CalculatorIcon"
                     remixicon="RiCalculatorLine"
                   />
-                  <span>Calculator</span>
+                  <span>{t("examples.calculator")}</span>
                 </CommandItem>
               </CommandGroup>
               <CommandSeparator />
@@ -270,7 +276,7 @@ function CommandWithGroups() {
                     phosphor="UserIcon"
                     remixicon="RiUserLine"
                   />
-                  <span>Profile</span>
+                  <span>{t("examples.profile")}</span>
                   <CommandShortcut>⌘P</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -281,7 +287,7 @@ function CommandWithGroups() {
                     phosphor="CreditCardIcon"
                     remixicon="RiBankCardLine"
                   />
-                  <span>Billing</span>
+                  <span>{t("examples.billing")}</span>
                   <CommandShortcut>⌘B</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -292,7 +298,7 @@ function CommandWithGroups() {
                     phosphor="GearIcon"
                     remixicon="RiSettingsLine"
                   />
-                  <span>Settings</span>
+                  <span>{t("examples.settings")}</span>
                   <CommandShortcut>⌘S</CommandShortcut>
                 </CommandItem>
               </CommandGroup>
@@ -305,6 +311,7 @@ function CommandWithGroups() {
 }
 
 function CommandManyItems() {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState(false)
 
   return (
@@ -315,13 +322,13 @@ function CommandManyItems() {
           variant="outline"
           className="w-fit"
         >
-          Open Menu
+          {t("examples.openMenuCapital")}
         </Button>
         <CommandDialog open={open} onOpenChange={setOpen}>
           <Command>
-            <CommandInput placeholder="Type a command or search..." />
+            <CommandInput placeholder={t("examples.command.typeCommandSearch")} />
             <CommandList>
-              <CommandEmpty>No results found.</CommandEmpty>
+              <CommandEmpty>{t("command.noResults")}</CommandEmpty>
               <CommandGroup heading="Navigation">
                 <CommandItem>
                   <IconPlaceholder
@@ -331,7 +338,7 @@ function CommandManyItems() {
                     phosphor="HouseIcon"
                     remixicon="RiHomeLine"
                   />
-                  <span>Home</span>
+                  <span>{t("nav.home")}</span>
                   <CommandShortcut>⌘H</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -342,7 +349,7 @@ function CommandManyItems() {
                     phosphor="TrayIcon"
                     remixicon="RiInboxLine"
                   />
-                  <span>Inbox</span>
+                  <span>{t("examples.command.inbox")}</span>
                   <CommandShortcut>⌘I</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -353,7 +360,7 @@ function CommandManyItems() {
                     phosphor="FileTextIcon"
                     remixicon="RiFileTextLine"
                   />
-                  <span>Documents</span>
+                  <span>{t("examples.shared.documents")}</span>
                   <CommandShortcut>⌘D</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -364,7 +371,7 @@ function CommandManyItems() {
                     phosphor="FolderIcon"
                     remixicon="RiFolderLine"
                   />
-                  <span>Folders</span>
+                  <span>{t("examples.command.folders")}</span>
                   <CommandShortcut>⌘F</CommandShortcut>
                 </CommandItem>
               </CommandGroup>
@@ -378,7 +385,7 @@ function CommandManyItems() {
                     phosphor="PlusIcon"
                     remixicon="RiAddLine"
                   />
-                  <span>New File</span>
+                  <span>{t("examples.command.newFile")}</span>
                   <CommandShortcut>⌘N</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -389,7 +396,7 @@ function CommandManyItems() {
                     phosphor="FolderPlusIcon"
                     remixicon="RiFolderAddLine"
                   />
-                  <span>New Folder</span>
+                  <span>{t("examples.command.newFolder")}</span>
                   <CommandShortcut>⇧⌘N</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -400,7 +407,7 @@ function CommandManyItems() {
                     phosphor="CopyIcon"
                     remixicon="RiFileCopyLine"
                   />
-                  <span>Copy</span>
+                  <span>{t("common.copy")}</span>
                   <CommandShortcut>⌘C</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -411,7 +418,7 @@ function CommandManyItems() {
                     phosphor="ScissorsIcon"
                     remixicon="RiScissorsLine"
                   />
-                  <span>Cut</span>
+                  <span>{t("examples.shared.cut")}</span>
                   <CommandShortcut>⌘X</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -422,7 +429,7 @@ function CommandManyItems() {
                     phosphor="ClipboardIcon"
                     remixicon="RiClipboardLine"
                   />
-                  <span>Paste</span>
+                  <span>{t("examples.shared.paste")}</span>
                   <CommandShortcut>⌘V</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -433,7 +440,7 @@ function CommandManyItems() {
                     phosphor="TrashIcon"
                     remixicon="RiDeleteBinLine"
                   />
-                  <span>Delete</span>
+                  <span>{t("examples.delete")}</span>
                   <CommandShortcut>⌫</CommandShortcut>
                 </CommandItem>
               </CommandGroup>
@@ -447,7 +454,7 @@ function CommandManyItems() {
                     phosphor="GridFourIcon"
                     remixicon="RiGridLine"
                   />
-                  <span>Grid View</span>
+                  <span>{t("examples.command.gridView")}</span>
                 </CommandItem>
                 <CommandItem>
                   <IconPlaceholder
@@ -457,7 +464,7 @@ function CommandManyItems() {
                     phosphor="ListIcon"
                     remixicon="RiListUnordered"
                   />
-                  <span>List View</span>
+                  <span>{t("examples.command.listView")}</span>
                 </CommandItem>
                 <CommandItem>
                   <IconPlaceholder
@@ -467,7 +474,7 @@ function CommandManyItems() {
                     phosphor="MagnifyingGlassPlusIcon"
                     remixicon="RiZoomInLine"
                   />
-                  <span>Zoom In</span>
+                  <span>{t("examples.command.zoomIn")}</span>
                   <CommandShortcut>⌘+</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -478,7 +485,7 @@ function CommandManyItems() {
                     phosphor="MagnifyingGlassMinusIcon"
                     remixicon="RiSearchEyeLine"
                   />
-                  <span>Zoom Out</span>
+                  <span>{t("examples.command.zoomOut")}</span>
                   <CommandShortcut>⌘-</CommandShortcut>
                 </CommandItem>
               </CommandGroup>
@@ -492,7 +499,7 @@ function CommandManyItems() {
                     phosphor="UserIcon"
                     remixicon="RiUserLine"
                   />
-                  <span>Profile</span>
+                  <span>{t("examples.profile")}</span>
                   <CommandShortcut>⌘P</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -503,7 +510,7 @@ function CommandManyItems() {
                     phosphor="CreditCardIcon"
                     remixicon="RiBankCardLine"
                   />
-                  <span>Billing</span>
+                  <span>{t("examples.billing")}</span>
                   <CommandShortcut>⌘B</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -514,7 +521,7 @@ function CommandManyItems() {
                     phosphor="GearIcon"
                     remixicon="RiSettingsLine"
                   />
-                  <span>Settings</span>
+                  <span>{t("examples.settings")}</span>
                   <CommandShortcut>⌘S</CommandShortcut>
                 </CommandItem>
                 <CommandItem>
@@ -525,7 +532,7 @@ function CommandManyItems() {
                     phosphor="BellIcon"
                     remixicon="RiNotificationLine"
                   />
-                  <span>Notifications</span>
+                  <span>{t("examples.notifications")}</span>
                 </CommandItem>
                 <CommandItem>
                   <IconPlaceholder
@@ -535,7 +542,7 @@ function CommandManyItems() {
                     phosphor="QuestionIcon"
                     remixicon="RiQuestionLine"
                   />
-                  <span>Help & Support</span>
+                  <span>{t("examples.command.helpAndSupport")}</span>
                 </CommandItem>
               </CommandGroup>
               <CommandSeparator />
@@ -548,7 +555,7 @@ function CommandManyItems() {
                     phosphor="CalculatorIcon"
                     remixicon="RiCalculatorLine"
                   />
-                  <span>Calculator</span>
+                  <span>{t("examples.calculator")}</span>
                 </CommandItem>
                 <CommandItem>
                   <IconPlaceholder
@@ -558,7 +565,7 @@ function CommandManyItems() {
                     phosphor="CalendarBlankIcon"
                     remixicon="RiCalendarLine"
                   />
-                  <span>Calendar</span>
+                  <span>{t("examples.calendar")}</span>
                 </CommandItem>
                 <CommandItem>
                   <IconPlaceholder
@@ -568,7 +575,7 @@ function CommandManyItems() {
                     phosphor="ImageIcon"
                     remixicon="RiImageLine"
                   />
-                  <span>Image Editor</span>
+                  <span>{t("examples.command.imageEditor")}</span>
                 </CommandItem>
                 <CommandItem>
                   <IconPlaceholder
@@ -578,7 +585,7 @@ function CommandManyItems() {
                     phosphor="CodeIcon"
                     remixicon="RiCodeLine"
                   />
-                  <span>Code Editor</span>
+                  <span>{t("examples.shared.codeEditor")}</span>
                 </CommandItem>
               </CommandGroup>
             </CommandList>

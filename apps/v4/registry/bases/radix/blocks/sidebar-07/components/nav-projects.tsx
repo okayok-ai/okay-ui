@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import {
@@ -29,6 +31,8 @@ export function NavProjects({
     icon: React.ReactNode
   }[]
 }) {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const { isMobile } = useSidebar()

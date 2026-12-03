@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import Link from "next/link"
 
 import {
@@ -32,20 +34,21 @@ export default function BreadcrumbExample() {
 }
 
 function BreadcrumbBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic" className="items-center justify-center">
+    <Example title={t("visitor.basic")} className="items-center justify-center">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="#">Home</BreadcrumbLink>
+            <BreadcrumbLink href="#">{t("nav.home")}</BreadcrumbLink>
           </BreadcrumbItem>
 
           <BreadcrumbItem>
-            <BreadcrumbLink href="#">Components</BreadcrumbLink>
+            <BreadcrumbLink href="#">{t("nav.components")}</BreadcrumbLink>
           </BreadcrumbItem>
 
           <BreadcrumbItem>
-            <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+            <BreadcrumbPage>{t("examples.breadcrumb")}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
@@ -54,34 +57,35 @@ function BreadcrumbBasic() {
 }
 
 function BreadcrumbWithDropdown() {
+  const { t } = useTranslations()
   return (
     <Example title="With Dropdown" className="items-center justify-center">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink href="#">Home</BreadcrumbLink>
+            <BreadcrumbLink href="#">{t("nav.home")}</BreadcrumbLink>
           </BreadcrumbItem>
 
           <BreadcrumbItem>
             <DropdownMenuTrigger>
               <Button size="icon-sm" variant="ghost">
                 <BreadcrumbEllipsis />
-                <span className="sr-only">Toggle menu</span>
+                <span className="sr-only">{t("examples.breadcrumb.toggleMenu")}</span>
               </Button>
               <DropdownMenu placement="bottom start">
-                <DropdownMenuItem>Documentation</DropdownMenuItem>
-                <DropdownMenuItem>Themes</DropdownMenuItem>
+                <DropdownMenuItem>{t("common.documentation")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.breadcrumb.themes")}</DropdownMenuItem>
                 <DropdownMenuItem>GitHub</DropdownMenuItem>
               </DropdownMenu>
             </DropdownMenuTrigger>
           </BreadcrumbItem>
 
           <BreadcrumbItem>
-            <BreadcrumbLink href="#">Components</BreadcrumbLink>
+            <BreadcrumbLink href="#">{t("nav.components")}</BreadcrumbLink>
           </BreadcrumbItem>
 
           <BreadcrumbItem>
-            <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+            <BreadcrumbPage>{t("examples.breadcrumb")}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
@@ -90,6 +94,7 @@ function BreadcrumbWithDropdown() {
 }
 
 function BreadcrumbWithLink() {
+  const { t } = useTranslations()
   return (
     <Example title="With Link" className="items-center justify-center">
       <Breadcrumb>
@@ -101,7 +106,7 @@ function BreadcrumbWithLink() {
                 "href" in props ? <Link {...props} /> : <span {...props} />
               }
             >
-              Home
+              {t("nav.home")}
             </BreadcrumbLink>
           </BreadcrumbItem>
 
@@ -116,12 +121,12 @@ function BreadcrumbWithLink() {
                 "href" in props ? <Link {...props} /> : <span {...props} />
               }
             >
-              Components
+              {t("nav.components")}
             </BreadcrumbLink>
           </BreadcrumbItem>
 
           <BreadcrumbItem>
-            <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+            <BreadcrumbPage>{t("examples.breadcrumb")}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>

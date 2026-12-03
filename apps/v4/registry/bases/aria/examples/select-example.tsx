@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { Autocomplete, useFilter } from "react-aria-components"
 
 import {
@@ -71,6 +73,7 @@ export default function SelectExample() {
 }
 
 function SelectBasic() {
+  const { t } = useTranslations()
   const items = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -79,8 +82,8 @@ function SelectBasic() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Example title="Basic">
-      <Select aria-label="Fruits" placeholder="Select a fruit">
+    <Example title={t("visitor.basic")}>
+      <Select aria-label={t("examples.select.fruits")} placeholder={t("examples.select.aFruit")}>
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
@@ -99,6 +102,7 @@ function SelectBasic() {
 }
 
 function SelectSides() {
+  const { t } = useTranslations()
   const items = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -109,7 +113,7 @@ function SelectSides() {
       <div className="flex flex-wrap justify-center gap-2">
         {(["start", "left", "top", "bottom", "right", "end"] as const).map(
           (placement) => (
-            <Select key={placement} aria-label="Fruits" placeholder="Select">
+            <Select key={placement} aria-label={t("examples.select.fruits")} placeholder={t("ui.select")}>
               <SelectTrigger className="w-28 capitalize">
                 <SelectValue />
               </SelectTrigger>
@@ -249,6 +253,7 @@ function SelectWithIcons() {
 }
 
 function SelectWithGroups() {
+  const { t } = useTranslations()
   const fruits = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -267,7 +272,7 @@ function SelectWithGroups() {
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectLabel>Fruits</SelectLabel>
+            <SelectLabel>{t("examples.select.fruits")}</SelectLabel>
             {fruits.map((item) => (
               <SelectItem key={item.value} id={item.value}>
                 {item.label}
@@ -276,7 +281,7 @@ function SelectWithGroups() {
           </SelectGroup>
           <SelectSeparator />
           <SelectGroup>
-            <SelectLabel>Vegetables</SelectLabel>
+            <SelectLabel>{t("examples.select.vegetables")}</SelectLabel>
             {vegetables.map((item) => (
               <SelectItem key={item.value} id={item.value}>
                 {item.label}
@@ -290,13 +295,14 @@ function SelectWithGroups() {
 }
 
 function SelectLargeList() {
+  const { t } = useTranslations()
   const items = Array.from({ length: 100 }).map((_, i) => ({
     label: `Item ${i}`,
     value: `item-${i}`,
   }))
   return (
     <Example title="Large List">
-      <Select aria-label="Items">
+      <Select aria-label={t("examples.collapsible.items")}>
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
@@ -315,6 +321,7 @@ function SelectLargeList() {
 }
 
 function SelectSizes() {
+  const { t } = useTranslations()
   const items = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -323,7 +330,7 @@ function SelectSizes() {
   return (
     <Example title="Sizes">
       <div className="flex flex-col gap-4">
-        <Select aria-label="Fruits" placeholder="Select a fruit">
+        <Select aria-label={t("examples.select.fruits")} placeholder={t("examples.select.aFruit")}>
           <SelectTrigger size="sm">
             <SelectValue />
           </SelectTrigger>
@@ -337,7 +344,7 @@ function SelectSizes() {
             </SelectGroup>
           </SelectContent>
         </Select>
-        <Select aria-label="Fruits">
+        <Select aria-label={t("examples.select.fruits")}>
           <SelectTrigger size="default">
             <SelectValue />
           </SelectTrigger>
@@ -357,6 +364,7 @@ function SelectSizes() {
 }
 
 function SelectWithButton() {
+  const { t } = useTranslations()
   const items = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -366,7 +374,7 @@ function SelectWithButton() {
     <Example title="With Button">
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
-          <Select aria-label="Fruits" placeholder="Select a fruit">
+          <Select aria-label={t("examples.select.fruits")} placeholder={t("examples.select.aFruit")}>
             <SelectTrigger size="sm">
               <SelectValue />
             </SelectTrigger>
@@ -381,11 +389,11 @@ function SelectWithButton() {
             </SelectContent>
           </Select>
           <Button variant="outline" size="sm">
-            Submit
+            {t("examples.submit")}
           </Button>
         </div>
         <div className="flex items-center gap-2">
-          <Select aria-label="Fruits">
+          <Select aria-label={t("examples.select.fruits")}>
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
@@ -399,7 +407,7 @@ function SelectWithButton() {
               </SelectGroup>
             </SelectContent>
           </Select>
-          <Button variant="outline">Submit</Button>
+          <Button variant="outline">{t("examples.submit")}</Button>
         </div>
       </div>
     </Example>
@@ -407,6 +415,7 @@ function SelectWithButton() {
 }
 
 function SelectItemAligned() {
+  const { t } = useTranslations()
   const items = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -416,7 +425,7 @@ function SelectItemAligned() {
   ]
   return (
     <Example title="Item Aligned">
-      <Select aria-label="Fruits" placeholder="Select a fruit">
+      <Select aria-label={t("examples.select.fruits")} placeholder={t("examples.select.aFruit")}>
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
@@ -439,6 +448,7 @@ function SelectItemAligned() {
 }
 
 function SelectWithField() {
+  const { t } = useTranslations()
   const items = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -450,7 +460,7 @@ function SelectWithField() {
     <Example title="With Field">
       <Field>
         <FieldLabel htmlFor="select-fruit">Favorite Fruit</FieldLabel>
-        <Select aria-label="Fruits" placeholder="Select a fruit">
+        <Select aria-label={t("examples.select.fruits")} placeholder={t("examples.select.aFruit")}>
           <SelectTrigger id="select-fruit">
             <SelectValue />
           </SelectTrigger>
@@ -473,6 +483,7 @@ function SelectWithField() {
 }
 
 function SelectInvalid() {
+  const { t } = useTranslations()
   const items = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -481,9 +492,9 @@ function SelectInvalid() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Example title="Invalid">
+    <Example title={t("examples.inputGroup.invalid")}>
       <div className="flex flex-col gap-4">
-        <Select aria-label="Fruits" placeholder="Select a fruit" isInvalid>
+        <Select aria-label={t("examples.select.fruits")} placeholder={t("examples.select.aFruit")} isInvalid>
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>
@@ -499,7 +510,7 @@ function SelectInvalid() {
         </Select>
         <Field data-invalid>
           <FieldLabel htmlFor="select-fruit-invalid">Favorite Fruit</FieldLabel>
-          <Select aria-label="Fruits" isInvalid>
+          <Select aria-label={t("examples.select.fruits")} isInvalid>
             <SelectTrigger id="select-fruit-invalid">
               <SelectValue />
             </SelectTrigger>
@@ -521,6 +532,7 @@ function SelectInvalid() {
 }
 
 function SelectInline() {
+  const { t } = useTranslations()
   const items = [
     { label: "All", value: "all" },
     { label: "Active", value: "active" },
@@ -529,8 +541,8 @@ function SelectInline() {
   return (
     <Example title="Inline with Input & NativeSelect">
       <div className="flex items-center gap-2">
-        <Input placeholder="Search..." className="flex-1" />
-        <Select aria-label="Filter" placeholder="Filter">
+        <Input placeholder={t("command.search")} className="flex-1" />
+        <Select aria-label={t("examples.filter")} placeholder={t("examples.filter")}>
           <SelectTrigger className="w-[140px]">
             <SelectValue />
           </SelectTrigger>
@@ -546,9 +558,9 @@ function SelectInline() {
         </Select>
         <NativeSelect className="w-[140px]">
           <NativeSelectOption value="">Sort by</NativeSelectOption>
-          <NativeSelectOption value="name">Name</NativeSelectOption>
-          <NativeSelectOption value="date">Date</NativeSelectOption>
-          <NativeSelectOption value="status">Status</NativeSelectOption>
+          <NativeSelectOption value="name">{t("examples.name")}</NativeSelectOption>
+          <NativeSelectOption value="date">{t("examples.shared.date")}</NativeSelectOption>
+          <NativeSelectOption value="status">{t("examples.status")}</NativeSelectOption>
         </NativeSelect>
       </div>
     </Example>
@@ -556,6 +568,7 @@ function SelectInline() {
 }
 
 function SelectDisabled() {
+  const { t } = useTranslations()
   const items = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -564,8 +577,8 @@ function SelectDisabled() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Example title="Disabled">
-      <Select aria-label="Fruits" placeholder="Select a fruit" isDisabled>
+    <Example title={t("examples.disabled")}>
+      <Select aria-label={t("examples.select.fruits")} placeholder={t("examples.select.aFruit")} isDisabled>
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
@@ -603,9 +616,10 @@ const plans = [
 ]
 
 function SelectPlan() {
+  const { t } = useTranslations()
   return (
-    <Example title="Subscription Plan">
-      <Select aria-label="Subscription Plan" defaultValue={plans[0].name}>
+    <Example title={t("examples.subscriptionPlan")}>
+      <Select aria-label={t("examples.subscriptionPlan")} defaultValue={plans[0].name}>
         <SelectTrigger className="h-auto! w-72">
           <SelectValue />
         </SelectTrigger>
@@ -637,6 +651,7 @@ function SelectPlanItem({ plan }: { plan: (typeof plans)[number] }) {
 }
 
 function SelectMultiple() {
+  const { t } = useTranslations()
   const items = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -649,7 +664,7 @@ function SelectMultiple() {
 
   return (
     <Example title="Multiple Selection">
-      <Select selectionMode="multiple" aria-label="Fruits">
+      <Select selectionMode="multiple" aria-label={t("examples.select.fruits")}>
         <SelectTrigger className="w-72">
           <SelectValue<(typeof items)[0]>>
             {({ selectedItems }) =>
@@ -672,6 +687,7 @@ function SelectMultiple() {
 }
 
 function SelectInDialog() {
+  const { t } = useTranslations()
   const items = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -682,7 +698,7 @@ function SelectInDialog() {
   return (
     <Example title="In Dialog">
       <DialogTrigger>
-        <Button variant="outline">Open Dialog</Button>
+        <Button variant="outline">{t("examples.openDialog")}</Button>
         <Dialog>
           <DialogHeader>
             <DialogTitle>Select Example</DialogTitle>
@@ -690,7 +706,7 @@ function SelectInDialog() {
               Use the select below to choose a fruit.
             </DialogDescription>
           </DialogHeader>
-          <Select aria-label="Fruits" placeholder="Select a fruit">
+          <Select aria-label={t("examples.select.fruits")} placeholder={t("examples.select.aFruit")}>
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
@@ -763,11 +779,12 @@ const countries = [
 ]
 
 function SelectAutocomplete() {
+  const { t } = useTranslations()
   const { contains } = useFilter({ sensitivity: "base" })
 
   return (
     <Example title="With Autocomplete">
-      <Select placeholder="Select country">
+      <Select placeholder={t("examples.select.country")}>
         <SelectTrigger className="w-full max-w-48">
           <SelectValue />
         </SelectTrigger>
@@ -776,7 +793,7 @@ function SelectAutocomplete() {
             <SelectInput />
             <SelectList
               renderEmptyState={() => (
-                <SelectEmpty>No items found.</SelectEmpty>
+                <SelectEmpty>{t("create.noItems")}</SelectEmpty>
               )}
             >
               <SelectGroup items={countries}>

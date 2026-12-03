@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -129,6 +131,8 @@ const chartData = [
 ]
 
 function buildChartConfig(copyText: (text: string) => string) {
+  const { t } = useTranslations()
+
   return {
   visitors: {
     label: copyText("Visitors"),
@@ -145,6 +149,8 @@ function buildChartConfig(copyText: (text: string) => string) {
 }
 
 export function ChartAreaInteractive() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const isMobile = useIsMobile()

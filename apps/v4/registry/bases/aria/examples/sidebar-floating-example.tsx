@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { Button } from "@/registry/bases/aria/ui/button"
 import {
   Card,
@@ -39,6 +41,7 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export default function SidebarFloatingExample() {
+  const { t } = useTranslations()
   const data = {
     navMain: [
       {
@@ -178,7 +181,7 @@ export default function SidebarFloatingExample() {
               <SidebarMenuButton href="#" size="lg">
                 <Item className="p-0" size="xs">
                   <ItemContent>
-                    <ItemTitle className="text-sm">Documentation</ItemTitle>
+                    <ItemTitle className="text-sm">{t("common.documentation")}</ItemTitle>
                     <ItemDescription>v1.0.0</ItemDescription>
                   </ItemContent>
                 </Item>
@@ -228,21 +231,21 @@ export default function SidebarFloatingExample() {
             <Card size="sm" className="-mx-2">
               <CardHeader>
                 <CardTitle className="text-sm">
-                  Subscribe to our newsletter
+                  {t("ui.sidebar.subscribeToOurNewsletter")}
                 </CardTitle>
                 <CardDescription>
-                  Opt-in to receive updates and news about the sidebar.
+                  {t("ui.sidebar.optReceiveUpdatesNews")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <form>
                   <Field>
-                    <SidebarInput type="email" placeholder="Email" />
+                    <SidebarInput type="email" placeholder={t("examples.email")} />
                     <Button
                       className="w-full bg-sidebar-primary text-sidebar-primary-foreground"
                       size="sm"
                     >
-                      Subscribe
+                      {t("examples.subscribe")}
                     </Button>
                   </Field>
                 </form>

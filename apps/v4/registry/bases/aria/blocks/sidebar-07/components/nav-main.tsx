@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import {
@@ -32,6 +34,8 @@ export function NavMain({
     }[]
   }[]
 }) {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

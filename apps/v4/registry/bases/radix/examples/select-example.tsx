@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -65,21 +67,22 @@ export default function SelectExample() {
 }
 
 function SelectBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <Select>
         <SelectTrigger>
-          <SelectValue placeholder="Select a fruit" />
+          <SelectValue placeholder={t("examples.select.aFruit")} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectItem value="apple">Apple</SelectItem>
-            <SelectItem value="banana">Banana</SelectItem>
-            <SelectItem value="blueberry">Blueberry</SelectItem>
+            <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+            <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+            <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
             <SelectItem value="grapes" disabled>
-              Grapes
+              {t("examples.select.grapes")}
             </SelectItem>
-            <SelectItem value="pineapple">Pineapple</SelectItem>
+            <SelectItem value="pineapple">{t("examples.select.pineapple")}</SelectItem>
           </SelectGroup>
         </SelectContent>
       </Select>
@@ -201,25 +204,26 @@ function SelectWithIcons() {
 }
 
 function SelectWithGroups() {
+  const { t } = useTranslations()
   return (
     <Example title="With Groups & Labels">
       <Select>
         <SelectTrigger>
-          <SelectValue placeholder="Select a fruit" />
+          <SelectValue placeholder={t("examples.select.aFruit")} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectLabel>Fruits</SelectLabel>
-            <SelectItem value="apple">Apple</SelectItem>
-            <SelectItem value="banana">Banana</SelectItem>
-            <SelectItem value="blueberry">Blueberry</SelectItem>
+            <SelectLabel>{t("examples.select.fruits")}</SelectLabel>
+            <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+            <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+            <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
           </SelectGroup>
           <SelectSeparator />
           <SelectGroup>
-            <SelectLabel>Vegetables</SelectLabel>
-            <SelectItem value="carrot">Carrot</SelectItem>
-            <SelectItem value="broccoli">Broccoli</SelectItem>
-            <SelectItem value="spinach">Spinach</SelectItem>
+            <SelectLabel>{t("examples.select.vegetables")}</SelectLabel>
+            <SelectItem value="carrot">{t("examples.select.carrot")}</SelectItem>
+            <SelectItem value="broccoli">{t("examples.select.broccoli")}</SelectItem>
+            <SelectItem value="spinach">{t("examples.select.spinach")}</SelectItem>
           </SelectGroup>
         </SelectContent>
       </Select>
@@ -249,6 +253,7 @@ function SelectLargeList() {
 }
 
 function SelectSizes() {
+  const { t } = useTranslations()
   return (
     <Example title="Sizes">
       <div className="flex flex-col gap-4">
@@ -258,9 +263,9 @@ function SelectSizes() {
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectItem value="apple">Apple</SelectItem>
-              <SelectItem value="banana">Banana</SelectItem>
-              <SelectItem value="blueberry">Blueberry</SelectItem>
+              <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+              <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+              <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>
@@ -270,9 +275,9 @@ function SelectSizes() {
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectItem value="apple">Apple</SelectItem>
-              <SelectItem value="banana">Banana</SelectItem>
-              <SelectItem value="blueberry">Blueberry</SelectItem>
+              <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+              <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+              <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>
@@ -282,40 +287,41 @@ function SelectSizes() {
 }
 
 function SelectWithButton() {
+  const { t } = useTranslations()
   return (
     <Example title="With Button">
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
           <Select>
             <SelectTrigger size="sm">
-              <SelectValue placeholder="Small" />
+              <SelectValue placeholder={t("examples.small")} />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="apple">Apple</SelectItem>
-                <SelectItem value="banana">Banana</SelectItem>
-                <SelectItem value="blueberry">Blueberry</SelectItem>
+                <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+                <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+                <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
           <Button variant="outline" size="sm">
-            Submit
+            {t("examples.submit")}
           </Button>
         </div>
         <div className="flex items-center gap-2">
           <Select>
             <SelectTrigger>
-              <SelectValue placeholder="Default" />
+              <SelectValue placeholder={t("create.default")} />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="apple">Apple</SelectItem>
-                <SelectItem value="banana">Banana</SelectItem>
-                <SelectItem value="blueberry">Blueberry</SelectItem>
+                <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+                <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+                <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
-          <Button variant="outline">Submit</Button>
+          <Button variant="outline">{t("examples.submit")}</Button>
         </div>
       </div>
     </Example>
@@ -323,21 +329,22 @@ function SelectWithButton() {
 }
 
 function SelectItemAligned() {
+  const { t } = useTranslations()
   return (
     <Example title="Popper">
       <Select>
         <SelectTrigger>
-          <SelectValue placeholder="Select a fruit" />
+          <SelectValue placeholder={t("examples.select.aFruit")} />
         </SelectTrigger>
         <SelectContent position="popper">
           <SelectGroup>
-            <SelectItem value="apple">Apple</SelectItem>
-            <SelectItem value="banana">Banana</SelectItem>
-            <SelectItem value="blueberry">Blueberry</SelectItem>
+            <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+            <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+            <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
             <SelectItem value="grapes" disabled>
-              Grapes
+              {t("examples.select.grapes")}
             </SelectItem>
-            <SelectItem value="pineapple">Pineapple</SelectItem>
+            <SelectItem value="pineapple">{t("examples.select.pineapple")}</SelectItem>
           </SelectGroup>
         </SelectContent>
       </Select>
@@ -346,21 +353,22 @@ function SelectItemAligned() {
 }
 
 function SelectWithField() {
+  const { t } = useTranslations()
   return (
     <Example title="With Field">
       <Field>
         <FieldLabel htmlFor="select-fruit">Favorite Fruit</FieldLabel>
         <Select>
           <SelectTrigger id="select-fruit">
-            <SelectValue placeholder="Select a fruit" />
+            <SelectValue placeholder={t("examples.select.aFruit")} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectItem value="apple">Apple</SelectItem>
-              <SelectItem value="banana">Banana</SelectItem>
-              <SelectItem value="blueberry">Blueberry</SelectItem>
-              <SelectItem value="grapes">Grapes</SelectItem>
-              <SelectItem value="pineapple">Pineapple</SelectItem>
+              <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+              <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+              <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
+              <SelectItem value="grapes">{t("examples.select.grapes")}</SelectItem>
+              <SelectItem value="pineapple">{t("examples.select.pineapple")}</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>
@@ -373,20 +381,21 @@ function SelectWithField() {
 }
 
 function SelectInvalid() {
+  const { t } = useTranslations()
   return (
-    <Example title="Invalid">
+    <Example title={t("examples.inputGroup.invalid")}>
       <div className="flex flex-col gap-4">
         <Select>
           <SelectTrigger aria-invalid="true">
-            <SelectValue placeholder="Select a fruit" />
+            <SelectValue placeholder={t("examples.select.aFruit")} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectItem value="apple">Apple</SelectItem>
-              <SelectItem value="banana">Banana</SelectItem>
-              <SelectItem value="blueberry">Blueberry</SelectItem>
-              <SelectItem value="grapes">Grapes</SelectItem>
-              <SelectItem value="pineapple">Pineapple</SelectItem>
+              <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+              <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+              <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
+              <SelectItem value="grapes">{t("examples.select.grapes")}</SelectItem>
+              <SelectItem value="pineapple">{t("examples.select.pineapple")}</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>
@@ -394,15 +403,15 @@ function SelectInvalid() {
           <FieldLabel htmlFor="select-fruit-invalid">Favorite Fruit</FieldLabel>
           <Select>
             <SelectTrigger id="select-fruit-invalid" aria-invalid>
-              <SelectValue placeholder="Select a fruit" />
+              <SelectValue placeholder={t("examples.select.aFruit")} />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="apple">Apple</SelectItem>
-                <SelectItem value="banana">Banana</SelectItem>
-                <SelectItem value="blueberry">Blueberry</SelectItem>
-                <SelectItem value="grapes">Grapes</SelectItem>
-                <SelectItem value="pineapple">Pineapple</SelectItem>
+                <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+                <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+                <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
+                <SelectItem value="grapes">{t("examples.select.grapes")}</SelectItem>
+                <SelectItem value="pineapple">{t("examples.select.pineapple")}</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
@@ -414,17 +423,18 @@ function SelectInvalid() {
 }
 
 function SelectInline() {
+  const { t } = useTranslations()
   return (
     <Example title="Inline with Input & NativeSelect">
       <div className="flex items-center gap-2">
-        <Input placeholder="Search..." className="flex-1" />
+        <Input placeholder={t("command.search")} className="flex-1" />
         <Select>
           <SelectTrigger className="w-[140px]">
-            <SelectValue placeholder="Filter" />
+            <SelectValue placeholder={t("examples.filter")} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectItem value="all">All</SelectItem>
+              <SelectItem value="all">{t("visitor.all")}</SelectItem>
               <SelectItem value="active">Active</SelectItem>
               <SelectItem value="inactive">Inactive</SelectItem>
             </SelectGroup>
@@ -432,9 +442,9 @@ function SelectInline() {
         </Select>
         <NativeSelect className="w-[140px]">
           <NativeSelectOption value="">Sort by</NativeSelectOption>
-          <NativeSelectOption value="name">Name</NativeSelectOption>
-          <NativeSelectOption value="date">Date</NativeSelectOption>
-          <NativeSelectOption value="status">Status</NativeSelectOption>
+          <NativeSelectOption value="name">{t("examples.name")}</NativeSelectOption>
+          <NativeSelectOption value="date">{t("examples.shared.date")}</NativeSelectOption>
+          <NativeSelectOption value="status">{t("examples.status")}</NativeSelectOption>
         </NativeSelect>
       </div>
     </Example>
@@ -442,21 +452,22 @@ function SelectInline() {
 }
 
 function SelectDisabled() {
+  const { t } = useTranslations()
   return (
-    <Example title="Disabled">
+    <Example title={t("examples.disabled")}>
       <Select disabled>
         <SelectTrigger>
-          <SelectValue placeholder="Disabled" />
+          <SelectValue placeholder={t("examples.disabled")} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectItem value="apple">Apple</SelectItem>
-            <SelectItem value="banana">Banana</SelectItem>
-            <SelectItem value="blueberry">Blueberry</SelectItem>
+            <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+            <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+            <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
             <SelectItem value="grapes" disabled>
-              Grapes
+              {t("examples.select.grapes")}
             </SelectItem>
-            <SelectItem value="pineapple">Pineapple</SelectItem>
+            <SelectItem value="pineapple">{t("examples.select.pineapple")}</SelectItem>
           </SelectGroup>
         </SelectContent>
       </Select>
@@ -480,12 +491,13 @@ const plans = [
 ]
 
 function SelectPlan() {
+  const { t } = useTranslations()
   const [plan, setPlan] = React.useState<string>(plans[0].name)
 
   const selectedPlan = plans.find((p) => p.name === plan)
 
   return (
-    <Example title="Subscription Plan">
+    <Example title={t("examples.subscriptionPlan")}>
       <Select value={plan} onValueChange={setPlan}>
         <SelectTrigger className="h-auto! w-72">
           <SelectValue>
@@ -520,11 +532,12 @@ function SelectPlanItem({ plan }: { plan: (typeof plans)[number] }) {
 }
 
 function SelectInDialog() {
+  const { t } = useTranslations()
   return (
     <Example title="In Dialog">
       <Dialog>
         <DialogTrigger asChild>
-          <Button variant="outline">Open Dialog</Button>
+          <Button variant="outline">{t("examples.openDialog")}</Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
@@ -535,15 +548,15 @@ function SelectInDialog() {
           </DialogHeader>
           <Select>
             <SelectTrigger>
-              <SelectValue placeholder="Select a fruit" />
+              <SelectValue placeholder={t("examples.select.aFruit")} />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="apple">Apple</SelectItem>
-                <SelectItem value="banana">Banana</SelectItem>
-                <SelectItem value="blueberry">Blueberry</SelectItem>
-                <SelectItem value="grapes">Grapes</SelectItem>
-                <SelectItem value="pineapple">Pineapple</SelectItem>
+                <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+                <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+                <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
+                <SelectItem value="grapes">{t("examples.select.grapes")}</SelectItem>
+                <SelectItem value="pineapple">{t("examples.select.pineapple")}</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>

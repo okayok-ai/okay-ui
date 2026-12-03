@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Label } from "@/registry/bases/radix/ui/label"
@@ -7,6 +9,8 @@ import { SidebarInput } from "@/registry/bases/radix/ui/sidebar"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function SearchForm({ ...props }: React.ComponentProps<"form">) {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

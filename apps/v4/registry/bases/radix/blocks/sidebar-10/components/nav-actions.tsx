@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -189,6 +191,8 @@ const data = [
 ]
 
 export function NavActions() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [isOpen, setIsOpen] = React.useState(false)

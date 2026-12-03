@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/radix/ui/button"
@@ -13,6 +15,8 @@ import {
 } from "@/registry/bases/radix/ui/empty"
 
 export function AnomalyAlert() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

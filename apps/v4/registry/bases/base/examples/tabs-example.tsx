@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -40,12 +44,13 @@ export default function TabsExample() {
 }
 
 function TabsBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <Tabs defaultValue="home">
         <TabsList>
-          <TabsTrigger value="home">Home</TabsTrigger>
-          <TabsTrigger value="settings">Settings</TabsTrigger>
+          <TabsTrigger value="home">{t("nav.home")}</TabsTrigger>
+          <TabsTrigger value="settings">{t("examples.settings")}</TabsTrigger>
         </TabsList>
       </Tabs>
     </Example>
@@ -53,13 +58,14 @@ function TabsBasic() {
 }
 
 function TabsLine() {
+  const { t } = useTranslations()
   return (
     <Example title="Line">
       <Tabs defaultValue="overview">
         <TabsList variant="line">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="analytics">Analytics</TabsTrigger>
-          <TabsTrigger value="reports">Reports</TabsTrigger>
+          <TabsTrigger value="overview">{t("examples.overview")}</TabsTrigger>
+          <TabsTrigger value="analytics">{t("examples.analytics")}</TabsTrigger>
+          <TabsTrigger value="reports">{t("examples.reports")}</TabsTrigger>
         </TabsList>
       </Tabs>
     </Example>
@@ -67,19 +73,20 @@ function TabsLine() {
 }
 
 function TabsVariantsComparison() {
+  const { t } = useTranslations()
   return (
     <Example title="Variants Alignment">
       <div className="flex gap-4">
         <Tabs defaultValue="overview">
           <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
+            <TabsTrigger value="overview">{t("examples.overview")}</TabsTrigger>
+            <TabsTrigger value="analytics">{t("examples.analytics")}</TabsTrigger>
           </TabsList>
         </Tabs>
         <Tabs defaultValue="overview">
           <TabsList variant="line">
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
+            <TabsTrigger value="overview">{t("examples.overview")}</TabsTrigger>
+            <TabsTrigger value="analytics">{t("examples.analytics")}</TabsTrigger>
           </TabsList>
         </Tabs>
       </div>
@@ -88,13 +95,14 @@ function TabsVariantsComparison() {
 }
 
 function TabsDisabled() {
+  const { t } = useTranslations()
   return (
-    <Example title="Disabled">
+    <Example title={t("examples.disabled")}>
       <Tabs defaultValue="home">
         <TabsList>
-          <TabsTrigger value="home">Home</TabsTrigger>
+          <TabsTrigger value="home">{t("nav.home")}</TabsTrigger>
           <TabsTrigger value="settings" disabled>
-            Disabled
+            {t("examples.disabled")}
           </TabsTrigger>
         </TabsList>
       </Tabs>
@@ -103,6 +111,7 @@ function TabsDisabled() {
 }
 
 function TabsWithIcons() {
+  const { t } = useTranslations()
   return (
     <Example title="With Icons">
       <Tabs defaultValue="preview">
@@ -115,7 +124,7 @@ function TabsWithIcons() {
               phosphor="AppWindowIcon"
               remixicon="RiWindowLine"
             />
-            Preview
+            {t("common.preview")}
           </TabsTrigger>
           <TabsTrigger value="code">
             <IconPlaceholder
@@ -125,7 +134,7 @@ function TabsWithIcons() {
               phosphor="CodeIcon"
               remixicon="RiCodeLine"
             />
-            Code
+            {t("common.code")}
           </TabsTrigger>
         </TabsList>
       </Tabs>
@@ -172,14 +181,15 @@ function TabsIconOnly() {
 }
 
 function TabsMultiple() {
+  const { t } = useTranslations()
   return (
     <Example title="Multiple">
       <Tabs defaultValue="overview">
         <TabsList>
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="analytics">Analytics</TabsTrigger>
-          <TabsTrigger value="reports">Reports</TabsTrigger>
-          <TabsTrigger value="settings">Settings</TabsTrigger>
+          <TabsTrigger value="overview">{t("examples.overview")}</TabsTrigger>
+          <TabsTrigger value="analytics">{t("examples.analytics")}</TabsTrigger>
+          <TabsTrigger value="reports">{t("examples.reports")}</TabsTrigger>
+          <TabsTrigger value="settings">{t("examples.settings")}</TabsTrigger>
         </TabsList>
       </Tabs>
     </Example>
@@ -187,13 +197,14 @@ function TabsMultiple() {
 }
 
 function TabsWithContent() {
+  const { t } = useTranslations()
   return (
     <Example title="With Content">
       <Tabs defaultValue="account">
         <TabsList>
-          <TabsTrigger value="account">Account</TabsTrigger>
-          <TabsTrigger value="password">Password</TabsTrigger>
-          <TabsTrigger value="notifications">Notifications</TabsTrigger>
+          <TabsTrigger value="account">{t("examples.account")}</TabsTrigger>
+          <TabsTrigger value="password">{t("examples.password")}</TabsTrigger>
+          <TabsTrigger value="notifications">{t("examples.notifications")}</TabsTrigger>
         </TabsList>
         <div className="border style-vega:rounded-lg style-vega:p-6 style-nova:rounded-lg style-nova:p-4 style-lyra:rounded-none style-lyra:p-4 style-maia:rounded-xl style-maia:p-6 style-mira:rounded-md style-mira:p-4 style-luma:rounded-xl style-luma:p-6 style-rhea:rounded-xl style-rhea:p-6">
           <TabsContent value="account">
@@ -212,13 +223,14 @@ function TabsWithContent() {
 }
 
 function TabsLineWithContent() {
+  const { t } = useTranslations()
   return (
     <Example title="Line With Content">
       <Tabs defaultValue="account">
         <TabsList variant="line">
-          <TabsTrigger value="account">Account</TabsTrigger>
-          <TabsTrigger value="password">Password</TabsTrigger>
-          <TabsTrigger value="notifications">Notifications</TabsTrigger>
+          <TabsTrigger value="account">{t("examples.account")}</TabsTrigger>
+          <TabsTrigger value="password">{t("examples.password")}</TabsTrigger>
+          <TabsTrigger value="notifications">{t("examples.notifications")}</TabsTrigger>
         </TabsList>
         <div className="border style-vega:rounded-lg style-vega:p-6 style-nova:rounded-lg style-nova:p-4 style-lyra:rounded-none style-lyra:p-4 style-maia:rounded-xl style-maia:p-6 style-mira:rounded-md style-mira:p-4 style-luma:rounded-xl style-luma:p-6 style-rhea:rounded-xl style-rhea:p-6">
           <TabsContent value="account">
@@ -237,14 +249,15 @@ function TabsLineWithContent() {
 }
 
 function TabsLineDisabled() {
+  const { t } = useTranslations()
   return (
     <Example title="Line Disabled">
       <Tabs defaultValue="overview">
         <TabsList variant="line">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="analytics">Analytics</TabsTrigger>
+          <TabsTrigger value="overview">{t("examples.overview")}</TabsTrigger>
+          <TabsTrigger value="analytics">{t("examples.analytics")}</TabsTrigger>
           <TabsTrigger value="reports" disabled>
-            Reports
+            {t("examples.reports")}
           </TabsTrigger>
         </TabsList>
       </Tabs>
@@ -253,14 +266,15 @@ function TabsLineDisabled() {
 }
 
 function TabsWithDropdown() {
+  const { t } = useTranslations()
   return (
     <Example title="With Dropdown">
       <Tabs defaultValue="overview">
         <div className="flex items-center justify-between">
           <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
-            <TabsTrigger value="reports">Reports</TabsTrigger>
+            <TabsTrigger value="overview">{t("examples.overview")}</TabsTrigger>
+            <TabsTrigger value="analytics">{t("examples.analytics")}</TabsTrigger>
+            <TabsTrigger value="reports">{t("examples.reports")}</TabsTrigger>
           </TabsList>
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -273,13 +287,13 @@ function TabsWithDropdown() {
                 phosphor="DotsThreeOutlineIcon"
                 remixicon="RiMoreLine"
               />
-              <span className="sr-only">More options</span>
+              <span className="sr-only">{t("examples.dropdownMenu.moreOptions")}</span>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>Settings</DropdownMenuItem>
-              <DropdownMenuItem>Export</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.settings")}</DropdownMenuItem>
+              <DropdownMenuItem>{t("ui.sidebar.export")}</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>Archive</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.archive")}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -301,13 +315,14 @@ function TabsWithDropdown() {
 }
 
 function TabsVertical() {
+  const { t } = useTranslations()
   return (
     <Example title="Vertical">
       <Tabs defaultValue="account" orientation="vertical">
         <TabsList>
-          <TabsTrigger value="account">Account</TabsTrigger>
-          <TabsTrigger value="password">Password</TabsTrigger>
-          <TabsTrigger value="notifications">Notifications</TabsTrigger>
+          <TabsTrigger value="account">{t("examples.account")}</TabsTrigger>
+          <TabsTrigger value="password">{t("examples.password")}</TabsTrigger>
+          <TabsTrigger value="notifications">{t("examples.notifications")}</TabsTrigger>
         </TabsList>
         <div className="border style-vega:rounded-lg style-vega:p-6 style-nova:rounded-lg style-nova:p-4 style-lyra:rounded-none style-lyra:p-4 style-maia:rounded-xl style-maia:p-6 style-mira:rounded-md style-mira:p-4 style-luma:rounded-xl style-luma:p-6 style-rhea:rounded-xl style-rhea:p-6">
           <TabsContent value="account">
@@ -329,17 +344,18 @@ function TabsVertical() {
 }
 
 function TabsWithInputAndButton() {
+  const { t } = useTranslations()
   return (
     <Example title="With Input and Button" containerClassName="col-span-full">
       <Tabs defaultValue="overview" className="mx-auto w-full max-w-lg">
         <div className="flex items-center gap-4">
           <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
+            <TabsTrigger value="overview">{t("examples.overview")}</TabsTrigger>
+            <TabsTrigger value="analytics">{t("examples.analytics")}</TabsTrigger>
           </TabsList>
           <div className="ml-auto flex items-center gap-2">
-            <Input placeholder="Search..." className="w-44" />
-            <Button>Action</Button>
+            <Input placeholder={t("command.search")} className="w-44" />
+            <Button>{t("visitor.action")}</Button>
           </div>
         </div>
         <div className="border style-vega:rounded-lg style-vega:p-6 style-nova:rounded-lg style-nova:p-4 style-lyra:rounded-none style-lyra:p-4 style-maia:rounded-xl style-maia:p-6 style-mira:rounded-md style-mira:p-4 style-luma:rounded-xl style-luma:p-6 style-rhea:rounded-xl style-rhea:p-6">

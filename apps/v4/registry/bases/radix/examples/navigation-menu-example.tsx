@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import Link from "next/link"
 
@@ -66,28 +68,29 @@ export default function NavigationMenuExample() {
 }
 
 function NavigationMenuWithViewport() {
+  const { t } = useTranslations()
   return (
     <Example title="With Viewport">
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
+            <NavigationMenuTrigger>{t("examples.navigationMenu.gettingStarted")}</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="w-96">
-                <ListItem href="/docs" title="Introduction">
-                  Re-usable components built with Tailwind CSS.
+                <ListItem href="/docs" title={t("nav.introduction")}>
+                  {t("visitor.reUsableComponentsBuiltWithTailwind")}
                 </ListItem>
-                <ListItem href="/docs/installation" title="Installation">
-                  How to install dependencies and structure your app.
+                <ListItem href="/docs/installation" title={t("nav.installation")}>
+                  {t("visitor.howToInstallDependenciesAndStructure")}
                 </ListItem>
-                <ListItem href="/docs/primitives/typography" title="Typography">
-                  Styles for headings, paragraphs, lists...etc
+                <ListItem href="/docs/primitives/typography" title={t("examples.navigationMenu.typography")}>
+                  {t("visitor.stylesForHeadingsParagraphsListsEtc")}
                 </ListItem>
               </ul>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Components</NavigationMenuTrigger>
+            <NavigationMenuTrigger>{t("nav.components")}</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid w-[400px] gap-1 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
                 {components.map((component) => (
@@ -107,7 +110,7 @@ function NavigationMenuWithViewport() {
               asChild
               className={navigationMenuTriggerStyle()}
             >
-              <Link href="/docs">Documentation</Link>
+              <Link href="/docs">{t("common.documentation")}</Link>
             </NavigationMenuLink>
           </NavigationMenuItem>
         </NavigationMenuList>
@@ -117,6 +120,7 @@ function NavigationMenuWithViewport() {
 }
 
 function NavigationMenuWithoutViewport() {
+  const { t } = useTranslations()
   return (
     <Example title="Without Viewport">
       <NavigationMenu viewport={false}>
@@ -126,11 +130,11 @@ function NavigationMenuWithoutViewport() {
               asChild
               className={navigationMenuTriggerStyle()}
             >
-              <Link href="/docs">Documentation</Link>
+              <Link href="/docs">{t("common.documentation")}</Link>
             </NavigationMenuLink>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>List</NavigationMenuTrigger>
+            <NavigationMenuTrigger>{t("visitor.list")}</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="w-72">
                 <li>
@@ -138,10 +142,10 @@ function NavigationMenuWithoutViewport() {
                     <Link href="#">
                       <div className="flex flex-col">
                         <div className="font-medium style-sera:font-heading style-sera:tracking-wide style-sera:uppercase">
-                          Components
+                          {t("nav.components")}
                         </div>
                         <div className="text-muted-foreground style-sera:mt-0.5 style-sera:leading-relaxed">
-                          Browse all components in the library.
+                          {t("visitor.browseAllComponentsInTheLibrary")}
                         </div>
                       </div>
                     </Link>
@@ -150,10 +154,10 @@ function NavigationMenuWithoutViewport() {
                     <Link href="#">
                       <div className="flex flex-col">
                         <div className="font-medium style-sera:font-heading style-sera:tracking-wide style-sera:uppercase">
-                          Documentation
+                          {t("common.documentation")}
                         </div>
                         <div className="text-muted-foreground style-sera:mt-0.5 style-sera:leading-relaxed">
-                          Learn how to use the library.
+                          {t("visitor.learnHowToUseTheLibrary")}
                         </div>
                       </div>
                     </Link>
@@ -162,10 +166,10 @@ function NavigationMenuWithoutViewport() {
                     <Link href="#">
                       <div className="flex flex-col">
                         <div className="font-medium style-sera:font-heading style-sera:tracking-wide style-sera:uppercase">
-                          Blog
+                          {t("examples.separator.blog")}
                         </div>
                         <div className="text-muted-foreground style-sera:mt-0.5 style-sera:leading-relaxed">
-                          Read our latest blog posts.
+                          {t("visitor.readOurLatestBlogPosts")}
                         </div>
                       </div>
                     </Link>
@@ -180,20 +184,20 @@ function NavigationMenuWithoutViewport() {
               <ul>
                 <li>
                   <NavigationMenuLink asChild>
-                    <Link href="#">Components</Link>
+                    <Link href="#">{t("nav.components")}</Link>
                   </NavigationMenuLink>
                   <NavigationMenuLink asChild>
-                    <Link href="#">Documentation</Link>
+                    <Link href="#">{t("common.documentation")}</Link>
                   </NavigationMenuLink>
                   <NavigationMenuLink asChild>
-                    <Link href="#">Blocks</Link>
+                    <Link href="#">{t("nav.blocks")}</Link>
                   </NavigationMenuLink>
                 </li>
               </ul>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>With Icon</NavigationMenuTrigger>
+            <NavigationMenuTrigger>{t("examples.navigationMenu.withIcon")}</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid w-[200px]">
                 <li>
@@ -206,7 +210,7 @@ function NavigationMenuWithoutViewport() {
                         phosphor="WarningCircleIcon"
                         remixicon="RiErrorWarningLine"
                       />
-                      Backlog
+                      {t("ui.backlog")}
                     </Link>
                   </NavigationMenuLink>
                   <NavigationMenuLink asChild>
@@ -218,7 +222,7 @@ function NavigationMenuWithoutViewport() {
                         phosphor="WarningCircleIcon"
                         remixicon="RiErrorWarningLine"
                       />
-                      To Do
+                      {t("visitor.toDo")}
                     </Link>
                   </NavigationMenuLink>
                   <NavigationMenuLink asChild>
@@ -230,7 +234,7 @@ function NavigationMenuWithoutViewport() {
                         phosphor="WarningCircleIcon"
                         remixicon="RiErrorWarningLine"
                       />
-                      Done
+                      {t("common.done")}
                     </Link>
                   </NavigationMenuLink>
                 </li>

@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -21,21 +25,23 @@ export default function BadgeExample() {
 }
 
 function BadgeVariants() {
+  const { t } = useTranslations()
   return (
     <Example title="Variants">
       <div className="flex flex-wrap gap-2 style-sera:gap-6">
-        <Badge>Default</Badge>
-        <Badge variant="secondary">Secondary</Badge>
-        <Badge variant="destructive">Destructive</Badge>
-        <Badge variant="outline">Outline</Badge>
-        <Badge variant="ghost">Ghost</Badge>
-        <Badge variant="link">Link</Badge>
+        <Badge>{t("create.default")}</Badge>
+        <Badge variant="secondary">{t("examples.secondary")}</Badge>
+        <Badge variant="destructive">{t("examples.destructive")}</Badge>
+        <Badge variant="outline">{t("examples.outline")}</Badge>
+        <Badge variant="ghost">{t("examples.ghost")}</Badge>
+        <Badge variant="link">{t("examples.link")}</Badge>
       </div>
     </Example>
   )
 }
 
 function BadgeWithIconLeft() {
+  const { t } = useTranslations()
   return (
     <Example title="Icon Left" className="max-w-fit">
       <div className="flex flex-wrap gap-2 style-sera:gap-6">
@@ -48,7 +54,7 @@ function BadgeWithIconLeft() {
             remixicon="RiCheckboxCircleLine"
             data-icon="inline-start"
           />
-          Default
+          {t("create.default")}
         </Badge>
         <Badge variant="secondary">
           <IconPlaceholder
@@ -59,7 +65,7 @@ function BadgeWithIconLeft() {
             remixicon="RiCheckboxCircleLine"
             data-icon="inline-start"
           />
-          Secondary
+          {t("examples.secondary")}
         </Badge>
         <Badge variant="destructive">
           <IconPlaceholder
@@ -70,7 +76,7 @@ function BadgeWithIconLeft() {
             remixicon="RiCheckboxCircleLine"
             data-icon="inline-start"
           />
-          Destructive
+          {t("examples.destructive")}
         </Badge>
         <Badge variant="outline">
           <IconPlaceholder
@@ -81,7 +87,7 @@ function BadgeWithIconLeft() {
             remixicon="RiCheckboxCircleLine"
             data-icon="inline-start"
           />
-          Outline
+          {t("examples.outline")}
         </Badge>
         <Badge variant="ghost">
           <IconPlaceholder
@@ -92,7 +98,7 @@ function BadgeWithIconLeft() {
             remixicon="RiCheckboxCircleLine"
             data-icon="inline-start"
           />
-          Ghost
+          {t("examples.ghost")}
         </Badge>
         <Badge variant="link">
           <IconPlaceholder
@@ -103,7 +109,7 @@ function BadgeWithIconLeft() {
             remixicon="RiCheckboxCircleLine"
             data-icon="inline-start"
           />
-          Link
+          {t("examples.link")}
         </Badge>
       </div>
     </Example>
@@ -111,11 +117,12 @@ function BadgeWithIconLeft() {
 }
 
 function BadgeWithIconRight() {
+  const { t } = useTranslations()
   return (
     <Example title="Icon Right" className="max-w-fit">
       <div className="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge>
-          Default
+          {t("create.default")}
           <IconPlaceholder
             lucide="ArrowRightIcon"
             tabler="IconArrowRight"
@@ -126,7 +133,7 @@ function BadgeWithIconRight() {
           />
         </Badge>
         <Badge variant="secondary">
-          Secondary
+          {t("examples.secondary")}
           <IconPlaceholder
             lucide="ArrowRightIcon"
             tabler="IconArrowRight"
@@ -137,7 +144,7 @@ function BadgeWithIconRight() {
           />
         </Badge>
         <Badge variant="destructive">
-          Destructive
+          {t("examples.destructive")}
           <IconPlaceholder
             lucide="ArrowRightIcon"
             tabler="IconArrowRight"
@@ -148,7 +155,7 @@ function BadgeWithIconRight() {
           />
         </Badge>
         <Badge variant="outline">
-          Outline
+          {t("examples.outline")}
           <IconPlaceholder
             lucide="ArrowRightIcon"
             tabler="IconArrowRight"
@@ -159,7 +166,7 @@ function BadgeWithIconRight() {
           />
         </Badge>
         <Badge variant="ghost">
-          Ghost
+          {t("examples.ghost")}
           <IconPlaceholder
             lucide="ArrowRightIcon"
             tabler="IconArrowRight"
@@ -170,7 +177,7 @@ function BadgeWithIconRight() {
           />
         </Badge>
         <Badge variant="link">
-          Link
+          {t("examples.link")}
           <IconPlaceholder
             lucide="ArrowRightIcon"
             tabler="IconArrowRight"
@@ -186,32 +193,33 @@ function BadgeWithIconRight() {
 }
 
 function BadgeWithSpinner() {
+  const { t } = useTranslations()
   return (
     <Example title="With Spinner" className="max-w-fit">
       <div className="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge>
           <Spinner data-icon="inline-start" />
-          Default
+          {t("create.default")}
         </Badge>
         <Badge variant="secondary">
           <Spinner data-icon="inline-start" />
-          Secondary
+          {t("examples.secondary")}
         </Badge>
         <Badge variant="destructive">
           <Spinner data-icon="inline-start" />
-          Destructive
+          {t("examples.destructive")}
         </Badge>
         <Badge variant="outline">
           <Spinner data-icon="inline-start" />
-          Outline
+          {t("examples.outline")}
         </Badge>
         <Badge variant="ghost">
           <Spinner data-icon="inline-start" />
-          Ghost
+          {t("examples.ghost")}
         </Badge>
         <Badge variant="link">
           <Spinner data-icon="inline-start" />
-          Link
+          {t("examples.link")}
         </Badge>
       </div>
     </Example>
@@ -303,35 +311,36 @@ function BadgeLongText() {
 }
 
 function BadgeCustomColors() {
+  const { t } = useTranslations()
   return (
     <Example title="Custom Colors" className="max-w-fit">
       <div className="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge className="bg-blue-600 text-blue-50 dark:bg-blue-600 dark:text-blue-50">
-          Blue
+          {t("visitor.blue")}
         </Badge>
         <Badge className="bg-green-600 text-green-50 dark:bg-green-600 dark:text-green-50">
-          Green
+          {t("visitor.green")}
         </Badge>
         <Badge className="bg-sky-600 text-sky-50 dark:bg-sky-600 dark:text-sky-50">
-          Sky
+          {t("visitor.sky")}
         </Badge>
         <Badge className="bg-purple-600 text-purple-50 dark:bg-purple-600 dark:text-purple-50">
-          Purple
+          {t("visitor.purple")}
         </Badge>
         <Badge className="bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-          Blue
+          {t("visitor.blue")}
         </Badge>
         <Badge className="bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300">
-          Green
+          {t("visitor.green")}
         </Badge>
         <Badge className="bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
-          Sky
+          {t("visitor.sky")}
         </Badge>
         <Badge className="bg-purple-50 text-purple-700 dark:bg-purple-950 dark:text-purple-300">
-          Purple
+          {t("visitor.purple")}
         </Badge>
         <Badge className="bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300">
-          Red
+          {t("visitor.red")}
         </Badge>
       </div>
     </Example>

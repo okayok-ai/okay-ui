@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { useState } from "react"
 
 import {
@@ -67,11 +69,12 @@ export default function ButtonGroupExample() {
 }
 
 function ButtonGroupBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <div className="flex flex-col gap-4">
         <ButtonGroup>
-          <Button variant="outline">Button</Button>
+          <Button variant="outline">{t("examples.button")}</Button>
           <Button variant="outline">Another Button</Button>
         </ButtonGroup>
       </div>
@@ -80,16 +83,17 @@ function ButtonGroupBasic() {
 }
 
 function ButtonGroupWithInput() {
+  const { t } = useTranslations()
   return (
     <Example title="With Input">
       <div className="flex flex-col gap-4">
         <ButtonGroup>
-          <Button variant="outline">Button</Button>
+          <Button variant="outline">{t("examples.button")}</Button>
           <Input placeholder="Type something here..." />
         </ButtonGroup>
         <ButtonGroup>
           <Input placeholder="Type something here..." />
-          <Button variant="outline">Button</Button>
+          <Button variant="outline">{t("examples.button")}</Button>
         </ButtonGroup>
       </div>
     </Example>
@@ -120,11 +124,12 @@ function ButtonGroupWithText() {
 }
 
 function ButtonGroupWithDropdown() {
+  const { t } = useTranslations()
   return (
     <Example title="With Dropdown">
       <div className="flex flex-col gap-4">
         <ButtonGroup>
-          <Button variant="outline">Update</Button>
+          <Button variant="outline">{t("examples.update")}</Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon">
@@ -146,7 +151,7 @@ function ButtonGroupWithDropdown() {
           </DropdownMenu>
         </ButtonGroup>
         <ButtonGroup>
-          <Button variant="outline">Follow</Button>
+          <Button variant="outline">{t("examples.buttonGroup.follow")}</Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon">
@@ -179,7 +184,7 @@ function ButtonGroupWithDropdown() {
                     phosphor="CheckIcon"
                     remixicon="RiCheckLine"
                   />
-                  Mark as Read
+                  {t("homeCards.markAsRead")}
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <IconPlaceholder
@@ -189,7 +194,7 @@ function ButtonGroupWithDropdown() {
                     phosphor="WarningIcon"
                     remixicon="RiErrorWarningLine"
                   />
-                  Report Conversation
+                  {t("ui.uiElements.reportConversation")}
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <IconPlaceholder
@@ -199,7 +204,7 @@ function ButtonGroupWithDropdown() {
                     phosphor="UserMinusIcon"
                     remixicon="RiUserUnfollowLine"
                   />
-                  Block User
+                  {t("homeCards.blockUser")}
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <IconPlaceholder
@@ -209,7 +214,7 @@ function ButtonGroupWithDropdown() {
                     phosphor="ShareIcon"
                     remixicon="RiShareLine"
                   />
-                  Share Conversation
+                  {t("ui.uiElements.shareConversation")}
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <IconPlaceholder
@@ -219,7 +224,7 @@ function ButtonGroupWithDropdown() {
                     phosphor="CopyIcon"
                     remixicon="RiFileCopyLine"
                   />
-                  Copy Conversation
+                  {t("ui.uiElements.copyConversation")}
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
@@ -244,12 +249,13 @@ function ButtonGroupWithDropdown() {
 }
 
 function ButtonGroupWithSelect() {
+  const { t } = useTranslations()
   const [currency, setCurrency] = useState("$")
 
   return (
     <Example title="With Select">
       <Field>
-        <Label htmlFor="amount">Amount</Label>
+        <Label htmlFor="amount">{t("examples.amount")}</Label>
         <ButtonGroup>
           <Select value={currency} onValueChange={setCurrency}>
             <SelectTrigger>
@@ -318,11 +324,12 @@ function ButtonGroupWithIcons() {
 }
 
 function ButtonGroupWithInputGroup() {
+  const { t } = useTranslations()
   return (
     <Example title="With Input Group">
       <div className="flex flex-col gap-4">
         <InputGroup>
-          <InputGroupInput placeholder="Type to search..." />
+          <InputGroupInput placeholder={t("examples.input.typeToSearch")} />
           <InputGroupAddon
             align="inline-start"
             className="text-muted-foreground"
@@ -342,11 +349,12 @@ function ButtonGroupWithInputGroup() {
 }
 
 function ButtonGroupWithFields() {
+  const { t } = useTranslations()
   return (
     <Example title="With Fields">
       <FieldGroup className="grid grid-cols-3 gap-4">
         <Field className="col-span-2">
-          <Label htmlFor="width">Width</Label>
+          <Label htmlFor="width">{t("examples.popover.width")}</Label>
           <ButtonGroup>
             <InputGroup>
               <InputGroupInput id="width" />
@@ -386,6 +394,7 @@ function ButtonGroupWithFields() {
 }
 
 function ButtonGroupWithLike() {
+  const { t } = useTranslations()
   return (
     <Example title="With Like">
       <ButtonGroup>
@@ -398,7 +407,7 @@ function ButtonGroupWithLike() {
             remixicon="RiHeartLine"
             data-icon="inline-start"
           />{" "}
-          Like
+          {t("examples.message.like")}
         </Button>
         <Button variant="outline" asChild size="icon" className="w-12">
           <span>1.2K</span>
@@ -431,6 +440,7 @@ function ButtonGroupWithSelectAndInput() {
 }
 
 function ButtonGroupNested() {
+  const { t } = useTranslations()
   return (
     <Example title="Nested">
       <ButtonGroup>
@@ -447,7 +457,7 @@ function ButtonGroupNested() {
         </ButtonGroup>
         <ButtonGroup>
           <InputGroup>
-            <InputGroupInput placeholder="Send a message..." />
+            <InputGroupInput placeholder={t("examples.shared.sendAMessage")} />
             <Tooltip>
               <TooltipTrigger asChild>
                 <InputGroupAddon align="inline-end">
@@ -460,7 +470,7 @@ function ButtonGroupNested() {
                   />
                 </InputGroupAddon>
               </TooltipTrigger>
-              <TooltipContent>Voice Mode</TooltipContent>
+              <TooltipContent>{t("examples.buttonGroup.voiceMode")}</TooltipContent>
             </Tooltip>
           </InputGroup>
         </ButtonGroup>
@@ -562,8 +572,9 @@ function ButtonGroupPaginationSplit() {
 }
 
 function ButtonGroupNavigation() {
+  const { t } = useTranslations()
   return (
-    <Example title="Navigation">
+    <Example title={t("ui.sidebar.navigation")}>
       <ButtonGroup>
         <ButtonGroup>
           <Button variant="outline">
@@ -602,19 +613,20 @@ function ButtonGroupNavigation() {
 }
 
 function ButtonGroupTextAlignment() {
+  const { t } = useTranslations()
   return (
     <Example title="Text Alignment">
       <Field>
         <Label id="alignment-label">Text Alignment</Label>
         <ButtonGroup aria-labelledby="alignment-label">
           <Button variant="outline" size="sm">
-            Left
+            {t("visitor.left")}
           </Button>
           <Button variant="outline" size="sm">
-            Center
+            {t("visitor.center")}
           </Button>
           <Button variant="outline" size="sm">
-            Right
+            {t("examples.dropdownMenu.right")}
           </Button>
           <Button variant="outline" size="sm">
             Justify
@@ -626,12 +638,13 @@ function ButtonGroupTextAlignment() {
 }
 
 function ButtonGroupVertical() {
+  const { t } = useTranslations()
   return (
     <Example title="Vertical">
       <div className="flex gap-6">
         <ButtonGroup
           orientation="vertical"
-          aria-label="Media controls"
+          aria-label={t("examples.buttonGroup.mediaControls")}
           className="h-fit"
         >
           <Button variant="outline" size="icon">

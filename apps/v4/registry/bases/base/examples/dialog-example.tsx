@@ -79,16 +79,17 @@ export default function DialogExample() {
 }
 
 function DialogWithForm() {
+  const { t } = useTranslations()
   return (
     <Example title="With Form" className="items-center justify-center">
       <Dialog>
         <form>
           <DialogTrigger render={<Button variant="outline" />}>
-            Edit Profile
+            {t("examples.drawer.editProfile")}
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Edit profile</DialogTitle>
+              <DialogTitle>{t("examples.editProfile")}</DialogTitle>
               <DialogDescription>
                 Make changes to your profile here. Click save when you&apos;re
                 done. Your profile will be updated immediately.
@@ -96,11 +97,11 @@ function DialogWithForm() {
             </DialogHeader>
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="name-1">Name</FieldLabel>
+                <FieldLabel htmlFor="name-1">{t("examples.name")}</FieldLabel>
                 <Input id="name-1" name="name" defaultValue="Pedro Duarte" />
               </Field>
               <Field>
-                <FieldLabel htmlFor="username-1">Username</FieldLabel>
+                <FieldLabel htmlFor="username-1">{t("examples.username")}</FieldLabel>
                 <Input
                   id="username-1"
                   name="username"
@@ -110,9 +111,9 @@ function DialogWithForm() {
             </FieldGroup>
             <DialogFooter>
               <DialogClose render={<Button variant="outline" />}>
-                Cancel
+                {t("common.cancel")}
               </DialogClose>
-              <Button type="submit">Save changes</Button>
+              <Button type="submit">{t("examples.saveChanges")}</Button>
             </DialogFooter>
           </DialogContent>
         </form>
@@ -193,14 +194,14 @@ function DialogNoCloseButton() {
   const { t } = useTranslations()
 
   return (
-    <Example title="No Close Button" className="items-center justify-center">
+    <Example title={t("examples.noCloseButton")} className="items-center justify-center">
       <Dialog>
         <DialogTrigger render={<Button variant="outline" />}>
-          No Close Button
+          {t("examples.noCloseButton")}
         </DialogTrigger>
         <DialogContent showCloseButton={false}>
           <DialogHeader>
-            <DialogTitle>No Close Button</DialogTitle>
+            <DialogTitle>{t("examples.noCloseButton")}</DialogTitle>
             <DialogDescription>
               This dialog doesn&apos;t have a close button in the top-right
               corner.
@@ -265,6 +266,7 @@ const accents = [
 ]
 
 function DialogChatSettings() {
+  const { t } = useTranslations()
   const [tab, setTab] = React.useState("general")
   const [theme, setTheme] = React.useState("system")
   const [accentColor, setAccentColor] = React.useState("default")
@@ -291,30 +293,30 @@ function DialogChatSettings() {
               onChange={(e) => setTab(e.target.value)}
               className="w-full md:hidden"
             >
-              <NativeSelectOption value="general">General</NativeSelectOption>
+              <NativeSelectOption value="general">{t("ui.general")}</NativeSelectOption>
               <NativeSelectOption value="notifications">
-                Notifications
+                {t("examples.notifications")}
               </NativeSelectOption>
               <NativeSelectOption value="personalization">
-                Personalization
+                {t("visitor.personalization")}
               </NativeSelectOption>
-              <NativeSelectOption value="security">Security</NativeSelectOption>
+              <NativeSelectOption value="security">{t("examples.shared.security")}</NativeSelectOption>
             </NativeSelect>
             <Tabs value={tab} onValueChange={setTab}>
               <TabsList className="hidden w-full md:flex">
-                <TabsTrigger value="general">General</TabsTrigger>
-                <TabsTrigger value="notifications">Notifications</TabsTrigger>
+                <TabsTrigger value="general">{t("ui.general")}</TabsTrigger>
+                <TabsTrigger value="notifications">{t("examples.notifications")}</TabsTrigger>
                 <TabsTrigger value="personalization">
-                  Personalization
+                  {t("visitor.personalization")}
                 </TabsTrigger>
-                <TabsTrigger value="security">Security</TabsTrigger>
+                <TabsTrigger value="security">{t("examples.shared.security")}</TabsTrigger>
               </TabsList>
               <div className="border **:data-[slot=select-trigger]:min-w-[125px] style-vega:min-h-[550px] style-vega:rounded-lg style-vega:p-6 style-nova:min-h-[460px] style-nova:rounded-lg style-nova:p-4 style-lyra:min-h-[450px] style-lyra:rounded-none style-lyra:p-4 style-maia:min-h-[550px] style-maia:rounded-xl style-maia:p-6 style-mira:min-h-[450px] style-mira:rounded-md style-mira:p-4 style-luma:min-h-[550px] style-luma:rounded-xl style-luma:p-6 style-rhea:min-h-[480px] style-rhea:rounded-2xl style-rhea:p-6">
                 <TabsContent value="general">
                   <FieldSet>
                     <FieldGroup>
                       <Field orientation="horizontal">
-                        <FieldLabel htmlFor="theme">Theme</FieldLabel>
+                        <FieldLabel htmlFor="theme">{t("create.theme")}</FieldLabel>
                         <Select
                           items={themes}
                           value={theme}
@@ -370,7 +372,7 @@ function DialogChatSettings() {
                       <Field orientation="responsive">
                         <FieldContent>
                           <FieldLabel htmlFor="spoken-language">
-                            Spoken Language
+                            {t("visitor.spokenLanguage")}
                           </FieldLabel>
                           <FieldDescription>
                             For best results, select the language you mainly
@@ -433,7 +435,7 @@ function DialogChatSettings() {
                 <TabsContent value="notifications">
                   <FieldGroup>
                     <FieldSet>
-                      <FieldLabel>Responses</FieldLabel>
+                      <FieldLabel>{t("examples.field.responses")}</FieldLabel>
                       <FieldDescription>
                         Get notified when ChatGPT responds to requests that take
                         time, like research or image generation.
@@ -442,17 +444,17 @@ function DialogChatSettings() {
                         <Field orientation="horizontal">
                           <Checkbox id="push" defaultChecked disabled />
                           <FieldLabel htmlFor="push" className="font-normal">
-                            Push notifications
+                            {t("visitor.pushNotifications")}
                           </FieldLabel>
                         </Field>
                       </FieldGroup>
                     </FieldSet>
                     <FieldSeparator />
                     <FieldSet>
-                      <FieldLabel>Tasks</FieldLabel>
+                      <FieldLabel>{t("pages.tasks")}</FieldLabel>
                       <FieldDescription>
                         Get notified when tasks you&apos;ve created have
-                        updates. <a href="#">Manage tasks</a>
+                        updates. <a href="#">{t("examples.field.manageTasks")}</a>
                       </FieldDescription>
                       <FieldGroup data-slot="checkbox-group">
                         <Field orientation="horizontal">
@@ -461,7 +463,7 @@ function DialogChatSettings() {
                             htmlFor="push-tasks"
                             className="font-normal"
                           >
-                            Push notifications
+                            {t("visitor.pushNotifications")}
                           </FieldLabel>
                         </Field>
                         <Field orientation="horizontal">
@@ -470,7 +472,7 @@ function DialogChatSettings() {
                             htmlFor="email-tasks"
                             className="font-normal"
                           >
-                            Email notifications
+                            {t("visitor.emailNotifications")}
                           </FieldLabel>
                         </Field>
                       </FieldGroup>
@@ -513,7 +515,7 @@ function DialogChatSettings() {
                       className="@md/field-group:flex-col @2xl/field-group:flex-row"
                     >
                       <FieldContent>
-                        <FieldLabel htmlFor="about">More about you</FieldLabel>
+                        <FieldLabel htmlFor="about">{t("visitor.moreAboutYou")}</FieldLabel>
                         <FieldDescription>
                           Tell us more about yourself. This will be used to help
                           us personalize your experience.
@@ -547,7 +549,7 @@ function DialogChatSettings() {
                     <Field orientation="horizontal">
                       <FieldContent>
                         <FieldLabel htmlFor="2fa">
-                          Multi-factor authentication
+                          {t("examples.field.multiFactorAuthentication")}
                         </FieldLabel>
                         <FieldDescription>
                           Enable multi-factor authentication to secure your
@@ -561,7 +563,7 @@ function DialogChatSettings() {
                     <FieldSeparator />
                     <Field orientation="horizontal">
                       <FieldContent>
-                        <FieldTitle>Log out</FieldTitle>
+                        <FieldTitle>{t("examples.logOut")}</FieldTitle>
                         <FieldDescription>
                           Log out of your account on this device.
                         </FieldDescription>

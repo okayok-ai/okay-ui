@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -182,6 +184,8 @@ const data = {
 }
 
 export function SettingsDialog() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [open, setOpen] = React.useState(true)

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -74,13 +76,14 @@ export default function CardExample() {
 }
 
 function CardContentEdgeToEdge() {
+  const { t } = useTranslations()
   return (
     <Example title="Content Edge to Edge">
       <Card className="mx-auto w-full max-w-sm">
         <CardHeader>
-          <CardTitle>Terms of Service</CardTitle>
+          <CardTitle>{t("examples.card.termsOfService")}</CardTitle>
           <CardDescription>
-            Review the terms before accepting the agreement.
+            {t("visitor.reviewTheTermsBeforeAcceptingThe")}
           </CardDescription>
         </CardHeader>
         <CardContent className="-mb-(--card-spacing) px-0">
@@ -105,8 +108,8 @@ function CardContentEdgeToEdge() {
           </div>
         </CardContent>
         <CardFooter className="justify-end gap-2">
-          <Button variant="outline">Decline</Button>
-          <Button>Accept</Button>
+          <Button variant="outline">{t("examples.card.decline")}</Button>
+          <Button>{t("examples.card.accept")}</Button>
         </CardFooter>
       </Card>
     </Example>
@@ -165,20 +168,21 @@ function CardCustomSpacing() {
 }
 
 function CardLogin() {
+  const { t } = useTranslations()
   return (
-    <Example title="Login">
+    <Example title={t("blocks.login")}>
       <Card className="mx-auto w-full max-w-sm">
         <CardHeader>
-          <CardTitle>Login to your account</CardTitle>
+          <CardTitle>{t("examples.card.loginToYourAccount")}</CardTitle>
           <CardDescription>
-            Enter your email below to login to your account
+            {t("ui.login.enterEmailBelowLogin")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form>
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <FieldLabel htmlFor="email">{t("examples.email")}</FieldLabel>
                 <Input
                   id="email"
                   type="email"
@@ -188,12 +192,12 @@ function CardLogin() {
               </Field>
               <Field>
                 <div className="flex items-center">
-                  <FieldLabel htmlFor="password">Password</FieldLabel>
+                  <FieldLabel htmlFor="password">{t("examples.password")}</FieldLabel>
                   <a
                     href="#"
                     className="ml-auto inline-block underline-offset-4 hover:underline"
                   >
-                    Forgot your password?
+                    {t("ui.login.forgotYourPassword")}
                   </a>
                 </div>
                 <Input id="password" type="password" required />
@@ -203,15 +207,15 @@ function CardLogin() {
         </CardContent>
         <CardFooter className="flex-col gap-2">
           <Button type="submit" className="w-full">
-            Login
+            {t("blocks.login")}
           </Button>
           <Button variant="outline" className="w-full">
-            Login with Google
+            {t("ui.login.withGoogle")}
           </Button>
           <div className="mt-4 text-center">
             Don&apos;t have an account?{" "}
             <a href="#" className="underline underline-offset-4">
-              Sign up
+              {t("ui.login.signUp")}
             </a>
           </div>
         </CardFooter>
@@ -285,6 +289,7 @@ function CardMeetingNotes() {
 }
 
 function CardWithImage() {
+  const { t } = useTranslations()
   return (
     <Example title="With Image">
       <Card size="default" className="relative mx-auto w-full max-w-sm pt-0">
@@ -292,7 +297,7 @@ function CardWithImage() {
         <img
           src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
           alt="Photo by mymind on Unsplash"
-          title="Photo by mymind on Unsplash"
+          title={t("ui.observabilityCard.photoMymindUnsplash")}
           className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
         />
         <CardHeader>
@@ -311,7 +316,7 @@ function CardWithImage() {
               remixicon="RiAddLine"
               data-icon="inline-start"
             />
-            Button
+            {t("examples.button")}
           </Button>
         </CardFooter>
       </Card>
@@ -320,6 +325,7 @@ function CardWithImage() {
 }
 
 function CardWithImageSmall() {
+  const { t } = useTranslations()
   return (
     <Example title="With Image (Small)">
       <Card size="sm" className="relative mx-auto w-full max-w-sm pt-0">
@@ -327,7 +333,7 @@ function CardWithImageSmall() {
         <img
           src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
           alt="Photo by mymind on Unsplash"
-          title="Photo by mymind on Unsplash"
+          title={t("ui.observabilityCard.photoMymindUnsplash")}
           className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
         />
         <CardHeader>
@@ -346,7 +352,7 @@ function CardWithImageSmall() {
               remixicon="RiAddLine"
               data-icon="inline-start"
             />
-            Button
+            {t("examples.button")}
           </Button>
         </CardFooter>
       </Card>
@@ -396,8 +402,9 @@ function CardFooterWithBorder() {
 }
 
 function CardDefault() {
+  const { t } = useTranslations()
   return (
-    <Example title="Default Size">
+    <Example title={t("examples.item.defaultSize")}>
       <Card size="default" className="mx-auto w-full max-w-sm">
         <CardHeader>
           <CardTitle>Default Card</CardTitle>
@@ -413,7 +420,7 @@ function CardDefault() {
         </CardContent>
         <CardFooter>
           <Button variant="outline" className="w-full">
-            Action
+            {t("visitor.action")}
           </Button>
         </CardFooter>
       </Card>
@@ -422,13 +429,14 @@ function CardDefault() {
 }
 
 function CardSmall() {
+  const { t } = useTranslations()
   return (
-    <Example title="Small Size">
+    <Example title={t("examples.item.smallSize")}>
       <Card size="sm" className="mx-auto w-full max-w-sm">
         <CardHeader>
-          <CardTitle>Small Card</CardTitle>
+          <CardTitle>{t("examples.card.smallCard")}</CardTitle>
           <CardDescription>
-            This card uses the small size variant.
+            {t("visitor.thisCardUsesTheSmallSize")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -439,7 +447,7 @@ function CardSmall() {
         </CardContent>
         <CardFooter>
           <Button variant="outline" size="sm" className="w-full">
-            Action
+            {t("visitor.action")}
           </Button>
         </CardFooter>
       </Card>

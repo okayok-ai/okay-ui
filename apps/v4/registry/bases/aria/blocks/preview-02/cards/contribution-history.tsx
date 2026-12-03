@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Bar, BarChart, XAxis } from "recharts"
@@ -43,6 +45,8 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ContributionHistory() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [params] = useDesignSystemSearchParams()

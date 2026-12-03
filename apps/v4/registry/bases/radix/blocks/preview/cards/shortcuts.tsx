@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -24,6 +26,8 @@ const shortcuts = [
 ] as const
 
 export function Shortcuts() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

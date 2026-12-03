@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { AppSidebar } from "@/registry/bases/aria/blocks/sidebar-07/components/app-sidebar"
@@ -18,6 +20,8 @@ import {
 } from "@/registry/bases/aria/ui/sidebar"
 
 export default function Page() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

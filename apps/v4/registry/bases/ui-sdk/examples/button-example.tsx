@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -21,68 +23,69 @@ export default function ButtonExample() {
 }
 
 function ButtonVariantsAndSizes() {
+  const { t } = useTranslations()
   return (
     <Example title="Variants & Sizes">
       <div className="flex flex-wrap items-center gap-2">
-        <Button size="xs">Default</Button>
+        <Button size="xs">{t("create.default")}</Button>
         <Button size="xs" variant="secondary">
-          Secondary
+          {t("examples.secondary")}
         </Button>
         <Button size="xs" variant="outline">
-          Outline
+          {t("examples.outline")}
         </Button>
         <Button size="xs" variant="ghost">
-          Ghost
+          {t("examples.ghost")}
         </Button>
         <Button size="xs" variant="destructive">
-          Destructive
+          {t("examples.destructive")}
         </Button>
         <Button size="xs" variant="link">
-          Link
+          {t("examples.link")}
         </Button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <Button size="sm">Default</Button>
+        <Button size="sm">{t("create.default")}</Button>
         <Button size="sm" variant="secondary">
-          Secondary
+          {t("examples.secondary")}
         </Button>
         <Button size="sm" variant="outline">
-          Outline
+          {t("examples.outline")}
         </Button>
         <Button size="sm" variant="ghost">
-          Ghost
+          {t("examples.ghost")}
         </Button>
         <Button size="sm" variant="destructive">
-          Destructive
+          {t("examples.destructive")}
         </Button>
         <Button size="sm" variant="link">
-          Link
+          {t("examples.link")}
         </Button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <Button>Default</Button>
-        <Button variant="secondary">Secondary</Button>
-        <Button variant="outline">Outline</Button>
-        <Button variant="ghost">Ghost</Button>
-        <Button variant="destructive">Destructive</Button>
-        <Button variant="link">Link</Button>
+        <Button>{t("create.default")}</Button>
+        <Button variant="secondary">{t("examples.secondary")}</Button>
+        <Button variant="outline">{t("examples.outline")}</Button>
+        <Button variant="ghost">{t("examples.ghost")}</Button>
+        <Button variant="destructive">{t("examples.destructive")}</Button>
+        <Button variant="link">{t("examples.link")}</Button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <Button size="lg">Default</Button>
+        <Button size="lg">{t("create.default")}</Button>
         <Button size="lg" variant="secondary">
-          Secondary
+          {t("examples.secondary")}
         </Button>
         <Button size="lg" variant="outline">
-          Outline
+          {t("examples.outline")}
         </Button>
         <Button size="lg" variant="ghost">
-          Ghost
+          {t("examples.ghost")}
         </Button>
         <Button size="lg" variant="destructive">
-          Destructive
+          {t("examples.destructive")}
         </Button>
         <Button size="lg" variant="link">
-          Link
+          {t("examples.link")}
         </Button>
       </div>
     </Example>
@@ -90,6 +93,7 @@ function ButtonVariantsAndSizes() {
 }
 
 function ButtonIconRight() {
+  const { t } = useTranslations()
   return (
     <Example title="Icon Right">
       <div className="flex flex-wrap items-center gap-2">
@@ -162,7 +166,7 @@ function ButtonIconRight() {
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm">
-          Default
+          {t("create.default")}
           <IconPlaceholder
             lucide="ArrowRightIcon"
             tabler="IconArrowRight"
@@ -368,6 +372,7 @@ function ButtonIconRight() {
 }
 
 function ButtonIconLeft() {
+  const { t } = useTranslations()
   return (
     <Example title="Icon Left">
       <div className="flex flex-wrap items-center gap-2">
@@ -380,7 +385,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Default
+          {t("create.default")}
         </Button>
         <Button size="xs" variant="secondary">
           <IconPlaceholder
@@ -391,7 +396,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Secondary
+          {t("examples.secondary")}
         </Button>
         <Button size="xs" variant="outline">
           <IconPlaceholder
@@ -402,7 +407,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Outline
+          {t("examples.outline")}
         </Button>
         <Button size="xs" variant="ghost">
           <IconPlaceholder
@@ -413,7 +418,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Ghost
+          {t("examples.ghost")}
         </Button>
         <Button size="xs" variant="destructive">
           <IconPlaceholder
@@ -424,7 +429,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Destructive
+          {t("examples.destructive")}
         </Button>
         <Button size="xs" variant="link">
           <IconPlaceholder
@@ -435,7 +440,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Link
+          {t("examples.link")}
         </Button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -448,7 +453,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Default
+          {t("create.default")}
         </Button>
         <Button size="sm" variant="secondary">
           <IconPlaceholder
@@ -459,7 +464,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Secondary
+          {t("examples.secondary")}
         </Button>
         <Button size="sm" variant="outline">
           <IconPlaceholder
@@ -470,7 +475,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Outline
+          {t("examples.outline")}
         </Button>
         <Button size="sm" variant="ghost">
           <IconPlaceholder
@@ -481,7 +486,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Ghost
+          {t("examples.ghost")}
         </Button>
         <Button size="sm" variant="destructive">
           <IconPlaceholder
@@ -492,7 +497,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Destructive
+          {t("examples.destructive")}
         </Button>
         <Button size="sm" variant="link">
           <IconPlaceholder
@@ -503,7 +508,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Link
+          {t("examples.link")}
         </Button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -516,7 +521,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Default
+          {t("create.default")}
         </Button>
         <Button variant="secondary">
           <IconPlaceholder
@@ -527,7 +532,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Secondary
+          {t("examples.secondary")}
         </Button>
         <Button variant="outline">
           <IconPlaceholder
@@ -538,7 +543,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Outline
+          {t("examples.outline")}
         </Button>
         <Button variant="ghost">
           <IconPlaceholder
@@ -549,7 +554,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Ghost
+          {t("examples.ghost")}
         </Button>
         <Button variant="destructive">
           <IconPlaceholder
@@ -560,7 +565,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Destructive
+          {t("examples.destructive")}
         </Button>
         <Button variant="link">
           <IconPlaceholder
@@ -571,7 +576,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Link
+          {t("examples.link")}
         </Button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -584,7 +589,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Default
+          {t("create.default")}
         </Button>
         <Button size="lg" variant="secondary">
           <IconPlaceholder
@@ -595,7 +600,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Secondary
+          {t("examples.secondary")}
         </Button>
         <Button size="lg" variant="outline">
           <IconPlaceholder
@@ -606,7 +611,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Outline
+          {t("examples.outline")}
         </Button>
         <Button size="lg" variant="ghost">
           <IconPlaceholder
@@ -617,7 +622,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Ghost
+          {t("examples.ghost")}
         </Button>
         <Button size="lg" variant="destructive">
           <IconPlaceholder
@@ -628,7 +633,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Destructive
+          {t("examples.destructive")}
         </Button>
         <Button size="lg" variant="link">
           <IconPlaceholder
@@ -639,7 +644,7 @@ function ButtonIconLeft() {
             remixicon="RiArrowLeftCircleLine"
             data-icon="inline-start"
           />{" "}
-          Link
+          {t("examples.link")}
         </Button>
       </div>
     </Example>
@@ -878,11 +883,12 @@ function ButtonIconOnly() {
 }
 
 function ButtonExamples() {
+  const { t } = useTranslations()
   return (
-    <Example title="Examples">
+    <Example title={t("pages.examples")}>
       <div className="flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <Button variant="outline">Cancel</Button>
+          <Button variant="outline">{t("common.cancel")}</Button>
           <Button>
             Submit{" "}
             <IconPlaceholder
@@ -896,7 +902,7 @@ function ButtonExamples() {
           </Button>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="destructive">Delete</Button>
+          <Button variant="destructive">{t("examples.delete")}</Button>
           <Button size="icon">
             <IconPlaceholder
               lucide="ArrowRightIcon"
@@ -909,7 +915,7 @@ function ButtonExamples() {
           </Button>
         </div>
         <a href="#" className={buttonVariants()}>
-          Link
+          {t("examples.link")}
         </a>
       </div>
     </Example>
@@ -917,84 +923,85 @@ function ButtonExamples() {
 }
 
 function ButtonInvalidStates() {
+  const { t } = useTranslations()
   return (
     <Example title="Invalid States">
       <div className="flex flex-wrap items-center gap-2">
         <Button size="xs" aria-invalid="true">
-          Default
+          {t("create.default")}
         </Button>
         <Button size="xs" variant="secondary" aria-invalid="true">
-          Secondary
+          {t("examples.secondary")}
         </Button>
         <Button size="xs" variant="outline" aria-invalid="true">
-          Outline
+          {t("examples.outline")}
         </Button>
         <Button size="xs" variant="ghost" aria-invalid="true">
-          Ghost
+          {t("examples.ghost")}
         </Button>
         <Button size="xs" variant="destructive" aria-invalid="true">
-          Destructive
+          {t("examples.destructive")}
         </Button>
         <Button size="xs" variant="link" aria-invalid="true">
-          Link
+          {t("examples.link")}
         </Button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" aria-invalid="true">
-          Default
+          {t("create.default")}
         </Button>
         <Button size="sm" variant="secondary" aria-invalid="true">
-          Secondary
+          {t("examples.secondary")}
         </Button>
         <Button size="sm" variant="outline" aria-invalid="true">
-          Outline
+          {t("examples.outline")}
         </Button>
         <Button size="sm" variant="ghost" aria-invalid="true">
-          Ghost
+          {t("examples.ghost")}
         </Button>
         <Button size="sm" variant="destructive" aria-invalid="true">
-          Destructive
+          {t("examples.destructive")}
         </Button>
         <Button size="sm" variant="link" aria-invalid="true">
-          Link
+          {t("examples.link")}
         </Button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <Button aria-invalid="true">Default</Button>
+        <Button aria-invalid="true">{t("create.default")}</Button>
         <Button variant="secondary" aria-invalid="true">
-          Secondary
+          {t("examples.secondary")}
         </Button>
         <Button variant="outline" aria-invalid="true">
-          Outline
+          {t("examples.outline")}
         </Button>
         <Button variant="ghost" aria-invalid="true">
-          Ghost
+          {t("examples.ghost")}
         </Button>
         <Button variant="destructive" aria-invalid="true">
-          Destructive
+          {t("examples.destructive")}
         </Button>
         <Button variant="link" aria-invalid="true">
-          Link
+          {t("examples.link")}
         </Button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <Button size="lg" aria-invalid="true">
-          Default
+          {t("create.default")}
         </Button>
         <Button size="lg" variant="secondary" aria-invalid="true">
-          Secondary
+          {t("examples.secondary")}
         </Button>
         <Button size="lg" variant="outline" aria-invalid="true">
-          Outline
+          {t("examples.outline")}
         </Button>
         <Button size="lg" variant="ghost" aria-invalid="true">
-          Ghost
+          {t("examples.ghost")}
         </Button>
         <Button size="lg" variant="destructive" aria-invalid="true">
-          Destructive
+          {t("examples.destructive")}
         </Button>
         <Button size="lg" variant="link" aria-invalid="true">
-          Link
+          {t("examples.link")}
         </Button>
       </div>
     </Example>

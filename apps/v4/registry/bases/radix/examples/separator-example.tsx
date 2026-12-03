@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -36,40 +40,42 @@ function SeparatorHorizontal() {
 }
 
 function SeparatorVertical() {
+  const { t } = useTranslations()
   return (
     <Example title="Vertical">
       <div className="flex h-5 items-center gap-4 text-sm style-lyra:text-xs/relaxed">
-        <div>Blog</div>
+        <div>{t("examples.separator.blog")}</div>
         <Separator orientation="vertical" />
         <div>Docs</div>
         <Separator orientation="vertical" />
-        <div>Source</div>
+        <div>{t("examples.separator.source")}</div>
       </div>
     </Example>
   )
 }
 
 function SeparatorVerticalMenu() {
+  const { t } = useTranslations()
   return (
     <Example title="Vertical Menu">
       <div className="flex items-center gap-2 text-sm md:gap-4 style-lyra:text-xs/relaxed">
         <div className="flex flex-col gap-1">
-          <span className="font-medium">Settings</span>
+          <span className="font-medium">{t("examples.settings")}</span>
           <span className="text-xs text-muted-foreground">
-            Manage preferences
+            {t("visitor.managePreferences")}
           </span>
         </div>
         <Separator orientation="vertical" />
         <div className="flex flex-col gap-1">
-          <span className="font-medium">Account</span>
+          <span className="font-medium">{t("examples.account")}</span>
           <span className="text-xs text-muted-foreground">
-            Profile & security
+            {t("visitor.profileSecurity")}
           </span>
         </div>
         <Separator orientation="vertical" />
         <div className="flex flex-col gap-1">
-          <span className="font-medium">Help</span>
-          <span className="text-xs text-muted-foreground">Support & docs</span>
+          <span className="font-medium">{t("examples.shared.help")}</span>
+          <span className="text-xs text-muted-foreground">{t("examples.separator.supportAndDocs")}</span>
         </div>
       </div>
     </Example>
@@ -77,22 +83,23 @@ function SeparatorVerticalMenu() {
 }
 
 function SeparatorInList() {
+  const { t } = useTranslations()
   return (
     <Example title="In List">
       <div className="flex flex-col gap-2 text-sm style-lyra:text-xs/relaxed">
         <dl className="flex items-center justify-between">
-          <dt>Item 1</dt>
-          <dd className="text-muted-foreground">Value 1</dd>
+          <dt>{t("examples.shared.item1")}</dt>
+          <dd className="text-muted-foreground">{t("examples.separator.value1")}</dd>
         </dl>
         <Separator />
         <dl className="flex items-center justify-between">
-          <dt>Item 2</dt>
-          <dd className="text-muted-foreground">Value 2</dd>
+          <dt>{t("examples.shared.item2")}</dt>
+          <dd className="text-muted-foreground">{t("examples.separator.value2")}</dd>
         </dl>
         <Separator />
         <dl className="flex items-center justify-between">
-          <dt>Item 3</dt>
-          <dd className="text-muted-foreground">Value 3</dd>
+          <dt>{t("examples.shared.item3")}</dt>
+          <dd className="text-muted-foreground">{t("examples.separator.value3")}</dd>
         </dl>
       </div>
     </Example>

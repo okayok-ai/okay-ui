@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -23,6 +25,8 @@ export function VersionSwitcher({
   versions: string[]
   defaultVersion: string
 }) {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [selectedVersion, setSelectedVersion] = React.useState(defaultVersion)

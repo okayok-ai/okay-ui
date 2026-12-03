@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -32,8 +36,9 @@ export default function PaginationExample() {
 }
 
 function PaginationBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <Pagination>
         <PaginationContent>
           <PaginationItem>
@@ -63,8 +68,9 @@ function PaginationBasic() {
 }
 
 function PaginationSimple() {
+  const { t } = useTranslations()
   return (
-    <Example title="Simple">
+    <Example title={t("visitor.simple")}>
       <Pagination>
         <PaginationContent>
           <PaginationItem>
@@ -91,11 +97,12 @@ function PaginationSimple() {
 }
 
 function PaginationIconsOnly() {
+  const { t } = useTranslations()
   return (
     <Example title="With Select" containerClassName="col-span-2">
       <div className="flex items-center justify-between gap-4">
         <Field orientation="horizontal" className="w-fit">
-          <FieldLabel htmlFor="select-rows-per-page">Rows per page</FieldLabel>
+          <FieldLabel htmlFor="select-rows-per-page">{t("examples.pagination.rowsPerPage")}</FieldLabel>
           <Select defaultValue="25">
             <SelectTrigger className="w-20" id="select-rows-per-page">
               <SelectValue />

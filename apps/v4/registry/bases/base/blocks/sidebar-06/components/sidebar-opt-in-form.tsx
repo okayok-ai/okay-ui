@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/base/ui/button"
@@ -13,6 +15,8 @@ import {
 import { SidebarInput } from "@/registry/bases/base/ui/sidebar"
 
 export function SidebarOptInForm() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

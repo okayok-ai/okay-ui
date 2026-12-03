@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
@@ -15,6 +17,8 @@ import { Field, FieldGroup, FieldLabel } from "@/registry/bases/ui-sdk/ui/field"
 import { Input } from "@/registry/bases/ui-sdk/ui/input"
 
 export function NewMilestone() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

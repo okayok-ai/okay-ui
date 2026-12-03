@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -33,11 +37,12 @@ export default function EmptyExample() {
 }
 
 function EmptyBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <Empty>
         <EmptyHeader>
-          <EmptyTitle>No projects yet</EmptyTitle>
+          <EmptyTitle>{t("examples.empty.noProjectsYet")}</EmptyTitle>
           <EmptyDescription>
             You haven&apos;t created any projects yet. Get started by creating
             your first project.
@@ -45,8 +50,8 @@ function EmptyBasic() {
         </EmptyHeader>
         <EmptyContent>
           <div className="flex gap-2">
-            <LinkButton href="#">Create project</LinkButton>
-            <Button variant="outline">Import project</Button>
+            <LinkButton href="#">{t("examples.empty.createProject2")}</LinkButton>
+            <Button variant="outline">{t("examples.empty.importProject")}</Button>
           </div>
           <LinkButton variant="link" href="#" className="text-muted-foreground">
             Learn more{" "}
@@ -93,11 +98,12 @@ function EmptyWithMutedBackground() {
 }
 
 function EmptyWithBorder() {
+  const { t } = useTranslations()
   return (
     <Example title="With Border">
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>404 - Not Found</EmptyTitle>
+          <EmptyTitle>{t("ui.notFound.notFound404")}</EmptyTitle>
           <EmptyDescription>
             The page you&apos;re looking for doesn&apos;t exist. Try searching
             for what you need below.
@@ -105,7 +111,7 @@ function EmptyWithBorder() {
         </EmptyHeader>
         <EmptyContent>
           <InputGroup className="w-3/4">
-            <InputGroupInput placeholder="Try searching for pages..." />
+            <InputGroupInput placeholder={t("examples.empty.trySearchingForPages")} />
             <InputGroupAddon>
               <IconPlaceholder
                 lucide="CircleDashedIcon"
@@ -120,7 +126,7 @@ function EmptyWithBorder() {
             </InputGroupAddon>
           </InputGroup>
           <EmptyDescription>
-            Need help? <a href="#">Contact support</a>
+            Need help? <a href="#">{t("examples.empty.contactSupport")}</a>
           </EmptyDescription>
         </EmptyContent>
       </Empty>
@@ -129,8 +135,9 @@ function EmptyWithBorder() {
 }
 
 function EmptyWithIcon() {
+  const { t } = useTranslations()
   return (
-    <Example title="With Icon">
+    <Example title={t("examples.navigationMenu.withIcon")}>
       <Empty className="border">
         <EmptyHeader>
           <EmptyMedia variant="icon">
@@ -167,11 +174,12 @@ function EmptyWithIcon() {
 }
 
 function EmptyWithMutedBackgroundAlt() {
+  const { t } = useTranslations()
   return (
     <Example title="With Muted Background Alt">
       <Empty className="bg-muted/50">
         <EmptyHeader>
-          <EmptyTitle>404 - Not Found</EmptyTitle>
+          <EmptyTitle>{t("ui.notFound.notFound404")}</EmptyTitle>
           <EmptyDescription>
             The page you&apos;re looking for doesn&apos;t exist. Try searching
             for what you need below.
@@ -179,7 +187,7 @@ function EmptyWithMutedBackgroundAlt() {
         </EmptyHeader>
         <EmptyContent>
           <InputGroup className="w-3/4">
-            <InputGroupInput placeholder="Try searching for pages..." />
+            <InputGroupInput placeholder={t("examples.empty.trySearchingForPages")} />
             <InputGroupAddon>
               <IconPlaceholder
                 lucide="CircleDashedIcon"
@@ -194,7 +202,7 @@ function EmptyWithMutedBackgroundAlt() {
             </InputGroupAddon>
           </InputGroup>
           <EmptyDescription>
-            Need help? <a href="#">Contact support</a>
+            Need help? <a href="#">{t("examples.empty.contactSupport")}</a>
           </EmptyDescription>
         </EmptyContent>
       </Empty>
@@ -203,6 +211,7 @@ function EmptyWithMutedBackgroundAlt() {
 }
 
 function EmptyInCard() {
+  const { t } = useTranslations()
   return (
     <Example title="In Card">
       <Empty>
@@ -216,7 +225,7 @@ function EmptyInCard() {
               remixicon="RiFolderLine"
             />
           </EmptyMedia>
-          <EmptyTitle>No projects yet</EmptyTitle>
+          <EmptyTitle>{t("examples.empty.noProjectsYet")}</EmptyTitle>
           <EmptyDescription>
             You haven&apos;t created any projects yet. Get started by creating
             your first project.
@@ -224,8 +233,8 @@ function EmptyInCard() {
         </EmptyHeader>
         <EmptyContent>
           <div className="flex gap-2">
-            <LinkButton href="#">Create project</LinkButton>
-            <Button variant="outline">Import project</Button>
+            <LinkButton href="#">{t("examples.empty.createProject2")}</LinkButton>
+            <Button variant="outline">{t("examples.empty.importProject")}</Button>
           </div>
           <LinkButton variant="link" href="#" className="text-muted-foreground">
             Learn more{" "}

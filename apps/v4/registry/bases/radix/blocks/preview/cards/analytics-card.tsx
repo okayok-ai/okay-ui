@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Area, AreaChart } from "recharts"
@@ -39,6 +41,8 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function AnalyticsCard() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

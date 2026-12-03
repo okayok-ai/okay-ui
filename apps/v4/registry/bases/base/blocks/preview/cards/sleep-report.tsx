@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Bar, BarChart } from "recharts"
@@ -47,6 +49,8 @@ const sleepChartConfig = {
 } satisfies ChartConfig
 
 export function SleepReport() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

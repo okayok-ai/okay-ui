@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import Link from "next/link"
 
@@ -65,28 +67,29 @@ export default function NavigationMenuExample() {
 }
 
 function NavigationMenuBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
+            <NavigationMenuTrigger>{t("examples.navigationMenu.gettingStarted")}</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="w-96">
-                <ListItem href="/docs" title="Introduction">
-                  Re-usable components built with Tailwind CSS.
+                <ListItem href="/docs" title={t("nav.introduction")}>
+                  {t("visitor.reUsableComponentsBuiltWithTailwind")}
                 </ListItem>
-                <ListItem href="/docs/installation" title="Installation">
-                  How to install dependencies and structure your app.
+                <ListItem href="/docs/installation" title={t("nav.installation")}>
+                  {t("visitor.howToInstallDependenciesAndStructure")}
                 </ListItem>
-                <ListItem href="/docs/primitives/typography" title="Typography">
-                  Styles for headings, paragraphs, lists...etc
+                <ListItem href="/docs/primitives/typography" title={t("examples.navigationMenu.typography")}>
+                  {t("visitor.stylesForHeadingsParagraphsListsEtc")}
                 </ListItem>
               </ul>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Components</NavigationMenuTrigger>
+            <NavigationMenuTrigger>{t("nav.components")}</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
                 {components.map((component) => (
@@ -102,7 +105,7 @@ function NavigationMenuBasic() {
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>With Icon</NavigationMenuTrigger>
+            <NavigationMenuTrigger>{t("examples.navigationMenu.withIcon")}</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid w-[200px]">
                 <li>
@@ -118,7 +121,7 @@ function NavigationMenuBasic() {
                       phosphor="WarningCircleIcon"
                       remixicon="RiErrorWarningLine"
                     />
-                    Backlog
+                    {t("ui.backlog")}
                   </NavigationMenuLink>
                   <NavigationMenuLink
                     render={
@@ -132,7 +135,7 @@ function NavigationMenuBasic() {
                       phosphor="WarningCircleIcon"
                       remixicon="RiErrorWarningLine"
                     />
-                    To Do
+                    {t("visitor.toDo")}
                   </NavigationMenuLink>
                   <NavigationMenuLink
                     render={
@@ -146,7 +149,7 @@ function NavigationMenuBasic() {
                       phosphor="WarningCircleIcon"
                       remixicon="RiErrorWarningLine"
                     />
-                    Done
+                    {t("common.done")}
                   </NavigationMenuLink>
                 </li>
               </ul>
@@ -157,7 +160,7 @@ function NavigationMenuBasic() {
               render={<Link href="/docs" />}
               className={navigationMenuTriggerStyle()}
             >
-              Documentation
+              {t("common.documentation")}
             </NavigationMenuLink>
           </NavigationMenuItem>
         </NavigationMenuList>

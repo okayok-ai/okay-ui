@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/radix/ui/button"
@@ -7,6 +9,8 @@ import { Separator } from "@/registry/bases/radix/ui/separator"
 import { SidebarTrigger } from "@/registry/bases/radix/ui/sidebar"
 
 export function SiteHeader() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

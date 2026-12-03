@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/aria/ui/button"
@@ -24,6 +26,8 @@ import {
 } from "@/registry/bases/aria/ui/select"
 
 export function ShippingAddress() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (

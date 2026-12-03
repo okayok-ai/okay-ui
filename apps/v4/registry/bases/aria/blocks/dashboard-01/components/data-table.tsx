@@ -113,6 +113,7 @@ export const schema = z.object({
 
 // Create a separate component for the drag handle
 function DragHandle() {
+  const { t } = useTranslations()
   return (
     <Button
       slot="drag"
@@ -132,6 +133,8 @@ function DragHandle() {
   )
 }
 function buildColumns(copyText: (text: string) => string) {
+  const { t } = useTranslations()
+
   return columnHelper.columns([
   columnHelper.display({
     id: "drag",
@@ -379,7 +382,7 @@ export function DataTable({
       <div className="flex items-center justify-between px-4 lg:px-6">
         <Label htmlFor="view-selector" className="sr-only">
           {copyText("View")}</Label>
-        {/* <Select placeholder="Select a view" defaultValue="outline">
+        {/* <Select placeholder={t("ui.dashboard.selectAView")} defaultValue="outline">
           <SelectTrigger
             className="flex w-fit @4xl/main:hidden"
             size="sm"
@@ -704,6 +707,8 @@ const chartData = [
   },
 ]
 function buildChartConfig(copyText: (text: string) => string) {
+  const { t } = useTranslations()
+
   return {
   desktop: {
     label: copyText("Desktop"),

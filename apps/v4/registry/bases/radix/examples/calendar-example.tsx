@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { addDays, format } from "date-fns"
 import { type DateRange } from "react-day-picker"
@@ -116,6 +118,7 @@ function CalendarMultiple() {
 }
 
 function CalendarRange() {
+  const { t } = useTranslations()
   const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
     from: new Date(new Date().getFullYear(), 0, 12),
     to: addDays(new Date(new Date().getFullYear(), 0, 12), 30),
@@ -123,7 +126,7 @@ function CalendarRange() {
 
   return (
     <Example
-      title="Range"
+      title={t("examples.slider.range")}
       containerClassName="lg:col-span-full 2xl:col-span-full"
       className="p-12"
     >
@@ -207,6 +210,7 @@ function CalendarBookedDates() {
 }
 
 function CalendarWithTime() {
+  const { t } = useTranslations()
   const [date, setDate] = React.useState<Date | undefined>(
     new Date(new Date().getFullYear(), new Date().getMonth(), 12)
   )
@@ -225,7 +229,7 @@ function CalendarWithTime() {
         <CardFooter className="border-t bg-card">
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="time-from">Start Time</FieldLabel>
+              <FieldLabel htmlFor="time-from">{t("examples.calendar.startTime")}</FieldLabel>
               <InputGroup>
                 <InputGroupInput
                   id="time-from"
@@ -247,7 +251,7 @@ function CalendarWithTime() {
               </InputGroup>
             </Field>
             <Field>
-              <FieldLabel htmlFor="time-to">End Time</FieldLabel>
+              <FieldLabel htmlFor="time-to">{t("examples.calendar.endTime")}</FieldLabel>
               <InputGroup>
                 <InputGroupInput
                   id="time-to"
@@ -373,12 +377,13 @@ function CalendarWithPresets() {
 }
 
 function DatePickerSimple() {
+  const { t } = useTranslations()
   const [date, setDate] = React.useState<Date>()
 
   return (
     <Example title="Date Picker Simple">
       <Field className="mx-auto w-72">
-        <FieldLabel htmlFor="date-picker-simple">Date</FieldLabel>
+        <FieldLabel htmlFor="date-picker-simple">{t("examples.shared.date")}</FieldLabel>
         <Popover>
           <PopoverTrigger asChild>
             <Button
@@ -394,7 +399,7 @@ function DatePickerSimple() {
                 remixicon="RiCalendarLine"
                 data-icon="inline-start"
               />
-              {date ? format(date, "PPP") : <span>Pick a date</span>}
+              {date ? format(date, "PPP") : <span>{t("examples.pickDate")}</span>}
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0" align="start">
@@ -407,15 +412,16 @@ function DatePickerSimple() {
 }
 
 function DatePickerWithRange() {
+  const { t } = useTranslations()
   const [date, setDate] = React.useState<DateRange | undefined>({
     from: new Date(new Date().getFullYear(), 0, 20),
     to: addDays(new Date(new Date().getFullYear(), 0, 20), 20),
   })
 
   return (
-    <Example title="Date Picker Range">
+    <Example title={t("examples.datePicker.range")}>
       <Field className="mx-auto w-72">
-        <FieldLabel htmlFor="date-picker-range">Date Picker Range</FieldLabel>
+        <FieldLabel htmlFor="date-picker-range">{t("examples.datePicker.range")}</FieldLabel>
         <Popover>
           <PopoverTrigger asChild>
             <Button
@@ -441,7 +447,7 @@ function DatePickerWithRange() {
                   format(date.from, "LLL dd, y")
                 )
               ) : (
-                <span>Pick a date</span>
+                <span>{t("examples.pickDate")}</span>
               )}
             </Button>
           </PopoverTrigger>
@@ -461,6 +467,7 @@ function DatePickerWithRange() {
 }
 
 function DataPickerWithDropdowns() {
+  const { t } = useTranslations()
   const [date, setDate] = React.useState<Date>()
   const [open, setOpen] = React.useState(false)
 
@@ -469,7 +476,7 @@ function DataPickerWithDropdowns() {
       <Field className="mx-auto w-72">
         <Popover open={open} onOpenChange={setOpen}>
           <FieldLabel htmlFor="date-picker-with-dropdowns-desktop">
-            Date
+            {t("examples.shared.date")}
           </FieldLabel>
           <PopoverTrigger asChild>
             <Button
@@ -477,7 +484,7 @@ function DataPickerWithDropdowns() {
               id="date-picker-with-dropdowns-desktop"
               className="justify-start px-2.5 font-normal"
             >
-              {date ? format(date, "PPP") : <span>Pick a date</span>}
+              {date ? format(date, "PPP") : <span>{t("examples.pickDate")}</span>}
               <IconPlaceholder
                 lucide="ChevronDownIcon"
                 tabler="IconChevronDown"
@@ -503,7 +510,7 @@ function DataPickerWithDropdowns() {
                 className="w-full"
                 onClick={() => setOpen(false)}
               >
-                Done
+                {t("common.done")}
               </Button>
             </div>
           </PopoverContent>

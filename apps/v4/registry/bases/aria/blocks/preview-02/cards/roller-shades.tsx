@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -19,6 +21,8 @@ import {
 } from "@/registry/bases/aria/ui/toggle-group"
 
 export function RollerShades() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [position, setPosition] = React.useState([50])

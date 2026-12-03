@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { toast } from "sonner"
 
 import {
@@ -18,20 +20,22 @@ export default function SonnerExample() {
 }
 
 function SonnerBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic" className="items-center justify-center">
+    <Example title={t("visitor.basic")} className="items-center justify-center">
       <Button
         onClick={() => toast("Event has been created")}
         variant="outline"
         className="w-fit"
       >
-        Show Toast
+        {t("visitor.showToast")}
       </Button>
     </Example>
   )
 }
 
 function SonnerWithDescription() {
+  const { t } = useTranslations()
   return (
     <Example title="With Description" className="items-center justify-center">
       <Button
@@ -43,7 +47,7 @@ function SonnerWithDescription() {
         variant="outline"
         className="w-fit"
       >
-        Show Toast
+        {t("visitor.showToast")}
       </Button>
     </Example>
   )

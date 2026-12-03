@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import Image from "next/image"
 
 import {
@@ -51,8 +55,9 @@ export default function ItemExample() {
 }
 
 function DefaultVariantItems() {
+  const { t } = useTranslations()
   return (
-    <Example title="Default">
+    <Example title={t("create.default")}>
       <Item>
         <ItemContent>
           <ItemTitle>Title Only</ItemTitle>
@@ -63,7 +68,7 @@ function DefaultVariantItems() {
           <ItemTitle>Title + Button</ItemTitle>
         </ItemContent>
         <ItemActions>
-          <Button variant="outline">Action</Button>
+          <Button variant="outline">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item>
@@ -82,7 +87,7 @@ function DefaultVariantItems() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button variant="outline">Action</Button>
+          <Button variant="outline">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item>
@@ -113,7 +118,7 @@ function DefaultVariantItems() {
           <ItemTitle>Media + Title + Button</ItemTitle>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item>
@@ -151,7 +156,7 @@ function DefaultVariantItems() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item>
@@ -163,9 +168,9 @@ function DefaultVariantItems() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Cancel
+            {t("common.cancel")}
           </Button>
-          <Button size="sm">Confirm</Button>
+          <Button size="sm">{t("examples.confirm")}</Button>
         </ItemActions>
       </Item>
     </Example>
@@ -173,8 +178,9 @@ function DefaultVariantItems() {
 }
 
 function OutlineVariantItems() {
+  const { t } = useTranslations()
   return (
-    <Example title="Outline">
+    <Example title={t("examples.outline")}>
       <Item variant="outline">
         <ItemContent>
           <ItemTitle>Title Only</ItemTitle>
@@ -185,7 +191,7 @@ function OutlineVariantItems() {
           <ItemTitle>Title + Button</ItemTitle>
         </ItemContent>
         <ItemActions>
-          <Button variant="outline">Action</Button>
+          <Button variant="outline">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="outline">
@@ -204,7 +210,7 @@ function OutlineVariantItems() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button variant="outline">Action</Button>
+          <Button variant="outline">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="outline">
@@ -235,7 +241,7 @@ function OutlineVariantItems() {
           <ItemTitle>Media + Title + Button</ItemTitle>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="outline">
@@ -273,7 +279,7 @@ function OutlineVariantItems() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="outline">
@@ -285,9 +291,9 @@ function OutlineVariantItems() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Cancel
+            {t("common.cancel")}
           </Button>
-          <Button size="sm">Confirm</Button>
+          <Button size="sm">{t("examples.confirm")}</Button>
         </ItemActions>
       </Item>
     </Example>
@@ -295,6 +301,7 @@ function OutlineVariantItems() {
 }
 
 function MutedVariantItems() {
+  const { t } = useTranslations()
   return (
     <Example title="Muted">
       <Item variant="muted">
@@ -307,7 +314,7 @@ function MutedVariantItems() {
           <ItemTitle>Title + Button</ItemTitle>
         </ItemContent>
         <ItemActions>
-          <Button variant="outline">Action</Button>
+          <Button variant="outline">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="muted">
@@ -326,7 +333,7 @@ function MutedVariantItems() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button variant="outline">Action</Button>
+          <Button variant="outline">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="muted">
@@ -357,7 +364,7 @@ function MutedVariantItems() {
           <ItemTitle>Media + Title + Button</ItemTitle>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="muted">
@@ -395,7 +402,7 @@ function MutedVariantItems() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="muted">
@@ -407,9 +414,9 @@ function MutedVariantItems() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Cancel
+            {t("common.cancel")}
           </Button>
-          <Button size="sm">Confirm</Button>
+          <Button size="sm">{t("examples.confirm")}</Button>
         </ItemActions>
       </Item>
     </Example>
@@ -417,8 +424,9 @@ function MutedVariantItems() {
 }
 
 function DefaultVariantItemsSmall() {
+  const { t } = useTranslations()
   return (
-    <Example title="Small">
+    <Example title={t("examples.small")}>
       <Item size="sm">
         <ItemContent>
           <ItemTitle>Title Only</ItemTitle>
@@ -430,7 +438,7 @@ function DefaultVariantItemsSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
@@ -451,7 +459,7 @@ function DefaultVariantItemsSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
@@ -483,7 +491,7 @@ function DefaultVariantItemsSmall() {
           <ItemTitle>Media + Title + Button</ItemTitle>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item size="sm">
@@ -521,7 +529,7 @@ function DefaultVariantItemsSmall() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item size="sm">
@@ -533,9 +541,9 @@ function DefaultVariantItemsSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Cancel
+            {t("common.cancel")}
           </Button>
-          <Button size="sm">Confirm</Button>
+          <Button size="sm">{t("examples.confirm")}</Button>
         </ItemActions>
       </Item>
     </Example>
@@ -543,6 +551,7 @@ function DefaultVariantItemsSmall() {
 }
 
 function OutlineVariantItemsSmall() {
+  const { t } = useTranslations()
   return (
     <Example title="Outline - Small">
       <Item variant="outline" size="sm">
@@ -556,7 +565,7 @@ function OutlineVariantItemsSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
@@ -577,7 +586,7 @@ function OutlineVariantItemsSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
@@ -609,7 +618,7 @@ function OutlineVariantItemsSmall() {
           <ItemTitle>Media + Title + Button</ItemTitle>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="outline" size="sm">
@@ -647,7 +656,7 @@ function OutlineVariantItemsSmall() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="outline" size="sm">
@@ -659,9 +668,9 @@ function OutlineVariantItemsSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Cancel
+            {t("common.cancel")}
           </Button>
-          <Button size="sm">Confirm</Button>
+          <Button size="sm">{t("examples.confirm")}</Button>
         </ItemActions>
       </Item>
     </Example>
@@ -669,6 +678,7 @@ function OutlineVariantItemsSmall() {
 }
 
 function MutedVariantItemsSmall() {
+  const { t } = useTranslations()
   return (
     <Example title="Muted - Small">
       <Item variant="muted" size="sm">
@@ -682,7 +692,7 @@ function MutedVariantItemsSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
@@ -703,7 +713,7 @@ function MutedVariantItemsSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
@@ -735,7 +745,7 @@ function MutedVariantItemsSmall() {
           <ItemTitle>Media + Title + Button</ItemTitle>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="muted" size="sm">
@@ -773,7 +783,7 @@ function MutedVariantItemsSmall() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="muted" size="sm">
@@ -785,9 +795,9 @@ function MutedVariantItemsSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Cancel
+            {t("common.cancel")}
           </Button>
-          <Button size="sm">Confirm</Button>
+          <Button size="sm">{t("examples.confirm")}</Button>
         </ItemActions>
       </Item>
     </Example>
@@ -795,8 +805,9 @@ function MutedVariantItemsSmall() {
 }
 
 function DefaultVariantItemsExtraSmall() {
+  const { t } = useTranslations()
   return (
-    <Example title="Extra Small">
+    <Example title={t("visitor.extraSmall")}>
       <Item size="xs">
         <ItemContent>
           <ItemTitle>Title Only</ItemTitle>
@@ -808,7 +819,7 @@ function DefaultVariantItemsExtraSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
@@ -829,7 +840,7 @@ function DefaultVariantItemsExtraSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
@@ -861,7 +872,7 @@ function DefaultVariantItemsExtraSmall() {
           <ItemTitle>Media + Title + Button</ItemTitle>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item size="xs">
@@ -899,7 +910,7 @@ function DefaultVariantItemsExtraSmall() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item size="xs">
@@ -911,9 +922,9 @@ function DefaultVariantItemsExtraSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Cancel
+            {t("common.cancel")}
           </Button>
-          <Button size="sm">Confirm</Button>
+          <Button size="sm">{t("examples.confirm")}</Button>
         </ItemActions>
       </Item>
     </Example>
@@ -921,6 +932,7 @@ function DefaultVariantItemsExtraSmall() {
 }
 
 function OutlineVariantItemsExtraSmall() {
+  const { t } = useTranslations()
   return (
     <Example title="Outline - Extra Small">
       <Item variant="outline" size="xs">
@@ -934,7 +946,7 @@ function OutlineVariantItemsExtraSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
@@ -955,7 +967,7 @@ function OutlineVariantItemsExtraSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
@@ -987,7 +999,7 @@ function OutlineVariantItemsExtraSmall() {
           <ItemTitle>Media + Title + Button</ItemTitle>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="outline" size="xs">
@@ -1025,7 +1037,7 @@ function OutlineVariantItemsExtraSmall() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="outline" size="xs">
@@ -1037,9 +1049,9 @@ function OutlineVariantItemsExtraSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Cancel
+            {t("common.cancel")}
           </Button>
-          <Button size="sm">Confirm</Button>
+          <Button size="sm">{t("examples.confirm")}</Button>
         </ItemActions>
       </Item>
     </Example>
@@ -1047,6 +1059,7 @@ function OutlineVariantItemsExtraSmall() {
 }
 
 function MutedVariantItemsExtraSmall() {
+  const { t } = useTranslations()
   return (
     <Example title="Muted - Extra Small">
       <Item variant="muted" size="xs">
@@ -1060,7 +1073,7 @@ function MutedVariantItemsExtraSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
@@ -1081,7 +1094,7 @@ function MutedVariantItemsExtraSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
@@ -1113,7 +1126,7 @@ function MutedVariantItemsExtraSmall() {
           <ItemTitle>Media + Title + Button</ItemTitle>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="muted" size="xs">
@@ -1151,7 +1164,7 @@ function MutedVariantItemsExtraSmall() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Action</Button>
+          <Button size="sm">{t("visitor.action")}</Button>
         </ItemActions>
       </Item>
       <Item variant="muted" size="xs">
@@ -1163,9 +1176,9 @@ function MutedVariantItemsExtraSmall() {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Cancel
+            {t("common.cancel")}
           </Button>
-          <Button size="sm">Confirm</Button>
+          <Button size="sm">{t("examples.confirm")}</Button>
         </ItemActions>
       </Item>
     </Example>
@@ -1173,6 +1186,7 @@ function MutedVariantItemsExtraSmall() {
 }
 
 function DefaultLinkItems() {
+  const { t } = useTranslations()
   return (
     <Example title="asChild">
       <ItemGroup>
@@ -1229,7 +1243,7 @@ function DefaultLinkItems() {
           </ItemContent>
           <ItemActions>
             <Button variant="outline" size="sm">
-              Share
+              {t("create.share")}
             </Button>
           </ItemActions>
         </Item>
@@ -1239,6 +1253,7 @@ function DefaultLinkItems() {
 }
 
 function OutlineLinkItems() {
+  const { t } = useTranslations()
   return (
     <Example title="Outline - asChild">
       <ItemGroup>
@@ -1295,7 +1310,7 @@ function OutlineLinkItems() {
           </ItemContent>
           <ItemActions>
             <Button variant="outline" size="sm">
-              Share
+              {t("create.share")}
             </Button>
           </ItemActions>
         </Item>
@@ -1305,6 +1320,7 @@ function OutlineLinkItems() {
 }
 
 function MutedLinkItems() {
+  const { t } = useTranslations()
   return (
     <Example title="Muted - asChild">
       <ItemGroup>
@@ -1361,7 +1377,7 @@ function MutedLinkItems() {
           </ItemContent>
           <ItemActions>
             <Button variant="outline" size="sm">
-              Share
+              {t("create.share")}
             </Button>
           </ItemActions>
         </Item>
@@ -1371,24 +1387,25 @@ function MutedLinkItems() {
 }
 
 function DefaultItemGroup() {
+  const { t } = useTranslations()
   return (
     <Example title="ItemGroup">
       <ItemGroup>
         <Item>
           <ItemContent>
-            <ItemTitle>Item 1</ItemTitle>
+            <ItemTitle>{t("examples.shared.item1")}</ItemTitle>
             <ItemDescription>First item in the group.</ItemDescription>
           </ItemContent>
         </Item>
         <Item>
           <ItemContent>
-            <ItemTitle>Item 2</ItemTitle>
+            <ItemTitle>{t("examples.shared.item2")}</ItemTitle>
             <ItemDescription>Second item in the group.</ItemDescription>
           </ItemContent>
         </Item>
         <Item>
           <ItemContent>
-            <ItemTitle>Item 3</ItemTitle>
+            <ItemTitle>{t("examples.shared.item3")}</ItemTitle>
             <ItemDescription>Third item in the group.</ItemDescription>
           </ItemContent>
         </Item>
@@ -1398,6 +1415,7 @@ function DefaultItemGroup() {
 }
 
 function OutlineItemGroup() {
+  const { t } = useTranslations()
   return (
     <Example title="Outline - ItemGroup">
       <ItemGroup>
@@ -1412,8 +1430,8 @@ function OutlineItemGroup() {
             />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>Item 1</ItemTitle>
-            <ItemDescription>First item with icon.</ItemDescription>
+            <ItemTitle>{t("examples.shared.item1")}</ItemTitle>
+            <ItemDescription>{t("examples.outlineItemGroup.firstItemWithIcon")}</ItemDescription>
           </ItemContent>
         </Item>
         <Item variant="outline">
@@ -1427,8 +1445,8 @@ function OutlineItemGroup() {
             />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>Item 2</ItemTitle>
-            <ItemDescription>Second item with icon.</ItemDescription>
+            <ItemTitle>{t("examples.shared.item2")}</ItemTitle>
+            <ItemDescription>{t("examples.outlineItemGroup.secondItemWithIcon")}</ItemDescription>
           </ItemContent>
         </Item>
         <Item variant="outline">
@@ -1442,8 +1460,8 @@ function OutlineItemGroup() {
             />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>Item 3</ItemTitle>
-            <ItemDescription>Third item with icon.</ItemDescription>
+            <ItemTitle>{t("examples.shared.item3")}</ItemTitle>
+            <ItemDescription>{t("examples.outlineItemGroup.thirdItemWithIcon")}</ItemDescription>
           </ItemContent>
         </Item>
       </ItemGroup>
@@ -1452,39 +1470,40 @@ function OutlineItemGroup() {
 }
 
 function MutedItemGroup() {
+  const { t } = useTranslations()
   return (
     <Example title="Muted - ItemGroup">
       <ItemGroup>
         <Item variant="muted">
           <ItemContent>
-            <ItemTitle>Item 1</ItemTitle>
-            <ItemDescription>First item in muted group.</ItemDescription>
+            <ItemTitle>{t("examples.shared.item1")}</ItemTitle>
+            <ItemDescription>{t("examples.mutedItemGroup.firstItemMutedGroup")}</ItemDescription>
           </ItemContent>
           <ItemActions>
             <Button variant="outline" size="sm">
-              Action
+              {t("visitor.action")}
             </Button>
           </ItemActions>
         </Item>
         <Item variant="muted">
           <ItemContent>
-            <ItemTitle>Item 2</ItemTitle>
-            <ItemDescription>Second item in muted group.</ItemDescription>
+            <ItemTitle>{t("examples.shared.item2")}</ItemTitle>
+            <ItemDescription>{t("examples.mutedItemGroup.secondItemMutedGroup")}</ItemDescription>
           </ItemContent>
           <ItemActions>
             <Button variant="outline" size="sm">
-              Action
+              {t("visitor.action")}
             </Button>
           </ItemActions>
         </Item>
         <Item variant="muted">
           <ItemContent>
-            <ItemTitle>Item 3</ItemTitle>
-            <ItemDescription>Third item in muted group.</ItemDescription>
+            <ItemTitle>{t("examples.shared.item3")}</ItemTitle>
+            <ItemDescription>{t("examples.mutedItemGroup.thirdItemMutedGroup")}</ItemDescription>
           </ItemContent>
           <ItemActions>
             <Button variant="outline" size="sm">
-              Action
+              {t("visitor.action")}
             </Button>
           </ItemActions>
         </Item>
@@ -1494,6 +1513,7 @@ function MutedItemGroup() {
 }
 
 function ItemSeparatorExample() {
+  const { t } = useTranslations()
   return (
     <Example title="ItemSeparator">
       <ItemGroup>
@@ -1508,7 +1528,7 @@ function ItemSeparatorExample() {
             />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>Inbox</ItemTitle>
+            <ItemTitle>{t("examples.command.inbox")}</ItemTitle>
             <ItemDescription>View all incoming messages.</ItemDescription>
           </ItemContent>
         </Item>
@@ -1524,7 +1544,7 @@ function ItemSeparatorExample() {
             />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>Sent</ItemTitle>
+            <ItemTitle>{t("ui.sidebar.sent")}</ItemTitle>
             <ItemDescription>View all sent messages.</ItemDescription>
           </ItemContent>
         </Item>
@@ -1540,7 +1560,7 @@ function ItemSeparatorExample() {
             />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>Drafts</ItemTitle>
+            <ItemTitle>{t("ui.sidebar.drafts")}</ItemTitle>
             <ItemDescription>View all draft messages.</ItemDescription>
           </ItemContent>
         </Item>
@@ -1556,7 +1576,7 @@ function ItemSeparatorExample() {
             />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>Archive</ItemTitle>
+            <ItemTitle>{t("examples.archive")}</ItemTitle>
             <ItemDescription>View archived messages.</ItemDescription>
           </ItemContent>
         </Item>
@@ -1566,6 +1586,7 @@ function ItemSeparatorExample() {
 }
 
 function ItemHeaderExamples() {
+  const { t } = useTranslations()
   return (
     <Example title="ItemHeader">
       <Item>
@@ -1582,7 +1603,7 @@ function ItemHeaderExamples() {
       </Item>
       <Item variant="outline">
         <ItemHeader>
-          <span className="text-sm font-medium">Marketing</span>
+          <span className="text-sm font-medium">{t("examples.field.marketing")}</span>
         </ItemHeader>
         <ItemContent>
           <ItemTitle>Campaign Analytics</ItemTitle>
@@ -1594,10 +1615,10 @@ function ItemHeaderExamples() {
       </Item>
       <Item variant="muted">
         <ItemHeader>
-          <span className="text-sm font-medium">Engineering</span>
+          <span className="text-sm font-medium">{t("examples.field.engineering")}</span>
         </ItemHeader>
         <ItemContent>
-          <ItemTitle>API Documentation</ItemTitle>
+          <ItemTitle>{t("ui.apiDocumentation")}</ItemTitle>
           <ItemDescription>
             Complete reference guide for all available endpoints and
             authentication methods.
@@ -1656,6 +1677,7 @@ function ItemFooterExamples() {
 }
 
 function ItemHeaderAndFooterExamples() {
+  const { t } = useTranslations()
   return (
     <Example title="ItemHeader + ItemFooter">
       <Item>
@@ -1694,7 +1716,7 @@ function ItemHeaderAndFooterExamples() {
       </Item>
       <Item variant="muted">
         <ItemHeader>
-          <span className="text-sm font-medium">Documentation</span>
+          <span className="text-sm font-medium">{t("common.documentation")}</span>
         </ItemHeader>
         <ItemContent>
           <ItemTitle>API Integration Guide</ItemTitle>
@@ -1714,6 +1736,7 @@ function ItemHeaderAndFooterExamples() {
 }
 
 function DefaultVariantItemsWithImage() {
+  const { t } = useTranslations()
   return (
     <Example title="Default - ItemMedia image">
       <Item>
@@ -1744,12 +1767,12 @@ function DefaultVariantItemsWithImage() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Document</ItemTitle>
+          <ItemTitle>{t("ui.preview.document")}</ItemTitle>
           <ItemDescription>A document with metadata displayed.</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            View
+            {t("examples.view")}
           </Button>
         </ItemActions>
       </Item>
@@ -1770,7 +1793,7 @@ function DefaultVariantItemsWithImage() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Download</Button>
+          <Button size="sm">{t("examples.download")}</Button>
         </ItemActions>
       </Item>
     </Example>
@@ -1778,6 +1801,7 @@ function DefaultVariantItemsWithImage() {
 }
 
 function OutlineVariantItemsWithImage() {
+  const { t } = useTranslations()
   return (
     <Example title="Outline - ItemMedia image">
       <Item variant="outline">
@@ -1808,12 +1832,12 @@ function OutlineVariantItemsWithImage() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Document</ItemTitle>
+          <ItemTitle>{t("ui.preview.document")}</ItemTitle>
           <ItemDescription>A document with metadata displayed.</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            View
+            {t("examples.view")}
           </Button>
         </ItemActions>
       </Item>
@@ -1834,7 +1858,7 @@ function OutlineVariantItemsWithImage() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Download</Button>
+          <Button size="sm">{t("examples.download")}</Button>
         </ItemActions>
       </Item>
     </Example>
@@ -1842,6 +1866,7 @@ function OutlineVariantItemsWithImage() {
 }
 
 function OutlineVariantItemsWithImageSmall() {
+  const { t } = useTranslations()
   return (
     <Example title="Outline - ItemMedia image - Small">
       <Item variant="outline" size="sm">
@@ -1872,12 +1897,12 @@ function OutlineVariantItemsWithImageSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Document</ItemTitle>
+          <ItemTitle>{t("ui.preview.document")}</ItemTitle>
           <ItemDescription>A document with metadata displayed.</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            View
+            {t("examples.view")}
           </Button>
         </ItemActions>
       </Item>
@@ -1898,7 +1923,7 @@ function OutlineVariantItemsWithImageSmall() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Download</Button>
+          <Button size="sm">{t("examples.download")}</Button>
         </ItemActions>
       </Item>
     </Example>
@@ -1906,6 +1931,7 @@ function OutlineVariantItemsWithImageSmall() {
 }
 
 function OutlineVariantItemsWithImageExtraSmall() {
+  const { t } = useTranslations()
   return (
     <Example title="Outline - ItemMedia image - Extra Small">
       <Item variant="outline" size="xs">
@@ -1933,11 +1959,11 @@ function OutlineVariantItemsWithImageExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Document</ItemTitle>
+          <ItemTitle>{t("ui.preview.document")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            View
+            {t("examples.view")}
           </Button>
         </ItemActions>
       </Item>
@@ -1955,7 +1981,7 @@ function OutlineVariantItemsWithImageExtraSmall() {
           <ItemTitle>File Attachment</ItemTitle>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Download</Button>
+          <Button size="sm">{t("examples.download")}</Button>
         </ItemActions>
       </Item>
     </Example>
@@ -1963,6 +1989,7 @@ function OutlineVariantItemsWithImageExtraSmall() {
 }
 
 function MutedVariantItemsWithImage() {
+  const { t } = useTranslations()
   return (
     <Example title="Muted - ItemMedia image">
       <Item variant="muted">
@@ -1993,12 +2020,12 @@ function MutedVariantItemsWithImage() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Document</ItemTitle>
+          <ItemTitle>{t("ui.preview.document")}</ItemTitle>
           <ItemDescription>A document with metadata displayed.</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            View
+            {t("examples.view")}
           </Button>
         </ItemActions>
       </Item>
@@ -2019,7 +2046,7 @@ function MutedVariantItemsWithImage() {
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm">Download</Button>
+          <Button size="sm">{t("examples.download")}</Button>
         </ItemActions>
       </Item>
     </Example>

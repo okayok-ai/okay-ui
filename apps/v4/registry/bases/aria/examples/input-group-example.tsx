@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { useState } from "react"
 import { toast } from "sonner"
 
@@ -70,37 +72,38 @@ export default function InputGroupExample() {
 }
 
 function InputGroupBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="input-default-01">
-            Default (No Input Group)
+            {t("visitor.defaultNoInputGroup")}
           </FieldLabel>
-          <Input placeholder="Placeholder" id="input-default-01" />
+          <Input placeholder={t("examples.inputGroup.placeholder")} id="input-default-01" />
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-group-02">Input Group</FieldLabel>
+          <FieldLabel htmlFor="input-group-02">{t("examples.inputGroup.inputGroup")}</FieldLabel>
           <InputGroup>
-            <InputGroupInput id="input-group-02" placeholder="Placeholder" />
+            <InputGroupInput id="input-group-02" placeholder={t("examples.inputGroup.placeholder")} />
           </InputGroup>
         </Field>
         <Field data-disabled="true">
-          <FieldLabel htmlFor="input-disabled-03">Disabled</FieldLabel>
+          <FieldLabel htmlFor="input-disabled-03">{t("examples.disabled")}</FieldLabel>
           <InputGroup>
             <InputGroupInput
               id="input-disabled-03"
-              placeholder="This field is disabled"
+              placeholder={t("examples.inputGroup.thisFieldIsDisabled")}
               disabled
             />
           </InputGroup>
         </Field>
         <Field data-invalid="true">
-          <FieldLabel htmlFor="input-invalid-04">Invalid</FieldLabel>
+          <FieldLabel htmlFor="input-invalid-04">{t("examples.inputGroup.invalid")}</FieldLabel>
           <InputGroup>
             <InputGroupInput
               id="input-invalid-04"
-              placeholder="This field is invalid"
+              placeholder={t("examples.inputGroup.thisFieldIsInvalid")}
               aria-invalid="true"
             />
           </InputGroup>
@@ -111,12 +114,13 @@ function InputGroupBasic() {
 }
 
 function InputGroupWithAddons() {
+  const { t } = useTranslations()
   return (
     <Example title="With Addons">
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="input-icon-left-05">
-            Addon (inline-start)
+            {t("visitor.addonInlineStart")}
           </FieldLabel>
           <InputGroup>
             <InputGroupInput id="input-icon-left-05" />
@@ -134,7 +138,7 @@ function InputGroupWithAddons() {
         </Field>
         <Field>
           <FieldLabel htmlFor="input-icon-right-07">
-            Addon (inline-end)
+            {t("visitor.addonInlineEnd")}
           </FieldLabel>
           <InputGroup>
             <InputGroupInput id="input-icon-right-07" />
@@ -151,7 +155,7 @@ function InputGroupWithAddons() {
         </Field>
         <Field>
           <FieldLabel htmlFor="input-icon-both-09">
-            Addon (inline-start and inline-end)
+            {t("visitor.addonInlineStartAndInlineEnd")}
           </FieldLabel>
           <InputGroup>
             <InputGroupInput id="input-icon-both-09" />
@@ -178,11 +182,11 @@ function InputGroupWithAddons() {
           </InputGroup>
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-addon-20">Addon (block-start)</FieldLabel>
+          <FieldLabel htmlFor="input-addon-20">{t("examples.inputGroup.addonBlockStart")}</FieldLabel>
           <InputGroup className="h-auto">
             <InputGroupInput id="input-addon-20" />
             <InputGroupAddon align="block-start">
-              <InputGroupText>First Name</InputGroupText>
+              <InputGroupText>{t("examples.firstName")}</InputGroupText>
               <IconPlaceholder
                 lucide="InfoIcon"
                 tabler="IconInfoCircle"
@@ -195,11 +199,11 @@ function InputGroupWithAddons() {
           </InputGroup>
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-addon-21">Addon (block-end)</FieldLabel>
+          <FieldLabel htmlFor="input-addon-21">{t("examples.inputGroup.addonBlockEnd")}</FieldLabel>
           <InputGroup className="h-auto">
             <InputGroupInput id="input-addon-21" />
             <InputGroupAddon align="block-end">
-              <InputGroupText>20/240 characters</InputGroupText>
+              <InputGroupText>{t("visitor.label20240Characters")}</InputGroupText>
               <IconPlaceholder
                 lucide="InfoIcon"
                 tabler="IconInfoCircle"
@@ -212,7 +216,7 @@ function InputGroupWithAddons() {
           </InputGroup>
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-icon-both-10">Multiple Icons</FieldLabel>
+          <FieldLabel htmlFor="input-icon-both-10">{t("examples.inputGroup.multipleIcons")}</FieldLabel>
           <InputGroup>
             <InputGroupInput id="input-icon-both-10" />
             <InputGroupAddon align="inline-end">
@@ -249,7 +253,7 @@ function InputGroupWithAddons() {
           </InputGroup>
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-description-10">Description</FieldLabel>
+          <FieldLabel htmlFor="input-description-10">{t("examples.description")}</FieldLabel>
           <InputGroup>
             <InputGroupInput id="input-description-10" />
             <InputGroupAddon align="inline-end">
@@ -263,21 +267,21 @@ function InputGroupWithAddons() {
             </InputGroupAddon>
           </InputGroup>
           <FieldDescription>
-            This is a description of the input group.
+            {t("visitor.thisIsADescriptionOfThe")}
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-label-10">Label</FieldLabel>
+          <FieldLabel htmlFor="input-label-10">{t("examples.inputGroup.label")}</FieldLabel>
           <InputGroup>
             <InputGroupAddon>
-              <FieldLabel htmlFor="input-label-10">Label</FieldLabel>
+              <FieldLabel htmlFor="input-label-10">{t("examples.inputGroup.label")}</FieldLabel>
             </InputGroupAddon>
             <InputGroupInput id="input-label-10" />
           </InputGroup>
           <InputGroup>
-            <InputGroupInput id="input-optional-12" aria-label="Optional" />
+            <InputGroupInput id="input-optional-12" aria-label={t("examples.optional")} />
             <InputGroupAddon align="inline-end">
-              <InputGroupText>(optional)</InputGroupText>
+              <InputGroupText>{t("visitor.optional")}</InputGroupText>
             </InputGroupAddon>
           </InputGroup>
         </Field>
@@ -287,33 +291,34 @@ function InputGroupWithAddons() {
 }
 
 function InputGroupWithButtons() {
+  const { t } = useTranslations()
   return (
     <Example title="With Buttons">
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="input-button-13">Button</FieldLabel>
+          <FieldLabel htmlFor="input-button-13">{t("examples.button")}</FieldLabel>
           <InputGroup>
             <InputGroupInput id="input-button-13" />
             <InputGroupAddon>
-              <InputGroupButton>Default</InputGroupButton>
+              <InputGroupButton>{t("create.default")}</InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
             <InputGroupInput id="input-button-14" />
             <InputGroupAddon>
-              <InputGroupButton variant="outline">Outline</InputGroupButton>
+              <InputGroupButton variant="outline">{t("examples.outline")}</InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
             <InputGroupInput id="input-button-15" />
             <InputGroupAddon>
-              <InputGroupButton variant="secondary">Secondary</InputGroupButton>
+              <InputGroupButton variant="secondary">{t("examples.secondary")}</InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
             <InputGroupInput id="input-button-16" />
             <InputGroupAddon align="inline-end">
-              <InputGroupButton variant="secondary">Button</InputGroupButton>
+              <InputGroupButton variant="secondary">{t("examples.button")}</InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
@@ -357,6 +362,8 @@ function InputGroupWithTooltip({
   country: string
   setCountry: (value: string) => void
 }) {
+  const { t } = useTranslations()
+
   return (
     <Example title="With Tooltip, Dropdown, Popover">
       <FieldGroup>
@@ -375,16 +382,16 @@ function InputGroupWithTooltip({
                     remixicon="RiInformationLine"
                   />
                 </InputGroupButton>
-                <Tooltip>This is content in a tooltip.</Tooltip>
+                <Tooltip>{t("examples.inputGroup.contentTooltip")}</Tooltip>
               </TooltipTrigger>
             </InputGroupAddon>
           </InputGroup>
           <FieldDescription>
-            This is a description of the input group.
+            {t("visitor.thisIsADescriptionOfThe")}
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-dropdown-21">Dropdown</FieldLabel>
+          <FieldLabel htmlFor="input-dropdown-21">{t("examples.inputGroup.dropdown")}</FieldLabel>
           <InputGroup>
             <InputGroupInput id="input-dropdown-21" />
             <InputGroupAddon>
@@ -419,11 +426,11 @@ function InputGroupWithTooltip({
             </InputGroupAddon>
           </InputGroup>
           <FieldDescription>
-            This is a description of the input group.
+            {t("visitor.thisIsADescriptionOfThe")}
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-secure-19">Popover</FieldLabel>
+          <FieldLabel htmlFor="input-secure-19">{t("examples.inputGroup.popover")}</FieldLabel>
           <InputGroup>
             <PopoverTrigger>
               <InputGroupAddon>
@@ -439,9 +446,9 @@ function InputGroupWithTooltip({
               </InputGroupAddon>
               <Popover placement="bottom start">
                 <PopoverHeader>
-                  <PopoverTitle>Your connection is not secure.</PopoverTitle>
+                  <PopoverTitle>{t("examples.inputGroup.connectionIsNotSecure")}</PopoverTitle>
                   <PopoverDescription>
-                    You should not enter any sensitive information on this site.
+                    {t("examples.inputGroup.enterAnySensitiveInformation")}
                   </PopoverDescription>
                 </PopoverHeader>
               </Popover>
@@ -466,11 +473,11 @@ function InputGroupWithTooltip({
             </InputGroupAddon>
           </InputGroup>
           <FieldDescription>
-            This is a description of the input group.
+            {t("visitor.thisIsADescriptionOfThe")}
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="url">Button Group</FieldLabel>
+          <FieldLabel htmlFor="url">{t("examples.shared.buttonGroup")}</FieldLabel>
           <ButtonGroup>
             <ButtonGroupText>https://</ButtonGroupText>
             <InputGroup>
@@ -488,7 +495,7 @@ function InputGroupWithTooltip({
             <ButtonGroupText>.com</ButtonGroupText>
           </ButtonGroup>
           <FieldDescription>
-            This is a description of the input group.
+            {t("visitor.thisIsADescriptionOfThe")}
           </FieldDescription>
         </Field>
       </FieldGroup>
@@ -497,11 +504,12 @@ function InputGroupWithTooltip({
 }
 
 function InputGroupWithKbd() {
+  const { t } = useTranslations()
   return (
     <Example title="With Kbd">
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="input-kbd-22">Input Group with Kbd</FieldLabel>
+          <FieldLabel htmlFor="input-kbd-22">{t("examples.inputGroup.withKbd")}</FieldLabel>
           <InputGroup>
             <InputGroupInput id="input-kbd-22" />
             <InputGroupAddon>
@@ -517,9 +525,9 @@ function InputGroupWithKbd() {
           <InputGroup>
             <InputGroupInput
               id="input-search-apps-24"
-              placeholder="Search for Apps..."
+              placeholder={t("examples.inputGroup.searchForApps")}
             />
-            <InputGroupAddon align="inline-end">Ask AI</InputGroupAddon>
+            <InputGroupAddon align="inline-end">{t("examples.inputGroup.askAi")}</InputGroupAddon>
             <InputGroupAddon align="inline-end">
               <Kbd>Tab</Kbd>
             </InputGroupAddon>
@@ -527,7 +535,7 @@ function InputGroupWithKbd() {
           <InputGroup>
             <InputGroupInput
               id="input-search-type-25"
-              placeholder="Type to search..."
+              placeholder={t("examples.input.typeToSearch")}
             />
             <InputGroupAddon align="inline-start">
               <IconPlaceholder
@@ -547,7 +555,7 @@ function InputGroupWithKbd() {
           </InputGroup>
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-username-26">Username</FieldLabel>
+          <FieldLabel htmlFor="input-username-26">{t("examples.username")}</FieldLabel>
           <InputGroup>
             <InputGroupInput id="input-username-26" defaultValue="shadcn" />
             <InputGroupAddon align="inline-end">
@@ -564,13 +572,13 @@ function InputGroupWithKbd() {
             </InputGroupAddon>
           </InputGroup>
           <FieldDescription className="text-green-700">
-            This username is available.
+            {t("visitor.thisUsernameIsAvailable")}
           </FieldDescription>
         </Field>
         <InputGroup>
           <InputGroupInput
             id="input-search-docs-27"
-            placeholder="Search documentation..."
+            placeholder={t("command.searchDocumentation")}
           />
           <InputGroupAddon>
             <IconPlaceholder
@@ -581,12 +589,12 @@ function InputGroupWithKbd() {
               remixicon="RiSearchLine"
             />
           </InputGroupAddon>
-          <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
+          <InputGroupAddon align="inline-end">{t("visitor.label12Results")}</InputGroupAddon>
         </InputGroup>
         <InputGroup data-disabled="true">
           <InputGroupInput
             id="input-search-disabled-28"
-            placeholder="Search documentation..."
+            placeholder={t("command.searchDocumentation")}
             disabled
           />
           <InputGroupAddon>
@@ -598,13 +606,13 @@ function InputGroupWithKbd() {
               remixicon="RiSearchLine"
             />
           </InputGroupAddon>
-          <InputGroupAddon align="inline-end">Disabled</InputGroupAddon>
+          <InputGroupAddon align="inline-end">{t("examples.disabled")}</InputGroupAddon>
         </InputGroup>
         <FieldGroup className="grid grid-cols-2 gap-4">
           <Field>
-            <FieldLabel htmlFor="input-group-11">First Name</FieldLabel>
+            <FieldLabel htmlFor="input-group-11">{t("examples.firstName")}</FieldLabel>
             <InputGroup>
-              <InputGroupInput id="input-group-11" placeholder="First Name" />
+              <InputGroupInput id="input-group-11" placeholder={t("examples.firstName")} />
               <InputGroupAddon align="inline-end">
                 <IconPlaceholder
                   lucide="InfoIcon"
@@ -617,9 +625,9 @@ function InputGroupWithKbd() {
             </InputGroup>
           </Field>
           <Field>
-            <FieldLabel htmlFor="input-group-12">Last Name</FieldLabel>
+            <FieldLabel htmlFor="input-group-12">{t("examples.lastName")}</FieldLabel>
             <InputGroup>
-              <InputGroupInput id="input-group-12" placeholder="Last Name" />
+              <InputGroupInput id="input-group-12" placeholder={t("examples.lastName")} />
               <InputGroupAddon align="inline-end">
                 <IconPlaceholder
                   lucide="InfoIcon"
@@ -647,7 +655,7 @@ function InputGroupWithKbd() {
             </InputGroupAddon>
           </InputGroup>
           <FieldDescription>
-            This is a description of the input group.
+            {t("visitor.thisIsADescriptionOfThe")}
           </FieldDescription>
         </Field>
       </FieldGroup>
@@ -656,12 +664,13 @@ function InputGroupWithKbd() {
 }
 
 function InputGroupInCard() {
+  const { t } = useTranslations()
   return (
     <Example title="In Card">
       <Card className="w-full">
         <CardHeader>
-          <CardTitle>Card with Input Group</CardTitle>
-          <CardDescription>This is a card with an input group.</CardDescription>
+          <CardTitle>{t("examples.inputGroup.cardWithInputGroup")}</CardTitle>
+          <CardDescription>{t("examples.inputGroup.cardInputGroup")}</CardDescription>
         </CardHeader>
         <CardContent>
           <FieldGroup>
@@ -685,7 +694,7 @@ function InputGroupInCard() {
               </InputGroup>
             </Field>
             <Field>
-              <FieldLabel htmlFor="website-input">Website URL</FieldLabel>
+              <FieldLabel htmlFor="website-input">{t("examples.input.websiteUrl")}</FieldLabel>
               <InputGroup>
                 <InputGroupAddon>
                   <InputGroupText>https://</InputGroupText>
@@ -704,24 +713,24 @@ function InputGroupInCard() {
             </Field>
             <Field>
               <FieldLabel htmlFor="feedback-textarea">
-                Feedback & Comments
+                {t("visitor.feedbackComments")}
               </FieldLabel>
               <InputGroup>
                 <InputGroupTextarea
                   id="feedback-textarea"
-                  placeholder="Share your thoughts..."
+                  placeholder={t("examples.inputGroup.shareYourThoughts")}
                   className="min-h-[100px]"
                 />
                 <InputGroupAddon align="block-end">
-                  <InputGroupText>0/500 characters</InputGroupText>
+                  <InputGroupText>{t("visitor.label0500Characters")}</InputGroupText>
                 </InputGroupAddon>
               </InputGroup>
             </Field>
           </FieldGroup>
         </CardContent>
         <CardFooter className="justify-end gap-2">
-          <Button variant="outline">Cancel</Button>
-          <Button>Submit</Button>
+          <Button variant="outline">{t("common.cancel")}</Button>
+          <Button>{t("examples.submit")}</Button>
         </CardFooter>
       </Card>
     </Example>
@@ -729,64 +738,65 @@ function InputGroupInCard() {
 }
 
 function InputGroupTextareaExamples() {
+  const { t } = useTranslations()
   return (
-    <Example title="Textarea">
+    <Example title={t("examples.inputGroup.textarea")}>
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="textarea-header-footer-12">
-            Default Textarea (No Input Group)
+            {t("visitor.defaultTextareaNoInputGroup")}
           </FieldLabel>
           <Textarea
             id="textarea-header-footer-12"
-            placeholder="Enter your text here..."
+            placeholder={t("examples.inputGroup.enterYourTextHere")}
           />
         </Field>
         <Field>
           <FieldLabel htmlFor="textarea-header-footer-13">
-            Input Group
+            {t("examples.inputGroup.inputGroup")}
           </FieldLabel>
           <InputGroup>
             <InputGroupTextarea
               id="textarea-header-footer-13"
-              placeholder="Enter your text here..."
+              placeholder={t("examples.inputGroup.enterYourTextHere")}
             />
           </InputGroup>
           <FieldDescription>
-            This is a description of the input group.
+            {t("visitor.thisIsADescriptionOfThe")}
           </FieldDescription>
         </Field>
         <Field data-invalid="true">
-          <FieldLabel htmlFor="textarea-header-footer-14">Invalid</FieldLabel>
+          <FieldLabel htmlFor="textarea-header-footer-14">{t("examples.inputGroup.invalid")}</FieldLabel>
           <InputGroup>
             <InputGroupTextarea
               id="textarea-header-footer-14"
-              placeholder="Enter your text here..."
+              placeholder={t("examples.inputGroup.enterYourTextHere")}
               aria-invalid="true"
             />
           </InputGroup>
           <FieldDescription>
-            This is a description of the input group.
+            {t("visitor.thisIsADescriptionOfThe")}
           </FieldDescription>
         </Field>
         <Field data-disabled="true">
-          <FieldLabel htmlFor="textarea-header-footer-15">Disabled</FieldLabel>
+          <FieldLabel htmlFor="textarea-header-footer-15">{t("examples.disabled")}</FieldLabel>
           <InputGroup>
             <InputGroupTextarea
               id="textarea-header-footer-15"
-              placeholder="Enter your text here..."
+              placeholder={t("examples.inputGroup.enterYourTextHere")}
               disabled
             />
           </InputGroup>
           <FieldDescription>
-            This is a description of the input group.
+            {t("visitor.thisIsADescriptionOfThe")}
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="prompt-31">Addon (block-start)</FieldLabel>
+          <FieldLabel htmlFor="prompt-31">{t("examples.inputGroup.addonBlockStart")}</FieldLabel>
           <InputGroup>
             <InputGroupTextarea id="prompt-31" />
             <InputGroupAddon align="block-start">
-              <InputGroupText>Ask, Search or Chat...</InputGroupText>
+              <InputGroupText>{t("examples.inputGroup.askSearchOrChat")}</InputGroupText>
               <IconPlaceholder
                 lucide="InfoIcon"
                 tabler="IconInfoCircle"
@@ -798,20 +808,20 @@ function InputGroupTextareaExamples() {
             </InputGroupAddon>
           </InputGroup>
           <FieldDescription>
-            This is a description of the input group.
+            {t("visitor.thisIsADescriptionOfThe")}
           </FieldDescription>
         </Field>
         <Field>
           <FieldLabel htmlFor="textarea-header-footer-30">
-            Addon (block-end)
+            {t("examples.inputGroup.addonBlockEnd")}
           </FieldLabel>
           <InputGroup>
             <InputGroupTextarea
               id="textarea-header-footer-30"
-              placeholder="Enter your text here..."
+              placeholder={t("examples.inputGroup.enterYourTextHere")}
             />
             <InputGroupAddon align="block-end">
-              <InputGroupText>0/280 characters</InputGroupText>
+              <InputGroupText>{t("visitor.label0280Characters")}</InputGroupText>
               <InputGroupButton
                 variant="default"
                 size="icon-xs"
@@ -824,31 +834,31 @@ function InputGroupTextareaExamples() {
                   phosphor="ArrowUpIcon"
                   remixicon="RiArrowUpLine"
                 />
-                <span className="sr-only">Send</span>
+                <span className="sr-only">{t("examples.send")}</span>
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
         </Field>
         <Field>
-          <FieldLabel htmlFor="textarea-comment-31">Addon (Buttons)</FieldLabel>
+          <FieldLabel htmlFor="textarea-comment-31">{t("examples.inputGroup.addonButtons")}</FieldLabel>
           <InputGroup>
             <InputGroupTextarea
               id="textarea-comment-31"
-              placeholder="Share your thoughts..."
+              placeholder={t("examples.inputGroup.shareYourThoughts")}
               className="min-h-[120px]"
             />
             <InputGroupAddon align="block-end">
               <InputGroupButton variant="ghost" className="ml-auto" size="sm">
-                Cancel
+                {t("common.cancel")}
               </InputGroupButton>
               <InputGroupButton variant="default" size="sm">
-                Post Comment
+                {t("visitor.postComment")}
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
         </Field>
         <Field>
-          <FieldLabel htmlFor="textarea-code-32">Code Editor</FieldLabel>
+          <FieldLabel htmlFor="textarea-code-32">{t("examples.shared.codeEditor")}</FieldLabel>
           <InputGroup>
             <InputGroupTextarea
               id="textarea-code-32"
@@ -886,7 +896,7 @@ function InputGroupTextareaExamples() {
               </InputGroupButton>
             </InputGroupAddon>
             <InputGroupAddon align="block-end" className="border-t">
-              <InputGroupText>Line 1, Column 1</InputGroupText>
+              <InputGroupText>{t("examples.inputGroup.line1Column1")}</InputGroupText>
               <InputGroupText className="ml-auto">JavaScript</InputGroupText>
             </InputGroupAddon>
           </InputGroup>

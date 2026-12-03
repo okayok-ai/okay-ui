@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -47,12 +49,13 @@ export default function DrawerExample() {
 }
 
 function DrawerDemo() {
+  const { t } = useTranslations()
   return (
     <Example title="Demo">
       <div className="flex flex-wrap gap-2">
         <Drawer>
           <DrawerTrigger render={<Button variant="outline" />}>
-            Open Drawer
+            {t("examples.drawer.openDrawer")}
           </DrawerTrigger>
           <DrawerContent>
             <div className="p-4">
@@ -62,11 +65,11 @@ function DrawerDemo() {
         </Drawer>
         <Drawer>
           <DrawerTrigger render={<Button variant="outline" />}>
-            Header
+            {t("examples.resizable.header")}
           </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
-              <DrawerTitle>Edit profile</DrawerTitle>
+              <DrawerTitle>{t("examples.editProfile")}</DrawerTitle>
               <DrawerDescription>
                 Make changes to your profile here. Click save when you&apos;re
                 done.
@@ -86,9 +89,9 @@ function DrawerDemo() {
               <div className="h-80 w-full bg-muted" />
             </div>
             <DrawerFooter>
-              <Button>Submit</Button>
+              <Button>{t("examples.submit")}</Button>
               <DrawerClose render={<Button variant="outline" />}>
-                Cancel
+                {t("common.cancel")}
               </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
@@ -99,7 +102,7 @@ function DrawerDemo() {
           </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
-              <DrawerTitle>Edit profile</DrawerTitle>
+              <DrawerTitle>{t("examples.editProfile")}</DrawerTitle>
               <DrawerDescription>
                 Make changes to your profile here. Click save when you&apos;re
                 done.
@@ -109,9 +112,9 @@ function DrawerDemo() {
               <div className="h-80 w-full bg-muted" />
             </div>
             <DrawerFooter>
-              <Button>Submit</Button>
+              <Button>{t("examples.submit")}</Button>
               <DrawerClose render={<Button variant="outline" />}>
-                Cancel
+                {t("common.cancel")}
               </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
@@ -130,6 +133,7 @@ function DrawerDemo() {
 }
 
 function DrawerSwipeHandleExample() {
+  const { t } = useTranslations()
   return (
     <Example title="Swipe Handle">
       <div className="flex flex-wrap gap-2">
@@ -142,9 +146,9 @@ function DrawerSwipeHandleExample() {
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
-                <DrawerTitle className="capitalize">Drawer</DrawerTitle>
+                <DrawerTitle className="capitalize">{t("examples.drawer.drawer")}</DrawerTitle>
                 <DrawerDescription>
-                  Drawer with a swipe handle.
+                  {t("examples.drawer.swipeHandle")}
                 </DrawerDescription>
               </DrawerHeader>
               <div className="flex-1 p-4">
@@ -159,6 +163,7 @@ function DrawerSwipeHandleExample() {
 }
 
 function DrawerCustomWidthAndHeight() {
+  const { t } = useTranslations()
   return (
     <Example title="Custom Width and Height">
       <div className="flex flex-wrap gap-2">
@@ -185,7 +190,7 @@ function DrawerCustomWidthAndHeight() {
             </div>
             <DrawerFooter>
               <DrawerClose render={<Button variant="outline" />}>
-                Close
+                {t("examples.close")}
               </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
@@ -213,14 +218,14 @@ function DrawerCustomWidthAndHeight() {
             </div>
             <DrawerFooter>
               <DrawerClose render={<Button variant="outline" />}>
-                Close
+                {t("examples.close")}
               </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
         </Drawer>
         <Drawer swipeDirection="left">
           <DrawerTrigger render={<Button variant="outline" />}>
-            Left
+            {t("visitor.left")}
           </DrawerTrigger>
           <DrawerContent className="data-[swipe-direction=left]:w-xl">
             <DrawerHeader>
@@ -239,14 +244,14 @@ function DrawerCustomWidthAndHeight() {
             </div>
             <DrawerFooter>
               <DrawerClose render={<Button variant="outline" />}>
-                Close
+                {t("examples.close")}
               </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
         </Drawer>
         <Drawer swipeDirection="right">
           <DrawerTrigger render={<Button variant="outline" />}>
-            Right
+            {t("examples.dropdownMenu.right")}
           </DrawerTrigger>
           <DrawerContent className="data-[swipe-direction=right]:w-xs">
             <DrawerHeader>
@@ -265,7 +270,7 @@ function DrawerCustomWidthAndHeight() {
             </div>
             <DrawerFooter>
               <DrawerClose render={<Button variant="outline" />}>
-                Close
+                {t("examples.close")}
               </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
@@ -278,6 +283,7 @@ function DrawerCustomWidthAndHeight() {
 const DRAWER_SIDES = ["up", "right", "down", "left"] as const
 
 function DrawerPosition() {
+  const { t } = useTranslations()
   return (
     <Example title="Position">
       <div className="flex flex-wrap gap-2">
@@ -290,18 +296,18 @@ function DrawerPosition() {
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
-                <DrawerTitle>Move Goal</DrawerTitle>
+                <DrawerTitle>{t("examples.drawer.moveGoal")}</DrawerTitle>
                 <DrawerDescription>
-                  Set your daily activity goal.
+                  {t("examples.drawer.setDailyActivityGoal")}
                 </DrawerDescription>
               </DrawerHeader>
               <div className="flex-1 p-4">
                 <div className="bg-muted group-data-[swipe-axis=x]/drawer-popup:size-full group-data-[swipe-axis=y]/drawer-popup:h-80 group-data-[swipe-axis=y]/drawer-popup:w-full" />
               </div>
               <DrawerFooter>
-                <Button>Submit</Button>
+                <Button>{t("examples.submit")}</Button>
                 <DrawerClose render={<Button variant="outline" />}>
-                  Cancel
+                  {t("common.cancel")}
                 </DrawerClose>
               </DrawerFooter>
             </DrawerContent>
@@ -313,8 +319,9 @@ function DrawerPosition() {
 }
 
 function DrawerScrollable() {
+  const { t } = useTranslations()
   return (
-    <Example title="Scrollable Content">
+    <Example title={t("examples.scrollableContent")}>
       <div className="flex flex-wrap gap-2">
         {DRAWER_SIDES.map((side) => (
           <Drawer key={side} swipeDirection={side}>
@@ -325,9 +332,9 @@ function DrawerScrollable() {
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
-                <DrawerTitle>Move Goal</DrawerTitle>
+                <DrawerTitle>{t("examples.drawer.moveGoal")}</DrawerTitle>
                 <DrawerDescription>
-                  Set your daily activity goal.
+                  {t("examples.drawer.setDailyActivityGoal")}
                 </DrawerDescription>
               </DrawerHeader>
               <div className="flex-1 scroll-fade overflow-y-auto p-4">
@@ -341,9 +348,9 @@ function DrawerScrollable() {
                 ))}
               </div>
               <DrawerFooter>
-                <Button>Submit</Button>
+                <Button>{t("examples.submit")}</Button>
                 <DrawerClose render={<Button variant="outline" />}>
-                  Cancel
+                  {t("common.cancel")}
                 </DrawerClose>
               </DrawerFooter>
             </DrawerContent>
@@ -357,15 +364,16 @@ function DrawerScrollable() {
 const SNAP_POINTS = ["31rem", 1]
 
 function DrawerSnapPoints() {
+  const { t } = useTranslations()
   return (
     <Example title="Snap Points">
       <Drawer snapPoints={SNAP_POINTS} showSwipeHandle>
         <DrawerTrigger render={<Button variant="outline" />}>
-          Open Snap Drawer
+          {t("visitor.openSnapDrawer")}
         </DrawerTrigger>
         <DrawerContent className="max-h-[calc(100dvh-1rem)]">
           <DrawerHeader>
-            <DrawerTitle>Snap points</DrawerTitle>
+            <DrawerTitle>{t("examples.drawer.snapPoints")}</DrawerTitle>
             <DrawerDescription>
               Drag the drawer to snap between a compact peek and a near
               full-height view.
@@ -383,6 +391,7 @@ function DrawerSnapPoints() {
 }
 
 function DrawerNested() {
+  const { t } = useTranslations()
   return (
     <Example title="Nested">
       <div className="flex flex-wrap gap-2">
@@ -397,7 +406,7 @@ function DrawerNested() {
               <DrawerHeader>
                 <DrawerTitle className="capitalize">{side} drawer</DrawerTitle>
                 <DrawerDescription>
-                  Open another drawer from the same direction.
+                  {t("visitor.openAnotherDrawerFromTheSame")}
                 </DrawerDescription>
               </DrawerHeader>
               <div className="flex-1 p-4">
@@ -412,7 +421,7 @@ function DrawerNested() {
                     <DrawerHeader>
                       <DrawerTitle>Nested drawer</DrawerTitle>
                       <DrawerDescription>
-                        The parent drawer stays mounted behind this one.
+                        {t("visitor.theParentDrawerStaysMountedBehind")}
                       </DrawerDescription>
                     </DrawerHeader>
                     <div className="flex-1 p-4">
@@ -427,7 +436,7 @@ function DrawerNested() {
                           <DrawerHeader>
                             <DrawerTitle>Third drawer</DrawerTitle>
                             <DrawerDescription>
-                              This is the frontmost drawer in the stack.
+                              {t("visitor.thisIsTheFrontmostDrawerIn")}
                             </DrawerDescription>
                           </DrawerHeader>
                           <div className="flex-1 p-4">
@@ -435,19 +444,19 @@ function DrawerNested() {
                           </div>
                           <DrawerFooter>
                             <DrawerClose render={<Button variant="outline" />}>
-                              Close
+                              {t("examples.close")}
                             </DrawerClose>
                           </DrawerFooter>
                         </DrawerContent>
                       </Drawer>
                       <DrawerClose render={<Button variant="outline" />}>
-                        Close
+                        {t("examples.close")}
                       </DrawerClose>
                     </DrawerFooter>
                   </DrawerContent>
                 </Drawer>
                 <DrawerClose render={<Button variant="outline" />}>
-                  Close
+                  {t("examples.close")}
                 </DrawerClose>
               </DrawerFooter>
             </DrawerContent>
@@ -459,6 +468,7 @@ function DrawerNested() {
 }
 
 function DrawerNonModal() {
+  const { t } = useTranslations()
   return (
     <Example title="Non Modal">
       <Drawer modal={false} disablePointerDismissal swipeDirection="right">
@@ -467,14 +477,14 @@ function DrawerNonModal() {
         </DrawerTrigger>
         <DrawerContent>
           <DrawerHeader>
-            <DrawerTitle>Non Modal Drawer</DrawerTitle>
+            <DrawerTitle>{t("examples.drawer.nonModalDrawer")}</DrawerTitle>
           </DrawerHeader>
           <div className="flex-1 p-4">
             <div className="bg-muted group-data-[swipe-axis=x]/drawer-popup:size-full group-data-[swipe-axis=y]/drawer-popup:h-80 group-data-[swipe-axis=y]/drawer-popup:w-full" />
           </div>
           <DrawerFooter>
             <DrawerClose render={<Button variant="outline" />}>
-              Close
+              {t("examples.close")}
             </DrawerClose>
           </DrawerFooter>
         </DrawerContent>

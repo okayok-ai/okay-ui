@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
@@ -93,6 +95,8 @@ function isToolPart(part: {
 }
 
 export function ToolChat() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const { status, messages, sendMessage, setMessages } = useChat({

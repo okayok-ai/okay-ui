@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -39,25 +41,27 @@ export default function CheckboxExample() {
 }
 
 function CheckboxBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <Field orientation="horizontal">
         <Checkbox id="terms" />
-        <FieldLabel htmlFor="terms">Accept terms and conditions</FieldLabel>
+        <FieldLabel htmlFor="terms">{t("examples.shared.acceptTermsAndConditions")}</FieldLabel>
       </Field>
     </Example>
   )
 }
 
 function CheckboxWithDescription() {
+  const { t } = useTranslations()
   return (
     <Example title="With Description">
       <Field orientation="horizontal">
         <Checkbox id="terms-2" defaultChecked />
         <FieldContent>
-          <FieldLabel htmlFor="terms-2">Accept terms and conditions</FieldLabel>
+          <FieldLabel htmlFor="terms-2">{t("examples.shared.acceptTermsAndConditions")}</FieldLabel>
           <FieldDescription>
-            By clicking this checkbox, you agree to the terms and conditions.
+            {t("visitor.byClickingThisCheckboxYouAgree2")}
           </FieldDescription>
         </FieldContent>
       </Field>
@@ -66,28 +70,31 @@ function CheckboxWithDescription() {
 }
 
 function CheckboxInvalid() {
+  const { t } = useTranslations()
   return (
-    <Example title="Invalid">
+    <Example title={t("examples.inputGroup.invalid")}>
       <Field orientation="horizontal" data-invalid>
         <Checkbox id="terms-3" aria-invalid />
-        <FieldLabel htmlFor="terms-3">Accept terms and conditions</FieldLabel>
+        <FieldLabel htmlFor="terms-3">{t("examples.shared.acceptTermsAndConditions")}</FieldLabel>
       </Field>
     </Example>
   )
 }
 
 function CheckboxDisabled() {
+  const { t } = useTranslations()
   return (
-    <Example title="Disabled">
+    <Example title={t("examples.disabled")}>
       <Field orientation="horizontal">
         <Checkbox id="toggle" disabled />
-        <FieldLabel htmlFor="toggle">Enable notifications</FieldLabel>
+        <FieldLabel htmlFor="toggle">{t("examples.enableNotifications")}</FieldLabel>
       </Field>
     </Example>
   )
 }
 
 function CheckboxWithTitle() {
+  const { t } = useTranslations()
   return (
     <Example title="With Title">
       <FieldGroup>
@@ -95,9 +102,9 @@ function CheckboxWithTitle() {
           <Field orientation="horizontal">
             <Checkbox id="toggle-2" defaultChecked />
             <FieldContent>
-              <FieldTitle>Enable notifications</FieldTitle>
+              <FieldTitle>{t("examples.enableNotifications")}</FieldTitle>
               <FieldDescription>
-                You can enable or disable notifications at any time.
+                {t("visitor.youCanEnableOrDisableNotifications")}
               </FieldDescription>
             </FieldContent>
           </Field>
@@ -106,9 +113,9 @@ function CheckboxWithTitle() {
           <Field orientation="horizontal" data-disabled>
             <Checkbox id="toggle-4" disabled />
             <FieldContent>
-              <FieldTitle>Enable notifications</FieldTitle>
+              <FieldTitle>{t("examples.enableNotifications")}</FieldTitle>
               <FieldDescription>
-                You can enable or disable notifications at any time.
+                {t("visitor.youCanEnableOrDisableNotifications")}
               </FieldDescription>
             </FieldContent>
           </Field>
@@ -146,6 +153,7 @@ const tableData = [
 ]
 
 function CheckboxInTable() {
+  const { t } = useTranslations()
   const [selectedRows, setSelectedRows] = React.useState<Set<string>>(
     new Set(["1"])
   )
@@ -182,9 +190,9 @@ function CheckboxInTable() {
                 onCheckedChange={handleSelectAll}
               />
             </TableHead>
-            <TableHead>Name</TableHead>
-            <TableHead>Email</TableHead>
-            <TableHead>Role</TableHead>
+            <TableHead>{t("examples.name")}</TableHead>
+            <TableHead>{t("examples.email")}</TableHead>
+            <TableHead>{t("examples.checkbox.role")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -214,17 +222,18 @@ function CheckboxInTable() {
 }
 
 function CheckboxGroup() {
+  const { t } = useTranslations()
   return (
     <Example title="Group">
       <Field>
-        <FieldLabel>Show these items on the desktop:</FieldLabel>
+        <FieldLabel>{t("visitor.showTheseItemsOnTheDesktop")}</FieldLabel>
         <Field orientation="horizontal">
           <Checkbox id="finder-pref-9k2-hard-disks-ljj" />
           <FieldLabel
             htmlFor="finder-pref-9k2-hard-disks-ljj"
             className="font-normal"
           >
-            Hard disks
+            {t("visitor.hardDisks")}
           </FieldLabel>
         </Field>
         <Field orientation="horizontal">
@@ -233,7 +242,7 @@ function CheckboxGroup() {
             htmlFor="finder-pref-9k2-external-disks-1yg"
             className="font-normal"
           >
-            External disks
+            {t("visitor.externalDisks")}
           </FieldLabel>
         </Field>
         <Field orientation="horizontal">
@@ -242,7 +251,7 @@ function CheckboxGroup() {
             htmlFor="finder-pref-9k2-cds-dvds-fzt"
             className="font-normal"
           >
-            CDs, DVDs, and iPods
+            {t("visitor.cdsDvdsAndIpods")}
           </FieldLabel>
         </Field>
         <Field orientation="horizontal">
@@ -251,7 +260,7 @@ function CheckboxGroup() {
             htmlFor="finder-pref-9k2-connected-servers-6l2"
             className="font-normal"
           >
-            Connected servers
+            {t("visitor.connectedServers")}
           </FieldLabel>
         </Field>
       </Field>

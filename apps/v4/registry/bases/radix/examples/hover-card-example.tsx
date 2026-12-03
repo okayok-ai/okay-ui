@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -29,6 +33,7 @@ export default function HoverCardExample() {
 const HOVER_CARD_SIDES = ["top", "right", "bottom", "left"] as const
 
 function HoverCardSides() {
+  const { t } = useTranslations()
   return (
     <Example title="Sides">
       <div className="flex flex-wrap items-center justify-center gap-4">
@@ -45,7 +50,7 @@ function HoverCardSides() {
             <HoverCardContent side={side} className="w-64">
               <div className="flex flex-col style-vega:gap-2 style-nova:gap-1.5 style-lyra:gap-1 style-maia:gap-2 style-mira:gap-1 style-luma:gap-2 style-sera:gap-2">
                 <h4 className="font-medium style-sera:font-heading style-sera:font-semibold style-sera:tracking-wide">
-                  Hover Card
+                  {t("examples.hoverCard.hoverCard")}
                 </h4>
                 <p className="style-sera:leading-relaxed">
                   This hover card appears on the {side} side of the trigger.
@@ -60,11 +65,12 @@ function HoverCardSides() {
 }
 
 function HoverCardInDialog() {
+  const { t } = useTranslations()
   return (
     <Example title="In Dialog">
       <Dialog>
         <DialogTrigger asChild>
-          <Button variant="outline">Open Dialog</Button>
+          <Button variant="outline">{t("examples.openDialog")}</Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
@@ -82,7 +88,7 @@ function HoverCardInDialog() {
             <HoverCardContent className="w-64">
               <div className="flex flex-col style-vega:gap-2 style-nova:gap-1.5 style-lyra:gap-1 style-maia:gap-2 style-mira:gap-1 style-luma:gap-2 style-sera:gap-2">
                 <h4 className="font-medium style-sera:font-heading style-sera:font-semibold style-sera:tracking-wide">
-                  Hover Card
+                  {t("examples.hoverCard.hoverCard")}
                 </h4>
                 <p className="style-sera:leading-relaxed">
                   This hover card appears inside a dialog. Hover over the button

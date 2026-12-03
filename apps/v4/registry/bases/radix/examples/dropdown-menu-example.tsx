@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -60,26 +62,27 @@ export default function DropdownMenuExample() {
 }
 
 function DropdownMenuBasic() {
+  const { t } = useTranslations()
   return (
-    <Example title="Basic">
+    <Example title={t("visitor.basic")}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
-            Open
+            {t("create.open")}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuGroup>
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
-            <DropdownMenuItem>Profile</DropdownMenuItem>
-            <DropdownMenuItem>Billing</DropdownMenuItem>
-            <DropdownMenuItem>Settings</DropdownMenuItem>
+            <DropdownMenuLabel>{t("examples.myAccount")}</DropdownMenuLabel>
+            <DropdownMenuItem>{t("examples.profile")}</DropdownMenuItem>
+            <DropdownMenuItem>{t("examples.billing")}</DropdownMenuItem>
+            <DropdownMenuItem>{t("examples.settings")}</DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
             <DropdownMenuItem>GitHub</DropdownMenuItem>
             <DropdownMenuItem disabled>API</DropdownMenuItem>
-            <DropdownMenuItem>Support</DropdownMenuItem>
+            <DropdownMenuItem>{t("homeCards.support")}</DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -88,12 +91,13 @@ function DropdownMenuBasic() {
 }
 
 function DropdownMenuWithIcons() {
+  const { t } = useTranslations()
   return (
     <Example title="With Icons">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
-            Open
+            {t("create.open")}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent>
@@ -106,7 +110,7 @@ function DropdownMenuWithIcons() {
                 phosphor="UserIcon"
                 remixicon="RiUserLine"
               />
-              Profile
+              {t("examples.profile")}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <IconPlaceholder
@@ -116,7 +120,7 @@ function DropdownMenuWithIcons() {
                 phosphor="CreditCardIcon"
                 remixicon="RiBankCardLine"
               />
-              Billing
+              {t("examples.billing")}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <IconPlaceholder
@@ -126,7 +130,7 @@ function DropdownMenuWithIcons() {
                 phosphor="GearIcon"
                 remixicon="RiSettingsLine"
               />
-              Settings
+              {t("examples.settings")}
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
@@ -139,7 +143,7 @@ function DropdownMenuWithIcons() {
                 phosphor="SignOutIcon"
                 remixicon="RiLogoutBoxLine"
               />
-              Log out
+              {t("examples.logOut")}
             </DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>
@@ -149,38 +153,39 @@ function DropdownMenuWithIcons() {
 }
 
 function DropdownMenuWithShortcuts() {
+  const { t } = useTranslations()
   return (
     <Example title="With Shortcuts">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
-            Open
+            {t("create.open")}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuGroup>
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("examples.myAccount")}</DropdownMenuLabel>
             <DropdownMenuItem>
-              Profile
+              {t("examples.profile")}
               <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem>
-              Billing
+              {t("examples.billing")}
               <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem>
-              Settings
+              {t("examples.settings")}
               <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem>
-              Shortcuts
+              {t("ui.shortcuts.shortcuts")}
               <DropdownMenuShortcut>⌘K</DropdownMenuShortcut>
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
             <DropdownMenuItem>
-              Log out
+              {t("examples.logOut")}
               <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
             </DropdownMenuItem>
           </DropdownMenuGroup>
@@ -191,34 +196,35 @@ function DropdownMenuWithShortcuts() {
 }
 
 function DropdownMenuWithSubmenu() {
+  const { t } = useTranslations()
   return (
     <Example title="With Submenu">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
-            Open
+            {t("create.open")}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuGroup>
-            <DropdownMenuItem>Team</DropdownMenuItem>
+            <DropdownMenuItem>{t("examples.team")}</DropdownMenuItem>
             <DropdownMenuSub>
-              <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
+              <DropdownMenuSubTrigger>{t("examples.dropdownMenu.inviteUsers")}</DropdownMenuSubTrigger>
               <DropdownMenuPortal>
                 <DropdownMenuSubContent>
                   <DropdownMenuGroup>
-                    <DropdownMenuItem>Email</DropdownMenuItem>
-                    <DropdownMenuItem>Message</DropdownMenuItem>
+                    <DropdownMenuItem>{t("examples.email")}</DropdownMenuItem>
+                    <DropdownMenuItem>{t("examples.message")}</DropdownMenuItem>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    <DropdownMenuItem>More...</DropdownMenuItem>
+                    <DropdownMenuItem>{t("examples.dropdownMenu.more")}</DropdownMenuItem>
                   </DropdownMenuGroup>
                 </DropdownMenuSubContent>
               </DropdownMenuPortal>
             </DropdownMenuSub>
             <DropdownMenuItem>
-              New Team
+              {t("ui.tasks.newTeam")}
               <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
             </DropdownMenuItem>
           </DropdownMenuGroup>
@@ -229,6 +235,7 @@ function DropdownMenuWithSubmenu() {
 }
 
 function DropdownMenuWithCheckboxes() {
+  const { t } = useTranslations()
   const [showStatusBar, setShowStatusBar] = React.useState(true)
   const [showActivityBar, setShowActivityBar] = React.useState(false)
   const [showPanel, setShowPanel] = React.useState(false)
@@ -243,7 +250,7 @@ function DropdownMenuWithCheckboxes() {
         </DropdownMenuTrigger>
         <DropdownMenuContent className="min-w-40">
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("create.appearance")}</DropdownMenuLabel>
             <DropdownMenuCheckboxItem
               checked={showStatusBar}
               onCheckedChange={setShowStatusBar}
@@ -255,7 +262,7 @@ function DropdownMenuWithCheckboxes() {
                 phosphor="LayoutIcon"
                 remixicon="RiLayoutLine"
               />
-              Status Bar
+              {t("examples.dropdownMenu.statusBar")}
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
               checked={showActivityBar}
@@ -269,7 +276,7 @@ function DropdownMenuWithCheckboxes() {
                 phosphor="ActivityIcon"
                 remixicon="RiPulseLine"
               />
-              Activity Bar
+              {t("visitor.activityBar")}
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
               checked={showPanel}
@@ -282,7 +289,7 @@ function DropdownMenuWithCheckboxes() {
                 phosphor="SidebarIcon"
                 remixicon="RiSideBarLine"
               />
-              Panel
+              {t("examples.dropdownMenu.panel")}
             </DropdownMenuCheckboxItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>
@@ -292,6 +299,7 @@ function DropdownMenuWithCheckboxes() {
 }
 
 function DropdownMenuWithRadio() {
+  const { t } = useTranslations()
   const [position, setPosition] = React.useState("bottom")
 
   return (
@@ -304,7 +312,7 @@ function DropdownMenuWithRadio() {
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("examples.dropdownMenu.panelPosition")}</DropdownMenuLabel>
             <DropdownMenuRadioGroup
               value={position}
               onValueChange={setPosition}
@@ -317,7 +325,7 @@ function DropdownMenuWithRadio() {
                   phosphor="ArrowUpIcon"
                   remixicon="RiArrowUpLine"
                 />
-                Top
+                {t("examples.dropdownMenu.top")}
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="bottom">
                 <IconPlaceholder
@@ -327,7 +335,7 @@ function DropdownMenuWithRadio() {
                   phosphor="ArrowDownIcon"
                   remixicon="RiArrowDownLine"
                 />
-                Bottom
+                {t("examples.dropdownMenu.bottom")}
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="right" disabled>
                 <IconPlaceholder
@@ -337,7 +345,7 @@ function DropdownMenuWithRadio() {
                   phosphor="ArrowRightIcon"
                   remixicon="RiArrowRightLine"
                 />
-                Right
+                {t("examples.dropdownMenu.right")}
               </DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
           </DropdownMenuGroup>
@@ -348,6 +356,7 @@ function DropdownMenuWithRadio() {
 }
 
 function DropdownMenuWithCheckboxesIcons() {
+  const { t } = useTranslations()
   const [notifications, setNotifications] = React.useState({
     email: true,
     sms: false,
@@ -359,12 +368,12 @@ function DropdownMenuWithCheckboxesIcons() {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
-            Notifications
+            {t("examples.notifications")}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="min-w-56">
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Notification Preferences</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("examples.shared.notificationPreferences")}</DropdownMenuLabel>
             <DropdownMenuCheckboxItem
               checked={notifications.email}
               onCheckedChange={(checked) =>
@@ -378,7 +387,7 @@ function DropdownMenuWithCheckboxesIcons() {
                 phosphor="EnvelopeIcon"
                 remixicon="RiMailLine"
               />
-              Email notifications
+              {t("visitor.emailNotifications")}
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
               checked={notifications.sms}
@@ -393,7 +402,7 @@ function DropdownMenuWithCheckboxesIcons() {
                 phosphor="ChatCircleIcon"
                 remixicon="RiChat1Line"
               />
-              SMS notifications
+              {t("visitor.smsNotifications")}
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
               checked={notifications.push}
@@ -408,7 +417,7 @@ function DropdownMenuWithCheckboxesIcons() {
                 phosphor="BellIcon"
                 remixicon="RiNotificationLine"
               />
-              Push notifications
+              {t("visitor.pushNotifications")}
             </DropdownMenuCheckboxItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>
@@ -418,17 +427,18 @@ function DropdownMenuWithCheckboxesIcons() {
 }
 
 function DropdownMenuWithRadioIcons() {
+  const { t } = useTranslations()
   const [paymentMethod, setPaymentMethod] = React.useState("card")
 
   return (
     <Example title="Radio with Icons">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline">Payment Method</Button>
+          <Button variant="outline">{t("examples.shared.paymentMethod")}</Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="min-w-56">
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Select Payment Method</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("examples.dropdownMenu.selectPaymentMethod")}</DropdownMenuLabel>
             <DropdownMenuRadioGroup
               value={paymentMethod}
               onValueChange={setPaymentMethod}
@@ -461,7 +471,7 @@ function DropdownMenuWithRadioIcons() {
                   phosphor="BankIcon"
                   remixicon="RiBankLine"
                 />
-                Bank Transfer
+                {t("ui.receivingMethod.bankTransfer")}
               </DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
           </DropdownMenuGroup>
@@ -472,12 +482,13 @@ function DropdownMenuWithRadioIcons() {
 }
 
 function DropdownMenuWithDestructive() {
+  const { t } = useTranslations()
   return (
     <Example title="With Destructive Items">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
-            Actions
+            {t("examples.actions")}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent>
@@ -490,7 +501,7 @@ function DropdownMenuWithDestructive() {
                 phosphor="PencilIcon"
                 remixicon="RiPencilLine"
               />
-              Edit
+              {t("examples.edit")}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <IconPlaceholder
@@ -500,7 +511,7 @@ function DropdownMenuWithDestructive() {
                 phosphor="ShareIcon"
                 remixicon="RiShareLine"
               />
-              Share
+              {t("create.share")}
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
@@ -513,7 +524,7 @@ function DropdownMenuWithDestructive() {
                 phosphor="ArchiveIcon"
                 remixicon="RiArchiveLine"
               />
-              Archive
+              {t("examples.archive")}
             </DropdownMenuItem>
             <DropdownMenuItem variant="destructive">
               <IconPlaceholder
@@ -523,7 +534,7 @@ function DropdownMenuWithDestructive() {
                 phosphor="TrashIcon"
                 remixicon="RiDeleteBinLine"
               />
-              Delete
+              {t("examples.delete")}
             </DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>
@@ -533,6 +544,7 @@ function DropdownMenuWithDestructive() {
 }
 
 function DropdownMenuWithAvatar() {
+  const { t } = useTranslations()
   const menuContent = (
     <>
       <DropdownMenuGroup>
@@ -544,7 +556,7 @@ function DropdownMenuWithAvatar() {
             phosphor="CheckCircleIcon"
             remixicon="RiCheckboxCircleLine"
           />
-          Account
+          {t("examples.account")}
         </DropdownMenuItem>
         <DropdownMenuItem>
           <IconPlaceholder
@@ -554,7 +566,7 @@ function DropdownMenuWithAvatar() {
             phosphor="CreditCardIcon"
             remixicon="RiBankCardLine"
           />
-          Billing
+          {t("examples.billing")}
         </DropdownMenuItem>
         <DropdownMenuItem>
           <IconPlaceholder
@@ -564,7 +576,7 @@ function DropdownMenuWithAvatar() {
             phosphor="BellIcon"
             remixicon="RiNotificationLine"
           />
-          Notifications
+          {t("examples.notifications")}
         </DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
@@ -577,7 +589,7 @@ function DropdownMenuWithAvatar() {
             phosphor="SignOutIcon"
             remixicon="RiLogoutBoxLine"
           />
-          Sign Out
+          {t("visitor.signOut")}
         </DropdownMenuItem>
       </DropdownMenuGroup>
     </>
@@ -635,11 +647,12 @@ function DropdownMenuWithAvatar() {
 }
 
 function DropdownMenuInDialog() {
+  const { t } = useTranslations()
   return (
     <Example title="In Dialog">
       <Dialog>
         <DialogTrigger asChild>
-          <Button variant="outline">Open Dialog</Button>
+          <Button variant="outline">{t("examples.openDialog")}</Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
@@ -651,7 +664,7 @@ function DropdownMenuInDialog() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" className="w-fit">
-                Open Menu
+                {t("examples.openMenuCapital")}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
@@ -664,7 +677,7 @@ function DropdownMenuInDialog() {
                     phosphor="CopyIcon"
                     remixicon="RiFileCopyLine"
                   />
-                  Copy
+                  {t("common.copy")}
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <IconPlaceholder
@@ -674,7 +687,7 @@ function DropdownMenuInDialog() {
                     phosphor="ScissorsIcon"
                     remixicon="RiScissorsLine"
                   />
-                  Cut
+                  {t("examples.shared.cut")}
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <IconPlaceholder
@@ -684,22 +697,22 @@ function DropdownMenuInDialog() {
                     phosphor="ClipboardIcon"
                     remixicon="RiClipboardLine"
                   />
-                  Paste
+                  {t("examples.shared.paste")}
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuSub>
-                <DropdownMenuSubTrigger>More Options</DropdownMenuSubTrigger>
+                <DropdownMenuSubTrigger>{t("examples.buttonGroup.moreOptions")}</DropdownMenuSubTrigger>
                 <DropdownMenuPortal>
                   <DropdownMenuSubContent>
                     <DropdownMenuGroup>
-                      <DropdownMenuItem>Save Page...</DropdownMenuItem>
-                      <DropdownMenuItem>Create Shortcut...</DropdownMenuItem>
-                      <DropdownMenuItem>Name Window...</DropdownMenuItem>
+                      <DropdownMenuItem>{t("examples.contextMenu.savePage")}</DropdownMenuItem>
+                      <DropdownMenuItem>{t("examples.contextMenu.createShortcut")}</DropdownMenuItem>
+                      <DropdownMenuItem>{t("examples.contextMenu.nameWindow")}</DropdownMenuItem>
                     </DropdownMenuGroup>
                     <DropdownMenuSeparator />
                     <DropdownMenuGroup>
-                      <DropdownMenuItem>Developer Tools</DropdownMenuItem>
+                      <DropdownMenuItem>{t("examples.contextMenu.developerTools")}</DropdownMenuItem>
                     </DropdownMenuGroup>
                   </DropdownMenuSubContent>
                 </DropdownMenuPortal>
@@ -714,7 +727,7 @@ function DropdownMenuInDialog() {
                     phosphor="TrashIcon"
                     remixicon="RiDeleteBinLine"
                   />
-                  Delete
+                  {t("examples.delete")}
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>
@@ -726,6 +739,7 @@ function DropdownMenuInDialog() {
 }
 
 function DropdownMenuWithInset() {
+  const { t } = useTranslations()
   const [showBookmarks, setShowBookmarks] = React.useState(true)
   const [showUrls, setShowUrls] = React.useState(false)
   const [theme, setTheme] = React.useState("system")
@@ -735,12 +749,12 @@ function DropdownMenuWithInset() {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
-            Open
+            {t("create.open")}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-44">
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("examples.actions")}</DropdownMenuLabel>
             <DropdownMenuItem>
               <IconPlaceholder
                 lucide="CopyIcon"
@@ -749,7 +763,7 @@ function DropdownMenuWithInset() {
                 phosphor="CopyIcon"
                 remixicon="RiFileCopyLine"
               />
-              Copy
+              {t("common.copy")}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <IconPlaceholder
@@ -759,13 +773,13 @@ function DropdownMenuWithInset() {
                 phosphor="ScissorsIcon"
                 remixicon="RiScissorsLine"
               />
-              Cut
+              {t("examples.shared.cut")}
             </DropdownMenuItem>
-            <DropdownMenuItem inset>Paste</DropdownMenuItem>
+            <DropdownMenuItem inset>{t("examples.shared.paste")}</DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            <DropdownMenuLabel inset>Appearance</DropdownMenuLabel>
+            <DropdownMenuLabel inset>{t("create.appearance")}</DropdownMenuLabel>
             <DropdownMenuCheckboxItem
               inset
               checked={showBookmarks}
@@ -778,32 +792,32 @@ function DropdownMenuWithInset() {
               checked={showUrls}
               onCheckedChange={setShowUrls}
             >
-              Full URLs
+              {t("examples.menubar.fullUrLs")}
             </DropdownMenuCheckboxItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            <DropdownMenuLabel inset>Theme</DropdownMenuLabel>
+            <DropdownMenuLabel inset>{t("create.theme")}</DropdownMenuLabel>
             <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
               <DropdownMenuRadioItem inset value="light">
-                Light
+                {t("examples.light")}
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem inset value="dark">
-                Dark
+                {t("examples.dark")}
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem inset value="system">
-                System
+                {t("examples.system")}
               </DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger inset>More Options</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger inset>{t("examples.buttonGroup.moreOptions")}</DropdownMenuSubTrigger>
             <DropdownMenuPortal>
               <DropdownMenuSubContent>
                 <DropdownMenuGroup>
-                  <DropdownMenuItem>Save Page...</DropdownMenuItem>
-                  <DropdownMenuItem>Create Shortcut...</DropdownMenuItem>
+                  <DropdownMenuItem>{t("examples.contextMenu.savePage")}</DropdownMenuItem>
+                  <DropdownMenuItem>{t("examples.contextMenu.createShortcut")}</DropdownMenuItem>
                 </DropdownMenuGroup>
               </DropdownMenuSubContent>
             </DropdownMenuPortal>
@@ -815,6 +829,7 @@ function DropdownMenuWithInset() {
 }
 
 function DropdownMenuComplex() {
+  const { t } = useTranslations()
   const [showSidebar, setShowSidebar] = React.useState(true)
   const [showStatusBar, setShowStatusBar] = React.useState(false)
 
@@ -823,12 +838,12 @@ function DropdownMenuComplex() {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
-            Complex Menu
+            {t("examples.dropdownMenu.complexMenu")}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-56">
           <DropdownMenuGroup>
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("examples.myAccount")}</DropdownMenuLabel>
             <DropdownMenuItem>
               <IconPlaceholder
                 lucide="UserIcon"
@@ -837,7 +852,7 @@ function DropdownMenuComplex() {
                 phosphor="UserIcon"
                 remixicon="RiUserLine"
               />
-              Profile
+              {t("examples.profile")}
               <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem>
@@ -848,7 +863,7 @@ function DropdownMenuComplex() {
                 phosphor="CreditCardIcon"
                 remixicon="RiBankCardLine"
               />
-              Billing
+              {t("examples.billing")}
               <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem>
@@ -859,13 +874,13 @@ function DropdownMenuComplex() {
                 phosphor="GearIcon"
                 remixicon="RiSettingsLine"
               />
-              Settings
+              {t("examples.settings")}
               <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            <DropdownMenuLabel>View</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("examples.view")}</DropdownMenuLabel>
             <DropdownMenuCheckboxItem
               checked={showSidebar}
               onCheckedChange={setShowSidebar}
@@ -877,7 +892,7 @@ function DropdownMenuComplex() {
                 phosphor="SidebarIcon"
                 remixicon="RiSideBarLine"
               />
-              Sidebar
+              {t("blocks.sidebar")}
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
               checked={showStatusBar}
@@ -890,7 +905,7 @@ function DropdownMenuComplex() {
                 phosphor="LayoutIcon"
                 remixicon="RiLayoutLine"
               />
-              Status Bar
+              {t("examples.dropdownMenu.statusBar")}
             </DropdownMenuCheckboxItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
@@ -917,7 +932,7 @@ function DropdownMenuComplex() {
                         phosphor="EnvelopeIcon"
                         remixicon="RiMailLine"
                       />
-                      Email
+                      {t("examples.email")}
                     </DropdownMenuItem>
                     <DropdownMenuItem>
                       <IconPlaceholder
@@ -927,7 +942,7 @@ function DropdownMenuComplex() {
                         phosphor="ChatCircleIcon"
                         remixicon="RiChat1Line"
                       />
-                      Message
+                      {t("examples.message")}
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
@@ -940,7 +955,7 @@ function DropdownMenuComplex() {
                         phosphor="PlusCircleIcon"
                         remixicon="RiAddCircleLine"
                       />
-                      More...
+                      {t("examples.dropdownMenu.more")}
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
                 </DropdownMenuSubContent>
@@ -957,7 +972,7 @@ function DropdownMenuComplex() {
                 phosphor="QuestionIcon"
                 remixicon="RiQuestionLine"
               />
-              Support
+              {t("homeCards.support")}
             </DropdownMenuItem>
             <DropdownMenuItem variant="destructive">
               <IconPlaceholder
@@ -967,7 +982,7 @@ function DropdownMenuComplex() {
                 phosphor="SignOutIcon"
                 remixicon="RiLogoutBoxLine"
               />
-              Sign Out
+              {t("visitor.signOut")}
               <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
             </DropdownMenuItem>
           </DropdownMenuGroup>
