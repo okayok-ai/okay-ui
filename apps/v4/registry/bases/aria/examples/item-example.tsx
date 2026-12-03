@@ -1246,7 +1246,7 @@ function DefaultLinkItems() {
 function OutlineLinkItems() {
   const { t } = useTranslations()
   return (
-    <Example title="Outline - links">
+    <Example title={t("examples.heading.tail1")}>
       <ItemGroup>
         <Item href="#" variant="outline">
           <ItemContent>

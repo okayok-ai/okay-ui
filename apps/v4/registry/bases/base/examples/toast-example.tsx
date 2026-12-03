@@ -58,7 +58,7 @@ function ToastWithAction() {
   }
 
   return (
-    <Example title="With Action" className="items-center justify-center">
+    <Example title={t("examples.heading.tail8")} className="items-center justify-center">
       <Button variant="outline" className="w-fit" onClick={showToast}>
         {t("visitor.showToast")}
       </Button>

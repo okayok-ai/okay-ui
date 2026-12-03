@@ -1725,7 +1725,7 @@ function ItemHeaderAndFooterExamples() {
 function ItemWithDrawer() {
   const { t } = useTranslations()
   return (
-    <Example title="Item with Drawer">
+    <Example title={t("examples.heading.tail5")}>
       <Drawer>
         <Item asChild variant="outline">
           <DrawerTrigger>

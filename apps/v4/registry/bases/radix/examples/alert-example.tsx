@@ -263,7 +263,7 @@ function AlertExample4() {
 function AlertExample5() {
   const { t } = useTranslations()
   return (
-    <Example title="Inside Card" className="style-sera:bg-transparent">
+    <Example title={t("examples.heading.tail7")} className="style-sera:bg-transparent">
       <Card className="mx-auto w-full max-w-lg">
         <CardHeader>
           <CardTitle>{t("examples.empty.createProject2")}</CardTitle>

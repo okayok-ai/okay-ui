@@ -70,7 +70,7 @@ export default function NavigationMenuExample() {
 function NavigationMenuWithViewport() {
   const { t } = useTranslations()
   return (
-    <Example title="With Viewport">
+    <Example title={t("examples.heading.tail3")}>
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
@@ -122,7 +122,7 @@ function NavigationMenuWithViewport() {
 function NavigationMenuWithoutViewport() {
   const { t } = useTranslations()
   return (
-    <Example title="Without Viewport">
+    <Example title={t("examples.heading.tail4")}>
       <NavigationMenu viewport={false}>
         <NavigationMenuList>
           <NavigationMenuItem>

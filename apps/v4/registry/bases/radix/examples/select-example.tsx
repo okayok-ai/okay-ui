@@ -335,7 +335,7 @@ function SelectWithButton() {
 function SelectItemAligned() {
   const { t } = useTranslations()
   return (
-    <Example title="Popper">
+    <Example title={t("examples.heading.tail6")}>
       <Select>
         <SelectTrigger>
           <SelectValue placeholder={t("examples.select.aFruit")} />

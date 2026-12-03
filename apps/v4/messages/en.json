@@ -3575,5 +3575,13 @@
   "examples.heading.h199": "Like: thumbs up",
   "examples.heading.h200": "Like: thumbs down",
   "examples.heading.h201": "Week Numbers",
-  "examples.heading.h202": "With Radio"
+  "examples.heading.h202": "With Radio",
+  "examples.heading.tail1": "Outline - links",
+  "examples.heading.tail2": "With Autocomplete",
+  "examples.heading.tail3": "With Viewport",
+  "examples.heading.tail4": "Without Viewport",
+  "examples.heading.tail5": "Item with Drawer",
+  "examples.heading.tail6": "Popper",
+  "examples.heading.tail7": "Inside Card",
+  "examples.heading.tail8": "With Action"
 }

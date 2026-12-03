@@ -3575,5 +3575,13 @@
   "examples.heading.h199": "赞：赞成",
   "examples.heading.h200": "赞：反对",
   "examples.heading.h201": "周数",
-  "examples.heading.h202": "带单选"
+  "examples.heading.h202": "带单选",
+  "examples.heading.tail1": "描边 - 链接",
+  "examples.heading.tail2": "带自动完成",
+  "examples.heading.tail3": "带视口",
+  "examples.heading.tail4": "不带视口",
+  "examples.heading.tail5": "带抽屉的条目",
+  "examples.heading.tail6": "弹出定位",
+  "examples.heading.tail7": "在卡片内",
+  "examples.heading.tail8": "带操作"
 }

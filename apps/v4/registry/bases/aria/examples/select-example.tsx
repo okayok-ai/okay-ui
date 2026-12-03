@@ -785,7 +785,7 @@ function SelectAutocomplete() {
   const { contains } = useFilter({ sensitivity: "base" })
 
   return (
-    <Example title="With Autocomplete">
+    <Example title={t("examples.heading.tail2")}>
       <Select placeholder={t("examples.select.country")}>
         <SelectTrigger className="w-full max-w-48">
           <SelectValue />
