@@ -101,6 +101,12 @@ function invoiceStatus(status: string, t: (key: string) => string) {
   return status
 }
 
+function paymentMethodLabel(method: string, t: (key: string) => string) {
+  if (method === "Credit Card") return t("examples.phrase.p003")
+  if (method === "Bank Transfer") return t("ui.receivingMethod.bankTransfer")
+  return method
+}
+
 function TableBasic() {
   const { t } = useTranslations()
   return (
@@ -121,9 +127,7 @@ function TableBasic() {
                 <TableCell className="font-medium">{invoice.invoice}</TableCell>
                 <TableCell>{invoiceStatus(invoice.paymentStatus, t)}</TableCell>
                 <TableCell>
-                {invoice.paymentMethod === "Credit Card"
-                  ? t("examples.phrase.p003")
-                  : invoice.paymentMethod}
+                {paymentMethodLabel(invoice.paymentMethod, t)}
               </TableCell>
                 <TableCell className="text-right">
                   {invoice.totalAmount}
@@ -158,9 +162,7 @@ function TableWithFooter() {
                 <TableCell className="font-medium">{invoice.invoice}</TableCell>
                 <TableCell>{invoiceStatus(invoice.paymentStatus, t)}</TableCell>
                 <TableCell>
-                {invoice.paymentMethod === "Credit Card"
-                  ? t("examples.phrase.p003")
-                  : invoice.paymentMethod}
+                {paymentMethodLabel(invoice.paymentMethod, t)}
               </TableCell>
                 <TableCell className="text-right">
                   {invoice.totalAmount}
