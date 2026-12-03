@@ -313,7 +313,7 @@ function DropdownMenuWithRadio() {
   const [position, setPosition] = React.useState("bottom")
 
   return (
-    <Example title="With {t("examples.phrase.p002")}">
+    <Example title={t("examples.section.withRadioGroup")}>
       <DropdownMenu>
         <DropdownMenuTrigger
           render={<Button variant="outline" className="w-fit" />}

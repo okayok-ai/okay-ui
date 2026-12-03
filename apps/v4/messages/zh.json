@@ -4053,5 +4053,7 @@
   "examples.messageScroller.statusReady": "就绪",
   "examples.messageScroller.statusSubmitted": "已提交",
   "examples.messageScroller.statusStreaming": "输出中",
-  "examples.messageScroller.statusError": "出错"
+  "examples.messageScroller.statusError": "出错",
+  "examples.section.withRadioGroup": "带单选组",
+  "examples.field.iAmA": "我是…"
 }

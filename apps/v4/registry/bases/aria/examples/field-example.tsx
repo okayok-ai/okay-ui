@@ -167,7 +167,7 @@ function TextareaFields() {
           </FieldDescription>
           <Textarea
             id="textarea-bio"
-            placeholder="I am a..."
+            placeholder={t("examples.field.iAmA")}
             className="min-h-[120px]"
           />
         </Field>

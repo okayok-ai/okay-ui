@@ -4053,5 +4053,7 @@
   "examples.messageScroller.statusReady": "ready",
   "examples.messageScroller.statusSubmitted": "submitted",
   "examples.messageScroller.statusStreaming": "streaming",
-  "examples.messageScroller.statusError": "error"
+  "examples.messageScroller.statusError": "error",
+  "examples.section.withRadioGroup": "With Radio Group",
+  "examples.field.iAmA": "I am a..."
 }
