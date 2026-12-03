@@ -1,0 +1,116 @@
+---
+title: Sheet
+description: 扩展 Dialog，用来显示补充屏幕主内容的内容。
+base: radix
+component: true
+links:
+  doc: https://www.radix-ui.com/docs/primitives/components/dialog
+  api: https://www.radix-ui.com/docs/primitives/components/dialog#api-reference
+---
+
+<ComponentPreview styleName="radix-nova" name="sheet-demo" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add sheet
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install radix-ui
+```
+
+<Step>把下面的代码复制到项目中。</Step>
+
+<ComponentSource
+  name="sheet"
+  title="components/ui/sheet.tsx"
+  styleName="radix-nova"
+/>
+
+<Step>按项目配置更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+```
+
+```tsx showLineNumbers
+<Sheet>
+  <SheetTrigger>Open</SheetTrigger>
+  <SheetContent>
+    <SheetHeader>
+      <SheetTitle>Are you absolutely sure?</SheetTitle>
+      <SheetDescription>This action cannot be undone.</SheetDescription>
+    </SheetHeader>
+  </SheetContent>
+</Sheet>
+```
+
+## 组合
+
+用下面的结构组合 `Sheet`：
+
+```text
+Sheet
+├── SheetTrigger
+└── SheetContent
+    ├── SheetHeader
+    │   ├── SheetTitle
+    │   └── SheetDescription
+    └── SheetFooter
+```
+
+## 位置
+
+用 `SheetContent` 的 `side` 设置 sheet 出现在屏幕的哪一条边。取值为 `top`、`right`、`bottom` 或 `left`。
+
+<ComponentPreview styleName="radix-nova" name="sheet-side" />
+
+## 无关闭按钮
+
+在 `SheetContent` 上设置 `showCloseButton={false}` 以隐藏关闭按钮。
+
+<ComponentPreview styleName="radix-nova" name="sheet-no-close-button" />
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="radix-nova" name="sheet-rtl" direction="rtl" />
+
+## API 参考
+
+见 [Radix UI Dialog](https://www.radix-ui.com/docs/primitives/components/dialog#api-reference) 文档。

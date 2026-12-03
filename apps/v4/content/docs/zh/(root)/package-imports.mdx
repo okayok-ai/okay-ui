@@ -1,0 +1,223 @@
+---
+title: 包导入
+description: 用 package.json 的 imports 配置 shadcn/ui。
+---
+
+`shadcn` CLI 支持用 [package imports](https://nodejs.org/api/packages.html#imports) 安装组件、改写导入，并解析第三方 Registry。
+
+Package imports 让你使用 `package.json` 里的私有 `#...` 导入别名，而不必用 `tsconfig.json` 的 `compilerOptions.paths`。
+
+## 示例
+
+在 `package.json` 里配置 `imports`：
+
+```json title="package.json" showLineNumbers
+{
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  }
+}
+```
+
+然后用 `#...` 说明符导入生成的组件：
+
+```tsx
+import { Button } from "#components/ui/button"
+import { cn } from "#lib/utils"
+```
+
+<Callout className="mt-6">
+  包导入说明符必须以 `#` 开头。请使用 TypeScript 5 或更高版本，并设置
+  `moduleResolution: "bundler"` 和 `resolvePackageJsonImports: true`。
+</Callout>
+
+## 应用
+
+适用于把组件装进同一工作区的 Next.js、Vite 和 TanStack Start 应用。
+
+<Steps>
+
+### 配置 `package.json`
+
+为 shadcn/ui 的安装目标添加 imports。
+
+```json title="package.json" showLineNumbers
+{
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  }
+}
+```
+
+如果应用没有 `src` 目录，从目标路径里去掉 `src/`。例如：
+
+```json title="package.json" showLineNumbers
+{
+  "imports": {
+    "#components/*": "./components/*.tsx",
+    "#lib/*": "./lib/*.ts",
+    "#hooks/*": "./hooks/*.ts"
+  }
+}
+```
+
+### 配置 TypeScript
+
+启用包导入解析。
+
+```json title="tsconfig.json" showLineNumbers
+{
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+    "resolvePackageJsonImports": true
+  }
+}
+```
+
+这些别名不需要 `compilerOptions.paths`。
+
+### 配置 `components.json`
+
+在 `components.json` 里使用同一套 `#...` 根路径。
+
+```json title="components.json" showLineNumbers
+{
+  "aliases": {
+    "components": "#components",
+    "ui": "#components/ui",
+    "lib": "#lib",
+    "hooks": "#hooks",
+    "utils": "#lib/utils"
+  }
+}
+```
+
+`ui` 别名使用 `#components/ui`。它仍然由 `package.json` 里的 `#components/*` 导入覆盖。
+
+`utils` 别名使用 `#lib/utils`。它由 `#lib/*` 覆盖，所以不需要单独的 `#utils` 导入。
+
+</Steps>
+
+## Monorepo
+
+在 monorepo 里，包内文件用 package imports，跨工作区共享的文件用 package exports。
+
+应用工作区：
+
+```json title="apps/web/package.json" showLineNumbers
+{
+  "name": "web",
+  "private": true,
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  },
+  "dependencies": {
+    "@workspace/ui": "workspace:*"
+  }
+}
+```
+
+```json title="apps/web/components.json" showLineNumbers
+{
+  "aliases": {
+    "components": "#components",
+    "ui": "@workspace/ui/components",
+    "lib": "#lib",
+    "hooks": "#hooks",
+    "utils": "@workspace/ui/lib/utils"
+  }
+}
+```
+
+共享 UI 包：
+
+```json title="packages/ui/package.json" showLineNumbers
+{
+  "name": "@workspace/ui",
+  "private": true,
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  },
+  "exports": {
+    "./globals.css": "./src/styles/globals.css",
+    "./components/*": "./src/components/*.tsx",
+    "./lib/*": "./src/lib/*.ts",
+    "./hooks/*": "./src/hooks/*.ts"
+  }
+}
+```
+
+```json title="packages/ui/components.json" showLineNumbers
+{
+  "aliases": {
+    "components": "#components",
+    "ui": "#components",
+    "lib": "#lib",
+    "hooks": "#hooks",
+    "utils": "#lib/utils"
+  }
+}
+```
+
+在 `apps/web` 里运行 `add` 时，应用本地文件使用 `#...` 导入，共享 UI 文件从 `@workspace/ui` 导入。
+
+```tsx
+import { Button } from "@workspace/ui/components/button"
+import { LoginForm } from "#components/login-form"
+```
+
+## 文件扩展名
+
+`package.json#imports` 里的目标模式决定生成的导入是否带文件扩展名。
+
+```json title="package.json" showLineNumbers
+{
+  "imports": {
+    "#components/*": "./src/components/*.tsx"
+  }
+}
+```
+
+这样生成的导入不带扩展名：
+
+```tsx
+import { Button } from "#components/ui/button"
+```
+
+如果目标不带扩展名：
+
+```json title="package.json" showLineNumbers
+{
+  "imports": {
+    "#components/*": "./src/components/*"
+  }
+}
+```
+
+生成的导入会保留源文件扩展名：
+
+```tsx
+import { Button } from "#components/ui/button.tsx"
+```
+
+对大多数应用，目标模式里带上扩展名。
+
+## 排查
+
+如果 TypeScript 无法解析 `#...` 导入，请检查：
+
+- 说明符以 `#` 开头
+- `imports` 写在最近的 `package.json` 里
+- `moduleResolution` 设为 `bundler`
+- 已启用 `resolvePackageJsonImports`
+- 组件添加之后，匹配的目标路径存在
+
+如果组件已经装上，但导入仍指向 `@/...`，请检查 `components.json` 是否使用了与包导入相同的 `#...` 别名。

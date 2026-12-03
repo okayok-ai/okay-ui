@@ -1,0 +1,127 @@
+---
+title: Radio Group
+description: 一组可勾选按钮，也就是单选按钮，同一时间最多只能选中一个。
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/RadioGroup
+  api: https://react-aria.adobe.com/RadioGroup#api
+---
+
+<ComponentPreview styleName="aria-nova" name="radio-group-demo" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add radio-group
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>把下面的代码复制到项目中。</Step>
+
+<ComponentSource
+  name="radio-group"
+  title="components/ui/radio-group.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>按你的项目设置更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+```
+
+```tsx showLineNumbers
+<RadioGroup defaultValue="option-one">
+  <div className="flex items-center gap-3">
+    <RadioGroupItem value="option-one" id="option-one" />
+    <Label htmlFor="option-one">Option One</Label>
+  </div>
+  <div className="flex items-center gap-3">
+    <RadioGroupItem value="option-two" id="option-two" />
+    <Label htmlFor="option-two">Option Two</Label>
+  </div>
+</RadioGroup>
+```
+
+## 结构
+
+用下面的结构搭建 `RadioGroup`：
+
+```text
+RadioGroup
+├── RadioGroupItem
+└── RadioGroupItem
+```
+
+## 说明
+
+用 `Field` 给单选项加上说明。
+
+<ComponentPreview styleName="aria-nova" name="radio-group-description" />
+
+## 选择卡片
+
+用 `FieldLabel` 包住整个 `Field`，做成可点击的卡片式选择。
+
+<ComponentPreview styleName="aria-nova" name="radio-group-choice-card" />
+
+## Fieldset
+
+用 `FieldSet` 和 `FieldLegend` 给单选项加上标签和说明。
+
+<ComponentPreview styleName="aria-nova" name="radio-group-fieldset" />
+
+## 禁用
+
+在 `RadioGroup` 上用 `isDisabled` 禁用全部选项。
+
+<ComponentPreview styleName="aria-nova" name="radio-group-disabled" />
+
+## 无效
+
+在 `RadioGroupItem` 上用 `isInvalid`，在 `Field` 上用 `data-invalid`，显示校验错误。
+
+<ComponentPreview styleName="aria-nova" name="radio-group-invalid" />
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="radio-group-rtl"
+  direction="rtl"
+/>
+
+## API 参考
+
+见 [React Aria Radio Group](https://react-aria.adobe.com/RadioGroup#api) 文档。

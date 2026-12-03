@@ -1,0 +1,101 @@
+---
+title: Badge
+description: 显示徽章，或一个看起来像徽章的组件。
+base: radix
+component: true
+---
+
+<ComponentPreview styleName="radix-nova" name="badge-demo" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add badge
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  styleName="radix-nova"
+  name="badge"
+  title="components/ui/badge.tsx"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { Badge } from "@/components/ui/badge"
+```
+
+```tsx
+<Badge variant="default | outline | secondary | destructive">Badge</Badge>
+```
+
+## 变体
+
+用 `variant` 切换徽章变体。
+
+<ComponentPreview styleName="radix-nova" name="badge-variants" />
+
+## 带图标
+
+可以在徽章里放图标。用 `data-icon="inline-start"` 把图标放在左侧，用 `data-icon="inline-end"` 放在右侧。
+
+<ComponentPreview styleName="radix-nova" name="badge-icon" />
+
+## 带 Spinner
+
+可以在徽章里放 spinner。记得给 spinner 加上 `data-icon="inline-start"` 或 `data-icon="inline-end"`。
+
+<ComponentPreview styleName="radix-nova" name="badge-spinner" />
+
+## 链接
+
+用 `asChild` 把链接渲染成徽章。
+
+<ComponentPreview styleName="radix-nova" name="badge-link" />
+
+## 自定义颜色
+
+给 `Badge` 加上自定义 class，例如 `bg-green-50 dark:bg-green-800`，可以改徽章颜色。
+
+<ComponentPreview styleName="radix-nova" name="badge-colors" />
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="radix-nova" name="badge-rtl" direction="rtl" />
+
+## API 参考
+
+### Badge
+
+`Badge` 显示徽章，或一个看起来像徽章的组件。
+
+| 属性        | 类型                                                                          | 默认值      |
+| ----------- | ----------------------------------------------------------------------------- | ----------- |
+| `variant`   | `"default" \| "secondary" \| "destructive" \| "outline" \| "ghost" \| "link"` | `"default"` |
+| `className` | `string`                                                                      | -           |

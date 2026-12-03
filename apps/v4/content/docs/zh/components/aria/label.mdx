@@ -1,0 +1,90 @@
+---
+title: Label
+description: 渲染与控件关联的无障碍标签。
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/TextField
+  api: https://react-aria.adobe.com/TextField#api
+---
+
+<ComponentPreview styleName="aria-nova" name="label-demo" />
+
+<Callout>
+  表单字段请用 [Field](/docs/components/aria/field)。它自带标签、说明和错误处理。
+</Callout>
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add label
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>把下面的代码复制到项目中。</Step>
+
+<ComponentSource
+  name="label"
+  title="components/ui/label.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>按你的项目设置更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { Label } from "@/components/ui/label"
+```
+
+```tsx
+<Label htmlFor="email">Your email address</Label>
+```
+
+## Field 中的 Label
+
+表单字段请用 [Field](/docs/components/aria/field)。它自带 `FieldLabel`、`FieldDescription` 和 `FieldError`。
+
+```tsx
+<Field>
+  <FieldLabel htmlFor="email">Your email address</FieldLabel>
+  <Input id="email" />
+</Field>
+```
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="field-demo"
+  previewClassName="h-[44rem]"
+/>
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="aria-nova" name="label-rtl" direction="rtl" />

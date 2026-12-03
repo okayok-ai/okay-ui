@@ -1,0 +1,97 @@
+---
+title: Next.js
+description: 创建一个带 RTL 支持的 Next.js 项目。
+---
+
+<Callout className="mb-6 border-emerald-600 bg-emerald-100 dark:border-emerald-400 dark:bg-emerald-900">
+
+**要开始一个新项目？** 用 [shadcn/create](/create?template=next&base=base&rtl=true) 生成配置好的 Next.js 应用，包含自定义主题、Base UI 或 Radix，以及图标库。
+
+</Callout>
+
+<Steps>
+
+### 创建项目
+
+用 `--rtl` 参数和 `next` 模板创建项目。
+
+**如果已经用 [shadcn/create](/create?template=next&base=base&rtl=true) 创建过项目，可以跳过这一步。**
+
+```bash
+npx shadcn@latest create --template next --rtl
+```
+
+这会生成带 `rtl: true` 的 `components.json`。
+
+```json title="components.json" showLineNumbers {4}
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rtl": true
+}
+```
+
+### 添加 DirectionProvider
+
+用带 `direction="rtl"` 的 `DirectionProvider` 包住应用。
+
+然后给 `html` 标签加上 `dir="rtl"` 和 `lang="ar"`。把 `lang="ar"` 改成你的目标语言。
+
+```tsx title="app/layout.tsx" showLineNumbers {1,9-13}
+import { DirectionProvider } from "@/components/ui/direction"
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="ar" dir="rtl">
+      <body>
+        <DirectionProvider direction="rtl">{children}</DirectionProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+### 添加字体
+
+为了获得更好的 RTL 体验，建议使用对目标语言支持完善的字体。[Noto](https://fonts.google.com/noto) 很适合，也能和 Inter、Geist 搭配。
+
+```tsx title="app/layout.tsx" showLineNumbers {1,5-8,16}
+import { Noto_Sans_Arabic } from "next/font/google"
+
+import { DirectionProvider } from "@/components/ui/direction"
+
+const fontSans = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-sans",
+})
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="ar" dir="rtl" className={fontSans.variable}>
+      <body>
+        <DirectionProvider direction="rtl">{children}</DirectionProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+其他语言，例如希伯来语，可以使用 `Noto_Sans_Hebrew` 字体。
+
+### 添加组件
+
+现在可以把组件加到项目里。CLI 会帮你处理 RTL。
+
+```bash
+npx shadcn@latest add item
+```
+
+</Steps>

@@ -1,0 +1,110 @@
+---
+title: Spinner
+description: 用来表示加载状态的指示器。
+base: base
+component: true
+---
+
+<ComponentPreview styleName="base-nova" name="spinner-demo" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add spinner
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="spinner"
+  title="components/ui/spinner.tsx"
+  styleName="base-nova"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { Spinner } from "@/components/ui/spinner"
+```
+
+```tsx
+<Spinner />
+```
+
+## 自定义
+
+可以编辑 `Spinner`，把默认图标换成其他图标。
+
+<ComponentPreview styleName="base-nova" name="spinner-custom" />
+
+```tsx showLineNumbers title="components/ui/spinner.tsx"
+import { cn } from "cn"
+import { LoaderIcon } from "lucide-react"
+
+function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
+  return (
+    <LoaderIcon
+      role="status"
+      aria-label="Loading"
+      className={cn("size-4 animate-spin", className)}
+      {...props}
+    />
+  )
+}
+
+export { Spinner }
+```
+
+## 尺寸
+
+用 `size-*` 工具类改变 Spinner 的尺寸。
+
+<ComponentPreview styleName="base-nova" name="spinner-size" />
+
+## Button
+
+把 Spinner 加到按钮上表示加载。标签前放 `<Spinner />` 并设置 `data-icon="inline-start"` 表示起始位置，标签后放并设置 `data-icon="inline-end"` 表示结束位置。
+
+<ComponentPreview styleName="base-nova" name="spinner-button" />
+
+## Badge
+
+把 Spinner 加到徽章上表示加载。标签前放 `<Spinner />` 并设置 `data-icon="inline-start"` 表示起始位置，标签后放并设置 `data-icon="inline-end"` 表示结束位置。
+
+<ComponentPreview styleName="base-nova" name="spinner-badge" />
+
+## Input Group
+
+<ComponentPreview styleName="base-nova" name="spinner-input-group" />
+
+## Empty
+
+<ComponentPreview styleName="base-nova" name="spinner-empty" />
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="base-nova" name="spinner-rtl" direction="rtl" />

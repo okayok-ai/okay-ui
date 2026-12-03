@@ -1,0 +1,252 @@
+---
+title: TanStack Start
+description: 为 TanStack Start 安装并配置 shadcn/ui。
+---
+
+按你的起点选择安装方式。
+
+<div className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-6">
+  <LinkedCard
+    href="#scaffold-with-create"
+    className="items-start gap-1 p-6 text-sm md:p-6"
+  >
+    <div className="font-medium">使用 shadcn/create</div>
+    <div className="leading-relaxed text-muted-foreground">
+      搭建预设，并生成 TanStack 项目命令。
+    </div>
+  </LinkedCard>
+  <LinkedCard
+    href="#scaffold-with-cli"
+    className="items-start gap-1 p-6 text-sm md:p-6"
+  >
+    <div className="font-medium">使用 CLI</div>
+    <div className="leading-relaxed text-muted-foreground">
+      在终端里脚手架出一个新的 TanStack 项目。
+    </div>
+  </LinkedCard>
+  <LinkedCard
+    href="#existing-start-project"
+    className="items-start gap-1 p-6 text-sm md:p-6"
+  >
+    <div className="font-medium">现有项目</div>
+    <div className="leading-relaxed text-muted-foreground">
+      在已有的 TanStack 项目里手动配置 shadcn/ui。
+    </div>
+  </LinkedCard>
+</div>
+
+<div id="scaffold-with-create" className="scroll-mt-24" />
+## 使用 shadcn/create
+
+<Steps>
+
+### 搭建预设
+
+打开 [shadcn/create](/create?template=start)，可视化搭建预设。选择风格、颜色、字体、图标等。
+
+<Button asChild size="sm">
+  <Link
+    href="/create?template=start"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="mt-6 no-underline!"
+  >
+    打开 shadcn/create
+  </Link>
+</Button>
+
+### 创建项目
+
+点击 `Create Project`，选择包管理器，并复制生成的命令。
+
+生成的命令大致如下：
+
+```bash
+npx shadcn@latest init --preset [CODE] --template start
+```
+
+实际命令会包含你选的选项，例如 `--base`、`--monorepo` 或 `--rtl`。
+
+### 添加组件
+
+把 `Card` 组件加到项目里：
+
+```bash
+npx shadcn@latest add card
+```
+
+如果是 monorepo，在 `apps/web` 里运行，或从仓库根目录指定 workspace：
+
+```bash
+npx shadcn@latest add card -c apps/web
+```
+
+上面的命令会把 `Card` 组件加到项目里。之后可以这样导入：
+
+```tsx showLineNumbers title="src/routes/index.tsx"
+import { createFileRoute } from "@tanstack/react-router"
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+
+export const Route = createFileRoute("/")({
+  component: App,
+})
+
+function App() {
+  return (
+    <Card className="max-w-sm">
+      <CardHeader>
+        <CardTitle>Project Overview</CardTitle>
+        <CardDescription>
+          Track progress and recent activity for your TanStack Start app.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        Your design system is ready. Start building your next component.
+      </CardContent>
+    </Card>
+  )
+}
+```
+
+如果是 monorepo，请改 `apps/web/src/routes/index.tsx`，并从 `@workspace/ui/components/card` 导入。
+
+</Steps>
+
+<div id="scaffold-with-cli" className="scroll-mt-24" />
+## 使用 CLI
+
+<Steps>
+
+### 创建项目
+
+运行 `init` 命令，脚手架出一个新的 TanStack Start 项目。按提示配置 base、preset、monorepo 等。
+
+```bash
+npx shadcn@latest init -t start
+```
+
+**monorepo 项目请加上 `--monorepo`：**
+
+```bash
+npx shadcn@latest init -t start --monorepo
+```
+
+### 添加组件
+
+把 `Card` 组件加到项目里：
+
+```bash
+npx shadcn@latest add card
+```
+
+如果是 monorepo，在 `apps/web` 里运行，或从仓库根目录指定 workspace：
+
+```bash
+npx shadcn@latest add card -c apps/web
+```
+
+上面的命令会把 `Card` 组件加到项目里。之后可以这样导入：
+
+```tsx showLineNumbers title="src/routes/index.tsx"
+import { createFileRoute } from "@tanstack/react-router"
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+
+export const Route = createFileRoute("/")({
+  component: App,
+})
+
+function App() {
+  return (
+    <Card className="max-w-sm">
+      <CardHeader>
+        <CardTitle>Project Overview</CardTitle>
+        <CardDescription>
+          Track progress and recent activity for your TanStack Start app.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        Your design system is ready. Start building your next component.
+      </CardContent>
+    </Card>
+  )
+}
+```
+
+如果是 monorepo，请改 `apps/web/src/routes/index.tsx`，并从 `@workspace/ui/components/card` 导入。
+
+</Steps>
+
+<div id="existing-start-project" className="scroll-mt-24" />
+## 现有项目
+
+<Steps>
+
+### 创建项目
+
+需要新建 TanStack Start 项目时，先创建一个。否则跳过这一步。
+
+```bash
+npx @tanstack/cli@latest create
+```
+
+选择 TanStack Start、React 框架和推荐的默认项，即可配好 Tailwind CSS 和 `@/*` 导入别名。
+
+<Callout className="mt-6">
+
+提示时不要添加 `shadcn` 附加项。本指南稍后会用 `shadcn` CLI 配置 shadcn/ui。
+
+</Callout>
+
+TanStack CLI 已配好 Tailwind CSS 和默认的 `@/*` 导入别名。如果要把 shadcn/ui 加到较旧或自定义的 TanStack Start 应用，请先确认这两项都已配置。
+
+### 运行 CLI
+
+运行 `shadcn` init 命令，在项目里配置 shadcn/ui。
+
+```bash
+npx shadcn@latest init
+```
+
+### 添加组件
+
+现在可以开始添加组件。
+
+```bash
+npx shadcn@latest add button
+```
+
+上面的命令会把 `Button` 组件加到项目里。之后可以这样导入：
+
+```tsx showLineNumbers title="src/routes/index.tsx"
+import { createFileRoute } from "@tanstack/react-router"
+
+import { Button } from "@/components/ui/button"
+
+export const Route = createFileRoute("/")({
+  component: App,
+})
+
+function App() {
+  return (
+    <div className="flex min-h-svh items-center justify-center p-6">
+      <Button>Click me</Button>
+    </div>
+  )
+}
+```
+
+</Steps>

@@ -1,0 +1,153 @@
+---
+title: Command
+description: 用于搜索和快捷操作的命令菜单。
+base: radix
+component: true
+links:
+  doc: https://github.com/dip/cmdk
+---
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="command-demo"
+  align="start"
+  previewClassName="h-[24.5rem]"
+/>
+
+## 关于
+
+`<Command />` 使用 [`cmdk`](https://github.com/dip/cmdk) 组件，作者是 [Dip](https://www.dip.org/)。
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add command
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install cmdk
+```
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="command"
+  title="components/ui/command.tsx"
+  styleName="radix-nova"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import {
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+} from "@/components/ui/command"
+```
+
+```tsx showLineNumbers
+<Command className="max-w-sm rounded-lg border">
+  <CommandInput placeholder="Type a command or search..." />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Suggestions">
+      <CommandItem>Calendar</CommandItem>
+      <CommandItem>Search Emoji</CommandItem>
+      <CommandItem>Calculator</CommandItem>
+    </CommandGroup>
+    <CommandSeparator />
+    <CommandGroup heading="Settings">
+      <CommandItem>Profile</CommandItem>
+      <CommandItem>Billing</CommandItem>
+      <CommandItem>Settings</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+## 组合
+
+用下面的结构组合 `Command`：
+
+```text
+Command
+├── CommandInput
+└── CommandList
+    ├── CommandEmpty
+    ├── CommandGroup
+    │   ├── CommandItem
+    │   └── CommandItem
+    ├── CommandSeparator
+    └── CommandGroup
+        ├── CommandItem
+        └── CommandItem
+```
+
+## 基础
+
+对话框里的简单命令菜单。
+
+<ComponentPreview styleName="radix-nova" name="command-basic" />
+
+## 快捷键
+
+<ComponentPreview styleName="radix-nova" name="command-shortcuts" />
+
+## 分组
+
+带分组、图标和分隔符的命令菜单。
+
+<ComponentPreview styleName="radix-nova" name="command-groups" />
+
+## 可滚动
+
+包含多项、可滚动的命令菜单。
+
+<ComponentPreview styleName="radix-nova" name="command-scrollable" />
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="command-rtl"
+  direction="rtl"
+  align="start"
+  previewClassName="h-[24.5rem]"
+/>
+
+## API 参考
+
+更多信息请参阅 [cmdk](https://github.com/dip/cmdk) 文档。

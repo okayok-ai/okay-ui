@@ -1,0 +1,242 @@
+---
+title: Typeset
+description: 一套用于 HTML 和渲染后 Markdown 的样式系统，从博客文章到流式聊天都适用。一份归你所有的 CSS 文件。
+---
+
+渲染 Markdown 后，得到的是没有样式的普通 HTML：标题、段落、列表和表格。于是你要逐个给元素写样式：字号、行高、间距。
+
+博客写一遍，文档再写一遍，聊天应用又写一遍。每次都在解决同一件事：尺寸和间距。
+
+为此我们做了 **shadcn/typeset**。它是一份 CSS 文件，给 `typeset` 容器里的所有内容加上样式。文件在你的项目里，需要时可以直接改。
+
+typeset 就是一个很小的预设 class。应用里可以有多套 typeset，对应不同场景。
+
+```css
+.typeset-docs {
+  --typeset-font-body: var(--font-geist);
+  --typeset-font-heading: var(--font-geist);
+  --typeset-font-mono: var(--font-geist-mono);
+  --typeset-size: 15px;
+  --typeset-leading: 1.75;
+  --typeset-flow: 1.25em;
+}
+```
+
+<Button asChild className="mt-6" size="sm">
+  <Link href="/typeset">搭建你的 typeset</Link>
+</Button>
+
+---
+
+## 原则
+
+我们读了很多排版资料：比例、字距、字偶距、视觉字号、行长、行高，以及每个元素上下的留白。试过把它们全部暴露出来，结果太多了。没人愿意为了让 Markdown 看起来正常，去设十几个变量。
+
+于是我们把一切收成三个控制项：size、leading 和 flow。其余的，标题字号、列表缩进、标题下方的空隙、分隔线周围的间距，都从这三个值推导。三个控制项。我们称之为节奏。
+
+---
+
+## 特性
+
+- **它适配容器。** 放进聊天气泡，就跟着周围更小的文字走。放进文章，就随页面放大。小屏幕上会略微加大，方便阅读。
+- **它使用你的主题。** 颜色、字体和圆角都来自你的应用。深色模式沿用同一套 token。
+- **它很容易调。** 三个值控制基础字号、行高和块间距。在预设里改它们，整篇文档都会跟着变。
+- **它适合流式输出。** 新块到来时，Typeset 不会让已有块切换外边距、边框或样式。
+
+---
+
+## 搭建 Typeset
+
+在 [typeset 搭建器](/typeset) 里创建你的 typeset。选好字体和节奏，然后在文档、聊天、文章和其他真实内容上预览。
+
+面板会给出 `typeset.css`、对应框架的字体配置、带你所选值的预设 class，以及包在内容外的容器。
+
+把 `typeset.css` 放在主 CSS 文件旁边，并在 Tailwind 之后导入：
+
+```css
+@import "tailwindcss";
+@import "./typeset.css";
+```
+
+然后用 `typeset` 和你的预设 class 包住渲染后的 Markdown：
+
+```tsx
+<div className="typeset typeset-docs">
+  <YourMarkdownRenderer>{content}</YourMarkdownRenderer>
+</div>
+```
+
+`typeset` 负责打开样式。`typeset-docs` 是你在搭建器里创建的预设。
+
+---
+
+## 自定义 Typeset
+
+文件自带默认值，所以可以单独使用 `typeset`。大部分阅读节奏来自三个值：
+
+```css
+.typeset {
+  --typeset-font-body: inherit;
+  --typeset-font-heading: var(--font-heading);
+  --typeset-font-mono: var(--font-mono);
+
+  --typeset-size: 1em; /* body font-size */
+  --typeset-leading: 1.75; /* line-height */
+  --typeset-flow: 1.25em; /* space between blocks */
+}
+```
+
+- **`--typeset-size`** 设置基础字号。`1em` 跟随周围布局。小屏幕上，Typeset 会把它略微加大。
+- **`--typeset-leading`** 设置行距。
+- **`--typeset-flow`** 设置块与块之间的间距。标题和其他元素的间距都从它推导。
+
+字体变量告诉 Typeset 使用哪些字体族。不改的话，它会跟随你的应用。颜色和圆角也来自主题。
+
+Typeset 不设置最大宽度，那由你的布局负责。搭建器里的 Measure 控件会给容器加上 `max-width`，而不是藏在样式表里。
+
+同一应用里可以保留多套预设。下面是聊天用的更紧凑一套，和文档用的更宽松一套：
+
+```css
+.typeset-chat {
+  --typeset-flow: 1em;
+  --typeset-leading: 1.6;
+}
+
+.typeset-docs {
+  --typeset-size: 15px;
+  --typeset-flow: 1.5em;
+}
+```
+
+```tsx
+<div className="typeset typeset-chat">{message}</div>
+<article className="typeset typeset-docs">{page}</article>
+```
+
+一次性修改时，可以不用预设，直接在容器上设值：
+
+```tsx
+<article className="typeset [--typeset-flow:1.75em]">...</article>
+```
+
+---
+
+## 自定义主题
+
+预设可以改变内容的整体感觉，不只是间距。你可以给读者一个衬线阅读模式、一个紧凑的界面模式，或任何适合产品的样式。
+
+```css
+/* Reading: serif, larger type, roomy rhythm. */
+.typeset-reading {
+  --typeset-font-body: var(--font-lora);
+  --typeset-font-heading: var(--font-lora);
+  --typeset-size: 18px;
+  --typeset-leading: 1.9;
+  --typeset-flow: 2em;
+}
+
+/* Compact: sans, smaller type, tighter rhythm. */
+.typeset-compact {
+  --typeset-font-body: var(--font-geist);
+  --typeset-font-heading: var(--font-geist);
+  --typeset-size: 14px;
+  --typeset-leading: 1.6;
+  --typeset-flow: 1em;
+}
+```
+
+---
+
+## 无障碍与深色模式
+
+如果读者希望更大的字号和更多留白，可以做一套更宽松的 typeset，并作为一项设置提供出来：
+
+```css
+.typeset-large {
+  --typeset-size: 16px;
+  --typeset-leading: 2;
+  --typeset-flow: 2em;
+}
+```
+
+深色模式已经跟随主题色。如果深色表面上文字显得有点挤，可以在那里把行高放宽：
+
+```css
+.dark .typeset {
+  --typeset-leading: 1.9;
+}
+```
+
+---
+
+## 响应式表格
+
+表格仍是真正的表格，并换行以适应宽度。如果想让过宽的表格横向滚动，用 `typeset-scroll` 包起来：
+
+```tsx
+<div className="typeset-scroll">
+  <table>...</table>
+</div>
+```
+
+在渲染器的表格组件或一个小型 rehype 插件里做这件事。任何过宽的块都可以，不只是表格。
+
+---
+
+## 覆盖
+
+Typeset 位于 `components` 层，元素选择器使用 `:where()`。元素上的 Tailwind 工具类无需 `!important` 即可生效：
+
+```tsx
+<div className="typeset typeset-docs">
+  <p className="text-lg">...</p>
+</div>
+```
+
+普通 CSS 也可以用常规选择器覆盖 Typeset。
+
+---
+
+## 退出
+
+要让某个组件不受 Typeset 影响，加上 `not-typeset` 或 `data-not-typeset`：
+
+```tsx
+<div className="typeset">
+  <p>Styled prose.</p>
+  <Card className="not-typeset">Untouched component.</Card>
+</div>
+```
+
+两种方式都会覆盖该组件及其内部的全部内容。这个子树里的另一个 `typeset` 容器同样保持退出。
+
+---
+
+## 流式输出
+
+Typeset 的写法保证：新增一个块时，不会改变屏幕上已有块的样式。
+
+- 没有向前看的选择器。布局规则里不用 `:last-child`、`:has()` 和 `:empty`，因为内容增加时它们的匹配结果会变。
+- 间距只朝一个方向，只用 `margin-block-start`。新块带上自己的间距。
+- 表格分隔线写在正在添加的单元格上，新行不会改掉上一行的样式。
+
+仍在流式输出的文字可以正常增长和换行。Typeset 只是避免重设它之前那些块的样式。
+
+---
+
+## 已有方案
+
+`@tailwindcss/typography` 的 `prose` class 在它的目标上做得很好：给普通 HTML 加上好看的排版默认值，包括从 Markdown 或 CMS 渲染出的内容。
+
+Typeset 走了另一条路：随容器缩放、使用应用主题 token、为不同场景提供预设，以及流式输出时的稳定性。差异如下：
+
+|              | @tailwindcss/typography                      | Typeset                                          |
+| ------------ | -------------------------------------------- | ------------------------------------------------ |
+| 尺寸         | 固定 `rem` 比例，`prose-sm` 到 `prose-2xl`   | 相对容器，任意尺寸                               |
+| 深色模式     | `prose-invert`，第二套配色                   | 你的 token 翻转，无需额外添加                    |
+| 主题         | Prose 颜色变量；比例写死在里面               | 你的主题 token，外加字体和节奏控制               |
+| 覆盖         | `prose-a:`、`prose-headings:` 修饰 API       | 普通工具类和 CSS 即可生效                        |
+| 流式输出     | 没有追加时保持稳定的约定                     | 为稳定追加而设计                                 |
+| 分发         | npm 插件，生成的 CSS                         | 一份归你所有的 CSS 文件                          |
+
+Typeset 借用了这个插件里两个最好的想法：零优先级的 `:where()` 防护写法，以及逃生 class（`not-typeset`，思路同 `not-prose`）。

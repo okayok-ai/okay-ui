@@ -1,0 +1,647 @@
+---
+title: GitHub Registry
+description: 把 GitHub 仓库当作 Registry 使用。
+---
+
+现在可以把**任意 GitHub 仓库变成 Registry。**
+
+在仓库根目录添加 `registry.json`，写明要分享的文件，用户就可以用 `shadcn` CLI 安装它们。
+
+```bash
+npx shadcn@latest add <username>/<repo>/<item>
+```
+
+你不需要搭建 Registry 服务器，也不需要发布生成的 JSON 文件。**GitHub 仓库本身就是源 Registry。**
+
+## 分发任何内容
+
+Registry 条目**不限于组件或 React 代码。** 它们可以包含仓库中的任何文件：源文件、配置、文档、模板、工作流、规则或项目约定。
+
+<div className="not-prose my-6 overflow-hidden rounded-lg border text-sm">
+  <div className="hidden grid-cols-[220px_1fr] border-b bg-muted/50 px-4 py-3 font-medium md:grid">
+    <div>用途</div>
+    <div>示例文件</div>
+  </div>
+  {[
+    ["组件", "components/date-picker.tsx", "components/data-table.tsx"],
+    [
+      "辅助函数和工具",
+      "lib/format-date.ts",
+      "lib/cn.ts",
+      "hooks/use-copy.ts",
+    ],
+    [
+      "设计系统包",
+      "tokens/colors.json",
+      "styles/theme.css",
+      "components/*",
+    ],
+    [
+      "功能套件",
+      "app/(auth)/*",
+      "lib/auth.ts",
+      "components/login-form.tsx",
+    ],
+    ["Agent 工作流", "AGENTS.md", ".cursor/rules/*", ".claude/commands/*"],
+    [
+      "项目约定",
+      ".editorconfig",
+      "biome.json",
+      "docs/conventions.md",
+    ],
+    [
+      "Codemod 和迁移套件",
+      "codemods/*",
+      "scripts/migrate.ts",
+      "docs/migration.md",
+    ],
+    ["测试配置", "vitest.config.ts", "test/setup.ts", "docs/testing.md"],
+    [
+      "CI 和发布工作流",
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+    ],
+    [
+      "项目自动化",
+      "scripts/release.ts",
+      "scripts/checks.ts",
+      "docs/automation.md",
+    ],
+    [
+      "Issue 和 Pull Request 模板",
+      ".github/ISSUE_TEMPLATE/*",
+      ".github/pull_request_template.md",
+    ],
+    ["MCP 配置", ".mcp.json", ".cursor/mcp.json"],
+  ].map(([label, ...files]) => (
+    <div
+      className="grid gap-2 border-b px-4 py-3 last:border-b-0 md:grid-cols-[220px_1fr]"
+      key={label}
+    >
+      <div className="font-medium">{label}</div>
+      <div className="flex min-w-0 flex-wrap gap-1.5">
+        {files.map((file) => (
+          <code key={file}>{file}</code>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+## 何时使用 GitHub
+
+适合使用 GitHub Registry 的情况：
+
+- 你已经有放在 GitHub 仓库里的可复用代码。
+- 你希望用户直接从 `owner/repo/item` 安装。
+- 你希望从同一仓库分发配置文件、规则、文档、模板、工具函数或其他任何文件。
+- 你不需要自定义 Registry 服务器或请求认证。
+
+## 要求
+
+GitHub Registry 必须：
+
+- 是 `github.com` 上的仓库。
+- 在仓库根目录有 `registry.json`。
+- 使用有效的 `registry.json` 和 `registry-item.json` schema。
+- 引用仓库中实际存在的源文件。
+
+公开仓库无需任何配置即可使用。私有仓库可以使用 GitHub 凭据。见 [私有仓库](#private-repositories)。
+
+GitHub 地址不支持 GitHub Enterprise 主机。自定义 Registry 服务器若需要请求认证，请使用 [命名空间](/docs/registry/namespace)，并配置 [认证](/docs/registry/authentication)。
+
+## 第 1 步：添加 registry.json
+
+假设已有这样的仓库：
+
+```txt
+.
+├── ...
+├── .editorconfig
+├── AGENTS.md
+└── docs
+    └── conventions.md
+```
+
+在仓库根目录添加 `registry.json`。
+
+```txt
+.
+├── ...
+├── registry.json
+├── .editorconfig
+├── AGENTS.md
+└── docs
+    └── conventions.md
+```
+
+定义要分发的条目。
+
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme-toolkit",
+  "homepage": "https://github.com/acme/toolkit",
+  "items": [
+    {
+      "name": "project-conventions",
+      "type": "registry:item",
+      "title": "Project Conventions",
+      "description": "Shared project conventions, editor settings and agent instructions.",
+      "files": [
+        {
+          "path": "AGENTS.md",
+          "type": "registry:file",
+          "target": "~/AGENTS.md"
+        },
+        {
+          "path": ".editorconfig",
+          "type": "registry:file",
+          "target": "~/.editorconfig"
+        },
+        {
+          "path": "docs/conventions.md",
+          "type": "registry:file",
+          "target": "~/docs/conventions.md"
+        }
+      ]
+    }
+  ]
+}
+```
+
+提交并推送该文件。
+
+```bash
+git add registry.json
+```
+
+```bash
+git commit -m "add registry"
+```
+
+```bash
+git push
+```
+
+用户现在就可以从 GitHub 安装这个条目。
+
+```bash
+npx shadcn@latest add acme/toolkit/project-conventions
+```
+
+## 第 2 步：分发任意文件
+
+一个 Registry 条目可以安装一个或多个文件。用 `files` 数组声明属于同一条目的文件。
+
+例如，一套测试配置可以安装 Vitest 配置、一个 setup 文件和一份简短的团队说明。
+
+```txt
+registry.json
+config
+└── vitest.config.ts
+docs
+└── testing.md
+test
+└── setup.ts
+```
+
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme-toolkit",
+  "homepage": "https://github.com/acme/toolkit",
+  "items": [
+    {
+      "name": "vitest-setup",
+      "type": "registry:item",
+      "title": "Vitest Setup",
+      "description": "A Vitest setup with project defaults and docs.",
+      "files": [
+        {
+          "path": "config/vitest.config.ts",
+          "type": "registry:file",
+          "target": "~/vitest.config.ts"
+        },
+        {
+          "path": "test/setup.ts",
+          "type": "registry:file",
+          "target": "~/test/setup.ts"
+        },
+        {
+          "path": "docs/testing.md",
+          "type": "registry:file",
+          "target": "~/docs/testing.md"
+        }
+      ]
+    }
+  ]
+}
+```
+
+用户用同样的方式安装。
+
+```bash
+npx shadcn@latest add acme/toolkit/vitest-setup
+```
+
+当文件应写到用户项目中的指定位置时，使用 `target`。
+
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme-toolkit",
+  "homepage": "https://github.com/acme/toolkit",
+  "items": [
+    {
+      "name": "editorconfig",
+      "type": "registry:file",
+      "files": [
+        {
+          "path": "config/.editorconfig",
+          "type": "registry:file",
+          "target": "~/.editorconfig"
+        }
+      ]
+    }
+  ]
+}
+```
+
+```bash
+npx shadcn@latest add acme/toolkit/editorconfig
+```
+
+## 第 3 步：校验 Registry
+
+分享之前，先用 CLI 校验 Registry。
+
+```bash
+npx shadcn@latest registry validate acme/toolkit
+```
+
+该命令会读取根 `registry.json`，解析 include，校验 Registry 条目，并检查引用的文件是否存在。
+
+也可以校验某个分支、标签或 commit SHA。
+
+```bash
+npx shadcn@latest registry validate acme/toolkit#v1.0.0
+```
+
+## 第 4 步：列出并搜索条目
+
+用 `list` 查看仓库 Registry 中的每个条目。
+
+```bash
+npx shadcn@latest list acme/toolkit
+```
+
+用 `search` 过滤清单。
+
+```bash
+npx shadcn@latest search acme/toolkit --query conventions
+```
+
+用 `view` 查看单个条目的载荷。
+
+```bash
+npx shadcn@latest view acme/toolkit/project-conventions
+```
+
+## 用 include 组织
+
+对于较大的仓库，把条目定义放在它们所描述的源文件附近。
+
+```txt
+registry.json
+config
+├── prettier.config.mjs
+└── registry.json
+rules
+├── agent.md
+└── registry.json
+```
+
+根 `registry.json` 可以包含这些嵌套的 registry 文件。
+
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme-toolkit",
+  "homepage": "https://github.com/acme/toolkit",
+  "include": ["config/registry.json", "rules/registry.json"]
+}
+```
+
+被包含的 registry 文件声明该目录下的条目。
+
+```json title="rules/registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "agent-rules",
+      "type": "registry:file",
+      "files": [
+        {
+          "path": "agent.md",
+          "type": "registry:file",
+          "target": "~/AGENTS.md"
+        }
+      ]
+    }
+  ]
+}
+```
+
+使用 `include` 时，文件路径相对于声明该条目的 `registry.json`。
+
+```bash
+npx shadcn@latest add acme/toolkit/project-conventions
+```
+
+## Registry 依赖
+
+当一个 Registry 条目依赖另一个 Registry 条目时，使用 `registryDependencies`。
+
+### 同一仓库中的依赖
+
+同一 GitHub 仓库中的依赖，使用完整的 GitHub 条目地址。
+
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme-toolkit",
+  "homepage": "https://github.com/acme/toolkit",
+  "items": [
+    {
+      "name": "project-setup",
+      "type": "registry:item",
+      "registryDependencies": [
+        "acme/toolkit/agent-rules",
+        "acme/toolkit/prettier-config",
+        "acme/toolkit/tsconfig"
+      ],
+      "files": [
+        {
+          "path": "docs/project-setup.md",
+          "type": "registry:file",
+          "target": "~/docs/project-setup.md"
+        }
+      ]
+    }
+  ]
+}
+```
+
+文档条目可以依赖同一仓库中的模板条目。
+
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme-toolkit",
+  "homepage": "https://github.com/acme/toolkit",
+  "items": [
+    {
+      "name": "contributing-guide",
+      "type": "registry:item",
+      "registryDependencies": ["acme/toolkit/readme-template"],
+      "files": [
+        {
+          "path": "docs/contributing.md",
+          "type": "registry:file",
+          "target": "~/docs/contributing.md"
+        }
+      ]
+    }
+  ]
+}
+```
+
+CI 配置可以依赖用户也能单独安装的同一套格式化和测试默认项。
+
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme-toolkit",
+  "homepage": "https://github.com/acme/toolkit",
+  "items": [
+    {
+      "name": "ci-setup",
+      "type": "registry:item",
+      "registryDependencies": [
+        "acme/toolkit/prettier-config",
+        "acme/toolkit/vitest-setup"
+      ],
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "type": "registry:file",
+          "target": "~/.github/workflows/ci.yml"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### 外部 Registry 依赖
+
+条目也可以依赖外部 Registry。使用拥有该依赖的 Registry 的完整条目地址。
+
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme-toolkit",
+  "homepage": "https://github.com/acme/toolkit",
+  "items": [
+    {
+      "name": "workspace-setup",
+      "type": "registry:item",
+      "registryDependencies": [
+        "@acme/tsconfig",
+        "contoso/devtools/prettier-config"
+      ],
+      "files": [
+        {
+          "path": "docs/workspace.md",
+          "type": "registry:file",
+          "target": "~/docs/workspace.md"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### 依赖的 ref
+
+ref 不会在依赖之间继承。如果某个依赖需要固定版本，请单独写上它自己的 ref。
+
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme-toolkit",
+  "homepage": "https://github.com/acme/toolkit",
+  "items": [
+    {
+      "name": "project-setup",
+      "type": "registry:item",
+      "registryDependencies": [
+        "acme/toolkit/agent-rules#v1.0.0",
+        "acme/toolkit/tsconfig#c0ffee254729296a45d6691db565cf707a3fef5d"
+      ],
+      "files": [
+        {
+          "path": "docs/project-setup.md",
+          "type": "registry:file",
+          "target": "~/docs/project-setup.md"
+        }
+      ]
+    }
+  ]
+}
+```
+
+## 常用命令
+
+列出 GitHub Registry 中的每个条目。
+
+```bash
+npx shadcn@latest list acme/toolkit
+```
+
+搜索 GitHub Registry。
+
+```bash
+npx shadcn@latest search acme/toolkit -q conventions
+```
+
+校验 GitHub Registry。
+
+```bash
+npx shadcn@latest registry validate acme/toolkit
+```
+
+从 GitHub Registry 安装条目。
+
+```bash
+npx shadcn@latest add acme/toolkit/project-conventions
+```
+
+查看 GitHub Registry 中的条目。
+
+```bash
+npx shadcn@latest view acme/toolkit/project-conventions
+```
+
+安装名称中包含 `/` 的 Registry 条目。
+
+```bash
+npx shadcn@latest add acme/toolkit/rules/agent
+```
+
+<Callout>
+  对于 GitHub 条目地址，前两段路径是 GitHub 所有者和仓库。其余段是 Registry 条目名，不是文件路径。以 `.json` 结尾的地址会被当作文件路径。
+</Callout>
+
+从标签安装。
+
+```bash
+npx shadcn@latest add acme/toolkit/project-conventions#v1.0.0
+```
+
+从完整的 commit SHA 安装。
+
+```bash
+npx shadcn@latest add acme/toolkit/project-conventions#c0ffee254729296a45d6691db565cf707a3fef5d
+```
+
+## Ref
+
+用 `#ref` 从分支、标签或 commit SHA 安装。
+
+```bash
+npx shadcn@latest add acme/toolkit/project-conventions#main
+```
+
+ref 可以包含斜杠。
+
+```bash
+npx shadcn@latest add acme/toolkit/project-conventions#feature/conventions
+```
+
+如果没有提供 ref，CLI 使用仓库的默认分支。
+
+CLI 会用 Git 把分支、标签和短 ref 解析成 commit SHA，然后再读取文件。完整的 40 位 commit SHA 会直接使用，不需要 Git。
+
+## 私有仓库
+
+私有的 `github.com` 仓库也可以作为 Registry。你不需要搭建服务器，也不需要在 Registry 本身做任何配置。只要你能读取该仓库，CLI 就能从中安装。
+
+### 使用 GitHub CLI
+
+本地开发时，用 GitHub CLI 认证一次：
+
+```bash
+gh auth login
+```
+
+然后像其他 GitHub Registry 一样从私有仓库安装。
+
+```bash
+npx shadcn@latest add acme/private-toolkit/project-conventions
+```
+
+仓库不能公开读取时，CLI 会通过 `gh` 使用你已保存的凭据来读取。token 留在 GitHub CLI 内部，不会进入 shadcn 进程。
+
+命令第一次使用你的凭据时，会打印一条提示：
+
+```txt
+✔ Using gh credentials.
+```
+
+### 在 CI 中使用 token
+
+没有安装 GitHub CLI 时，设置 `GH_TOKEN` 或 `GITHUB_TOKEN`：
+
+```bash
+GH_TOKEN=github_pat_xxx npx shadcn@latest add acme/private-toolkit/project-conventions
+```
+
+- `GH_TOKEN` 优先于 `GITHUB_TOKEN`。
+- 使用范围限定到该仓库的细粒度个人访问令牌，并授予 **Contents: Read-only** 权限。这是推荐的凭据。
+- 设置了 token 后，会用它代替 GitHub CLI，并且只会发送到 `api.github.com`。
+
+<Callout>
+  在 GitHub Actions 中，内置的 `GITHUB_TOKEN` 通常只能读取拥有该工作流的仓库。要从另一个仓库的私有 Registry 安装，请使用细粒度个人访问令牌或 GitHub App 安装令牌。
+</Callout>
+
+### 工作原理
+
+- 公开仓库始终匿名读取。不使用凭据，也不会调用 GitHub CLI。
+- CLI 会先尝试匿名访问。只有当仓库根目录的 `registry.json` 不能公开读取时，才会使用你的凭据。
+- ref 解析会先运行 `git ls-remote`。Git 可能已经使用你配置的凭据助手，例如 `gh auth setup-git` 安装的那个。
+- 私有文件通过 GitHub 的 Contents API 读取，并固定到已解析的 commit SHA。
+- 对于私有仓库和不存在的仓库，GitHub 返回相同的未找到响应。如果你的凭据也无法读取该仓库，CLI 无法区分是哪一种情况。
+
+### 限制
+
+- Registry 源文件每个文件限制为 5 MiB。
+- 不支持 GitHub Enterprise 主机。GitHub 地址始终解析到 `github.com`。
+- 避免在 Registry 源文件中使用符号链接。匿名读取会把符号链接目标路径当作文本返回，而通过 Contents API 的已认证读取会返回目标文件的内容。
+
+## 安装前先检查
+
+GitHub Registry 条目会从 GitHub 仓库安装代码和项目文件。把 GitHub 条目地址当作任何其他第三方代码依赖来对待。
+
+从你不控制的来源安装之前：
+
+- 检查仓库和根 `registry.json`。
+- 检查条目定义，尤其是 `files`、`target`、`dependencies`、`devDependencies`、`registryDependencies` 和 `envVars`。
+- 检查所有外部 Registry 依赖。它们可能从其他 Registry 安装文件。
+- 已发布的安装命令优先使用固定的 ref。完整的 40 位 commit SHA 是最可复现的选择。
+- 用 `shadcn view acme/toolkit/project-conventions` 在安装前查看解析后的条目载荷。
+- 如果希望协助检查条目，可以把 `shadcn view` 的输出交给你的 agent 或审查工具。
+- 用 `shadcn add acme/toolkit/project-conventions --dry-run` 预览安装，而不写入文件。
+- 给 `shadcn add` 加上 `--diff` 或 `--view`，在应用之前检查文件变更或文件内容。

@@ -1,0 +1,293 @@
+---
+title: Message Scroller
+description: 直接使用 @shadcn/react 里的 MessageScroller 行为，并配上你自己的结构和样式。
+---
+
+`MessageScroller` 是 `@shadcn/react` 里的无头原语。滚动行为都由这个包负责：锚定对话轮次、跟随流式输出、历史加载时保住阅读位置、跟踪可见性。它自己不带样式。
+
+Registry 里的 `message-scroller.tsx` 只是薄薄一层，在上面加了 Tailwind class。想完全控制结构和样式，或者不用 registry 时，直接用这个包。
+
+行为说明和在线示例见
+[Message Scroller](/docs/components/base/message-scroller) 组件。
+
+## 安装
+
+```bash
+npm install @shadcn/react
+```
+
+## 用法
+
+```tsx
+import {
+  MessageScroller,
+  useMessageScroller,
+} from "@shadcn/react/message-scroller"
+```
+
+这个包导出的是命名空间对象，不是扁平组件。各部分和行为与带样式的组件相同，只是没有样式。
+
+```tsx
+<MessageScroller.Provider>
+  <MessageScroller.Root>
+    <MessageScroller.Viewport>
+      <MessageScroller.Content>
+        {messages.map((message) => (
+          <MessageScroller.Item
+            key={message.id}
+            messageId={message.id}
+            scrollAnchor={message.role === "user"}
+          >
+            {/* your message UI */}
+          </MessageScroller.Item>
+        ))}
+      </MessageScroller.Content>
+    </MessageScroller.Viewport>
+    <MessageScroller.Button />
+  </MessageScroller.Root>
+</MessageScroller.Provider>
+```
+
+## 组成部分
+
+如果从带样式的组件迁过来，扁平组件和命名空间的对应关系如下。
+
+| 带样式的组件          | 无样式部分              |
+| ------------------------- | -------------------------- |
+| `MessageScrollerProvider` | `MessageScroller.Provider` |
+| `MessageScroller`         | `MessageScroller.Root`     |
+| `MessageScrollerViewport` | `MessageScroller.Viewport` |
+| `MessageScrollerContent`  | `MessageScroller.Content`  |
+| `MessageScrollerItem`     | `MessageScroller.Item`     |
+| `MessageScrollerButton`   | `MessageScroller.Button`   |
+
+这些 hook 的导入方式相同，行为也一样，因为它们都从 `MessageScroller.Provider` 读取。
+
+```tsx
+import {
+  useMessageScroller,
+  useMessageScrollerScrollable,
+  useMessageScrollerVisibility,
+} from "@shadcn/react/message-scroller"
+```
+
+## 示例
+
+下面是一个完整例子：自带样式，并把滚动容器接到 AI SDK。
+
+```tsx showLineNumbers
+"use client"
+
+import { useChat } from "@ai-sdk/react"
+import { MessageScroller } from "@shadcn/react/message-scroller"
+import { DefaultChatTransport } from "ai"
+
+import { ChatInput } from "@/components/chat-input"
+
+export function Chat() {
+  const { messages, sendMessage, status } = useChat({
+    transport: new DefaultChatTransport({ api: "/api/chat" }),
+  })
+
+  return (
+    <div className="flex h-svh w-full flex-col">
+      <MessageScroller.Provider>
+        <MessageScroller.Root className="relative flex flex-1 flex-col overflow-hidden">
+          <MessageScroller.Viewport className="flex flex-1 flex-col overflow-y-auto">
+            <MessageScroller.Content className="flex flex-col gap-4 p-6 text-base">
+              {messages.map((message, index) => (
+                <MessageScroller.Item
+                  key={message.id}
+                  messageId={`message-${index}`}
+                  scrollAnchor={message.role === "user"}
+                >
+                  <div className="rounded-lg bg-muted p-4">
+                    {message.parts.map((part, i) =>
+                      part.type === "text" ? (
+                        <span key={i}>{part.text}</span>
+                      ) : null
+                    )}
+                  </div>
+                </MessageScroller.Item>
+              ))}
+            </MessageScroller.Content>
+          </MessageScroller.Viewport>
+          <MessageScroller.Button className="absolute bottom-2 left-1/2 z-10 -translate-x-1/2 rounded-full border bg-background px-3 py-1 text-sm font-medium inert:opacity-0">
+            Jump to latest
+          </MessageScroller.Button>
+        </MessageScroller.Root>
+      </MessageScroller.Provider>
+      <ChatInput onSend={sendMessage} disabled={status !== "ready"} />
+    </div>
+  )
+}
+```
+
+## <span id="avoiding-a-flash-on-reload">避免重新加载时闪一下</span>
+
+滚动容器打开时总在顶部。HTML 没法设置 `scrollTop`，所以服务端渲染的记录会先显示最旧的消息。JavaScript 跑起来之后，`defaultScrollPosition` 再移动视图，就会看到跳一下。
+
+`defaultScrollPosition` 为 `"end"` 或 `"last-anchor"` 时，位置应用之前 viewport 上会有 `data-pending-scroll`。给 viewport 一个 `id`，属性还在时先把它隐藏。规则限定到这个 id，避免把根节点也隐藏了。
+
+```css
+#messages[data-pending-scroll] {
+  visibility: hidden;
+}
+```
+
+如果希望首次绘制就能看到 `"end"`，在 viewport 后面紧接着加一段内联脚本。用同一个 `id` 滚到底部，并去掉 `data-pending-scroll`。
+
+```tsx
+const scrollToEndScript = `(function () {
+  var viewport = document.getElementById("messages")
+  if (!viewport) {
+    return
+  }
+  viewport.scrollTop = viewport.scrollHeight
+  viewport.removeAttribute("data-pending-scroll")
+})()`
+
+<MessageScroller.Root>
+  <MessageScroller.Viewport id="messages" suppressHydrationWarning>
+    <MessageScroller.Content>{/* transcript */}</MessageScroller.Content>
+  </MessageScroller.Viewport>
+  <script dangerouslySetInnerHTML={{ __html: scrollToEndScript }} />
+  <MessageScroller.Button />
+</MessageScroller.Root>
+```
+
+脚本放在页面里，不要放进原语。它只对 `"end"` 有效，而且消息必须已经在 HTML 里。给 viewport 加上 `suppressHydrationWarning`。如果用了 Content Security Policy，传入 `nonce`。
+
+不要把这段脚本和 `"last-anchor"` 一起用。消息在客户端加载时跳过它。
+
+## <span id="api-reference">API 参考</span>
+
+### MessageScroller.Provider
+
+无头根节点。它持有滚动状态和行为 props，提供给各部分和 hook。它自己不渲染 DOM。
+
+| 属性                     | 类型                                | 默认值 | 说明                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------ | ----------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `autoScroll`             | `boolean`                           | `false` | 只在读者已经位于实时边缘时跟随新内容。滚轮、触摸、键盘滚动和显式跳转都会放开跟随。                                                                                                                                                                                                                        |
+| `defaultScrollPosition`  | `"start" \| "end" \| "last-anchor"` | `"end"` | 第一次非空渲染时的起始位置，只应用一次。`"last-anchor"` 打开在最后一个 `scrollAnchor` 行；这一轮能放下或没有锚点时，退回 `"end"`。`"end"` 和 `"last-anchor"` 在位置应用前，viewport 上有 `data-pending-scroll`。见[避免重新加载时闪一下](#avoiding-a-flash-on-reload)。 |
+| `scrollEdgeThreshold`    | `number`                            | `8`     | 距离任一边缘多近仍算在起点或终点。用来控制状态属性和滚动按钮是否可见。                                                                                                                                                                                                                          |
+| `scrollMargin`           | `number`                            | `0`     | 滚动到对齐边时，给 `scrollToMessage`、可见性和程序化目标加上的边距。                                                                                                                                                                                                                                                            |
+| `scrollPreviousItemPeek` | `number`                            | `64`    | 新追加的 `scrollAnchor` 项定位时，在 `scrollMargin` 上再加的边距，让上一项还露出一部分。                                                                                                                                                                                                                   |
+
+### MessageScroller.Root
+
+框架和布局容器。它会撑满父级，所以放在有高度限制的布局里，并包在 `MessageScroller.Provider` 中。
+
+| 属性       | 类型                          | 默认值 | 说明                        |
+| ---------- | ----------------------------- | ------- | ---------------------------------- |
+| `...props` | `React.ComponentProps<"div">` | -       | 展开到框架元素上的 props。 |
+
+根节点会镜像下面这些滚动状态属性（viewport 上也会有），因此可以按滚动状态给容器加样式，比如框架上的边缘淡出。无头用法应在 `data-pending-scroll` 存在时隐藏 viewport，用 `visibility: hidden`，这样布局还在，起始滚动才能算准。
+
+| 数据属性        | 值                                             | 说明                                                                                                                                                                                                          |
+| --------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data-scrollable`     | `"start"` \| `"end"` \| `"start end"` \| _不存在_ | viewport 还能往哪些边滚动。用 `[data-scrollable~="end"]` 查询其中一边；没有该属性表示内容放得下。                                                                                                               |
+| `data-autoscrolling`  | 存在                                           | viewport 正在以程序方式滚到最新消息时存在。                                                                                                                                      |
+| `data-pending-scroll` | 存在                                           | 在 `defaultScrollPosition`（`"end"` 或 `"last-anchor"`）应用之前存在；空记录会跳过。属性还在时隐藏 viewport。见[避免重新加载时闪一下](#avoiding-a-flash-on-reload)。 |
+
+### MessageScroller.Viewport
+
+可滚动的 viewport。
+
+| 属性                      | 类型                          | 默认值      | 说明                                                               |
+| ------------------------- | ----------------------------- | ------------ | ------------------------------------------------------------------------- |
+| `preserveScrollOnPrepend` | `boolean`                     | `true`       | 在前面插入更早的行时，保持当前第一条可见消息不动。 |
+| `role`                    | `string`                      | `"region"`   | 带名称的可滚动记录 viewport 的地标 role。            |
+| `aria-label`              | `string`                      | `"Messages"` | 可滚动聊天记录的无障碍名称。                       |
+| `tabIndex`                | `number`                      | `0`          | 让记录 viewport 可以用键盘滚动。                        |
+| `...props`                | `React.ComponentProps<"div">` | -            | 展开到 viewport 元素上的 props。                                     |
+
+| 数据属性        | 值                                             | 说明                                                                                                                                                                                                          |
+| --------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data-scrollable`     | `"start"` \| `"end"` \| `"start end"` \| _不存在_ | viewport 还能往哪些边滚动。用 `[data-scrollable~="end"]` 查询其中一边；没有该属性表示内容放得下。                                                                                                               |
+| `data-autoscrolling`  | 存在                                           | viewport 正在以程序方式滚到最新消息时存在。                                                                                                                                      |
+| `data-pending-scroll` | 存在                                           | 在 `defaultScrollPosition`（`"end"` 或 `"last-anchor"`）应用之前存在；空记录会跳过。属性还在时隐藏 viewport。见[避免重新加载时闪一下](#avoiding-a-flash-on-reload)。 |
+
+### MessageScroller.Content
+
+记录内容元素。每个直接子节点都应该是 `MessageScroller.Item`。
+
+| 属性              | 类型                          | 默认值       | 说明                                                             |
+| ----------------- | ----------------------------- | ------------- | ----------------------------------------------------------------------- |
+| `role`            | `string`                      | `"log"`       | 加在消息列表上、用于实时播报的 ARIA role。           |
+| `aria-relevant`   | `string`                      | `"additions"` | 实时区域要播报的更新。默认只播报新的记录行。  |
+| `aria-busy`       | `boolean`                     | -             | 需要时，在一轮内容流式输出期间把实时区域标为忙碌。             |
+| `spacerClassName` | `string`                      | -             | 内部占位元素的 class，用来给锚定行留出空间。 |
+| `...props`        | `React.ComponentProps<"div">` | -             | 展开到内容元素上的 props。                                    |
+
+### MessageScroller.Item
+
+记录中的一行：一条消息、一个标记、输入中的行、分隔线，或加载更多的行。
+
+| 属性           | 类型                          | 默认值 | 说明                                                                    |
+| -------------- | ----------------------------- | ------- | ------------------------------------------------------------------------------ |
+| `messageId`    | `string`                      | -       | `scrollToMessage`、可见性和前插保持用的稳定行 id。 |
+| `scrollAnchor` | `boolean`                     | `false` | 把这一行标成轮次边界，用来锚定新追加的轮次。        |
+| `...props`     | `React.ComponentProps<"div">` | -       | 展开到该项元素上的 props。                                              |
+
+| 数据属性       | 值                 | 说明                        |
+| -------------------- | --------------------- | ---------------------------------- |
+| `data-message-id`    | `string`              | 有 `messageId` 时与它一致。 |
+| `data-scroll-anchor` | `"true"` \| `"false"` | 与 `scrollAnchor` 一致。            |
+
+### MessageScroller.Button
+
+滚到记录起点或终点的按钮。没有可滚动的方向时，它是 inert，并且不在 Tab 顺序里。
+
+| 属性        | 类型                                    | 默认值    | 说明                                                              |
+| ----------- | --------------------------------------- | ---------- | ------------------------------------------------------------------------ |
+| `behavior`  | `ScrollBehavior`                        | `"smooth"` | 按钮滚向目标边时使用的原生滚动行为。  |
+| `direction` | `"start" \| "end"`                      | `"end"`    | 按钮要滚向的记录边缘。                               |
+| `children`  | `React.ReactNode`                       | -          | 自定义按钮内容。默认是滚动图标和无障碍标签。 |
+| `render`    | `React.ReactElement \| render function` | -          | 自定义渲染目标。                                                    |
+| `...props`  | `React.ComponentProps<"button">`        | -          | 展开到按钮上的 props。                                              |
+
+| 数据属性   | 值                 | 说明                               |
+| ---------------- | --------------------- | ----------------------------------------- |
+| `data-direction` | `"start"` \| `"end"`  | 与 `direction` 一致。                      |
+| `data-active`    | `"true"` \| `"false"` | 这个按钮当前是否还能滚动。 |
+
+### useMessageScroller
+
+命令式的记录控制。
+
+| 方法            | 类型                                       | 说明                     |
+| ----------------- | ------------------------------------------ | ------------------------------- |
+| `scrollToMessage` | `(messageId: string, options?) => boolean` | 滚到已挂载的消息 id。 |
+| `scrollToEnd`     | `(options?) => boolean`                    | 滚到最新消息。   |
+| `scrollToStart`   | `(options?) => boolean`                    | 滚到顶部。              |
+
+命令无法应用时都返回 `false`。`scrollToStart` 和 `scrollToEnd` 只在 viewport 还没挂载时返回 `false`。`scrollToMessage` 在目标未挂载且不能排队时返回 `false`。
+
+命令选项：
+
+| 选项         | 类型                                              | 默认值                 | 说明                                          |
+| -------------- | ------------------------------------------------- | ----------------------- | ---------------------------------------------------- |
+| `align`        | `"start"` \| `"center"` \| `"end"` \| `"nearest"` | `"start"`               | 消息目标在 viewport 里如何对齐。         |
+| `behavior`     | `ScrollBehavior`                                  | `"auto"`                | 这条命令使用的原生滚动行为。              |
+| `scrollMargin` | `number`                                          | provider `scrollMargin` | 这条命令在对齐边上应用的边距。 |
+
+### useMessageScrollerScrollable
+
+viewport 还能往哪些边滚动。给需要在 JavaScript 里拿到这些值的相邻 UI 用。滚动容器自身的样式优先用 `data-scrollable` 属性。
+
+| 值   | 类型      | 说明                                                                                                                                                                     |
+| ------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `start` | `boolean` | viewport 是否还能往起点滚。上方还有被挡住的内容（`!start` 表示已经在顶部）。                                                                          |
+| `end`   | `boolean` | viewport 是否还能往终点滚。下方还有被挡住的内容（`!end` 表示已经在底部）。跟随输出把读者留在实时边缘时，它保持 `false`。 |
+
+### useMessageScrollerVisibility
+
+给大纲、搜索和当前轮次 UI 用的可见性状态。它和 `useMessageScrollerScrollable` 分开订阅，只有用到时才付出这份开销。
+
+| 值               | 类型             | 说明                                                                                    |
+| ------------------- | ---------------- | ---------------------------------------------------------------------------------------------- |
+| `currentAnchorId`   | `string \| null` | 当前锚定的轮次，取阅读线处或更上方最后一个 `scrollAnchor` 项。 |
+| `visibleMessageIds` | `string[]`       | 与 viewport 相交的消息 id，按文档顺序。                                      |
+
+需要更窄的大纲时，在应用里过滤 `visibleMessageIds`，例如只要用户消息、锚定轮次或搜索命中。

@@ -1,0 +1,150 @@
+---
+title: Laravel
+description: 为 Laravel 安装并配置 shadcn/ui。
+---
+
+shadcn CLI 不会脚手架出新的 Laravel 应用。先用 React starter kit 创建 Laravel 应用，再选择如何配置 shadcn/ui。
+
+<Steps>
+
+### 创建项目
+
+用 Laravel 安装器创建新应用：
+
+```bash
+laravel new my-app
+```
+
+如果已有配好 React 和 Inertia 的 Laravel 应用，跳过这一步。
+
+提示时选择 **React** starter kit。详见官方 [Laravel 前端文档](https://laravel.com/docs/12.x/frontend)。
+
+然后进入项目目录：
+
+```bash
+cd my-app
+```
+
+</Steps>
+
+<div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-6">
+  <LinkedCard
+    href="#configure-with-create"
+    className="items-start gap-1 p-6 text-sm md:p-6"
+  >
+    <div className="font-medium">使用 shadcn/create</div>
+    <div className="leading-relaxed text-muted-foreground">
+      可视化搭建预设，并生成 Laravel 的 init 命令。
+    </div>
+  </LinkedCard>
+  <LinkedCard
+    href="#configure-with-cli"
+    className="items-start gap-1 p-6 text-sm md:p-6"
+  >
+    <div className="font-medium">使用 CLI</div>
+    <div className="leading-relaxed text-muted-foreground">
+      在终端里直接为 Laravel 应用配置 shadcn/ui。
+    </div>
+  </LinkedCard>
+</div>
+
+<div id="configure-with-create" className="scroll-mt-24" />
+## 使用 shadcn/create
+
+<Steps>
+
+### 搭建预设
+
+打开 [shadcn/create](/create?template=laravel)，可视化搭建预设。选择风格、颜色、字体、图标等。
+
+<Button asChild size="sm">
+  <Link
+    href="/create?template=laravel"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="mt-6 no-underline!"
+  >
+    打开 shadcn/create
+  </Link>
+</Button>
+
+### 运行命令
+
+点击 `Create Project`，选择包管理器，并复制生成的命令。
+
+生成的命令大致如下：
+
+```bash
+npx shadcn@latest init --preset [CODE] --template laravel
+```
+
+在 Laravel 应用根目录运行该命令。
+
+询问是否覆盖 `components.json` 和组件时，选择 `Yes`。
+
+### 添加组件
+
+把 `Switch` 组件加到项目里：
+
+```bash
+npx shadcn@latest add switch
+```
+
+上面的命令会把 `Switch` 组件加到 `resources/js/components/ui/switch.tsx`。之后可以这样导入：
+
+```tsx title="resources/js/pages/index.tsx" showLineNumbers {1,6}
+import { Switch } from "@/components/ui/switch"
+
+const MyPage = () => {
+  return (
+    <div>
+      <Switch />
+    </div>
+  )
+}
+
+export default MyPage
+```
+
+</Steps>
+
+<div id="configure-with-cli" className="scroll-mt-24" />
+## 使用 CLI
+
+<Steps>
+
+### 运行 CLI
+
+在 Laravel 应用根目录运行 `shadcn` init 命令：
+
+```bash
+npx shadcn@latest init
+```
+
+询问是否覆盖 `components.json` 和组件时，选择 `Yes`。
+
+### 添加组件
+
+把 `Switch` 组件加到项目里：
+
+```bash
+npx shadcn@latest add switch
+```
+
+上面的命令会把 `Switch` 组件加到 `resources/js/components/ui/switch.tsx`。之后可以这样导入：
+
+```tsx title="resources/js/pages/index.tsx" showLineNumbers {1,6}
+import { Switch } from "@/components/ui/switch"
+
+const MyPage = () => {
+  return (
+    <div>
+      <Switch />
+    </div>
+  )
+}
+
+export default MyPage
+```
+
+</Steps>

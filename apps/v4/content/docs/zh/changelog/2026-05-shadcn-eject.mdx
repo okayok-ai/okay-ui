@@ -1,0 +1,61 @@
+---
+title: 2026 年 5 月 - shadcn eject
+description: 把 shadcn/tailwind.css 内联进项目，并移除 shadcn 依赖。
+date: 2026-05-31
+---
+
+同时支持 Radix 和 Base UI 时，我们需要一个地方放两个库都依赖的共享 Tailwind 工具，例如 `data-open:`、`data-closed:` 这类自定义变体，以及 `no-scrollbar` 这类工具类。
+
+做 RTL 支持时也遇到几个 bug，放在一个共享位置修，比在每个组件里各复制一份更容易。
+
+所以我们做了 `shadcn/tailwind.css`。运行 `init` 时，它会在全局 CSS 文件里加上 `@import "shadcn/tailwind.css"`。它和其他 CSS 导入一样，例如 `tw-animate-css`：一个很小的依赖，生产环境会做 tree-shaking，构建时解析。
+
+如果不想为这份 CSS 依赖 `shadcn` 包，我们加了 `shadcn eject` 命令。它把 `shadcn/tailwind.css` 内联进全局 CSS 文件，并从项目中移除 `shadcn` 依赖。
+
+```bash
+npx shadcn@latest eject
+```
+
+**之前**
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+```
+
+**之后**
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+/* ejected from shadcn@4.8.3 */
+@theme inline {
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(
+        --radix-accordion-content-height,
+        var(--accordion-panel-height, auto)
+      );
+    }
+  }
+}
+
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+```
+
+在 monorepo 里，从包含 `components.json` 和全局 CSS 文件的工作区运行：
+
+```bash
+npx shadcn@latest eject -c packages/ui
+```
+
+更多说明见 [CLI 文档](/docs/cli#eject)。

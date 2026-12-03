@@ -1,0 +1,240 @@
+---
+title: Empty
+description: 用 Empty 组件显示空状态。
+base: radix
+component: true
+---
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="empty-demo"
+  previewClassName="h-96 p-0"
+/>
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add empty
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="empty"
+  title="components/ui/empty.tsx"
+  styleName="radix-nova"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty"
+```
+
+```tsx
+<Empty>
+  <EmptyHeader>
+    <EmptyMedia variant="icon">
+      <Icon />
+    </EmptyMedia>
+    <EmptyTitle>No data</EmptyTitle>
+    <EmptyDescription>No data found</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent>
+    <Button>Add data</Button>
+  </EmptyContent>
+</Empty>
+```
+
+## 组合
+
+用下面的结构组合 `Empty` 状态：
+
+```text
+Empty
+├── EmptyHeader
+│   ├── EmptyMedia
+│   ├── EmptyTitle
+│   └── EmptyDescription
+└── EmptyContent
+```
+
+## 描边
+
+用 `border` 工具类做出带描边的空状态。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="empty-outline"
+  previewClassName="h-96 p-6 md:p-10"
+/>
+
+## 背景
+
+用 `bg-*` 和 `bg-gradient-*` 给空状态加背景。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="empty-background"
+  previewClassName="h-96 p-0"
+/>
+
+## Avatar
+
+用 `EmptyMedia` 在空状态里显示头像。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="empty-avatar"
+  previewClassName="h-96 p-0"
+/>
+
+## Avatar Group
+
+用 `EmptyMedia` 在空状态里显示一组头像。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="empty-avatar-group"
+  previewClassName="h-96 p-0"
+/>
+
+## InputGroup
+
+可以在 `EmptyContent` 里放 `InputGroup`。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="empty-input-group"
+  previewClassName="h-96 p-0"
+/>
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="radix-nova" name="empty-rtl" direction="rtl" />
+
+## API 参考
+
+### Empty
+
+空状态的主组件。包裹 `EmptyHeader` 和 `EmptyContent`。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` |        |
+
+```tsx
+<Empty>
+  <EmptyHeader />
+  <EmptyContent />
+</Empty>
+```
+
+### EmptyHeader
+
+`EmptyHeader` 包裹空状态的媒体、标题和描述。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` |        |
+
+```tsx
+<EmptyHeader>
+  <EmptyMedia />
+  <EmptyTitle />
+  <EmptyDescription />
+</EmptyHeader>
+```
+
+### EmptyMedia
+
+用 `EmptyMedia` 显示空状态的媒体，例如图标或图片。也可以用来放头像等其他组件。
+
+| 属性        | 类型                  | 默认值    |
+| ----------- | --------------------- | --------- |
+| `variant`   | `"default" \| "icon"` | `default` |
+| `className` | `string`              |           |
+
+```tsx
+<EmptyMedia variant="icon">
+  <Icon />
+</EmptyMedia>
+```
+
+```tsx
+<EmptyMedia>
+  <Avatar>
+    <AvatarImage src="..." />
+    <AvatarFallback>CN</AvatarFallback>
+  </Avatar>
+</EmptyMedia>
+```
+
+### EmptyTitle
+
+用 `EmptyTitle` 显示空状态的标题。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` |        |
+
+```tsx
+<EmptyTitle>No data</EmptyTitle>
+```
+
+### EmptyDescription
+
+用 `EmptyDescription` 显示空状态的描述。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` |        |
+
+```tsx
+<EmptyDescription>You do not have any notifications.</EmptyDescription>
+```
+
+### EmptyContent
+
+用 `EmptyContent` 显示空状态的内容，例如按钮、输入框或链接。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` |        |
+
+```tsx
+<EmptyContent>
+  <Button>Add Project</Button>
+</EmptyContent>
+```

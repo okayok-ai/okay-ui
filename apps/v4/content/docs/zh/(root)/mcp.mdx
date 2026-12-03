@@ -1,0 +1,337 @@
+---
+title: MCP 服务器
+description: 使用 shadcn MCP 服务器浏览、搜索并从 Registry 安装组件。
+---
+
+shadcn MCP 服务器让 AI 助手可以操作 Registry 里的条目。你可以用自然语言浏览可用组件、搜索特定组件，并直接装进项目。
+
+例如，你可以让 AI 助手「用 acme registry 里的组件做一个落地页」，或「在 shadcn Registry 里找一个登录表单」。
+
+Registry 配置在项目的 `components.json` 里。
+
+```json title="components.json" showLineNumbers
+{
+  "registries": {
+    "@acme": "https://acme.com/r/{name}.json"
+  }
+}
+```
+
+---
+
+## 快速开始
+
+选择你的 MCP 客户端，按说明配置 shadcn MCP 服务器。如果想手动配置，见 [配置](#configuration)。
+
+<Tabs defaultValue="claude">
+  <TabsList>
+    <TabsTrigger value="claude">Claude Code</TabsTrigger>
+    <TabsTrigger value="cursor">Cursor</TabsTrigger>
+    <TabsTrigger value="vscode">VS Code</TabsTrigger>
+    <TabsTrigger value="codex">Codex</TabsTrigger>
+    <TabsTrigger value="opencode">OpenCode</TabsTrigger>
+  </TabsList>
+  <TabsContent value="claude" className="mt-4">
+    在项目中**运行下面的命令**：
+       ```bash
+       npx shadcn@latest mcp init --client claude
+       ```
+
+    **重启 Claude Code**，然后试试下面的提示：
+       - 列出 shadcn Registry 里所有可用组件
+       - 把 button、dialog 和 card 组件加到我的项目
+       - 用 shadcn Registry 里的组件做一个联系表单
+
+    **注意：** 可以在 Claude Code 里用 `/mcp` 命令调试 MCP 服务器。
+
+  </TabsContent>
+
+  <TabsContent value="cursor" className="mt-4">
+    在项目中**运行下面的命令**：
+       ```bash
+       npx shadcn@latest mcp init --client cursor
+       ```
+
+    打开 **Cursor Settings**，并为 shadcn **启用 MCP 服务器**。然后试试下面的提示：
+       - 列出 shadcn Registry 里所有可用组件
+       - 把 button、dialog 和 card 组件加到我的项目
+       - 用 shadcn Registry 里的组件做一个联系表单
+
+  </TabsContent>
+
+  <TabsContent value="vscode" className="mt-4">
+    在项目中**运行下面的命令**：
+       ```bash
+       npx shadcn@latest mcp init --client vscode
+       ```
+
+    打开 `.vscode/mcp.json`，点击 shadcn 服务器旁边的 **Start**。然后用 GitHub Copilot 试试下面的提示：
+       - 列出 shadcn Registry 里所有可用组件
+       - 把 button、dialog 和 card 组件加到我的项目
+       - 用 shadcn Registry 里的组件做一个联系表单
+
+  </TabsContent>
+
+  <TabsContent value="codex" className="mt-4">
+    <Callout className="mt-0">
+      **注意：** `shadcn` CLI 无法自动更新 `~/.codex/config.toml`。你需要为 Codex 手动添加配置。
+    </Callout>
+
+    在项目中**运行下面的命令**：
+       ```bash
+       npx shadcn@latest mcp init --client codex
+       ```
+
+    **然后把下面的配置加到** `~/.codex/config.toml`：
+       ```toml
+       [mcp_servers.shadcn]
+       command = "npx"
+       args = ["shadcn@latest", "mcp"]
+       ```
+
+    **重启 Codex**，然后试试下面的提示：
+       - 列出 shadcn Registry 里所有可用组件
+       - 把 button、dialog 和 card 组件加到我的项目
+       - 用 shadcn Registry 里的组件做一个联系表单
+
+  </TabsContent>
+
+  <TabsContent value="opencode" className="mt-4">
+    在项目中**运行下面的命令**：
+       ```bash
+       npx shadcn@latest mcp init --client opencode
+       ```
+
+    **重启 OpenCode**，然后试试下面的提示：
+       - 列出 shadcn Registry 里所有可用组件
+       - 把 button、dialog 和 card 组件加到我的项目
+       - 用 shadcn Registry 里的组件做一个联系表单
+
+  </TabsContent>
+</Tabs>
+
+---
+
+## 什么是 MCP？
+
+[Model Context Protocol (MCP)](https://modelcontextprotocol.io) 是一套开放协议，让 AI 助手可以安全地连接外部数据源和工具。有了 shadcn MCP 服务器，AI 助手可以直接：
+
+- **浏览组件** - 列出任意已配置 Registry 中的全部组件、区块和模板
+- **跨 Registry 搜索** - 按名称或功能在多个来源中查找特定组件
+- **用自然语言安装** - 用「加一个登录表单」这样的对话提示添加组件
+- **支持多个 Registry** - 访问公开 Registry、公司私有库和第三方来源
+
+---
+
+## 工作方式
+
+MCP 服务器是 AI 助手、组件 Registry 和 shadcn CLI 之间的桥梁。
+
+1. **连接 Registry** - MCP 连接到已配置的 Registry（shadcn/ui、私有 Registry、第三方来源）
+2. **自然语言** - 你用平常的话描述需要什么
+3. **AI 处理** - 助手把你的请求转成 Registry 命令
+4. **交付组件** - 资源被取回并安装到你的项目
+
+---
+
+## 支持的 Registry
+
+shadcn MCP 服务器开箱即可用于任何兼容 shadcn 的 Registry。
+
+- **shadcn/ui Registry** - 包含全部 shadcn/ui 组件的默认 Registry
+- **第三方 Registry** - 任何遵循 shadcn Registry 规范的 Registry
+- **私有 Registry** - 公司内部的组件库
+- **带命名空间的 Registry** - 用 `@namespace` 语法配置的多个 Registry
+
+---
+
+<a id="configuration"></a>
+
+## 配置
+
+任何 MCP 客户端都可以连接 shadcn MCP 服务器。下面是最常用的几种配置方法。
+
+### Claude Code
+
+要在 Claude Code 里使用 shadcn MCP 服务器，把下面的配置加到项目的 `.mcp.json`：
+
+```json title=".mcp.json" showLineNumbers
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    }
+  }
+}
+```
+
+加上配置后，重启 Claude Code 并运行 `/mcp`，即可在列表里看到 shadcn MCP 服务器。如果显示 `Connected`，就可以用了。
+
+更多细节见 [Claude Code MCP 文档](https://code.claude.com/docs/en/mcp)。
+
+### Cursor
+
+要在 Cursor 里配置 MCP，把 shadcn 服务器加到项目的 `.cursor/mcp.json`：
+
+```json title=".cursor/mcp.json" showLineNumbers
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    }
+  }
+}
+```
+
+加上配置后，在 Cursor Settings 里启用 shadcn MCP 服务器。
+
+启用后，MCP 服务器列表里的 shadcn 服务器旁边应出现绿点，并列出可用工具。
+
+更多细节见 [Cursor MCP 文档](https://docs.cursor.com/en/context/mcp#using-mcp-json)。
+
+### VS Code
+
+要在 VS Code 里配合 GitHub Copilot 配置 MCP，把 shadcn 服务器加到项目的 `.vscode/mcp.json`：
+
+```json title=".vscode/mcp.json" showLineNumbers
+{
+  "servers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    }
+  }
+}
+```
+
+加上配置后，打开 `.vscode/mcp.json`，点击 shadcn 服务器旁边的 **Start**。
+
+更多细节见 [VS Code MCP 文档](https://code.visualstudio.com/docs/copilot/chat/mcp-servers)。
+
+### Codex
+
+<Callout>
+  **注意：** `shadcn` CLI 无法自动更新 `~/.codex/config.toml`。你需要手动添加配置。
+</Callout>
+
+要在 Codex 里配置 MCP，把 shadcn 服务器加到 `~/.codex/config.toml`：
+
+```toml title="~/.codex/config.toml" showLineNumbers
+[mcp_servers.shadcn]
+command = "npx"
+args = ["shadcn@latest", "mcp"]
+```
+
+加上配置后，重启 Codex 以加载 MCP 服务器。
+
+---
+
+## 配置 Registry
+
+MCP 服务器通过项目的 `components.json` 支持多个 Registry。这样就可以从私有 Registry 和第三方来源获取组件。
+
+在 `components.json` 里配置更多 Registry：
+
+```json title="components.json" showLineNumbers
+{
+  "registries": {
+    "@acme": "https://registry.acme.com/{name}.json",
+    "@internal": {
+      "url": "https://internal.company.com/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${REGISTRY_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+<Callout>
+  **注意：** 访问标准的 shadcn/ui Registry 不需要额外配置。
+</Callout>
+
+---
+
+## 认证
+
+需要认证的私有 Registry，在 `.env.local` 里设置环境变量：
+
+```bash title=".env.local"
+REGISTRY_TOKEN=your_token_here
+API_KEY=your_api_key_here
+```
+
+Registry 认证的更多细节见[认证文档](/docs/registry/authentication)。
+
+---
+
+## 示例提示
+
+MCP 服务器配置好之后，可以用自然语言操作 Registry。试试下面的提示：
+
+### 浏览和搜索
+
+- 列出 shadcn Registry 里所有可用组件
+- 在 shadcn Registry 里找一个登录表单
+
+### 安装条目
+
+- 把 button 组件加到我的项目
+- 用 shadcn 组件做一个登录表单
+- 从 acme registry 安装 Cursor rules
+
+### 使用命名空间
+
+- 列出 acme registry 里的组件
+- 安装 @internal/auth-form
+- 用 acme registry 里的 hero、features 和 testimonials 区块给我做一个落地页
+
+---
+
+## 排查
+
+### MCP 没有响应
+
+如果 MCP 服务器不响应提示：
+
+1. **检查配置** - 确认 MCP 服务器已在客户端里正确配置并启用
+2. **重启 MCP 客户端** - 修改配置后重启 MCP 客户端
+3. **确认已安装** - 确认项目里已安装 `shadcn`
+4. **检查网络** - 确认可以访问已配置的 Registry
+
+### Registry 访问问题
+
+如果组件无法从 Registry 加载：
+
+1. **检查 components.json** - 确认 Registry URL 正确
+2. **测试认证** - 确认私有 Registry 的环境变量已设置
+3. **确认 Registry 在线** - 确认 Registry 可以访问
+4. **检查命名空间** - 确认命名空间语法正确（`@namespace/component`）
+
+### 安装失败
+
+如果组件安装失败：
+
+1. **检查项目配置** - 确认有有效的 `components.json`
+2. **确认路径** - 确认目标目录存在
+3. **检查权限** - 确认对组件目录有写权限
+4. **检查依赖** - 确认所需依赖已安装
+
+### 没有工具或提示
+
+如果看到 `No tools or prompts`，可以试试：
+
+1. **清除 npx 缓存** - 运行 `npx clear-npx-cache`
+2. **重新启用 MCP 服务器** - 在 MCP 客户端里重新启用
+3. **查看日志** - 在 Cursor 里打开 View -> Output，并在下拉菜单中选择 `MCP: project-*`。
+
+---
+
+## 进一步了解
+
+- [Registry 文档](/docs/registry) - shadcn Registry 的完整指南
+- [命名空间](/docs/registry/namespace) - 配置多个 Registry 来源
+- [认证](/docs/registry/authentication) - 保护私有 Registry
+- [MCP 规范](https://modelcontextprotocol.io) - 了解 Model Context Protocol

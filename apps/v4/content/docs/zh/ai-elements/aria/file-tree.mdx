@@ -1,0 +1,121 @@
+---
+title: File Tree
+description: 智能体改过的文件，以文件夹树展示。
+base: aria
+component: true
+---
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="file-tree-demo"
+  previewClassName="h-auto"
+/>
+
+File Tree 是智能体改过的文件，显示成可以打开的文件夹。文件夹是 [Collapsible](/docs/components/aria/collapsible)。文件是 [Button](/docs/components/aria/button)。智能体只读过或改过单个文件时，改用一行 [Tool](/docs/ai-elements/aria/tool)。
+
+## <span id="installation">安装</span>
+
+File Tree 用 [Collapsible](/docs/components/aria/collapsible) 和 [Button](/docs/components/aria/button) 组件搭建。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add collapsible button
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add collapsible button
+```
+
+<Step>把下面的代码复制到项目里。</Step>
+
+<ComponentSource
+  name="collapsible"
+  title="components/ui/collapsible.tsx"
+  styleName="aria-rhea"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## <span id="usage">用法</span>
+
+递归渲染节点。把每个文件夹的子节点放进它的 `CollapsibleContent`。
+
+```tsx showLineNumbers
+if (node.type === "folder") {
+  return (
+    <Collapsible defaultExpanded className="group/folder">
+      <Button
+        slot="trigger"
+        variant="ghost"
+        size="sm"
+        className="w-full justify-start"
+      >
+        <ChevronRightIcon className="transition-transform group-data-expanded/folder:rotate-90" />
+        <FolderIcon />
+        {node.name}
+      </Button>
+      <CollapsibleContent>
+        <div className="ml-4 flex flex-col">
+          {node.children.map((child) => (
+            <FileTreeNode key={child.path} node={child} />
+          ))}
+        </div>
+      </CollapsibleContent>
+    </Collapsible>
+  )
+}
+```
+
+```tsx showLineNumbers
+<Button
+  variant="ghost"
+  size="sm"
+  className="w-full justify-start"
+  onPress={() => onSelect(node.path)}
+>
+  <FileIcon />
+  {node.name}
+</Button>
+```
+
+见 [Collapsible](/docs/components/aria/collapsible#file-tree)。
+
+## <span id="migrating-from-ai-sdk-elements">从 AI SDK Elements 迁移</span>
+
+如果你从 [AI SDK Elements](https://elements.ai-sdk.dev) 添加过 File Tree，项目里会有 `components/ai-elements/file-tree.tsx` 包装层。把这段提示词贴进编码代理，用 Collapsible 和 Button 重建它。每个导出都保留原来的名字和 props，使用它们的代码不用改。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/file-tree.tsx from AI SDK Elements to the shadcn/ui Collapsible and Button components.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install the components: npx shadcn@latest add collapsible button
+2. Read /docs/ai-elements/aria/file-tree.md and build File Tree the same way.
+3. Rebuild each part:
+   - FileTreeFolder renders a Collapsible. Its trigger is a Button with slot="trigger", variant="ghost", size="sm" and className="w-full justify-start", and its children go in a CollapsibleContent.
+   - FileTreeFile renders a Button with variant="ghost" and size="sm" that calls onSelect with its path. If a file has FileTreeActions, render them next to the Button, not inside it.
+   - Keep FileTree with its expanded and selection state, and keep FileTreeIcon, FileTreeName and FileTreeActions as they are.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```

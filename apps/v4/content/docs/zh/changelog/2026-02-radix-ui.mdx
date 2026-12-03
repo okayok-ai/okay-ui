@@ -1,0 +1,38 @@
+---
+title: 2026 年 2 月 - 统一的 Radix UI 包
+description: new-york 样式现在使用统一的 radix-ui 包。
+date: 2026-02-02
+---
+
+`new-york` 样式现在使用统一的 `radix-ui` 包，不再使用单独的 `@radix-ui/react-*` 包。
+
+### 改了什么
+
+用 `new-york` 样式添加组件时，它们会从 `radix-ui` 导入，而不是从各个独立包导入：
+
+```diff title="components/ui/dialog.tsx"
+- import * as DialogPrimitive from "@radix-ui/react-dialog"
++ import { Dialog as DialogPrimitive } from "radix-ui"
+```
+
+这样 `package.json` 更干净：一个 `radix-ui` 依赖，而不是多个 `@radix-ui/react-*` 包。
+
+### 迁移现有项目
+
+如果现有项目使用 `new-york` 样式，可以用 migrate 命令迁到新的 `radix-ui` 包：
+
+```bash
+npx shadcn@latest migrate radix
+```
+
+这会更新 UI 组件里的全部导入，并把 `radix-ui` 加到依赖里。
+
+要迁移 `ui` 目录以外的组件，使用 `path` 参数：
+
+```bash
+npx shadcn@latest migrate radix src/components/custom
+```
+
+完成后，可以从 `package.json` 里移除不再使用的 `@radix-ui/react-*` 包。
+
+更多说明见 [migrate radix 文档](/docs/cli#migrate-radix)。

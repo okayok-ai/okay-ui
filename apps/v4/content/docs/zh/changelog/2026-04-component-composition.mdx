@@ -1,0 +1,31 @@
+---
+title: 2026 年 4 月 - 组件组合
+description: 组件页新增组合章节。结构化的树帮你和代理搭出正确的界面。
+date: 2026-04-06
+---
+
+我们在组件文档里加了 **组合（Composition）** 章节，让你一眼看到正确结构：谁包着谁、哪些子组件该放在一起，以及怎样避免非法嵌套。
+
+```text
+Card
+├── CardHeader
+│   ├── CardTitle
+│   ├── CardDescription
+│   └── CardAction
+├── CardContent
+└── CardFooter
+```
+
+## 为什么加这个
+
+我们发现，**LLM 和编码代理在能看到完整结构时，组合元素更可靠**：少漏包装层，少错层级，也更贴近示例。
+
+### 把文档带进代理
+
+你或你的 LLM 可以用 CLI 把同一份组件文档拉进上下文，包括组合、用法和示例：
+
+```bash
+npx shadcn@latest docs card
+```
+
+如果在用 [shadcn/skills](/docs/skills)，这一步会自动完成。

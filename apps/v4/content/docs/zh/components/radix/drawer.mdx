@@ -1,0 +1,131 @@
+---
+title: Drawer
+description: 用于 React 的抽屉组件。
+base: radix
+component: true
+links:
+  doc: https://vaul.emilkowal.ski/getting-started
+---
+
+<ComponentPreview styleName="radix-nova" name="drawer-demo" />
+
+## 关于
+
+Drawer 基于 [Vaul](https://github.com/emilkowalski/vaul)，作者是 [emilkowalski](https://twitter.com/emilkowalski)。
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add drawer
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install vaul
+```
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="drawer"
+  title="components/ui/drawer.tsx"
+  styleName="radix-nova"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
+```
+
+```tsx showLineNumbers
+<Drawer>
+  <DrawerTrigger>Open</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Are you absolutely sure?</DrawerTitle>
+      <DrawerDescription>This action cannot be undone.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerFooter>
+      <Button>Submit</Button>
+      <DrawerClose>
+        <Button variant="outline">Cancel</Button>
+      </DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+## 组合
+
+用下面的结构组合 `Drawer`：
+
+```text
+Drawer
+├── DrawerTrigger
+└── DrawerContent
+    ├── DrawerHeader
+    │   ├── DrawerTitle
+    │   └── DrawerDescription
+    └── DrawerFooter
+```
+
+## 可滚动内容
+
+内容滚动时，操作按钮保持可见。
+
+<ComponentPreview styleName="radix-nova" name="drawer-scrollable-content" />
+
+## 方向
+
+用 `direction` 设置抽屉从哪一侧滑出。可选 `top`、`right`、`bottom` 和 `left`。
+
+<ComponentPreview styleName="radix-nova" name="drawer-sides" />
+
+## 响应式对话框
+
+可以把 `Dialog` 和 `Drawer` 组合起来：桌面端渲染 `Dialog`，移动端渲染 `Drawer`。
+
+<ComponentPreview styleName="radix-nova" name="drawer-dialog" />
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="radix-nova" name="drawer-rtl" direction="rtl" />
+
+## API 参考
+
+完整 API 见 [Vaul 文档](https://vaul.emilkowal.ski/getting-started)。

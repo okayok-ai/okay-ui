@@ -1,0 +1,70 @@
+---
+title: Next.js
+description: 为 Next.js 应用添加深色模式。
+---
+
+<Steps>
+
+## 安装 next-themes
+
+先安装 `next-themes`：
+
+```bash
+npm install next-themes
+```
+
+## 创建 theme provider
+
+```tsx title="components/theme-provider.tsx" showLineNumbers
+"use client"
+
+import * as React from "react"
+import { ThemeProvider as NextThemesProvider } from "next-themes"
+
+export function ThemeProvider({
+  children,
+  ...props
+}: React.ComponentProps<typeof NextThemesProvider>) {
+  return <NextThemesProvider {...props}>{children}</NextThemesProvider>
+}
+```
+
+## 包裹根布局
+
+把 `ThemeProvider` 加到根布局，并给 `html` 标签加上 `suppressHydrationWarning`。
+
+```tsx {1,6,9-14,16} title="app/layout.tsx" showLineNumbers
+import { ThemeProvider } from "@/components/theme-provider"
+
+export default function RootLayout({ children }: RootLayoutProps) {
+  return (
+    <>
+      <html lang="en" suppressHydrationWarning>
+        <head />
+        <body>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            {children}
+          </ThemeProvider>
+        </body>
+      </html>
+    </>
+  )
+}
+```
+
+## 添加模式切换
+
+在站点上放一个模式切换，用来在浅色和深色模式之间切换。
+
+<ComponentPreview
+  styleName="new-york-v4"
+  name="mode-toggle"
+  className="[&_.preview]:items-start"
+/>
+
+</Steps>

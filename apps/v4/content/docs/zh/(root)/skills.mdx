@@ -1,0 +1,71 @@
+---
+title: Skills
+description: 让 AI 助手深入了解 shadcn/ui 的组件、写法和最佳实践。
+---
+
+Skills 给 Claude Code 这类 AI 助手提供与项目相关的 shadcn/ui 上下文。安装之后，助手会知道如何按你项目里正确的 API 和写法来查找、安装、组合和定制组件。
+
+例如，你可以让 AI 助手：
+
+- _「添加一个带邮箱和密码字段的登录表单。」_
+- _「做一个设置页，用表单更新个人资料。」_
+- _「做一个带侧边栏、统计卡片和数据表格的仪表盘。」_
+- _「切换到 --preset [CODE]」_
+- _「能从 @tailark 加一个 hero 吗？」_
+
+这个 skill 会读取项目的 `components.json`，把框架、别名、已安装组件、图标库和基础库提供给助手，让它第一次就能生成正确的代码。
+
+---
+
+## 安装
+
+```bash
+npx skills add shadcn/ui
+```
+
+这会把 shadcn skill 安装到你的项目里。安装后，AI 助手在处理 shadcn/ui 组件时会自动加载它。
+
+更多关于 skills 的说明见 [skills.sh](https://skills.sh)。
+
+---
+
+## 包含的内容
+
+这个 skill 向 AI 助手提供以下知识：
+
+### 项目上下文
+
+每次交互时，skill 会运行 `shadcn info --json`，读取项目配置：框架、Tailwind 版本、别名、基础库（`base`、`radix` 或 `aria`）、图标库、已安装组件，以及解析后的文件路径。
+
+### CLI 命令
+
+全部 CLI 命令的参考：`init`、`add`、`search`、`view`、`docs`、`diff`、`info` 和 `build`。包括标志、dry-run 模式、智能合并流程、预设和模板。
+
+### 主题与定制
+
+CSS 变量、OKLCH 颜色、深色模式、自定义颜色、圆角和组件变体如何工作。包含 Tailwind v3 和 v4 的说明。
+
+### 编写 Registry
+
+如何构建并发布自定义组件 Registry：`registry.json` 格式、条目类型、文件对象、依赖、CSS 变量、构建、托管和用户配置。
+
+### MCP 服务器
+
+shadcn MCP 服务器的配置和工具。AI 助手可以用它从 Registry 搜索、浏览并安装组件。
+
+---
+
+## 工作方式
+
+1. **检测项目** — 找到项目里的 `components.json` 时，skill 会激活。
+2. **注入上下文** — 运行 `shadcn info --json` 读取项目配置，并把结果注入助手的上下文。
+3. **约束写法** — 助手遵循 shadcn/ui 的组合规则：表单用 `FieldGroup`，选项组用 `ToggleGroup`，使用语义化颜色，以及对应基础库的正确 API。
+4. **查找组件** — 生成代码前，助手会用 `shadcn docs`、`shadcn search` 或 MCP 工具查找组件及其文档。
+
+## 进一步了解
+
+- [CLI](/docs/cli) — 完整的 CLI 命令参考
+- [MCP 服务器](/docs/mcp) — 连接 MCP 服务器以访问 Registry
+- [主题](/docs/theming) — CSS 变量与定制
+- [Registry](/docs/registry) — 构建并发布自定义 Registry
+- [skills.sh](https://skills.sh) — 进一步了解 AI skills

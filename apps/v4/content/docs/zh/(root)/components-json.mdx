@@ -1,0 +1,367 @@
+---
+title: components.json
+description: 项目配置。
+---
+
+`components.json` 文件保存项目的配置。
+
+我们用它来了解你的项目是如何搭建的，以及如何生成适合你项目的组件。
+
+<Callout className="mt-6" title="注意：`components.json` 文件是可选的">
+  **只有在使用 CLI** 向项目添加组件时才需要它。如果用复制粘贴的方式，不需要这个文件。
+</Callout>
+
+在项目里运行下面的命令，即可创建 `components.json`：
+
+```bash
+npx shadcn@latest init
+```
+
+更多信息见 <Link href="/docs/cli">CLI 部分</Link>。
+
+## $schema
+
+可以在[这里](/schema.json)查看 `components.json` 的 JSON Schema。
+
+```json title="components.json"
+{
+  "$schema": "https://ui.shadcn.com/schema.json"
+}
+```
+
+## style
+
+组件使用的风格。**初始化之后不能更改。**
+
+```json title="components.json"
+{
+  "style": "new-york"
+}
+```
+
+`default` 风格已弃用。请改用 `new-york`。
+
+## tailwind
+
+帮助 CLI 了解项目中 Tailwind CSS 如何配置。
+
+如何设置 Tailwind CSS，见 <Link href="/docs/installation">安装部分</Link>。
+
+### tailwind.config
+
+`tailwind.config.js` 文件所在路径。**Tailwind CSS v4 请留空。**
+
+```json title="components.json"
+{
+  "tailwind": {
+    "config": "tailwind.config.js" | "tailwind.config.ts"
+  }
+}
+```
+
+### tailwind.css
+
+把 Tailwind CSS 导入项目的那个 CSS 文件的路径。
+
+```json title="components.json"
+{
+  "tailwind": {
+    "css": "styles/global.css"
+  }
+}
+```
+
+### tailwind.baseColor
+
+用于为组件生成默认主题 token。**初始化之后不能更改。**
+
+```json title="components.json"
+{
+  "tailwind": {
+    "baseColor": "neutral" | "stone" | "zinc" | "mauve" | "olive" | "mist" | "taupe"
+  }
+}
+```
+
+### tailwind.cssVariables
+
+我们使用并推荐用 CSS 变量做主题。
+
+把 `tailwind.cssVariables` 设为 `true`，会生成 `background`、`foreground`、`primary` 这类语义化主题 token。设为 `false`，则改为生成内联的 Tailwind 颜色工具类。
+
+```json title="components.json"
+{
+  "tailwind": {
+    "cssVariables": `true` | `false`
+  }
+}
+```
+
+更多信息见 <Link href="/docs/theming">主题文档</Link>。
+
+**初始化之后不能更改。** 要在 CSS 变量和工具类之间切换，需要删除并重新安装组件。
+
+### tailwind.prefix
+
+Tailwind CSS 工具类使用的前缀。添加的组件会带上这个前缀。
+
+```json title="components.json"
+{
+  "tailwind": {
+    "prefix": "tw-"
+  }
+}
+```
+
+## rsc
+
+是否启用 React Server Components 支持。
+
+设为 `true` 时，CLI 会自动给客户端组件加上 `use client` 指令。
+
+```json title="components.json"
+{
+  "rsc": `true` | `false`
+}
+```
+
+## tsx
+
+在 TypeScript 和 JavaScript 组件之间选择。
+
+设为 `false` 时，组件会以 JavaScript 添加，文件扩展名为 `.jsx`。
+
+```json title="components.json"
+{
+  "tsx": `true` | `false`
+}
+```
+
+## aliases
+
+CLI 用这些值把生成的组件放到正确位置，并改写导入。
+
+可以用下面任一方式支撑这些别名：
+
+1. `tsconfig.json` 或 `jsconfig.json` 里的 `compilerOptions.paths`
+2. 启用 TypeScript 包导入解析后的 `package.json#imports`
+
+使用 CLI 时，`components.json` 里的别名仍然必填。它们告诉 CLI 哪些导入根路径对应 `components`、`ui`、`lib`、`hooks` 和 `utils`。
+
+<Callout className="mt-6">
+  **重要：** 如果使用 package imports，请在 `tsconfig.json` 里启用 `resolvePackageJsonImports`，并把 `moduleResolution` 设为 `"bundler"`。如果使用 `paths`，在适用时请确保别名包含 `src` 目录。
+</Callout>
+
+### 使用 `tsconfig` 或 `jsconfig` 的 paths
+
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+```
+
+### 使用 `package.json#imports`
+
+单包应用的推荐配置：
+
+```json title="package.json"
+{
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  }
+}
+```
+
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+    "resolvePackageJsonImports": true
+  }
+}
+```
+
+```json title="components.json"
+{
+  "aliases": {
+    "components": "#components",
+    "ui": "#components/ui",
+    "lib": "#lib",
+    "hooks": "#hooks",
+    "utils": "#lib/utils"
+  }
+}
+```
+
+`components.json` 里的别名仍然告诉 CLI 把 `components`、`ui`、`lib`、`hooks` 和 `utils` 放在哪里。`package.json#imports` 为这些 `#...` 说明符提供运行时和 TypeScript 解析。
+
+匹配到的 `imports` 目标也决定生成的 `#...` 导入是否保留文件扩展名：
+
+- `"#components/*": "./src/components/*"` 会保留源扩展名，可能生成
+  `#components/button.tsx` 这样的导入
+- `"#components/*": "./src/components/*.tsx"` 会去掉源扩展名，生成
+  `#components/button` 这样的导入
+
+Monorepo 见 <Link href="/docs/monorepo">monorepo 文档</Link>。工作区本地别名可以使用 `package.json#imports`，而 `@workspace/ui/components` 这类共享工作区导入，则从目标包的 `exports` 解析。
+
+各框架的具体配置见[包导入指南](/docs/package-imports)。
+
+### aliases.utils
+
+工具函数的导入别名。
+
+```json title="components.json"
+{
+  "aliases": {
+    "utils": "@/lib/utils"
+  }
+}
+```
+
+### aliases.components
+
+组件的导入别名。
+
+```json title="components.json"
+{
+  "aliases": {
+    "components": "@/components"
+  }
+}
+```
+
+### aliases.ui
+
+`ui` 组件的导入别名。
+
+CLI 用 `aliases.ui` 的值决定把 `ui` 组件放在哪里。如果想自定义 `ui` 组件的安装目录，使用这项配置。
+
+```json title="components.json"
+{
+  "aliases": {
+    "ui": "@/app/ui"
+  }
+}
+```
+
+### aliases.lib
+
+`lib` 函数的导入别名，例如 `format-date` 或 `generate-id`。
+
+```json title="components.json"
+{
+  "aliases": {
+    "lib": "@/lib"
+  }
+}
+```
+
+### aliases.hooks
+
+`hooks` 的导入别名，例如 `use-media-query` 或 `use-toast`。
+
+```json title="components.json"
+{
+  "aliases": {
+    "hooks": "@/hooks"
+  }
+}
+```
+
+## registries
+
+为项目配置多个资源 Registry。这样就可以从多种来源安装组件、库、工具函数和其他资源，包括私有 Registry。
+
+详细说明见 <Link href="/docs/registry/namespace">命名空间 Registry</Link> 文档。
+
+### 基本配置
+
+用 URL 模板配置 Registry：
+
+```json title="components.json"
+{
+  "registries": {
+    "@v0": "https://v0.dev/chat/b/{name}",
+    "@acme": "https://registry.acme.com/{name}.json",
+    "@internal": "https://internal.company.com/{name}.json"
+  }
+}
+```
+
+安装时，`{name}` 占位符会被替换成资源名。
+
+### 带认证的高级配置
+
+需要认证的私有 Registry：
+
+```json title="components.json"
+{
+  "registries": {
+    "@private": {
+      "url": "https://api.company.com/registry/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${REGISTRY_TOKEN}",
+        "X-API-Key": "${API_KEY}"
+      },
+      "params": {
+        "version": "latest"
+      }
+    }
+  }
+}
+```
+
+`${VAR_NAME}` 格式的环境变量会自动从你的环境中展开。
+
+### 使用带命名空间的 Registry
+
+配置好之后，用命名空间语法安装资源：
+
+```bash
+# Install from a configured registry
+npx shadcn@latest add @v0/dashboard
+
+# Install from private registry
+npx shadcn@latest add @private/button
+
+# Install multiple resources
+npx shadcn@latest add @acme/header @internal/auth-utils
+```
+
+### 示例：多个 Registry
+
+```json title="components.json"
+{
+  "registries": {
+    "@shadcn": "https://ui.shadcn.com/r/{name}.json",
+    "@company-ui": {
+      "url": "https://registry.company.com/ui/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${COMPANY_TOKEN}"
+      }
+    },
+    "@team": {
+      "url": "https://team.company.com/{name}.json",
+      "params": {
+        "team": "frontend",
+        "version": "${REGISTRY_VERSION}"
+      }
+    }
+  }
+}
+```
+
+这份配置让你可以：
+
+- 从 shadcn/ui 安装公开组件
+- 通过认证访问公司的私有 UI 组件
+- 使用带版本的团队资源
+
+认证的更多信息见 <Link href="/docs/registry/authentication">认证</Link> 文档。

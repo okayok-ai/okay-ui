@@ -1,0 +1,41 @@
+---
+title: 2026 年 9 月 - cn
+description: 组件现在从 cn 包导入 cn。一个依赖代替两个，也不再需要在本地维护辅助函数。
+date: 2026-09-03
+---
+
+**每个 shadcn 组件现在都从 `cn` 包导入 `cn`。**
+
+多年来，每个 shadcn 项目都从 `lib/utils.ts` 里同样的五行开始：导入 `clsx`，导入 `twMerge`，把一个套进另一个，再导出为 `cn`。能用，但意味着两个依赖，还要有一个辅助函数，每个项目、每个 Registry 都得复制一份。
+
+我们把它收进了一个包。[`cn`](https://github.com/shadcn-ui/cn) 可以直接替换 `twMerge(clsx(...))`。它更小、更快，API 相同，调用处不用改。
+
+```tsx
+import { cn } from "cn"
+
+;<div className={cn("flex items-center", className)} />
+```
+
+## 改了什么
+
+- Registry 组件、block 和示例从 `cn` 导入 `cn`，不再从 `@/lib/utils` 导入。
+- `npx shadcn init` 会安装 `cn`，并生成一行的 `lib/utils.ts`。
+- 每个使用 `cn` 的 Registry 条目都把它声明为依赖，所以这次改动之前创建的项目，运行 `npx shadcn add` 时也会装上它。
+
+## lib/utils.ts
+
+`utils` 这个 Registry 条目还在。它现在重新导出 `cn`，你自己的代码继续能用，项目辅助函数也仍有一个统一入口。
+
+```ts title="lib/utils.ts"
+export { cn } from "cn"
+```
+
+## 现有项目
+
+不会坏。你的 `lib/utils.ts` 继续工作，新组件会在它旁边安装 `cn`。如果要把项目其余部分也迁过去，并去掉 `clsx` 和 `tailwind-merge`，运行迁移：
+
+```bash
+npx shadcn@latest migrate cn
+```
+
+它会改写导入，替换 `twMerge(clsx(...))` 调用，并在没有引用时移除旧包。详见 [CLI 文档](/docs/cli#migrate-cn)。

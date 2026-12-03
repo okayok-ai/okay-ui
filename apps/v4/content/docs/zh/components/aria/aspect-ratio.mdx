@@ -1,0 +1,94 @@
+---
+title: Aspect Ratio
+description: 按指定比例显示内容。
+base: aria
+component: true
+---
+
+<ComponentPreview name="aspect-ratio-demo" styleName="aria-nova" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add aspect-ratio
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>把下面的代码复制到项目中。</Step>
+
+<ComponentSource
+  name="aspect-ratio"
+  title="components/ui/aspect-ratio.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>按你的项目设置更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import { AspectRatio } from "@/components/ui/aspect-ratio"
+```
+
+```tsx showLineNumbers
+<AspectRatio ratio={16 / 9}>
+  <Image src="..." alt="Image" className="rounded-md object-cover" />
+</AspectRatio>
+```
+
+## 正方形
+
+用 `ratio={1 / 1}` 得到正方形比例，适合按正方形显示图片。
+
+<ComponentPreview name="aspect-ratio-square" styleName="aria-nova" />
+
+## 纵向
+
+用 `ratio={9 / 16}` 得到纵向比例，适合按纵向显示图片。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="aspect-ratio-portrait"
+  previewClassName="h-96"
+/>
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="aspect-ratio-rtl"
+  direction="rtl"
+  previewClassName="h-96"
+/>
+
+## API 参考
+
+### AspectRatio
+
+`AspectRatio` 按指定比例显示内容。
+
+| 属性        | 类型     | 默认值 | 必填 |
+| ----------- | -------- | ------ | ---- |
+| `ratio`     | `number` | -      | 是   |
+| `className` | `string` | -      | 否   |

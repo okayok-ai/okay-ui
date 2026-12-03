@@ -1,0 +1,161 @@
+---
+title: Button
+description: 显示按钮，或看起来像按钮的组件。
+featured: true
+base: base
+component: true
+---
+
+<ComponentPreview styleName="base-nova" name="button-demo" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add button
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install @base-ui/react
+```
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="button"
+  title="components/ui/button.tsx"
+  styleName="base-nova"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { Button } from "@/components/ui/button"
+```
+
+```tsx
+<Button variant="outline">Button</Button>
+```
+
+## 光标
+
+Tailwind v4 把按钮的光标从 `cursor: pointer` [改成了](https://tailwindcss.com/docs/upgrade-guide#buttons-use-the-default-cursor) `cursor: default`。
+
+如果要保留 `cursor: pointer`，把下面的代码加到 CSS 文件里：
+
+也可以在初始化项目时用 `npx shadcn@latest init --pointer` 开启。
+
+```css showLineNumbers title="globals.css"
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+```
+
+## 尺寸
+
+用 `size` 改变按钮尺寸。
+
+<ComponentPreview styleName="base-nova" name="button-size" />
+
+## 默认
+
+<ComponentPreview styleName="base-nova" name="button-default" />
+
+## 描边
+
+<ComponentPreview styleName="base-nova" name="button-outline" />
+
+## 次要
+
+<ComponentPreview styleName="base-nova" name="button-secondary" />
+
+## 幽灵
+
+<ComponentPreview styleName="base-nova" name="button-ghost" />
+
+## 破坏性
+
+<ComponentPreview styleName="base-nova" name="button-destructive" />
+
+## 链接
+
+<ComponentPreview styleName="base-nova" name="button-link" />
+
+## 图标
+
+<ComponentPreview styleName="base-nova" name="button-icon" />
+
+## 带图标
+
+记得给图标加上 `data-icon="inline-start"` 或 `data-icon="inline-end"`，间距才正确。
+
+<ComponentPreview styleName="base-nova" name="button-with-icon" />
+
+## 圆角
+
+用 `rounded-full` 把按钮变成全圆角。
+
+<ComponentPreview styleName="base-nova" name="button-rounded" />
+
+## Spinner
+
+在按钮里放 `<Spinner />` 表示加载中。记得给 Spinner 加上 `data-icon="inline-start"` 或 `data-icon="inline-end"`，间距才正确。
+
+<ComponentPreview styleName="base-nova" name="button-spinner" />
+
+## Button Group
+
+要用按钮组，使用 `ButtonGroup`。详见 [Button Group](/docs/components/base/button-group) 文档。
+
+<ComponentPreview styleName="base-nova" name="button-group-demo" />
+
+## 作为链接
+
+可以用 `buttonVariants` 让链接看起来像按钮。
+
+**不要用 `<Button render={<a />} nativeButton={false} />` 做链接。** Base UI 的 `Button` 总会加上 `role="button"`，这会覆盖 `<a>` 上的链接语义。请改用 `buttonVariants` 配合普通 `<a>`。
+
+<ComponentPreview styleName="base-nova" name="button-render" />
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="base-nova" name="button-rtl" direction="rtl" />
+
+## API 参考
+
+### Button
+
+`Button` 是对 `button` 元素的封装，提供多种样式和功能。
+
+| 属性      | 类型                                                                                 | 默认值      |
+| --------- | ------------------------------------------------------------------------------------ | ----------- |
+| `variant` | `"default" \| "outline" \| "ghost" \| "destructive" \| "secondary" \| "link"`        | `"default"` |
+| `size`    | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` |

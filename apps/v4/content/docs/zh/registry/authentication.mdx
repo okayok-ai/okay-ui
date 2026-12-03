@@ -1,0 +1,399 @@
+---
+title: 认证
+description: 用认证保护 Registry，提供私有和个性化组件。
+---
+
+认证让你可以运行私有 Registry、控制谁能访问组件，并为不同团队或用户提供不同内容。本指南介绍常见的认证方式以及如何配置。
+
+认证可以支持这些场景：
+
+- **私有组件**：保护业务逻辑和内部组件
+- **团队专属资源**：给不同团队不同的组件
+- **访问控制**：限制谁能看到敏感或实验性组件
+- **使用分析**：查看组织里谁在使用哪些组件
+- **许可**：控制谁能获得高级或已授权的组件
+
+## 常见认证方式
+
+### 基于 Token 的认证
+
+最常见的做法是使用 Bearer token 或 API key：
+
+```json title="components.json"
+{
+  "registries": {
+    "@private": {
+      "url": "https://registry.company.com/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${REGISTRY_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+在环境变量中设置 token：
+
+```bash title=".env.local"
+REGISTRY_TOKEN=your_secret_token_here
+```
+
+### API Key 认证
+
+有些 Registry 在请求头中使用 API key：
+
+```json title="components.json"
+{
+  "registries": {
+    "@company": {
+      "url": "https://api.company.com/registry/{name}.json",
+      "headers": {
+        "X-API-Key": "${API_KEY}",
+        "X-Workspace-Id": "${WORKSPACE_ID}"
+      }
+    }
+  }
+}
+```
+
+### 查询参数认证
+
+更简单的配置可以使用查询参数：
+
+```json title="components.json"
+{
+  "registries": {
+    "@internal": {
+      "url": "https://registry.company.com/{name}.json",
+      "params": {
+        "token": "${ACCESS_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+这会生成：`https://registry.company.com/button.json?token=your_token`
+
+## 服务端实现
+
+下面是给 Registry 服务器加上认证的做法：
+
+### Next.js API 路由示例
+
+```typescript title="app/api/registry/[name]/route.ts"
+import { NextRequest, NextResponse } from "next/server"
+
+export async function GET(
+  request: NextRequest,
+  { params }: { params: { name: string } }
+) {
+  // Get token from Authorization header.
+  const authHeader = request.headers.get("authorization")
+  const token = authHeader?.replace("Bearer ", "")
+
+  // Or from query parameters.
+  const queryToken = request.nextUrl.searchParams.get("token")
+
+  // Check if token is valid.
+  if (!isValidToken(token || queryToken)) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  }
+
+  // Check if token can access this component.
+  if (!hasAccessToComponent(token, params.name)) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  }
+
+  // Return the component.
+  const component = await getComponent(params.name)
+  return NextResponse.json(component)
+}
+
+function isValidToken(token: string | null) {
+  // Add your token validation logic here.
+  // Check against database, JWT validation, etc.
+  return token === process.env.VALID_TOKEN
+}
+
+function hasAccessToComponent(token: string, componentName: string) {
+  // Add role-based access control here.
+  // Check if token can access specific component.
+  return true // Your logic here.
+}
+```
+
+### Express.js 示例
+
+```javascript title="server.js"
+app.get("/registry/:name.json", (req, res) => {
+  const token = req.headers.authorization?.replace("Bearer ", "")
+
+  if (!isValidToken(token)) {
+    return res.status(401).json({ error: "Unauthorized" })
+  }
+
+  const component = getComponent(req.params.name)
+  if (!component) {
+    return res.status(404).json({ error: "Component not found" })
+  }
+
+  res.json(component)
+})
+```
+
+## 进阶认证方式
+
+### 基于团队的访问
+
+给不同团队不同的组件：
+
+```typescript title="api/registry/route.ts"
+async function GET(request: NextRequest) {
+  const token = extractToken(request)
+  const team = await getTeamFromToken(token)
+
+  // Get components for this team.
+  const components = await getComponentsForTeam(team)
+  return NextResponse.json(components)
+}
+```
+
+### 按用户个性化的 Registry
+
+根据用户偏好提供组件：
+
+```typescript
+async function GET(request: NextRequest) {
+  const user = await authenticateUser(request)
+
+  // Get user's style and framework preferences.
+  const preferences = await getUserPreferences(user.id)
+
+  // Get personalized component version.
+  const component = await getPersonalizedComponent(params.name, preferences)
+
+  return NextResponse.json(component)
+}
+```
+
+### 临时访问 Token
+
+使用会过期的 token 来提高安全性：
+
+```typescript
+interface TemporaryToken {
+  token: string
+  expiresAt: Date
+  scope: string[]
+}
+
+async function validateTemporaryToken(token: string) {
+  const tokenData = await getTokenData(token)
+
+  if (!tokenData) return false
+  if (new Date() > tokenData.expiresAt) return false
+
+  return true
+}
+```
+
+## 多 Registry 认证
+
+借助 [带命名空间的 Registry](/docs/registry/namespace)，可以为多个 Registry 配置不同的认证：
+
+```json title="components.json"
+{
+  "registries": {
+    "@public": "https://public.company.com/{name}.json",
+    "@internal": {
+      "url": "https://internal.company.com/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${INTERNAL_TOKEN}"
+      }
+    },
+    "@premium": {
+      "url": "https://premium.company.com/{name}.json",
+      "headers": {
+        "X-License-Key": "${LICENSE_KEY}"
+      }
+    }
+  }
+}
+```
+
+这样你可以：
+
+- 混用公开和私有 Registry
+- 为每个 Registry 使用不同的认证
+- 按访问级别组织组件
+
+## 安全实践
+
+### 使用环境变量
+
+不要把 token 提交到版本控制。始终使用环境变量：
+
+```bash title=".env.local"
+REGISTRY_TOKEN=your_secret_token_here
+API_KEY=your_api_key_here
+```
+
+然后在 `components.json` 中引用它们：
+
+```json
+{
+  "registries": {
+    "@private": {
+      "url": "https://registry.company.com/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${REGISTRY_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+### 使用 HTTPS
+
+Registry 始终使用 HTTPS URL，以保护传输中的 token：
+
+```json
+{
+  "@secure": "https://registry.company.com/{name}.json" // ✅
+  "@insecure": "http://registry.company.com/{name}.json" // ❌
+}
+```
+
+### 加上速率限制
+
+保护 Registry 免受滥用：
+
+```typescript
+import rateLimit from "express-rate-limit"
+
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100, // limit each IP to 100 requests per windowMs
+})
+
+app.use("/registry", limiter)
+```
+
+### 轮换 Token
+
+定期更换访问 token：
+
+```typescript
+// Create new token with expiration.
+function generateToken() {
+  const token = crypto.randomBytes(32).toString("hex")
+  const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) // 30 days.
+
+  return { token, expiresAt }
+}
+```
+
+### 记录访问
+
+跟踪 Registry 访问，用于安全和数据分析：
+
+```typescript
+async function logAccess(request: Request, component: string, userId: string) {
+  await db.accessLog.create({
+    timestamp: new Date(),
+    userId,
+    component,
+    ip: request.ip,
+    userAgent: request.headers["user-agent"],
+  })
+}
+```
+
+## 测试认证
+
+在本地测试已认证的 Registry：
+
+```bash
+# Test with curl.
+curl -H "Authorization: Bearer your_token" \
+  https://registry.company.com/button.json
+
+# Test with the CLI.
+REGISTRY_TOKEN=your_token npx shadcn@latest add @private/button
+```
+
+## 错误处理
+
+shadcn CLI 会妥善处理认证错误：
+
+- **401 Unauthorized**：Token 无效或缺失
+- **403 Forbidden**：Token 没有该资源的权限
+- **429 Too Many Requests**：超出速率限制
+
+### 自定义错误信息
+
+Registry 服务器可以在响应体中返回自定义错误信息，CLI 会把它们展示给用户：
+
+```typescript
+// Registry server returns custom error
+return NextResponse.json(
+  {
+    error: "Unauthorized",
+    message:
+      "Your subscription has expired. Please renew at company.com/billing",
+  },
+  { status: 403 }
+)
+```
+
+用户会看到：
+
+```txt
+Your subscription has expired. Please renew at company.com/billing
+```
+
+这有助于提供针对具体场景的指引：
+
+```typescript
+// Different error messages for different scenarios
+if (!token) {
+  return NextResponse.json(
+    {
+      error: "Unauthorized",
+      message:
+        "Authentication required. Set REGISTRY_TOKEN in your .env.local file",
+    },
+    { status: 401 }
+  )
+}
+
+if (isExpiredToken(token)) {
+  return NextResponse.json(
+    {
+      error: "Unauthorized",
+      message: "Token expired. Request a new token at company.com/tokens",
+    },
+    { status: 401 }
+  )
+}
+
+if (!hasTeamAccess(token, component)) {
+  return NextResponse.json(
+    {
+      error: "Forbidden",
+      message: `Component '${component}' is restricted to the Design team`,
+    },
+    { status: 403 }
+  )
+}
+```
+
+## 下一步
+
+要为多个 Registry 配置认证和更进阶的模式，见 [带命名空间的 Registry](/docs/registry/namespace) 文档。其中涵盖：
+
+- 配置多个已认证的 Registry
+- 为每个命名空间使用不同的认证
+- 跨 Registry 的依赖解析
+- 进阶认证模式

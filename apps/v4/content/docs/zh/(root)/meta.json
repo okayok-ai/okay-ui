@@ -1,0 +1,24 @@
+{
+  "title": "开始使用",
+  "pages": [
+    "index",
+    "[安装](/docs/installation)",
+    "components-json",
+    "package-imports",
+    "theming",
+    "typeset",
+    "[深色模式](/docs/dark-mode)",
+    "[RTL](/docs/rtl)",
+    "[CLI](/docs/cli)",
+    "monorepo",
+    "skills",
+    "javascript",
+    "blocks",
+    "figma",
+    "[更新日志](/docs/changelog)",
+    "[llms.txt](/llms.txt)",
+    "legacy",
+    "!official",
+    "!new"
+  ]
+}

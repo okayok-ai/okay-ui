@@ -1,0 +1,45 @@
+---
+title: 2026 年 5 月 - 介绍 Rhea
+description: 更紧凑的 Luma。更小的间距。更密的表面。为需要专注的产品界面而做。
+date: 2026-05-26
+---
+
+介绍 Rhea，一套新的 shadcn/ui 样式。更紧凑的 Luma。更小的间距。更密的表面。为需要专注的产品界面而做。
+
+<a href="/create?preset=b27GcrRo">
+  <Image
+    src="/images/rhea-light.png"
+    width="3840"
+    height="2160"
+    alt="Rhea style preview"
+    className="mt-6 w-full overflow-hidden rounded-2xl border dark:hidden"
+  />
+  <Image
+    src="/images/rhea-dark.png"
+    width="3840"
+    height="2160"
+    alt="Rhea style preview"
+    className="mt-6 hidden w-full overflow-hidden rounded-2xl border shadow-sm dark:block"
+  />
+  <span className="sr-only">在 shadcn/create 中试用 Rhea</span>
+</a>
+
+Rhea 来自我们经常听到的一个简单需求：要 Luma，但更紧凑。我们看了人们怎么用新样式、又在要什么，规律很清楚。很多团队想要 Luma 的柔和与形状，同时要更紧的间距、更小的控件和更高的信息密度。
+
+Rhea 保留同样的圆角基础，但为在意空间的产品界面做得更紧凑。按钮、输入框、菜单、卡片和列表都稍微收一点，界面能放更多内容，又不会显得挤。
+
+## 为什么要新样式？
+
+我们考虑过把这做成 Luma 的间距调整，但 `--spacing` 是一个乘数。改它会改变应用里熟悉的工具类含义。`p-2`、`w-4` 和 `m-16` 就不再是原来的尺寸。
+
+这个代价不合适。紧凑不该强迫你重新学习 Tailwind 的间距刻度，也不该让你怀疑同一个工具类在不同样式里意思不同。
+
+所以 Rhea 是一套新样式。我们可以直接调整组件尺寸、间隙和密度，同时让底层工具类刻度保持可预期。
+
+现在可在 [shadcn/create](/create) 中使用，Radix 和 Base UI 都支持。
+
+<Button asChild size="sm">
+  <Link href="/create?preset=b27GcrRo" className="mt-6 no-underline!">
+    试用 Rhea
+  </Link>
+</Button>

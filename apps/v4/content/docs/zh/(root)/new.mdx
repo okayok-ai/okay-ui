@@ -1,0 +1,106 @@
+---
+title: 项目已就绪
+description: 你已经用 shadcn/ui 创建了一个新项目。
+---
+
+下面几件事可以帮助你开始用 shadcn/ui 构建。
+
+## 添加组件
+
+用 CLI 把组件加到项目里。
+
+```bash
+npx shadcn@latest add button
+```
+
+然后在代码里导入并使用。
+
+```tsx title="app/page.tsx"
+import { Button } from "@/components/ui/button"
+
+export default function Home() {
+  return <Button>Click me</Button>
+}
+```
+
+和传统组件库不同，shadcn/ui 会把组件源码直接加到项目的 `components/ui/` 下。代码归你所有，可以按需要定制。
+
+可以一次添加多个组件，也可以添加全部可用组件。
+
+```bash
+npx shadcn@latest add button card input label
+```
+
+```bash
+npx shadcn@latest add --all
+```
+
+在 [组件](/docs/components) 页面浏览全部组件。
+
+## 定制主题
+
+可以直接在 CSS 文件里改主题。进一步了解 [主题](/docs/theming)，以及如何使用 CSS 变量或工具类。
+
+如果想试一个新预设，可以在 [Create 页面](/create) 上可视化创建自定义主题，再用预设代码应用到项目。
+
+```bash
+npx shadcn@latest init --preset [CODE]
+```
+
+## 添加区块
+
+可以用 CLI 把区块加到项目里。
+
+```bash
+npx shadcn@latest add login-03
+```
+
+这会把 `login-03` 区块加到项目里。在代码中导入并使用。
+
+```tsx title="app/page.tsx"
+import { Login03 } from "@/components/login-03"
+
+export default function Home() {
+  return <Login03 />
+}
+```
+
+## 从 Registry 安装
+
+shadcn/ui 有一个不断增长的社区 Registry 生态。可以用 CLI 从任意 Registry URL 安装组件。
+
+```bash
+npx shadcn@latest add @[registry]/[name]
+```
+
+在 [Registry 目录](/docs/directory) 查看可用的 Registry。
+
+## 用 AI 构建
+
+shadcn/ui 为配合 AI 而设计。AI 助手可以阅读项目里的组件源码，理解 API，并把它们组合起来做页面和功能。
+
+可以试试这些提示：
+
+- _「做一个注册页，表单包含姓名、邮箱和密码。」_
+- _「做一个设置页，用表单更新个人资料。」_
+- _「做一个带页头、统计卡片和数据表格的仪表盘。」_
+
+## 安装 shadcn Skills
+
+在 AI 助手里安装 shadcn skill。这样助手就能访问完整的组件 Registry、文档和搜索。
+
+```bash
+npx skills add shadcn/ui
+```
+
+进一步了解 [skills](/docs/skills)。
+
+## 连接 MCP 服务器
+
+shadcn MCP 服务器让 AI 助手可以访问完整的组件 Registry、文档和搜索。在编辑器里连接它，体验最好。
+
+```bash
+npx shadcn@latest mcp init
+```
+
+详见 [MCP 服务器](/docs/mcp) 页面。

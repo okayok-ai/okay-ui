@@ -1,0 +1,243 @@
+---
+title: Button Group
+description: 把相关按钮放在一起，并保持一致样式的容器。
+base: radix
+component: true
+---
+
+<ComponentPreview styleName="radix-nova" name="button-group-demo" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add button-group
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install radix-ui
+```
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="button-group"
+  title="components/ui/button-group.tsx"
+  styleName="radix-nova"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+} from "@/components/ui/button-group"
+```
+
+```tsx
+<ButtonGroup>
+  <Button>Button 1</Button>
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+## 组合
+
+用下面的结构组合 `ButtonGroup`：
+
+```text
+ButtonGroup
+├── Button or Input
+├── ButtonGroupSeparator
+└── ButtonGroupText
+```
+
+## 无障碍
+
+- `ButtonGroup` 的 `role` 为 `group`。
+- 用 <Kbd>Tab</Kbd> 在组内按钮之间移动。
+- 用 `aria-label` 或 `aria-labelledby` 为按钮组命名。
+
+```tsx showLineNumbers
+<ButtonGroup aria-label="Button group">
+  <Button>Button 1</Button>
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+## ButtonGroup 与 ToggleGroup
+
+- 要给一组执行操作的按钮分组时，用 `ButtonGroup`。
+- 要给一组切换状态的按钮分组时，用 `ToggleGroup`。
+
+## 方向
+
+用 `orientation` 改变按钮组的布局方向。
+
+<ComponentPreview styleName="radix-nova" name="button-group-orientation" />
+
+## 尺寸
+
+在各个按钮上用 `size` 控制尺寸。
+
+<ComponentPreview styleName="radix-nova" name="button-group-size" />
+
+## <span id="nested">嵌套</span>
+
+嵌套 `<ButtonGroup>`，做出带间距的按钮组。
+
+<ComponentPreview styleName="radix-nova" name="button-group-nested" />
+
+## 分隔符
+
+`ButtonGroupSeparator` 在组内从视觉上分开按钮。
+
+`outline` 变体的按钮自带边框，不需要分隔符。其他变体建议加分隔符，层次更清楚。
+
+<ComponentPreview styleName="radix-nova" name="button-group-separator" />
+
+## 分裂按钮
+
+用 `ButtonGroupSeparator` 隔开两个按钮，做成分裂按钮组。
+
+<ComponentPreview styleName="radix-nova" name="button-group-split" />
+
+## Input
+
+用按钮包住 `Input`。
+
+<ComponentPreview styleName="radix-nova" name="button-group-input" />
+
+## Input Group
+
+包住 `InputGroup`，做出更复杂的输入布局。
+
+<ComponentPreview styleName="radix-nova" name="button-group-input-group" />
+
+## Dropdown Menu
+
+用 `DropdownMenu` 做成带下拉的分裂按钮组。
+
+<ComponentPreview styleName="radix-nova" name="button-group-dropdown" />
+
+## Select
+
+和 `Select` 搭配使用。
+
+<ComponentPreview styleName="radix-nova" name="button-group-select" />
+
+## Popover
+
+和 `Popover` 一起使用。
+
+<ComponentPreview styleName="radix-nova" name="button-group-popover" />
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="button-group-rtl"
+  direction="rtl"
+/>
+
+## API 参考
+
+### ButtonGroup
+
+`ButtonGroup` 把相关按钮放在一起，并保持一致样式。
+
+| 属性          | 类型                         | 默认值         |
+| ------------- | ---------------------------- | -------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+
+```tsx
+<ButtonGroup>
+  <Button>Button 1</Button>
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+嵌套多个按钮组，可以做出带间距的复杂布局。详见 [嵌套](#nested) 示例。
+
+```tsx
+<ButtonGroup>
+  <ButtonGroup />
+  <ButtonGroup />
+</ButtonGroup>
+```
+
+### ButtonGroupSeparator
+
+`ButtonGroupSeparator` 在组内从视觉上分开按钮。
+
+| 属性          | 类型                         | 默认值       |
+| ------------- | ---------------------------- | ------------ |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+
+```tsx
+<ButtonGroup>
+  <Button>Button 1</Button>
+  <ButtonGroupSeparator />
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+### ButtonGroupText
+
+用这个组件在按钮组里显示文字。
+
+| 属性      | 类型      | 默认值  |
+| --------- | --------- | ------- |
+| `asChild` | `boolean` | `false` |
+
+```tsx
+<ButtonGroup>
+  <ButtonGroupText>Text</ButtonGroupText>
+  <Button>Button</Button>
+</ButtonGroup>
+```
+
+用 `asChild` 把自定义组件渲染成这段文字，例如 label。
+
+```tsx showLineNumbers
+import { ButtonGroupText } from "@/components/ui/button-group"
+import { Label } from "@/components/ui/label"
+
+export function ButtonGroupTextDemo() {
+  return (
+    <ButtonGroup>
+      <ButtonGroupText asChild>
+        <Label htmlFor="name">Text</Label>
+      </ButtonGroupText>
+      <Input placeholder="Type something here..." id="name" />
+    </ButtonGroup>
+  )
+}
+```

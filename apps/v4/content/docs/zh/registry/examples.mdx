@@ -1,0 +1,1044 @@
+---
+title: 示例
+description: "Registry 条目示例：样式、组件、CSS 变量等。"
+---
+
+## registry:style
+
+### 扩展 shadcn/ui 的自定义样式
+
+下面的 Registry 条目是一套扩展 shadcn/ui 的自定义样式。运行 `npx shadcn init` 时，它会：
+
+- 把 `@tabler/icons-react` 安装为依赖。
+- 把 `login-01` block 和 `calendar` 组件加到项目中。
+- 从远程 Registry 添加 `editor`。
+- 把 `font-sans` 变量设为 `Inter, sans-serif`。
+- 在 light 和 dark 模式中安装 `brand` 颜色。
+
+```json title="example-style.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "example-style",
+  "type": "registry:style",
+  "dependencies": ["@tabler/icons-react"],
+  "registryDependencies": [
+    "login-01",
+    "calendar",
+    "https://example.com/r/editor.json"
+  ],
+  "cssVars": {
+    "theme": {
+      "font-sans": "Inter, sans-serif"
+    },
+    "light": {
+      "brand": "20 14.3% 4.1%"
+    },
+    "dark": {
+      "brand": "20 14.3% 4.1%"
+    }
+  }
+}
+```
+
+### 从零开始的自定义样式
+
+下面的 Registry 条目是一套从零开始的自定义样式，见 `extends: none` 字段。
+
+它可以用来从零创建新样式，也就是自定义组件、CSS 变量、依赖等。
+
+运行 `npx shadcn add` 时，它会：
+
+- 把 `cn` 安装为依赖。
+- 从 shadcn/ui Registry 添加 `utils` 条目。
+- 从远程 Registry 添加 `button`、`input`、`label` 和 `select` 组件。
+- 安装新的 CSS 变量：`main`、`bg`、`border`、`text`、`ring`。
+
+```json title="example-style.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "new-style",
+  "type": "registry:style",
+  "dependencies": ["cn"],
+  "registryDependencies": [
+    "utils",
+    "https://example.com/r/button.json",
+    "https://example.com/r/input.json",
+    "https://example.com/r/label.json",
+    "https://example.com/r/select.json"
+  ],
+  "cssVars": {
+    "theme": {
+      "font-sans": "Inter, sans-serif"
+    },
+    "light": {
+      "main": "#88aaee",
+      "bg": "#dfe5f2",
+      "border": "#000",
+      "text": "#000",
+      "ring": "#000"
+    },
+    "dark": {
+      "main": "#88aaee",
+      "bg": "#272933",
+      "border": "#000",
+      "text": "#e6e6e6",
+      "ring": "#fff"
+    }
+  }
+}
+```
+
+## registry:theme
+
+### 自定义主题
+
+```json title="example-theme.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-theme",
+  "type": "registry:theme",
+  "cssVars": {
+    "light": {
+      "background": "oklch(1 0 0)",
+      "foreground": "oklch(0.141 0.005 285.823)",
+      "primary": "oklch(0.546 0.245 262.881)",
+      "primary-foreground": "oklch(0.97 0.014 254.604)",
+      "ring": "oklch(0.746 0.16 232.661)",
+      "sidebar-primary": "oklch(0.546 0.245 262.881)",
+      "sidebar-primary-foreground": "oklch(0.97 0.014 254.604)",
+      "sidebar-ring": "oklch(0.746 0.16 232.661)"
+    },
+    "dark": {
+      "background": "oklch(1 0 0)",
+      "foreground": "oklch(0.141 0.005 285.823)",
+      "primary": "oklch(0.707 0.165 254.624)",
+      "primary-foreground": "oklch(0.97 0.014 254.604)",
+      "ring": "oklch(0.707 0.165 254.624)",
+      "sidebar-primary": "oklch(0.707 0.165 254.624)",
+      "sidebar-primary-foreground": "oklch(0.97 0.014 254.604)",
+      "sidebar-ring": "oklch(0.707 0.165 254.624)"
+    }
+  }
+}
+```
+
+### 自定义颜色
+
+下面的样式会先用 shadcn/ui 的默认值初始化，再添加自定义的 `brand` 颜色。
+
+```json title="example-style.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-style",
+  "type": "registry:style",
+  "cssVars": {
+    "light": {
+      "brand": "oklch(0.99 0.00 0)"
+    },
+    "dark": {
+      "brand": "oklch(0.14 0.00 286)"
+    }
+  }
+}
+```
+
+## registry:block
+
+### 自定义 block
+
+这个 block 会安装来自 shadcn/ui Registry 的 `login-01` block。
+
+```json title="login-01.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "login-01",
+  "type": "registry:block",
+  "description": "A simple login form.",
+  "registryDependencies": ["button", "card", "input", "label"],
+  "files": [
+    {
+      "path": "blocks/login-01/page.tsx",
+      "content": "import { LoginForm } ...",
+      "type": "registry:page",
+      "target": "app/login/page.tsx"
+    },
+    {
+      "path": "blocks/login-01/components/login-form.tsx",
+      "content": "...",
+      "type": "registry:component"
+    }
+  ]
+}
+```
+
+### 安装 block 并覆盖基础组件
+
+你可以从 shadcn/ui Registry 安装一个 block，再用自己的基础组件覆盖原来的。
+
+运行 `npx shadcn add` 时，它会：
+
+- 从 shadcn/ui Registry 添加 `login-01` block。
+- 用来自远程 Registry 的 `button`、`input` 和 `label` 覆盖原来的基础组件。
+
+```json title="example-style.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-login",
+  "type": "registry:block",
+  "registryDependencies": [
+    "login-01",
+    "https://example.com/r/button.json",
+    "https://example.com/r/input.json",
+    "https://example.com/r/label.json"
+  ]
+}
+```
+
+## registry:ui
+
+### UI 组件
+
+`registry:ui` 条目是可复用的 UI 组件。它可以有依赖、Registry 依赖和 CSS 变量。
+
+```json title="button.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "dependencies": ["radix-ui"],
+  "files": [
+    {
+      "path": "ui/button.tsx",
+      "content": "...",
+      "type": "registry:ui"
+    }
+  ]
+}
+```
+
+### 带 CSS 变量的 UI 组件
+
+```json title="sidebar.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar",
+  "type": "registry:ui",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["button", "separator", "sheet", "tooltip"],
+  "files": [
+    {
+      "path": "ui/sidebar.tsx",
+      "content": "...",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "light": {
+      "sidebar-background": "oklch(0.985 0 0)",
+      "sidebar-foreground": "oklch(0.141 0.005 285.823)",
+      "sidebar-border": "oklch(0.92 0.004 286.32)"
+    },
+    "dark": {
+      "sidebar-background": "oklch(0.141 0.005 285.823)",
+      "sidebar-foreground": "oklch(0.985 0 0)",
+      "sidebar-border": "oklch(0.274 0.006 286.033)"
+    }
+  }
+}
+```
+
+## registry:lib
+
+### 工具库
+
+`registry:lib` 条目是工具库。用它分享辅助函数、常量或其他非组件代码。
+
+```json title="utils.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "utils",
+  "type": "registry:lib",
+  "dependencies": ["cn"],
+  "files": [
+    {
+      "path": "lib/utils.ts",
+      "content": "export { cn } from \"cn\"",
+      "type": "registry:lib"
+    }
+  ]
+}
+```
+
+## registry:hook
+
+### 自定义 hook
+
+`registry:hook` 条目是自定义的 React hook。
+
+```json title="use-mobile.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-mobile",
+  "type": "registry:hook",
+  "files": [
+    {
+      "path": "hooks/use-mobile.ts",
+      "content": "...",
+      "type": "registry:hook"
+    }
+  ]
+}
+```
+
+### 带依赖的 hook
+
+```json title="use-debounce.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-debounce",
+  "type": "registry:hook",
+  "dependencies": ["react"],
+  "files": [
+    {
+      "path": "hooks/use-debounce.ts",
+      "content": "...",
+      "type": "registry:hook"
+    }
+  ]
+}
+```
+
+## 目标占位符
+
+当 Registry 条目应把文件安装到用户已配置的 shadcn 目录下时，使用 `files[].target` 占位符。可用的占位符是 `@components/`、`@ui/`、`@lib/` 和 `@hooks/`。
+
+占位符从 `components.json` 解析，因此同一条目在使用 `@/`、自定义 TypeScript 别名、包导入或 workspace 包导出的项目中都能工作。
+
+占位符之后的部分会保留。例如，`@ui/ai/prompt-input.tsx` 会安装到用户配置的 `ui` 目录下的 `ai/prompt-input.tsx`。
+
+```json title="alias-child.json" showLineNumbers {9,15,21}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alias-child",
+  "type": "registry:item",
+  "files": [
+    {
+      "path": "registry/new-york/alias/target-alias-button.tsx",
+      "type": "registry:ui",
+      "target": "@ui/target-alias-button.tsx",
+      "content": "..."
+    },
+    {
+      "path": "registry/new-york/alias/target-alias-helper.ts",
+      "type": "registry:lib",
+      "target": "@lib/target-alias-helper.ts",
+      "content": "..."
+    },
+    {
+      "path": "registry/new-york/alias/prompt-input.tsx",
+      "type": "registry:ui",
+      "target": "@ui/ai/prompt-input.tsx",
+      "content": "..."
+    }
+  ]
+}
+```
+
+Registry 依赖也可以使用目标占位符。在下面的例子中，子条目安装一个 UI 组件和一个辅助函数，父条目安装一个应用组件和一个 hook。
+
+```json title="alias-parent.json" showLineNumbers {7,13}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alias-parent",
+  "type": "registry:item",
+  "registryDependencies": ["https://example.com/r/alias-child.json"],
+  "files": [
+    {
+      "path": "registry/new-york/alias/target-alias-panel.tsx",
+      "type": "registry:component",
+      "target": "@components/target-alias-panel.tsx",
+      "content": "..."
+    },
+    {
+      "path": "registry/new-york/alias/use-target-alias.ts",
+      "type": "registry:hook",
+      "target": "@hooks/use-target-alias.ts",
+      "content": "..."
+    }
+  ]
+}
+```
+
+`target` 决定文件写到哪里，即使它与文件的 `type` 不同。
+
+```json title="type-mismatch.json" showLineNumbers {9}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-mismatch",
+  "type": "registry:item",
+  "files": [
+    {
+      "path": "registry/new-york/example/format-date.ts",
+      "type": "registry:ui",
+      "target": "@lib/format-date.ts",
+      "content": "..."
+    }
+  ]
+}
+```
+
+## registry:font
+
+### 自定义字体
+
+`registry:font` 条目会安装一种 Google Font。`font` 字段是必填的，用来配置字体族、提供方、导入名和 CSS 变量。
+
+```json title="font-inter.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-inter",
+  "type": "registry:font",
+  "font": {
+    "family": "'Inter Variable', sans-serif",
+    "provider": "google",
+    "import": "Inter",
+    "variable": "--font-sans",
+    "subsets": ["latin"],
+    "dependency": "@fontsource-variable/inter"
+  }
+}
+```
+
+### 等宽字体
+
+```json title="font-jetbrains-mono.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-jetbrains-mono",
+  "type": "registry:font",
+  "font": {
+    "family": "'JetBrains Mono Variable', monospace",
+    "provider": "google",
+    "import": "JetBrains_Mono",
+    "variable": "--font-mono",
+    "weight": ["400", "500", "600", "700"],
+    "subsets": ["latin"],
+    "dependency": "@fontsource-variable/jetbrains-mono"
+  }
+}
+```
+
+### 衬线字体
+
+```json title="font-lora.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-lora",
+  "type": "registry:font",
+  "font": {
+    "family": "'Lora Variable', serif",
+    "provider": "google",
+    "import": "Lora",
+    "variable": "--font-serif",
+    "subsets": ["latin"],
+    "dependency": "@fontsource-variable/lora"
+  }
+}
+```
+
+### 带自定义选择器的字体
+
+用 `selector` 字段把字体应用到指定的 CSS 选择器，而不是全局应用到 `html`。这适用于标题字体或其他有针对性的字体用法。
+
+```json title="font-playfair-display.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-playfair-display",
+  "type": "registry:font",
+  "font": {
+    "family": "'Playfair Display Variable', serif",
+    "provider": "google",
+    "import": "Playfair_Display",
+    "variable": "--font-heading",
+    "subsets": ["latin"],
+    "selector": "h1, h2, h3, h4, h5, h6",
+    "dependency": "@fontsource-variable/playfair-display"
+  }
+}
+```
+
+设置 `selector` 后，字体工具类（例如 `font-heading`）会通过 CSS `@apply` 应用到 `@layer base` 中的指定选择器，而不会加到 `<html>` 元素上。CSS 变量仍会注入到 `<html>`，因此全局可用。
+
+## registry:base
+
+### 自定义 base
+
+`registry:base` 条目是一套完整的设计系统基础。它定义项目所需的全部依赖、CSS 变量和配置。`config` 字段是 `registry:base` 条目特有的。
+
+`config` 字段接受以下属性（全部可选）：
+
+| 属性                 | 类型                                                                         | 说明                                                            |
+| -------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `style`              | `string`                                                                     | base 的样式名称。                                               |
+| `iconLibrary`        | `string`                                                                     | 要使用的图标库（例如 `lucide`）。                               |
+| `rsc`                | `boolean`                                                                    | 是否启用 React Server Components。默认为 `false`。             |
+| `tsx`                | `boolean`                                                                    | 是否使用 TypeScript。默认为 `true`。                            |
+| `rtl`                | `boolean`                                                                    | 是否启用从右到左支持。默认为 `false`。                          |
+| `menuColor`          | `"default" \| "inverted" \| "default-translucent" \| "inverted-translucent"` | 菜单配色方案。默认为 `"default"`。                              |
+| `menuAccent`         | `"subtle" \| "bold"`                                                         | 菜单强调样式。默认为 `"subtle"`。                               |
+| `tailwind.baseColor` | `string`                                                                     | 基础颜色名称（例如 `neutral`、`slate`、`zinc`）。               |
+| `tailwind.css`       | `string`                                                                     | Tailwind CSS 文件的路径。                                       |
+| `tailwind.prefix`    | `string`                                                                     | 加到所有 Tailwind class 上的前缀。                             |
+| `aliases.components` | `string`                                                                     | 组件的 import 别名。                                            |
+| `aliases.utils`      | `string`                                                                     | 工具函数的 import 别名。                                        |
+| `aliases.ui`         | `string`                                                                     | UI 组件的 import 别名。                                         |
+| `aliases.lib`        | `string`                                                                     | lib 的 import 别名。                                            |
+| `aliases.hooks`      | `string`                                                                     | hooks 的 import 别名。                                          |
+| `registries`         | `Record<string, string \| object>`                                           | 自定义 Registry URL。键必须以 `@` 开头。                        |
+
+```json title="custom-base.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-base",
+  "type": "registry:base",
+  "config": {
+    "style": "custom-base",
+    "iconLibrary": "lucide",
+    "tailwind": {
+      "baseColor": "neutral"
+    }
+  },
+  "dependencies": [
+    "class-variance-authority",
+    "tw-animate-css",
+    "lucide-react"
+  ],
+  "registryDependencies": ["utils", "font-inter"],
+  "cssVars": {
+    "light": {
+      "background": "oklch(1 0 0)",
+      "foreground": "oklch(0.141 0.005 285.823)",
+      "primary": "oklch(0.21 0.006 285.885)",
+      "primary-foreground": "oklch(0.985 0 0)"
+    },
+    "dark": {
+      "background": "oklch(0.141 0.005 285.823)",
+      "foreground": "oklch(0.985 0 0)",
+      "primary": "oklch(0.985 0 0)",
+      "primary-foreground": "oklch(0.21 0.006 285.885)"
+    }
+  },
+  "css": {
+    "@import \"tw-animate-css\"": {},
+    "@layer base": {
+      "*": {
+        "@apply border-border outline-ring/50": {}
+      },
+      "body": {
+        "@apply bg-background text-foreground": {}
+      }
+    }
+  }
+}
+```
+
+### 从零开始的 base
+
+用 `extends: none` 创建一套不继承 shadcn/ui 默认值的 base。
+
+```json title="custom-base.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "my-design-system",
+  "extends": "none",
+  "type": "registry:base",
+  "config": {
+    "style": "my-design-system",
+    "iconLibrary": "lucide",
+    "tailwind": {
+      "baseColor": "slate"
+    }
+  },
+  "dependencies": ["cn", "tw-animate-css", "lucide-react"],
+  "registryDependencies": ["utils", "font-geist"],
+  "cssVars": {
+    "light": {
+      "background": "oklch(1 0 0)",
+      "foreground": "oklch(0.141 0.005 285.823)"
+    },
+    "dark": {
+      "background": "oklch(0.141 0.005 285.823)",
+      "foreground": "oklch(0.985 0 0)"
+    }
+  }
+}
+```
+
+## 通用字段
+
+### 作者
+
+用 `author` 字段为 Registry 条目加上署名。
+
+```json title="example-item.json" showLineNumbers {5}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-component",
+  "type": "registry:ui",
+  "author": "shadcn",
+  "files": [
+    {
+      "path": "ui/custom-component.tsx",
+      "content": "...",
+      "type": "registry:ui"
+    }
+  ]
+}
+```
+
+### 开发依赖
+
+用 `devDependencies` 字段把包安装为开发依赖。
+
+```json title="example-item.json" showLineNumbers {5}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-item",
+  "type": "registry:item",
+  "devDependencies": ["@types/mdx"],
+  "files": [
+    {
+      "path": "lib/mdx.ts",
+      "content": "...",
+      "type": "registry:lib"
+    }
+  ]
+}
+```
+
+### 元数据
+
+用 `meta` 字段为 Registry 条目附加任意元数据。可以用来存放工具或脚本会用到的自定义数据。
+
+```json title="example-item.json" showLineNumbers {5-8}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-component",
+  "type": "registry:ui",
+  "meta": {
+    "category": "forms",
+    "version": "2.0.0"
+  },
+  "files": [
+    {
+      "path": "ui/custom-component.tsx",
+      "content": "...",
+      "type": "registry:ui"
+    }
+  ]
+}
+```
+
+## CSS 变量
+
+### 自定义主题变量
+
+把自定义主题变量加到 `theme` 对象中。
+
+```json title="example-theme.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-theme",
+  "type": "registry:theme",
+  "cssVars": {
+    "theme": {
+      "font-heading": "Inter, sans-serif",
+      "shadow-card": "0 0 0 1px rgba(0, 0, 0, 0.1)"
+    }
+  }
+}
+```
+
+### 覆盖 Tailwind CSS 变量
+
+```json title="example-theme.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-theme",
+  "type": "registry:theme",
+  "cssVars": {
+    "theme": {
+      "spacing": "0.2rem",
+      "breakpoint-sm": "640px",
+      "breakpoint-md": "768px",
+      "breakpoint-lg": "1024px",
+      "breakpoint-xl": "1280px",
+      "breakpoint-2xl": "1536px"
+    }
+  }
+}
+```
+
+## 添加自定义 CSS
+
+### 基础样式
+
+```json title="example-base.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-style",
+  "type": "registry:style",
+  "css": {
+    "@layer base": {
+      "h1": {
+        "font-size": "var(--text-2xl)"
+      },
+      "h2": {
+        "font-size": "var(--text-xl)"
+      }
+    }
+  }
+}
+```
+
+### 组件
+
+```json title="example-card.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-card",
+  "type": "registry:component",
+  "css": {
+    "@layer components": {
+      "card": {
+        "background-color": "var(--color-white)",
+        "border-radius": "var(--rounded-lg)",
+        "padding": "var(--spacing-6)",
+        "box-shadow": "var(--shadow-xl)"
+      }
+    }
+  }
+}
+```
+
+## 添加自定义工具类
+
+### 简单工具类
+
+```json title="example-component.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-component",
+  "type": "registry:component",
+  "css": {
+    "@utility content-auto": {
+      "content-visibility": "auto"
+    }
+  }
+}
+```
+
+### 复杂工具类
+
+```json title="example-utility.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-component",
+  "type": "registry:component",
+  "css": {
+    "@utility scrollbar-hidden": {
+      "scrollbar-hidden": {
+        "&::-webkit-scrollbar": {
+          "display": "none"
+        }
+      }
+    }
+  }
+}
+```
+
+### 函数式工具类
+
+```json title="example-functional.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-component",
+  "type": "registry:component",
+  "css": {
+    "@utility tab-*": {
+      "tab-size": "var(--tab-size-*)"
+    }
+  }
+}
+```
+
+## 添加 CSS 导入
+
+用 `@import` 为 Registry 条目添加 CSS 导入。这些导入会放在 CSS 文件顶部。
+
+### 基本导入
+
+```json title="example-import.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-import",
+  "type": "registry:component",
+  "css": {
+    "@import \"tailwindcss\"": {},
+    "@import \"./styles/base.css\"": {}
+  }
+}
+```
+
+### 使用 url() 语法的导入
+
+```json title="example-url-import.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-import",
+  "type": "registry:item",
+  "css": {
+    "@import url(\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap\")": {},
+    "@import url('./local-styles.css')": {}
+  }
+}
+```
+
+### 带媒体查询的导入
+
+```json title="example-media-import.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "responsive-import",
+  "type": "registry:item",
+  "css": {
+    "@import \"print-styles.css\" print": {},
+    "@import url(\"mobile.css\") screen and (max-width: 768px)": {}
+  }
+}
+```
+
+## 添加自定义插件
+
+用 `@plugin` 为 Registry 条目添加 Tailwind 插件。插件会自动放在导入之后、其他内容之前。
+
+**重要：** 使用来自 npm 包的插件时，还必须把它们加到 `dependencies` 数组中。
+
+### 基本插件用法
+
+```json title="example-plugin.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-plugin",
+  "type": "registry:item",
+  "css": {
+    "@plugin \"@tailwindcss/typography\"": {},
+    "@plugin \"foo\"": {}
+  }
+}
+```
+
+### 带 npm 依赖的插件
+
+使用 `@tailwindcss/typography` 这类 npm 包中的插件时，把它们写进 dependencies。
+
+```json title="example-typography.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typography-component",
+  "type": "registry:item",
+  "dependencies": ["@tailwindcss/typography"],
+  "css": {
+    "@plugin \"@tailwindcss/typography\"": {},
+    "@layer components": {
+      ".prose": {
+        "max-width": "65ch"
+      }
+    }
+  }
+}
+```
+
+### 作用域插件和基于文件的插件
+
+```json title="example-scoped-plugin.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scoped-plugins",
+  "type": "registry:component",
+  "css": {
+    "@plugin \"@headlessui/tailwindcss\"": {},
+    "@plugin \"tailwindcss/plugin\"": {},
+    "@plugin \"./custom-plugin.js\"": {}
+  }
+}
+```
+
+### 多个插件与自动排序
+
+添加多个插件时，它们会自动归组并去重。
+
+```json title="example-multiple-plugins.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "multiple-plugins",
+  "type": "registry:item",
+  "dependencies": [
+    "@tailwindcss/typography",
+    "@tailwindcss/forms",
+    "tw-animate-css"
+  ],
+  "css": {
+    "@plugin \"@tailwindcss/typography\"": {},
+    "@plugin \"@tailwindcss/forms\"": {},
+    "@plugin \"tw-animate-css\"": {}
+  }
+}
+```
+
+## 同时使用导入和插件
+
+同时使用 `@import` 和 `@plugin` 时，导入放在最前，然后是插件，再是其他 CSS 内容。
+
+```json title="example-combined.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combined-example",
+  "type": "registry:item",
+  "dependencies": ["@tailwindcss/typography", "tw-animate-css"],
+  "css": {
+    "@import \"tailwindcss\"": {},
+    "@import url(\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap\")": {},
+    "@plugin \"@tailwindcss/typography\"": {},
+    "@plugin \"tw-animate-css\"": {},
+    "@layer base": {
+      "body": {
+        "font-family": "Inter, sans-serif"
+      }
+    },
+    "@utility content-auto": {
+      "content-visibility": "auto"
+    }
+  }
+}
+```
+
+## 添加自定义动画
+
+说明：要使用动画，需要同时在 css 中定义 `@keyframes`，并在 cssVars 中定义 `theme`。
+
+```json title="example-component.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-component",
+  "type": "registry:component",
+  "cssVars": {
+    "theme": {
+      "--animate-wiggle": "wiggle 1s ease-in-out infinite"
+    }
+  },
+  "css": {
+    "@keyframes wiggle": {
+      "0%, 100%": {
+        "transform": "rotate(-3deg)"
+      },
+      "50%": {
+        "transform": "rotate(3deg)"
+      }
+    }
+  }
+}
+```
+
+## 添加环境变量
+
+可以用 `envVars` 字段添加环境变量。
+
+```json title="example-item.json" showLineNumbers {5-9}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "custom-item",
+  "type": "registry:item",
+  "envVars": {
+    "NEXT_PUBLIC_APP_URL": "http://localhost:4000",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "OPENAI_API_KEY": ""
+  }
+}
+```
+
+环境变量会写入 `.env.local` 或 `.env`。已有变量不会被覆盖。
+
+<Callout>
+
+**重要：** 用 `envVars` 添加开发或示例变量。不要用它添加生产变量。
+
+</Callout>
+
+## 通用条目
+
+从 `2.9.0` 起，可以创建通用条目。安装时不需要检测框架，也不需要 components.json。
+
+要让条目成为通用条目，也就是与框架无关，条目中的所有文件都必须有明确的 target。
+
+下面是一个安装自定义 Cursor 规则的 Registry 条目示例，规则针对 _python_：
+
+```json title=".cursor/rules/custom-python.mdc" showLineNumbers {9}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "python-rules",
+  "type": "registry:item",
+  "files": [
+    {
+      "path": "/path/to/your/registry/default/custom-python.mdc",
+      "type": "registry:file",
+      "target": "~/.cursor/rules/custom-python.mdc",
+      "content": "..."
+    }
+  ]
+}
+```
+
+下面是安装自定义 ESLint 配置的另一个示例：
+
+```json title=".eslintrc.json" showLineNumbers {9}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "my-eslint-config",
+  "type": "registry:item",
+  "files": [
+    {
+      "path": "/path/to/your/registry/default/custom-eslint.json",
+      "type": "registry:file",
+      "target": "~/.eslintrc.json",
+      "content": "..."
+    }
+  ]
+}
+```
+
+通用条目也可以一次安装多个文件：
+
+```json title="my-custom-starter-template.json" showLineNumbers {9}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "my-custom-starter-template",
+  "type": "registry:item",
+  "dependencies": ["better-auth"],
+  "files": [
+    {
+      "path": "/path/to/file-01.json",
+      "type": "registry:file",
+      "target": "~/file-01.json",
+      "content": "..."
+    },
+    {
+      "path": "/path/to/file-02.vue",
+      "type": "registry:file",
+      "target": "~/pages/file-02.vue",
+      "content": "..."
+    }
+  ]
+}
+```

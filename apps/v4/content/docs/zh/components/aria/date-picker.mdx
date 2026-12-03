@@ -1,0 +1,114 @@
+---
+title: Date Picker
+description: 支持范围和预设的日期选择器。
+base: aria
+component: true
+---
+
+<ComponentPreview styleName="aria-nova" name="date-picker-demo" />
+
+## 安装
+
+Date Picker 由 `<Popover />` 和 `<Calendar />` 组合而成。
+
+安装说明见 [Popover](/docs/components/aria/popover#installation) 和 [Calendar](/docs/components/aria/calendar#installation)。
+
+## 用法
+
+```tsx showLineNumbers title="components/example-date-picker.tsx"
+"use client"
+
+import * as React from "react"
+import { getLocalTimeZone, type CalendarDate } from "@internationalized/date"
+import { cn } from "cn"
+import { Calendar as CalendarIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { Calendar } from "@/components/ui/calendar"
+import { Popover, PopoverTrigger } from "@/components/ui/popover"
+
+export function DatePickerDemo() {
+  const [date, setDate] = React.useState<CalendarDate | null>(null)
+
+  return (
+    <PopoverTrigger>
+      <Button
+        variant="outline"
+        data-empty={!date}
+        className="justify-start text-left font-normal data-[empty=true]:text-muted-foreground"
+      >
+        <CalendarIcon />
+        {date ? (
+          date
+            .toDate(getLocalTimeZone())
+            .toLocaleDateString(undefined, { dateStyle: "long" })
+        ) : (
+          <span>Pick a date</span>
+        )}
+      </Button>
+      <Popover className="w-auto p-0">
+        <Calendar value={date} onChange={setDate} />
+      </Popover>
+    </PopoverTrigger>
+  )
+}
+```
+
+更多信息见 [React Aria](https://react-aria.adobe.com/Calendar) 文档。
+
+## 组合
+
+日期选择器由 `Popover` 和 `Calendar` 组成（没有 `DatePicker` 根组件）：
+
+```text
+PopoverTrigger
+├── Button
+└── Popover
+    └── Calendar
+```
+
+## 基本
+
+基础的日期选择器。
+
+<ComponentPreview styleName="aria-nova" name="date-picker-basic" />
+
+## 范围选择
+
+用来选择一段日期的日期选择器。
+
+<ComponentPreview styleName="aria-nova" name="date-picker-range" />
+
+## 出生日期
+
+用来选择出生日期。包含下拉标题布局，用来选择日期和月份。
+
+<ComponentPreview styleName="aria-nova" name="date-picker-dob" />
+
+## Input
+
+带输入框的日期选择器。
+
+<ComponentPreview styleName="aria-nova" name="date-picker-input" />
+
+## 时间选择
+
+带时间输入的日期选择器。
+
+<ComponentPreview styleName="aria-nova" name="date-picker-time" />
+
+## 自然语言选择
+
+这个组件用 `chrono-node` 解析自然语言日期。
+
+<ComponentPreview styleName="aria-nova" name="date-picker-natural-language" />
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="date-picker-rtl"
+  direction="rtl"
+/>

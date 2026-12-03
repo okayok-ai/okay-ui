@@ -1,0 +1,70 @@
+---
+title: 2023 年 12 月 - 新组件
+description: Carousel、Drawer、Pagination、Resizable、Sonner，以及 CLI 更新。
+date: 2023-12-22
+---
+
+我们为 shadcn/ui 加了新组件，也对 CLI 做了很多改进。
+
+下面是新内容概览：
+
+- [**Carousel**](#carousel) - 带运动、滑动手势和键盘支持的轮播组件。
+- [**Drawer**](#drawer) - 在移动端看起来很好的抽屉组件。
+- [**Pagination**](#pagination) - 带页码导航、上一页和下一页按钮的分页组件。
+- [**Resizable**](#resizable) - 用来搭建可调整面板组和布局的组件。
+- [**Sonner**](#sonner) - 你需要的最后一个 toast 组件。
+- [**CLI 更新**](#cli-updates) - 支持自定义 **Tailwind 前缀**和 `tailwind.config.ts`。
+
+### Carousel
+
+我们加了一个功能完整的轮播组件，带运动、滑动手势和键盘支持。基于 [Embla Carousel](https://www.embla-carousel.com) 构建。
+
+支持无限循环、自动播放、纵向，以及更多。
+
+<ComponentPreview styleName="new-york-v4" name="carousel-demo" />
+
+### Drawer
+
+这个抽屉组件。基于 [Vaul](https://github.com/emilkowalski/vaul)，由 [emilkowalski](https://twitter.com/emilkowalski) 开发。
+
+试着在移动端打开下面这个抽屉。看起来很好。
+
+<ComponentPreview styleName="new-york-v4" name="drawer-demo" />
+
+### Pagination
+
+我们加了一个分页组件，带页码导航、上一页和下一页按钮。简单、灵活，并能配合框架的 `<Link />` 组件。
+
+<ComponentPreview styleName="new-york-v4" name="pagination-demo" />
+
+### Resizable
+
+用这个 `<Resizable />` 组件搭建可调整大小的面板组和布局。
+
+<ComponentPreview styleName="new-york-v4" name="resizable-demo-with-handle" />
+
+`<Resizable />` 基于 [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels)，由 [bvaughn](https://github.com/bvaughn) 开发。支持鼠标、触摸和键盘。
+
+### Sonner
+
+又一个来自 [emilkowalski](https://twitter.com/emilkowalski) 的组件。你需要的最后一个 toast 组件。Sonner 现在可以在 shadcn/ui 里使用。
+
+<ComponentPreview styleName="new-york-v4" name="sonner-demo" />
+
+<div id="cli-updates" className="scroll-mt-24" />
+
+### CLI 更新
+
+这是被请求最多的功能之一。现在可以配置自定义 Tailwind 前缀，CLI 在添加组件时会自动给工具类加上前缀。
+
+这意味着可以轻松把 shadcn/ui 组件加到已有项目，例如 Docusaurus、Nextra 等。放进现有设计系统，不会冲突。
+
+```tsx /tw-/
+<AlertDialog className="tw-grid tw-gap-4 tw-border tw-bg-background tw-shadow-lg" />
+```
+
+它适用于 `cn`、`cva` 和 CSS 变量。
+
+CLI 现在也能检测 `tailwind.config.ts`，并为你加上 TypeScript 版本的配置。
+
+就这些。节日快乐。

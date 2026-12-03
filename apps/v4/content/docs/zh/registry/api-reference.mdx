@@ -1,0 +1,428 @@
+---
+title: API 参考
+description: 用于处理 Registry、schema 和预设的编程 API。
+---
+
+除了 CLI，`shadcn` 包还提供一组编程 API。你可以用它们获取、解析和安装 Registry 条目，校验 Registry JSON，并在 Registry 之上构建自定义工具。
+
+每个 API 都通过专用的子路径导入。
+
+```ts
+import { getRegistryItems } from "shadcn/registry"
+import { registryItemSchema } from "shadcn/schema"
+```
+
+<Callout className="mt-6">
+  CLI 命令本身不属于公开 API。只有下面记录的导入被视为稳定接口。
+</Callout>
+
+## shadcn/registry
+
+从已配置的 Registry 获取并解析条目。
+
+大多数函数接受一个 options 对象。下面两个选项对所有函数都通用。后面的示例中，`config` 指的就是这个可选值。省略它则使用内置 Registry。
+
+### config
+
+- **类型：** `Partial<Config>`
+- **默认值：** 仅内置 Registry
+
+要使用的 Registry 配置。它的 `registries` 字段把命名空间（例如 `@acme`）映射到 URL，以及访问该 Registry 所需的认证请求头或环境变量。用 [`getRegistriesConfig`](#getregistriesconfig) 从项目中加载它。
+
+```ts showLineNumbers
+import { getRegistryItems } from "shadcn/registry"
+
+const items = await getRegistryItems(["@acme/login-form"], {
+  config: {
+    registries: {
+      "@acme": "https://acme.com/r/{name}.json",
+    },
+  },
+})
+```
+
+### useCache
+
+- **类型：** `boolean`
+- **默认值：** `true`
+
+Registry 响应会**在进程生命周期内缓存在内存中**，以解析后的 URL 为键。因为进行中的 promise 也会被缓存，对同一 URL 的并发请求会去重为一次获取。
+
+一次性脚本和 CLI 运行保持开启即可。在长期运行的进程（服务器、监听器、MCP 服务器）中把它设为 `false`。这些场景里 Registry 可能在请求之间发生变化，你每次都需要最新数据。
+
+```ts
+const fresh = await getRegistry("@shadcn", { useCache: false })
+```
+
+### getRegistriesConfig
+
+从项目目录加载 Registry 配置。如果存在 `components.json`，函数会读取它；否则读取 `package.json` 顶层的 `registries` 字段。
+
+```ts showLineNumbers
+import { getRegistriesConfig } from "shadcn/registry"
+
+const config = await getRegistriesConfig(process.cwd())
+```
+
+### getRegistry
+
+按名称获取单个 Registry。
+
+```ts showLineNumbers
+import { getRegistry } from "shadcn/registry"
+
+const registry = await getRegistry("@acme", {
+  config, // optional Partial<Config>
+  useCache: true,
+})
+```
+
+### getRegistryItems
+
+按限定名称获取一个或多个 Registry 条目。
+
+```ts showLineNumbers
+import { getRegistryItems } from "shadcn/registry"
+
+const items = await getRegistryItems(["@acme/button", "@acme/card"], {
+  config,
+  useCache: true,
+})
+```
+
+返回 Registry 条目数组：
+
+```json showLineNumbers
+[
+  {
+    "name": "button",
+    "type": "registry:ui",
+    "dependencies": ["@radix-ui/react-slot"],
+    "files": [
+      {
+        "path": "ui/button.tsx",
+        "type": "registry:ui",
+        "content": "..."
+      }
+    ]
+  }
+]
+```
+
+### resolveRegistryItems
+
+把多个条目及其 Registry 依赖一起解析，合并成一棵树。与返回条目列表的 [`getRegistryItems`](#getregistryitems) 不同，它会遍历每个条目的 `registryDependencies`，并把所有内容（文件、依赖、CSS 变量）展平为一个可安装对象。
+
+```ts showLineNumbers
+import { resolveRegistryItems } from "shadcn/registry"
+
+const tree = await resolveRegistryItems(
+  ["@acme/button", "@acme/card", "@acme/dialog"],
+  { config }
+)
+```
+
+返回一棵合并后的树：
+
+```json showLineNumbers
+{
+  "dependencies": ["@radix-ui/react-slot", "@radix-ui/react-dialog"],
+  "files": [
+    { "path": "ui/button.tsx", "type": "registry:ui", "content": "..." },
+    { "path": "ui/card.tsx", "type": "registry:ui", "content": "..." },
+    { "path": "ui/dialog.tsx", "type": "registry:ui", "content": "..." }
+  ],
+  "cssVars": {
+    "theme": {
+      "font-heading": "Poppins, sans-serif"
+    },
+    "light": {
+      "brand": "oklch(0.205 0.015 18)"
+    },
+    "dark": {
+      "brand": "oklch(0.205 0.015 18)"
+    }
+  },
+  "docs": ""
+}
+```
+
+### addRegistryItems
+
+把 Registry 条目解析并安装到现有项目中。这是 `shadcn add` 的编程等价物，会应用条目声明的文件、包依赖、环境变量、CSS 和 Tailwind 配置。
+
+```ts showLineNumbers
+import { addRegistryItems, getRegistriesConfig } from "shadcn/registry"
+
+const cwd = process.cwd()
+const config = await getRegistriesConfig(cwd)
+
+await addRegistryItems(["@acme/agent"], {
+  cwd,
+  config,
+  overwrite: false,
+  silent: true,
+})
+```
+
+`addRegistryItems` 自己不会读取项目配置文件。请传入 [`getRegistriesConfig`](#getregistriesconfig) 的结果，或直接提供 `config`。当请求的每个条目和依赖都是通用条目时，只包含 `registries` 的 config 就够了：通用条目是 `registry:item` 或 `registry:file`，并且其中所有文件都声明了明确的 target。其他条目需要完整解析后的项目配置，包括别名和 `resolvedPaths`。条目或依赖引用的每个自定义 Registry 命名空间都必须出现在 `config` 中。
+
+该函数抛出错误，而不是退出进程，也从不会提示。除非开启 `overwrite`，否则会跳过已有文件。遇到 React 19 的 peer dependency 冲突时，npm 会使用 `--force`。
+
+### getRegistries
+
+获取 Registry 目录。
+
+```ts showLineNumbers
+import { getRegistries } from "shadcn/registry"
+
+const registries = await getRegistries({ useCache: true })
+```
+
+返回 Registry 条目数组：
+
+```json
+[
+  {
+    "name": "@shadcn",
+    "url": "https://ui.shadcn.com/r/{name}.json",
+    "homepage": "https://ui.shadcn.com"
+  }
+]
+```
+
+### searchRegistries
+
+用模糊匹配在一个或多个 Registry 中搜索。
+
+```ts showLineNumbers
+import { searchRegistries } from "shadcn/registry"
+
+const results = await searchRegistries(["@shadcn"], {
+  query: "button",
+  types: ["registry:component"],
+  limit: 100,
+  offset: 0,
+  config,
+  continueOnError: true, // skip (don't throw on) registries that fail to load
+})
+```
+
+返回包在分页元数据中的匹配条目：
+
+```json
+{
+  "pagination": { "total": 1, "offset": 0, "limit": 100, "hasMore": false },
+  "items": [
+    {
+      "name": "button",
+      "title": "Button",
+      "type": "registry:ui",
+      "description": "A button component.",
+      "registry": "@shadcn",
+      "addCommandArgument": "@shadcn/button"
+    }
+  ]
+}
+```
+
+### loadRegistry
+
+从磁盘读取并解析本地 `registry.json`，跟随所有 `include` 引用，并返回 Registry 清单。
+
+```ts showLineNumbers
+import { loadRegistry } from "shadcn/registry"
+
+const catalog = await loadRegistry({
+  cwd: process.cwd(), // defaults to process.cwd()
+  registryFile: "registry.json", // defaults to "registry.json"
+})
+```
+
+返回的清单列出每个条目，但**省略文件内容**，就像构建后的 `registry.json` 索引。
+
+<Callout className="mt-6" title="这和 getRegistry 有什么不同？">
+  [`getRegistry`](#getregistry) 通过网络获取**远程** Registry（按命名空间、URL 或 GitHub 地址），并要求提供的清单已经扁平化。它会拒绝仍使用 `include` 的清单。`loadRegistry` 从磁盘读取**本地** `registry.json`，并自行解析 `include` 引用。
+</Callout>
+
+### loadRegistryItem
+
+按名称从本地 `registry.json` 读取单个条目，从磁盘读取文件内容并内联进去。
+
+```ts showLineNumbers
+import { loadRegistryItem } from "shadcn/registry"
+
+const item = await loadRegistryItem("login-form", { cwd: process.cwd() })
+```
+
+返回带有文件内容、已完全解析的 Registry 条目：
+
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "login-form",
+  "type": "registry:component",
+  "files": [
+    {
+      "path": "registry/new-york/login-form.tsx",
+      "type": "registry:component",
+      "content": "..."
+    }
+  ]
+}
+```
+
+<Callout className="mt-6" title="这和 getRegistryItems 有什么不同？">
+  [`getRegistryItems`](#getregistryitems) 通过网络从**远程** Registry 解析条目。`loadRegistryItem` 按需从你的**本地**源文件构建单个条目，并从磁盘读取每个文件。在提供 `registry-item.json` 响应的动态路由中使用它。
+</Callout>
+
+### 错误
+
+所有 Registry 函数都会抛出继承自 `RegistryError` 的类型化错误。用 `RegistryErrorCode` 枚举或 `instanceof` 检查来处理它们。
+
+```ts showLineNumbers
+import { RegistryError, RegistryNotFoundError } from "shadcn/registry"
+
+try {
+  await getRegistry("@unknown")
+} catch (error) {
+  if (error instanceof RegistryNotFoundError) {
+    // handle missing registry
+  }
+}
+```
+
+可用的错误类：
+
+- `RegistryError`
+- `RegistryNotFoundError`
+- `RegistryUnauthorizedError`
+- `RegistryForbiddenError`
+- `RegistryFetchError`
+- `RegistryNotConfiguredError`
+- `RegistryLocalFileError`
+- `RegistryParseError`
+- `RegistryValidationError`
+- `RegistryItemNotFoundError`
+- `RegistriesIndexParseError`
+- `RegistryMissingEnvironmentVariablesError`
+- `RegistryInvalidNamespaceError`
+
+## shadcn/schema
+
+用于校验 `registry.json`、`registry-item.json` 和 `components.json` 的 Zod schema。适合在你自己的工具中校验 Registry 数据。
+
+```ts
+import { registryItemSchema, registrySchema } from "shadcn/schema"
+
+const result = registryItemSchema.safeParse(json)
+if (!result.success) {
+  console.error(result.error)
+}
+```
+
+主要 schema：
+
+- `registrySchema`
+- `registryItemSchema`
+- `registryItemFileSchema`
+- `registryItemTypeSchema`
+- `registryItemCssVarsSchema`
+- `registryItemTailwindSchema`
+- `registryBaseColorSchema`
+- `configSchema`
+- `presetSchema`
+
+推断类型与它们一起导出：
+
+- `Registry`
+- `RegistryItem`
+- `RegistryItemFile`
+- `RegistryBaseItem`
+- `RegistryFontItem`
+- `Config`
+- `Preset`
+- `ConfigJson`
+
+## shadcn/preset
+
+编码、解码并校验主题预设，以及主题编辑器使用的预设选项常量。
+
+### encodePreset
+
+把 `Partial<PresetConfig>` 编码成简短、URL 安全的预设代码。省略的字段会回退到 `DEFAULT_PRESET_CONFIG`。
+
+```ts showLineNumbers
+import { encodePreset } from "shadcn/preset"
+
+const code = encodePreset({
+  style: "vega",
+  baseColor: "stone",
+  theme: "blue",
+  radius: "large",
+  font: "geist",
+})
+```
+
+返回带版本前缀的字符串：
+
+```ts showLineNumbers
+"bJ4FLU0"
+```
+
+### decodePreset
+
+把预设代码解码回完整的 `PresetConfig`。代码缺失或无效时返回 `null`。
+
+```ts showLineNumbers
+import { decodePreset } from "shadcn/preset"
+
+const config = decodePreset("bJ4FLU0")
+```
+
+返回解析后的配置（省略的字段会用默认值补齐）：
+
+```json
+{
+  "style": "vega",
+  "baseColor": "stone",
+  "theme": "blue",
+  "chartColor": "neutral",
+  "iconLibrary": "lucide",
+  "font": "geist",
+  "fontHeading": "inherit",
+  "radius": "large",
+  "menuAccent": "subtle",
+  "menuColor": "default"
+}
+```
+
+```ts
+decodePreset("not-a-code") // null
+```
+
+### 其他导出
+
+用于校验代码和生成随机预设的其他函数：
+
+- `isPresetCode`
+- `isValidPreset`
+- `generateRandomConfig`
+- `generateRandomPreset`
+- `toBase62`
+- `fromBase62`
+
+常量：
+
+- `PRESET_BASES`
+- `PRESET_STYLES`
+- `PRESET_BASE_COLORS`
+- `PRESET_THEMES`
+- `PRESET_ICON_LIBRARIES`
+- `PRESET_FONTS`
+- `PRESET_FONT_HEADINGS`
+- `PRESET_RADII`
+- `PRESET_MENU_ACCENTS`
+- `PRESET_MENU_COLORS`
+- `PRESET_CHART_COLORS`
+- `DEFAULT_PRESET_CONFIG`

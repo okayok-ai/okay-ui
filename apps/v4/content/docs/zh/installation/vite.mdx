@@ -1,0 +1,314 @@
+---
+title: Vite
+description: 为 Vite 安装并配置 shadcn/ui。
+---
+
+按你的起点选择安装方式。
+
+<div className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-6">
+  <LinkedCard
+    href="#scaffold-with-create"
+    className="items-start gap-1 p-6 text-sm md:p-6"
+  >
+    <div className="font-medium">使用 shadcn/create</div>
+    <div className="leading-relaxed text-muted-foreground">
+      搭建预设，并生成 Vite 项目命令。
+    </div>
+  </LinkedCard>
+  <LinkedCard
+    href="#scaffold-with-cli"
+    className="items-start gap-1 p-6 text-sm md:p-6"
+  >
+    <div className="font-medium">使用 CLI</div>
+    <div className="leading-relaxed text-muted-foreground">
+      在终端里直接脚手架出一个新的 Vite 项目。
+    </div>
+  </LinkedCard>
+  <LinkedCard
+    href="#existing-vite-project"
+    className="items-start gap-1 p-6 text-sm md:p-6"
+  >
+    <div className="font-medium">现有项目</div>
+    <div className="leading-relaxed text-muted-foreground">
+      在已有的 Vite 项目里手动配置 shadcn/ui。
+    </div>
+  </LinkedCard>
+</div>
+
+<div id="scaffold-with-create" className="scroll-mt-24" />
+## 使用 shadcn/create
+
+<Steps>
+
+### 搭建预设
+
+打开 [shadcn/create](/create?template=vite)，可视化搭建预设。选择风格、颜色、字体、图标等。
+
+<Button asChild size="sm">
+  <Link
+    href="/create?template=vite"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="mt-6 no-underline!"
+  >
+    打开 shadcn/create
+  </Link>
+</Button>
+
+### 创建项目
+
+点击 `Create Project`，选择包管理器，并复制生成的命令。
+
+生成的命令大致如下：
+
+```bash
+npx shadcn@latest init --preset [CODE] --template vite
+```
+
+实际命令会包含你选的选项，例如 `--base`、`--monorepo` 或 `--rtl`。
+
+### 添加组件
+
+把 `Card` 组件加到项目里：
+
+```bash
+npx shadcn@latest add card
+```
+
+如果是 monorepo，在 `apps/web` 里运行，或从仓库根目录指定 workspace：
+
+```bash
+npx shadcn@latest add card -c apps/web
+```
+
+上面的命令会把 `Card` 组件加到项目里。之后可以这样导入：
+
+```tsx showLineNumbers title="src/App.tsx"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+
+function App() {
+  return (
+    <Card className="max-w-sm">
+      <CardHeader>
+        <CardTitle>Project Overview</CardTitle>
+        <CardDescription>
+          Track progress and recent activity for your Vite app.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        Your design system is ready. Start building your next component.
+      </CardContent>
+    </Card>
+  )
+}
+
+export default App
+```
+
+如果是 monorepo，请改 `apps/web/src/App.tsx`，并从 `@workspace/ui/components/card` 导入。
+
+</Steps>
+
+<div id="scaffold-with-cli" className="scroll-mt-24" />
+## 使用 CLI
+
+<Steps>
+
+### 创建项目
+
+运行 `init` 命令，脚手架出一个新的 Vite 项目。按提示配置 base、preset、monorepo 等。
+
+```bash
+npx shadcn@latest init -t vite
+```
+
+**monorepo 项目请加上 `--monorepo`：**
+
+```bash
+npx shadcn@latest init -t vite --monorepo
+```
+
+### 添加组件
+
+把 `Card` 组件加到项目里：
+
+```bash
+npx shadcn@latest add card
+```
+
+如果是 monorepo，在 `apps/web` 里运行，或从仓库根目录指定 workspace：
+
+```bash
+npx shadcn@latest add card -c apps/web
+```
+
+上面的命令会把 `Card` 组件加到项目里。之后可以这样导入：
+
+```tsx showLineNumbers title="src/App.tsx"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+
+function App() {
+  return (
+    <Card className="max-w-sm">
+      <CardHeader>
+        <CardTitle>Project Overview</CardTitle>
+        <CardDescription>
+          Track progress and recent activity for your Vite app.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        Your design system is ready. Start building your next component.
+      </CardContent>
+    </Card>
+  )
+}
+
+export default App
+```
+
+如果是 monorepo，请改 `apps/web/src/App.tsx`，并从 `@workspace/ui/components/card` 导入。
+
+</Steps>
+
+<div id="existing-vite-project" className="scroll-mt-24" />
+## 现有项目
+
+<Steps>
+
+### 创建项目
+
+需要新建 Vite 项目时，先创建一个，并选择 **React + TypeScript** 模板。否则跳过这一步。
+
+```bash
+npm create vite@latest
+```
+
+### 添加 Tailwind CSS
+
+如果项目已经配置了 Tailwind CSS，跳过这一步。
+
+```bash
+npm install tailwindcss @tailwindcss/vite
+```
+
+把 `src/index.css` 的内容全部替换为：
+
+```css title="src/index.css"
+@import "tailwindcss";
+```
+
+### 编辑 tsconfig.json
+
+如果项目已经配置了 `@/*` 别名，跳过这一步。
+
+Vite 把 TypeScript 配置拆在多个文件里。在 `tsconfig.json` 和 `tsconfig.app.json` 的 `compilerOptions` 中加入 `baseUrl` 和 `paths`：
+
+```ts title="tsconfig.json" {11-16} showLineNumbers
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+```
+
+### 编辑 tsconfig.app.json
+
+在 `tsconfig.app.json` 里加上同样的别名，方便编辑器解析导入：
+
+```ts title="tsconfig.app.json" {4-9} showLineNumbers
+{
+  "compilerOptions": {
+    // ...
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+    // ...
+  }
+}
+```
+
+### 更新 vite.config.ts
+
+安装 `@types/node`，并更新 `vite.config.ts`，让 Vite 能解析 `@` 别名：
+
+```bash
+npm install -D @types/node
+```
+
+```typescript title="vite.config.ts" showLineNumbers {1,2,8-13}
+import path from "path"
+import tailwindcss from "@tailwindcss/vite"
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+})
+```
+
+### 运行 CLI
+
+运行 `shadcn` init 命令，在项目里配置 shadcn/ui：
+
+```bash
+npx shadcn@latest init
+```
+
+### 添加组件
+
+现在可以开始添加组件。
+
+```bash
+npx shadcn@latest add button
+```
+
+上面的命令会把 `Button` 组件加到项目里。之后可以这样导入：
+
+```tsx showLineNumbers title="src/App.tsx"
+import { Button } from "@/components/ui/button"
+
+function App() {
+  return (
+    <div className="flex min-h-svh flex-col items-center justify-center">
+      <Button>Click me</Button>
+    </div>
+  )
+}
+
+export default App
+```
+
+</Steps>

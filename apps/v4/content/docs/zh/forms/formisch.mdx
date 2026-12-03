@@ -1,0 +1,675 @@
+---
+title: Formisch
+description: 用 Formisch 和 Valibot 在 React 里构建表单。
+links:
+  doc: https://formisch.dev
+---
+
+import { InfoIcon } from "lucide-react"
+
+这篇指南介绍如何用 [Formisch](https://formisch.dev) 构建表单。它是一个轻量、schema 优先、类型安全的 React 表单库。我们会用 `<Field />` 搭表单，用 Valibot schema 校验，处理错误，并保证可访问性。
+
+## 示例
+
+下面要做的表单包含一个文本输入和一个 textarea。提交时校验数据，并显示错误。
+
+<Callout icon={<InfoIcon />}>
+  **说明：** 为了演示 schema 校验和表单错误在 Formisch 里如何工作，示例故意关掉了浏览器校验。生产代码里建议加上基本的浏览器校验。
+</Callout>
+
+<ComponentPreview
+  styleName="new-york-v4"
+  name="form-formisch-demo"
+  className="sm:[&_.preview]:h-[700px]"
+  chromeLessOnMobile
+/>
+
+## 思路
+
+这个表单用 Formisch 做无头、schema 优先的表单处理。用 `<Field />` 组件来搭建，**结构和样式完全由你控制**。
+
+- 用 Formisch 的 `useForm` 管理表单状态。
+- 用 `<Form />` 包住原生 `<form>`，并处理提交。
+- 用 `<Field />` 的 render prop 做受控输入。
+- 用 [Valibot](https://valibot.dev) 做 schema 校验。
+- 字段路径的类型从 schema 推断。
+
+## 表单方法
+
+Formisch 把表单操作做成**顶层函数**，而不是表单对象上的方法。只导入需要的即可：
+
+```ts
+import { getInput, insert, reset, submit } from "@formisch/react"
+```
+
+每个方法签名都一样：**第一个参数始终是 form store**，**第二个参数（如果需要）始终是配置对象**。
+
+```ts
+// Read a field value
+const email = getInput(form, { path: ["email"] })
+
+// Reset the form with new initial values
+reset(form, { initialInput: { email: "", password: "" } })
+
+// Move an item in a field array
+move(form, { path: ["items"], from: 0, to: 3 })
+```
+
+这样 API 在各个方法之间都保持一致。本指南里读状态（`getInput`、`getErrors`）、写状态（`setInput`、`setErrors`）、表单控制（`submit`、`validate`、`focus`）和数组操作（`insert`、`remove`、`move`、`swap`、`replace`）都是同一个 `(form, config)` 形状。详见[方法参考](https://formisch.dev/react/guides/form-methods)。
+
+## 结构
+
+下面是 Formisch 的 `<Field />` 和 shadcn 的 `<Field />` 组成的基本表单。
+
+```tsx showLineNumbers {3-21}
+<Form of={form} onSubmit={handleSubmit}>
+  <FieldGroup>
+    <FormischField of={form} path={["title"]}>
+      {(field) => (
+        <Field data-invalid={field.errors !== null}>
+          <FieldLabel htmlFor="form-title">Bug Title</FieldLabel>
+          <Input
+            {...field.props}
+            id="form-title"
+            value={field.input}
+            aria-invalid={field.errors !== null}
+            placeholder="Login button not working on mobile"
+            autoComplete="off"
+          />
+          <FieldDescription>
+            Provide a concise title for your bug report.
+          </FieldDescription>
+          {field.errors && (
+            <FieldError errors={field.errors.map((message) => ({ message }))} />
+          )}
+        </Field>
+      )}
+    </FormischField>
+  </FieldGroup>
+</Form>
+```
+
+<Callout icon={<InfoIcon />}>
+  **说明：** Formisch 自带 `Field` 组件。为了不和 shadcn 的 `Field`
+  重名，下面的示例把 Formisch 的导入为 `FormischField`，shadcn 的 `Field`
+  保持原名。你自己的代码里可以给任意一边起别名，保持一致即可。
+</Callout>
+
+## 表单
+
+### 创建表单 schema
+
+先用 Valibot schema 定义表单结构。Formisch 会直接从这个 schema 推断全部输入和输出类型。
+
+```tsx showLineNumbers title="form.tsx"
+import * as v from "valibot"
+
+const FormSchema = v.object({
+  title: v.pipe(
+    v.string(),
+    v.minLength(5, "Bug title must be at least 5 characters."),
+    v.maxLength(32, "Bug title must be at most 32 characters.")
+  ),
+  description: v.pipe(
+    v.string(),
+    v.minLength(20, "Description must be at least 20 characters."),
+    v.maxLength(100, "Description must be at most 100 characters.")
+  ),
+})
+```
+
+### 设置表单
+
+接下来用 Formisch 的 `useForm` 创建表单实例。schema 直接传给 `useForm`，没有 resolver 这一步。
+
+```tsx showLineNumbers title="form.tsx" {1-2,21-25}
+import { Form, Field as FormischField, useForm } from "@formisch/react"
+import type { SubmitHandler } from "@formisch/react"
+import * as v from "valibot"
+
+const FormSchema = v.object({
+  title: v.pipe(
+    v.string(),
+    v.minLength(5, "Bug title must be at least 5 characters."),
+    v.maxLength(32, "Bug title must be at most 32 characters.")
+  ),
+  description: v.pipe(
+    v.string(),
+    v.minLength(20, "Description must be at least 20 characters."),
+    v.maxLength(100, "Description must be at most 100 characters.")
+  ),
+})
+
+export function BugReportForm() {
+  const form = useForm({
+    schema: FormSchema,
+    initialInput: {
+      title: "",
+      description: "",
+    },
+  })
+
+  const handleSubmit: SubmitHandler<typeof FormSchema> = (output) => {
+    // Do something with the validated form values.
+    console.log(output)
+  }
+
+  return (
+    <Form of={form} onSubmit={handleSubmit}>
+      {/* ... */}
+      {/* Build the form here */}
+      {/* ... */}
+    </Form>
+  )
+}
+```
+
+`<Form />` 包住原生 `<form>`。它会调用 `event.preventDefault()`、运行校验，只有数据有效时才调用 `onSubmit`。拿到的 `output` 类型完全来自 schema。
+
+### 构建表单
+
+现在可以用 Formisch 的 `<Field />` 和 shadcn 的 `<Field />` 构建表单。
+
+<ComponentSource
+  src="/registry/new-york-v4/examples/form-formisch-demo.tsx"
+  title="form.tsx"
+/>
+
+### 完成
+
+这样就有了一个带客户端校验、可访问的表单。
+
+提交时，`handleSubmit` 会收到校验后的数据。数据无效时，Formisch 会给每个无效字段填上 `field.errors`，界面再把它们显示出来。
+
+## 校验
+
+### 客户端校验
+
+Formisch 用你传给 `useForm` 的 Valibot schema 校验表单数据。没有 resolver，schema 同时是运行时校验和静态类型的唯一来源。
+
+```tsx showLineNumbers title="form.tsx" {1,3-6,11}
+import { useForm } from "@formisch/react"
+
+const FormSchema = v.object({
+  title: v.string(),
+  description: v.optional(v.string()),
+})
+
+export function ExampleForm() {
+  const form = useForm({
+    schema: FormSchema,
+    initialInput: {
+      title: "",
+      description: "",
+    },
+  })
+}
+```
+
+### 校验模式
+
+Formisch 把**第一次**校验和**之后**的校验分开。用 `useForm` 的 `validate` 和 `revalidate` 配置。
+
+```tsx showLineNumbers title="form.tsx" {3-4}
+const form = useForm({
+  schema: FormSchema,
+  validate: "blur",
+  revalidate: "input",
+})
+```
+
+| 选项       | 值       | 说明                                                     |
+| ------------ | ----------- | --------------------------------------------------------------- |
+| `validate`   | `"submit"`  | 提交表单时校验（默认）。                          |
+| `validate`   | `"blur"`    | 字段失焦时校验。                              |
+| `validate`   | `"input"`   | 每次输入变更都校验。                                 |
+| `validate`   | `"initial"` | 表单创建后立即校验。                          |
+| `revalidate` | `"input"`   | 第一次校验之后，每次输入变更都再次校验（默认）。 |
+| `revalidate` | `"blur"`    | 第一次校验之后，失焦时再次校验。                         |
+| `revalidate` | `"submit"`  | 只在再次提交时校验。                             |
+
+## 显示错误
+
+用 `<FieldError />` 在字段旁边显示错误。Formisch 返回的错误是字符串数组，需要映射成 `<FieldError />` 期望的形状。样式和可访问性：
+
+- 给 `<Field />` 加上 `data-invalid`。
+- 给 `<Input />`、`<SelectTrigger />`、`<Checkbox />` 等表单控件加上 `aria-invalid`。
+
+```tsx showLineNumbers title="form.tsx" {3,10,12-14}
+<FormischField of={form} path={["email"]}>
+  {(field) => (
+    <Field data-invalid={field.errors !== null}>
+      <FieldLabel htmlFor="form-email">Email</FieldLabel>
+      <Input
+        {...field.props}
+        id="form-email"
+        value={field.input}
+        type="email"
+        aria-invalid={field.errors !== null}
+      />
+      {field.errors && (
+        <FieldError errors={field.errors.map((message) => ({ message }))} />
+      )}
+    </Field>
+  )}
+</FormischField>
+```
+
+## 不同字段类型
+
+Formisch 有两种把字段绑到元素上的方式：
+
+- **原生 HTML 元素**（例如 `<Input />` 和 `<Textarea />`）：展开 `field.props`，并提供 `value={field.input}`。Formisch 会接上 `name`、`ref`、`onChange`、`onBlur` 和 `onFocus`。
+- **组件库输入**（例如基于 Radix 的 `<Select />`、`<Checkbox />`、`<RadioGroup />`、`<Switch />`）：从 `field.input` 读值，调用 `field.onChange(value)` 更新。
+
+### Input
+
+- 文本输入展开 `field.props`，并提供 `value={field.input}`。
+- 要显示错误，给 `<Input />` 加 `aria-invalid`，给 `<Field />` 加 `data-invalid`。
+
+<ComponentPreview
+  styleName="new-york-v4"
+  name="form-formisch-input"
+  className="sm:[&_.preview]:h-[700px]"
+  chromeLessOnMobile
+/>
+
+```tsx showLineNumbers title="form.tsx" {5-8}
+<FormischField of={form} path={["username"]}>
+  {(field) => (
+    <Field data-invalid={field.errors !== null}>
+      <FieldLabel htmlFor="form-username">Username</FieldLabel>
+      <Input
+        {...field.props}
+        id="form-username"
+        value={field.input}
+        aria-invalid={field.errors !== null}
+      />
+      {field.errors && (
+        <FieldError errors={field.errors.map((message) => ({ message }))} />
+      )}
+    </Field>
+  )}
+</FormischField>
+```
+
+### Textarea
+
+- textarea 展开 `field.props`，并提供 `value={field.input}`。
+- 要显示错误，给 `<Textarea />` 加 `aria-invalid`，给 `<Field />` 加 `data-invalid`。
+
+<ComponentPreview
+  styleName="new-york-v4"
+  name="form-formisch-textarea"
+  className="sm:[&_.preview]:h-[700px]"
+  chromeLessOnMobile
+/>
+
+```tsx showLineNumbers title="form.tsx" {7-10}
+<FormischField of={form} path={["about"]}>
+  {(field) => (
+    <Field data-invalid={field.errors !== null}>
+      <FieldLabel htmlFor="form-about">More about you</FieldLabel>
+      <Textarea
+        {...field.props}
+        id="form-about"
+        value={field.input}
+        aria-invalid={field.errors !== null}
+        placeholder="I'm a software engineer..."
+        className="min-h-[120px]"
+      />
+      <FieldDescription>
+        Tell us more about yourself. This will be used to help us personalize
+        your experience.
+      </FieldDescription>
+      {field.errors && (
+        <FieldError errors={field.errors.map((message) => ({ message }))} />
+      )}
+    </Field>
+  )}
+</FormischField>
+```
+
+### Select
+
+- Select 读取 `field.input`，在 `<Select />` 的 `onValueChange` 里调用 `field.onChange`。
+- 要显示错误，给 `<SelectTrigger />` 加 `aria-invalid`，给 `<Field />` 加 `data-invalid`。
+
+<ComponentPreview
+  styleName="new-york-v4"
+  name="form-formisch-select"
+  className="sm:[&_.preview]:h-[500px]"
+  chromeLessOnMobile
+/>
+
+```tsx showLineNumbers title="form.tsx" {15-19}
+<FormischField of={form} path={["language"]}>
+  {(field) => (
+    <Field orientation="responsive" data-invalid={field.errors !== null}>
+      <FieldContent>
+        <FieldLabel htmlFor="form-language">Spoken Language</FieldLabel>
+        <FieldDescription>
+          For best results, select the language you speak.
+        </FieldDescription>
+        {field.errors && (
+          <FieldError errors={field.errors.map((message) => ({ message }))} />
+        )}
+      </FieldContent>
+      <Select value={field.input} onValueChange={field.onChange}>
+        <SelectTrigger
+          id="form-language"
+          aria-invalid={field.errors !== null}
+          className="min-w-[120px]"
+        >
+          <SelectValue placeholder="Select" />
+        </SelectTrigger>
+        <SelectContent position="item-aligned">
+          <SelectItem value="auto">Auto</SelectItem>
+          <SelectItem value="en">English</SelectItem>
+        </SelectContent>
+      </Select>
+    </Field>
+  )}
+</FormischField>
+```
+
+### Checkbox
+
+- 复选框数组读取 `field.input`，在 `onCheckedChange` 里用 `field.onChange` 更新。
+- 要显示错误，给 `<Checkbox />` 加 `aria-invalid`，给 `<Field />` 加 `data-invalid`。
+- 记得给 `<FieldGroup />` 加上 `data-slot="checkbox-group"`，间距和样式才正确。
+
+<ComponentPreview
+  styleName="new-york-v4"
+  name="form-formisch-checkbox"
+  className="sm:[&_.preview]:h-[700px]"
+  chromeLessOnMobile
+/>
+
+```tsx showLineNumbers title="form.tsx" {16,19-25}
+<FormischField of={form} path={["tasks"]}>
+  {(field) => (
+    <FieldSet>
+      <FieldLegend variant="label">Tasks</FieldLegend>
+      <FieldDescription>
+        Get notified when tasks you&apos;ve created have updates.
+      </FieldDescription>
+      <FieldGroup data-slot="checkbox-group">
+        {tasks.map((task) => (
+          <Field
+            key={task.id}
+            orientation="horizontal"
+            data-invalid={field.errors !== null}
+          >
+            <Checkbox
+              id={`form-checkbox-${task.id}`}
+              aria-invalid={field.errors !== null}
+              checked={field.input?.includes(task.id) ?? false}
+              onCheckedChange={(checked) => {
+                const current = field.input ?? []
+                field.onChange(
+                  checked === true
+                    ? [...current, task.id]
+                    : current.filter((value) => value !== task.id)
+                )
+              }}
+            />
+            <FieldLabel
+              htmlFor={`form-checkbox-${task.id}`}
+              className="font-normal"
+            >
+              {task.label}
+            </FieldLabel>
+          </Field>
+        ))}
+      </FieldGroup>
+      {field.errors && (
+        <FieldError errors={field.errors.map((message) => ({ message }))} />
+      )}
+    </FieldSet>
+  )}
+</FormischField>
+```
+
+### Radio Group
+
+- 单选组读取 `field.input`，在 `onValueChange` 里调用 `field.onChange`。
+- 要显示错误，给 `<RadioGroupItem />` 加 `aria-invalid`，给 `<Field />` 加 `data-invalid`。
+
+<ComponentPreview
+  styleName="new-york-v4"
+  name="form-formisch-radiogroup"
+  className="sm:[&_.preview]:h-[700px]"
+  chromeLessOnMobile
+/>
+
+```tsx showLineNumbers title="form.tsx" {9-13,21}
+<FormischField of={form} path={["plan"]}>
+  {(field) => (
+    <FieldSet>
+      <FieldLegend>Plan</FieldLegend>
+      <FieldDescription>
+        You can upgrade or downgrade your plan at any time.
+      </FieldDescription>
+      <RadioGroup value={field.input} onValueChange={field.onChange}>
+        {plans.map((plan) => (
+          <FieldLabel key={plan.id} htmlFor={`form-radiogroup-${plan.id}`}>
+            <Field
+              orientation="horizontal"
+              data-invalid={field.errors !== null}
+            >
+              <FieldContent>
+                <FieldTitle>{plan.title}</FieldTitle>
+                <FieldDescription>{plan.description}</FieldDescription>
+              </FieldContent>
+              <RadioGroupItem
+                value={plan.id}
+                id={`form-radiogroup-${plan.id}`}
+                aria-invalid={field.errors !== null}
+              />
+            </Field>
+          </FieldLabel>
+        ))}
+      </RadioGroup>
+      {field.errors && (
+        <FieldError errors={field.errors.map((message) => ({ message }))} />
+      )}
+    </FieldSet>
+  )}
+</FormischField>
+```
+
+### Switch
+
+- 开关读取 `field.input`，在 `onCheckedChange` 里调用 `field.onChange`。
+- 要显示错误，给 `<Switch />` 加 `aria-invalid`，给 `<Field />` 加 `data-invalid`。
+
+<ComponentPreview
+  styleName="new-york-v4"
+  name="form-formisch-switch"
+  className="sm:[&_.preview]:h-[500px]"
+  chromeLessOnMobile
+/>
+
+```tsx showLineNumbers title="form.tsx" {15-19}
+<FormischField of={form} path={["twoFactor"]}>
+  {(field) => (
+    <Field orientation="horizontal" data-invalid={field.errors !== null}>
+      <FieldContent>
+        <FieldLabel htmlFor="form-twoFactor">
+          Multi-factor authentication
+        </FieldLabel>
+        <FieldDescription>
+          Enable multi-factor authentication to secure your account.
+        </FieldDescription>
+        {field.errors && (
+          <FieldError errors={field.errors.map((message) => ({ message }))} />
+        )}
+      </FieldContent>
+      <Switch
+        id="form-twoFactor"
+        checked={field.input ?? false}
+        onCheckedChange={field.onChange}
+        aria-invalid={field.errors !== null}
+      />
+    </Field>
+  )}
+</FormischField>
+```
+
+### 复杂表单
+
+下面是一个字段更多、带校验的复杂表单。
+
+<ComponentPreview
+  styleName="new-york-v4"
+  name="form-formisch-complex"
+  className="sm:[&_.preview]:h-[1300px]"
+  chromeLessOnMobile
+/>
+
+## 重置表单
+
+Formisch 提供顶层 `reset` 函数。传入 form store，即可重置为初始输入。
+
+```tsx showLineNumbers
+<Button type="button" variant="outline" onClick={() => reset(form)}>
+  Reset
+</Button>
+```
+
+也可以重置成新的初始值，或者重置时保留用户当前的输入：
+
+```tsx showLineNumbers
+// Reset to a fresh set of initial values
+reset(form, { initialInput: { title: "", description: "" } })
+
+// Sync the baseline to new server data, but keep the user's edits
+reset(form, { initialInput: serverData, keepInput: true })
+```
+
+## 数组字段
+
+Formisch 提供 `<FieldArray />` 和一组辅助函数，用来管理动态数组字段。需要添加、移除或重排项时使用。
+
+<ComponentPreview
+  styleName="new-york-v4"
+  name="form-formisch-array"
+  className="sm:[&_.preview]:h-[700px]"
+  chromeLessOnMobile
+/>
+
+### 使用 FieldArray
+
+`<FieldArray />` 和 `<Field />` 一样使用 render prop。`items` 里每一项都有稳定 key，应作为 React 的 `key`。
+
+```tsx showLineNumbers title="form.tsx" {1,7-22}
+import {
+  Field as FormischField,
+  FieldArray,
+  insert,
+  remove,
+} from "@formisch/react"
+
+export function ExampleForm() {
+  // ... form config
+
+  return (
+    <FieldArray of={form} path={["emails"]}>
+      {(fieldArray) => (
+        <FieldGroup className="gap-4">
+          {fieldArray.items.map((item, index) => (
+            <FormischField
+              key={item}
+              of={form}
+              path={["emails", index, "address"]}
+            >
+              {(field) => /* ... */}
+            </FormischField>
+          ))}
+        </FieldGroup>
+      )}
+    </FieldArray>
+  )
+}
+```
+
+### 数组字段结构
+
+用 `<FieldSet />` 包住数组字段，并配上 `<FieldLegend />` 和 `<FieldDescription />`。
+
+```tsx showLineNumbers title="form.tsx"
+<FieldSet className="gap-4">
+  <FieldLegend variant="label">Email Addresses</FieldLegend>
+  <FieldDescription>
+    Add up to 5 email addresses where we can contact you.
+  </FieldDescription>
+  <FieldGroup className="gap-4">{/* Array items go here */}</FieldGroup>
+</FieldSet>
+```
+
+### 添加项
+
+用 `insert` 往数组里加新项。默认追加到末尾。也可以传 `at` 插到指定位置。
+
+```tsx showLineNumbers title="form.tsx"
+<Button
+  type="button"
+  variant="outline"
+  size="sm"
+  onClick={() =>
+    insert(form, { path: ["emails"], initialInput: { address: "" } })
+  }
+  disabled={fieldArray.items.length >= 5}
+>
+  Add Email Address
+</Button>
+```
+
+### 移除项
+
+用 `remove`，并传 `at` 索引，从数组里移除项。
+
+```tsx showLineNumbers title="form.tsx"
+import { remove } from "@formisch/react"
+
+{
+  fieldArray.items.length > 1 && (
+    <InputGroupAddon align="inline-end">
+      <InputGroupButton
+        type="button"
+        variant="ghost"
+        size="icon-xs"
+        onClick={() => remove(form, { path: ["emails"], at: index })}
+        aria-label={`Remove email ${index + 1}`}
+      >
+        <XIcon />
+      </InputGroupButton>
+    </InputGroupAddon>
+  )
+}
+```
+
+Formisch 还提供 `move`、`swap` 和 `replace`，用来重排和替换项。签名同样是 `(form, config)`。
+
+### 数组校验
+
+用 Valibot 的 `array` 和管道校验器约束数组字段。
+
+```tsx showLineNumbers title="form.tsx"
+const FormSchema = v.object({
+  emails: v.pipe(
+    v.array(
+      v.object({
+        address: v.pipe(
+          v.string(),
+          v.nonEmpty("Enter an email address."),
+          v.email("Enter a valid email address.")
+        ),
+      })
+    ),
+    v.minLength(1, "Add at least one email address."),
+    v.maxLength(5, "You can add up to 5 email addresses.")
+  ),
+})
+```

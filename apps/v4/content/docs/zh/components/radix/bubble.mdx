@@ -1,0 +1,302 @@
+---
+title: Bubble
+description: 在消息气泡里显示对话内容。支持变体、对齐、分组、反应和可折叠内容。
+base: radix
+component: true
+---
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="bubble-demo"
+  previewClassName="h-auto theme-blue"
+/>
+
+`Bubble` 显示带边框的对话内容。适合聊天文字、简短的结构化输出、引用回复、建议和反应。
+
+完整的聊天界面请用 [`Message`](/docs/components/message)。`Bubble` 只负责气泡表面。头像、名字、时间、元数据和消息级操作放在 [`Message`](/docs/components/message) 里。
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add bubble
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="bubble"
+  title="components/ui/bubble.tsx"
+  styleName="radix-rhea"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import { Bubble, BubbleContent, BubbleReactions } from "@/components/ui/bubble"
+```
+
+```tsx showLineNumbers
+<Bubble>
+  <BubbleContent>
+    I checked the registry output and removed the stale route.
+  </BubbleContent>
+  <BubbleReactions>
+    <span>👍</span>
+  </BubbleReactions>
+</Bubble>
+```
+
+## 组合
+
+用下面的结构组合气泡：
+
+```text
+Bubble
+├── BubbleContent
+└── BubbleReactions
+```
+
+用 `BubbleGroup` 把同一发送者连续的气泡分组：
+
+```text
+BubbleGroup
+├── Bubble
+│   └── BubbleContent
+└── Bubble
+    └── BubbleContent
+```
+
+## 功能
+
+- 七种视觉变体，从醒目的主色气泡到无边框的 ghost 内容
+- 起始和末尾对齐，分别用于发送方和接收方
+- 反应锚在气泡边缘，侧边和对齐可配置
+- 气泡随内容伸缩，最宽为容器的 80%
+- 通过 `asChild` 把内容换成链接或按钮
+- 每个部分都可用 `className` 自定义样式
+
+## 变体
+
+用 `variant` 改变气泡的视觉样式。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="bubble-variants"
+  previewClassName="h-auto theme-blue"
+/>
+
+| 变体          | 说明                                       |
+| ------------- | ------------------------------------------ |
+| `default`     | 醒目的主色气泡，通常给当前用户。           |
+| `secondary`   | 对话内容的标准中性气泡。                   |
+| `muted`       | 强调更弱的气泡，适合安静的辅助内容。       |
+| `tinted`      | 带一点主色的气泡。                         |
+| `outline`     | 带边框的气泡，适合次要或富内容。           |
+| `ghost`       | 无边框内容，适合助手文字或富内容。         |
+| `destructive` | 破坏性气泡，用于错误或失败操作。           |
+
+气泡随内容伸缩，最宽为容器的 80%。`ghost` 变体去掉最大宽度，助手文字和富内容可以占满整行。
+
+## 对齐
+
+在 `Bubble` 上用 `align`，把气泡对齐到对话的起始或末尾。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="bubble-alignment"
+  previewClassName="h-auto theme-blue"
+/>
+
+| align   | 说明                         |
+| ------- | ---------------------------- |
+| `start` | 对齐到对话起始侧。           |
+| `end`   | 对齐到对话末尾侧。           |
+
+**注意：** 做聊天界面时，对齐通常加在 `Message` 上，而不是 `Bubble` 上。可以在 `Message` 上用 `role`，自动把气泡对齐到对话的起始或末尾。
+
+## Bubble Group
+
+用 `BubbleGroup` 把同一发送者连续的气泡分组。`align` 要设在 `Bubble` 上，不要设在 `BubbleGroup` 上。
+
+```text
+BubbleGroup
+├── Bubble
+│   └── BubbleContent
+└── Bubble
+    └── BubbleContent
+```
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="bubble-group-demo"
+  previewClassName="h-auto theme-blue"
+/>
+
+## 链接和按钮
+
+在 `BubbleContent` 上用 `asChild`，可以把气泡变成链接或按钮。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="bubble-link-button"
+  previewClassName="h-auto theme-blue"
+/>
+
+```tsx showLineNumbers
+import { Bubble, BubbleContent } from "@/components/ui/bubble"
+
+export function BubbleLinkDemo() {
+  return (
+    <Bubble variant="muted">
+      <BubbleContent asChild>
+        <button>Click here</button>
+      </BubbleContent>
+    </Bubble>
+  )
+}
+```
+
+## 反应
+
+用 `BubbleReactions` 显示气泡反应，也可以放快捷操作按钮。用 `side` 和 `align` 定位这一行——`side="top"` 锚在上边缘。反应会叠在气泡边缘上，行与行之间要留出垂直空间。下面的示例因此用了更大的 `gap`。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="bubble-reactions"
+  previewClassName="h-auto theme-blue"
+/>
+
+## 展开更多 / 折叠
+
+长气泡可以和 [`Collapsible`](/docs/components/collapsible) 组合，做出展开或收起。用 `CollapsibleTrigger` 触发折叠内容。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="bubble-collapsible"
+  previewClassName="h-auto theme-blue"
+/>
+
+## Tooltip
+
+把气泡包在 [`Tooltip`](/docs/components/tooltip) 里，悬停时显示元数据，例如消息何时已读。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="bubble-tooltip"
+  previewClassName="h-auto theme-blue"
+/>
+
+## Popover
+
+把气泡和 [`Popover`](/docs/components/popover) 搭配，按需展示更多信息，例如失败操作的完整错误信息。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="bubble-popover"
+  previewClassName="h-auto theme-blue"
+/>
+
+## 无障碍
+
+`Bubble` 渲染展示性的消息表面。对话级语义放在外层容器上，并遵循下面的做法。
+
+### 为反应添加标签
+
+反应是一行 emoji。读屏会逐个读出字形，没有上下文，`+8` 这类计数会被读成 “plus eight”。把这一行标成单个图片，并加上描述性 `aria-label`，这样只读一次。`role="img"` 也会对辅助技术隐藏单个 emoji，因此不需要 `aria-hidden`。
+
+```tsx showLineNumbers
+<BubbleReactions role="img" aria-label="Reactions: thumbs up, fire, and 8 more">
+  <span>👍</span>
+  <span>🔥</span>
+  <span>+8</span>
+</BubbleReactions>
+```
+
+反应可交互时，改成按钮，并给仅图标的按钮加上 `aria-label`。
+
+```tsx showLineNumbers
+<BubbleReactions>
+  <Button aria-label="Thumbs up" variant="secondary" size="icon-xs">
+    <ThumbsUpIcon />
+  </Button>
+</BubbleReactions>
+```
+
+### 可交互气泡
+
+气泡可点击时，用 `asChild` 渲染成真正的 `<button>` 或 `<a>`，这样可以聚焦，角色也正确。`BubbleContent` 为可交互元素提供可见的焦点环，无障碍名称来自气泡文字，不需要额外标签。
+
+```tsx showLineNumbers
+<Bubble variant="muted" align="end">
+  <BubbleContent asChild>
+    <button type="button" onClick={onReply}>
+      I forgot my password
+    </button>
+  </BubbleContent>
+</Bubble>
+```
+
+### 不只靠颜色传达含义
+
+气泡变体用颜色表示角色和语气。同时配上文字、对齐或图标，避免只靠颜色传达含义。`destructive` 气泡要把错误上下文写在消息文字里，不要只靠颜色。
+
+## API 参考
+
+### Bubble
+
+气泡的根包装。
+
+| 属性        | 类型                                                                                       | 默认值      | 说明                          |
+| ----------- | ------------------------------------------------------------------------------------------ | ----------- | ----------------------------- |
+| `variant`   | `"default" \| "secondary" \| "muted" \| "tinted" \| "outline" \| "ghost" \| "destructive"` | `"default"` | 气泡的视觉样式。              |
+| `align`     | `"start" \| "end"`                                                                         | `"start"`   | 气泡的行内对齐。              |
+| `className` | `string`                                                                                   | -           | 加到根元素上的额外 class。    |
+
+### BubbleContent
+
+气泡内容的包装。
+
+| 属性        | 类型      | 默认值  | 说明                          |
+| ----------- | --------- | ------- | ----------------------------- |
+| `asChild`   | `boolean` | `false` | 把内容渲染为子元素。          |
+| `className` | `string`  | -       | 加到内容元素上的额外 class。  |
+
+### BubbleReactions
+
+显示叠在气泡上的反应。
+
+| 属性        | 类型                | 默认值     | 说明                          |
+| ----------- | ------------------- | ---------- | ----------------------------- |
+| `side`      | `"top" \| "bottom"` | `"bottom"` | 反应锚在气泡的哪一侧。        |
+| `align`     | `"start" \| "end"`  | `"end"`    | 反应的行内对齐。              |
+| `className` | `string`            | -          | 加到反应行上的额外 class。    |
+
+### BubbleGroup
+
+把同一发送者连续的气泡分组。
+
+| 属性        | 类型     | 默认值 | 说明                        |
+| ----------- | -------- | ------ | --------------------------- |
+| `className` | `string` | -      | 加到分组根上的额外 class。  |

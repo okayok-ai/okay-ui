@@ -1,0 +1,82 @@
+---
+title: 2026 年 1 月 - RTL 支持
+description: shadcn CLI 现在支持 RTL（从右到左）布局，会自动把物理 CSS 类转换成逻辑等价类。
+date: 2026-01-28
+---
+
+shadcn/ui 现在一等支持从右到左（RTL）布局。组件会自动适配阿拉伯语、希伯来语和波斯语等语言。
+
+**这适用于 [shadcn/ui 组件](/docs/components)，也适用于 shadcn Registry 上分发的任何组件。**
+
+<ComponentPreview
+  styleName="base-nova"
+  name="alert-rtl"
+  direction="rtl"
+  previewClassName="h-auto sm:h-72 p-6"
+/>
+
+### 我们怎么做 RTL
+
+传统上，支持 RTL 的组件库会把逻辑类直接做进去。这意味着所有人都得用 `ms-4`、`start-2` 这类类，哪怕只做 LTR 布局。
+
+我们换了一种做法。shadcn CLI 在安装时转换类名，所以只有真正需要时才会看到逻辑类。如果不做 RTL，你用熟悉的 `ml-4`、`left-2`。启用 RTL 后，转换由 CLI 完成。
+
+**不到需要的时候，你不用学 RTL。**
+
+### 如何工作
+
+在 `components.json` 里把 `rtl` 设为 `true` 再添加组件时，CLI 会自动把 `ml-4`、`text-left` 这类物理 CSS 类转换成 `ms-4`、`text-start` 这类逻辑等价类。
+
+- `left-*`、`right-*` 这类物理定位类变成 `start-*`、`end-*`。
+- `ml-*`、`pr-*` 这类外边距和内边距类变成 `ms-*`、`pe-*`。
+- `text-left` 这类文本对齐类变成 `text-start`。
+- 方向相关的 props 会更新为逻辑值。
+- 支持的图标会用 `rtl:rotate-180` 自动翻转。
+- `slide-in-from-left` 这类动画变成 `slide-in-from-start`。
+
+### 每个组件都有 RTL 示例
+
+我们为每个组件加了 RTL 示例。在每个[组件页](/docs/components)上都能看到实时预览和代码。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="card-rtl"
+  direction="rtl"
+  previewClassName="h-auto"
+/>
+
+### CLI 更新
+
+**新项目**：用 `init` 或 `create` 的 `--rtl` 参数，从一开始就启用 RTL。
+
+```bash
+npx shadcn@latest init --rtl
+```
+
+```bash
+npx shadcn@latest create --rtl
+```
+
+**现有项目**：用 `migrate rtl` 命令迁移组件。
+
+```bash
+npx shadcn@latest migrate rtl
+```
+
+这会把 `ui` 目录里的全部组件转换成逻辑类。也可以传入指定路径或 glob。
+
+## 试一试
+
+点击下面的链接，在 v0 里打开一个带 RTL 支持的 Next.js 项目。
+
+[![Open in v0](https://v0.app/chat-static/button.svg)](https://v0.app/chat/api/open?url=https://github.com/shadcn-ui/next-template-rtl)
+
+### 链接
+
+- [RTL 文档](/docs/rtl)
+- [字体建议](/docs/rtl#font-recommendations)
+- [动画](/docs/rtl#animations)
+- [迁移现有组件](/docs/rtl#migrating-existing-components)
+- [Next.js 设置](/docs/rtl/next)
+- [Vite 设置](/docs/rtl/vite)
+- [TanStack Start 设置](/docs/rtl/start)

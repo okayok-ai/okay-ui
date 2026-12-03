@@ -1,0 +1,57 @@
+---
+title: 2026 年 8 月 - 人在回路
+description: 用 @shadcn/helpers 为 AI SDK 模拟暂停的工具调用、审批和续写。
+date: 2026-08-12
+---
+
+**@shadcn/helpers** 现在可以为 AI SDK 模拟人在回路流程。一段写好的对话可以暂停，等待真实用户输入或审批，再按用户的决定继续。
+
+一切都走真实的 `useChat` 生命周期，所以工具卡片、审批提示和提问流程的表现与生产环境一致。
+
+```ts showLineNumbers
+import { createChat } from "@shadcn/helpers/ai-sdk"
+
+const chat = createChat<ChatMessage>()
+  .user("Help me plan the next prototype.")
+  .assistant(({ writer }) => {
+    writer.text("A couple of questions before I start.")
+    writer.tool("askQuestions", { input: { questions } })
+  })
+  .assistant(({ writer, toolCall }) => {
+    writer.text(
+      toolCall?.name === "askQuestions" && toolCall.output
+        ? `Starting with ${toolCall.output.answers.direction}.`
+        : "Starting now."
+    )
+  })
+```
+
+传入 `needsApproval`，就会停在用户的决定后面。批准之后，脚本化的输出开始流出；拒绝则会自动流出。
+
+```ts showLineNumbers
+chat
+  .assistant(({ writer }) => {
+    writer.text("That will archive 3 drafts. I need your approval.")
+    writer.tool("archiveDrafts", {
+      input: { count: 3 },
+      needsApproval: true,
+      output: { archived: 3 },
+    })
+  })
+  .assistant(({ writer, toolCall }) => {
+    writer.text(
+      toolCall?.approved ? "Archived 3 drafts." : "Okay, leaving them in place."
+    )
+  })
+```
+
+<div className="flex flex-wrap gap-2">
+  <Button asChild size="sm">
+    <Link
+      href="/docs/helpers/ai-sdk#human-in-the-loop"
+      className="mt-6 no-underline!"
+    >
+      阅读文档
+    </Link>
+  </Button>
+</div>

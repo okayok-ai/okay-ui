@@ -1,0 +1,305 @@
+---
+title: Item
+description: 用来展示媒体、标题、说明和操作的通用组件。
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/Link
+  api: https://react-aria.adobe.com/Link#api
+---
+
+<ComponentPreview styleName="aria-nova" name="item-demo" />
+
+`Item` 是一个直接的 flex 容器，几乎可以放下任何内容。用它展示标题、说明和操作。配合 `ItemGroup` 可以组成列表。
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add item
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>把下面的代码复制到项目中。</Step>
+
+<ComponentSource
+  name="item"
+  title="components/ui/item.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>按你的项目设置更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@/components/ui/item"
+```
+
+```tsx showLineNumbers
+<Item>
+  <ItemMedia variant="icon">
+    <Icon />
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>Title</ItemTitle>
+    <ItemDescription>Description</ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Button>Action</Button>
+  </ItemActions>
+</Item>
+```
+
+## 结构
+
+用下面的结构搭建 `Item`：
+
+```text
+ItemGroup
+└── Item
+    ├── ItemHeader
+    ├── ItemMedia
+    ├── ItemContent
+    │   ├── ItemTitle
+    │   └── ItemDescription
+    ├── ItemActions
+    └── ItemFooter
+```
+
+## Item 与 Field
+
+需要展示表单输入（checkbox、input、radio 或 select）时，用 `Field`。
+
+只需要展示标题、说明和操作时，用 `Item`。
+
+## 变体
+
+用 `variant` prop 改变条目的视觉样式。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="item-variant"
+  previewClassName="h-96"
+/>
+
+## 尺寸
+
+用 `size` prop 改变条目尺寸。可选 `default`、`sm` 和 `xs`。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="item-size"
+  previewClassName="h-96"
+/>
+
+## 图标
+
+用 `ItemMedia` 配合 `variant="icon"` 显示图标。
+
+<ComponentPreview styleName="aria-nova" name="item-icon" />
+
+## 头像
+
+用 `ItemMedia` 配合 `variant="avatar"` 显示头像。
+
+<ComponentPreview styleName="aria-nova" name="item-avatar" />
+
+## 图片
+
+用 `ItemMedia` 配合 `variant="image"` 显示图片。
+
+<ComponentPreview styleName="aria-nova" name="item-image" />
+
+## 分组
+
+用 `ItemGroup` 把相关条目放在一起。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="item-group"
+  previewClassName="h-96"
+/>
+
+## 页眉
+
+用 `ItemHeader` 在条目内容上方加页眉。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="item-header"
+  previewClassName="h-96"
+/>
+
+## 链接
+
+用 `render` prop 把条目渲染成链接。悬停和焦点状态会作用在锚点元素上。
+
+<ComponentPreview styleName="aria-nova" name="item-link" />
+
+```tsx showLineNumbers
+<Item href="/dashboard">
+  <ItemMedia variant="icon">
+    <HomeIcon />
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>Dashboard</ItemTitle>
+    <ItemDescription>Overview of your account and activity.</ItemDescription>
+  </ItemContent>
+</Item>
+```
+
+## 下拉菜单
+
+<ComponentPreview styleName="aria-nova" name="item-dropdown" />
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="aria-nova" name="item-rtl" direction="rtl" />
+
+## API 参考
+
+### Item
+
+展示媒体、标题、说明和操作的主组件。
+
+| 属性      | 类型                                | 默认值      |
+| --------- | ----------------------------------- | ----------- |
+| `variant` | `"default" \| "outline" \| "muted"` | `"default"` |
+| `size`    | `"default" \| "sm" \| "xs"`         | `"default"` |
+| `render`  | `React.ReactElement`                |             |
+
+### ItemGroup
+
+把相关条目放在一起、并保持一致样式的容器。
+
+```tsx
+<ItemGroup>
+  <Item />
+  <Item />
+</ItemGroup>
+```
+
+### ItemSeparator
+
+分组中条目之间的分隔线。
+
+```tsx
+<ItemGroup>
+  <Item />
+  <ItemSeparator />
+  <Item />
+</ItemGroup>
+```
+
+### ItemMedia
+
+用 `ItemMedia` 展示图标、图片或头像。
+
+| 属性      | 类型                             | 默认值      |
+| --------- | -------------------------------- | ----------- |
+| `variant` | `"default" \| "icon" \| "image"` | `"default"` |
+
+```tsx
+<ItemMedia variant="icon">
+  <Icon />
+</ItemMedia>
+```
+
+```tsx
+<ItemMedia variant="image">
+  <img src="..." alt="..." />
+</ItemMedia>
+```
+
+### ItemContent
+
+包裹条目的标题和说明。
+
+```tsx
+<ItemContent>
+  <ItemTitle>Title</ItemTitle>
+  <ItemDescription>Description</ItemDescription>
+</ItemContent>
+```
+
+### ItemTitle
+
+显示条目标题。
+
+```tsx
+<ItemTitle>Item Title</ItemTitle>
+```
+
+### ItemDescription
+
+显示条目说明。
+
+```tsx
+<ItemDescription>Item description</ItemDescription>
+```
+
+### ItemActions
+
+操作按钮或其他交互元素的容器。
+
+```tsx
+<ItemActions>
+  <Button>Action</Button>
+</ItemActions>
+```
+
+### ItemHeader
+
+在条目内容上方显示页眉。
+
+```tsx
+<Item>
+  <ItemHeader>Header</ItemHeader>
+  <ItemContent>...</ItemContent>
+</Item>
+```
+
+### ItemFooter
+
+在条目内容下方显示页脚。
+
+```tsx
+<Item>
+  <ItemContent>...</ItemContent>
+  <ItemFooter>Footer</ItemFooter>
+</Item>
+```

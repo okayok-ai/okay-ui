@@ -1,0 +1,499 @@
+---
+title: 2023 年 6 月 - 新 CLI、样式及其他
+description: CLI 完全重写，带有新样式、主题选项等。
+date: 2023-06-22
+---
+
+今天有很多更新要分享：
+
+- [**新 CLI**](#new-cli) - 从头重写了 CLI。现在可以添加组件、依赖，并配置导入路径。
+- [**主题**](#theming-with-css-variables-or-tailwind-colors) - 在 CSS 变量和 Tailwind CSS 工具类之间选择主题方式。
+- [**基础色**](#base-color) - 为项目配置基础色。它会用来生成组件的默认色板。
+- [**React Server Components**](#react-server-components) - 可以选择不用 React Server Components。CLI 会自动加上或去掉 `use client` 指令。
+- [**样式**](#styles) - 引入一个叫 _Style_ 的新概念。一套样式自带自己的组件、动画、图标等。
+- [**退出动画**](#exit-animations) - 为全部组件加了退出动画。
+- [**其他更新**](#other-updates) - 新的 `icon` 按钮尺寸、更新后的 `sheet` 组件等。
+- [**更新你的项目**](#updating-your-project) - 如何更新项目以拿到最新改动。
+
+---
+
+<div id="new-cli" className="scroll-mt-24" />
+
+### 新 CLI
+
+过去几周我在做新的 CLI。这是一次完全重写。它带来很多新功能和改进。
+
+### `init`
+
+```bash
+npx shadcn@latest init
+```
+
+运行 `init` 命令时，会问你几个问题来配置 `components.json`：
+
+```txt showLineNumbers
+Which style would you like to use? › Default
+Which color would you like to use as base color? › Slate
+Where is your global CSS file? › › app/globals.css
+Do you want to use CSS variables for colors? › no / yes
+Where is your tailwind.config.js located? › tailwind.config.js
+Configure the import alias for components: › @/components
+Configure the import alias for utils: › @/lib/utils
+Are you using React Server Components? › no / yes
+```
+
+这个文件包含组件的全部信息：装到哪里、导入路径、如何设置样式等。
+
+可以用这个文件更改组件的导入路径、设置 baseColor，或更改样式方法。
+
+```json title="components.json" showLineNumbers
+{
+  "style": "default",
+  "tailwind": {
+    "config": "tailwind.config.ts",
+    "css": "src/app/globals.css",
+    "baseColor": "zinc",
+    "cssVariables": true
+  },
+  "rsc": false,
+  "aliases": {
+    "utils": "~/lib/utils",
+    "components": "~/components"
+  }
+}
+```
+
+这意味着现在可以把 CLI 用于任何目录结构，包括 `src` 和 `app` 目录。
+
+### `add`
+
+```bash
+npx shadcn@latest add
+```
+
+`add` 命令现在能干的事多了很多。现在可以添加 UI 组件，也可以导入更复杂的组件（即将推出）。
+
+CLI 会自动解析全部组件和依赖，按你的自定义配置格式化，再加到项目里。
+
+<div id="diff-experimental" className="scroll-mt-24" />
+
+### `diff`（实验性）
+
+```bash
+npx shadcn diff
+```
+
+我们还引入了新的 `diff` 命令，帮你跟踪上游更新。
+
+可以用这条命令查看上游仓库改了什么，并相应更新项目。
+
+运行 `diff` 命令，获取有可用更新的组件列表：
+
+```bash
+npx shadcn diff
+```
+
+```txt
+The following components have updates available:
+- button
+  - /path/to/my-app/components/ui/button.tsx
+- toast
+  - /path/to/my-app/components/ui/use-toast.ts
+  - /path/to/my-app/components/ui/toaster.tsx
+```
+
+然后运行 `diff [component]` 查看改动：
+
+```bash
+npx shadcn diff alert
+```
+
+```diff /pl-12/
+const alertVariants = cva(
+- "relative w-full rounded-lg border",
++ "relative w-full pl-12 rounded-lg border"
+)
+```
+
+---
+
+<div id="theming-with-css-variables-or-tailwind-colors" className="scroll-mt-24" />
+
+### 用 CSS 变量或 Tailwind 颜色做主题
+
+可以在 CSS 变量和 Tailwind CSS 工具类之间选择主题方式。
+
+添加新组件时，CLI 会按 `components.json` 的配置自动使用正确的主题方法。
+
+#### 工具类
+
+```tsx /bg-zinc-950/ /text-zinc-50/ /dark:bg-white/ /dark:text-zinc-950/
+<div className="bg-zinc-950 dark:bg-white" />
+```
+
+要用工具类做主题，在 `components.json` 里把 `tailwind.cssVariables` 设为 `false`。
+
+```json {6} title="components.json" showLineNumbers
+{
+  "tailwind": {
+    "config": "tailwind.config.js",
+    "css": "app/globals.css",
+    "baseColor": "slate",
+    "cssVariables": false
+  }
+}
+```
+
+#### CSS 变量
+
+```tsx /bg-background/ /text-foreground/
+<div className="bg-background text-foreground" />
+```
+
+要用 CSS 变量类做主题，在 `components.json` 里把 `tailwind.cssVariables` 设为 `true`。
+
+```json {6} title="components.json" showLineNumbers
+{
+  "tailwind": {
+    "config": "tailwind.config.js",
+    "css": "app/globals.css",
+    "baseColor": "slate",
+    "cssVariables": true
+  }
+}
+```
+
+---
+
+<div id="base-color" className="scroll-mt-24" />
+
+### 基础色
+
+现在可以为项目配置基础色。它会用来生成组件的默认色板。
+
+```json {5} title="components.json" showLineNumbers
+{
+  "tailwind": {
+    "config": "tailwind.config.js",
+    "css": "app/globals.css",
+    "baseColor": "zinc",
+    "cssVariables": false
+  }
+}
+```
+
+在 `gray`、`neutral`、`slate`、`stone` 或 `zinc` 之间选择。
+
+如果 `cssVariables` 为 `true`，我们会在 `globals.css` 里把基础色设为 CSS 变量。如果 `cssVariables` 为 `false`，我们会把 Tailwind CSS 工具类内联进组件。
+
+---
+
+<div id="react-server-components" className="scroll-mt-24" />
+
+### React Server Components
+
+如果框架不支持 React Server Components，现在可以把 `rsc` 设为 `false` 来退出。添加组件时，我们会自动加上或去掉 `use client` 指令。
+
+```json title="components.json" showLineNumbers
+{
+  "rsc": false
+}
+```
+
+---
+
+<div id="styles" className="scroll-mt-24" />
+
+### 样式
+
+我们引入一个新概念，叫 _Style_。
+
+_可以把 style 理解成视觉基础：形状、图标、动画和排版。_ 一套样式自带自己的组件、动画、图标等。
+
+我们发布两套样式：`default` 和 `new-york`（后续还会有更多）。
+
+<Image
+  src="/images/style.jpg"
+  width="716"
+  height="402"
+  alt="Default vs New York style"
+  className="mt-6 overflow-hidden rounded-2xl border"
+/>
+
+`default` 样式就是你熟悉的那套。从项目开始我们就在用它。图标用 `lucide-react`，动画用 `tailwindcss-animate`。
+
+`new-york` 是一套新样式。它带有更小的按钮、有阴影的卡片，以及来自 [Radix Icons](https://icons.radix-ui.com) 的一套新图标。
+
+运行 `init` 命令时，会问你想用哪套样式。结果保存在 `components.json` 里。
+
+```json title="components.json" showLineNumbers
+{
+  "style": "new-york"
+}
+```
+
+### 主题
+
+以一套样式为底，再用 CSS 变量或 Tailwind CSS 工具类做主题，从而完全改变组件的外观。
+
+<Image
+  src="/images/style-with-theming.jpg"
+  width="716"
+  height="402"
+  alt="Style with theming"
+  className="mt-6 overflow-hidden rounded-2xl border"
+/>
+
+---
+
+<div id="exit-animations" className="scroll-mt-24" />
+
+### 退出动画
+
+我给全部组件加了退出动画。点击下面的 combobox，看细微的退出动画。
+
+<ComponentPreview
+  styleName="new-york-v4"
+  name="combobox-demo"
+  className="[&_.preview]:items-start"
+/>
+
+动画可以用工具类定制。
+
+---
+
+<div id="other-updates" className="scroll-mt-24" />
+
+### 其他更新
+
+### Button
+
+- 新增按钮尺寸 `icon`：
+
+<ComponentPreview styleName="new-york-v4" name="button-icon" />
+
+### Sheet
+
+- 把 `position` 改名为 `side`，与其他元素一致。
+
+<ComponentPreview styleName="new-york-v4" name="sheet-side" />
+
+- 移除了 `size` props。响应式尺寸用 `className="w-[200px] md:w-[450px]"`。
+
+---
+
+<div id="updating-your-project" className="scroll-mt-24" />
+
+### 更新你的项目
+
+因为我们采用复制粘贴的方式，你需要手工更新项目才能拿到最新改动。
+
+<Callout className="mt-4">
+  注意：我们正在做 [`diff`](#diff-experimental) 命令，帮你跟踪上游更新。
+</Callout>
+
+<Steps>
+
+### 添加 `components.json`
+
+在根目录创建 `components.json`：
+
+```json title="components.json" showLineNumbers
+{
+  "style": "default",
+  "rsc": true,
+  "tailwind": {
+    "config": "tailwind.config.js",
+    "css": "app/globals.css",
+    "baseColor": "slate",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils"
+  }
+}
+```
+
+按项目结构更新 `tailwind.css` 和 `aliases` 的值。
+
+### Button
+
+把 `icon` 尺寸加到 `buttonVariants`：
+
+```tsx {7} title="components/ui/button.tsx" showLineNumbers
+const buttonVariants = cva({
+  variants: {
+    size: {
+      default: "h-10 px-4 py-2",
+      sm: "h-9 rounded-md px-3",
+      lg: "h-11 rounded-md px-8",
+      icon: "h-10 w-10",
+    },
+  },
+})
+```
+
+### Sheet
+
+1. 把 `sheet.tsx` 的内容替换为下面的代码：
+
+```tsx title="components/ui/sheet.tsx" showLineNumbers
+"use client"
+
+import * as React from "react"
+import * as SheetPrimitive from "@radix-ui/react-dialog"
+import { cva, type VariantProps } from "class-variance-authority"
+import { X } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+
+const Sheet = SheetPrimitive.Root
+
+const SheetTrigger = SheetPrimitive.Trigger
+
+const SheetClose = SheetPrimitive.Close
+
+const SheetPortal = ({
+  className,
+  ...props
+}: SheetPrimitive.DialogPortalProps) => (
+  <SheetPrimitive.Portal className={cn(className)} {...props} />
+)
+SheetPortal.displayName = SheetPrimitive.Portal.displayName
+
+const SheetOverlay = React.forwardRef<
+  React.ElementRef<typeof SheetPrimitive.Overlay>,
+  React.ComponentPropsWithoutRef<typeof SheetPrimitive.Overlay>
+>(({ className, ...props }, ref) => (
+  <SheetPrimitive.Overlay
+    className={cn(
+      "fixed inset-0 z-50 bg-background/80 backdrop-blur-sm data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
+      className
+    )}
+    {...props}
+    ref={ref}
+  />
+))
+SheetOverlay.displayName = SheetPrimitive.Overlay.displayName
+
+const sheetVariants = cva(
+  "fixed z-50 gap-4 bg-background p-6 shadow-lg transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:animate-in data-[state=open]:duration-500",
+  {
+    variants: {
+      side: {
+        top: "inset-x-0 top-0 border-b data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top",
+        bottom:
+          "inset-x-0 bottom-0 border-t data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
+        left: "inset-y-0 left-0 h-full w-3/4 border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-sm",
+        right:
+          "inset-y-0 right-0 h-full w-3/4 border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm",
+      },
+    },
+    defaultVariants: {
+      side: "right",
+    },
+  }
+)
+
+interface SheetContentProps
+  extends React.ComponentPropsWithoutRef<typeof SheetPrimitive.Content>,
+    VariantProps<typeof sheetVariants> {}
+
+const SheetContent = React.forwardRef<
+  React.ElementRef<typeof SheetPrimitive.Content>,
+  SheetContentProps
+>(({ side = "right", className, children, ...props }, ref) => (
+  <SheetPortal>
+    <SheetOverlay />
+    <SheetPrimitive.Content
+      ref={ref}
+      className={cn(sheetVariants({ side }), className)}
+      {...props}
+    >
+      {children}
+      <SheetPrimitive.Close className="absolute top-4 right-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none disabled:pointer-events-none data-[state=open]:bg-secondary">
+        <X className="h-4 w-4" />
+        <span className="sr-only">Close</span>
+      </SheetPrimitive.Close>
+    </SheetPrimitive.Content>
+  </SheetPortal>
+))
+SheetContent.displayName = SheetPrimitive.Content.displayName
+
+const SheetHeader = ({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+  <div
+    className={cn(
+      "flex flex-col space-y-2 text-center sm:text-left",
+      className
+    )}
+    {...props}
+  />
+)
+SheetHeader.displayName = "SheetHeader"
+
+const SheetFooter = ({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+  <div
+    className={cn(
+      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
+      className
+    )}
+    {...props}
+  />
+)
+SheetFooter.displayName = "SheetFooter"
+
+const SheetTitle = React.forwardRef<
+  React.ElementRef<typeof SheetPrimitive.Title>,
+  React.ComponentPropsWithoutRef<typeof SheetPrimitive.Title>
+>(({ className, ...props }, ref) => (
+  <SheetPrimitive.Title
+    ref={ref}
+    className={cn("text-lg font-semibold text-foreground", className)}
+    {...props}
+  />
+))
+SheetTitle.displayName = SheetPrimitive.Title.displayName
+
+const SheetDescription = React.forwardRef<
+  React.ElementRef<typeof SheetPrimitive.Description>,
+  React.ComponentPropsWithoutRef<typeof SheetPrimitive.Description>
+>(({ className, ...props }, ref) => (
+  <SheetPrimitive.Description
+    ref={ref}
+    className={cn("text-sm text-muted-foreground", className)}
+    {...props}
+  />
+))
+SheetDescription.displayName = SheetPrimitive.Description.displayName
+
+export {
+  Sheet,
+  SheetTrigger,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetFooter,
+  SheetTitle,
+  SheetDescription,
+}
+```
+
+2. 把 `position` 改名为 `side`
+
+```diff /position/ /side/
+- <Sheet position="right" />
++ <Sheet side="right" />
+```
+
+</Steps>
+
+### 谢谢
+
+感谢所有使用这个项目、提供反馈并为之贡献的人。我非常感激。谢谢。

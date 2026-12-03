@@ -1,0 +1,173 @@
+---
+title: Terminal
+description: 展示智能体运行的命令，以及流式输出的结果。
+base: radix
+component: true
+---
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="terminal-demo"
+  previewClassName="h-auto"
+/>
+
+Terminal 是智能体运行的 shell 命令，例如 lint、测试或构建。这一行显示命令，运行时输出在下面流式出现。
+
+Terminal 用 `Trace` 搭建，每条命令是一个 `TraceCollapsible`。
+
+## <span id="installation">安装</span>
+
+Terminal 用 [Trace](/docs/components/radix/trace) 和 [Code Block](/docs/components/radix/code-block) 组件搭建。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add trace code-block
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add collapsible code-block
+```
+
+<Step>把下面的代码复制到项目里。</Step>
+
+<ComponentSource
+  name="trace"
+  title="components/ui/trace.tsx"
+  styleName="radix-rhea"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## <span id="usage">用法</span>
+
+```tsx showLineNumbers
+import { CodeBlock, CodeBlockContent } from "@/components/ui/code-block"
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/components/ui/trace"
+```
+
+```tsx showLineNumbers
+<Trace>
+  <TraceCollapsible>
+    <TraceCollapsibleTrigger>
+      <TraceLine>
+        <TraceIcon>
+          <TerminalIcon />
+        </TraceIcon>
+        <TraceTitle>Ran pnpm build</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent>
+      <CodeBlock size="sm">
+        <CodeBlockContent wrap className="max-h-64">
+          {output}
+        </CodeBlockContent>
+      </CodeBlock>
+    </TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>
+```
+
+## <span id="exit-code">退出码</span>
+
+退出码不是 `0` 的命令就是失败。设置 `status="error"`。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="terminal-error"
+  previewClassName="h-auto"
+/>
+
+| 命令 | `status`    | 标题 |
+| ------------------------ | ----------- | ---------------------------- |
+| 运行中 | `"running"` | 正在运行 pnpm build |
+| 以 `0` 退出 | 无 | 已运行 pnpm build |
+| 以其他代码退出 | `"error"`   | pnpm lint 以代码 1 退出 |
+
+命令就是一次工具调用，状态映射与 [Tool](/docs/ai-elements/radix/tool#states) 相同。
+
+## <span id="open-while-running">运行时展开</span>
+
+第一段输出到达后展开这一行，这样命令运行时能看到输出。之后保持打开或关闭，做法见 [Trace](/docs/components/radix/trace#open-state)。
+
+## AI SDK
+
+工具结果要等命令退出才到达。要在运行时流式输出，从工具里把它写成 data part，id 用这次工具调用的 id。AI SDK 会替换同一个 id 的 data part，所以输出会就地变长。
+
+```ts showLineNumbers
+writer.write({
+  type: "data-terminal",
+  id: toolCallId,
+  data: { output },
+})
+```
+
+在客户端，找出和每个工具 part 对应的 data part。
+
+```tsx showLineNumbers
+function getOutput(message: ChatMessage, toolCallId: string) {
+  for (const part of message.parts) {
+    if (part.type === "data-terminal" && part.id === toolCallId) {
+      return part.data.output
+    }
+  }
+
+  return ""
+}
+```
+
+## <span id="migrating-from-ai-sdk-elements">从 AI SDK Elements 迁移</span>
+
+如果你从 [AI SDK Elements](https://elements.ai-sdk.dev) 添加过 Terminal，项目里会有 `components/ai-elements/terminal.tsx` 包装层。把这段提示词贴进编码代理，用 Trace 和 Code Block 重建它。每个导出都保留原来的名字和 props，使用它们的代码不用改。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/terminal.tsx from AI SDK Elements to the shadcn/ui Trace and Code Block components.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install the components: npx shadcn@latest add trace code-block
+2. Read /docs/ai-elements/radix/terminal.md and build Terminal the same way.
+3. Rebuild each part:
+   - Import CodeBlock and CodeBlockContent from @/components/ui/code-block, not from ./code-block.
+   - Terminal renders a Trace with a TraceCollapsible. Keep output, isStreaming, autoScroll and onClear.
+   - TerminalHeader renders a TraceCollapsibleTrigger with a TraceLine. Set status="running" while isStreaming is true.
+   - TerminalTitle renders a TraceIcon with a TerminalIcon and a TraceTitle, like "Ran pnpm build".
+   - TerminalContent renders a TraceCollapsibleContent with a CodeBlock with size="sm", and a CodeBlockContent with wrap and className="max-h-64" for the output.
+   - Open the line once output arrives while the command runs.
+   - Buttons cannot sit inside a trigger. Render TerminalStatus, TerminalActions and the copy and clear buttons next to the TraceCollapsibleTrigger, not inside it.
+4. Remove ansi-to-react from the dependencies if nothing else uses it.
+5. Remove the imports the file no longer uses.
+6. Run the type checker and fix any errors.
+```
+
+## <span id="api-reference">API 参考</span>
+
+见 [Trace](/docs/components/radix/trace#api-reference)。

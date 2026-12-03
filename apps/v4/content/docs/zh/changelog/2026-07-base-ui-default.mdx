@@ -1,0 +1,125 @@
+---
+title: 2026 年 7 月 - Base UI 成为默认
+description: 新项目现在默认使用 Base UI。Radix 仍然完整支持。
+date: 2026-07-02
+---
+
+从今天起，**Base UI 是 shadcn/ui 的默认组件库**。
+
+<div className="mt-6 flex w-full items-center justify-center rounded-2xl bg-muted/50 py-32 text-foreground ring ring-border dark:bg-muted">
+  <svg width="17" height="24" viewBox="0 0 17 24" className="size-16">
+    <path
+      fill="currentColor"
+      d="M9.5001 7.01537C9.2245 6.99837 9 7.22385 9 7.49999V23C13.4183 23 17 19.4183 17 15C17 10.7497 13.6854 7.27351 9.5001 7.01537Z"
+    />
+    <path
+      fill="currentColor"
+      d="M8 9.8V12V23C3.58172 23 0 19.0601 0 14.2V12V1C4.41828 1 8 4.93989 8 9.8Z"
+    />
+  </svg>
+</div>
+
+先说一点背景。shadcn/ui 在 2023 年 1 月发布时，构建在 Radix 之上。当时没有别的方案能比得上：无样式的无头组件、好用的 API、完善的可访问性，并在数百万应用里经过验证。
+
+几年后，当初做 Radix 的同一批人在做新东西：[Base UI](https://www.base-ui.com)。他们做过一次。现在带着第一次学到的东西再做一次。
+
+去年 Base UI 打上 beta 标签，很多人问我们会不会用它替换 Radix。我说过：「对生产应用来说，最糟的事就是更换组件库。」我是认真的，现在也一样。所以我们没有直接替换，而是按 shadcn 的做法：为 Base UI 重写了每个组件，保持同一套抽象，把选择权交给你。12 月的 `npx shadcn create` 同时支持两个库。1 月补齐了 Base UI 文档。
+
+然后我们看你们实际怎么用。
+
+---
+
+## 为什么是现在
+
+- **Base UI 已经稳定。** 版本 1.6.0，每周下载超过 600 万。
+- **它还在变好。** 团队定期发布新的、好用的组件。
+- **我们在用。** 我们新开的每个项目都跑在 Base UI 上。
+- **你们在用。** 在 shadcn/create 上新建的项目，选 Base UI 与选 Radix 的比例约为 2:1。
+
+社区已经做出选择。我们把它定为正式默认。
+
+---
+
+## 有什么变化
+
+- **新项目默认使用 Base UI。** 运行 `npx shadcn init`，默认选项就是 Base UI。
+- **shadcn/create 优先展示 Base UI。**
+- **文档默认展示 Base UI。** 组件页打开时在 Base UI 标签。Radix 文档点一下就能看到。
+
+## 对你意味着什么
+
+**Radix 不会被弃用。** 我们继续支持它。每次更新和新组件都会同时提供两个库（除非某个组件只存在于 Base UI）。
+
+**你不需要迁移。** Radix 是成熟、经过检验的库。我们今天仍在生产环境使用它，自己也不迁移。应用能跑，就继续发布。
+
+**新项目更想用 Radix？** 加一个参数即可：
+
+```bash
+npx shadcn init -b radix
+```
+
+如果脚本或 CI 以非交互方式运行 `shadcn init`，并且期望得到 Radix，加上 `-b radix`，路径就和以前一样。
+
+**在做 Registry？** 如果要固定某个库，发布一份 `registry:base` 配置。没有这份配置的条目，现在会按 Base UI 初始化。
+
+**从零开始？** 我们建议用 Base UI。
+
+## 准备好再迁移
+
+你不需要迁移。如果想迁，我们做了一个 skill：
+
+```bash
+npx skills add shadcn/ui
+```
+
+然后对编码代理说：
+
+```txt
+migrate accordion to base-ui
+```
+
+默认是渐进式的：一次迁移一个组件及其用法，项目保持可构建、可发布。两个库可以同时存在。做到一半可以停下来发布，下周回来会从上次停下的地方继续。也可以一次要求迁移整个项目。
+
+### 为什么是 skill，而不是 codemod？
+
+因为代码是你的。你加过 variant、改过 class、接过新的 props。codemod 能处理你没碰过的组件，碰到你改过的就会坏。
+
+所以我们交付的是知识：每一处重命名、每一个 prop 变化、每一处行为差异，都对照两个库人工核对过。代理读这些说明，弄清**你**改了什么，再把这些改动带过去。
+
+机械的替换会在所有地方修正（`asChild` 现在是 `render`）。行为变化会被标出来，不会静默改掉。由你决定。
+
+### 一次迁移会留下什么
+
+每次运行留下三样东西：
+
+- **能工作的代码。** 报告成功之前会先通过类型检查和构建。
+- **每个组件一份报告**，在项目根目录的 `.migration/` 里：改了什么、哪些故意没动，以及一份简短的手工核对清单。
+- **干净的 git 历史。** 每个组件一次提交，在一个分支上。回滚就是删掉这个分支。
+
+报告长这样：
+
+```md title=".migration/accordion.md"
+# accordion
+
+<!-- date, strategy used, and the one-line verdict -->
+
+## Changed
+
+<!-- every file touched, with what changed and why -->
+
+## Left alone
+
+<!-- files that look related but were intentionally not touched -->
+
+## Behavior changes
+
+<!-- differences that compile fine but act differently. flagged, not patched -->
+
+## Verify by hand
+
+<!-- a short checklist: open, click, tab through. takes a minute -->
+```
+
+没有隐藏状态。进度写在你的文件和 git 历史里，所以任何代理、任何会话、任何一天，都能从上次停下的地方继续。
+
+它适用于 Claude Code、Cursor，以及任何支持 skills 的代理。我们在真实项目上测过：60 多个组件，其中 36 个在 Radix 上。完整迁移大约 25 分钟，每个组件大约 1 万 token。构建干净，自定义都还在。

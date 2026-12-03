@@ -1,0 +1,93 @@
+---
+title: 2026 年 4 月 - shadcn preset
+description: 用 shadcn CLI 解码、分享、打开并解析预设代码。
+date: 2026-04-28
+---
+
+我们加了 `shadcn preset` 命令，用来处理预设代码。
+
+## 解码预设
+
+可以解码预设代码，看清它里面到底有什么：
+
+```bash
+npx shadcn@latest preset decode b5owWMfJ8l
+```
+
+```txt
+Preset
+  code         b5owWMfJ8l
+  version      b
+  style        mira
+  baseColor    mauve
+  theme        mauve
+  chartColor   amber
+  iconLibrary  hugeicons
+  font         inter
+  fontHeading  oxanium
+  radius       large
+  menuAccent   subtle
+  menuColor    inverted-translucent
+  url          https://ui.shadcn.com/create?preset=b5owWMfJ8l
+```
+
+## 从项目解析
+
+在现有项目里用 `preset resolve`，查看与当前配置匹配的预设。
+
+```bash
+npx shadcn@latest preset resolve
+```
+
+```txt
+Preset
+  code         b5Kc6P0Vc
+  version      b
+  style        luma
+  baseColor    olive
+  theme        lime
+  chartColor   sky
+  iconLibrary  hugeicons
+  font         geist
+  fontHeading  inherit
+  radius       default
+  menuAccent   subtle
+  menuColor    default
+  url          https://ui.shadcn.com/create?preset=b5Kc6P0Vc
+```
+
+monorepo 里也能用：
+
+```bash
+npx shadcn@latest preset resolve -c apps/web
+```
+
+## 分享或打开
+
+需要可分享的链接时，用 `preset url`：
+
+```bash
+npx shadcn@latest preset url b5owWMfJ8l
+```
+
+```txt
+https://ui.shadcn.com/create?preset=b5owWMfJ8l
+```
+
+用 `preset open` 在 shadcn/create 里打开预设以便定制：
+
+```bash
+npx shadcn@latest preset open b5owWMfJ8l
+```
+
+```txt
+Opening https://ui.shadcn.com/create?preset=b5owWMfJ8l in your browser.
+```
+
+这样预设更容易检查、分享，也可以交给编码代理，不用手工解码或拼 URL。
+
+<Button asChild size="sm">
+  <Link href="/create" className="mt-6 no-underline!">
+    试用预设
+  </Link>
+</Button>

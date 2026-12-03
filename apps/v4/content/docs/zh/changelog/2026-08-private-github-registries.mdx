@@ -1,0 +1,71 @@
+---
+title: 2026 年 8 月 - 私有 GitHub Registry
+description: 用 GitHub CLI 或 token 从私有 GitHub 仓库安装 Registry 条目。
+date: 2026-08-24
+---
+
+**GitHub Registry 现在支持私有仓库。**
+
+6 月，我们让任何公开的 GitHub 仓库都能变成 Registry。团队希望内部代码也能这样：设计系统、功能套件、智能体规则和约定，这些不该公开。
+
+现在可以从私有仓库安装。只要你能读这个仓库，CLI 就能从它安装。
+
+```bash
+npx shadcn@latest add acme/internal-toolkit/auth-kit
+```
+
+## 零配置
+
+如果已经登录 GitHub CLI，不用再设置。
+
+```bash
+gh auth login
+```
+
+仓库不能公开读取时，CLI 会通过 `gh` 用你已保存的凭据去读。token 留在 GitHub CLI 里，不会进入 shadcn 进程。
+
+```txt
+✔ Using gh credentials.
+✔ Checking registry.
+✔ Created 1 file:
+  - lib/auth.ts
+```
+
+## CI 支持
+
+没有安装 GitHub CLI 时，设置 `GH_TOKEN` 或 `GITHUB_TOKEN`：
+
+```bash
+GH_TOKEN=github_pat_xxx npx shadcn@latest add acme/internal-toolkit/auth-kit
+```
+
+建议使用细粒度的个人访问令牌，范围限定到该仓库，权限为 **Contents: Read-only**。
+
+## 每条命令都能用
+
+私有仓库和公开 GitHub Registry 使用同一套命令。
+
+```bash
+npx shadcn@latest list acme/internal-toolkit
+```
+
+```bash
+npx shadcn@latest search acme/internal-toolkit --query auth
+```
+
+```bash
+npx shadcn@latest view acme/internal-toolkit/auth-kit
+```
+
+```bash
+npx shadcn@latest registry validate acme/internal-toolkit
+```
+
+## 如何工作
+
+- 公开仓库仍匿名读取，和以前一样。不使用凭据，也不会调用 GitHub CLI。
+- CLI 先尝试匿名访问，只有仓库不能公开读取时才使用你的凭据。
+- 私有文件通过 GitHub 的 Contents API 读取，并固定到解析出的 commit SHA。
+- 来自 `GH_TOKEN` 的 token 只会发给 `api.github.com`。已保存的 GitHub CLI 凭据由 `gh` 读取，不是由 CLI 读取。
+
+完整说明见 [私有仓库](/docs/registry/github#private-repositories) 文档。

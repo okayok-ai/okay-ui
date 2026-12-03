@@ -1,0 +1,270 @@
+---
+title: Marker
+description: 在对话中显示行内状态、系统说明、带边框的行，或带标签的分隔线。
+base: aria
+component: true
+---
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="marker-demo"
+  previewClassName="h-auto theme-blue"
+/>
+
+`Marker` 用来显示对话中的行内标记，例如状态更新、系统说明、带边框的行和带标签的分隔线。在对话线程里把它和 [`Message`](/docs/components/aria/message) 组合使用。
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add marker
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>把下面的代码复制到项目中。</Step>
+
+<ComponentSource
+  name="marker"
+  title="components/ui/marker.tsx"
+  styleName="aria-rhea"
+/>
+
+<Step>按你的项目设置更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
+```
+
+```tsx showLineNumbers
+<Marker>
+  <MarkerIcon>
+    <CheckIcon />
+  </MarkerIcon>
+  <MarkerContent>Explored 4 files</MarkerContent>
+</Marker>
+```
+
+## 结构
+
+用下面的结构搭建标记：
+
+```text
+Marker
+├── MarkerIcon
+└── MarkerContent
+```
+
+## 特性
+
+- 行内标记、带边框的行、带标签的分隔线三种变体
+- 对辅助技术隐藏的装饰性图标槽
+- 通过 `render` 做成多态根节点，用于链接和按钮标记
+- 可配合 [`shimmer`](/docs/utils/shimmer) 工具做流式状态文字
+- 每个部分都可以通过 `className` 自定义样式
+
+## 变体
+
+用 `variant` 在行内标记、带边框的行和带标签的分隔线之间切换。
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="marker-variants"
+  previewClassName="h-auto theme-blue"
+/>
+
+| 变体        | 说明                                   |
+| ----------- | -------------------------------------- |
+| `default`   | 用于状态、说明和操作的行内标记。       |
+| `border`    | 默认标记，行下方有底边框。             |
+| `separator` | 居中标签，两侧有分隔线。               |
+
+## 状态
+
+流式或进行中的标记设置 `role="status"`，并放上 [`Spinner`](/docs/components/aria/spinner)，这样更新会被读出来。
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="marker-status"
+  previewClassName="h-auto theme-blue"
+/>
+
+## Shimmer
+
+给 `MarkerContent` 加上 [`shimmer`](/docs/utils/shimmer) 工具类，做出流式文字动画。该工具随 `shadcn` 包提供，安装见 shimmer 文档。
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="marker-shimmer"
+  previewClassName="h-auto theme-blue"
+/>
+
+## 分隔线
+
+用 `separator` 变体做带标签的分隔，例如对话里的日期或章节分隔。[Checkpoint](/docs/ai-elements/aria/checkpoint) 就是一条带按钮的分隔线，用来把线程恢复到该位置。
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="marker-separator"
+  previewClassName="h-auto theme-blue"
+/>
+
+## 边框
+
+用 `border` 变体做状态行：保持默认标记的对齐，同时和下一行分开。
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="marker-border"
+  previewClassName="h-auto theme-blue"
+/>
+
+## 带图标
+
+用 `MarkerIcon` 在内容旁渲染图标。用 `flex-col` 把图标叠在内容上方。
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="marker-icon"
+  previewClassName="h-auto theme-blue"
+/>
+
+## 链接和按钮
+
+在 `Marker` 上用 `render` prop，把标记变成链接或按钮。
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="marker-link-button"
+  previewClassName="h-auto theme-blue"
+/>
+
+```tsx showLineNumbers
+import { Marker, MarkerContent } from "@/components/ui/marker"
+
+export function MarkerLinkDemo() {
+  return (
+    <Marker render={(props) => <a {...props} href="#" />}>
+      <MarkerContent>View the pull request</MarkerContent>
+    </Marker>
+  )
+}
+```
+
+## 无障碍
+
+`Marker` 默认是展示性的。正确的语义取决于用法，按意图选择 role，不要依赖单一默认值。
+
+### 状态和进度
+
+流式或进度标记，例如 “Thinking...” 或正在运行的工具，设置 `role="status"`，让辅助技术在更新出现时读出来。`Marker` 会把 `role` 转发到底层元素。
+
+```tsx showLineNumbers
+<Marker role="status">
+  <MarkerIcon>
+    <Spinner />
+  </MarkerIcon>
+  <MarkerContent>Compacting conversation</MarkerContent>
+</Marker>
+```
+
+### 带标签的分隔线
+
+带文字的分隔线，例如日期或章节标签，不需要 role。分隔线是装饰性的 CSS 伪元素，文字会按普通内容读出。
+
+```tsx showLineNumbers
+<Marker variant="separator">
+  <MarkerContent>Today</MarkerContent>
+</Marker>
+```
+
+<Callout>
+  **说明：** 不要给带文字的分隔线加 `role="separator"`。separator
+  的无障碍名称来自 `aria-label`，而不是其中的文字，内容会被当作展示性内容，所以可见标签不会被读出来。`role="separator"`
+  只留给没有实质文字的分隔线。
+</Callout>
+
+### 带边框的标记
+
+带边框的标记和默认标记语义相同。底边框是装饰性的，按标记用途选择 `role="status"`、`render`，或不设 role。
+
+```tsx showLineNumbers
+<Marker variant="border">
+  <MarkerIcon>
+    <FileTextIcon />
+  </MarkerIcon>
+  <MarkerContent>Opened implementation notes</MarkerContent>
+</Marker>
+```
+
+### 装饰性图标
+
+`MarkerIcon` 是装饰性的，用 `aria-hidden` 对辅助技术隐藏，含义由旁边的 `MarkerContent` 承担。只有图标的标记要提供 `aria-label` 或可见文字，避免被读成空白。
+
+```tsx showLineNumbers
+<Marker aria-label="Synced">
+  <MarkerIcon>
+    <CheckIcon />
+  </MarkerIcon>
+</Marker>
+```
+
+### 可交互的标记
+
+标记要链接或触发操作时，用 `render` prop 渲染成真正的 `<button>` 或 `<a>`，这样它可聚焦，并暴露正确的 role。无障碍名称来自标记文字。
+
+```tsx showLineNumbers
+<Marker render={(props) => <a {...props} href="/files" />}>
+  <MarkerIcon>
+    <FileTextIcon />
+  </MarkerIcon>
+  <MarkerContent>Explored 4 files</MarkerContent>
+</Marker>
+```
+
+## API 参考
+
+### Marker
+
+标记的根元素。文件还导出 `markerVariants`，用来把标记样式组合进自定义组件。
+
+| 属性        | 类型                                   | 默认值      | 说明                         |
+| ----------- | -------------------------------------- | ----------- | ---------------------------- |
+| `variant`   | `"default" \| "border" \| "separator"` | `"default"` | 标记布局。                   |
+| `render`    | `ReactElement \| function`             | -           | 渲染成其他元素，例如链接。   |
+| `className` | `string`                               | -           | 加到根元素上的额外 class。   |
+
+### MarkerIcon
+
+装饰性图标槽。用 `aria-hidden` 对辅助技术隐藏。
+
+| 属性        | 类型     | 默认值 | 说明                       |
+| ----------- | -------- | ------ | -------------------------- |
+| `className` | `string` | -      | 加到图标槽上的额外 class。 |
+
+### MarkerContent
+
+标记的文字内容。
+
+| 属性        | 类型     | 默认值 | 说明                       |
+| ----------- | -------- | ------ | -------------------------- |
+| `className` | `string` | -      | 加到内容槽上的额外 class。 |

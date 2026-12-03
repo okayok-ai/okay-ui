@@ -1,0 +1,169 @@
+---
+title: Native Select
+description: 带样式的原生 HTML select，并与设计系统保持一致。
+base: base
+component: true
+---
+
+import { InfoIcon } from "lucide-react"
+
+<Callout variant="info" icon={<InfoIcon className="translate-y-[3px]!" />}>
+  带样式的选择组件见 [Select](/docs/components/select)。
+</Callout>
+
+<ComponentPreview styleName="base-nova" name="native-select-demo" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add native-select
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="native-select"
+  title="components/ui/native-select.tsx"
+  styleName="base-nova"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import {
+  NativeSelect,
+  NativeSelectOptGroup,
+  NativeSelectOption,
+} from "@/components/ui/native-select"
+```
+
+```tsx showLineNumbers
+<NativeSelect>
+  <NativeSelectOption value="">Select a fruit</NativeSelectOption>
+  <NativeSelectOption value="apple">Apple</NativeSelectOption>
+  <NativeSelectOption value="banana">Banana</NativeSelectOption>
+  <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
+  <NativeSelectOption value="pineapple">Pineapple</NativeSelectOption>
+</NativeSelect>
+```
+
+## 组合
+
+### 简单
+
+选项直接放在 `NativeSelect` 下（不用 `NativeSelectOptGroup`）。
+
+```text
+NativeSelect
+├── NativeSelectOption
+├── NativeSelectOption
+├── NativeSelectOption
+└── NativeSelectOption
+```
+
+### 带分组
+
+用 `NativeSelectOptGroup` 把选项按类别组织。
+
+```text
+NativeSelect
+├── NativeSelectOptGroup
+│   ├── NativeSelectOption
+│   └── NativeSelectOption
+└── NativeSelectOptGroup
+    ├── NativeSelectOption
+    └── NativeSelectOption
+```
+
+## 分组
+
+用 `NativeSelectOptGroup` 把选项按类别组织。
+
+<ComponentPreview styleName="base-nova" name="native-select-groups" />
+
+## 禁用
+
+给 `NativeSelect` 加上 `disabled` 以禁用选择框。
+
+<ComponentPreview styleName="base-nova" name="native-select-disabled" />
+
+## 无效
+
+用 `aria-invalid` 显示校验错误，并给 `Field` 加上 `data-invalid` 以便设置样式。
+
+<ComponentPreview styleName="base-nova" name="native-select-invalid" />
+
+## Native Select 与 Select
+
+- 需要浏览器原生行为、更好的性能或适合移动端的下拉时，用 `NativeSelect`。
+- 需要自定义样式、动画或复杂交互时，用 `Select`。
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="native-select-rtl"
+  direction="rtl"
+/>
+
+## API 参考
+
+### NativeSelect
+
+包裹原生 HTML select 元素的主组件。
+
+```tsx
+<NativeSelect>
+  <NativeSelectOption value="option1">Option 1</NativeSelectOption>
+  <NativeSelectOption value="option2">Option 2</NativeSelectOption>
+</NativeSelect>
+```
+
+### NativeSelectOption
+
+表示选择框中的单个选项。
+
+| 属性       | 类型      | 默认值  |
+| ---------- | --------- | ------- |
+| `value`    | `string`  |         |
+| `disabled` | `boolean` | `false` |
+
+### NativeSelectOptGroup
+
+把相关选项分组，便于组织。
+
+| 属性       | 类型      | 默认值  |
+| ---------- | --------- | ------- |
+| `label`    | `string`  |         |
+| `disabled` | `boolean` | `false` |
+
+```tsx
+<NativeSelectOptGroup label="Fruits">
+  <NativeSelectOption value="apple">Apple</NativeSelectOption>
+  <NativeSelectOption value="banana">Banana</NativeSelectOption>
+</NativeSelectOptGroup>
+```
