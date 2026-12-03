@@ -1,12 +1,14 @@
+import { getLocale } from "@/lib/i18n/get-locale"
 import { source } from "@/lib/source"
 import { DocsSidebar } from "@/components/docs-sidebar"
 import { SidebarProvider } from "@/registry/new-york-v4/ui/sidebar"
 
-export default function DocsLayout({
+export default async function DocsLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const locale = await getLocale()
   return (
     <div className="container-wrapper flex flex-1 flex-col px-2">
       <SidebarProvider
@@ -17,7 +19,7 @@ export default function DocsLayout({
           } as React.CSSProperties
         }
       >
-        <DocsSidebar tree={source.pageTree} />
+        <DocsSidebar tree={source.getPageTree(locale)} />
         <div className="h-full w-full">{children}</div>
       </SidebarProvider>
     </div>

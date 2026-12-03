@@ -4,6 +4,9 @@ import { mdxComponents } from "@/mdx-components"
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react"
 import { findNeighbour } from "fumadocs-core/page-tree"
 
+import { uniqueSlugParams } from "@/lib/i18n/docs-params"
+import { getLocale } from "@/lib/i18n/get-locale"
+import { getTranslator } from "@/lib/i18n/get-translator"
 import { replaceComponentsList } from "@/lib/llm"
 import { source } from "@/lib/source"
 import { absoluteUrl } from "@/lib/utils"
@@ -17,14 +20,15 @@ export const revalidate = false
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return source.generateParams()
+  return uniqueSlugParams(source.getPages())
 }
 
 export async function generateMetadata(props: {
   params: Promise<{ slug: string[] }>
 }) {
   const params = await props.params
-  const page = source.getPage(params.slug)
+  const locale = await getLocale()
+  const page = source.getPage(params.slug, locale)
 
   if (!page) {
     notFound()
@@ -75,7 +79,8 @@ export default async function Page(props: {
   params: Promise<{ slug: string[] }>
 }) {
   const params = await props.params
-  const page = source.getPage(params.slug)
+  const { locale, t } = await getTranslator()
+  const page = source.getPage(params.slug, locale)
   if (!page) {
     notFound()
   }
@@ -85,8 +90,8 @@ export default async function Page(props: {
   const isChangelog = params.slug?.[0] === "changelog"
   const neighbours = isChangelog
     ? { previous: null, next: null }
-    : findNeighbour(source.pageTree, page.url)
-  const raw = replaceComponentsList(await page.data.getText("raw"))
+    : findNeighbour(source.getPageTree(locale), page.url)
+  const raw = replaceComponentsList(await page.data.getText("raw"), locale)
 
   return (
     <div
@@ -116,7 +121,9 @@ export default async function Page(props: {
                       >
                         <Link href={neighbours.previous.url}>
                           <IconArrowLeft />
-                          <span className="sr-only">Previous</span>
+                          <span className="sr-only">
+                            {t("common.previous")}
+                          </span>
                         </Link>
                       </Button>
                     )}
@@ -128,7 +135,7 @@ export default async function Page(props: {
                         asChild
                       >
                         <Link href={neighbours.next.url}>
-                          <span className="sr-only">Next</span>
+                          <span className="sr-only">{t("common.next")}</span>
                           <IconArrowRight />
                         </Link>
                       </Button>

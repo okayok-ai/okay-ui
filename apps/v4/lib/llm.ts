@@ -2,7 +2,8 @@ import fs from "fs"
 import { ExamplesIndex } from "@/examples/__index__"
 
 import { PAGES_NEW } from "@/lib/docs"
-import { getPagesFromFolder, type PageTreeFolder } from "@/lib/page-tree"
+import { type Locale } from "@/lib/i18n/locales"
+import { getPagesFromFolder, pageTreeId } from "@/lib/page-tree"
 import { source } from "@/lib/source"
 import { absoluteUrl } from "@/lib/utils"
 import { Index as StylesIndex } from "@/registry/__index__"
@@ -38,22 +39,22 @@ function getRegistryEntry(name: string, styleName: string) {
   )
 }
 
-function getComponentsList(variant: "all" | "new") {
-  const componentsFolder = source.pageTree.children.find(
-    (page) => page.$id === "components"
-  )
+function getComponentsList(variant: "all" | "new", locale: Locale) {
+  const componentsFolder = source
+    .getPageTree(locale)
+    .children.find((page) => pageTreeId(page.$id) === "components")
 
   if (componentsFolder?.type !== "folder") {
     return ""
   }
 
-  return getPagesFromFolder(componentsFolder as PageTreeFolder, "base")
+  return getPagesFromFolder(componentsFolder, "base")
     .filter(
       (component) => variant === "all" || PAGES_NEW.includes(component.url)
     )
     .map((component) => {
       const slug = component.url.replace(/^\/docs\//, "").split("/")
-      const description = source.getPage(slug)?.data.description?.trim()
+      const description = source.getPage(slug, locale)?.data.description?.trim()
       const url = absoluteUrl(component.url.replace("/base/", "/"))
       return `- [${component.name}](${url})${
         description ? `: ${description}` : ""
@@ -62,17 +63,21 @@ function getComponentsList(variant: "all" | "new") {
     .join("\n")
 }
 
-export function replaceComponentsList(content: string) {
+export function replaceComponentsList(content: string, locale: Locale) {
   return content
     .replace(
       /<ComponentsList\s+variant=["']new["']\s*\/>/g,
-      getComponentsList("new")
+      getComponentsList("new", locale)
     )
-    .replace(/<ComponentsList\s*\/>/g, getComponentsList("all"))
+    .replace(/<ComponentsList\s*\/>/g, getComponentsList("all", locale))
 }
 
-export function processMdxForLLMs(content: string, style: Style["name"]) {
-  content = replaceComponentsList(content)
+export function processMdxForLLMs(
+  content: string,
+  style: Style["name"],
+  locale: Locale
+) {
+  content = replaceComponentsList(content, locale)
 
   const componentPreviewRegex =
     /<ComponentPreview[\s\S]*?name="([^"]+)"[\s\S]*?\/>/g

@@ -1,10 +1,11 @@
 import Link from "next/link"
 import { cn } from "cn"
 
+import { getLocale } from "@/lib/i18n/get-locale"
 import { source } from "@/lib/source"
 import { BASES } from "@/registry/bases"
 
-export function DocsBaseSwitcher({
+export async function DocsBaseSwitcher({
   base,
   component,
   section = "components",
@@ -15,6 +16,7 @@ export function DocsBaseSwitcher({
   section?: "components" | "ai-elements"
   className?: string
 }) {
+  const locale = await getLocale()
   const activeBase = BASES.find((baseItem) => base === baseItem.name)
 
   return (
@@ -25,7 +27,7 @@ export function DocsBaseSwitcher({
       )}
     >
       {BASES.filter((baseItem) =>
-        source.getPage([`${section}/${baseItem.name}/${component}`])
+        source.getPage([`${section}/${baseItem.name}/${component}`], locale)
       ).map((baseItem) => (
         <Link
           key={baseItem.name}

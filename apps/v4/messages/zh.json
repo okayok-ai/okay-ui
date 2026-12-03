@@ -162,5 +162,13 @@
   "common.next": "下一页",
   "common.announcement": "Trace、代码块和 AI 元素",
   "common.deployNow": "立即部署",
-  "common.deployToVercel": "部署到 Vercel"
+  "common.deployToVercel": "部署到 Vercel",
+  "home.title": "你的设计系统的基础",
+  "home.description": "可组合、可访问的组件，默认值经过打磨。用你可以定制、扩展并据为己有的代码，搭建自己的组件库。",
+  "home.dashboardAlt": "仪表盘",
+  "docs.deployTitle": "把你的 shadcn/ui 应用部署到 Vercel",
+  "docs.deployTrusted": "受到 OpenAI、Sonos、Adobe 等团队的信任。",
+  "docs.deployBody": "Vercel 提供工具和基础设施，用来大规模部署应用和功能。",
+  "docs.changelogDescription": "最新更新与公告。",
+  "docs.moreUpdates": "更多更新"
 }

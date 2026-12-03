@@ -6,11 +6,15 @@ import { usePathname } from "next/navigation"
 
 import { PAGES_NEW } from "@/lib/docs"
 import { DOCS_SIDEBAR_SCROLL_STORAGE_KEY } from "@/lib/docs-sidebar-scroll"
-import { sectionLabel } from "@/lib/i18n/shell-labels"
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { showMcpDocs } from "@/lib/flags"
-import { getCurrentBase, getPagesFromFolder } from "@/lib/page-tree"
-import type { source } from "@/lib/source"
+import { sectionLabel, treeLabel } from "@/lib/i18n/shell-labels"
+import { useTranslations } from "@/lib/i18n/use-translations"
+import {
+  getCurrentBase,
+  getPagesFromFolder,
+  pageTreeId,
+  type DocsPageTree,
+} from "@/lib/page-tree"
 import {
   Sidebar,
   SidebarContent,
@@ -122,7 +126,7 @@ function getActiveItem(container: HTMLElement) {
 export function DocsSidebar({
   tree,
   ...props
-}: React.ComponentProps<typeof Sidebar> & { tree: typeof source.pageTree }) {
+}: React.ComponentProps<typeof Sidebar> & { tree: DocsPageTree }) {
   const pathname = usePathname()
   const currentBase = getCurrentBase(pathname)
   const contentRef = React.useRef<HTMLDivElement>(null)
@@ -226,14 +230,14 @@ export function DocsSidebar({
           </SidebarGroupContent>
         </SidebarGroup>
         {tree.children.map((item) => {
-          if (EXCLUDED_SECTIONS.includes(item.$id ?? "")) {
+          if (EXCLUDED_SECTIONS.includes(pageTreeId(item.$id))) {
             return null
           }
 
           return (
             <SidebarGroup key={item.$id}>
               <SidebarGroupLabel className="font-medium text-muted-foreground">
-                {item.name}
+                {treeLabel(t, item.name) ?? item.name}
               </SidebarGroupLabel>
               <SidebarGroupContent>
                 {item.type === "folder" && (
@@ -256,7 +260,7 @@ export function DocsSidebar({
                           >
                             <Link href={page.url}>
                               <span className="absolute inset-0 flex w-(--sidebar-menu-width) bg-transparent" />
-                              {page.name}
+                              {treeLabel(t, page.name) ?? page.name}
                               {PAGES_NEW.includes(page.url) && (
                                 <span
                                   className="flex size-2 rounded-full bg-blue-500"

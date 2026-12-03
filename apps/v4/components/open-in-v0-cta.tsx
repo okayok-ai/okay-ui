@@ -14,15 +14,10 @@ export async function OpenInV0Cta({ className }: React.ComponentProps<"div">) {
       )}
     >
       <div className="text-base leading-tight font-semibold text-balance group-hover:underline">
-        Deploy your shadcn/ui app on Vercel
+        {t("docs.deployTitle")}
       </div>
-      <div className="text-muted-foreground">
-        Trusted by OpenAI, Sonos, Adobe, and more.
-      </div>
-      <div className="text-muted-foreground">
-        Vercel provides tools and infrastructure to deploy apps and features at
-        scale.
-      </div>
+      <div className="text-muted-foreground">{t("docs.deployTrusted")}</div>
+      <div className="text-muted-foreground">{t("docs.deployBody")}</div>
       <Button variant="outline" size="sm" className="mt-2 w-fit">
         {t("common.deployNow")}
       </Button>

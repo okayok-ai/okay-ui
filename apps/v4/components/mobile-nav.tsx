@@ -7,10 +7,13 @@ import { cn } from "cn"
 
 import { PAGES_NEW } from "@/lib/docs"
 import { showMcpDocs } from "@/lib/flags"
-import { navItemLabel, sectionLabel } from "@/lib/i18n/shell-labels"
+import { navItemLabel, sectionLabel, treeLabel } from "@/lib/i18n/shell-labels"
 import { useTranslations } from "@/lib/i18n/use-translations"
-import { getCurrentBase, getPagesFromFolder } from "@/lib/page-tree"
-import { type source } from "@/lib/source"
+import {
+  getCurrentBase,
+  getPagesFromFolder,
+  type DocsPageTree,
+} from "@/lib/page-tree"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Popover,
@@ -71,7 +74,7 @@ export function MobileNav({
   items,
   className,
 }: {
-  tree: typeof source.pageTree
+  tree: DocsPageTree
   items: { href: string; label: string }[]
   className?: string
 }) {
@@ -162,7 +165,7 @@ export function MobileNav({
                 return (
                   <div key={index} className="flex flex-col gap-4">
                     <div className="text-sm font-medium text-muted-foreground">
-                      {group.name}
+                      {treeLabel(t, group.name) ?? group.name}
                     </div>
                     <div className="flex flex-col gap-3">
                       {pages.map((item) => {
@@ -176,7 +179,7 @@ export function MobileNav({
                             onOpenChange={setOpen}
                             className="flex items-center gap-2"
                           >
-                            {item.name}{" "}
+                            {treeLabel(t, item.name) ?? item.name}{" "}
                             {PAGES_NEW.includes(item.url) && (
                               <span className="flex size-2 rounded-full bg-blue-500" />
                             )}

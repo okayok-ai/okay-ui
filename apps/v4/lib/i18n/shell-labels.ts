@@ -24,6 +24,17 @@ export function navItemLabel(t: Translate, href: string, label: string) {
   }
 }
 
+/**
+ * 文档树节点名。英文分区名走文案；中文标题和其他节点原样返回。
+ * 非字符串（fumadocs 允许 React 节点）返回 null，调用方继续渲染原节点。
+ */
+export function treeLabel(t: Translate, name: unknown) {
+  if (typeof name !== "string") {
+    return null
+  }
+  return sectionLabel(t, name)
+}
+
 /** 文档侧栏和移动菜单里的固定分区名。未收录的名字原样显示。 */
 export function sectionLabel(t: Translate, name: string) {
   switch (name) {

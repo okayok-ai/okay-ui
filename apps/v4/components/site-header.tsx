@@ -17,9 +17,9 @@ import { Separator } from "@/registry/new-york-v4/ui/separator"
 import { Button } from "@/styles/radix-nova/ui/button"
 
 export async function SiteHeader() {
-  const { t } = await getTranslator()
+  const { locale, t } = await getTranslator()
   const colors = getColors()
-  const pageTree = source.pageTree
+  const pageTree = source.getPageTree(locale)
 
   return (
     <header className="sticky top-0 z-50 w-full bg-background">

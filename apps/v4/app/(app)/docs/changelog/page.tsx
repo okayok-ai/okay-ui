@@ -3,6 +3,7 @@ import { mdxComponents } from "@/mdx-components"
 import { IconRss } from "@tabler/icons-react"
 
 import { getChangelogPages, type ChangelogPageData } from "@/lib/changelog"
+import { getTranslator } from "@/lib/i18n/get-translator"
 import { absoluteUrl } from "@/lib/utils"
 import { OpenInV0Cta } from "@/components/open-in-v0-cta"
 import { Button } from "@/styles/radix-nova/ui/button"
@@ -11,30 +12,31 @@ export const revalidate = false
 
 const NUMBER_OF_LATEST_PAGES = 5
 
-export function generateMetadata() {
+export async function generateMetadata() {
+  const { t } = await getTranslator()
+  const title = t("nav.changelog")
+  const description = t("docs.changelogDescription")
+
   return {
-    title: "Changelog",
-    description: "Latest updates and announcements.",
+    title,
+    description,
     openGraph: {
-      title: "Changelog",
-      description: "Latest updates and announcements.",
+      title,
+      description,
       type: "article",
       url: absoluteUrl("/docs/changelog"),
       images: [
         {
-          url: `/og?title=${encodeURIComponent(
-            "Changelog"
-          )}&description=${encodeURIComponent(
-            "Latest updates and announcements."
-          )}`,
+          url: `/og?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`,
         },
       ],
     },
   }
 }
 
-export default function ChangelogPage() {
-  const pages = getChangelogPages()
+export default async function ChangelogPage() {
+  const { locale, t } = await getTranslator()
+  const pages = getChangelogPages(locale)
   const latestPages = pages.slice(0, NUMBER_OF_LATEST_PAGES)
   const olderPages = pages.slice(NUMBER_OF_LATEST_PAGES)
 
@@ -49,7 +51,7 @@ export default function ChangelogPage() {
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <h1 className="scroll-m-24 text-4xl font-semibold tracking-tight sm:text-3xl">
-                Changelog
+                {t("nav.changelog")}
               </h1>
               <Button variant="secondary" size="sm" asChild>
                 <a href="/rss.xml" target="_blank" rel="noopener noreferrer">
@@ -59,7 +61,7 @@ export default function ChangelogPage() {
               </Button>
             </div>
             <p className="text-[1.05rem] text-muted-foreground sm:text-base sm:text-balance md:max-w-[80%]">
-              Latest updates and announcements.
+              {t("docs.changelogDescription")}
             </p>
           </div>
           <div className="w-full flex-1 pb-16 sm:pb-0">
@@ -81,7 +83,7 @@ export default function ChangelogPage() {
             {olderPages.length > 0 && (
               <div id="more-updates" className="mb-24 scroll-mt-24">
                 <h2 className="mb-6 font-heading text-xl font-semibold tracking-tight">
-                  More Updates
+                  {t("docs.moreUpdates")}
                 </h2>
                 <div className="grid auto-rows-fr gap-3 sm:grid-cols-2">
                   {olderPages.map((page) => {
@@ -112,7 +114,7 @@ export default function ChangelogPage() {
         <div className="no-scrollbar flex flex-col gap-8 overflow-y-auto px-8">
           <div className="flex flex-col gap-2 p-4 pt-0 text-sm">
             <p className="sticky top-0 h-6 bg-background text-xs font-medium text-muted-foreground">
-              On This Page
+              {t("common.onThisPage")}
             </p>
             {latestPages.map((page) => {
               const data = page.data as ChangelogPageData
@@ -131,7 +133,7 @@ export default function ChangelogPage() {
                 href="#more-updates"
                 className="text-[0.8rem] text-muted-foreground no-underline transition-colors hover:text-foreground"
               >
-                More Updates
+                {t("docs.moreUpdates")}
               </a>
             )}
           </div>

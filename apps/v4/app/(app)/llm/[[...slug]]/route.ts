@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation"
 import { NextResponse, type NextRequest } from "next/server"
 
+import { getLocale } from "@/lib/i18n/get-locale"
 import { processMdxForLLMs } from "@/lib/llm"
 import { source } from "@/lib/source"
 import { type Style } from "@/registry/_legacy-styles"
 
 export const revalidate = false
-export const dynamic = "force-static"
 export const dynamicParams = true
 
 function getStyleFromSlug(slug: string[] | undefined, fallbackStyle: string) {
@@ -34,8 +34,9 @@ export async function GET(
   { params }: { params: Promise<{ slug?: string[] }> }
 ) {
   const { slug } = await params
+  const locale = await getLocale()
 
-  const page = source.getPage(slug)
+  const page = source.getPage(slug, locale)
 
   if (!page) {
     notFound()
@@ -46,7 +47,8 @@ export async function GET(
 
   const processedContent = processMdxForLLMs(
     await page.data.getText("raw"),
-    effectiveStyle as Style["name"]
+    effectiveStyle as Style["name"],
+    locale
   )
 
   return new NextResponse(processedContent, {

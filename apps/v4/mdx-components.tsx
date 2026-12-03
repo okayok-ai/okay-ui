@@ -3,6 +3,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { cn } from "cn"
 
+import { getLocale } from "@/lib/i18n/get-locale"
+import { pageTreeId } from "@/lib/page-tree"
 import { source } from "@/lib/source"
 import { Callout } from "@/components/callout"
 import { CodeBlockCommand } from "@/components/code-block-command"
@@ -36,10 +38,11 @@ import {
   TabsTrigger,
 } from "@/registry/new-york-v4/ui/tabs"
 
-function getComponentsFolder() {
-  const componentsFolder = source.pageTree.children.find(
-    (page) => page.$id === "components"
-  )
+async function getComponentsFolder() {
+  const locale = await getLocale()
+  const componentsFolder = source
+    .getPageTree(locale)
+    .children.find((page) => pageTreeId(page.$id) === "components")
 
   if (componentsFolder?.type !== "folder") {
     return null
@@ -49,8 +52,8 @@ function getComponentsFolder() {
 }
 
 // This is only used on /docs/components/ index page, so default to base.
-function ComponentsListWrapper({ variant }: { variant?: "all" | "new" }) {
-  const componentsFolder = getComponentsFolder()
+async function ComponentsListWrapper({ variant }: { variant?: "all" | "new" }) {
+  const componentsFolder = await getComponentsFolder()
 
   if (!componentsFolder) {
     return null

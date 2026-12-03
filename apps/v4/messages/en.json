@@ -162,5 +162,13 @@
   "common.next": "Next",
   "common.announcement": "Trace, Code Block and AI Elements",
   "common.deployNow": "Deploy Now",
-  "common.deployToVercel": "Deploy to Vercel"
+  "common.deployToVercel": "Deploy to Vercel",
+  "home.title": "The Foundation for your Design System",
+  "home.description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+  "home.dashboardAlt": "Dashboard",
+  "docs.deployTitle": "Deploy your shadcn/ui app on Vercel",
+  "docs.deployTrusted": "Trusted by OpenAI, Sonos, Adobe, and more.",
+  "docs.deployBody": "Vercel provides tools and infrastructure to deploy apps and features at scale.",
+  "docs.changelogDescription": "Latest updates and announcements.",
+  "docs.moreUpdates": "More Updates"
 }

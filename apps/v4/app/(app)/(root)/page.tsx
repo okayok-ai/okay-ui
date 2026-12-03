@@ -15,69 +15,78 @@ import { Button } from "@/styles/radix-luma/ui/button"
 
 import { CardsDemo } from "./cards"
 
-const title = "The Foundation for your Design System"
-const metadataTitle = `${siteConfig.name} - ${title}`
-const description = siteConfig.description
-
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": `${siteConfig.url}/#website`,
-  url: siteConfig.url,
-  name: siteConfig.name,
-  alternateName: ["shadcn", "ui.shadcn.com"],
-  description: siteConfig.description,
-  inLanguage: "en-US",
-  sameAs: [siteConfig.links.github, siteConfig.links.twitter],
-}
-
 export const revalidate = false
 
-export const metadata: Metadata = {
-  title: {
-    absolute: metadataTitle,
-  },
-  description,
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
+function websiteJsonLd(description: string, inLanguage: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
     url: siteConfig.url,
-    title: metadataTitle,
+    name: siteConfig.name,
+    alternateName: ["shadcn", "ui.shadcn.com"],
     description,
-    siteName: siteConfig.name,
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: metadataTitle,
+    inLanguage,
+    sameAs: [siteConfig.links.github, siteConfig.links.twitter],
+  }
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getTranslator()
+  const title = t("home.title")
+  const description = t("home.description")
+  const metadataTitle = `${siteConfig.name} - ${title}`
+
+  return {
+    title: {
+      absolute: metadataTitle,
+    },
     description,
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
+    alternates: {
+      canonical: "/",
+    },
+    openGraph: {
+      type: "website",
+      url: siteConfig.url,
+      title: metadataTitle,
+      description,
+      siteName: siteConfig.name,
+      images: [
+        {
+          url: `/og?title=${encodeURIComponent(
+            title
+          )}&description=${encodeURIComponent(description)}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: metadataTitle,
+      description,
+      images: [
+        {
+          url: `/og?title=${encodeURIComponent(
+            title
+          )}&description=${encodeURIComponent(description)}`,
+        },
+      ],
+    },
+  }
 }
 
 export default async function IndexPage() {
-  const { t } = await getTranslator()
+  const { locale, t } = await getTranslator()
+  const title = t("home.title")
+  const description = t("home.description")
 
   return (
     <div className="flex flex-1 flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(
+            websiteJsonLd(description, locale === "zh" ? "zh-CN" : "en-US")
+          ).replace(/</g, "\\u003c"),
         }}
       />
       <PageHeader className="md:**:[.container]:pb-8 lg:**:[.container]:pb-12">
@@ -100,7 +109,7 @@ export default async function IndexPage() {
               src="/images/full-light.png"
               width={2560}
               height={2764}
-              alt="Dashboard"
+              alt={t("home.dashboardAlt")}
               className="block h-auto w-full dark:hidden"
               priority
             />
@@ -108,7 +117,7 @@ export default async function IndexPage() {
               src="/images/full-dark.png"
               width={2560}
               height={2764}
-              alt="Dashboard"
+              alt={t("home.dashboardAlt")}
               className="hidden h-auto w-full dark:block"
               priority
             />

@@ -1,8 +1,30 @@
+import { isLocale } from "@/lib/i18n/locales"
 import type { source } from "@/lib/source"
 
-export type PageTreeNode = (typeof source.pageTree)["children"][number]
+/** Page tree for one locale. `source.pageTree` is a locale map once i18n is on. */
+export type DocsPageTree = ReturnType<typeof source.getPageTree>
+export type PageTreeNode = DocsPageTree["children"][number]
 export type PageTreeFolder = Extract<PageTreeNode, { type: "folder" }>
 export type PageTreePage = Extract<PageTreeNode, { type: "page" }>
+
+/**
+ * Folder ids are prefixed with the active locale, for example `zh:components`.
+ * Comparisons use the path after that prefix.
+ */
+export function pageTreeId(id: string | undefined) {
+  if (!id) {
+    return ""
+  }
+  const splitAt = id.indexOf(":")
+  if (splitAt === -1) {
+    return id
+  }
+  const head = id.slice(0, splitAt)
+  if (!isLocale(head)) {
+    return id
+  }
+  return id.slice(splitAt + 1)
+}
 
 // Recursively find all pages in a folder tree.
 export function getAllPagesFromFolder(folder: PageTreeFolder): PageTreePage[] {
@@ -25,18 +47,20 @@ export function getPagesFromFolder(
   currentBase: string
 ): PageTreePage[] {
   // For the components and AI Elements folders, find the base subfolder.
+  const folderId = pageTreeId(folder.$id)
   if (
-    folder.$id === "components" ||
+    folderId === "components" ||
     folder.name === "Components" ||
-    folder.$id === "ai-elements" ||
+    folderId === "ai-elements" ||
     folder.name === "AI Elements"
   ) {
     for (const child of folder.children) {
       if (child.type === "folder") {
-        // Match by $id or by name.
-        const isRadix = child.$id === "radix" || child.name === "Radix UI"
-        const isBase = child.$id === "base" || child.name === "Base UI"
-        const isReactAria = child.$id === "aria" || child.name === "React Aria"
+        const childId = pageTreeId(child.$id)
+        // Match by id or by name.
+        const isRadix = childId === "radix" || child.name === "Radix UI"
+        const isBase = childId === "base" || child.name === "Base UI"
+        const isReactAria = childId === "aria" || child.name === "React Aria"
 
         if (
           (currentBase === "radix" && isRadix) ||
@@ -72,7 +96,10 @@ function withAiElementsIntroduction(
   folder: PageTreeFolder,
   pages: PageTreePage[]
 ): PageTreePage[] {
-  if (folder.$id !== "ai-elements" && folder.name !== "AI Elements") {
+  if (
+    pageTreeId(folder.$id) !== "ai-elements" &&
+    folder.name !== "AI Elements"
+  ) {
     return pages
   }
 

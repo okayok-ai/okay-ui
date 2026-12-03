@@ -11,11 +11,14 @@ import { encodePreset } from "shadcn/preset"
 
 import { type Color, type ColorPalette } from "@/lib/colors"
 import { trackEvent } from "@/lib/events"
-import { navItemLabel } from "@/lib/i18n/shell-labels"
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { showMcpDocs } from "@/lib/flags"
-import { getCurrentBase, getPagesFromFolder } from "@/lib/page-tree"
-import { type source } from "@/lib/source"
+import { navItemLabel, treeLabel } from "@/lib/i18n/shell-labels"
+import { useTranslations } from "@/lib/i18n/use-translations"
+import {
+  getCurrentBase,
+  getPagesFromFolder,
+  type DocsPageTree,
+} from "@/lib/page-tree"
 import { useConfig } from "@/hooks/use-config"
 import { useMutationObserver } from "@/hooks/use-mutation-observer"
 import { copyToClipboardWithMeta } from "@/components/copy-button"
@@ -48,14 +51,14 @@ export function CommandMenu({
   navItems,
   ...props
 }: React.ComponentProps<typeof Dialog> & {
-  tree: typeof source.pageTree
+  tree: DocsPageTree
   colors: ColorPalette[]
   blocks?: { name: string; description: string; categories: string[] }[]
   navItems?: { href: string; label: string }[]
 }) {
   const router = useRouter()
   const pathname = usePathname()
-  const { t } = useTranslations()
+  const { locale, t } = useTranslations()
   const [config] = useConfig()
   const currentBase = getCurrentBase(pathname)
   const [open, setOpen] = React.useState(false)
@@ -67,6 +70,7 @@ export function CommandMenu({
 
   const { search, setSearch, query } = useDocsSearch({
     type: "fetch",
+    locale,
   })
   const packageManager = config.packageManager || "pnpm"
 
@@ -270,20 +274,23 @@ export function CommandMenu({
         return null
       }
 
+      const groupLabel = treeLabel(t, group.name) ?? group.name
+
       return (
         <CommandGroup
           key={group.$id}
-          heading={group.name}
+          heading={groupLabel}
           className="p-0! **:[[cmdk-group-heading]]:scroll-mt-16 **:[[cmdk-group-heading]]:p-3! **:[[cmdk-group-heading]]:pb-1!"
         >
           {pages.map((item) => {
             const isComponent = item.url.includes("/components/")
+            const itemLabel = treeLabel(t, item.name) ?? item.name
 
             return (
               <CommandMenuItem
                 key={item.url}
                 value={
-                  item.name?.toString() ? `${group.name} ${item.name}` : ""
+                  item.name?.toString() ? `${groupLabel} ${itemLabel}` : ""
                 }
                 keywords={isComponent ? ["component"] : undefined}
                 onHighlight={() => handlePageHighlight(isComponent, item)}
@@ -296,14 +303,14 @@ export function CommandMenu({
                 ) : (
                   <IconArrowRight />
                 )}
-                {item.name}
+                {itemLabel}
               </CommandMenuItem>
             )
           })}
         </CommandGroup>
       )
     })
-  }, [tree.children, currentBase, handlePageHighlight, runCommand, router])
+  }, [tree.children, currentBase, handlePageHighlight, runCommand, router, t])
 
   const colorGroupsSection = React.useMemo(() => {
     return colors.map((colorPalette) => (
