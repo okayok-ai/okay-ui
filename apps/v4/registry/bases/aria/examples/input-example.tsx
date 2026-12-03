@@ -65,7 +65,7 @@ function InputInvalid() {
 function InputWithLabel() {
   const { t } = useTranslations()
   return (
-    <Example title="With Label">
+    <Example title={t("examples.section.s009")}>
       <Field>
         <FieldLabel htmlFor="input-demo-email">{t("examples.email")}</FieldLabel>
         <Input
@@ -81,7 +81,7 @@ function InputWithLabel() {
 function InputWithDescription() {
   const { t } = useTranslations()
   return (
-    <Example title="With Description">
+    <Example title={t("examples.section.s006")}>
       <Field>
         <FieldLabel htmlFor="input-demo-username">{t("examples.username")}</FieldLabel>
         <Input
@@ -171,7 +171,7 @@ function InputTypes() {
 function InputWithSelect() {
   const { t } = useTranslations()
   return (
-    <Example title="With Select">
+    <Example title={t("examples.section.s012")}>
       <div className="flex w-full gap-2">
         <Input type="text" placeholder={t("examples.inputGroup.enterAmount")} className="flex-1" />
         <Select defaultValue="usd">
@@ -194,7 +194,7 @@ function InputWithSelect() {
 function InputWithButton() {
   const { t } = useTranslations()
   return (
-    <Example title="With Button">
+    <Example title={t("examples.section.s028")}>
       <div className="flex w-full gap-2">
         <Input type="search" placeholder={t("command.search")} className="flex-1" />
         <Button>{t("create.search")}</Button>
@@ -221,7 +221,7 @@ function InputWithNativeSelect() {
 function InputForm() {
   const { t } = useTranslations()
   return (
-    <Example title="Form">
+    <Example title={t("examples.section.s008")}>
       <form className="w-full">
         <FieldGroup>
           <Field>

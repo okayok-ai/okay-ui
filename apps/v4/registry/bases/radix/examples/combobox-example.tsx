@@ -688,7 +688,7 @@ function ComboboxWithClear() {
 function ComboboxWithGroups() {
   const { t } = useTranslations()
   return (
-    <Example title="With Groups">
+    <Example title={t("examples.section.s020")}>
       <Combobox items={timezones}>
         <ComboboxInput placeholder={t("examples.shared.selectATimezone")} />
         <ComboboxContent>

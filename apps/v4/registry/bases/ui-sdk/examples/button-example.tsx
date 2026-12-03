@@ -25,7 +25,7 @@ export default function ButtonExample() {
 function ButtonVariantsAndSizes() {
   const { t } = useTranslations()
   return (
-    <Example title="Variants & Sizes">
+    <Example title={t("examples.section.s044")}>
       <div className="flex flex-wrap items-center gap-2">
         <Button size="xs">{t("create.default")}</Button>
         <Button size="xs" variant="secondary">
@@ -95,7 +95,7 @@ function ButtonVariantsAndSizes() {
 function ButtonIconRight() {
   const { t } = useTranslations()
   return (
-    <Example title="Icon Right">
+    <Example title={t("examples.section.s027")}>
       <div className="flex flex-wrap items-center gap-2">
         <Button size="xs">
           Default{" "}
@@ -374,7 +374,7 @@ function ButtonIconRight() {
 function ButtonIconLeft() {
   const { t } = useTranslations()
   return (
-    <Example title="Icon Left">
+    <Example title={t("examples.section.s026")}>
       <div className="flex flex-wrap items-center gap-2">
         <Button size="xs">
           <IconPlaceholder
@@ -652,8 +652,10 @@ function ButtonIconLeft() {
 }
 
 function ButtonIconOnly() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Icon Only">
+    <Example title={t("examples.section.s023")}>
       <div className="flex flex-wrap items-center gap-2">
         <Button size="icon-xs">
           <IconPlaceholder
@@ -925,7 +927,7 @@ function ButtonExamples() {
 function ButtonInvalidStates() {
   const { t } = useTranslations()
   return (
-    <Example title="Invalid States">
+    <Example title={t("examples.section.s045")}>
       <div className="flex flex-wrap items-center gap-2">
         <Button size="xs" aria-invalid="true">
           {t("create.default")}

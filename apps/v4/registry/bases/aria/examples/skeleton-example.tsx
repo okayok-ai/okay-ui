@@ -22,8 +22,10 @@ export default function SkeletonExample() {
 }
 
 function SkeletonAvatar() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Avatar">
+    <Example title={t("examples.section.s029")}>
       <div className="flex w-full items-center gap-4">
         <Skeleton className="size-10 shrink-0 rounded-full" />
         <div className="grid gap-2">
@@ -53,8 +55,10 @@ function SkeletonCard() {
 }
 
 function SkeletonText() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Text">
+    <Example title={t("examples.section.s048")}>
       <div className="flex w-full flex-col gap-2">
         <Skeleton className="h-4 w-full" />
         <Skeleton className="h-4 w-full" />
@@ -65,8 +69,10 @@ function SkeletonText() {
 }
 
 function SkeletonForm() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Form">
+    <Example title={t("examples.section.s008")}>
       <div className="flex w-full flex-col gap-7">
         <div className="flex flex-col gap-3">
           <Skeleton className="h-4 w-20" />
@@ -83,8 +89,10 @@ function SkeletonForm() {
 }
 
 function SkeletonTable() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Table">
+    <Example title={t("examples.section.s049")}>
       <div className="flex w-full flex-col gap-2">
         <div className="flex gap-4">
           <Skeleton className="h-4 flex-1" />

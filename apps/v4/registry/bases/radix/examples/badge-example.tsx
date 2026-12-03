@@ -27,7 +27,7 @@ export default function BadgeExample() {
 function BadgeVariants() {
   const { t } = useTranslations()
   return (
-    <Example title="Variants">
+    <Example title={t("examples.section.s030")}>
       <div className="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge>{t("create.default")}</Badge>
         <Badge variant="secondary">{t("examples.secondary")}</Badge>
@@ -43,7 +43,7 @@ function BadgeVariants() {
 function BadgeWithIconLeft() {
   const { t } = useTranslations()
   return (
-    <Example title="Icon Left" className="max-w-fit">
+    <Example title={t("examples.section.s026")} className="max-w-fit">
       <div className="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge>
           <IconPlaceholder
@@ -119,7 +119,7 @@ function BadgeWithIconLeft() {
 function BadgeWithIconRight() {
   const { t } = useTranslations()
   return (
-    <Example title="Icon Right" className="max-w-fit">
+    <Example title={t("examples.section.s027")} className="max-w-fit">
       <div className="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge>
           {t("create.default")}

@@ -41,8 +41,10 @@ function SwitchBasic() {
 }
 
 function SwitchWithLabel() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="With Label">
+    <Example title={t("examples.section.s009")}>
       <div className="flex items-center gap-2">
         <Switch id="switch-bluetooth" defaultSelected />
         <Label htmlFor="switch-bluetooth">Bluetooth</Label>
@@ -54,7 +56,7 @@ function SwitchWithLabel() {
 function SwitchWithDescription() {
   const { t } = useTranslations()
   return (
-    <Example title="With Description">
+    <Example title={t("examples.section.s006")}>
       <FieldLabel htmlFor="switch-focus-mode">
         <Field orientation="horizontal">
           <FieldContent>
@@ -94,7 +96,7 @@ function SwitchDisabled() {
 function SwitchSizes() {
   const { t } = useTranslations()
   return (
-    <Example title="Sizes">
+    <Example title={t("examples.section.s002")}>
       <div className="flex flex-col gap-12">
         <div className="flex items-center gap-2">
           <Switch id="switch-size-sm" size="sm" />

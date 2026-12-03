@@ -51,7 +51,7 @@ function NativeSelectBasic() {
 function NativeSelectWithGroups() {
   const { t } = useTranslations()
   return (
-    <Example title="With Groups">
+    <Example title={t("examples.section.s020")}>
       <NativeSelect>
         <NativeSelectOption value="">{t("examples.more.m022")}</NativeSelectOption>
         <NativeSelectOptGroup label={t("examples.select.fruits")}>
@@ -72,7 +72,7 @@ function NativeSelectWithGroups() {
 function NativeSelectSizes() {
   const { t } = useTranslations()
   return (
-    <Example title="Sizes">
+    <Example title={t("examples.section.s002")}>
       <div className="flex flex-col gap-4">
         <NativeSelect size="sm">
           <NativeSelectOption value="">{t("examples.select.aFruit")}</NativeSelectOption>
@@ -94,7 +94,7 @@ function NativeSelectSizes() {
 function NativeSelectWithField() {
   const { t } = useTranslations()
   return (
-    <Example title="With Field">
+    <Example title={t("examples.section.s031")}>
       <Field>
         <FieldLabel htmlFor="native-select-country">{t("examples.shared.country")}</FieldLabel>
         <NativeSelect id="native-select-country">

@@ -38,7 +38,7 @@ function LabelWithCheckbox() {
 function LabelWithInput() {
   const { t } = useTranslations()
   return (
-    <Example title="With Input">
+    <Example title={t("examples.section.s015")}>
       <Field>
         <Label htmlFor="label-demo-username">{t("examples.username")}</Label>
         <Input id="label-demo-username" placeholder={t("examples.username")} />

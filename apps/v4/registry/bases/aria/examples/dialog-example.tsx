@@ -76,7 +76,7 @@ export default function DialogExample() {
 function DialogWithForm() {
   const { t } = useTranslations()
   return (
-    <Example title="With Form" className="items-center justify-center">
+    <Example title={t("examples.section.s016")} className="items-center justify-center">
       <DialogTrigger>
         <form>
           <Button variant="outline">{t("examples.drawer.editProfile")}</Button>

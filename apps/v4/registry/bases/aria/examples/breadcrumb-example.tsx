@@ -59,7 +59,7 @@ function BreadcrumbBasic() {
 function BreadcrumbWithDropdown() {
   const { t } = useTranslations()
   return (
-    <Example title="With Dropdown" className="items-center justify-center">
+    <Example title={t("examples.section.s013")} className="items-center justify-center">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>

@@ -99,7 +99,7 @@ function PaginationSimple() {
 function PaginationIconsOnly() {
   const { t } = useTranslations()
   return (
-    <Example title="With Select">
+    <Example title={t("examples.section.s012")}>
       <div className="flex items-center justify-between gap-4">
         <Field orientation="horizontal" className="w-fit">
           <FieldLabel htmlFor="select-rows-per-page">{t("examples.pagination.rowsPerPage")}</FieldLabel>

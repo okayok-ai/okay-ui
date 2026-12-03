@@ -51,8 +51,10 @@ function CarouselBasic() {
 }
 
 function CarouselMultiple() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Multiple">
+    <Example title={t("examples.section.s007")}>
       <Carousel
         className="mx-auto max-w-xs sm:max-w-sm"
         opts={{

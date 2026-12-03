@@ -80,7 +80,7 @@ function ButtonGroupBasic() {
 function ButtonGroupWithInput() {
   const { t } = useTranslations()
   return (
-    <Example title="With Input">
+    <Example title={t("examples.section.s015")}>
       <div className="flex flex-col gap-4">
         <ButtonGroup>
           <Button variant="outline">{t("examples.button")}</Button>
@@ -125,7 +125,7 @@ function ButtonGroupWithText() {
 function ButtonGroupWithDropdown() {
   const { t } = useTranslations()
   return (
-    <Example title="With Dropdown">
+    <Example title={t("examples.section.s013")}>
       <div className="flex flex-col gap-4">
         <ButtonGroup>
           <Button variant="outline">{t("examples.update")}</Button>
@@ -254,7 +254,7 @@ const currencyItems = [
 function ButtonGroupWithSelect() {
   const { t } = useTranslations()
   return (
-    <Example title="With Select">
+    <Example title={t("examples.section.s012")}>
       <Field>
         <Label htmlFor="amount">{t("examples.amount")}</Label>
         <ButtonGroup>
@@ -289,8 +289,10 @@ function ButtonGroupWithSelect() {
 }
 
 function ButtonGroupWithIcons() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="With Icons">
+    <Example title={t("examples.section.s001")}>
       <div className="flex flex-col gap-4">
         <ButtonGroup>
           <Button variant="outline">
@@ -460,7 +462,7 @@ function ButtonGroupWithSelectAndInput() {
 function ButtonGroupNested() {
   const { t } = useTranslations()
   return (
-    <Example title="Nested">
+    <Example title={t("examples.section.s024")}>
       <ButtonGroup>
         <ButtonGroup>
           <Button variant="outline" size="icon">
@@ -658,7 +660,7 @@ function ButtonGroupTextAlignment() {
 function ButtonGroupVertical() {
   const { t } = useTranslations()
   return (
-    <Example title="Vertical">
+    <Example title={t("examples.section.s005")}>
       <div className="flex gap-6">
         <ButtonGroup
           orientation="vertical"

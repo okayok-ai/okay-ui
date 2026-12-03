@@ -86,8 +86,10 @@ function KbdArrowKeys() {
 }
 
 function KbdWithIcons() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="With Icons">
+    <Example title={t("examples.section.s001")}>
       <KbdGroup>
         <Kbd>
           <IconPlaceholder

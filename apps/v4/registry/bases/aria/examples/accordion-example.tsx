@@ -71,6 +71,8 @@ function AccordionBasic() {
 }
 
 function AccordionMultiple() {
+  const { t } = useTranslations()
+
   const items = [
     {
       value: "item-1",
@@ -89,7 +91,7 @@ function AccordionMultiple() {
   ]
 
   return (
-    <Example title="Multiple">
+    <Example title={t("examples.section.s007")}>
       <Accordion allowsMultipleExpanded className="mx-auto max-w-lg">
         {items.map((item) => (
           <AccordionItem key={item.value} id={item.value}>
@@ -266,7 +268,7 @@ function AccordionInCard() {
   ]
 
   return (
-    <Example title="In Card">
+    <Example title={t("examples.section.s010")}>
       <Card className="mx-auto w-full max-w-lg gap-4">
         <CardHeader>
           <CardTitle>{t("examples.accordion.subscriptionAndBilling")}</CardTitle>

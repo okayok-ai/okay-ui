@@ -143,7 +143,7 @@ function ToggleGroupOutlineWithIcons() {
 function ToggleGroupSizes() {
   const { t } = useTranslations()
   return (
-    <Example title="Sizes">
+    <Example title={t("examples.section.s002")}>
       <div className="flex flex-col gap-4">
         <ToggleGroup
           type="single"
@@ -208,7 +208,7 @@ function ToggleGroupSpacing() {
 function ToggleGroupWithIcons() {
   const { t } = useTranslations()
   return (
-    <Example title="With Icons">
+    <Example title={t("examples.section.s001")}>
       <ToggleGroup type="multiple" variant="outline" spacing={1} size="sm">
         <ToggleGroupItem
           value="star"
@@ -391,7 +391,7 @@ function ToggleGroupWithInputAndSelect() {
 function ToggleGroupVertical() {
   const { t } = useTranslations()
   return (
-    <Example title="Vertical">
+    <Example title={t("examples.section.s005")}>
       <ToggleGroup type="multiple" orientation="vertical" spacing={2}>
         <ToggleGroupItem value="bold" aria-label={t("examples.toggle.bold")}>
           <IconPlaceholder

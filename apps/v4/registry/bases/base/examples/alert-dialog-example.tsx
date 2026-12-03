@@ -201,7 +201,7 @@ function AlertDialogDestructive() {
 function AlertDialogInDialog() {
   const { t } = useTranslations()
   return (
-    <Example title="In Dialog" className="items-center">
+    <Example title={t("examples.section.s004")} className="items-center">
       <Dialog>
         <DialogTrigger render={<Button variant="outline" />}>
           {t("examples.openDialog")}

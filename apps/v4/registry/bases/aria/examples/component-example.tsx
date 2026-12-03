@@ -162,7 +162,7 @@ function FormExample() {
   const [theme, setTheme] = React.useState("light")
 
   return (
-    <Example title="Form">
+    <Example title={t("examples.section.s008")}>
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>{t("examples.more.m047")}</CardTitle>

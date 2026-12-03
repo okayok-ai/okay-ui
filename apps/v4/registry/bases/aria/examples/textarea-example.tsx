@@ -46,7 +46,7 @@ function TextareaInvalid() {
 function TextareaWithLabel() {
   const { t } = useTranslations()
   return (
-    <Example title="With Label">
+    <Example title={t("examples.section.s009")}>
       <Field>
         <FieldLabel htmlFor="textarea-demo-message">{t("examples.message")}</FieldLabel>
         <Textarea
@@ -62,7 +62,7 @@ function TextareaWithLabel() {
 function TextareaWithDescription() {
   const { t } = useTranslations()
   return (
-    <Example title="With Description">
+    <Example title={t("examples.section.s006")}>
       <Field>
         <FieldLabel htmlFor="textarea-demo-message-2">{t("examples.message")}</FieldLabel>
         <Textarea

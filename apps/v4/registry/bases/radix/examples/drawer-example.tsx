@@ -32,7 +32,7 @@ const DRAWER_SIDES = ["top", "right", "bottom", "left"] as const
 function DrawerWithSides() {
   const { t } = useTranslations()
   return (
-    <Example title="Sides">
+    <Example title={t("examples.section.s003")}>
       <div className="flex flex-wrap gap-2">
         {DRAWER_SIDES.map((side) => (
           <Drawer

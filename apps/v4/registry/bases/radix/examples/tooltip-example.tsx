@@ -51,7 +51,7 @@ function TooltipBasic() {
 function TooltipSides() {
   const { t } = useTranslations()
   return (
-    <Example title="Sides">
+    <Example title={t("examples.section.s003")}>
       <div className="flex flex-wrap gap-2">
         {(["top", "right", "bottom", "left"] as const).map((side) => (
           <Tooltip key={side}>
@@ -102,7 +102,7 @@ function TooltipLongContent() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Long Content">
+    <Example title={t("examples.section.s041")}>
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="outline" className="w-fit">
@@ -164,7 +164,7 @@ function TooltipWithKeyboard() {
 function TooltipOnLink() {
   const { t } = useTranslations()
   return (
-    <Example title="On Link">
+    <Example title={t("examples.section.s042")}>
       <Tooltip>
         <TooltipTrigger asChild>
           <a
@@ -186,7 +186,7 @@ function TooltipOnLink() {
 function TooltipFormatted() {
   const { t } = useTranslations()
   return (
-    <Example title="Formatted Content">
+    <Example title={t("examples.section.s043")}>
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="outline" className="w-fit">

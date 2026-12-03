@@ -1245,7 +1245,7 @@ function AttachmentImageStates() {
 function AttachmentSizes() {
   const { t } = useTranslations()
   return (
-    <Example title="Sizes" className="gap-3">
+    <Example title={t("examples.section.s002")} className="gap-3">
       <Attachment size="default" className="w-full">
         <AttachmentMedia>
           <IconPlaceholder

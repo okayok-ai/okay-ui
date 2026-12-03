@@ -37,7 +37,7 @@ function SonnerBasic() {
 function SonnerWithDescription() {
   const { t } = useTranslations()
   return (
-    <Example title="With Description" className="items-center justify-center">
+    <Example title={t("examples.section.s006")} className="items-center justify-center">
       <Button
         onPress={() =>
           toast("Event has been created", {

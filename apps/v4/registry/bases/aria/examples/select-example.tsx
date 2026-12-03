@@ -109,7 +109,7 @@ function SelectSides() {
     { label: "Blueberry", value: "blueberry" },
   ]
   return (
-    <Example title="Sides" containerClassName="col-span-2">
+    <Example title={t("examples.section.s003")} containerClassName="col-span-2">
       <div className="flex flex-wrap justify-center gap-2">
         {(["start", "left", "top", "bottom", "right", "end"] as const).map(
           (placement) => (
@@ -185,7 +185,7 @@ function SelectWithIcons() {
     },
   ]
   return (
-    <Example title="With Icons">
+    <Example title={t("examples.section.s001")}>
       <div className="flex flex-col gap-4">
         <Select aria-label={t("examples.phrase.p001")}>
           <SelectTrigger size="sm">
@@ -267,7 +267,7 @@ function SelectWithGroups() {
     { label: "Spinach", value: "spinach" },
   ]
   return (
-    <Example title="With Groups & Labels">
+    <Example title={t("examples.section.s046")}>
       <Select aria-label="Fruits and Vegetables">
         <SelectTrigger>
           <SelectValue />
@@ -303,7 +303,7 @@ function SelectLargeList() {
     value: `item-${i}`,
   }))
   return (
-    <Example title="Large List">
+    <Example title={t("examples.section.s047")}>
       <Select aria-label={t("examples.collapsible.items")}>
         <SelectTrigger>
           <SelectValue />
@@ -330,7 +330,7 @@ function SelectSizes() {
     { label: "Blueberry", value: "blueberry" },
   ]
   return (
-    <Example title="Sizes">
+    <Example title={t("examples.section.s002")}>
       <div className="flex flex-col gap-4">
         <Select aria-label={t("examples.select.fruits")} placeholder={t("examples.select.aFruit")}>
           <SelectTrigger size="sm">
@@ -373,7 +373,7 @@ function SelectWithButton() {
     { label: "Blueberry", value: "blueberry" },
   ]
   return (
-    <Example title="With Button">
+    <Example title={t("examples.section.s028")}>
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
           <Select aria-label={t("examples.select.fruits")} placeholder={t("examples.select.aFruit")}>
@@ -459,7 +459,7 @@ function SelectWithField() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Example title="With Field">
+    <Example title={t("examples.section.s031")}>
       <Field>
         <FieldLabel htmlFor="select-fruit">{t("examples.item.favoriteFruit")}</FieldLabel>
         <Select aria-label={t("examples.select.fruits")} placeholder={t("examples.select.aFruit")}>
@@ -698,7 +698,7 @@ function SelectInDialog() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Example title="In Dialog">
+    <Example title={t("examples.section.s004")}>
       <DialogTrigger>
         <Button variant="outline">{t("examples.openDialog")}</Button>
         <Dialog>

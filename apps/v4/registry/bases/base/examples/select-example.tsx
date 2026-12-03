@@ -97,6 +97,8 @@ function SelectBasic() {
 }
 
 function SelectSides() {
+  const { t } = useTranslations()
+
   const items = [
     { label: "Select", value: null },
     { label: "Apple", value: "apple" },
@@ -104,7 +106,7 @@ function SelectSides() {
     { label: "Blueberry", value: "blueberry" },
   ]
   return (
-    <Example title="Sides" containerClassName="col-span-2">
+    <Example title={t("examples.section.s003")} containerClassName="col-span-2">
       <div className="flex flex-wrap justify-center gap-2">
         {(
           [
@@ -202,7 +204,7 @@ function SelectWithIcons() {
     },
   ]
   return (
-    <Example title="With Icons">
+    <Example title={t("examples.section.s001")}>
       <div className="flex flex-col gap-4">
         <Select items={items}>
           <SelectTrigger size="sm">
@@ -255,7 +257,7 @@ function SelectWithGroups() {
     ...vegetables,
   ]
   return (
-    <Example title="With Groups & Labels">
+    <Example title={t("examples.section.s046")}>
       <Select items={allItems}>
         <SelectTrigger>
           <SelectValue />
@@ -285,6 +287,8 @@ function SelectWithGroups() {
 }
 
 function SelectLargeList() {
+  const { t } = useTranslations()
+
   const items = [
     { label: "Select an item", value: null },
     ...Array.from({ length: 100 }).map((_, i) => ({
@@ -293,7 +297,7 @@ function SelectLargeList() {
     })),
   ]
   return (
-    <Example title="Large List">
+    <Example title={t("examples.section.s047")}>
       <Select items={items}>
         <SelectTrigger>
           <SelectValue />
@@ -313,6 +317,8 @@ function SelectLargeList() {
 }
 
 function SelectSizes() {
+  const { t } = useTranslations()
+
   const items = [
     { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
@@ -320,7 +326,7 @@ function SelectSizes() {
     { label: "Blueberry", value: "blueberry" },
   ]
   return (
-    <Example title="Sizes">
+    <Example title={t("examples.section.s002")}>
       <div className="flex flex-col gap-4">
         <Select items={items}>
           <SelectTrigger size="sm">
@@ -364,7 +370,7 @@ function SelectWithButton() {
     { label: "Blueberry", value: "blueberry" },
   ]
   return (
-    <Example title="With Button">
+    <Example title={t("examples.section.s028")}>
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
           <Select items={items}>
@@ -452,7 +458,7 @@ function SelectWithField() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Example title="With Field">
+    <Example title={t("examples.section.s031")}>
       <Field>
         <FieldLabel htmlFor="select-fruit">{t("examples.item.favoriteFruit")}</FieldLabel>
         <Select items={items}>
@@ -704,7 +710,7 @@ function SelectInDialog() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Example title="In Dialog">
+    <Example title={t("examples.section.s004")}>
       <Dialog>
         <DialogTrigger render={<Button variant="outline" />}>
           {t("examples.openDialog")}

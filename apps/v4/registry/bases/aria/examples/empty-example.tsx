@@ -215,7 +215,7 @@ function EmptyWithMutedBackgroundAlt() {
 function EmptyInCard() {
   const { t } = useTranslations()
   return (
-    <Example title="In Card">
+    <Example title={t("examples.section.s010")}>
       <Empty>
         <EmptyHeader>
           <EmptyMedia variant="icon">

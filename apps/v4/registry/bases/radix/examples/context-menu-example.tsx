@@ -76,7 +76,7 @@ function ContextMenuBasic() {
 function ContextMenuWithIcons() {
   const { t } = useTranslations()
   return (
-    <Example title="With Icons">
+    <Example title={t("examples.section.s001")}>
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
           {t("visitor.rightClickHere")}
@@ -136,7 +136,7 @@ function ContextMenuWithIcons() {
 function ContextMenuWithShortcuts() {
   const { t } = useTranslations()
   return (
-    <Example title="With Shortcuts">
+    <Example title={t("examples.section.s011")}>
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
           {t("visitor.rightClickHere")}
@@ -176,7 +176,7 @@ function ContextMenuWithShortcuts() {
 function ContextMenuWithSubmenu() {
   const { t } = useTranslations()
   return (
-    <Example title="With Submenu">
+    <Example title={t("examples.section.s017")}>
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
           {t("visitor.rightClickHere")}
@@ -285,7 +285,7 @@ function ContextMenuWithCheckboxes() {
   const [showDeveloperTools, setShowDeveloperTools] = React.useState(false)
 
   return (
-    <Example title="With Checkboxes">
+    <Example title={t("examples.section.s018")}>
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
           {t("visitor.rightClickHere")}
@@ -358,7 +358,7 @@ function ContextMenuWithRadio() {
 function ContextMenuWithDestructive() {
   const { t } = useTranslations()
   return (
-    <Example title="With Destructive Items">
+    <Example title={t("examples.section.s025")}>
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
           {t("visitor.rightClickHere")}
@@ -476,7 +476,7 @@ function ContextMenuWithSides() {
 function ContextMenuInDialog() {
   const { t } = useTranslations()
   return (
-    <Example title="In Dialog">
+    <Example title={t("examples.section.s004")}>
       <Dialog>
         <DialogTrigger asChild>
           <Button variant="outline">{t("examples.openDialog")}</Button>
@@ -568,7 +568,7 @@ function ContextMenuWithInset() {
   const [theme, setTheme] = React.useState("system")
 
   return (
-    <Example title="With Inset">
+    <Example title={t("examples.section.s019")}>
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
           {t("visitor.rightClickHere")}

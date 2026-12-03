@@ -59,7 +59,7 @@ function TabsBasic() {
 function TabsLine() {
   const { t } = useTranslations()
   return (
-    <Example title="Line">
+    <Example title={t("examples.section.s036")}>
       <Tabs defaultSelectedKey="overview">
         <TabsList variant="line">
           <TabsTrigger id="overview">{t("examples.overview")}</TabsTrigger>
@@ -74,7 +74,7 @@ function TabsLine() {
 function TabsVariantsComparison() {
   const { t } = useTranslations()
   return (
-    <Example title="Variants Alignment">
+    <Example title={t("examples.section.s037")}>
       <div className="flex gap-4">
         <Tabs defaultSelectedKey="overview">
           <TabsList>
@@ -112,7 +112,7 @@ function TabsDisabled() {
 function TabsWithIcons() {
   const { t } = useTranslations()
   return (
-    <Example title="With Icons">
+    <Example title={t("examples.section.s001")}>
       <Tabs defaultSelectedKey="preview">
         <TabsList>
           <TabsTrigger id="preview">
@@ -142,8 +142,10 @@ function TabsWithIcons() {
 }
 
 function TabsIconOnly() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Icon Only">
+    <Example title={t("examples.section.s023")}>
       <Tabs defaultSelectedKey="home">
         <TabsList>
           <TabsTrigger id="home">
@@ -182,7 +184,7 @@ function TabsIconOnly() {
 function TabsMultiple() {
   const { t } = useTranslations()
   return (
-    <Example title="Multiple">
+    <Example title={t("examples.section.s007")}>
       <Tabs defaultSelectedKey="overview">
         <TabsList>
           <TabsTrigger id="overview">{t("examples.overview")}</TabsTrigger>
@@ -198,7 +200,7 @@ function TabsMultiple() {
 function TabsWithContent() {
   const { t } = useTranslations()
   return (
-    <Example title="With Content">
+    <Example title={t("examples.section.s038")}>
       <Tabs defaultSelectedKey="account">
         <TabsList>
           <TabsTrigger id="account">{t("examples.account")}</TabsTrigger>
@@ -224,7 +226,7 @@ function TabsWithContent() {
 function TabsLineWithContent() {
   const { t } = useTranslations()
   return (
-    <Example title="Line With Content">
+    <Example title={t("examples.section.s039")}>
       <Tabs defaultSelectedKey="account">
         <TabsList variant="line">
           <TabsTrigger id="account">{t("examples.account")}</TabsTrigger>
@@ -250,7 +252,7 @@ function TabsLineWithContent() {
 function TabsLineDisabled() {
   const { t } = useTranslations()
   return (
-    <Example title="Line Disabled">
+    <Example title={t("examples.section.s040")}>
       <Tabs defaultSelectedKey="overview">
         <TabsList variant="line">
           <TabsTrigger id="overview">{t("examples.overview")}</TabsTrigger>
@@ -267,7 +269,7 @@ function TabsLineDisabled() {
 function TabsWithDropdown() {
   const { t } = useTranslations()
   return (
-    <Example title="With Dropdown">
+    <Example title={t("examples.section.s013")}>
       <Tabs defaultSelectedKey="overview">
         <div className="flex items-center justify-between">
           <TabsList>
@@ -315,7 +317,7 @@ function TabsWithDropdown() {
 function TabsVertical() {
   const { t } = useTranslations()
   return (
-    <Example title="Vertical">
+    <Example title={t("examples.section.s005")}>
       <Tabs defaultSelectedKey="account" orientation="vertical">
         <TabsList>
           <TabsTrigger id="account">{t("examples.account")}</TabsTrigger>

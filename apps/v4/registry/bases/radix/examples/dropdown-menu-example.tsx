@@ -93,7 +93,7 @@ function DropdownMenuBasic() {
 function DropdownMenuWithIcons() {
   const { t } = useTranslations()
   return (
-    <Example title="With Icons">
+    <Example title={t("examples.section.s001")}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
@@ -155,7 +155,7 @@ function DropdownMenuWithIcons() {
 function DropdownMenuWithShortcuts() {
   const { t } = useTranslations()
   return (
-    <Example title="With Shortcuts">
+    <Example title={t("examples.section.s011")}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
@@ -198,7 +198,7 @@ function DropdownMenuWithShortcuts() {
 function DropdownMenuWithSubmenu() {
   const { t } = useTranslations()
   return (
-    <Example title="With Submenu">
+    <Example title={t("examples.section.s017")}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
@@ -241,7 +241,7 @@ function DropdownMenuWithCheckboxes() {
   const [showPanel, setShowPanel] = React.useState(false)
 
   return (
-    <Example title="With Checkboxes">
+    <Example title={t("examples.section.s018")}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
@@ -364,7 +364,7 @@ function DropdownMenuWithCheckboxesIcons() {
   })
 
   return (
-    <Example title="Checkboxes with Icons">
+    <Example title={t("examples.section.s033")}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
@@ -431,7 +431,7 @@ function DropdownMenuWithRadioIcons() {
   const [paymentMethod, setPaymentMethod] = React.useState("card")
 
   return (
-    <Example title="Radio with Icons">
+    <Example title={t("examples.section.s034")}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline">{t("examples.shared.paymentMethod")}</Button>
@@ -484,7 +484,7 @@ function DropdownMenuWithRadioIcons() {
 function DropdownMenuWithDestructive() {
   const { t } = useTranslations()
   return (
-    <Example title="With Destructive Items">
+    <Example title={t("examples.section.s025")}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
@@ -649,7 +649,7 @@ function DropdownMenuWithAvatar() {
 function DropdownMenuInDialog() {
   const { t } = useTranslations()
   return (
-    <Example title="In Dialog">
+    <Example title={t("examples.section.s004")}>
       <Dialog>
         <DialogTrigger asChild>
           <Button variant="outline">{t("examples.openDialog")}</Button>
@@ -745,7 +745,7 @@ function DropdownMenuWithInset() {
   const [theme, setTheme] = React.useState("system")
 
   return (
-    <Example title="With Inset">
+    <Example title={t("examples.section.s019")}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">
@@ -834,7 +834,7 @@ function DropdownMenuComplex() {
   const [showStatusBar, setShowStatusBar] = React.useState(false)
 
   return (
-    <Example title="Complex">
+    <Example title={t("examples.section.s035")}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="w-fit">

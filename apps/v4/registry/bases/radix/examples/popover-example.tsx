@@ -61,7 +61,7 @@ function PopoverBasic() {
 function PopoverWithForm() {
   const { t } = useTranslations()
   return (
-    <Example title="With Form">
+    <Example title={t("examples.section.s016")}>
       <Popover>
         <PopoverTrigger asChild>
           <Button variant="outline">{t("examples.shared.openPopover")}</Button>
@@ -136,7 +136,7 @@ function PopoverAlignments() {
 function PopoverInDialog() {
   const { t } = useTranslations()
   return (
-    <Example title="In Dialog">
+    <Example title={t("examples.section.s004")}>
       <Dialog>
         <DialogTrigger asChild>
           <Button variant="outline">{t("examples.openDialog")}</Button>

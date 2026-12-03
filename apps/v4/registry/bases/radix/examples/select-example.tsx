@@ -94,7 +94,7 @@ function SelectWithIcons() {
   const { t } = useTranslations()
 
   return (
-    <Example title="With Icons">
+    <Example title={t("examples.section.s001")}>
       <div className="flex flex-col gap-4">
         <Select>
           <SelectTrigger size="sm">
@@ -208,7 +208,7 @@ function SelectWithIcons() {
 function SelectWithGroups() {
   const { t } = useTranslations()
   return (
-    <Example title="With Groups & Labels">
+    <Example title={t("examples.section.s046")}>
       <Select>
         <SelectTrigger>
           <SelectValue placeholder={t("examples.select.aFruit")} />
@@ -234,8 +234,10 @@ function SelectWithGroups() {
 }
 
 function SelectLargeList() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Large List">
+    <Example title={t("examples.section.s047")}>
       <Select>
         <SelectTrigger>
           <SelectValue placeholder="Select an item" />
@@ -257,7 +259,7 @@ function SelectLargeList() {
 function SelectSizes() {
   const { t } = useTranslations()
   return (
-    <Example title="Sizes">
+    <Example title={t("examples.section.s002")}>
       <div className="flex flex-col gap-4">
         <Select>
           <SelectTrigger size="sm">
@@ -291,7 +293,7 @@ function SelectSizes() {
 function SelectWithButton() {
   const { t } = useTranslations()
   return (
-    <Example title="With Button">
+    <Example title={t("examples.section.s028")}>
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
           <Select>
@@ -357,7 +359,7 @@ function SelectItemAligned() {
 function SelectWithField() {
   const { t } = useTranslations()
   return (
-    <Example title="With Field">
+    <Example title={t("examples.section.s031")}>
       <Field>
         <FieldLabel htmlFor="select-fruit">{t("examples.item.favoriteFruit")}</FieldLabel>
         <Select>
@@ -536,7 +538,7 @@ function SelectPlanItem({ plan }: { plan: (typeof plans)[number] }) {
 function SelectInDialog() {
   const { t } = useTranslations()
   return (
-    <Example title="In Dialog">
+    <Example title={t("examples.section.s004")}>
       <Dialog>
         <DialogTrigger asChild>
           <Button variant="outline">{t("examples.openDialog")}</Button>

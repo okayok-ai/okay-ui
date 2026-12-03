@@ -49,8 +49,10 @@ export default function CalendarExample() {
 }
 
 function CalendarInCard() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="In Card">
+    <Example title={t("examples.section.s010")}>
       <Card className="mx-auto w-fit p-0">
         <CardContent className="p-0">
           <Calendar />
@@ -101,8 +103,10 @@ function CalendarSingle() {
 }
 
 function CalendarMultiple() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Multiple">
+    <Example title={t("examples.section.s007")}>
       <Card className="mx-auto w-fit p-0">
         <CardContent className="p-0">
           <Calendar selectionMode="multiple" />

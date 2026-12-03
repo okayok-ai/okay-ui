@@ -239,7 +239,7 @@ function InputOTPInvalid() {
 function InputOTPForm() {
   const { t } = useTranslations()
   return (
-    <Example title="Form">
+    <Example title={t("examples.section.s008")}>
       <Card className="mx-auto max-w-md">
         <CardHeader>
           <CardTitle>{t("examples.inputOtp.verifyYourLogin")}</CardTitle>

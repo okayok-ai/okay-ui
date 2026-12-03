@@ -42,7 +42,7 @@ function BubbleVariants() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Variants">
+    <Example title={t("examples.section.s030")}>
       <div className="flex w-full max-w-md flex-col gap-8">
         <Bubble>
           <BubbleContent>
@@ -100,7 +100,7 @@ function BubbleSizes() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Sizes">
+    <Example title={t("examples.section.s002")}>
       <div className="flex w-full max-w-md flex-col gap-8">
         <Bubble>
           <BubbleContent>{t("examples.more.m012")}</BubbleContent>

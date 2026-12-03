@@ -257,7 +257,7 @@ function TableWithBadges() {
 function TableWithActions() {
   const { t } = useTranslations()
   return (
-    <Example title="With Actions">
+    <Example title={t("examples.section.s032")}>
       <Table>
         <TableHeader>
           <TableRow>
@@ -360,7 +360,7 @@ function TableWithActions() {
 function TableWithSelect() {
   const { t } = useTranslations()
   return (
-    <Example title="With Select">
+    <Example title={t("examples.section.s012")}>
       <Table>
         <TableHeader>
           <TableRow>
@@ -436,7 +436,7 @@ function TableWithSelect() {
 function TableWithInput() {
   const { t } = useTranslations()
   return (
-    <Example title="With Input">
+    <Example title={t("examples.section.s015")}>
       <Table>
         <TableHeader>
           <TableRow>

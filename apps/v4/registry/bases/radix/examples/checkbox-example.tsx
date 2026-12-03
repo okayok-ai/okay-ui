@@ -55,7 +55,7 @@ function CheckboxBasic() {
 function CheckboxWithDescription() {
   const { t } = useTranslations()
   return (
-    <Example title="With Description">
+    <Example title={t("examples.section.s006")}>
       <Field orientation="horizontal">
         <Checkbox id="terms-2" defaultChecked />
         <FieldContent>
@@ -224,7 +224,7 @@ function CheckboxInTable() {
 function CheckboxGroup() {
   const { t } = useTranslations()
   return (
-    <Example title="Group">
+    <Example title={t("examples.section.s022")}>
       <Field>
         <FieldLabel>{t("visitor.showTheseItemsOnTheDesktop")}</FieldLabel>
         <Field orientation="horizontal">

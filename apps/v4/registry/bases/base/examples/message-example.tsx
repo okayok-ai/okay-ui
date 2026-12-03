@@ -221,7 +221,7 @@ function MessageWithAvatar() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Avatar">
+    <Example title={t("examples.section.s029")}>
       <div className="flex w-full max-w-md flex-col gap-10">
         <Message>
           <MessageAvatar>
@@ -317,7 +317,7 @@ function MessageWithAvatar() {
 function MessageGroupExample() {
   const { t } = useTranslations()
   return (
-    <Example title="Group">
+    <Example title={t("examples.section.s022")}>
       <div className="flex w-full max-w-md flex-col gap-10">
         <MessageGroup>
           <Message>

@@ -77,7 +77,7 @@ function ContextMenuBasic() {
 function ContextMenuWithIcons() {
   const { t } = useTranslations()
   return (
-    <Example title="With Icons">
+    <Example title={t("examples.section.s001")}>
       <ContextMenuTrigger>
         <Pressable>
           <div
@@ -142,7 +142,7 @@ function ContextMenuWithIcons() {
 function ContextMenuWithShortcuts() {
   const { t } = useTranslations()
   return (
-    <Example title="With Shortcuts">
+    <Example title={t("examples.section.s011")}>
       <ContextMenuTrigger>
         <Pressable>
           <div
@@ -187,7 +187,7 @@ function ContextMenuWithShortcuts() {
 function ContextMenuWithSubmenu() {
   const { t } = useTranslations()
   return (
-    <Example title="With Submenu">
+    <Example title={t("examples.section.s017")}>
       <ContextMenuTrigger>
         <Pressable>
           <div
@@ -308,7 +308,7 @@ function ContextMenuWithCheckboxes() {
   )
 
   return (
-    <Example title="With Checkboxes">
+    <Example title={t("examples.section.s018")}>
       <ContextMenuTrigger>
         <Pressable>
           <div
@@ -400,7 +400,7 @@ function ContextMenuWithRadio() {
 function ContextMenuWithDestructive() {
   const { t } = useTranslations()
   return (
-    <Example title="With Destructive Items">
+    <Example title={t("examples.section.s025")}>
       <ContextMenuTrigger>
         <Pressable>
           <div
@@ -503,7 +503,7 @@ function ContextMenuWithSides() {
 function ContextMenuInDialog() {
   const { t } = useTranslations()
   return (
-    <Example title="In Dialog">
+    <Example title={t("examples.section.s004")}>
       <DialogTrigger>
         <Button variant="outline">{t("examples.openDialog")}</Button>
         <Dialog>
@@ -599,7 +599,7 @@ function ContextMenuWithInset() {
   const [theme, setTheme] = React.useState("system")
 
   return (
-    <Example title="With Inset">
+    <Example title={t("examples.section.s019")}>
       <ContextMenuTrigger>
         <Pressable>
           <div

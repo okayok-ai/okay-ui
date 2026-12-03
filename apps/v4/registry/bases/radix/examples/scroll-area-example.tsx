@@ -43,7 +43,7 @@ export default function ScrollAreaExample() {
 function ScrollAreaVertical() {
   const { t } = useTranslations()
   return (
-    <Example title="Vertical">
+    <Example title={t("examples.section.s005")}>
       <ScrollArea className="mx-auto h-72 w-48 overflow-hidden rounded-md border style-lyra:rounded-none style-maia:rounded-2xl style-luma:rounded-2xl style-sera:rounded-none style-rhea:rounded-2xl">
         <div className="p-4">
           <h4 className="mb-4 text-sm leading-none font-medium">{t("examples.scrollArea.tags")}</h4>
@@ -60,8 +60,10 @@ function ScrollAreaVertical() {
 }
 
 function ScrollAreaHorizontal() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Horizontal">
+    <Example title={t("examples.section.s021")}>
       <ScrollArea className="mx-auto w-full max-w-96 overflow-hidden rounded-md border p-4 **:data-[slot=scroll-area-viewport]:rounded-md style-lyra:rounded-none style-lyra:**:data-[slot=scroll-area-viewport]:rounded-none style-maia:rounded-2xl style-luma:rounded-2xl style-sera:rounded-none style-sera:**:data-[slot=scroll-area-viewport]:rounded-none style-rhea:rounded-2xl">
         <div className="flex gap-4">
           {works.map((artwork) => (

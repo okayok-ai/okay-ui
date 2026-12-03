@@ -164,7 +164,7 @@ function CommandWithShortcuts() {
   const [open, setOpen] = React.useState(false)
 
   return (
-    <Example title="With Shortcuts">
+    <Example title={t("examples.section.s011")}>
       <div className="flex flex-col gap-4">
         <Button
           onPress={() => setOpen(true)}
@@ -229,7 +229,7 @@ function CommandWithGroups() {
   const [open, setOpen] = React.useState(false)
 
   return (
-    <Example title="With Groups">
+    <Example title={t("examples.section.s020")}>
       <div className="flex flex-col gap-4">
         <Button
           onPress={() => setOpen(true)}

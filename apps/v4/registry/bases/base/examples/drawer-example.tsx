@@ -391,7 +391,7 @@ function DrawerSnapPoints() {
 function DrawerNested() {
   const { t } = useTranslations()
   return (
-    <Example title="Nested">
+    <Example title={t("examples.section.s024")}>
       <div className="flex flex-wrap gap-2">
         {DRAWER_SIDES.map((side) => (
           <Drawer key={side} swipeDirection={side} showSwipeHandle>

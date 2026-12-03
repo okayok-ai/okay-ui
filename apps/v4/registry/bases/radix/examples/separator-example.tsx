@@ -23,7 +23,7 @@ function SeparatorHorizontal() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Horizontal">
+    <Example title={t("examples.section.s021")}>
       <div className="flex flex-col gap-4 text-sm style-lyra:text-xs/relaxed">
         <div className="flex flex-col gap-1">
           <div className="leading-none font-medium">shadcn/ui</div>
@@ -44,7 +44,7 @@ function SeparatorHorizontal() {
 function SeparatorVertical() {
   const { t } = useTranslations()
   return (
-    <Example title="Vertical">
+    <Example title={t("examples.section.s005")}>
       <div className="flex h-5 items-center gap-4 text-sm style-lyra:text-xs/relaxed">
         <div>{t("examples.separator.blog")}</div>
         <Separator orientation="vertical" />

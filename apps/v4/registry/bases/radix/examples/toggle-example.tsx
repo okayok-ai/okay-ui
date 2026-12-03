@@ -97,7 +97,7 @@ function ToggleOutline() {
 function ToggleSizes() {
   const { t } = useTranslations()
   return (
-    <Example title="Sizes">
+    <Example title={t("examples.section.s002")}>
       <div className="flex flex-wrap items-center gap-2">
         <Toggle variant="outline" aria-label={t("examples.toggle.small")} size="sm">
           {t("examples.small")}

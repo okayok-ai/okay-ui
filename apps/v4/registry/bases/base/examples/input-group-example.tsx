@@ -680,7 +680,7 @@ function InputGroupWithKbd() {
 function InputGroupInCard() {
   const { t } = useTranslations()
   return (
-    <Example title="In Card">
+    <Example title={t("examples.section.s010")}>
       <Card className="w-full">
         <CardHeader>
           <CardTitle>{t("examples.inputGroup.cardWithInputGroup")}</CardTitle>

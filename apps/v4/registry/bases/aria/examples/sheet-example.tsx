@@ -32,7 +32,7 @@ export default function SheetExample() {
 function SheetWithForm() {
   const { t } = useTranslations()
   return (
-    <Example title="With Form">
+    <Example title={t("examples.section.s016")}>
       <SheetTrigger>
         <Button variant="outline">{t("create.open")}</Button>
         <Sheet>
@@ -89,7 +89,7 @@ const SHEET_SIDES = ["top", "right", "bottom", "left"] as const
 function SheetWithSides() {
   const { t } = useTranslations()
   return (
-    <Example title="Sides">
+    <Example title={t("examples.section.s003")}>
       <div className="flex flex-wrap gap-2">
         {SHEET_SIDES.map((side) => (
           <SheetTrigger key={side}>

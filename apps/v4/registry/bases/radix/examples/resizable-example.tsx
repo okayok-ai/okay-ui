@@ -30,7 +30,7 @@ export default function ResizableExample() {
 function ResizableHorizontal() {
   const { t } = useTranslations()
   return (
-    <Example title="Horizontal">
+    <Example title={t("examples.section.s021")}>
       <ResizablePanelGroup
         orientation="horizontal"
         className="min-h-[200px] rounded-lg border style-lyra:rounded-none style-sera:rounded-none"
@@ -54,7 +54,7 @@ function ResizableHorizontal() {
 function ResizableVertical() {
   const { t } = useTranslations()
   return (
-    <Example title="Vertical">
+    <Example title={t("examples.section.s005")}>
       <ResizablePanelGroup
         orientation="vertical"
         className="min-h-[200px] rounded-lg border style-lyra:rounded-none style-sera:rounded-none"
@@ -102,7 +102,7 @@ function ResizableWithHandle() {
 function ResizableNested() {
   const { t } = useTranslations()
   return (
-    <Example title="Nested">
+    <Example title={t("examples.section.s024")}>
       <ResizablePanelGroup
         orientation="horizontal"
         className="rounded-lg border style-lyra:rounded-none style-sera:rounded-none"
@@ -134,10 +134,12 @@ function ResizableNested() {
 }
 
 function ResizableControlled() {
+  const { t } = useTranslations()
+
   const [layout, setLayout] = React.useState<Layout>({})
 
   return (
-    <Example title="Controlled">
+    <Example title={t("examples.section.s014")}>
       <ResizablePanelGroup
         orientation="horizontal"
         className="min-h-[200px] rounded-lg border style-lyra:rounded-none style-sera:rounded-none"

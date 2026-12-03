@@ -40,8 +40,10 @@ export default function AvatarExample() {
 }
 
 function AvatarSizes() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Sizes">
+    <Example title={t("examples.section.s002")}>
       <div className="flex flex-wrap items-center gap-2">
         <Avatar size="sm">
           <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
@@ -215,8 +217,10 @@ function AvatarWithBadgeIcon() {
 }
 
 function AvatarGroupExample() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Group">
+    <Example title={t("examples.section.s022")}>
       <AvatarGroup>
         <Avatar size="sm">
           <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />

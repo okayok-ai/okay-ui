@@ -51,8 +51,10 @@ function SliderMultiple() {
 }
 
 function SliderVertical() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Vertical">
+    <Example title={t("examples.section.s005")}>
       <div className="flex items-center gap-6">
         <Slider
           defaultValue={[50]}
@@ -78,7 +80,7 @@ function SliderControlled() {
   const [value, setValue] = React.useState([0.3, 0.7])
 
   return (
-    <Example title="Controlled">
+    <Example title={t("examples.section.s014")}>
       <div className="grid w-full gap-3">
         <div className="flex items-center justify-between gap-2">
           <Label htmlFor="slider-demo-temperature">{t("examples.slider.temperature")}</Label>

@@ -99,7 +99,7 @@ function MenubarBasic() {
 function MenubarSides() {
   const { t } = useTranslations()
   return (
-    <Example title="Sides" containerClassName="col-span-2">
+    <Example title={t("examples.section.s003")} containerClassName="col-span-2">
       <div className="flex flex-wrap justify-center gap-2">
         {(
           [
@@ -134,7 +134,7 @@ function MenubarSides() {
 function MenubarWithSubmenu() {
   const { t } = useTranslations()
   return (
-    <Example title="With Submenu">
+    <Example title={t("examples.section.s017")}>
       <Menubar>
         <MenubarMenu>
           <MenubarTrigger>{t("examples.file")}</MenubarTrigger>
@@ -185,7 +185,7 @@ function MenubarWithSubmenu() {
 function MenubarWithCheckboxes() {
   const { t } = useTranslations()
   return (
-    <Example title="With Checkboxes">
+    <Example title={t("examples.section.s018")}>
       <Menubar>
         <MenubarMenu>
           <MenubarTrigger>{t("examples.view")}</MenubarTrigger>
@@ -255,7 +255,7 @@ function MenubarWithRadio() {
 function MenubarWithIcons() {
   const { t } = useTranslations()
   return (
-    <Example title="With Icons">
+    <Example title={t("examples.section.s001")}>
       <Menubar>
         <MenubarMenu>
           <MenubarTrigger>{t("examples.file")}</MenubarTrigger>
@@ -339,7 +339,7 @@ function MenubarWithIcons() {
 function MenubarWithShortcuts() {
   const { t } = useTranslations()
   return (
-    <Example title="With Shortcuts">
+    <Example title={t("examples.section.s011")}>
       <Menubar>
         <MenubarMenu>
           <MenubarTrigger>{t("examples.file")}</MenubarTrigger>
@@ -613,7 +613,7 @@ function MenubarDestructive() {
 function MenubarInDialog() {
   const { t } = useTranslations()
   return (
-    <Example title="In Dialog">
+    <Example title={t("examples.section.s004")}>
       <Dialog>
         <DialogTrigger render={<Button variant="outline" />}>
           {t("examples.openDialog")}
@@ -708,7 +708,7 @@ function MenubarWithInset() {
   const [theme, setTheme] = React.useState("system")
 
   return (
-    <Example title="With Inset">
+    <Example title={t("examples.section.s019")}>
       <Menubar>
         <MenubarMenu>
           <MenubarTrigger>{t("examples.view")}</MenubarTrigger>

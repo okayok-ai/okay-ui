@@ -573,7 +573,7 @@ function ComboboxBasic() {
 function ComboboxSides() {
   const { t } = useTranslations()
   return (
-    <Example title="Sides" containerClassName="col-span-2">
+    <Example title={t("examples.section.s003")} containerClassName="col-span-2">
       <div className="flex flex-wrap justify-center gap-2">
         {(
           [
@@ -726,7 +726,7 @@ function ComboboxWithClear() {
 function ComboboxWithGroups() {
   const { t } = useTranslations()
   return (
-    <Example title="With Groups">
+    <Example title={t("examples.section.s020")}>
       <Combobox items={timezones}>
         <ComboboxInput placeholder={t("examples.shared.selectATimezone")} />
         <ComboboxContent>

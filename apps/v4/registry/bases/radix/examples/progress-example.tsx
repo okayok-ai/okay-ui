@@ -49,7 +49,7 @@ function ProgressValues() {
 function ProgressWithLabel() {
   const { t } = useTranslations()
   return (
-    <Example title="With Label">
+    <Example title={t("examples.section.s009")}>
       <Field>
         <FieldLabel htmlFor="progress-upload">
           <span>{t("examples.progress.uploadProgress")}</span>
@@ -62,10 +62,12 @@ function ProgressWithLabel() {
 }
 
 function ProgressControlled() {
+  const { t } = useTranslations()
+
   const [value, setValue] = React.useState([50])
 
   return (
-    <Example title="Controlled">
+    <Example title={t("examples.section.s014")}>
       <div className="flex w-full flex-col gap-4">
         <Progress value={value[0]} className="w-full" />
         <Slider

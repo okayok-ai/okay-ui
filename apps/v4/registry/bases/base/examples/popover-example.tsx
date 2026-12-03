@@ -60,8 +60,10 @@ function PopoverBasic() {
 }
 
 function PopoverSides() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Sides">
+    <Example title={t("examples.section.s003")}>
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap gap-2">
           {(["inline-start", "left", "top"] as const).map((side) => (
@@ -103,7 +105,7 @@ function PopoverSides() {
 function PopoverWithForm() {
   const { t } = useTranslations()
   return (
-    <Example title="With Form">
+    <Example title={t("examples.section.s016")}>
       <Popover>
         <PopoverTrigger render={<Button variant="outline" />}>
           {t("examples.shared.openPopover")}
@@ -172,7 +174,7 @@ function PopoverAlignments() {
 function PopoverInDialog() {
   const { t } = useTranslations()
   return (
-    <Example title="In Dialog">
+    <Example title={t("examples.section.s004")}>
       <Dialog>
         <DialogTrigger render={<Button variant="outline" />}>
           {t("examples.openDialog")}

@@ -40,7 +40,7 @@ const HOVER_CARD_PLACEMENTS = [
 function HoverCardSides() {
   const { t } = useTranslations()
   return (
-    <Example title="Sides" containerClassName="col-span-2">
+    <Example title={t("examples.section.s003")} containerClassName="col-span-2">
       <div className="flex flex-wrap items-center justify-center gap-2">
         {HOVER_CARD_PLACEMENTS.map((placement) => (
           <HoverCardTrigger key={placement} delay={100} closeDelay={100}>
@@ -66,7 +66,7 @@ function HoverCardSides() {
 function HoverCardInDialog() {
   const { t } = useTranslations()
   return (
-    <Example title="In Dialog">
+    <Example title={t("examples.section.s004")}>
       <DialogTrigger>
         <Button variant="outline">{t("examples.openDialog")}</Button>
         <Dialog>

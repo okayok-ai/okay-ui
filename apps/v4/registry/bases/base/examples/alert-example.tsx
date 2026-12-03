@@ -54,7 +54,7 @@ function AlertExample1() {
 function AlertExample2() {
   const { t } = useTranslations()
   return (
-    <Example title="With Icons">
+    <Example title={t("examples.section.s001")}>
       <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
         <Alert>
           <IconPlaceholder
@@ -197,7 +197,7 @@ function AlertExample3() {
 function AlertExample4() {
   const { t } = useTranslations()
   return (
-    <Example title="With Actions">
+    <Example title={t("examples.section.s032")}>
       <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
         <Alert>
           <IconPlaceholder
