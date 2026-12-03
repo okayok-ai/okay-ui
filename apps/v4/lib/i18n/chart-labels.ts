@@ -1,7 +1,7 @@
 const CHART_LABEL_KEYS: Record<string, string> = {
-  Desktop: "charts.label.desktop",
+  Desktop: "common.desktop",
   Mobile: "charts.label.mobile",
-  Visitors: "charts.label.visitors",
+  Visitors: "homeCards.visitors",
   Chrome: "charts.label.chrome",
   Safari: "charts.label.safari",
   Firefox: "charts.label.firefox",

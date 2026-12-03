@@ -26,7 +26,7 @@ export default function AlertDialogDemo() {
             {t("examples.deleteAccount")}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>{t("examples.cancel")}</AlertDialogCancel>
+          <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
           <AlertDialogAction>{t("examples.continue")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialog>

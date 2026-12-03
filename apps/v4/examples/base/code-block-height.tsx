@@ -22,7 +22,7 @@ export function CodeBlockHeight() {
     <div className="w-full max-w-md">
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle>{t("examples.p126dd3b7")}</CodeBlockTitle>
+          <CodeBlockTitle>{t("examples.codeBlock.logs")}</CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={logs} />
           </CodeBlockActions>

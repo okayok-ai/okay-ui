@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { cn } from "cn"
 import { Check, ChevronsUpDown } from "lucide-react"
@@ -43,6 +44,8 @@ const frameworks = [
 ]
 
 export default function ComboboxDemo() {
+  const { t } = useTranslations()
+
   const [open, setOpen] = React.useState(false)
   const [value, setValue] = React.useState("")
 
@@ -65,7 +68,7 @@ export default function ComboboxDemo() {
         <Command>
           <CommandInput placeholder="Search framework..." className="h-9" />
           <CommandList>
-            <CommandEmpty>No framework found.</CommandEmpty>
+            <CommandEmpty>{t("visitor.noFrameworkFound")}</CommandEmpty>
             <CommandGroup>
               {frameworks.map((framework) => (
                 <CommandItem

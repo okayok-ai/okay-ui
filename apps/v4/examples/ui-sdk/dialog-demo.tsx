@@ -19,19 +19,18 @@ export function DialogDemo() {
     <Dialog>
       <form>
         <DialogTrigger render={<Button variant="outline" />}>
-          Open Dialog
+          {t("examples.openDialog")}
         </DialogTrigger>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
             <DialogTitle>{t("examples.editProfile")}</DialogTitle>
             <DialogDescription>
-              Make changes to your profile here. Click save when you&apos;re
-              done.
+              {t("examples.profileDescription")}
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-4">
             <label className="flex flex-col gap-2 text-sm font-medium">
-              Name
+              {t("examples.name")}
               <input
                 name="name"
                 defaultValue="Pedro Duarte"
@@ -39,7 +38,7 @@ export function DialogDemo() {
               />
             </label>
             <label className="flex flex-col gap-2 text-sm font-medium">
-              Username
+              {t("examples.username")}
               <input
                 name="username"
                 defaultValue="@peduarte"
@@ -49,7 +48,7 @@ export function DialogDemo() {
           </div>
           <DialogFooter>
             <DialogClose render={<Button variant="outline" />}>
-              Cancel
+              {t("common.cancel")}
             </DialogClose>
             <Button type="submit">{t("examples.saveChanges")}</Button>
           </DialogFooter>

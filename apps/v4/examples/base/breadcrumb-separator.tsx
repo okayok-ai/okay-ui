@@ -20,14 +20,14 @@ export function BreadcrumbSeparatorDemo() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink render={<Link href="/" />}>{t("examples.home")}</BreadcrumbLink>
+          <BreadcrumbLink render={<Link href="/" />}>{t("nav.home")}</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <DotIcon />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
           <BreadcrumbLink render={<Link href="/components" />}>
-            {t("examples.components")}</BreadcrumbLink>
+            {t("nav.components")}</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
           <DotIcon />

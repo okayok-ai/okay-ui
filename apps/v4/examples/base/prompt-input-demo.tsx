@@ -145,7 +145,7 @@ export function PromptInputDemo() {
           <InputGroupTextarea
             value={text}
             onChange={(event) => setText(event.target.value)}
-            placeholder={t("examples.pcb7da6d6")}
+            placeholder={t("examples.shared.askAgentChangeCode")}
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault()
@@ -159,7 +159,7 @@ export function PromptInputDemo() {
               size="icon-sm"
               variant="outline"
               className="rounded-full"
-              aria-label={t("examples.p137135db")}
+              aria-label={t("examples.shared.attachFiles")}
               onClick={() => inputRef.current?.click()}
             >
               <PlusIcon />

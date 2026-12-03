@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Popover,
@@ -6,36 +9,38 @@ import {
 } from "@/styles/radix-nova/ui/popover"
 
 export function PopoverAlignments() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex gap-6">
       <Popover>
         <PopoverTrigger asChild>
           <Button variant="outline" size="sm">
-            Start
+            {t("ui.liveWaveform.start")}
           </Button>
         </PopoverTrigger>
         <PopoverContent align="start" className="w-40">
-          Aligned to start
+          {t("visitor.alignedToStart")}
         </PopoverContent>
       </Popover>
       <Popover>
         <PopoverTrigger asChild>
           <Button variant="outline" size="sm">
-            Center
+            {t("visitor.center")}
           </Button>
         </PopoverTrigger>
         <PopoverContent align="center" className="w-40">
-          Aligned to center
+          {t("visitor.alignedToCenter")}
         </PopoverContent>
       </Popover>
       <Popover>
         <PopoverTrigger asChild>
           <Button variant="outline" size="sm">
-            End
+            {t("visitor.end")}
           </Button>
         </PopoverTrigger>
         <PopoverContent align="end" className="w-40">
-          Aligned to end
+          {t("visitor.alignedToEnd")}
         </PopoverContent>
       </Popover>
     </div>

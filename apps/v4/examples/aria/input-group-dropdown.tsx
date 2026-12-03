@@ -22,7 +22,7 @@ export function InputGroupDropdown() {
   return (
     <div className="grid w-full max-w-sm gap-4">
       <InputGroup>
-        <InputGroupInput placeholder={t("examples.pf2637be0")} />
+        <InputGroupInput placeholder={t("examples.inputGroup.enterFileName")} />
         <InputGroupAddon align="inline-end">
           <DropdownMenuTrigger>
             <InputGroupButton variant="ghost" aria-label={t("examples.more")} size="icon-xs">
@@ -31,24 +31,24 @@ export function InputGroupDropdown() {
             <DropdownMenu placement="bottom end" offset={8} crossOffset={-4}>
               <DropdownMenuGroup>
                 <DropdownMenuItem>{t("examples.settings")}</DropdownMenuItem>
-                <DropdownMenuItem>{t("examples.p9804556f")}</DropdownMenuItem>
-                <DropdownMenuItem>{t("examples.pdbcca6bc")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.inputGroup.copyPath")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.inputGroup.openLocation")}</DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenu>
           </DropdownMenuTrigger>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder={t("examples.pf4acde80")} />
+        <InputGroupInput placeholder={t("examples.inputGroup.enterSearchQuery")} />
         <InputGroupAddon align="inline-end">
           <DropdownMenuTrigger>
             <InputGroupButton variant="ghost" className="pr-1.5! text-xs">
-              Search In... <ChevronDownIcon className="size-3" />
+              {t("visitor.searchIn")} <ChevronDownIcon className="size-3" />
             </InputGroupButton>
             <DropdownMenu placement="bottom end" offset={8} crossOffset={-4}>
               <DropdownMenuGroup>
-                <DropdownMenuItem>{t("examples.documentation")}</DropdownMenuItem>
-                <DropdownMenuItem>{t("examples.p9a088442")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("common.documentation")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.inputGroup.blogPosts")}</DropdownMenuItem>
                 <DropdownMenuItem>{t("nav.changelog")}</DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenu>

@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Form, Field as FormischField, reset, useForm } from "@formisch/react"
 import type { SubmitHandler } from "@formisch/react"
@@ -57,6 +58,8 @@ const FormSchema = v.object({
 })
 
 export default function FormFormischRadioGroup() {
+  const { t } = useTranslations()
+
   const form = useForm({
     schema: FormSchema,
     initialInput: {
@@ -84,9 +87,9 @@ export default function FormFormischRadioGroup() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Subscription Plan</CardTitle>
+        <CardTitle>{t("examples.subscriptionPlan")}</CardTitle>
         <CardDescription>
-          See pricing and features for each plan.
+          {t("visitor.seePricingAndFeaturesForEach")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -95,9 +98,9 @@ export default function FormFormischRadioGroup() {
             <FormischField of={form} path={["plan"]}>
               {(field) => (
                 <FieldSet data-invalid={field.errors !== null}>
-                  <FieldLegend>Plan</FieldLegend>
+                  <FieldLegend>{t("visitor.plan")}</FieldLegend>
                   <FieldDescription>
-                    You can upgrade or downgrade your plan at any time.
+                    {t("visitor.youCanUpgradeOrDowngradeYour")}
                   </FieldDescription>
                   <RadioGroup
                     value={field.input ?? ""}
@@ -142,10 +145,10 @@ export default function FormFormischRadioGroup() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => reset(form)}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-formisch-radiogroup">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

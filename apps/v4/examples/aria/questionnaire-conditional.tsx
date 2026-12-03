@@ -56,9 +56,9 @@ export function QuestionnaireConditional() {
       <QuestionnaireProgress />
 
       <QuestionnaireItem name="runtime" required>
-        <QuestionnaireTitle>{t("examples.pd56f8fd2")}</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.questionnaire.agentRun")}</QuestionnaireTitle>
         <QuestionnaireDescription>
-          Cloud runs add an environment question to this flow.
+          {t("visitor.cloudRunsAddAnEnvironmentQuestion")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice
@@ -66,14 +66,14 @@ export function QuestionnaireConditional() {
             value="local"
             onChange={() => setRuntime("local")}
           >
-            Local workspace
+            {t("visitor.localWorkspace")}
           </QuestionnaireChoice>
           <QuestionnaireChoice
             checked={runtime === "cloud"}
             value="cloud"
             onChange={() => setRuntime("cloud")}
           >
-            Cloud workspace
+            {t("visitor.cloudWorkspace")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
@@ -85,13 +85,13 @@ export function QuestionnaireConditional() {
         required
       >
         <QuestionnaireTitle>
-          Which cloud environment should it use?
+          {t("visitor.whichCloudEnvironmentShouldItUse")}
         </QuestionnaireTitle>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="preview">{t("common.preview")}</QuestionnaireChoice>
-          <QuestionnaireChoice value="staging">{t("examples.pc9fb656c")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="staging">{t("examples.questionnaire.staging")}</QuestionnaireChoice>
           <QuestionnaireChoice value="isolated">
-            Isolated sandbox
+            {t("visitor.isolatedSandbox")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
@@ -99,17 +99,17 @@ export function QuestionnaireConditional() {
 
       <QuestionnaireItem name="approval" required>
         <QuestionnaireTitle>
-          When should the agent request approval?
+          {t("visitor.whenShouldTheAgentRequestApproval")}
         </QuestionnaireTitle>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="writes">
-            Before writing files
+            {t("visitor.beforeWritingFiles")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="commands">
-            Before running commands
+            {t("visitor.beforeRunningCommands")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="sensitive">
-            Only for sensitive actions
+            {t("visitor.onlyForSensitiveActions")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
@@ -118,7 +118,7 @@ export function QuestionnaireConditional() {
       <QuestionnaireActions>
         <QuestionnairePrevious />
         <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
-        <QuestionnaireSubmit>{t("examples.pb1adb661")}</QuestionnaireSubmit>
+        <QuestionnaireSubmit>{t("examples.questionnaire.saveExecutionPlan")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

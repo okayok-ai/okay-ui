@@ -21,7 +21,7 @@ export default function SheetDemo() {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline">{t("examples.open")}</Button>
+        <Button variant="outline">{t("create.open")}</Button>
       </SheetTrigger>
       <SheetContent>
         <SheetHeader>

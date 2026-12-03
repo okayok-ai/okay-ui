@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { PlusIcon } from "lucide-react"
 
 import {
@@ -16,6 +19,8 @@ import {
 } from "@/registry/new-york-v4/ui/empty"
 
 export default function EmptyAvatarGroup() {
+  const { t } = useTranslations()
+
   return (
     <Empty>
       <EmptyHeader>
@@ -41,15 +46,15 @@ export default function EmptyAvatarGroup() {
             </Avatar>
           </div>
         </EmptyMedia>
-        <EmptyTitle>No Team Members</EmptyTitle>
+        <EmptyTitle>{t("examples.shared.noTeamMembers")}</EmptyTitle>
         <EmptyDescription>
-          Invite your team to collaborate on this project.
+          {t("ui.noTeamMembers.inviteTeamCollaborateProject")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button size="sm">
           <PlusIcon />
-          Invite Members
+          {t("ui.noTeamMembers.inviteMembers")}
         </Button>
       </EmptyContent>
     </Empty>

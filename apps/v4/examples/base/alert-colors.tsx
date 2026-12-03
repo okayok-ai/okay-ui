@@ -14,10 +14,9 @@ export default function AlertColors() {
   return (
     <Alert className="max-w-md border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-50">
       <AlertTriangleIcon />
-      <AlertTitle>{t("examples.p11c32dcf")}</AlertTitle>
+      <AlertTitle>{t("examples.alert.subscriptionExpire3Days")}</AlertTitle>
       <AlertDescription>
-        Renew now to avoid service interruption or upgrade to a paid plan to
-        continue using the service.
+        {t("visitor.renewNowToAvoidServiceInterruption")}
       </AlertDescription>
     </Alert>
   )

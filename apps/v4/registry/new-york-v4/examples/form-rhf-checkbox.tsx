@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
@@ -52,6 +53,8 @@ const formSchema = z.object({
 })
 
 export default function FormRhfCheckbox() {
+  const { t } = useTranslations()
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -80,8 +83,8 @@ export default function FormRhfCheckbox() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Notifications</CardTitle>
-        <CardDescription>Manage your notification preferences.</CardDescription>
+        <CardTitle>{t("examples.notifications")}</CardTitle>
+        <CardDescription>{t("visitor.manageYourNotificationPreferences")}</CardDescription>
       </CardHeader>
       <CardContent>
         <form id="form-rhf-checkbox" onSubmit={form.handleSubmit(onSubmit)}>
@@ -92,10 +95,9 @@ export default function FormRhfCheckbox() {
               render={({ field, fieldState }) => (
                 <div>
                   <FieldSet data-invalid={fieldState.invalid}>
-                    <FieldLegend variant="label">Responses</FieldLegend>
+                    <FieldLegend variant="label">{t("examples.field.responses")}</FieldLegend>
                     <FieldDescription>
-                      Get notified for requests that take time, like research or
-                      image generation.
+                      {t("visitor.getNotifiedForRequestsThatTake")}
                     </FieldDescription>
                     <FieldGroup data-slot="checkbox-group">
                       <Field orientation="horizontal">
@@ -110,7 +112,7 @@ export default function FormRhfCheckbox() {
                           htmlFor="form-rhf-checkbox-responses"
                           className="font-normal"
                         >
-                          Push notifications
+                          {t("visitor.pushNotifications")}
                         </FieldLabel>
                       </Field>
                     </FieldGroup>
@@ -128,9 +130,9 @@ export default function FormRhfCheckbox() {
               render={({ field, fieldState }) => (
                 <FieldGroup>
                   <FieldSet data-invalid={fieldState.invalid}>
-                    <FieldLegend variant="label">Tasks</FieldLegend>
+                    <FieldLegend variant="label">{t("pages.tasks")}</FieldLegend>
                     <FieldDescription>
-                      Get notified when tasks you&apos;ve created have updates.
+                      {t("visitor.getNotifiedWhenTasksYouVe")}
                     </FieldDescription>
                     <FieldGroup data-slot="checkbox-group">
                       {tasks.map((task) => (
@@ -175,10 +177,10 @@ export default function FormRhfCheckbox() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-rhf-checkbox">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

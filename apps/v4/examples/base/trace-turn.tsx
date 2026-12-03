@@ -28,7 +28,7 @@ export function TraceTurn() {
       <TraceCollapsible defaultOpen>
         <TraceCollapsibleTrigger>
           <TraceLine status="error">
-            <TraceTitle>{t("examples.pc48aeee9")}</TraceTitle>
+            <TraceTitle>{t("examples.trace.worked2m4s1")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent keepMounted className="flex flex-col gap-2">
@@ -39,13 +39,12 @@ export function TraceTurn() {
                   <TraceIcon>
                     <BrainIcon />
                   </TraceIcon>
-                  <TraceTitle>{t("examples.pbfac9631")}</TraceTitle>
+                  <TraceTitle>{t("examples.shared.thought")}</TraceTitle>
                   <TraceDescription>12s</TraceDescription>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent className="whitespace-pre-wrap">
-                I should check which package managers are installed before I
-                scaffold anything.
+                {t("visitor.iShouldCheckWhichPackageManagers")}
               </TraceCollapsibleContent>
             </TraceCollapsible>
             <TraceCollapsible defaultOpen>
@@ -54,7 +53,7 @@ export function TraceTurn() {
                   <TraceIcon>
                     <TerminalIcon />
                   </TraceIcon>
-                  <TraceTitle>{t("examples.p95129882")}</TraceTitle>
+                  <TraceTitle>{t("examples.trace.ran2Commands1")}</TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent keepMounted>
@@ -71,13 +70,13 @@ export function TraceTurn() {
                         <TraceIcon>
                           <TerminalIcon />
                         </TraceIcon>
-                        <TraceTitle>{t("examples.pa7ab42c5")}</TraceTitle>
+                        <TraceTitle>{t("examples.trace.failedRunPnpmVersion")}</TraceTitle>
                       </TraceLine>
                     </TraceCollapsibleTrigger>
                     <TraceCollapsibleContent>
                       <CodeBlock size="sm" variant="destructive">
                         <CodeBlockContent wrap className="max-h-64">
-                          command not found: pnpm
+                          {t("visitor.commandNotFoundPnpm")}
                         </CodeBlockContent>
                       </CodeBlock>
                     </TraceCollapsibleContent>
@@ -86,14 +85,14 @@ export function TraceTurn() {
               </TraceCollapsibleContent>
             </TraceCollapsible>
           </Trace>
-          <p>{t("examples.p274ccd68")}</p>
+          <p>{t("examples.trace.nodeInstalledPnpmReading")}</p>
           <Trace>
             <a href="#turn">
               <TraceLine>
                 <TraceIcon>
                   <FileTextIcon />
                 </TraceIcon>
-                <TraceTitle>{t("examples.p3e6d7c76")}</TraceTitle>
+                <TraceTitle>{t("examples.trace.readAppsV4Lib")}</TraceTitle>
                 <TraceIcon>
                   <ChevronRightIcon />
                 </TraceIcon>

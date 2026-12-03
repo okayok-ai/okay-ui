@@ -64,14 +64,14 @@ export function QuestionnaireSkipExample() {
       <QuestionnaireProgress />
 
       <QuestionnaireItem name="task" required>
-        <QuestionnaireTitle>{t("examples.pf1482ecb")}</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.questionnaire.kindChange")}</QuestionnaireTitle>
         <QuestionnaireDescription>
-          Choose the category that best describes the work.
+          {t("visitor.chooseTheCategoryThatBestDescribes")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="feature">{t("examples.p003f23ad")}</QuestionnaireChoice>
-          <QuestionnaireChoice value="fix">{t("examples.p51096579")}</QuestionnaireChoice>
-          <QuestionnaireChoice value="refactor">{t("examples.pfa1e7a89")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="feature">{t("examples.questionnaire.newFeature")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="fix">{t("examples.questionnaire.bugFix")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="refactor">{t("examples.questionnaire.refactor")}</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
@@ -81,44 +81,44 @@ export function QuestionnaireSkipExample() {
         onStatusChange={setConstraintStatus}
       >
         <QuestionnaireTitle>
-          Are there any implementation constraints?
+          {t("visitor.areThereAnyImplementationConstraints")}
         </QuestionnaireTitle>
         <QuestionnaireDescription>
-          Answer if needed, or intentionally skip this question.
+          {t("visitor.answerIfNeededOrIntentionallySkip")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="no-dependencies">
-            Do not add dependencies
+            {t("visitor.doNotAddDependencies")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="no-migrations">
-            Do not change the database
+            {t("visitor.doNotChangeTheDatabase")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="preserve-api">
-            Preserve the public API
+            {t("visitor.preserveThePublicApi")}
           </QuestionnaireChoice>
           <QuestionnaireInput
-            aria-label={t("examples.pc2f86677")}
-            placeholder={t("examples.pbeb595f0")}
+            aria-label={t("examples.questionnaire.anotherImplementationConstraint")}
+            placeholder={t("examples.questionnaire.describeAnotherConstraint")}
           />
         </QuestionnaireChoices>
       </QuestionnaireItem>
 
       <QuestionnaireItem name="review" required>
         <QuestionnaireTitle>
-          How should the work be reviewed?
+          {t("visitor.howShouldTheWorkBeReviewed")}
         </QuestionnaireTitle>
         <QuestionnaireDescription>
-          Choose the checks the agent should complete before handoff.
+          {t("visitor.chooseTheChecksTheAgentShould2")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="tests">
-            Run the test suite
+            {t("visitor.runTheTestSuite")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="diff">
-            Review the final diff
+            {t("visitor.reviewTheFinalDiff")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="both">
-            Tests and diff review
+            {t("visitor.testsAndDiffReview")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
@@ -128,7 +128,7 @@ export function QuestionnaireSkipExample() {
         <QuestionnairePrevious />
         <QuestionnaireSkip />
         <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
-        <QuestionnaireSubmit>{t("examples.pa57e89e5")}</QuestionnaireSubmit>
+        <QuestionnaireSubmit>{t("examples.questionnaire.submitBrief")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

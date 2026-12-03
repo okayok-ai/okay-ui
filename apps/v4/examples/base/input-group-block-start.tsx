@@ -28,16 +28,16 @@ export function InputGroupBlockStart() {
         <InputGroup className="h-auto">
           <InputGroupInput
             id="block-start-input"
-            placeholder={t("examples.p54f2dd99")}
+            placeholder={t("examples.inputGroup.enterYourName")}
           />
           <InputGroupAddon align="block-start">
-            <InputGroupText>{t("examples.p64346b48")}</InputGroupText>
+            <InputGroupText>{t("examples.inputGroup.fullName")}</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
-        <FieldDescription>{t("examples.p6b14da25")}</FieldDescription>
+        <FieldDescription>{t("examples.inputGroup.headerPositionedAboveInput")}</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="block-start-textarea">{t("examples.p181339fc")}</FieldLabel>
+        <FieldLabel htmlFor="block-start-textarea">{t("examples.inputGroup.textarea")}</FieldLabel>
         <InputGroup>
           <InputGroupTextarea
             id="block-start-textarea"
@@ -49,12 +49,12 @@ export function InputGroupBlockStart() {
             <InputGroupText className="font-mono">script.js</InputGroupText>
             <InputGroupButton size="icon-xs" className="ml-auto">
               <CopyIcon />
-              <span className="sr-only">{t("examples.copy")}</span>
+              <span className="sr-only">{t("common.copy")}</span>
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
         <FieldDescription>
-          Header positioned above the textarea.
+          {t("visitor.headerPositionedAboveTheTextarea")}
         </FieldDescription>
       </Field>
     </FieldGroup>

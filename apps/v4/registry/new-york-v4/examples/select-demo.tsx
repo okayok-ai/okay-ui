@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 
 import {
@@ -11,6 +14,8 @@ import {
 } from "@/registry/new-york-v4/ui/select"
 
 export default function SelectDemo() {
+  const { t } = useTranslations()
+
   return (
     <Select>
       <SelectTrigger className="w-[180px]">
@@ -18,12 +23,12 @@ export default function SelectDemo() {
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>Fruits</SelectLabel>
-          <SelectItem value="apple">Apple</SelectItem>
-          <SelectItem value="banana">Banana</SelectItem>
-          <SelectItem value="blueberry">Blueberry</SelectItem>
-          <SelectItem value="grapes">Grapes</SelectItem>
-          <SelectItem value="pineapple">Pineapple</SelectItem>
+          <SelectLabel>{t("examples.select.fruits")}</SelectLabel>
+          <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+          <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+          <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
+          <SelectItem value="grapes">{t("examples.select.grapes")}</SelectItem>
+          <SelectItem value="pineapple">{t("examples.select.pineapple")}</SelectItem>
         </SelectGroup>
       </SelectContent>
     </Select>

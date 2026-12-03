@@ -2,6 +2,7 @@
 
 
 import { useCopy } from "@/lib/i18n/use-copy"
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
@@ -116,7 +117,7 @@ export const columns = columnHelper.columns([
           (table.getIsSomePageRowsSelected() && "indeterminate")
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label={t("examples.p913afff1")}
+        aria-label={t("examples.dataTable.selectAll")}
       />
       )
     },
@@ -127,7 +128,7 @@ export const columns = columnHelper.columns([
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label={t("examples.p80eff361")}
+        aria-label={t("examples.dataTable.selectRow")}
       />
       )
     },
@@ -195,12 +196,12 @@ export const columns = columnHelper.columns([
               <DropdownMenuItem
                 onClick={() => navigator.clipboard.writeText(payment.id)}
               >
-                Copy payment ID
+                {t("visitor.copyPaymentId")}
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuGroup>
-              <DropdownMenuItem>{t("examples.pf1e77a2e")}</DropdownMenuItem>
-              <DropdownMenuItem>{t("examples.p56d74d12")}</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.dataTable.viewCustomer")}</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.dataTable.viewPaymentDetails")}</DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -242,7 +243,7 @@ export function DataTableDemo() {
     <div className="w-full">
       <div className="flex items-center py-4">
         <Input
-          placeholder={t("examples.p4524ec27")}
+          placeholder={t("examples.dataTable.filterEmails")}
           value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
             table.getColumn("email")?.setFilterValue(event.target.value)
@@ -252,7 +253,7 @@ export function DataTableDemo() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" className="ml-auto">
-              Columns <ChevronDown />
+              {t("ui.dashboard.columns")} <ChevronDown />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -324,9 +325,10 @@ export function DataTableDemo() {
       </div>
       <div className="flex items-center justify-end space-x-2 py-4">
         <div className="flex-1 text-sm text-muted-foreground">
-          {copyText("{selected} of {total} row(s) selected.")
-            .replace("{selected}", String(table.getFilteredSelectedRowModel().rows.length))
-            .replace("{total}", String(table.getFilteredRowModel().rows.length))}
+          {fillMessage(copyText("{selected} of {total} row(s) selected."), {
+            selected: String(table.getFilteredSelectedRowModel().rows.length),
+            total: String(table.getFilteredRowModel().rows.length),
+          })}
         </div>
         <div className="space-x-2">
           <Button

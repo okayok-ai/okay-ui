@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Form, Field as FormischField, reset, useForm } from "@formisch/react"
 import type { SubmitHandler } from "@formisch/react"
@@ -54,6 +55,8 @@ const FormSchema = v.object({
 })
 
 export default function FormFormischSelect() {
+  const { t } = useTranslations()
+
   const form = useForm({
     schema: FormSchema,
     initialInput: {
@@ -81,9 +84,9 @@ export default function FormFormischSelect() {
   return (
     <Card className="w-full sm:max-w-lg">
       <CardHeader>
-        <CardTitle>Language Preferences</CardTitle>
+        <CardTitle>{t("visitor.languagePreferences")}</CardTitle>
         <CardDescription>
-          Select your preferred spoken language.
+          {t("visitor.selectYourPreferredSpokenLanguage")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -97,10 +100,10 @@ export default function FormFormischSelect() {
                 >
                   <FieldContent>
                     <FieldLabel htmlFor="form-formisch-select-language">
-                      Spoken Language
+                      {t("visitor.spokenLanguage")}
                     </FieldLabel>
                     <FieldDescription>
-                      For best results, select the language you speak.
+                      {t("visitor.forBestResultsSelectTheLanguage")}
                     </FieldDescription>
                     {field.errors && (
                       <FieldError
@@ -120,7 +123,7 @@ export default function FormFormischSelect() {
                       <SelectValue placeholder="Select" />
                     </SelectTrigger>
                     <SelectContent position="item-aligned">
-                      <SelectItem value="auto">Auto</SelectItem>
+                      <SelectItem value="auto">{t("visitor.auto")}</SelectItem>
                       <SelectSeparator />
                       {spokenLanguages.map((language) => (
                         <SelectItem key={language.value} value={language.value}>
@@ -138,10 +141,10 @@ export default function FormFormischSelect() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => reset(form)}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-formisch-select">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

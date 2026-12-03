@@ -21,7 +21,7 @@ export function DialogCloseButton() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">{t("examples.share")}</Button>
+        <Button variant="outline">{t("create.share")}</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>

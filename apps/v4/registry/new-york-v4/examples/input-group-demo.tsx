@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { IconCheck, IconInfoCircle, IconPlus } from "@tabler/icons-react"
 import { ArrowUpIcon, Search } from "lucide-react"
 
@@ -23,6 +26,8 @@ import {
 } from "@/registry/new-york-v4/ui/tooltip"
 
 export default function InputGroupDemo() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid w-full max-w-sm gap-6">
       <InputGroup>
@@ -30,7 +35,7 @@ export default function InputGroupDemo() {
         <InputGroupAddon>
           <Search />
         </InputGroupAddon>
-        <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
+        <InputGroupAddon align="inline-end">{t("visitor.label12Results")}</InputGroupAddon>
       </InputGroup>
       <InputGroup>
         <InputGroupInput placeholder="example.com" className="pl-1!" />
@@ -44,7 +49,7 @@ export default function InputGroupDemo() {
                 <IconInfoCircle />
               </InputGroupButton>
             </TooltipTrigger>
-            <TooltipContent>This is content in a tooltip.</TooltipContent>
+            <TooltipContent>{t("examples.inputGroup.contentTooltip")}</TooltipContent>
           </Tooltip>
         </InputGroupAddon>
       </InputGroup>
@@ -60,16 +65,16 @@ export default function InputGroupDemo() {
           </InputGroupButton>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <InputGroupButton variant="ghost">Auto</InputGroupButton>
+              <InputGroupButton variant="ghost">{t("visitor.auto")}</InputGroupButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent
               side="top"
               align="start"
               className="[--radius:0.95rem]"
             >
-              <DropdownMenuItem>Auto</DropdownMenuItem>
-              <DropdownMenuItem>Agent</DropdownMenuItem>
-              <DropdownMenuItem>Manual</DropdownMenuItem>
+              <DropdownMenuItem>{t("visitor.auto")}</DropdownMenuItem>
+              <DropdownMenuItem>{t("visitor.agent")}</DropdownMenuItem>
+              <DropdownMenuItem>{t("visitor.manual")}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
           <InputGroupText className="ml-auto">52% used</InputGroupText>
@@ -81,7 +86,7 @@ export default function InputGroupDemo() {
             disabled
           >
             <ArrowUpIcon />
-            <span className="sr-only">Send</span>
+            <span className="sr-only">{t("examples.send")}</span>
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>

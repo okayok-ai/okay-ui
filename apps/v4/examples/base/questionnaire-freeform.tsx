@@ -51,31 +51,31 @@ export function QuestionnaireFreeform() {
     >
       <QuestionnaireItem name="approach" required>
         <QuestionnaireTitle>
-          How should the agent approach this refactor?
+          {t("visitor.howShouldTheAgentApproachThis")}
         </QuestionnaireTitle>
         <QuestionnaireDescription>
-          Choose a strategy or write a more specific instruction.
+          {t("visitor.chooseAStrategyOrWriteA")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="incremental">
-            Make the smallest safe change
+            {t("visitor.makeTheSmallestSafeChange")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="module">
-            Refactor one module at a time
+            {t("visitor.refactorOneModuleAtATime")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="rewrite">
-            Replace the implementation completely
+            {t("visitor.replaceTheImplementationCompletely")}
           </QuestionnaireChoice>
           <QuestionnaireInput
-            aria-label={t("examples.pda1eb505")}
-            placeholder={t("examples.p6b0292d9")}
+            aria-label={t("examples.questionnaire.anotherRefactoringApproach")}
+            placeholder={t("examples.questionnaire.describeAnotherApproach")}
           />
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
 
       <QuestionnaireActions>
-        <QuestionnaireSubmit>{t("examples.pe5853541")}</QuestionnaireSubmit>
+        <QuestionnaireSubmit>{t("examples.questionnaire.useThisApproach")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

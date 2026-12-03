@@ -157,7 +157,7 @@ Notes:
     <Tabs defaultValue="docs" className="flex min-h-0 flex-1 flex-col gap-0">
       <div className="flex items-center justify-between gap-2 border-b px-4 py-3">
         <TabsList>
-          <TabsTrigger value="docs">{t("typeset.docs")}</TabsTrigger>
+          <TabsTrigger value="docs">{t("nav.docs")}</TabsTrigger>
           <TabsTrigger value="prompt">{t("typeset.prompt")}</TabsTrigger>
         </TabsList>
         <FrameworkPicker value={framework} onValueChange={setFramework} />

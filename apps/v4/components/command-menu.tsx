@@ -357,7 +357,7 @@ export function CommandMenu({
 
     return (
       <CommandGroup
-        heading={t("command.blocks")}
+        heading={t("nav.blocks")}
         className="p-0! **:[[cmdk-group-heading]]:p-3!"
       >
         {blocks.map((block) => (

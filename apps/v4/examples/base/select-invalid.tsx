@@ -22,7 +22,7 @@ export function SelectInvalid() {
   const { t } = useTranslations()
   return (
     <Field data-invalid className="w-full max-w-48">
-      <FieldLabel>{t("examples.p62ee7744")}</FieldLabel>
+      <FieldLabel>{t("examples.select.fruit")}</FieldLabel>
       <Select items={items}>
         <SelectTrigger aria-invalid>
           <SelectValue />
@@ -37,7 +37,7 @@ export function SelectInvalid() {
           </SelectGroup>
         </SelectContent>
       </Select>
-      <FieldError>{t("examples.p640ad85c")}</FieldError>
+      <FieldError>{t("examples.select.aFruit2")}</FieldError>
     </Field>
   )
 }

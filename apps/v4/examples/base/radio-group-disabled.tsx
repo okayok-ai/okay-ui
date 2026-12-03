@@ -17,13 +17,13 @@ export function RadioGroupDisabled() {
       <Field orientation="horizontal">
         <RadioGroupItem value="option2" id="disabled-2" />
         <FieldLabel htmlFor="disabled-2" className="font-normal">
-          Option 2
+          {t("visitor.option2")}
         </FieldLabel>
       </Field>
       <Field orientation="horizontal">
         <RadioGroupItem value="option3" id="disabled-3" />
         <FieldLabel htmlFor="disabled-3" className="font-normal">
-          Option 3
+          {t("visitor.option3")}
         </FieldLabel>
       </Field>
     </RadioGroup>

@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   AlertTriangleIcon,
   CheckIcon,
@@ -23,9 +24,11 @@ import {
 } from "@/registry/new-york-v4/ui/dropdown-menu"
 
 export default function ButtonGroupDropdown() {
+  const { t } = useTranslations()
+
   return (
     <ButtonGroup>
-      <Button variant="outline">Follow</Button>
+      <Button variant="outline">{t("examples.buttonGroup.follow")}</Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="pl-2!">
@@ -36,34 +39,34 @@ export default function ButtonGroupDropdown() {
           <DropdownMenuGroup>
             <DropdownMenuItem>
               <VolumeOffIcon />
-              Mute Conversation
+              {t("ui.uiElements.muteConversation")}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <CheckIcon />
-              Mark as Read
+              {t("homeCards.markAsRead")}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <AlertTriangleIcon />
-              Report Conversation
+              {t("ui.uiElements.reportConversation")}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <UserRoundXIcon />
-              Block User
+              {t("homeCards.blockUser")}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <ShareIcon />
-              Share Conversation
+              {t("ui.uiElements.shareConversation")}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <CopyIcon />
-              Copy Conversation
+              {t("ui.uiElements.copyConversation")}
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
             <DropdownMenuItem variant="destructive">
               <TrashIcon />
-              Delete Conversation
+              {t("ui.uiElements.deleteConversation")}
             </DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>

@@ -7,7 +7,7 @@ export function SliderDemo() {
   const { t } = useTranslations()
   return (
     <Slider
-      aria-label={t("examples.paa5db7d8")}
+      aria-label={t("examples.slider.slider")}
       defaultValue={[75]}
       maxValue={100}
       step={1}

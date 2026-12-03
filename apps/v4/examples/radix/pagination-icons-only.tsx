@@ -23,7 +23,7 @@ export function PaginationIconsOnly() {
   return (
     <div className="flex items-center justify-between gap-4">
       <Field orientation="horizontal" className="w-fit">
-        <FieldLabel htmlFor="select-rows-per-page">{t("examples.paf2f9c1b")}</FieldLabel>
+        <FieldLabel htmlFor="select-rows-per-page">{t("examples.pagination.rowsPerPage")}</FieldLabel>
         <Select defaultValue="25">
           <SelectTrigger className="w-20" id="select-rows-per-page">
             <SelectValue />

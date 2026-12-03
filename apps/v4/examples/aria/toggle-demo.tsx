@@ -8,9 +8,9 @@ import { Toggle } from "@/styles/aria-nova/ui/toggle"
 export function ToggleDemo() {
   const { t } = useTranslations()
   return (
-    <Toggle aria-label={t("examples.p0a57a196")} size="sm" variant="outline">
+    <Toggle aria-label={t("examples.toggle.bookmark")} size="sm" variant="outline">
       <BookmarkIcon className="group-aria-pressed/toggle:fill-foreground" />
-      Bookmark
+      {t("visitor.bookmark")}
     </Toggle>
   )
 }

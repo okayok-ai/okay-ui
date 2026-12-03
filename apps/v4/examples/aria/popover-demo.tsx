@@ -11,18 +11,18 @@ export default function PopoverDemo() {
 
   return (
     <PopoverTrigger>
-      <Button variant="outline">{t("examples.p7dda8d75")}</Button>
+      <Button variant="outline">{t("examples.popover.openPopover")}</Button>
       <Popover className="w-80">
         <div className="grid gap-4">
           <div className="space-y-2">
             <h4 className="leading-none font-medium">{t("examples.dimensions")}</h4>
             <p className="text-sm text-muted-foreground">
-              Set the dimensions for the layer.
+              {t("visitor.setTheDimensionsForTheLayer")}
             </p>
           </div>
           <div className="grid gap-2">
             <div className="grid grid-cols-3 items-center gap-4">
-              <Label htmlFor="width">{t("examples.pa58ddf50")}</Label>
+              <Label htmlFor="width">{t("examples.popover.width")}</Label>
               <Input
                 id="width"
                 defaultValue="100%"
@@ -30,7 +30,7 @@ export default function PopoverDemo() {
               />
             </div>
             <div className="grid grid-cols-3 items-center gap-4">
-              <Label htmlFor="maxWidth">{t("examples.p2460aece")}</Label>
+              <Label htmlFor="maxWidth">{t("examples.popover.maxWidth")}</Label>
               <Input
                 id="maxWidth"
                 defaultValue="300px"
@@ -38,7 +38,7 @@ export default function PopoverDemo() {
               />
             </div>
             <div className="grid grid-cols-3 items-center gap-4">
-              <Label htmlFor="height">{t("examples.p3f608b49")}</Label>
+              <Label htmlFor="height">{t("examples.popover.height")}</Label>
               <Input
                 id="height"
                 defaultValue="25px"
@@ -46,7 +46,7 @@ export default function PopoverDemo() {
               />
             </div>
             <div className="grid grid-cols-3 items-center gap-4">
-              <Label htmlFor="maxHeight">{t("examples.p89482184")}</Label>
+              <Label htmlFor="maxHeight">{t("examples.popover.maxHeight")}</Label>
               <Input
                 id="maxHeight"
                 defaultValue="none"

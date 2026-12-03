@@ -22,15 +22,14 @@ export default function EmptyInputGroup() {
   return (
     <Empty>
       <EmptyHeader>
-        <EmptyTitle>404 - Not Found</EmptyTitle>
+        <EmptyTitle>{t("ui.notFound.notFound404")}</EmptyTitle>
         <EmptyDescription>
-          The page you&apos;re looking for doesn&apos;t exist. Try searching for
-          what you need below.
+          {t("ui.notFound.pageYoureLookingDoesnt")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <InputGroup className="sm:w-3/4">
-          <InputGroupInput placeholder={t("examples.p4b5c8897")} />
+          <InputGroupInput placeholder={t("examples.empty.trySearchingForPages")} />
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
@@ -39,7 +38,7 @@ export default function EmptyInputGroup() {
           </InputGroupAddon>
         </InputGroup>
         <EmptyDescription>
-          Need help? <a href="#">{t("examples.p2b658ffd")}</a>
+          {t("visitor.needHelp")} <a href="#">{t("examples.empty.contactSupport")}</a>
         </EmptyDescription>
       </EmptyContent>
     </Empty>

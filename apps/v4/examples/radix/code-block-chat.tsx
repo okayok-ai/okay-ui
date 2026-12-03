@@ -37,13 +37,13 @@ export function CodeBlockChat() {
       <Message align="end">
         <MessageContent>
           <Bubble variant="muted">
-            <BubbleContent>{t("examples.pb2d44bd6")}</BubbleContent>
+            <BubbleContent>{t("examples.codeBlock.streamAResponse")}</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
       <Message>
         <MessageContent className="gap-3">
-          <p>{t("examples.p0196c2d1")}</p>
+          <p>{t("examples.codeBlock.createRouteHandlerReturns")}</p>
           <CodeBlock>
             <CodeBlockHeader>
               <CodeBlockTitle>app/api/chat/route.ts</CodeBlockTitle>
@@ -57,7 +57,7 @@ export function CodeBlockChat() {
               ))}
             </CodeBlockContent>
           </CodeBlock>
-          <p>{t("examples.p9346f94a")}</p>
+          <p>{t("examples.codeBlock.clientReadsUseChat")}</p>
         </MessageContent>
       </Message>
     </div>

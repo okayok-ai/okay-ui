@@ -24,16 +24,15 @@ export function CardImage() {
       />
       <CardHeader>
         <CardAction>
-          <Badge variant="secondary">{t("examples.pae31ad5d")}</Badge>
+          <Badge variant="secondary">{t("blocks.featured")}</Badge>
         </CardAction>
-        <CardTitle>{t("examples.p97867bbf")}</CardTitle>
+        <CardTitle>{t("examples.card.designSystemsMeetup")}</CardTitle>
         <CardDescription>
-          A practical talk on component APIs, accessibility, and shipping
-          faster.
+          {t("visitor.aPracticalTalkOnComponentApis")}
         </CardDescription>
       </CardHeader>
       <CardFooter>
-        <Button className="w-full">{t("examples.p9ea3a72c")}</Button>
+        <Button className="w-full">{t("examples.card.viewEvent")}</Button>
       </CardFooter>
     </Card>
   )

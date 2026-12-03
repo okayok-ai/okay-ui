@@ -13,33 +13,31 @@ export function BubbleDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-8 py-12">
       <Bubble align="end">
-        <BubbleContent>{t("examples.p0b424b34")}</BubbleContent>
+        <BubbleContent>{t("examples.bubble.heyThereWhatsUp")}</BubbleContent>
       </Bubble>
       <BubbleGroup>
         <Bubble variant="muted">
-          <BubbleContent>{t("examples.p87af4791")}</BubbleContent>
+          <BubbleContent>{t("examples.bubble.heyWantSeeChat")}</BubbleContent>
         </Bubble>
         <Bubble variant="muted">
           <BubbleContent>
-            I can group messages, switch sides, and keep the whole thread easy
-            to scan.
+            {t("visitor.iCanGroupMessagesSwitchSides")}
           </BubbleContent>
-          <BubbleReactions role="img" aria-label={t("examples.pe18abc8a")}>
+          <BubbleReactions role="img" aria-label={t("examples.bubble.reactionThumbsUp")}>
             <span>👍</span>
           </BubbleReactions>
         </Bubble>
       </BubbleGroup>
       <Bubble align="end">
-        <BubbleContent>{t("examples.pd5504b2f")}</BubbleContent>
+        <BubbleContent>{t("examples.bubble.sureHitMeBest")}</BubbleContent>
       </Bubble>
       <Bubble variant="muted">
         <BubbleContent>
-          Yes. You are reading a demo that is demoing itself. Very meta. Very
-          on-brand.
+          {t("visitor.yesYouAreReadingADemo")}
         </BubbleContent>
         <BubbleReactions
           role="img"
-          aria-label={t("examples.p31a63f8d")}
+          aria-label={t("examples.bubble.reactionsThumbsUpFire")}
         >
           <span>👍</span>
           <span>🔥</span>

@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Form, Field as FormischField, reset, useForm } from "@formisch/react"
 import type { SubmitHandler } from "@formisch/react"
@@ -36,6 +37,8 @@ const FormSchema = v.object({
 })
 
 export default function FormFormischSwitch() {
+  const { t } = useTranslations()
+
   const form = useForm({
     schema: FormSchema,
     initialInput: {
@@ -63,9 +66,9 @@ export default function FormFormischSwitch() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Security Settings</CardTitle>
+        <CardTitle>{t("visitor.securitySettings")}</CardTitle>
         <CardDescription>
-          Manage your account security preferences.
+          {t("visitor.manageYourAccountSecurityPreferences")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -79,10 +82,10 @@ export default function FormFormischSwitch() {
                 >
                   <FieldContent>
                     <FieldLabel htmlFor="form-formisch-switch-twoFactor">
-                      Multi-factor authentication
+                      {t("examples.field.multiFactorAuthentication")}
                     </FieldLabel>
                     <FieldDescription>
-                      Enable multi-factor authentication to secure your account.
+                      {t("visitor.enableMultiFactorAuthenticationToSecure")}
                     </FieldDescription>
                     {field.errors && (
                       <FieldError
@@ -105,10 +108,10 @@ export default function FormFormischSwitch() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => reset(form)}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-formisch-switch">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

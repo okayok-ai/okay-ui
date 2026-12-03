@@ -22,26 +22,26 @@ export default function InputGroupSpinner() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder={t("examples.p272bc02e")} />
+        <InputGroupInput placeholder={t("examples.inputGroup.processing")} />
         <InputGroupAddon>
           <Spinner />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder={t("examples.pdf1c2921")} />
+        <InputGroupInput placeholder={t("examples.inputGroup.savingChanges")} />
         <InputGroupAddon align="inline-end">
-          <InputGroupText>{t("examples.pae7e8875")}</InputGroupText>
+          <InputGroupText>{t("examples.inputGroup.saving")}</InputGroupText>
           <Spinner />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder={t("examples.paf5079dc")} />
+        <InputGroupInput placeholder={t("examples.inputGroup.refreshingData")} />
         <InputGroupAddon>
           <LoaderIcon className="animate-spin" />
         </InputGroupAddon>
         <InputGroupAddon align="inline-end">
           <InputGroupText className="text-muted-foreground">
-            Please wait...
+            {t("visitor.pleaseWait")}
           </InputGroupText>
         </InputGroupAddon>
       </InputGroup>

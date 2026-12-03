@@ -44,7 +44,7 @@ export function ChartLineDefault() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{t("charts.card.lineChart")}</CardTitle>
+        <CardTitle>{t("charts.kind.line")}</CardTitle>
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>

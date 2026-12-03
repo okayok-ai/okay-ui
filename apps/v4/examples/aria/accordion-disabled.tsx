@@ -17,17 +17,17 @@ export default function AccordionDisabled() {
   return (
     <Accordion className="w-full">
       <AccordionItem id="item-1">
-        <AccordionTrigger>{t("examples.pf82b81c6")}</AccordionTrigger>
+        <AccordionTrigger>{t("examples.accordion.accessMyAccountHistory")}</AccordionTrigger>
         <AccordionContent>
           {copyText("Yes, you can view your complete account history including all transactions, plan changes, and support tickets in the Account History section of your dashboard.")}</AccordionContent>
       </AccordionItem>
       <AccordionItem id="item-2" isDisabled>
-        <AccordionTrigger>{t("examples.p366b852f")}</AccordionTrigger>
+        <AccordionTrigger>{t("examples.accordion.premiumFeatureInformation")}</AccordionTrigger>
         <AccordionContent>
           {copyText("This section contains information about premium features. Upgrade your plan to access this content.")}</AccordionContent>
       </AccordionItem>
       <AccordionItem id="item-3">
-        <AccordionTrigger>{t("examples.p5387b38e")}</AccordionTrigger>
+        <AccordionTrigger>{t("examples.accordion.updateMyEmailAddress")}</AccordionTrigger>
         <AccordionContent>
           {copyText("You can update your email address in your account settings. You'll receive a verification email at your new address to confirm the change.")}</AccordionContent>
       </AccordionItem>

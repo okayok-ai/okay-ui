@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   IconBookmark,
   IconHeart,
@@ -14,6 +17,8 @@ import {
 } from "@/registry/new-york-v4/ui/empty"
 
 export default function EmptyIcon() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid gap-8 md:grid-cols-2">
       <Empty>
@@ -21,9 +26,9 @@ export default function EmptyIcon() {
           <EmptyMedia variant="icon">
             <IconInbox />
           </EmptyMedia>
-          <EmptyTitle>No messages</EmptyTitle>
+          <EmptyTitle>{t("visitor.noMessages")}</EmptyTitle>
           <EmptyDescription>
-            Your inbox is empty. New messages will appear here.
+            {t("visitor.yourInboxIsEmptyNewMessages")}
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -33,9 +38,9 @@ export default function EmptyIcon() {
           <EmptyMedia variant="icon">
             <IconStar />
           </EmptyMedia>
-          <EmptyTitle>No favorites</EmptyTitle>
+          <EmptyTitle>{t("visitor.noFavorites")}</EmptyTitle>
           <EmptyDescription>
-            Items you mark as favorites will appear here.
+            {t("visitor.itemsYouMarkAsFavoritesWill")}
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -45,9 +50,9 @@ export default function EmptyIcon() {
           <EmptyMedia variant="icon">
             <IconHeart />
           </EmptyMedia>
-          <EmptyTitle>No likes yet</EmptyTitle>
+          <EmptyTitle>{t("visitor.noLikesYet")}</EmptyTitle>
           <EmptyDescription>
-            Content you like will be saved here for easy access.
+            {t("visitor.contentYouLikeWillBeSaved")}
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -57,9 +62,9 @@ export default function EmptyIcon() {
           <EmptyMedia variant="icon">
             <IconBookmark />
           </EmptyMedia>
-          <EmptyTitle>No bookmarks</EmptyTitle>
+          <EmptyTitle>{t("visitor.noBookmarks")}</EmptyTitle>
           <EmptyDescription>
-            Save interesting content by bookmarking it.
+            {t("visitor.saveInterestingContentByBookmarkingIt")}
           </EmptyDescription>
         </EmptyHeader>
       </Empty>

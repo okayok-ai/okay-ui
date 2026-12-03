@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { LoaderIcon } from "lucide-react"
 
 import {
@@ -9,6 +12,8 @@ import {
 import { Spinner } from "@/registry/new-york-v4/ui/spinner"
 
 export default function InputGroupSpinner() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid w-full max-w-sm gap-4">
       <InputGroup data-disabled>
@@ -26,7 +31,7 @@ export default function InputGroupSpinner() {
       <InputGroup data-disabled>
         <InputGroupInput placeholder="Saving changes..." disabled />
         <InputGroupAddon align="inline-end">
-          <InputGroupText>Saving...</InputGroupText>
+          <InputGroupText>{t("examples.inputGroup.saving")}</InputGroupText>
           <Spinner />
         </InputGroupAddon>
       </InputGroup>
@@ -37,7 +42,7 @@ export default function InputGroupSpinner() {
         </InputGroupAddon>
         <InputGroupAddon align="inline-end">
           <InputGroupText className="text-muted-foreground">
-            Please wait...
+            {t("visitor.pleaseWait")}
           </InputGroupText>
         </InputGroupAddon>
       </InputGroup>

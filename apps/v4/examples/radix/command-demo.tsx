@@ -26,9 +26,9 @@ export function CommandDemo() {
 
   return (
     <Command className="max-w-sm rounded-lg border">
-      <CommandInput placeholder={t("examples.paf381432")} />
+      <CommandInput placeholder={t("examples.command.typeCommandSearch")} />
       <CommandList>
-        <CommandEmpty>{t("examples.noResults")}</CommandEmpty>
+        <CommandEmpty>{t("command.noResults")}</CommandEmpty>
         <CommandGroup heading="Suggestions">
           <CommandItem>
             <Calendar />

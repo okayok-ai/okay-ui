@@ -50,7 +50,7 @@ export function MainMenu({ className }: React.ComponentProps<typeof Button>) {
             className
           )}
         >
-          <span className="font-medium">{t("create.menu")}</span>
+          <span className="font-medium">{t("nav.menu")}</span>
           <HugeiconsIcon icon={Menu09Icon} strokeWidth={2} className="size-5" />
         </PickerTrigger>
         <PickerContent side="right" align="start" alignOffset={-8}>

@@ -69,9 +69,9 @@ export function MessageScrollerCommands() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>{t("examples.p45e5f3f7")}</CardTitle>
+            <CardTitle>{t("examples.messageScroller.commands")}</CardTitle>
             <CardDescription>
-              Drive the transcript from outside.
+              {t("visitor.driveTheTranscriptFromOutside")}
             </CardDescription>
             <CardAction>
               <CommandMenu />
@@ -121,7 +121,7 @@ export function MessageScrollerCommands() {
           </CardContent>
         </Card>
         <div className="mx-auto max-w-sm px-0.5 text-center text-xs text-balance text-muted-foreground">
-          Use the controls to jump to any message in the conversation.
+          {t("visitor.useTheControlsToJumpTo")}
         </div>
       </div>
     </MessageScrollerProvider>
@@ -135,10 +135,10 @@ function CommandMenu() {
   return (
     <DropdownMenuTrigger>
       <Button type="button" variant="secondary">
-        Jump to...
+        {t("visitor.jumpTo")}
       </Button>
       <DropdownMenu placement="bottom end" className="w-64">
-        <DropdownMenuLabel>{t("examples.p07c59b44")}</DropdownMenuLabel>
+        <DropdownMenuLabel>{t("examples.messageScroller.conversations")}</DropdownMenuLabel>
         {userMessages.map((message) => (
           <DropdownMenuItem
             key={message.id}

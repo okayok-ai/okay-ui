@@ -29,9 +29,9 @@ export function SelectAlignItem() {
     <FieldGroup className="w-full max-w-xs">
       <Field orientation="horizontal">
         <FieldContent>
-          <FieldLabel htmlFor="align-item">{t("examples.p510bd426")}</FieldLabel>
+          <FieldLabel htmlFor="align-item">{t("examples.select.alignItem")}</FieldLabel>
           <FieldDescription>
-            Toggle to align the item with the trigger.
+            {t("visitor.toggleToAlignTheItemWith")}
           </FieldDescription>
         </FieldContent>
         <Switch
@@ -49,11 +49,11 @@ export function SelectAlignItem() {
             position={alignItemWithTrigger ? "item-aligned" : "popper"}
           >
             <SelectGroup>
-              <SelectItem value="apple">{t("examples.p476432a3")}</SelectItem>
-              <SelectItem value="banana">{t("examples.pfc6fae10")}</SelectItem>
-              <SelectItem value="blueberry">{t("examples.pcf4c8275")}</SelectItem>
-              <SelectItem value="grapes">{t("examples.p0de47448")}</SelectItem>
-              <SelectItem value="pineapple">{t("examples.p347aecd5")}</SelectItem>
+              <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+              <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+              <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
+              <SelectItem value="grapes">{t("examples.select.grapes")}</SelectItem>
+              <SelectItem value="pineapple">{t("examples.select.pineapple")}</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>

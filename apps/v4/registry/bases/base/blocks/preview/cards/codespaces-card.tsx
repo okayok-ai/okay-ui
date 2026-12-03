@@ -1,6 +1,7 @@
 "use client"
 
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
@@ -56,6 +57,8 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function CodespacesCard() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [isCreatingCodespace, setIsCreatingCodespace] = React.useState(false)
@@ -208,7 +211,7 @@ export function CodespacesCard() {
             <Separator className="-mx-2 my-2 w-auto!" />
             <div className="p-1.5 text-xs text-muted-foreground">
               {copyText("Codespace usage for this repository is paid for by")}{" "}
-              <span className="font-medium">shadcn</span>.
+              <span className="font-medium">{t("footer.shadcn")}</span>.
             </div>
           </TabsContent>
           <TabsContent value="local">

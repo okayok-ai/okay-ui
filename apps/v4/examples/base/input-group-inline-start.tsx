@@ -26,7 +26,7 @@ export function InputGroupInlineStart() {
           <SearchIcon className="text-muted-foreground" />
         </InputGroupAddon>
       </InputGroup>
-      <FieldDescription>{t("examples.p2509ca49")}</FieldDescription>
+      <FieldDescription>{t("examples.inputGroup.iconPositionedStart")}</FieldDescription>
     </Field>
   )
 }

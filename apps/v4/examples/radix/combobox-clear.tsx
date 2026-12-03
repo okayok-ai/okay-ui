@@ -23,9 +23,9 @@ export function ComboboxWithClear() {
 
   return (
     <Combobox items={frameworks} defaultValue={frameworks[0]}>
-      <ComboboxInput placeholder={t("examples.p65ffe534")} showClear />
+      <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} showClear />
       <ComboboxContent>
-        <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
+        <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
         <ComboboxList>
           {(item) => (
             <ComboboxItem key={item} value={item}>

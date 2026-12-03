@@ -44,7 +44,7 @@ export function CheckboxInTable() {
   const { t } = useTranslations()
 
   return (
-    <Table aria-label={t("examples.p57f2b181")} selectionMode="multiple">
+    <Table aria-label={t("examples.checkbox.users")} selectionMode="multiple">
       <TableHeader>
         <TableHead className="w-8">
           <Checkbox
@@ -55,7 +55,7 @@ export function CheckboxInTable() {
         </TableHead>
         <TableHead isRowHeader>{t("examples.name")}</TableHead>
         <TableHead>{t("examples.email")}</TableHead>
-        <TableHead>{t("examples.pc3f104d1")}</TableHead>
+        <TableHead>{t("examples.checkbox.role")}</TableHead>
       </TableHeader>
       <TableBody>
         {tableData.map((row) => (

@@ -48,7 +48,7 @@ export function DropdownMenuAvatar() {
         <DropdownMenuSeparator />
         <DropdownMenuItem>
           <LogOutIcon />
-          Sign Out
+          {t("visitor.signOut")}
         </DropdownMenuItem>
       </DropdownMenu>
     </DropdownMenuTrigger>

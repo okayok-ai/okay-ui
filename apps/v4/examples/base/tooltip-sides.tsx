@@ -20,7 +20,7 @@ export function TooltipSides() {
             {side}
           </TooltipTrigger>
           <TooltipContent side={side}>
-            <p>{t("examples.p5a2dd6eb")}</p>
+            <p>{t("examples.tooltip.addToLibrary")}</p>
           </TooltipContent>
         </Tooltip>
       ))}

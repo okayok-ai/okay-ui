@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ChevronDownIcon } from "lucide-react"
 
 import {
@@ -42,11 +43,13 @@ const people = [
 ]
 
 export function ItemDropdown() {
+  const { t } = useTranslations()
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline">
-          Select <ChevronDownIcon />
+          {t("ui.select")} <ChevronDownIcon />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-48" align="end">

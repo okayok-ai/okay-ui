@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Form, Field as FormischField, reset, useForm } from "@formisch/react"
 import type { SubmitHandler } from "@formisch/react"
@@ -37,6 +38,8 @@ const FormSchema = v.object({
 })
 
 export default function FormFormischInput() {
+  const { t } = useTranslations()
+
   const form = useForm({
     schema: FormSchema,
     initialInput: {
@@ -64,9 +67,9 @@ export default function FormFormischInput() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Profile Settings</CardTitle>
+        <CardTitle>{t("visitor.profileSettings")}</CardTitle>
         <CardDescription>
-          Update your profile information below.
+          {t("visitor.updateYourProfileInformationBelow")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -76,7 +79,7 @@ export default function FormFormischInput() {
               {(field) => (
                 <Field data-invalid={field.errors !== null}>
                   <FieldLabel htmlFor="form-formisch-input-username">
-                    Username
+                    {t("examples.username")}
                   </FieldLabel>
                   <Input
                     {...field.props}
@@ -87,9 +90,7 @@ export default function FormFormischInput() {
                     autoComplete="username"
                   />
                   <FieldDescription>
-                    This is your public display name. Must be between 3 and 10
-                    characters. Must only contain letters, numbers, and
-                    underscores.
+                    {t("visitor.thisIsYourPublicDisplayName")}
                   </FieldDescription>
                   {field.errors && (
                     <FieldError
@@ -105,10 +106,10 @@ export default function FormFormischInput() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => reset(form)}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-formisch-input">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

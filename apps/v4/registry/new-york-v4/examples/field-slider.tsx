@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+import { fillMessage } from "@/lib/i18n/messages"
 import { useState } from "react"
 
 import {
@@ -10,15 +12,15 @@ import {
 import { Slider } from "@/registry/new-york-v4/ui/slider"
 
 export default function FieldSlider() {
+  const { t } = useTranslations()
+
   const [value, setValue] = useState([200, 800])
   return (
     <div className="w-full max-w-md">
       <Field>
-        <FieldTitle>Price Range</FieldTitle>
+        <FieldTitle>{t("examples.field.priceRange")}</FieldTitle>
         <FieldDescription>
-          Set your budget range ($
-          <span className="font-medium tabular-nums">{value[0]}</span> -{" "}
-          <span className="font-medium tabular-nums">{value[1]}</span>).
+          {fillMessage(t("visitor.setYourBudgetRangeMinMax"), { min: value[0], max: value[1] })}
         </FieldDescription>
         <Slider
           value={value}

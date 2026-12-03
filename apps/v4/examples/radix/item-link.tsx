@@ -18,9 +18,9 @@ export function ItemLink() {
       <Item asChild>
         <a href="#">
           <ItemContent>
-            <ItemTitle>{t("examples.p51a26b48")}</ItemTitle>
+            <ItemTitle>{t("examples.item.visitOurDocumentation")}</ItemTitle>
             <ItemDescription>
-              Learn how to get started with our components.
+              {t("visitor.learnHowToGetStartedWith")}
             </ItemDescription>
           </ItemContent>
           <ItemActions>
@@ -31,9 +31,9 @@ export function ItemLink() {
       <Item variant="outline" asChild>
         <a href="#" target="_blank" rel="noopener noreferrer">
           <ItemContent>
-            <ItemTitle>{t("examples.pb0c1dad4")}</ItemTitle>
+            <ItemTitle>{t("examples.item.externalResource")}</ItemTitle>
             <ItemDescription>
-              Opens in a new tab with security attributes.
+              {t("visitor.opensInANewTabWith")}
             </ItemDescription>
           </ItemContent>
           <ItemActions>

@@ -8,7 +8,7 @@ export default function FieldSwitch() {
   const { t } = useTranslations()
   return (
     <Field orientation="horizontal" className="w-fit">
-      <FieldLabel htmlFor="2fa">{t("examples.p2ee1f6c6")}</FieldLabel>
+      <FieldLabel htmlFor="2fa">{t("examples.field.multiFactorAuthentication")}</FieldLabel>
       <Switch id="2fa" />
     </Field>
   )

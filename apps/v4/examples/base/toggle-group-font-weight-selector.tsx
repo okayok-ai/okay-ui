@@ -19,7 +19,7 @@ export function ToggleGroupFontWeightSelector() {
   const [fontWeight, setFontWeight] = React.useState("normal")
   return (
     <Field>
-      <FieldLabel>{t("examples.pcafd7569")}</FieldLabel>
+      <FieldLabel>{t("examples.toggleGroup.fontWeight")}</FieldLabel>
       <ToggleGroup
         value={[fontWeight]}
         onValueChange={(value) => setFontWeight(value[0])}
@@ -37,27 +37,27 @@ export function ToggleGroupFontWeightSelector() {
         </ToggleGroupItem>
         <ToggleGroupItem
           value="normal"
-          aria-label={t("examples.p45e118d0")}
+          aria-label={t("examples.toggleGroup.normal")}
           className="flex size-16 flex-col items-center justify-center rounded-xl"
         >
           <span className="text-2xl leading-none font-normal">Aa</span>
-          <span className="text-xs text-muted-foreground">{t("examples.p45e118d0")}</span>
+          <span className="text-xs text-muted-foreground">{t("examples.toggleGroup.normal")}</span>
         </ToggleGroupItem>
         <ToggleGroupItem
           value="medium"
-          aria-label={t("examples.pd404968e")}
+          aria-label={t("examples.shared.medium")}
           className="flex size-16 flex-col items-center justify-center rounded-xl"
         >
           <span className="text-2xl leading-none font-medium">Aa</span>
-          <span className="text-xs text-muted-foreground">{t("examples.pd404968e")}</span>
+          <span className="text-xs text-muted-foreground">{t("examples.shared.medium")}</span>
         </ToggleGroupItem>
         <ToggleGroupItem
           value="bold"
-          aria-label={t("examples.p19e07430")}
+          aria-label={t("examples.toggleGroup.bold")}
           className="flex size-16 flex-col items-center justify-center rounded-xl"
         >
           <span className="text-2xl leading-none font-bold">Aa</span>
-          <span className="text-xs text-muted-foreground">{t("examples.p19e07430")}</span>
+          <span className="text-xs text-muted-foreground">{t("examples.toggleGroup.bold")}</span>
         </ToggleGroupItem>
       </ToggleGroup>
       <FieldDescription>

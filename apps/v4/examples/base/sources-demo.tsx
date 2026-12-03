@@ -91,6 +91,8 @@ function Sources({ sources }: { sources: SourcePart[] }) {
 }
 
 export function SourcesDemo() {
+  const { t } = useTranslations()
+
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
     transport,
@@ -139,7 +141,7 @@ export function SourcesDemo() {
             sendMessage(question)
           }}
         >
-          Replay
+          {t("visitor.replay")}
         </Button>
       )}
     </div>

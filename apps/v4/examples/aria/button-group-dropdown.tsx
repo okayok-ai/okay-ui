@@ -27,7 +27,7 @@ export default function ButtonGroupDropdown() {
   const { t } = useTranslations()
   return (
     <ButtonGroup>
-      <Button variant="outline">{t("examples.p66587a7a")}</Button>
+      <Button variant="outline">{t("examples.buttonGroup.follow")}</Button>
       <DropdownMenuTrigger>
         <Button variant="outline" className="pl-2!">
           <ChevronDownIcon />
@@ -36,34 +36,34 @@ export default function ButtonGroupDropdown() {
           <DropdownMenuGroup>
             <DropdownMenuItem>
               <VolumeOffIcon />
-              Mute Conversation
+              {t("homeCards.muteConversation")}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <CheckIcon />
-              Mark as Read
+              {t("homeCards.markAsRead")}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <AlertTriangleIcon />
-              Report Conversation
+              {t("ui.uiElements.reportConversation")}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <UserRoundXIcon />
-              Block User
+              {t("homeCards.blockUser")}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <ShareIcon />
-              Share Conversation
+              {t("ui.uiElements.shareConversation")}
             </DropdownMenuItem>
             <DropdownMenuItem>
               <CopyIcon />
-              Copy Conversation
+              {t("ui.uiElements.copyConversation")}
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
             <DropdownMenuItem variant="destructive">
               <TrashIcon />
-              Delete Conversation
+              {t("homeCards.deleteConversation")}
             </DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenu>

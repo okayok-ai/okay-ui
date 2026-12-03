@@ -23,12 +23,11 @@ export function TabsDemo() {
           <div className="flex flex-col gap-1 px-4">
             <div className="text-base font-medium">{t("examples.overview")}</div>
             <div className="text-muted-foreground">
-              View your key metrics and recent project activity. Track progress
-              across all your active projects.
+              {t("visitor.viewYourKeyMetricsAndRecent")}
             </div>
           </div>
           <div className="px-4 text-muted-foreground">
-            You have 12 active projects and 3 pending tasks.
+            {t("visitor.youHave12ActiveProjectsAnd")}
           </div>
         </div>
       </TabsContent>
@@ -37,12 +36,11 @@ export function TabsDemo() {
           <div className="flex flex-col gap-1 px-4">
             <div className="text-base font-medium">{t("examples.analytics")}</div>
             <div className="text-muted-foreground">
-              Track performance and user engagement metrics. Monitor trends and
-              identify growth opportunities.
+              {t("visitor.trackPerformanceAndUserEngagementMetrics")}
             </div>
           </div>
           <div className="px-4 text-muted-foreground">
-            Page views are up 25% compared to last month.
+            {t("visitor.pageViewsAreUp25Compared")}
           </div>
         </div>
       </TabsContent>
@@ -51,12 +49,11 @@ export function TabsDemo() {
           <div className="flex flex-col gap-1 px-4">
             <div className="text-base font-medium">{t("examples.reports")}</div>
             <div className="text-muted-foreground">
-              Generate and download your detailed reports. Export data in
-              multiple formats for analysis.
+              {t("visitor.generateAndDownloadYourDetailedReports")}
             </div>
           </div>
           <div className="px-4 text-muted-foreground">
-            You have 5 reports ready and available to export.
+            {t("visitor.youHave5ReportsReadyAnd")}
           </div>
         </div>
       </TabsContent>
@@ -65,12 +62,11 @@ export function TabsDemo() {
           <div className="flex flex-col gap-1 px-4">
             <div className="text-base font-medium">{t("examples.settings")}</div>
             <div className="text-muted-foreground">
-              Manage your account preferences and options. Customize your
-              experience to fit your needs.
+              {t("visitor.manageYourAccountPreferencesAndOptions")}
             </div>
           </div>
           <div className="px-4 text-muted-foreground">
-            Configure notifications, security, and themes.
+            {t("visitor.configureNotificationsSecurityAndThemes")}
           </div>
         </div>
       </TabsContent>

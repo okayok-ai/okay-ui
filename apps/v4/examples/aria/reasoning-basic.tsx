@@ -23,12 +23,11 @@ export function ReasoningBasic() {
             <TraceIcon>
               <CircleCheckIcon />
             </TraceIcon>
-            <TraceTitle>{t("examples.pbfac9631")}</TraceTitle>
+            <TraceTitle>{t("examples.shared.thought")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent className="whitespace-pre-wrap">
-          The dev script runs next dev with no flags. Nothing in .env or
-          package.json sets PORT, so it falls back to 3000.
+          {t("visitor.theDevScriptRunsNextDev")}
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Trace>

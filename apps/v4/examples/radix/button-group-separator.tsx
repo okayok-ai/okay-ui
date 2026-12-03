@@ -13,10 +13,10 @@ export default function ButtonGroupSeparatorDemo() {
   return (
     <ButtonGroup>
       <Button variant="secondary" size="sm">
-        {t("examples.copy")}</Button>
+        {t("common.copy")}</Button>
       <ButtonGroupSeparator />
       <Button variant="secondary" size="sm">
-        Paste
+        {t("examples.shared.paste")}
       </Button>
     </ButtonGroup>
   )

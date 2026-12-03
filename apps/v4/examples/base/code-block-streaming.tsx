@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { RotateCcwIcon } from "lucide-react"
 
@@ -137,6 +138,8 @@ function StreamingBlock({
 }
 
 export function CodeBlockStreaming() {
+  const { t } = useTranslations()
+
   const [length, setLength] = React.useState(total)
 
   React.useEffect(() => {
@@ -168,7 +171,7 @@ export function CodeBlockStreaming() {
         onClick={() => setLength(0)}
       >
         <RotateCcwIcon />
-        Replay
+        {t("visitor.replay")}
       </Button>
     </div>
   )

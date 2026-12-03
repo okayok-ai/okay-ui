@@ -23,7 +23,7 @@ export function DropdownMenuIcons() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">{t("examples.open")}</Button>
+        <Button variant="outline">{t("create.open")}</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem>

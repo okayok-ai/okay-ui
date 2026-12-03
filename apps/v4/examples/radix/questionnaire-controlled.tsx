@@ -65,19 +65,19 @@ export function QuestionnaireControlled() {
         <QuestionnaireProgress />
 
         <QuestionnaireItem name="scope" required>
-          <QuestionnaireTitle>{t("examples.p38036213")}</QuestionnaireTitle>
+          <QuestionnaireTitle>{t("examples.questionnaire.mayTheAgentChange")}</QuestionnaireTitle>
           <QuestionnaireDescription>
-            The host stores the active checkpoint while Questionnaire navigates.
+            {t("visitor.theHostStoresTheActiveCheckpoint")}
           </QuestionnaireDescription>
           <QuestionnaireChoices>
             <QuestionnaireChoice value="component">
-              Only the target component
+              {t("visitor.onlyTheTargetComponent")}
             </QuestionnaireChoice>
             <QuestionnaireChoice value="tests">
-              Component and related tests
+              {t("visitor.componentAndRelatedTests")}
             </QuestionnaireChoice>
             <QuestionnaireChoice value="feature">
-              The complete feature area
+              {t("visitor.theCompleteFeatureArea")}
             </QuestionnaireChoice>
           </QuestionnaireChoices>
           <QuestionnaireError />
@@ -85,17 +85,17 @@ export function QuestionnaireControlled() {
 
         <QuestionnaireItem name="checks" required>
           <QuestionnaireTitle>
-            Which verification level should it use?
+            {t("visitor.whichVerificationLevelShouldItUse")}
           </QuestionnaireTitle>
           <QuestionnaireChoices>
             <QuestionnaireChoice value="targeted">
-              Targeted tests
+              {t("examples.questionnaire.targetedTests")}
             </QuestionnaireChoice>
             <QuestionnaireChoice value="package">
-              Package tests and typecheck
+              {t("visitor.packageTestsAndTypecheck")}
             </QuestionnaireChoice>
             <QuestionnaireChoice value="full">
-              Full workspace verification
+              {t("visitor.fullWorkspaceVerification")}
             </QuestionnaireChoice>
           </QuestionnaireChoices>
           <QuestionnaireError />
@@ -107,13 +107,13 @@ export function QuestionnaireControlled() {
           </QuestionnaireTitle>
           <QuestionnaireChoices>
             <QuestionnaireChoice value="summary">
-              Concise summary
+              {t("visitor.conciseSummary")}
             </QuestionnaireChoice>
             <QuestionnaireChoice value="diff">
-              Summary with changed files
+              {t("visitor.summaryWithChangedFiles")}
             </QuestionnaireChoice>
             <QuestionnaireChoice value="handoff">
-              Detailed implementation handoff
+              {t("visitor.detailedImplementationHandoff")}
             </QuestionnaireChoice>
           </QuestionnaireChoices>
           <QuestionnaireError />
@@ -122,7 +122,7 @@ export function QuestionnaireControlled() {
         <QuestionnaireActions>
           <QuestionnairePrevious />
           <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
-          <QuestionnaireSubmit>{t("examples.p3426751c")}</QuestionnaireSubmit>
+          <QuestionnaireSubmit>{t("examples.questionnaire.saveWorkflow")}</QuestionnaireSubmit>
         </QuestionnaireActions>
       </Questionnaire>
     </div>

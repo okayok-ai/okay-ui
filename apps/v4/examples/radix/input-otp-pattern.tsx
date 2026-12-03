@@ -15,7 +15,7 @@ export function InputOTPPattern() {
   const { t } = useTranslations()
   return (
     <Field className="w-fit">
-      <FieldLabel htmlFor="digits-only">{t("examples.p9328596b")}</FieldLabel>
+      <FieldLabel htmlFor="digits-only">{t("examples.inputOtp.digitsOnly")}</FieldLabel>
       <InputOTP id="digits-only" maxLength={6} pattern={REGEXP_ONLY_DIGITS}>
         <InputOTPGroup>
           <InputOTPSlot index={0} />

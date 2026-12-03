@@ -15,20 +15,20 @@ export function ContextMenuCheckboxes() {
     <ContextMenu>
       <ContextMenuTrigger className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm">
         <span className="hidden pointer-fine:inline-block">
-          Right click here
+          {t("visitor.rightClickHere")}
         </span>
         <span className="hidden pointer-coarse:inline-block">
-          Long press here
+          {t("visitor.longPressHere")}
         </span>
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuGroup>
           <ContextMenuCheckboxItem defaultChecked>
-            Show Bookmarks Bar
+            {t("visitor.showBookmarksBar")}
           </ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem>{t("examples.pd56b08b5")}</ContextMenuCheckboxItem>
+          <ContextMenuCheckboxItem>{t("examples.contextMenu.showFullUrLs")}</ContextMenuCheckboxItem>
           <ContextMenuCheckboxItem defaultChecked>
-            Show Developer Tools
+            {t("visitor.showDeveloperTools")}
           </ContextMenuCheckboxItem>
         </ContextMenuGroup>
       </ContextMenuContent>

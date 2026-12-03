@@ -71,9 +71,9 @@ export function MessageScrollerLoadHistory() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>{t("examples.p8bbdb831")}</CardTitle>
+            <CardTitle>{t("examples.messageScroller.loadHistory")}</CardTitle>
             <CardDescription>
-              Prepended messages keep your place.
+              {t("visitor.prependedMessagesKeepYourPlace")}
             </CardDescription>
             <CardAction>
               <Tooltip>
@@ -82,7 +82,7 @@ export function MessageScrollerLoadHistory() {
                     type="button"
                     variant="outline"
                     size="icon"
-                    aria-label={t("examples.p6d2f7ebd")}
+                    aria-label={t("examples.messageScroller.resetLoadedMessages")}
                     disabled={visibleCount === INITIAL_VISIBLE_COUNT}
                     onClick={() => {
                       setVisibleCount(INITIAL_VISIBLE_COUNT)
@@ -93,7 +93,7 @@ export function MessageScrollerLoadHistory() {
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>{t("examples.reset")}</p>
+                  <p>{t("create.reset")}</p>
                 </TooltipContent>
               </Tooltip>
             </CardAction>
@@ -135,7 +135,7 @@ export function MessageScrollerLoadHistory() {
                   })}
                   <MessageScrollerItem scrollAnchor={false}>
                     <Marker variant="separator">
-                      <MarkerContent>{t("examples.p62cfad77")}</MarkerContent>
+                      <MarkerContent>{t("examples.messageScroller.endOfConversation")}</MarkerContent>
                     </Marker>
                   </MessageScrollerItem>
                 </MessageScrollerContent>
@@ -159,12 +159,12 @@ export function MessageScrollerLoadHistory() {
               {canLoadHistory ? "Load History" : "History Loaded"}
             </Button>
             <p className="text-xs text-muted-foreground">
-              Restore earlier messages while keeping your place.
+              {t("visitor.restoreEarlierMessagesWhileKeepingYour")}
             </p>
           </CardFooter>
         </Card>
         <div className="mx-auto max-w-sm px-0.5 text-center text-xs text-balance text-muted-foreground">
-          Click Load History to load the entire conversation
+          {t("visitor.clickLoadHistoryToLoadThe")}
         </div>
       </div>
     </MessageScrollerProvider>

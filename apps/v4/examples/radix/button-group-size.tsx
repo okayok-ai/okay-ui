@@ -17,16 +17,16 @@ export default function ButtonGroupSize() {
         <Button variant="outline" size="sm">
           {t("examples.button")}</Button>
         <Button variant="outline" size="sm">
-          Group
+          {t("examples.shared.group")}
         </Button>
         <Button variant="outline" size="icon-sm">
           <PlusIcon />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">{t("examples.defaultLabel")}</Button>
+        <Button variant="outline">{t("create.default")}</Button>
         <Button variant="outline">{t("examples.button")}</Button>
-        <Button variant="outline">{t("examples.p171a0606")}</Button>
+        <Button variant="outline">{t("examples.shared.group")}</Button>
         <Button variant="outline" size="icon">
           <PlusIcon />
         </Button>
@@ -37,7 +37,7 @@ export default function ButtonGroupSize() {
         <Button variant="outline" size="lg">
           {t("examples.button")}</Button>
         <Button variant="outline" size="lg">
-          Group
+          {t("examples.shared.group")}
         </Button>
         <Button variant="outline" size="icon-lg">
           <PlusIcon />

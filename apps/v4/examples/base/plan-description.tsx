@@ -3,6 +3,7 @@
 import { CircleCheckIcon, CircleIcon, RouteIcon } from "lucide-react"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { fillMessage } from "@/lib/i18n/messages"
 import {
   Trace,
   TraceCollapsible,
@@ -31,18 +32,18 @@ export function PlanDescription() {
             <TraceIcon>
               <RouteIcon />
             </TraceIcon>
-            <TraceTitle>{t("examples.p63ec3ba7")}</TraceTitle>
+            <TraceTitle>{t("examples.plan.traceTitle")}</TraceTitle>
             <TraceDescription>
-              {t("examples.pe65ef281")
-                .replace("{done}", "1")
-                .replace("{total}", String(steps.length))}
+              {fillMessage(t("examples.plan.stepsProgress"), {
+                done: "1",
+                total: String(steps.length),
+              })}
             </TraceDescription>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent className="flex flex-col gap-3">
           <p>
-            Store the theme in a cookie so the server renders the right one and
-            the page does not flash on load.
+            {t("visitor.storeTheThemeInACookie")}
           </p>
           <Trace>
             {steps.map((step, index) => (

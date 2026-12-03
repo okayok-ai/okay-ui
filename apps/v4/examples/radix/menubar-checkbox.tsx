@@ -20,25 +20,25 @@ export function MenubarCheckbox() {
       <MenubarMenu>
         <MenubarTrigger>{t("examples.view")}</MenubarTrigger>
         <MenubarContent className="w-64">
-          <MenubarCheckboxItem>{t("examples.pc8186fca")}</MenubarCheckboxItem>
+          <MenubarCheckboxItem>{t("examples.menubar.alwaysShowBookmarksBar")}</MenubarCheckboxItem>
           <MenubarCheckboxItem checked>
-            Always Show Full URLs
+            {t("visitor.alwaysShowFullUrls")}
           </MenubarCheckboxItem>
           <MenubarSeparator />
           <MenubarItem inset>
             {t("examples.reload")}<MenubarShortcut>⌘R</MenubarShortcut>
           </MenubarItem>
           <MenubarItem disabled inset>
-            Force Reload <MenubarShortcut>⇧⌘R</MenubarShortcut>
+            {t("visitor.forceReload")} <MenubarShortcut>⇧⌘R</MenubarShortcut>
           </MenubarItem>
         </MenubarContent>
       </MenubarMenu>
       <MenubarMenu>
-        <MenubarTrigger>{t("examples.p041a5dec")}</MenubarTrigger>
+        <MenubarTrigger>{t("examples.menubar.format")}</MenubarTrigger>
         <MenubarContent>
-          <MenubarCheckboxItem checked>{t("examples.pa93b9a68")}</MenubarCheckboxItem>
-          <MenubarCheckboxItem>{t("examples.code")}</MenubarCheckboxItem>
-          <MenubarCheckboxItem>{t("examples.pcea3f59b")}</MenubarCheckboxItem>
+          <MenubarCheckboxItem checked>{t("examples.menubar.strikethrough")}</MenubarCheckboxItem>
+          <MenubarCheckboxItem>{t("common.code")}</MenubarCheckboxItem>
+          <MenubarCheckboxItem>{t("examples.menubar.superscript")}</MenubarCheckboxItem>
         </MenubarContent>
       </MenubarMenu>
     </Menubar>

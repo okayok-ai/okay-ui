@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useState } from "react"
 import { MoreHorizontalIcon } from "lucide-react"
 
@@ -27,6 +28,8 @@ import { Label } from "@/registry/new-york-v4/ui/label"
 import { Textarea } from "@/registry/new-york-v4/ui/textarea"
 
 export default function DropdownMenuDialog() {
+  const { t } = useTranslations()
+
   const [showNewDialog, setShowNewDialog] = useState(false)
   const [showShareDialog, setShowShareDialog] = useState(false)
 
@@ -39,52 +42,51 @@ export default function DropdownMenuDialog() {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-40" align="end">
-          <DropdownMenuLabel>File Actions</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("visitor.fileActions")}</DropdownMenuLabel>
           <DropdownMenuGroup>
             <DropdownMenuItem onSelect={() => setShowNewDialog(true)}>
-              New File...
+              {t("visitor.newFile")}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => setShowShareDialog(true)}>
-              Share...
+              {t("visitor.share")}
             </DropdownMenuItem>
-            <DropdownMenuItem disabled>Download</DropdownMenuItem>
+            <DropdownMenuItem disabled>{t("examples.download")}</DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
       <Dialog open={showNewDialog} onOpenChange={setShowNewDialog}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>Create New File</DialogTitle>
+            <DialogTitle>{t("visitor.createNewFile")}</DialogTitle>
             <DialogDescription>
-              Provide a name for your new file. Click create when you&apos;re
-              done.
+              {t("visitor.provideANameForYourNew")}
             </DialogDescription>
           </DialogHeader>
           <FieldGroup className="pb-3">
             <Field>
-              <FieldLabel htmlFor="filename">File Name</FieldLabel>
+              <FieldLabel htmlFor="filename">{t("visitor.fileName")}</FieldLabel>
               <Input id="filename" name="filename" placeholder="document.txt" />
             </Field>
           </FieldGroup>
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">{t("common.cancel")}</Button>
             </DialogClose>
-            <Button type="submit">Create</Button>
+            <Button type="submit">{t("nav.create")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
       <Dialog open={showShareDialog} onOpenChange={setShowShareDialog}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>Share File</DialogTitle>
+            <DialogTitle>{t("visitor.shareFile")}</DialogTitle>
             <DialogDescription>
-              Anyone with the link will be able to view this file.
+              {t("visitor.anyoneWithTheLinkWillBe2")}
             </DialogDescription>
           </DialogHeader>
           <FieldGroup className="py-3">
             <Field>
-              <Label htmlFor="email">Email Address</Label>
+              <Label htmlFor="email">{t("ui.accountAccess.emailAddress")}</Label>
               <Input
                 id="email"
                 name="email"
@@ -94,7 +96,7 @@ export default function DropdownMenuDialog() {
               />
             </Field>
             <Field>
-              <FieldLabel htmlFor="message">Message (Optional)</FieldLabel>
+              <FieldLabel htmlFor="message">{t("visitor.messageOptional")}</FieldLabel>
               <Textarea
                 id="message"
                 name="message"
@@ -104,9 +106,9 @@ export default function DropdownMenuDialog() {
           </FieldGroup>
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">{t("common.cancel")}</Button>
             </DialogClose>
-            <Button type="submit">Send Invite</Button>
+            <Button type="submit">{t("visitor.sendInvite")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

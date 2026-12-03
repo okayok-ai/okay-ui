@@ -52,28 +52,28 @@ export function CommandManyItems() {
         {t("examples.openMenuCapital")}</Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command>
-          <CommandInput placeholder={t("examples.paf381432")} />
+          <CommandInput placeholder={t("examples.command.typeCommandSearch")} />
           <CommandList>
-            <CommandEmpty>{t("examples.noResults")}</CommandEmpty>
+            <CommandEmpty>{t("command.noResults")}</CommandEmpty>
             <CommandGroup heading="Navigation">
               <CommandItem>
                 <HomeIcon />
-                <span>{t("examples.home")}</span>
+                <span>{t("nav.home")}</span>
                 <CommandShortcut>⌘H</CommandShortcut>
               </CommandItem>
               <CommandItem>
                 <InboxIcon />
-                <span>{t("examples.p44caf746")}</span>
+                <span>{t("examples.command.inbox")}</span>
                 <CommandShortcut>⌘I</CommandShortcut>
               </CommandItem>
               <CommandItem>
                 <FileTextIcon />
-                <span>{t("examples.p687c8286")}</span>
+                <span>{t("examples.shared.documents")}</span>
                 <CommandShortcut>⌘D</CommandShortcut>
               </CommandItem>
               <CommandItem>
                 <FolderIcon />
-                <span>{t("examples.p19adc47b")}</span>
+                <span>{t("examples.command.folders")}</span>
                 <CommandShortcut>⌘F</CommandShortcut>
               </CommandItem>
             </CommandGroup>
@@ -81,27 +81,27 @@ export function CommandManyItems() {
             <CommandGroup heading="Actions">
               <CommandItem>
                 <PlusIcon />
-                <span>{t("examples.pccaf85ee")}</span>
+                <span>{t("examples.command.newFile")}</span>
                 <CommandShortcut>⌘N</CommandShortcut>
               </CommandItem>
               <CommandItem>
                 <FolderPlusIcon />
-                <span>{t("examples.pd8eddd70")}</span>
+                <span>{t("examples.command.newFolder")}</span>
                 <CommandShortcut>⇧⌘N</CommandShortcut>
               </CommandItem>
               <CommandItem>
                 <CopyIcon />
-                <span>{t("examples.copy")}</span>
+                <span>{t("common.copy")}</span>
                 <CommandShortcut>⌘C</CommandShortcut>
               </CommandItem>
               <CommandItem>
                 <ScissorsIcon />
-                <span>{t("examples.p38d13bda")}</span>
+                <span>{t("examples.shared.cut")}</span>
                 <CommandShortcut>⌘X</CommandShortcut>
               </CommandItem>
               <CommandItem>
                 <ClipboardPasteIcon />
-                <span>{t("examples.pdb248300")}</span>
+                <span>{t("examples.shared.paste")}</span>
                 <CommandShortcut>⌘V</CommandShortcut>
               </CommandItem>
               <CommandItem>
@@ -114,20 +114,20 @@ export function CommandManyItems() {
             <CommandGroup heading="View">
               <CommandItem>
                 <LayoutGridIcon />
-                <span>{t("examples.p602bf129")}</span>
+                <span>{t("examples.command.gridView")}</span>
               </CommandItem>
               <CommandItem>
                 <ListIcon />
-                <span>{t("examples.pfb1bde1b")}</span>
+                <span>{t("examples.command.listView")}</span>
               </CommandItem>
               <CommandItem>
                 <ZoomInIcon />
-                <span>{t("examples.pe59ac86a")}</span>
+                <span>{t("examples.command.zoomIn")}</span>
                 <CommandShortcut>⌘+</CommandShortcut>
               </CommandItem>
               <CommandItem>
                 <ZoomOutIcon />
-                <span>{t("examples.p87af1da3")}</span>
+                <span>{t("examples.command.zoomOut")}</span>
                 <CommandShortcut>⌘-</CommandShortcut>
               </CommandItem>
             </CommandGroup>
@@ -154,7 +154,7 @@ export function CommandManyItems() {
               </CommandItem>
               <CommandItem>
                 <HelpCircleIcon />
-                <span>{t("examples.p2746ea55")}</span>
+                <span>{t("examples.command.helpAndSupport")}</span>
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
@@ -169,11 +169,11 @@ export function CommandManyItems() {
               </CommandItem>
               <CommandItem>
                 <ImageIcon />
-                <span>{t("examples.p3cd4999d")}</span>
+                <span>{t("examples.command.imageEditor")}</span>
               </CommandItem>
               <CommandItem>
                 <CodeIcon />
-                <span>{t("examples.p926f4277")}</span>
+                <span>{t("examples.shared.codeEditor")}</span>
               </CommandItem>
             </CommandGroup>
           </CommandList>

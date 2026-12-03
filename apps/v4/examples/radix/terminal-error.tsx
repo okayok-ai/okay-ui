@@ -44,7 +44,7 @@ export function TerminalError() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>pnpm lint exited with code 1</TraceTitle>
+            <TraceTitle>{t("visitor.pnpmLintExitedWithCode1")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>

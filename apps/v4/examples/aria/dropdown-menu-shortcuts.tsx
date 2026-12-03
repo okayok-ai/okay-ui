@@ -17,7 +17,7 @@ export function DropdownMenuShortcuts() {
 
   return (
     <DropdownMenuTrigger>
-      <Button variant="outline">{t("examples.open")}</Button>
+      <Button variant="outline">{t("create.open")}</Button>
       <DropdownMenu>
         <DropdownMenuGroup>
           <DropdownMenuLabel>{t("examples.myAccount")}</DropdownMenuLabel>

@@ -24,14 +24,14 @@ export function AlertDialogSmall() {
       />
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
-          <AlertDialogTitle>{t("examples.p19cc001a")}</AlertDialogTitle>
+          <AlertDialogTitle>{t("homeCards.allowAccessory")}</AlertDialogTitle>
           <AlertDialogDescription>
-            Do you want to allow the USB accessory to connect to this device?
+            {t("visitor.doYouWantToAllowThe")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>{t("examples.p63da9603")}</AlertDialogCancel>
-          <AlertDialogAction>{t("examples.p3ad0e369")}</AlertDialogAction>
+          <AlertDialogCancel>{t("homeCards.dontAllow")}</AlertDialogCancel>
+          <AlertDialogAction>{t("homeCards.allow")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

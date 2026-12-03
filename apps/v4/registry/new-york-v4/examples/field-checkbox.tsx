@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Checkbox } from "@/registry/new-york-v4/ui/checkbox"
 import {
   Field,
@@ -11,15 +14,17 @@ import {
 } from "@/registry/new-york-v4/ui/field"
 
 export default function FieldCheckbox() {
+  const { t } = useTranslations()
+
   return (
     <div className="w-full max-w-md">
       <FieldGroup>
         <FieldSet>
           <FieldLegend variant="label">
-            Show these items on the desktop
+            {t("visitor.showTheseItemsOnTheDesktop2")}
           </FieldLegend>
           <FieldDescription>
-            Select the items you want to show on the desktop.
+            {t("visitor.selectTheItemsYouWantTo")}
           </FieldDescription>
           <FieldGroup className="gap-3">
             <Field orientation="horizontal">
@@ -29,7 +34,7 @@ export default function FieldCheckbox() {
                 className="font-normal"
                 defaultChecked
               >
-                Hard disks
+                {t("visitor.hardDisks")}
               </FieldLabel>
             </Field>
             <Field orientation="horizontal">
@@ -38,7 +43,7 @@ export default function FieldCheckbox() {
                 htmlFor="finder-pref-9k2-external-disks-1yg"
                 className="font-normal"
               >
-                External disks
+                {t("visitor.externalDisks")}
               </FieldLabel>
             </Field>
             <Field orientation="horizontal">
@@ -47,7 +52,7 @@ export default function FieldCheckbox() {
                 htmlFor="finder-pref-9k2-cds-dvds-fzt"
                 className="font-normal"
               >
-                CDs, DVDs, and iPods
+                {t("visitor.cdsDvdsAndIpods")}
               </FieldLabel>
             </Field>
             <Field orientation="horizontal">
@@ -56,7 +61,7 @@ export default function FieldCheckbox() {
                 htmlFor="finder-pref-9k2-connected-servers-6l2"
                 className="font-normal"
               >
-                Connected servers
+                {t("visitor.connectedServers")}
               </FieldLabel>
             </Field>
           </FieldGroup>
@@ -66,11 +71,10 @@ export default function FieldCheckbox() {
           <Checkbox id="finder-pref-9k2-sync-folders-nep" defaultChecked />
           <FieldContent>
             <FieldLabel htmlFor="finder-pref-9k2-sync-folders-nep">
-              Sync Desktop & Documents folders
+              {t("visitor.syncDesktopDocumentsFolders")}
             </FieldLabel>
             <FieldDescription>
-              Your Desktop & Documents folders are being synced with iCloud
-              Drive. You can access them from other devices.
+              {t("visitor.yourDesktopDocumentsFoldersAreBeing")}
             </FieldDescription>
           </FieldContent>
         </Field>

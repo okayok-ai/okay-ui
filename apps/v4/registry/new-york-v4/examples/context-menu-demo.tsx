@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -15,44 +18,46 @@ import {
 } from "@/registry/new-york-v4/ui/context-menu"
 
 export default function ContextMenuDemo() {
+  const { t } = useTranslations()
+
   return (
     <ContextMenu>
       <ContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
-        Right click here
+        {t("visitor.rightClickHere")}
       </ContextMenuTrigger>
       <ContextMenuContent className="w-52">
         <ContextMenuItem inset>
-          Back
+          {t("examples.back")}
           <ContextMenuShortcut>⌘[</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem inset disabled>
-          Forward
+          {t("examples.forward")}
           <ContextMenuShortcut>⌘]</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem inset>
-          Reload
+          {t("examples.reload")}
           <ContextMenuShortcut>⌘R</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuSub>
-          <ContextMenuSubTrigger inset>More Tools</ContextMenuSubTrigger>
+          <ContextMenuSubTrigger inset>{t("examples.contextMenu.moreTools")}</ContextMenuSubTrigger>
           <ContextMenuSubContent className="w-44">
-            <ContextMenuItem>Save Page...</ContextMenuItem>
-            <ContextMenuItem>Create Shortcut...</ContextMenuItem>
-            <ContextMenuItem>Name Window...</ContextMenuItem>
+            <ContextMenuItem>{t("examples.contextMenu.savePage")}</ContextMenuItem>
+            <ContextMenuItem>{t("examples.contextMenu.createShortcut")}</ContextMenuItem>
+            <ContextMenuItem>{t("examples.contextMenu.nameWindow")}</ContextMenuItem>
             <ContextMenuSeparator />
-            <ContextMenuItem>Developer Tools</ContextMenuItem>
+            <ContextMenuItem>{t("examples.contextMenu.developerTools")}</ContextMenuItem>
             <ContextMenuSeparator />
-            <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
+            <ContextMenuItem variant="destructive">{t("examples.delete")}</ContextMenuItem>
           </ContextMenuSubContent>
         </ContextMenuSub>
         <ContextMenuSeparator />
         <ContextMenuCheckboxItem checked>
-          Show Bookmarks
+          {t("examples.contextMenu.showBookmarks")}
         </ContextMenuCheckboxItem>
-        <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
+        <ContextMenuCheckboxItem>{t("examples.contextMenu.showFullUrLs")}</ContextMenuCheckboxItem>
         <ContextMenuSeparator />
         <ContextMenuRadioGroup value="pedro">
-          <ContextMenuLabel inset>People</ContextMenuLabel>
+          <ContextMenuLabel inset>{t("examples.contextMenu.people")}</ContextMenuLabel>
           <ContextMenuRadioItem value="pedro">
             Pedro Duarte
           </ContextMenuRadioItem>

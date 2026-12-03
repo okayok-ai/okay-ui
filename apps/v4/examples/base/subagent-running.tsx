@@ -23,7 +23,7 @@ export function SubagentRunning() {
             <TraceIcon>
               <LoaderCircleIcon className="animate-spin" />
             </TraceIcon>
-            <TraceTitle>{t("examples.pa801dce0")}</TraceTitle>
+            <TraceTitle>{t("examples.subagent.runningTheResearchAgent")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent keepMounted>
@@ -32,7 +32,7 @@ export function SubagentRunning() {
               <TraceIcon>
                 <CircleCheckIcon />
               </TraceIcon>
-              <TraceTitle>{t("examples.pe2ef05d9")}</TraceTitle>
+              <TraceTitle>{t("examples.subagent.ranGrepRnCache")}</TraceTitle>
             </TraceLine>
             <TraceLine status="running">
               <TraceIcon>

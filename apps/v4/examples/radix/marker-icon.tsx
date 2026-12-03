@@ -18,7 +18,7 @@ export function MarkerIconDemo() {
         <MarkerIcon>
           <GitBranchIcon />
         </MarkerIcon>
-        <MarkerContent>{t("examples.p61b781a8")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.switchedNewBranch")}</MarkerContent>
       </Marker>
       <Marker variant="separator">
         <MarkerIcon>
@@ -30,7 +30,7 @@ export function MarkerIconDemo() {
         <MarkerIcon>
           <BookOpenCheck />
         </MarkerIcon>
-        <MarkerContent>{t("examples.p971a1c5d")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.syncingCompleted")}</MarkerContent>
       </Marker>
     </div>
   )

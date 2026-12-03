@@ -99,16 +99,16 @@ export function MessageScrollerPreviousContext() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>{t("examples.pb308bd43")}</CardTitle>
+            <CardTitle>{t("examples.messageScroller.keepingContextVisible")}</CardTitle>
             <CardDescription>
-              New turns keep part of the previous reply in view.
+              {t("visitor.newTurnsKeepPartOfThe")}
             </CardDescription>
             <CardAction>
               <TooltipTrigger>
                 <Button
                   variant="outline"
                   size="icon"
-                  aria-label={t("examples.p79e0d6be")}
+                  aria-label={t("examples.messageScroller.resetContextExample")}
                   isDisabled={isBusy}
                   onPress={() => {
                     setMessages(initialMessages)
@@ -119,7 +119,7 @@ export function MessageScrollerPreviousContext() {
                   <RotateCwIcon />
                 </Button>
                 <Tooltip>
-                  <p>{t("examples.reset")}</p>
+                  <p>{t("create.reset")}</p>
                 </Tooltip>
               </TooltipTrigger>
             </CardAction>
@@ -164,7 +164,7 @@ export function MessageScrollerPreviousContext() {
                       getMessageText(nextMessage)
                     ) : (
                       <span className="text-muted-foreground">
-                        No messages queued. Reset the context.
+                        {t("visitor.noMessagesQueuedResetTheContext")}
                       </span>
                     )}
                   </span>
@@ -172,7 +172,7 @@ export function MessageScrollerPreviousContext() {
                 <InputGroupAddon align="block-end" className="pt-1">
                   <DropdownMenuTrigger>
                     <InputGroupButton
-                      aria-label={t("examples.pc06342c8")}
+                      aria-label={t("examples.shared.addFiles")}
                       type="button"
                       size="icon-sm"
                       variant="outline"
@@ -182,20 +182,20 @@ export function MessageScrollerPreviousContext() {
                     <DropdownMenu placement="top start" className="w-44">
                       <DropdownMenuItem>
                         <PaperclipIcon />
-                        Add Photos & Files
+                        {t("homeCards.addPhotos")}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem>
                         <ImageIcon />
-                        Create Image
+                        {t("homeCards.createImage")}
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <TelescopeIcon />
-                        Deep Research
+                        {t("homeCards.deepResearch")}
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <GlobeIcon />
-                        Web Search
+                        {t("homeCards.webSearch")}
                       </DropdownMenuItem>
                     </DropdownMenu>
                   </DropdownMenuTrigger>
@@ -204,7 +204,7 @@ export function MessageScrollerPreviousContext() {
                       {peek}px
                     </span>
                     <Slider
-                      aria-label={t("examples.p44021322")}
+                      aria-label={t("examples.messageScroller.previousContextPeek")}
                       value={[peek]}
                       minValue={64}
                       maxValue={128}
@@ -235,7 +235,7 @@ export function MessageScrollerPreviousContext() {
           </CardFooter>
         </Card>
         <div className="px-0.5 text-center text-xs text-muted-foreground">
-          Adjust the slider and send. Observe the previous message peak
+          {t("visitor.adjustTheSliderAndSendObserve")}
         </div>
       </div>
     </MessageScrollerProvider>

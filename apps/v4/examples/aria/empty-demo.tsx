@@ -22,15 +22,14 @@ export default function EmptyDemo() {
         <EmptyMedia variant="icon">
           <IconFolderCode />
         </EmptyMedia>
-        <EmptyTitle>{t("examples.pe2186287")}</EmptyTitle>
+        <EmptyTitle>{t("examples.empty.noProjectsYet2")}</EmptyTitle>
         <EmptyDescription>
-          You haven&apos;t created any projects yet. Get started by creating
-          your first project.
+          {t("visitor.youHavenTCreatedAnyProjects")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent className="flex-row justify-center gap-2">
-        <Button>{t("examples.p1cab4431")}</Button>
-        <Button variant="outline">{t("examples.p62d55664")}</Button>
+        <Button>{t("examples.empty.createProject")}</Button>
+        <Button variant="outline">{t("examples.empty.importProject2")}</Button>
       </EmptyContent>
       <LinkButton
         href="#"
@@ -38,7 +37,7 @@ export default function EmptyDemo() {
         className="text-muted-foreground"
         size="sm"
       >
-        Learn More <ArrowUpRightIcon />
+        {t("examples.collapsible.learnMore")} <ArrowUpRightIcon />
       </LinkButton>
     </Empty>
   )

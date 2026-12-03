@@ -20,7 +20,7 @@ export function InputDisabled() {
         placeholder={t("examples.email")}
         disabled
       />
-      <FieldDescription>{t("examples.p5479cd48")}</FieldDescription>
+      <FieldDescription>{t("examples.input.fieldCurrentlyDisabled")}</FieldDescription>
     </Field>
   )
 }

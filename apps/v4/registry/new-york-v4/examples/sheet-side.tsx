@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import { Input } from "@/registry/new-york-v4/ui/input"
 import { Label } from "@/registry/new-york-v4/ui/label"
@@ -19,6 +20,8 @@ const SHEET_SIDES = ["top", "right", "bottom", "left"] as const
 type SheetSide = (typeof SHEET_SIDES)[number]
 
 export default function SheetSide() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid grid-cols-2 gap-2">
       {SHEET_SIDES.map((side) => (
@@ -28,29 +31,28 @@ export default function SheetSide() {
           </SheetTrigger>
           <SheetContent side={side}>
             <SheetHeader>
-              <SheetTitle>Edit profile</SheetTitle>
+              <SheetTitle>{t("examples.editProfile")}</SheetTitle>
               <SheetDescription>
-                Make changes to your profile here. Click save when you&apos;re
-                done.
+                {t("examples.profileDescription")}
               </SheetDescription>
             </SheetHeader>
             <div className="grid gap-4 py-4">
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="name" className="text-right">
-                  Name
+                  {t("examples.name")}
                 </Label>
                 <Input id="name" value="Pedro Duarte" className="col-span-3" />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="username" className="text-right">
-                  Username
+                  {t("examples.username")}
                 </Label>
                 <Input id="username" value="@peduarte" className="col-span-3" />
               </div>
             </div>
             <SheetFooter>
               <SheetClose asChild>
-                <Button type="submit">Save changes</Button>
+                <Button type="submit">{t("examples.saveChanges")}</Button>
               </SheetClose>
             </SheetFooter>
           </SheetContent>

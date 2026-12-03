@@ -44,7 +44,7 @@ export function ChartBarDefault() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{t("charts.card.barChart")}</CardTitle>
+        <CardTitle>{t("charts.kind.bar")}</CardTitle>
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>

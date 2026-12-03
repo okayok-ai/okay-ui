@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useMemo, useState } from "react"
 import {
   IconApps,
@@ -155,6 +156,8 @@ function MentionableIcon({
 }
 
 export function NotionPromptForm() {
+  const { t } = useTranslations()
+
   const context = useLanguageContext()
   const lang = context?.language === "he" ? "he" : "ar"
   const t = translations[lang]
@@ -438,7 +441,7 @@ export function NotionPromptForm() {
                           <AvatarImage src="https://github.com/shadcn.png" />
                           <AvatarFallback>CN</AvatarFallback>
                         </Avatar>
-                        shadcn
+                        {t("footer.shadcn")}
                       </DropdownMenuSubTrigger>
                       <DropdownMenuSubContent
                         className="w-72 rounded-lg p-0"

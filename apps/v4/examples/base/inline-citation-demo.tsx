@@ -78,11 +78,12 @@ function Citation({ source }: { source: Source }) {
 }
 
 export function InlineCitationDemo() {
+  const { t } = useTranslations()
+
   return (
     <div className="mx-auto flex max-w-sm flex-col gap-3 py-6 text-sm leading-relaxed">
       <p>
-        Next.js streams a route in chunks, so the page shows up before every
-        request finishes. <Citation source={sources.streaming} />
+        {t("visitor.nextJsStreamsARouteIn")} <Citation source={sources.streaming} />
       </p>
       <p>
         Wrap a slow part of the page in a Suspense boundary and React sends the

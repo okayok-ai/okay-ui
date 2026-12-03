@@ -16,14 +16,14 @@ export default function FieldTextarea() {
     <FieldSet className="w-full max-w-xs">
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="feedback">{t("examples.pc8d7677e")}</FieldLabel>
+          <FieldLabel htmlFor="feedback">{t("examples.field.feedback")}</FieldLabel>
           <Textarea
             id="feedback"
-            placeholder={t("examples.p9575106b")}
+            placeholder={t("examples.field.feedbackHelpsUsImprove")}
             rows={4}
           />
           <FieldDescription>
-            Share your thoughts about our service.
+            {t("visitor.shareYourThoughtsAboutOurService")}
           </FieldDescription>
         </Field>
       </FieldGroup>

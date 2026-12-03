@@ -22,24 +22,24 @@ export function BubbleLinkButtonDemo() {
           <BubbleContent
             render={(props) => (
               <button
-                onClick={() => toast("You clicked forgot password")}
+                onClick={() => toast(t("visitor.youClickedForgotPassword"))}
                 {...props}
               />
             )}
           >
-            I forgot my password
+            {t("visitor.iForgotMyPassword")}
           </BubbleContent>
         </Bubble>
         <Bubble variant="tinted" align="end">
           <BubbleContent
             render={(props) => (
               <button
-                onClick={() => toast("You clicked help with subscription")}
+                onClick={() => toast(t("visitor.youClickedHelpWithSubscription"))}
                 {...props}
               />
             )}
           >
-            I need help with my subscription
+            {t("visitor.iNeedHelpWithMySubscription")}
           </BubbleContent>
         </Bubble>
         <Bubble variant="tinted" align="end">
@@ -47,13 +47,13 @@ export function BubbleLinkButtonDemo() {
             render={(props) => (
               <button
                 onClick={() =>
-                  toast("You clicked something else. Talk to a human.")
+                  toast(t("visitor.youClickedSomethingElseTalkTo"))
                 }
                 {...props}
               />
             )}
           >
-            Something else. Talk to a human.
+            {t("visitor.somethingElseTalkToAHuman")}
           </BubbleContent>
         </Bubble>
       </BubbleGroup>

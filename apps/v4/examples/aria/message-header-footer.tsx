@@ -17,7 +17,7 @@ export function MessageHeaderFooterDemo() {
         <MessageContent>
           <MessageHeader>Olivia</MessageHeader>
           <Bubble variant="muted">
-            <BubbleContent>{t("examples.p2bc7f4b0")}</BubbleContent>
+            <BubbleContent>{t("examples.message.alreadyCheckedTheLogs")}</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -25,12 +25,12 @@ export function MessageHeaderFooterDemo() {
         <MessageContent>
           <Bubble>
             <BubbleContent>
-              Send the report to the team. Ping @shadcn if you need help.
+              {t("visitor.sendTheReportToTheTeam")}
             </BubbleContent>
           </Bubble>
           <MessageFooter>
             <div>
-              Read <span className="font-normal">{t("examples.pda24830f")}</span>
+              {t("visitor.read")} <span className="font-normal">{t("examples.message.yesterday")}</span>
             </div>
           </MessageFooter>
         </MessageContent>

@@ -24,7 +24,7 @@ export function BreadcrumbSeparatorDemo() {
               "href" in props ? <Link {...props} /> : <span {...props} />
             }
           >
-            {t("examples.home")}</BreadcrumbLink>
+            {t("nav.home")}</BreadcrumbLink>
         </BreadcrumbItem>
 
         <BreadcrumbItem>
@@ -34,7 +34,7 @@ export function BreadcrumbSeparatorDemo() {
               "href" in props ? <Link {...props} /> : <span {...props} />
             }
           >
-            {t("examples.components")}</BreadcrumbLink>
+            {t("nav.components")}</BreadcrumbLink>
         </BreadcrumbItem>
 
         <BreadcrumbItem>

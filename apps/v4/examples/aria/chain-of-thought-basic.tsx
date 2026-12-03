@@ -23,7 +23,7 @@ export function ChainOfThoughtBasic() {
             <TraceIcon>
               <CircleCheckIcon />
             </TraceIcon>
-            <TraceTitle>{t("examples.pc8b80656")}</TraceTitle>
+            <TraceTitle>{t("examples.chainOfThought.researchedIn3Steps")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -32,21 +32,21 @@ export function ChainOfThoughtBasic() {
               <TraceIcon>
                 <CircleCheckIcon />
               </TraceIcon>
-              <TraceTitle>{t("examples.pc2424428")}</TraceTitle>
+              <TraceTitle>{t("examples.chainOfThought.readBuildLogDpl")}</TraceTitle>
             </TraceLine>
             <TraceLine>
               <TraceIcon>
                 <CircleCheckIcon />
               </TraceIcon>
               <TraceTitle>
-                Searched the web for next.js image cache key
+                {t("visitor.searchedTheWebForNextJs")}
               </TraceTitle>
             </TraceLine>
             <TraceLine>
               <TraceIcon>
                 <CircleCheckIcon />
               </TraceIcon>
-              <TraceTitle>{t("examples.p9dfbbda3")}</TraceTitle>
+              <TraceTitle>{t("examples.chainOfThought.searchedCodeCacheKey")}</TraceTitle>
             </TraceLine>
           </Trace>
         </TraceCollapsibleContent>

@@ -42,16 +42,16 @@ export function InputForm() {
           <FieldLabel htmlFor="form-email">{t("examples.email")}</FieldLabel>
           <Input id="form-email" type="email" placeholder="john@example.com" />
           <FieldDescription>
-            We&apos;ll never share your email with anyone.
+            {t("visitor.weLlNeverShareYourEmail")}
           </FieldDescription>
         </Field>
         <div className="grid grid-cols-2 gap-4">
           <Field>
-            <FieldLabel htmlFor="form-phone">{t("examples.p77064d52")}</FieldLabel>
+            <FieldLabel htmlFor="form-phone">{t("examples.input.phone")}</FieldLabel>
             <Input id="form-phone" type="tel" placeholder="+1 (555) 123-4567" />
           </Field>
           <Field>
-            <FieldLabel htmlFor="form-country">{t("examples.pd523ebbd")}</FieldLabel>
+            <FieldLabel htmlFor="form-country">{t("examples.shared.country")}</FieldLabel>
             <Select defaultValue="us">
               <SelectTrigger id="form-country">
                 <SelectValue />
@@ -69,12 +69,12 @@ export function InputForm() {
           </Field>
         </div>
         <Field>
-          <FieldLabel htmlFor="form-address">{t("examples.pd70f93df")}</FieldLabel>
+          <FieldLabel htmlFor="form-address">{t("examples.input.address")}</FieldLabel>
           <Input id="form-address" type="text" placeholder="123 Main St" />
         </Field>
         <Field orientation="horizontal">
           <Button type="button" variant="outline">
-            {t("examples.cancel")}</Button>
+            {t("common.cancel")}</Button>
           <Button type="submit">{t("examples.submit")}</Button>
         </Field>
       </FieldGroup>

@@ -13,7 +13,7 @@ export function ToastTypes() {
         variant="outline"
         onClick={() => toast.add({ description: "Event has been created." })}
       >
-        {t("examples.defaultLabel")}</Button>
+        {t("create.default")}</Button>
       <Button
         variant="outline"
         onClick={() =>
@@ -23,7 +23,7 @@ export function ToastTypes() {
           })
         }
       >
-        Success
+        {t("visitor.success")}
       </Button>
       <Button
         variant="outline"
@@ -34,7 +34,7 @@ export function ToastTypes() {
           })
         }
       >
-        Info
+        {t("examples.inputGroup.info")}
       </Button>
       <Button
         variant="outline"
@@ -45,7 +45,7 @@ export function ToastTypes() {
           })
         }
       >
-        Warning
+        {t("ui.observabilityCard.warning")}
       </Button>
       <Button
         variant="outline"
@@ -57,7 +57,7 @@ export function ToastTypes() {
           })
         }
       >
-        Error
+        {t("examples.shared.error")}
       </Button>
     </div>
   )

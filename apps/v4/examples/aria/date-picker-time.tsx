@@ -20,7 +20,7 @@ export function DatePickerTime() {
   return (
     <FieldGroup className="mx-auto max-w-xs flex-row">
       <Field>
-        <FieldLabel htmlFor="date-picker-optional">{t("examples.peb9a4bc1")}</FieldLabel>
+        <FieldLabel htmlFor="date-picker-optional">{t("examples.shared.date")}</FieldLabel>
         <PopoverTrigger isOpen={open} onOpenChange={setOpen}>
           <Button
             variant="outline"
@@ -48,7 +48,7 @@ export function DatePickerTime() {
         </PopoverTrigger>
       </Field>
       <Field className="w-32">
-        <FieldLabel htmlFor="time-picker-optional">{t("examples.p6c82e6dd")}</FieldLabel>
+        <FieldLabel htmlFor="time-picker-optional">{t("examples.datePicker.time")}</FieldLabel>
         <Input
           type="time"
           id="time-picker-optional"

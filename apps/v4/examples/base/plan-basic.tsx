@@ -8,6 +8,7 @@ import {
 } from "lucide-react"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { fillMessage } from "@/lib/i18n/messages"
 import {
   Trace,
   TraceCollapsible,
@@ -39,11 +40,12 @@ export function PlanBasic() {
             <TraceIcon>
               <RouteIcon />
             </TraceIcon>
-            <TraceTitle>{t("examples.p9abcb46f")}</TraceTitle>
+            <TraceTitle>{t("examples.plan.migrateTitle")}</TraceTitle>
             <TraceDescription>
-              {t("examples.pe65ef281")
-                .replace("{done}", String(done))
-                .replace("{total}", String(steps.length))}
+              {fillMessage(t("examples.plan.stepsProgress"), {
+                done: String(done),
+                total: String(steps.length),
+              })}
             </TraceDescription>
           </TraceLine>
         </TraceCollapsibleTrigger>

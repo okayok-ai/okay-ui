@@ -81,7 +81,7 @@ export function CheckboxInTable() {
           </TableHead>
           <TableHead>{t("examples.name")}</TableHead>
           <TableHead>{t("examples.email")}</TableHead>
-          <TableHead>{t("examples.pc3f104d1")}</TableHead>
+          <TableHead>{t("examples.checkbox.role")}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

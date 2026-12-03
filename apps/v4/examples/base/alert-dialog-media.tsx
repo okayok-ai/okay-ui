@@ -23,21 +23,21 @@ export function AlertDialogWithMedia() {
   return (
     <AlertDialog>
       <AlertDialogTrigger
-        render={<Button variant="outline">{t("examples.pc0e759ee")}</Button>}
+        render={<Button variant="outline">{t("examples.shared.shareProject")}</Button>}
       />
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogMedia>
             <CircleFadingPlusIcon />
           </AlertDialogMedia>
-          <AlertDialogTitle>{t("examples.p59dc7554")}</AlertDialogTitle>
+          <AlertDialogTitle>{t("examples.alertDialog.shareThisProject")}</AlertDialogTitle>
           <AlertDialogDescription>
-            Anyone with the link will be able to view and edit this project.
+            {t("visitor.anyoneWithTheLinkWillBe")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>{t("examples.cancel")}</AlertDialogCancel>
-          <AlertDialogAction>{t("examples.share")}</AlertDialogAction>
+          <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+          <AlertDialogAction>{t("create.share")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

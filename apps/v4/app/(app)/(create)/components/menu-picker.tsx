@@ -151,7 +151,7 @@ export function MenuColorPicker({
       >
         <PickerTrigger>
           <div className="flex flex-col justify-start text-left">
-            <div className="text-xs text-muted-foreground">{t("create.menu")}</div>
+            <div className="text-xs text-muted-foreground">{t("nav.menu")}</div>
             <div className="line-clamp-1 max-w-[80%] truncate text-sm font-medium text-foreground">
               {currentMenu ? menuColorLabel(t, currentMenu.value) : null}
             </div>

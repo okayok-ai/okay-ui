@@ -31,11 +31,11 @@ export function MenubarIcons() {
         <MenubarContent>
           <MenubarItem>
             <FileIcon />
-            New File <MenubarShortcut>⌘N</MenubarShortcut>
+            {t("examples.command.newFile")} <MenubarShortcut>⌘N</MenubarShortcut>
           </MenubarItem>
           <MenubarItem>
             <FolderIcon />
-            Open Folder
+            {t("visitor.openFolder")}
           </MenubarItem>
           <MenubarSeparator />
           <MenubarItem>
@@ -53,7 +53,7 @@ export function MenubarIcons() {
               {t("examples.settings")}</MenubarItem>
             <MenubarItem>
               <HelpCircleIcon />
-              Help
+              {t("examples.shared.help")}
             </MenubarItem>
             <MenubarSeparator />
             <MenubarItem variant="destructive">

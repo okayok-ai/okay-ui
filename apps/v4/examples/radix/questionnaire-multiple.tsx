@@ -51,30 +51,30 @@ export function QuestionnaireMultiple() {
     >
       <QuestionnaireItem name="context" multiple required>
         <QuestionnaireTitle>
-          What context should the agent inspect?
+          {t("visitor.whatContextShouldTheAgentInspect")}
         </QuestionnaireTitle>
         <QuestionnaireDescription>
-          Select every source that may affect the implementation.
+          {t("visitor.selectEverySourceThatMayAffect")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="source">
-            Relevant source files
+            {t("visitor.relevantSourceFiles")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="tests">
-            Existing tests
+            {t("visitor.existingTests")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="docs">
-            Architecture documentation
+            {t("visitor.architectureDocumentation")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="history">
-            Recent commit history
+            {t("visitor.recentCommitHistory")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
 
       <QuestionnaireActions>
-        <QuestionnaireSubmit>{t("examples.pce3c870c")}</QuestionnaireSubmit>
+        <QuestionnaireSubmit>{t("examples.questionnaire.shareContext")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

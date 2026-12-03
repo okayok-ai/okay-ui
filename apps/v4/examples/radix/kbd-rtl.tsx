@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 
 import {
@@ -28,6 +29,8 @@ const translations: Translations = {
 }
 
 export function KbdRtl() {
+  const { t } = useTranslations()
+
   const { dir } = useTranslation(translations, "ar")
 
   return (
@@ -39,7 +42,7 @@ export function KbdRtl() {
         <Kbd>⌃</Kbd>
       </KbdGroup>
       <KbdGroup>
-        <Kbd>Ctrl</Kbd>
+        <Kbd>{t("examples.shared.ctrl")}</Kbd>
         <span>+</span>
         <Kbd>B</Kbd>
       </KbdGroup>

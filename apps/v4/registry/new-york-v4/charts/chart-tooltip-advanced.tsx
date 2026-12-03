@@ -103,7 +103,7 @@ export function ChartTooltipAdvanced() {
                       {/* Add this after the last item */}
                       {index === 1 && (
                         <div className="mt-1.5 flex basis-full items-center border-t pt-1.5 text-xs font-medium text-foreground">
-                          Total
+                          {t("examples.table.total")}
                           <div className="ml-auto flex items-baseline gap-0.5 font-mono font-medium text-foreground tabular-nums">
                             {item.payload.running + item.payload.swimming}
                             <span className="font-normal text-muted-foreground">

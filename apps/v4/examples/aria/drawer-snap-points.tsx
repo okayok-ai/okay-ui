@@ -21,14 +21,13 @@ export function DrawerSnapPoints() {
   return (
     <Drawer snapPoints={SNAP_POINTS} showSwipeHandle>
       <DrawerTrigger render={<Button variant="outline" />}>
-        Open Snap Drawer
+        {t("visitor.openSnapDrawer")}
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>{t("examples.p5a71ab3f")}</DrawerTitle>
+          <DrawerTitle>{t("examples.drawer.snapPoints")}</DrawerTitle>
           <DrawerDescription>
-            Drag the drawer to snap between a compact peek and a near
-            full-height view.
+            {t("visitor.dragTheDrawerToSnapBetween")}
           </DrawerDescription>
         </DrawerHeader>
         <div className="flex-1 p-4">

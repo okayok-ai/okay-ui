@@ -1,8 +1,11 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Checkbox } from "@/registry/new-york-v4/ui/checkbox"
 
 export default function CheckboxWithText() {
+  const { t } = useTranslations()
+
   return (
     <div className="items-top flex gap-2">
       <Checkbox id="terms1" />
@@ -11,10 +14,10 @@ export default function CheckboxWithText() {
           htmlFor="terms1"
           className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
         >
-          Accept terms and conditions
+          {t("examples.shared.acceptTermsAndConditions")}
         </label>
         <p className="text-sm text-muted-foreground">
-          You agree to our Terms of Service and Privacy Policy.
+          {t("visitor.youAgreeToOurTermsOf")}
         </p>
       </div>
     </div>

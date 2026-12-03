@@ -11,6 +11,7 @@ import {
 
 import { createChat, getMessageText } from "@/lib/ai"
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { fillMessage } from "@/lib/i18n/messages"
 import { Bubble, BubbleContent } from "@/styles/base-rhea/ui/bubble"
 import { Button } from "@/styles/base-rhea/ui/button"
 import { Message, MessageContent } from "@/styles/base-rhea/ui/message"
@@ -91,9 +92,10 @@ function PlanRow({
           </TraceIcon>
           <TraceTitle>{plan.title}</TraceTitle>
           <TraceDescription>
-            {t("examples.pe65ef281")
-              .replace("{done}", String(done))
-              .replace("{total}", String(plan.steps.length))}
+            {fillMessage(t("examples.plan.stepsProgress"), {
+              done: String(done),
+              total: String(plan.steps.length),
+            })}
           </TraceDescription>
         </TraceLine>
       </TraceCollapsibleTrigger>
@@ -129,6 +131,8 @@ function PlanRow({
 }
 
 export function PlanDemo() {
+  const { t } = useTranslations()
+
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
     transport,
@@ -177,7 +181,7 @@ export function PlanDemo() {
             sendMessage(question)
           }}
         >
-          Replay
+          {t("visitor.replay")}
         </Button>
       )}
     </div>

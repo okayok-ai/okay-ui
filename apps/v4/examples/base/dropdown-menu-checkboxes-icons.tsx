@@ -29,7 +29,7 @@ export function DropdownMenuCheckboxesIcons() {
         {t("examples.notifications")}</DropdownMenuTrigger>
       <DropdownMenuContent className="w-48">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>{t("examples.pa92e15bc")}</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("examples.shared.notificationPreferences")}</DropdownMenuLabel>
           <DropdownMenuCheckboxItem
             checked={notifications.email}
             onCheckedChange={(checked) =>
@@ -37,7 +37,7 @@ export function DropdownMenuCheckboxesIcons() {
             }
           >
             <MailIcon />
-            Email notifications
+            {t("visitor.emailNotifications")}
           </DropdownMenuCheckboxItem>
           <DropdownMenuCheckboxItem
             checked={notifications.sms}
@@ -46,7 +46,7 @@ export function DropdownMenuCheckboxesIcons() {
             }
           >
             <MessageSquareIcon />
-            SMS notifications
+            {t("visitor.smsNotifications")}
           </DropdownMenuCheckboxItem>
           <DropdownMenuCheckboxItem
             checked={notifications.push}
@@ -55,7 +55,7 @@ export function DropdownMenuCheckboxesIcons() {
             }
           >
             <BellIcon />
-            Push notifications
+            {t("visitor.pushNotifications")}
           </DropdownMenuCheckboxItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>

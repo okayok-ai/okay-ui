@@ -10,8 +10,8 @@ export default function KbdGroupExample() {
       <p className="text-sm text-muted-foreground">
         Use{" "}
         <KbdGroup>
-          <Kbd>{t("examples.p6a23e34f")}</Kbd>
-          <Kbd>{t("examples.pb3232479")}</Kbd>
+          <Kbd>{t("examples.kbd.ctrlB")}</Kbd>
+          <Kbd>{t("examples.kbd.ctrlK")}</Kbd>
         </KbdGroup>{" "}
         to open the command palette
       </p>

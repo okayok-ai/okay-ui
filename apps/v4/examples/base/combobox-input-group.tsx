@@ -57,13 +57,13 @@ export function ComboxboxInputGroup() {
   const { t } = useTranslations()
   return (
     <Combobox items={timezones}>
-      <ComboboxInput placeholder={t("examples.p74506255")}>
+      <ComboboxInput placeholder={t("examples.shared.selectATimezone")}>
         <InputGroupAddon>
           <GlobeIcon />
         </InputGroupAddon>
       </ComboboxInput>
       <ComboboxContent alignOffset={-28} className="w-60">
-        <ComboboxEmpty>{t("examples.pad997224")}</ComboboxEmpty>
+        <ComboboxEmpty>{t("examples.combobox.noTimezonesFound")}</ComboboxEmpty>
         <ComboboxList>
           {(group) => (
             <ComboboxGroup key={group.value} items={group.items}>

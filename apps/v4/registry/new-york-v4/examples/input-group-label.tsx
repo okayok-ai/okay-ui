@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { InfoIcon } from "lucide-react"
 
 import {
@@ -14,6 +17,8 @@ import {
 } from "@/registry/new-york-v4/ui/tooltip"
 
 export default function InputGroupLabel() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid w-full max-w-sm gap-4">
       <InputGroup>
@@ -26,7 +31,7 @@ export default function InputGroupLabel() {
         <InputGroupInput id="email-2" placeholder="shadcn@vercel.com" />
         <InputGroupAddon align="block-start">
           <Label htmlFor="email-2" className="text-foreground">
-            Email
+            {t("examples.email")}
           </Label>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -40,7 +45,7 @@ export default function InputGroupLabel() {
               </InputGroupButton>
             </TooltipTrigger>
             <TooltipContent>
-              <p>We&apos;ll use this to send you notifications</p>
+              <p>{t("examples.inputGroup.wellUseSendNotifications")}</p>
             </TooltipContent>
           </Tooltip>
         </InputGroupAddon>

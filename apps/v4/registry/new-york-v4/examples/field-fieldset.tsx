@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldDescription,
@@ -9,25 +12,27 @@ import {
 import { Input } from "@/registry/new-york-v4/ui/input"
 
 export default function FieldFieldset() {
+  const { t } = useTranslations()
+
   return (
     <div className="w-full max-w-md space-y-6">
       <FieldSet>
-        <FieldLegend>Address Information</FieldLegend>
+        <FieldLegend>{t("examples.field.addressInformation")}</FieldLegend>
         <FieldDescription>
-          We need your address to deliver your order.
+          {t("visitor.weNeedYourAddressToDeliver")}
         </FieldDescription>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="street">Street Address</FieldLabel>
+            <FieldLabel htmlFor="street">{t("examples.field.streetAddress")}</FieldLabel>
             <Input id="street" type="text" placeholder="123 Main St" />
           </Field>
           <div className="grid grid-cols-2 gap-4">
             <Field>
-              <FieldLabel htmlFor="city">City</FieldLabel>
+              <FieldLabel htmlFor="city">{t("examples.field.city")}</FieldLabel>
               <Input id="city" type="text" placeholder="New York" />
             </Field>
             <Field>
-              <FieldLabel htmlFor="zip">Postal Code</FieldLabel>
+              <FieldLabel htmlFor="zip">{t("examples.field.postalCode")}</FieldLabel>
               <Input id="zip" type="text" placeholder="90502" />
             </Field>
           </div>

@@ -39,7 +39,7 @@ export function TraceSheet() {
           <SheetHeader>
             <SheetTitle>{t("examples.exploredFiles")}</SheetTitle>
             <SheetDescription>
-              Files read while preparing the response.
+              {t("visitor.filesReadWhilePreparingTheResponse")}
             </SheetDescription>
           </SheetHeader>
           <ul className="flex flex-col gap-2 px-6 font-mono text-xs">

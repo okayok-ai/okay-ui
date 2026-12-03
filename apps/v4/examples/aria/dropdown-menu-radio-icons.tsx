@@ -20,14 +20,14 @@ export function DropdownMenuRadioIcons() {
 
   return (
     <DropdownMenuTrigger>
-      <Button variant="outline">{t("examples.pf383f6a2")}</Button>
+      <Button variant="outline">{t("examples.shared.paymentMethod")}</Button>
       <DropdownMenu className="min-w-56">
         <DropdownMenuGroup
           selectionMode="single"
           selectedKeys={[paymentMethod]}
           onSelectionChange={(keys) => setPaymentMethod([...keys][0] as string)}
         >
-          <DropdownMenuLabel>{t("examples.pfcda1cae")}</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("examples.dropdownMenu.selectPaymentMethod")}</DropdownMenuLabel>
           <DropdownMenuItem id="card">
             <CreditCardIcon />
             Credit Card
@@ -38,7 +38,7 @@ export function DropdownMenuRadioIcons() {
           </DropdownMenuItem>
           <DropdownMenuItem id="bank">
             <Building2Icon />
-            Bank Transfer
+            {t("ui.receivingMethod.bankTransfer")}
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenu>

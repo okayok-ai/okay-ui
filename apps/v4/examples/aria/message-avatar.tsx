@@ -31,7 +31,7 @@ export function MessageAvatarDemo() {
         <MessageContent>
           <Bubble variant="muted">
             <BubbleContent>
-              The build failed during dependency installation.
+              {t("visitor.theBuildFailedDuringDependencyInstallation")}
             </BubbleContent>
           </Bubble>
         </MessageContent>
@@ -45,7 +45,7 @@ export function MessageAvatarDemo() {
         </MessageAvatar>
         <MessageContent>
           <Bubble>
-            <BubbleContent>{t("examples.p94fb4f54")}</BubbleContent>
+            <BubbleContent>{t("examples.message.shareTheExactError")}</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -59,12 +59,11 @@ export function MessageAvatarDemo() {
         <MessageContent>
           <BubbleGroup>
             <Bubble variant="muted">
-              <BubbleContent>{t("examples.pcf21d323")}</BubbleContent>
+              <BubbleContent>{t("examples.message.heresErrorLogs")}</BubbleContent>
             </Bubble>
             <Bubble variant="muted">
               <BubbleContent>
-                Something went wrong with the build. The libraries are not
-                installed correctly. Try running the build again.
+                {t("visitor.somethingWentWrongWithTheBuild")}
               </BubbleContent>
             </Bubble>
           </BubbleGroup>

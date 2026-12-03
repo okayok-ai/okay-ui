@@ -62,7 +62,7 @@ export function ChartPieSimple() {
   return (
     <Card className="flex flex-col">
       <CardHeader className="items-center pb-0">
-        <CardTitle>{t("charts.card.pieChart")}</CardTitle>
+        <CardTitle>{t("charts.kind.pie")}</CardTitle>
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">

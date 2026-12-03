@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 
 import { useMediaQuery } from "@/hooks/use-media-query"
@@ -52,6 +53,8 @@ const statuses: Status[] = [
 ]
 
 export default function ComboBoxResponsive() {
+  const { t } = useTranslations()
+
   const [open, setOpen] = React.useState(false)
   const isDesktop = useMediaQuery("(min-width: 768px)")
   const [selectedStatus, setSelectedStatus] = React.useState<Status | null>(
@@ -63,7 +66,7 @@ export default function ComboBoxResponsive() {
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button variant="outline" className="w-[150px] justify-start">
-            {selectedStatus ? <>{selectedStatus.label}</> : <>+ Set status</>}
+            {selectedStatus ? <>{selectedStatus.label}</> : <>{t("visitor.setStatus")}</>}
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-[200px] p-0" align="start">
@@ -77,7 +80,7 @@ export default function ComboBoxResponsive() {
     <Drawer open={open} onOpenChange={setOpen}>
       <DrawerTrigger asChild>
         <Button variant="outline" className="w-[150px] justify-start">
-          {selectedStatus ? <>{selectedStatus.label}</> : <>+ Set status</>}
+          {selectedStatus ? <>{selectedStatus.label}</> : <>{t("visitor.setStatus")}</>}
         </Button>
       </DrawerTrigger>
       <DrawerContent>
@@ -96,11 +99,12 @@ function StatusList({
   setOpen: (open: boolean) => void
   setSelectedStatus: (status: Status | null) => void
 }) {
+  const { t } = useTranslations()
   return (
     <Command>
       <CommandInput placeholder="Filter status..." />
       <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandEmpty>{t("command.noResults")}</CommandEmpty>
         <CommandGroup>
           {statuses.map((status) => (
             <CommandItem

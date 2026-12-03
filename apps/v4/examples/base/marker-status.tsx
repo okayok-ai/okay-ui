@@ -12,13 +12,13 @@ export function MarkerStatusDemo() {
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent>{t("examples.pbb984c5f")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.compactingConversation")}</MarkerContent>
       </Marker>
       <Marker variant="separator" role="status">
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent>{t("examples.pbe64280a")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.runningTests")}</MarkerContent>
       </Marker>
     </div>
   )

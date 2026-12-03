@@ -13,13 +13,13 @@ export default function AlertActionExample() {
   const { t } = useTranslations()
   return (
     <Alert className="max-w-md">
-      <AlertTitle>{t("examples.pa2fe42f2")}</AlertTitle>
+      <AlertTitle>{t("examples.alert.darkModeNowAvailable")}</AlertTitle>
       <AlertDescription>
-        Enable it under your profile settings to get started.
+        {t("visitor.enableItUnderYourProfileSettings")}
       </AlertDescription>
       <AlertAction>
         <Button size="xs" variant="default">
-          Enable
+          {t("ui.uiElements.enable")}
         </Button>
       </AlertAction>
     </Alert>

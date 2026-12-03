@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useChat } from "@ai-sdk/react"
 import type { UIDataTypes, UIMessage } from "ai"
 import { FileCodeIcon, LayersIcon, TerminalIcon } from "lucide-react"
@@ -191,6 +192,8 @@ function CommandRow({
 }
 
 export function StackTraceDemo() {
+  const { t } = useTranslations()
+
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
     transport,
@@ -247,7 +250,7 @@ export function StackTraceDemo() {
             sendMessage(question)
           }}
         >
-          Replay
+          {t("visitor.replay")}
         </Button>
       )}
     </div>

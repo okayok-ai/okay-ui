@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Menu09Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
@@ -24,6 +25,8 @@ const APPLE_PLATFORM_REGEX = /Mac|iPhone|iPad|iPod/
 export function TypesetMainMenu({
   className,
 }: React.ComponentProps<typeof Button>) {
+  const { t } = useTranslations()
+
   const [isMac, setIsMac] = React.useState(false)
   const { canGoBack, canGoForward, goBack, goForward } = useHistory()
   const { toggleTheme } = useThemeToggle()
@@ -72,22 +75,22 @@ export function TypesetMainMenu({
           className
         )}
       >
-        <span className="font-medium">Menu</span>
+        <span className="font-medium">{t("nav.menu")}</span>
         <HugeiconsIcon icon={Menu09Icon} strokeWidth={2} className="size-5" />
       </PickerTrigger>
       <PickerContent side="right" align="start" alignOffset={-8}>
         <PickerGroup>
           <PickerItem onClick={shuffle}>
-            Shuffle <PickerShortcut>R</PickerShortcut>
+            {t("create.shuffle")} <PickerShortcut>R</PickerShortcut>
           </PickerItem>
           <PickerItem onClick={toggleTheme}>
-            Light/Dark <PickerShortcut>D</PickerShortcut>
+            {t("create.lightDark")} <PickerShortcut>D</PickerShortcut>
           </PickerItem>
         </PickerGroup>
         <PickerSeparator />
         <PickerGroup>
           <PickerItem onClick={goBack} disabled={!canGoBack}>
-            Undo <PickerShortcut>{isMac ? "⌘Z" : "Ctrl+Z"}</PickerShortcut>
+            {t("create.undo")} <PickerShortcut>{isMac ? "⌘Z" : "Ctrl+Z"}</PickerShortcut>
           </PickerItem>
           <PickerItem onClick={goForward} disabled={!canGoForward}>
             Redo{" "}
@@ -95,7 +98,7 @@ export function TypesetMainMenu({
           </PickerItem>
           <PickerSeparator />
           <PickerItem onClick={reset}>
-            Reset <PickerShortcut>⇧R</PickerShortcut>
+            {t("create.reset")} <PickerShortcut>⇧R</PickerShortcut>
           </PickerItem>
         </PickerGroup>
       </PickerContent>

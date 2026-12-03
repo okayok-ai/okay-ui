@@ -20,9 +20,9 @@ export function ItemSizeDemo() {
           <InboxIcon />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>{t("examples.p189180c6")}</ItemTitle>
+          <ItemTitle>{t("examples.item.defaultSize")}</ItemTitle>
           <ItemDescription>
-            The standard size for most use cases.
+            {t("visitor.theStandardSizeForMostUse")}
           </ItemDescription>
         </ItemContent>
       </Item>
@@ -31,8 +31,8 @@ export function ItemSizeDemo() {
           <InboxIcon />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>{t("examples.p2ba5e7ee")}</ItemTitle>
-          <ItemDescription>{t("examples.pb9faa7fa")}</ItemDescription>
+          <ItemTitle>{t("examples.item.smallSize")}</ItemTitle>
+          <ItemDescription>{t("examples.item.compactSizeDenseLayouts")}</ItemDescription>
         </ItemContent>
       </Item>
       <Item variant="outline" size="xs">
@@ -40,8 +40,8 @@ export function ItemSizeDemo() {
           <InboxIcon />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>{t("examples.p755b398d")}</ItemTitle>
-          <ItemDescription>{t("examples.p8c492b9f")}</ItemDescription>
+          <ItemTitle>{t("examples.item.extraSmallSize")}</ItemTitle>
+          <ItemDescription>{t("examples.item.mostCompactSizeAvailable")}</ItemDescription>
         </ItemContent>
       </Item>
     </div>

@@ -1,16 +1,21 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/base-rhea/ui/bubble"
 
 export function BubbleAlignmentDemo() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex w-full max-w-sm flex-col gap-8 py-12">
       <Bubble variant="muted">
         <BubbleContent>
-          This bubble is aligned to the start. This is the default alignment.
+          {t("visitor.thisBubbleIsAlignedToThe")}
         </BubbleContent>
       </Bubble>
       <Bubble align="end">
         <BubbleContent>
-          This bubble is aligned to the end. Use this for user messages.
+          {t("visitor.thisBubbleIsAlignedToThe2")}
         </BubbleContent>
       </Bubble>
     </div>

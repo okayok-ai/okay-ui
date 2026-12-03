@@ -32,8 +32,7 @@ export function MessageAttachmentDemo() {
           </Attachment>
           <Bubble>
             <BubbleContent>
-              Here&apos;s the image. Can you add it to the PDF? Use it for the
-              cover page.
+              {t("visitor.hereSTheImageCanYou")}
             </BubbleContent>
           </Bubble>
         </MessageContent>
@@ -42,7 +41,7 @@ export function MessageAttachmentDemo() {
         <MessageContent>
           <Bubble variant="muted">
             <BubbleContent>
-              Done. Here&apos;s the PDF with the image added as the cover page.
+              {t("visitor.doneHereSThePdfWith")}
             </BubbleContent>
           </Bubble>
           <Attachment>
@@ -51,7 +50,7 @@ export function MessageAttachmentDemo() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
-              <AttachmentDescription>{t("examples.p8d4b66e9")}</AttachmentDescription>
+              <AttachmentDescription>{t("examples.shared.pdf24Mb")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction
@@ -70,7 +69,7 @@ export function MessageAttachmentDemo() {
       <Message align="end">
         <MessageContent>
           <Bubble>
-            <BubbleContent>{t("examples.pc671c980")}</BubbleContent>
+            <BubbleContent>{t("examples.message.thanksLooksGood")}</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>

@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { BotIcon, ChevronDownIcon } from "lucide-react"
 
 import { Button } from "@/registry/new-york-v4/ui/button"
@@ -11,6 +14,8 @@ import { Separator } from "@/registry/new-york-v4/ui/separator"
 import { Textarea } from "@/registry/new-york-v4/ui/textarea"
 
 export default function ButtonGroupPopover() {
+  const { t } = useTranslations()
+
   return (
     <ButtonGroup>
       <Button variant="outline">
@@ -24,7 +29,7 @@ export default function ButtonGroupPopover() {
         </PopoverTrigger>
         <PopoverContent align="end" className="rounded-xl p-0 text-sm">
           <div className="px-4 py-3">
-            <div className="text-sm font-medium">Agent Tasks</div>
+            <div className="text-sm font-medium">{t("visitor.agentTasks")}</div>
           </div>
           <Separator />
           <div className="p-4 text-sm *:[p:not(:last-child)]:mb-2">
@@ -32,10 +37,9 @@ export default function ButtonGroupPopover() {
               placeholder="Describe your task in natural language."
               className="mb-4 resize-none"
             />
-            <p className="font-medium">Start a new task with Copilot</p>
+            <p className="font-medium">{t("examples.buttonGroup.startNewTaskCopilot")}</p>
             <p className="text-muted-foreground">
-              Describe your task in natural language. Copilot will work in the
-              background and open a pull request for your review.
+              {t("visitor.describeYourTaskInNaturalLanguage2")}
             </p>
           </div>
         </PopoverContent>

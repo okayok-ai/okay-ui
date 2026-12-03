@@ -73,7 +73,7 @@ export function SelectAutocomplete() {
 
   const { contains } = useFilter({ sensitivity: "base" })
   return (
-    <Select placeholder={t("examples.p59ee76ba")} className="w-full max-w-48">
+    <Select placeholder={t("examples.select.country")} className="w-full max-w-48">
       <SelectTrigger>
         <SelectValue />
       </SelectTrigger>
@@ -81,7 +81,7 @@ export function SelectAutocomplete() {
         <SelectPopover>
           <SelectInput />
           <SelectList
-            renderEmptyState={() => <SelectEmpty>{t("examples.noItems")}</SelectEmpty>}
+            renderEmptyState={() => <SelectEmpty>{t("create.noItems")}</SelectEmpty>}
           >
             <SelectGroup items={countries}>
               {(item) => <SelectItem id={item.value}>{item.label}</SelectItem>}

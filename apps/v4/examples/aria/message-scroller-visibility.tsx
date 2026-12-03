@@ -63,9 +63,9 @@ export function MessageScrollerVisibility() {
         <div className="relative mx-auto w-full max-w-sm">
           <Card className="h-140 w-full gap-0">
             <CardHeader className="gap-1 border-b">
-              <CardTitle>{t("examples.p0fc36ae1")}</CardTitle>
+              <CardTitle>{t("examples.messageScroller.transcriptOutline")}</CardTitle>
               <CardDescription>
-                Track the current anchored turn.
+                {t("visitor.trackTheCurrentAnchoredTurn")}
               </CardDescription>
             </CardHeader>
             <CardContent className="flex-1 overflow-hidden p-0">
@@ -118,7 +118,7 @@ export function MessageScrollerVisibility() {
           </div>
         </div>
         <div className="mx-auto max-w-sm px-0.5 text-center text-xs text-muted-foreground">
-          Open the outline to jump between anchored turns as you read.
+          {t("visitor.openTheOutlineToJumpBetween")}
         </div>
       </div>
     </MessageScrollerProvider>
@@ -133,7 +133,7 @@ function TranscriptOutline() {
   return (
     <HoverCardTrigger>
       <Button
-        aria-label={t("examples.p94c694c8")}
+        aria-label={t("examples.messageScroller.openTranscriptOutline")}
         className="flex h-9 w-9 flex-col items-center justify-center gap-1 rounded-md transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         {userMessages.map((message) => (

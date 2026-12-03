@@ -51,19 +51,19 @@ export function QuestionnaireAnimated() {
       <QuestionnaireProgress />
 
       <QuestionnaireItem className={itemClassName} name="task" required>
-        <QuestionnaireTitle>{t("examples.pb9526063")}</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.questionnaire.agentDo")}</QuestionnaireTitle>
         <QuestionnaireDescription>
-          Choose the task for this run.
+          {t("visitor.chooseTheTaskForThisRun")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="implement">
-            Implement the requested change
+            {t("visitor.implementTheRequestedChange")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="debug">
-            Debug the current behavior
+            {t("visitor.debugTheCurrentBehavior")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="review">
-            Review the implementation
+            {t("visitor.reviewTheImplementation")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
@@ -71,20 +71,20 @@ export function QuestionnaireAnimated() {
 
       <QuestionnaireItem className={itemClassName} name="review" required>
         <QuestionnaireTitle>
-          How should the work be reviewed?
+          {t("visitor.howShouldTheWorkBeReviewed")}
         </QuestionnaireTitle>
         <QuestionnaireDescription>
-          Select the verification depth.
+          {t("visitor.selectTheVerificationDepth")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="targeted">
-            Targeted checks
+            {t("visitor.targetedChecks")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="complete">
-            Complete test suite
+            {t("visitor.completeTestSuite")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="manual">
-            Tests and manual QA
+            {t("visitor.testsAndManualQa")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
@@ -92,20 +92,20 @@ export function QuestionnaireAnimated() {
 
       <QuestionnaireItem className={itemClassName} name="delivery" required>
         <QuestionnaireTitle>
-          How should the result be delivered?
+          {t("visitor.howShouldTheResultBeDelivered")}
         </QuestionnaireTitle>
         <QuestionnaireDescription>
-          Choose the final handoff format.
+          {t("visitor.chooseTheFinalHandoffFormat")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="summary">
-            Concise summary
+            {t("visitor.conciseSummary")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="diff">
-            Summary and changed files
+            {t("visitor.summaryAndChangedFiles")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="handoff">
-            Detailed review handoff
+            {t("visitor.detailedReviewHandoff")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
@@ -114,7 +114,7 @@ export function QuestionnaireAnimated() {
       <QuestionnaireActions>
         <QuestionnairePrevious />
         <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
-        <QuestionnaireSubmit>{t("examples.p3426751c")}</QuestionnaireSubmit>
+        <QuestionnaireSubmit>{t("examples.questionnaire.saveWorkflow")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

@@ -22,14 +22,14 @@ export function DropdownMenuRadioGroupDemo() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" />}>
-        {t("examples.open")}</DropdownMenuTrigger>
+        {t("create.open")}</DropdownMenuTrigger>
       <DropdownMenuContent className="w-32">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>{t("examples.p50fce045")}</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("examples.dropdownMenu.panelPosition")}</DropdownMenuLabel>
           <DropdownMenuRadioGroup value={position} onValueChange={setPosition}>
-            <DropdownMenuRadioItem value="top">{t("examples.pcae0435c")}</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="bottom">{t("examples.pcce7f2f2")}</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="right">{t("examples.p954daa8b")}</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="top">{t("examples.dropdownMenu.top")}</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="bottom">{t("examples.dropdownMenu.bottom")}</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="right">{t("examples.dropdownMenu.right")}</DropdownMenuRadioItem>
           </DropdownMenuRadioGroup>
         </DropdownMenuGroup>
       </DropdownMenuContent>

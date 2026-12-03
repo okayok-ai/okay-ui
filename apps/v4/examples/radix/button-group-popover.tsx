@@ -29,28 +29,28 @@ export default function ButtonGroupPopover() {
       </Button>
       <Popover>
         <PopoverTrigger asChild>
-          <Button variant="outline" size="icon" aria-label={t("examples.p3979cd24")}>
+          <Button variant="outline" size="icon" aria-label={t("examples.shared.openPopover")}>
             <ChevronDownIcon />
           </Button>
         </PopoverTrigger>
         <PopoverContent align="end" className="rounded-xl text-sm">
           <PopoverHeader>
-            <PopoverTitle>{t("examples.p550529a0")}</PopoverTitle>
+            <PopoverTitle>{t("examples.buttonGroup.startNewTaskCopilot")}</PopoverTitle>
             <PopoverDescription>
-              Describe your task in natural language.
+              {t("visitor.describeYourTaskInNaturalLanguage")}
             </PopoverDescription>
           </PopoverHeader>
           <Field>
             <FieldLabel htmlFor="task" className="sr-only">
-              Task Description
+              {t("visitor.taskDescription")}
             </FieldLabel>
             <Textarea
               id="task"
-              placeholder={t("examples.p6ba03a10")}
+              placeholder={t("examples.buttonGroup.needTo")}
               className="resize-none"
             />
             <FieldDescription>
-              Copilot will open a pull request for review.
+              {t("visitor.copilotWillOpenAPullRequest")}
             </FieldDescription>
           </Field>
         </PopoverContent>

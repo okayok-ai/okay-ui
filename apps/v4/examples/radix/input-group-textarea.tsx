@@ -27,9 +27,9 @@ export default function InputGroupTextareaExample() {
           className="min-h-[200px]"
         />
         <InputGroupAddon align="block-end" className="border-t">
-          <InputGroupText>{t("examples.p9143eb5b")}</InputGroupText>
+          <InputGroupText>{t("examples.inputGroup.line1Column1")}</InputGroupText>
           <InputGroupButton size="sm" className="ml-auto" variant="default">
-            Run <IconCornerDownLeft />
+            {t("visitor.run")} <IconCornerDownLeft />
           </InputGroupButton>
         </InputGroupAddon>
         <InputGroupAddon align="block-start" className="border-b">

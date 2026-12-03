@@ -19,32 +19,32 @@ export function DropdownMenuSubmenu() {
 
   return (
     <DropdownMenuTrigger>
-      <Button variant="outline">{t("examples.open")}</Button>
+      <Button variant="outline">{t("create.open")}</Button>
       <DropdownMenu>
         <DropdownMenuGroup>
           <DropdownMenuItem>{t("examples.team")}</DropdownMenuItem>
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger>{t("examples.p416bba0c")}</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger>{t("examples.dropdownMenu.inviteUsers")}</DropdownMenuSubTrigger>
 
             <DropdownMenuSubContent>
               <DropdownMenuItem>{t("examples.email")}</DropdownMenuItem>
               <DropdownMenuItem>{t("examples.message")}</DropdownMenuItem>
               <DropdownMenuSub>
-                <DropdownMenuSubTrigger>{t("examples.p86c0a35e")}</DropdownMenuSubTrigger>
+                <DropdownMenuSubTrigger>{t("examples.dropdownMenu.moreOptions")}</DropdownMenuSubTrigger>
 
                 <DropdownMenuSubContent>
                   <DropdownMenuItem>Calendly</DropdownMenuItem>
                   <DropdownMenuItem>Slack</DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem>{t("examples.p3ac2826f")}</DropdownMenuItem>
+                  <DropdownMenuItem>{t("examples.dropdownMenu.webhook")}</DropdownMenuItem>
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>{t("examples.p83460132")}</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.dropdownMenu.advanced")}</DropdownMenuItem>
             </DropdownMenuSubContent>
           </DropdownMenuSub>
           <DropdownMenuItem>
-            New Team
+            {t("ui.tasks.newTeam")}
             <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuGroup>

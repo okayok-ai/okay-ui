@@ -28,10 +28,10 @@ export function ContextMenuIcons() {
           className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm"
         >
           <span className="hidden pointer-fine:inline-block">
-            Right click here
+            {t("visitor.rightClickHere")}
           </span>
           <span className="hidden pointer-coarse:inline-block">
-            Long press here
+            {t("visitor.longPressHere")}
           </span>
         </div>
       </Pressable>
@@ -39,14 +39,14 @@ export function ContextMenuIcons() {
         <ContextMenuGroup>
           <ContextMenuItem>
             <CopyIcon />
-            {t("examples.copy")}</ContextMenuItem>
+            {t("common.copy")}</ContextMenuItem>
           <ContextMenuItem>
             <ScissorsIcon />
-            Cut
+            {t("examples.shared.cut")}
           </ContextMenuItem>
           <ContextMenuItem>
             <ClipboardPasteIcon />
-            Paste
+            {t("examples.shared.paste")}
           </ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />

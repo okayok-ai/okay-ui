@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 /* eslint-disable react/no-children-prop */
 "use client"
 
@@ -44,6 +45,8 @@ const formSchema = z.object({
 })
 
 export default function FormTanstackArray() {
+  const { t } = useTranslations()
+
   const form = useForm({
     defaultValues: {
       emails: [{ address: "" }],
@@ -72,8 +75,8 @@ export default function FormTanstackArray() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader className="border-b">
-        <CardTitle>Contact Emails</CardTitle>
-        <CardDescription>Manage your contact email addresses.</CardDescription>
+        <CardTitle>{t("visitor.contactEmails")}</CardTitle>
+        <CardDescription>{t("visitor.manageYourContactEmailAddresses")}</CardDescription>
       </CardHeader>
       <CardContent>
         <form
@@ -89,9 +92,9 @@ export default function FormTanstackArray() {
                 field.state.meta.isTouched && !field.state.meta.isValid
               return (
                 <FieldSet className="gap-4">
-                  <FieldLegend variant="label">Email Addresses</FieldLegend>
+                  <FieldLegend variant="label">{t("visitor.emailAddresses")}</FieldLegend>
                   <FieldDescription>
-                    Add up to 5 email addresses where we can contact you.
+                    {t("visitor.addUpTo5EmailAddresses")}
                   </FieldDescription>
                   <FieldGroup className="gap-4">
                     {field.state.value.map((_, index) => (
@@ -154,7 +157,7 @@ export default function FormTanstackArray() {
                       onClick={() => field.pushValue({ address: "" })}
                       disabled={field.state.value.length >= 5}
                     >
-                      Add Email Address
+                      {t("visitor.addEmailAddress")}
                     </Button>
                   </FieldGroup>
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
@@ -167,10 +170,10 @@ export default function FormTanstackArray() {
       <CardFooter className="border-t">
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-tanstack-array">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

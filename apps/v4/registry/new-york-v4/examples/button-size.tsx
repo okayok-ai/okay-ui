@@ -1,27 +1,32 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ArrowUpRightIcon } from "lucide-react"
 
 import { Button } from "@/registry/new-york-v4/ui/button"
 
 export default function ButtonSize() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex flex-col items-start gap-8 sm:flex-row">
       <div className="flex items-start gap-2">
         <Button size="sm" variant="outline">
-          Small
+          {t("examples.small")}
         </Button>
         <Button size="icon-sm" aria-label="Submit" variant="outline">
           <ArrowUpRightIcon />
         </Button>
       </div>
       <div className="flex items-start gap-2">
-        <Button variant="outline">Default</Button>
+        <Button variant="outline">{t("create.default")}</Button>
         <Button size="icon" aria-label="Submit" variant="outline">
           <ArrowUpRightIcon />
         </Button>
       </div>
       <div className="flex items-start gap-2">
         <Button variant="outline" size="lg">
-          Large
+          {t("examples.large")}
         </Button>
         <Button size="icon-lg" aria-label="Submit" variant="outline">
           <ArrowUpRightIcon />

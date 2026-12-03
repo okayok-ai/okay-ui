@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 /* eslint-disable react/no-children-prop */
 "use client"
 
@@ -31,6 +32,8 @@ const formSchema = z.object({
 })
 
 export default function FormTanstackSwitch() {
+  const { t } = useTranslations()
+
   const form = useForm({
     defaultValues: {
       twoFactor: false,
@@ -59,9 +62,9 @@ export default function FormTanstackSwitch() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Security Settings</CardTitle>
+        <CardTitle>{t("visitor.securitySettings")}</CardTitle>
         <CardDescription>
-          Manage your account security preferences.
+          {t("visitor.manageYourAccountSecurityPreferences")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -82,11 +85,10 @@ export default function FormTanstackSwitch() {
                   <Field orientation="horizontal" data-invalid={isInvalid}>
                     <FieldContent>
                       <FieldLabel htmlFor="form-tanstack-switch-twoFactor">
-                        Multi-factor authentication
+                        {t("examples.field.multiFactorAuthentication")}
                       </FieldLabel>
                       <FieldDescription>
-                        Enable multi-factor authentication to secure your
-                        account.
+                        {t("visitor.enableMultiFactorAuthenticationToSecure")}
                       </FieldDescription>
                       {isInvalid && (
                         <FieldError errors={field.state.meta.errors} />
@@ -109,10 +111,10 @@ export default function FormTanstackSwitch() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-tanstack-switch">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

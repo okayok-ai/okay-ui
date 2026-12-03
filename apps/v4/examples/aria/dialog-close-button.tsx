@@ -19,7 +19,7 @@ export function DialogCloseButton() {
 
   return (
     <DialogTrigger>
-      <Button variant="outline">{t("examples.share")}</Button>
+      <Button variant="outline">{t("create.share")}</Button>
       <Dialog className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("examples.shareLink")}</DialogTitle>

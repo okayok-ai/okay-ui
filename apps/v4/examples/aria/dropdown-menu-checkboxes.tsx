@@ -22,7 +22,7 @@ export function DropdownMenuCheckboxes() {
 
   return (
     <DropdownMenuTrigger>
-      <Button variant="outline">{t("examples.open")}</Button>
+      <Button variant="outline">{t("create.open")}</Button>
       <DropdownMenu className="w-40">
         <DropdownMenuGroup
           selectionMode="multiple"
@@ -30,11 +30,11 @@ export function DropdownMenuCheckboxes() {
           onSelectionChange={setSelectedKeys}
         >
           <DropdownMenuLabel>{t("create.appearance")}</DropdownMenuLabel>
-          <DropdownMenuItem id="status-bar">{t("examples.p2cafd599")}</DropdownMenuItem>
+          <DropdownMenuItem id="status-bar">{t("examples.dropdownMenu.statusBar")}</DropdownMenuItem>
           <DropdownMenuItem id="activity-bar" isDisabled>
-            Activity Bar
+            {t("visitor.activityBar")}
           </DropdownMenuItem>
-          <DropdownMenuItem id="panel">{t("examples.p2f4bd749")}</DropdownMenuItem>
+          <DropdownMenuItem id="panel">{t("examples.dropdownMenu.panel")}</DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenu>
     </DropdownMenuTrigger>

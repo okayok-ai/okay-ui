@@ -44,7 +44,7 @@ export function Payments() {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="#">{t("examples.home")}</BreadcrumbLink>
+              <BreadcrumbLink href="#">{t("nav.home")}</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -68,7 +68,7 @@ export function Payments() {
                   <DropdownMenuGroup>
 <DropdownMenuItem>{t("examples.profile")}</DropdownMenuItem>
 <DropdownMenuItem>{t("homeCards.statements")}</DropdownMenuItem>
-<DropdownMenuItem>{t("examples.p687c8286")}</DropdownMenuItem>
+<DropdownMenuItem>{t("examples.shared.documents")}</DropdownMenuItem>
                   </DropdownMenuGroup>
                 </DropdownMenuContent>
               </DropdownMenu>

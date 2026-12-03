@@ -19,26 +19,26 @@ export default function FieldSelect() {
   const { t } = useTranslations()
   return (
     <Field className="w-full max-w-xs">
-      <FieldLabel>{t("examples.pdb40106a")}</FieldLabel>
+      <FieldLabel>{t("examples.field.department")}</FieldLabel>
       <Select>
         <SelectTrigger>
-          <SelectValue placeholder={t("examples.pf47b9d17")} />
+          <SelectValue placeholder={t("examples.field.chooseDepartment")} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectItem value="engineering">{t("examples.p4143d048")}</SelectItem>
-            <SelectItem value="design">{t("examples.p59b03536")}</SelectItem>
-            <SelectItem value="marketing">{t("examples.pe0c534a0")}</SelectItem>
-            <SelectItem value="sales">{t("examples.pd0edfb6e")}</SelectItem>
-            <SelectItem value="support">{t("examples.p83151dbe")}</SelectItem>
-            <SelectItem value="hr">{t("examples.p9b864cbc")}</SelectItem>
-            <SelectItem value="finance">{t("examples.p1b48d3f0")}</SelectItem>
-            <SelectItem value="operations">{t("examples.pa1fdaa6b")}</SelectItem>
+            <SelectItem value="engineering">{t("examples.field.engineering")}</SelectItem>
+            <SelectItem value="design">{t("examples.field.design")}</SelectItem>
+            <SelectItem value="marketing">{t("examples.field.marketing")}</SelectItem>
+            <SelectItem value="sales">{t("examples.field.sales")}</SelectItem>
+            <SelectItem value="support">{t("examples.field.customerSupport")}</SelectItem>
+            <SelectItem value="hr">{t("examples.field.humanResources")}</SelectItem>
+            <SelectItem value="finance">{t("examples.field.finance")}</SelectItem>
+            <SelectItem value="operations">{t("examples.field.operations")}</SelectItem>
           </SelectGroup>
         </SelectContent>
       </Select>
       <FieldDescription>
-        Select your department or area of work.
+        {t("visitor.selectYourDepartmentOrAreaOf")}
       </FieldDescription>
     </Field>
   )

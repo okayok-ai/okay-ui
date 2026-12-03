@@ -1,6 +1,7 @@
 "use client"
 
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/aria/ui/button"
 import {
@@ -24,6 +25,8 @@ import {
 import { Textarea } from "@/registry/bases/aria/ui/textarea"
 
 export function ReportBug() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (
@@ -68,7 +71,7 @@ export function ReportBug() {
                   <SelectGroup>
                     <SelectItem id="dashboard">{copyText("Dashboard")}</SelectItem>
                     <SelectItem id="auth">{copyText("Auth")}</SelectItem>
-                    <SelectItem id="api">API</SelectItem>
+                    <SelectItem id="api">{t("examples.dropdownMenu.api")}</SelectItem>
                     <SelectItem id="billing">{copyText("Billing")}</SelectItem>
                   </SelectGroup>
                 </SelectContent>

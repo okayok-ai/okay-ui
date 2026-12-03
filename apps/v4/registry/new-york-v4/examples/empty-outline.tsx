@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { IconCloud } from "@tabler/icons-react"
 
 import { Button } from "@/registry/new-york-v4/ui/button"
@@ -11,20 +14,22 @@ import {
 } from "@/registry/new-york-v4/ui/empty"
 
 export default function EmptyOutline() {
+  const { t } = useTranslations()
+
   return (
     <Empty className="border border-dashed">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <IconCloud />
         </EmptyMedia>
-        <EmptyTitle>Cloud Storage Empty</EmptyTitle>
+        <EmptyTitle>{t("examples.empty.cloudStorageEmpty")}</EmptyTitle>
         <EmptyDescription>
-          Upload files to your cloud storage to access them anywhere.
+          {t("visitor.uploadFilesToYourCloudStorage")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button variant="outline" size="sm">
-          Upload Files
+          {t("visitor.uploadFiles")}
         </Button>
       </EmptyContent>
     </Empty>

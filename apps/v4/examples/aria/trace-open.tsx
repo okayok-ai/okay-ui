@@ -45,7 +45,7 @@ export function TraceOpen() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>{t("examples.p54a73b2d")}</TraceTitle>
+            <TraceTitle>{t("examples.trace.ranPnpmVersion")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>

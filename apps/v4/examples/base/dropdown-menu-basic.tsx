@@ -18,7 +18,7 @@ export function DropdownMenuBasic() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" />}>
-        {t("examples.open")}</DropdownMenuTrigger>
+        {t("create.open")}</DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
           <DropdownMenuLabel>{t("examples.myAccount")}</DropdownMenuLabel>
@@ -28,8 +28,8 @@ export function DropdownMenuBasic() {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem>{t("footer.github")}</DropdownMenuItem>
-        <DropdownMenuItem>{t("examples.pf32d5a3b")}</DropdownMenuItem>
-        <DropdownMenuItem disabled>{t("examples.pd93d10ff")}</DropdownMenuItem>
+        <DropdownMenuItem>{t("homeCards.support")}</DropdownMenuItem>
+        <DropdownMenuItem disabled>{t("examples.dropdownMenu.api")}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

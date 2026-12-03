@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import { ButtonGroup } from "@/registry/new-york-v4/ui/button-group"
 import { Kbd, KbdGroup } from "@/registry/new-york-v4/ui/kbd"
@@ -8,29 +11,31 @@ import {
 } from "@/registry/new-york-v4/ui/tooltip"
 
 export default function KbdTooltip() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex flex-wrap gap-4">
       <ButtonGroup>
         <Tooltip>
           <TooltipTrigger asChild>
             <Button size="sm" variant="outline">
-              Save
+              {t("examples.save")}
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            Save Changes <Kbd>S</Kbd>
+            {t("ui.saveChanges")} <Kbd>S</Kbd>
           </TooltipContent>
         </Tooltip>
         <Tooltip>
           <TooltipTrigger asChild>
             <Button size="sm" variant="outline">
-              Print
+              {t("examples.kbd.print")}
             </Button>
           </TooltipTrigger>
           <TooltipContent>
             Print Document{" "}
             <KbdGroup>
-              <Kbd>Ctrl</Kbd>
+              <Kbd>{t("examples.shared.ctrl")}</Kbd>
               <Kbd>P</Kbd>
             </KbdGroup>
           </TooltipContent>

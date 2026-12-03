@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { AppWindowIcon, CodeIcon } from "lucide-react"
 
 import { Button } from "@/registry/new-york-v4/ui/button"
@@ -19,58 +22,58 @@ import {
 } from "@/registry/new-york-v4/ui/tabs"
 
 export default function TabsDemo() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex w-full max-w-sm flex-col gap-6">
       <Tabs defaultValue="account">
         <TabsList>
-          <TabsTrigger value="account">Account</TabsTrigger>
-          <TabsTrigger value="password">Password</TabsTrigger>
+          <TabsTrigger value="account">{t("examples.account")}</TabsTrigger>
+          <TabsTrigger value="password">{t("examples.password")}</TabsTrigger>
         </TabsList>
         <TabsContent value="account">
           <Card>
             <CardHeader>
-              <CardTitle>Account</CardTitle>
+              <CardTitle>{t("examples.account")}</CardTitle>
               <CardDescription>
-                Make changes to your account here. Click save when you&apos;re
-                done.
+                {t("visitor.makeChangesToYourAccountHere")}
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-6">
               <div className="grid gap-3">
-                <Label htmlFor="tabs-demo-name">Name</Label>
+                <Label htmlFor="tabs-demo-name">{t("examples.name")}</Label>
                 <Input id="tabs-demo-name" defaultValue="Pedro Duarte" />
               </div>
               <div className="grid gap-3">
-                <Label htmlFor="tabs-demo-username">Username</Label>
+                <Label htmlFor="tabs-demo-username">{t("examples.username")}</Label>
                 <Input id="tabs-demo-username" defaultValue="@peduarte" />
               </div>
             </CardContent>
             <CardFooter>
-              <Button>Save changes</Button>
+              <Button>{t("examples.saveChanges")}</Button>
             </CardFooter>
           </Card>
         </TabsContent>
         <TabsContent value="password">
           <Card>
             <CardHeader>
-              <CardTitle>Password</CardTitle>
+              <CardTitle>{t("examples.password")}</CardTitle>
               <CardDescription>
-                Change your password here. After saving, you&apos;ll be logged
-                out.
+                {t("visitor.changeYourPasswordHereAfterSaving")}
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-6">
               <div className="grid gap-3">
-                <Label htmlFor="tabs-demo-current">Current password</Label>
+                <Label htmlFor="tabs-demo-current">{t("visitor.currentPassword")}</Label>
                 <Input id="tabs-demo-current" type="password" />
               </div>
               <div className="grid gap-3">
-                <Label htmlFor="tabs-demo-new">New password</Label>
+                <Label htmlFor="tabs-demo-new">{t("visitor.newPassword")}</Label>
                 <Input id="tabs-demo-new" type="password" />
               </div>
             </CardContent>
             <CardFooter>
-              <Button>Save password</Button>
+              <Button>{t("visitor.savePassword")}</Button>
             </CardFooter>
           </Card>
         </TabsContent>

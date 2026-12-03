@@ -23,7 +23,7 @@ export function DropdownMenuDemo() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">{t("examples.open")}</Button>
+        <Button variant="outline">{t("create.open")}</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-40" align="start">
         <DropdownMenuGroup>
@@ -42,26 +42,26 @@ export function DropdownMenuDemo() {
         <DropdownMenuGroup>
           <DropdownMenuItem>{t("examples.team")}</DropdownMenuItem>
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger>{t("examples.p416bba0c")}</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger>{t("examples.dropdownMenu.inviteUsers")}</DropdownMenuSubTrigger>
             <DropdownMenuPortal>
               <DropdownMenuSubContent>
                 <DropdownMenuItem>{t("examples.email")}</DropdownMenuItem>
                 <DropdownMenuItem>{t("examples.message")}</DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>{t("examples.p3c25ce15")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.dropdownMenu.more")}</DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuPortal>
           </DropdownMenuSub>
           <DropdownMenuItem>
-            New Team
+            {t("ui.tasks.newTeam")}
             <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>{t("footer.github")}</DropdownMenuItem>
-          <DropdownMenuItem>{t("examples.pf32d5a3b")}</DropdownMenuItem>
-          <DropdownMenuItem disabled>{t("examples.pd93d10ff")}</DropdownMenuItem>
+          <DropdownMenuItem>{t("homeCards.support")}</DropdownMenuItem>
+          <DropdownMenuItem disabled>{t("examples.dropdownMenu.api")}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>

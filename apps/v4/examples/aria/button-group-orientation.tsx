@@ -11,7 +11,7 @@ export default function ButtonGroupOrientation() {
   return (
     <ButtonGroup
       orientation="vertical"
-      aria-label={t("examples.pf6f98cdf")}
+      aria-label={t("examples.buttonGroup.mediaControls")}
       className="h-fit"
     >
       <Button variant="outline" size="icon">

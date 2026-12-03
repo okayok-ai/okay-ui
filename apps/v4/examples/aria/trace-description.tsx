@@ -28,15 +28,15 @@ export function TraceDescriptionDemo() {
         <TraceIcon>
           <TerminalIcon />
         </TraceIcon>
-        <TraceTitle>{t("examples.p77828103")}</TraceTitle>
+        <TraceTitle>{t("examples.trace.ranPnpmTest")}</TraceTitle>
         <TraceDescription>14s</TraceDescription>
       </TraceLine>
       <TraceLine>
         <TraceIcon>
           <SearchIcon />
         </TraceIcon>
-        <TraceTitle>{t("examples.pe7dc165f")}</TraceTitle>
-        <TraceDescription>8 results</TraceDescription>
+        <TraceTitle>{t("examples.trace.searchedForUseChat")}</TraceTitle>
+        <TraceDescription>{t("visitor.label8Results")}</TraceDescription>
       </TraceLine>
     </Trace>
   )

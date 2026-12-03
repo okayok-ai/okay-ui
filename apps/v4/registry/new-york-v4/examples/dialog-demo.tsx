@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Dialog,
@@ -13,35 +16,36 @@ import { Input } from "@/registry/new-york-v4/ui/input"
 import { Label } from "@/registry/new-york-v4/ui/label"
 
 export default function DialogDemo() {
+  const { t } = useTranslations()
+
   return (
     <Dialog>
       <form>
         <DialogTrigger asChild>
-          <Button variant="outline">Open Dialog</Button>
+          <Button variant="outline">{t("examples.openDialog")}</Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>Edit profile</DialogTitle>
+            <DialogTitle>{t("examples.editProfile")}</DialogTitle>
             <DialogDescription>
-              Make changes to your profile here. Click save when you&apos;re
-              done.
+              {t("examples.profileDescription")}
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4">
             <div className="grid gap-3">
-              <Label htmlFor="name-1">Name</Label>
+              <Label htmlFor="name-1">{t("examples.name")}</Label>
               <Input id="name-1" name="name" defaultValue="Pedro Duarte" />
             </div>
             <div className="grid gap-3">
-              <Label htmlFor="username-1">Username</Label>
+              <Label htmlFor="username-1">{t("examples.username")}</Label>
               <Input id="username-1" name="username" defaultValue="@peduarte" />
             </div>
           </div>
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">{t("common.cancel")}</Button>
             </DialogClose>
-            <Button type="submit">Save changes</Button>
+            <Button type="submit">{t("examples.saveChanges")}</Button>
           </DialogFooter>
         </DialogContent>
       </form>

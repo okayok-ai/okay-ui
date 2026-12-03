@@ -24,17 +24,17 @@ export function MessageActionsDemo() {
         <MessageContent>
           <Bubble variant="muted">
             <BubbleContent>
-              The install failure is coming from the workspace package.
+              {t("visitor.theInstallFailureIsComingFrom")}
             </BubbleContent>
           </Bubble>
           <MessageFooter>
             <Button variant="ghost" size="icon" aria-label={t("common.copy")}>
               <CopyIcon />
             </Button>
-            <Button variant="ghost" size="icon" aria-label={t("examples.pc7e02c95")}>
+            <Button variant="ghost" size="icon" aria-label={t("examples.message.like")}>
               <ThumbsUpIcon />
             </Button>
-            <Button variant="ghost" size="icon" aria-label={t("examples.pefc98477")}>
+            <Button variant="ghost" size="icon" aria-label={t("examples.message.dislike")}>
               <ThumbsDownIcon />
             </Button>
           </MessageFooter>
@@ -43,10 +43,10 @@ export function MessageActionsDemo() {
       <Message align="end">
         <MessageContent>
           <Bubble>
-            <BubbleContent>{t("examples.pdf2d6c43")}</BubbleContent>
+            <BubbleContent>{t("examples.message.okayDropMeLink")}</BubbleContent>
           </Bubble>
           <MessageFooter className="gap-2">
-            <span className="font-normal text-destructive">{t("examples.pcb4ce177")}</span>
+            <span className="font-normal text-destructive">{t("examples.message.failedToSend")}</span>
             <Button variant="ghost" size="icon-xs" aria-label={t("examples.retry")}>
               <RefreshCcwIcon />
             </Button>

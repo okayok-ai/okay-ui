@@ -8,13 +8,13 @@ export function MarkerSeparatorDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-8 py-12">
       <Marker variant="separator">
-        <MarkerContent>{t("examples.p24345a14")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.today")}</MarkerContent>
       </Marker>
       <Marker variant="separator">
-        <MarkerContent>{t("examples.pe7c6277b")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.workedFor42s")}</MarkerContent>
       </Marker>
       <Marker variant="separator">
-        <MarkerContent>{t("examples.pdb37e45f")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.conversationCompacted")}</MarkerContent>
       </Marker>
     </div>
   )

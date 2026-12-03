@@ -56,8 +56,8 @@ const timezones = [
 export function ComboxboxInputGroup() {
   const { t } = useTranslations()
   return (
-    <Combobox allowsEmptyCollection aria-label={t("examples.pd1f7dc89")}>
-      <ComboboxInput placeholder={t("examples.p74506255")}>
+    <Combobox allowsEmptyCollection aria-label={t("examples.combobox.timezone")}>
+      <ComboboxInput placeholder={t("examples.shared.selectATimezone")}>
         <InputGroupAddon>
           <GlobeIcon />
         </InputGroupAddon>
@@ -66,7 +66,7 @@ export function ComboxboxInputGroup() {
         <ComboboxList
           items={timezones}
           renderEmptyState={() => (
-            <ComboboxEmpty>{t("examples.pad997224")}</ComboboxEmpty>
+            <ComboboxEmpty>{t("examples.combobox.noTimezonesFound")}</ComboboxEmpty>
           )}
         >
           {(group) => (

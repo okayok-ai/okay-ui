@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { ChevronsUpDown } from "lucide-react"
 
@@ -66,6 +67,8 @@ const translations: Translations = {
 }
 
 export function CollapsibleRtl() {
+  const { t } = useTranslations()
+
   const { dir, t } = useTranslation(translations, "ar")
   const [isOpen, setIsOpen] = React.useState(false)
 
@@ -82,7 +85,7 @@ export function CollapsibleRtl() {
           render={<Button variant="ghost" size="icon" className="size-8" />}
         >
           <ChevronsUpDown />
-          <span className="sr-only">Toggle details</span>
+          <span className="sr-only">{t("examples.collapsible.toggleDetails")}</span>
         </CollapsibleTrigger>
       </div>
       <div className="flex items-center justify-between rounded-md border px-4 py-2 text-sm">

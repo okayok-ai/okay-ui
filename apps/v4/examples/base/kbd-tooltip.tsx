@@ -20,17 +20,17 @@ export default function KbdTooltip() {
           <TooltipTrigger render={<Button variant="outline" />}>
             {t("examples.save")}</TooltipTrigger>
           <TooltipContent>
-            Save Changes <Kbd>S</Kbd>
+            {t("ui.saveChanges")} <Kbd>S</Kbd>
           </TooltipContent>
         </Tooltip>
         <Tooltip>
           <TooltipTrigger render={<Button variant="outline" />}>
-            Print
+            {t("examples.kbd.print")}
           </TooltipTrigger>
           <TooltipContent>
             Print Document{" "}
             <KbdGroup>
-              <Kbd>{t("examples.pdd6a02a5")}</Kbd>
+              <Kbd>{t("examples.shared.ctrl")}</Kbd>
               <Kbd>P</Kbd>
             </KbdGroup>
           </TooltipContent>

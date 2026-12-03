@@ -33,26 +33,25 @@ export function AttachmentTriggerDemo() {
           </AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>research-summary.pdf</AttachmentTitle>
-            <AttachmentDescription>{t("examples.p0186a9b5")}</AttachmentDescription>
+            <AttachmentDescription>{t("examples.attachment.openPreviewDialog")}</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label={t("examples.p2f84eea5")}>
+            <AttachmentAction aria-label={t("examples.attachment.copyLink")}>
               <CopyIcon />
             </AttachmentAction>
-            <AttachmentAction aria-label={t("examples.pd5c78005")}>
+            <AttachmentAction aria-label={t("examples.attachment.removeResearchSummaryPdf")}>
               <XIcon />
             </AttachmentAction>
           </AttachmentActions>
           <DialogTrigger asChild>
-            <AttachmentTrigger aria-label={t("examples.p63df9ab6")} />
+            <AttachmentTrigger aria-label={t("examples.attachment.previewResearchSummaryPdf")} />
           </DialogTrigger>
         </Attachment>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>research-summary.pdf</DialogTitle>
             <DialogDescription>
-              The attachment trigger fills the card and opens the dialog, while
-              the actions stay independently clickable above it.
+              {t("visitor.theAttachmentTriggerFillsTheCard")}
             </DialogDescription>
           </DialogHeader>
         </DialogContent>

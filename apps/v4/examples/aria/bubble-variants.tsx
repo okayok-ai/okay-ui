@@ -13,31 +13,30 @@ export function BubbleVariantsDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-12 py-12">
       <Bubble>
-        <BubbleContent>{t("examples.p79e570b5")}</BubbleContent>
+        <BubbleContent>{t("examples.bubble.defaultPrimaryBubble")}</BubbleContent>
       </Bubble>
       <Bubble variant="secondary" align="end">
-        <BubbleContent>{t("examples.p00421427")}</BubbleContent>
+        <BubbleContent>{t("examples.bubble.secondaryVariant")}</BubbleContent>
       </Bubble>
       <Bubble variant="muted">
         <BubbleContent>
-          This one is muted. It uses a lower emphasis color for the chat bubble.
+          {t("visitor.thisOneIsMutedItUses")}
         </BubbleContent>
-        <BubbleReactions role="img" aria-label={t("examples.pe18abc8a")}>
+        <BubbleReactions role="img" aria-label={t("examples.bubble.reactionThumbsUp")}>
           <span>👍</span>
         </BubbleReactions>
       </Bubble>
       <Bubble variant="tinted" align="end">
         <BubbleContent>
-          This one is tinted. The tint is a softer color derived from the
-          primary color.
+          {t("visitor.thisOneIsTintedTheTint")}
         </BubbleContent>
       </Bubble>
       <Bubble variant="outline">
-        <BubbleContent>{t("examples.p181a2b4e")}</BubbleContent>
+        <BubbleContent>{t("examples.bubble.alsoUseOutlinedVariant")}</BubbleContent>
       </Bubble>
       <Bubble variant="destructive" align="end">
-        <BubbleContent>{t("examples.p7221a410")}</BubbleContent>
-        <BubbleReactions role="img" aria-label={t("examples.pe85c17d0")}>
+        <BubbleContent>{t("examples.bubble.destructiveVariantReaction")}</BubbleContent>
+        <BubbleReactions role="img" aria-label={t("examples.bubble.reactionFire")}>
           <span>🔥</span>
         </BubbleReactions>
       </Bubble>

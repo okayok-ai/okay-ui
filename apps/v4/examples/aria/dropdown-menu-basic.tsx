@@ -16,7 +16,7 @@ export function DropdownMenuBasic() {
 
   return (
     <DropdownMenuTrigger>
-      <Button variant="outline">{t("examples.open")}</Button>
+      <Button variant="outline">{t("create.open")}</Button>
       <DropdownMenu>
         <DropdownMenuGroup>
           <DropdownMenuLabel>{t("examples.myAccount")}</DropdownMenuLabel>
@@ -26,8 +26,8 @@ export function DropdownMenuBasic() {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem>{t("footer.github")}</DropdownMenuItem>
-        <DropdownMenuItem>{t("examples.pf32d5a3b")}</DropdownMenuItem>
-        <DropdownMenuItem isDisabled>{t("examples.pd93d10ff")}</DropdownMenuItem>
+        <DropdownMenuItem>{t("homeCards.support")}</DropdownMenuItem>
+        <DropdownMenuItem isDisabled>{t("examples.dropdownMenu.api")}</DropdownMenuItem>
       </DropdownMenu>
     </DropdownMenuTrigger>
   )

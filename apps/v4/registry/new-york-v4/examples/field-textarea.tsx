@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldDescription,
@@ -8,19 +11,21 @@ import {
 import { Textarea } from "@/registry/new-york-v4/ui/textarea"
 
 export default function FieldTextarea() {
+  const { t } = useTranslations()
+
   return (
     <div className="w-full max-w-md">
       <FieldSet>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="feedback">Feedback</FieldLabel>
+            <FieldLabel htmlFor="feedback">{t("examples.field.feedback")}</FieldLabel>
             <Textarea
               id="feedback"
               placeholder="Your feedback helps us improve..."
               rows={4}
             />
             <FieldDescription>
-              Share your thoughts about our service.
+              {t("visitor.shareYourThoughtsAboutOurService")}
             </FieldDescription>
           </Field>
         </FieldGroup>

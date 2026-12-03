@@ -54,12 +54,12 @@ const timezones = [
 export function ComboboxWithGroupsAndSeparator() {
   const { t } = useTranslations()
   return (
-    <Combobox allowsEmptyCollection aria-label={t("examples.pd1f7dc89")}>
-      <ComboboxInput placeholder={t("examples.p74506255")} />
+    <Combobox allowsEmptyCollection aria-label={t("examples.combobox.timezone")}>
+      <ComboboxInput placeholder={t("examples.shared.selectATimezone")} />
       <ComboboxContent>
         <ComboboxList
           renderEmptyState={() => (
-            <ComboboxEmpty>{t("examples.pad997224")}</ComboboxEmpty>
+            <ComboboxEmpty>{t("examples.combobox.noTimezonesFound")}</ComboboxEmpty>
           )}
         >
           {timezones.map((group, index) => (

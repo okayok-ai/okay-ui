@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { IconFolderCode } from "@tabler/icons-react"
 import { ArrowUpRightIcon } from "lucide-react"
 
@@ -12,22 +15,23 @@ import {
 } from "@/registry/new-york-v4/ui/empty"
 
 export default function EmptyDemo() {
+  const { t } = useTranslations()
+
   return (
     <Empty>
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <IconFolderCode />
         </EmptyMedia>
-        <EmptyTitle>No Projects Yet</EmptyTitle>
+        <EmptyTitle>{t("examples.empty.noProjectsYet2")}</EmptyTitle>
         <EmptyDescription>
-          You haven&apos;t created any projects yet. Get started by creating
-          your first project.
+          {t("visitor.youHavenTCreatedAnyProjects")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <div className="flex gap-2">
-          <Button>Create Project</Button>
-          <Button variant="outline">Import Project</Button>
+          <Button>{t("examples.empty.createProject")}</Button>
+          <Button variant="outline">{t("examples.empty.importProject2")}</Button>
         </div>
       </EmptyContent>
       <Button
@@ -37,7 +41,7 @@ export default function EmptyDemo() {
         size="sm"
       >
         <a href="#">
-          Learn More <ArrowUpRightIcon />
+          {t("examples.collapsible.learnMore")} <ArrowUpRightIcon />
         </a>
       </Button>
     </Empty>

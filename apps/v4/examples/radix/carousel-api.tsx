@@ -2,6 +2,7 @@
 
 
 import { useCopy } from "@/lib/i18n/use-copy"
+import { fillMessage } from "@/lib/i18n/messages"
 import * as React from "react"
 
 import { Card, CardContent } from "@/styles/radix-nova/ui/card"
@@ -52,9 +53,10 @@ export default function CarouselDApiDemo() {
         <CarouselNext />
       </Carousel>
       <div className="py-2 text-center text-sm text-muted-foreground">
-        {copyText("Slide {current} of {count}")
-          .replace("{current}", String(current))
-          .replace("{count}", String(count))}
+        {fillMessage(copyText("Slide {current} of {count}"), {
+          current: String(current),
+          count: String(count),
+        })}
       </div>
     </div>
   )

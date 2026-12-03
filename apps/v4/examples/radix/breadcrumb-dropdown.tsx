@@ -28,7 +28,7 @@ export function BreadcrumbDropdown() {
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
-            <Link href="/">{t("examples.home")}</Link>
+            <Link href="/">{t("nav.home")}</Link>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator>
@@ -38,13 +38,13 @@ export function BreadcrumbDropdown() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button className="flex items-center gap-1">
-                {t("examples.components")}<ChevronDownIcon className="size-3.5" />
+                {t("nav.components")}<ChevronDownIcon className="size-3.5" />
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
               <DropdownMenuGroup>
-                <DropdownMenuItem>{t("examples.documentation")}</DropdownMenuItem>
-                <DropdownMenuItem>{t("examples.p94d5186b")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("common.documentation")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.breadcrumb.themes")}</DropdownMenuItem>
                 <DropdownMenuItem>{t("footer.github")}</DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>

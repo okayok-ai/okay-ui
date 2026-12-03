@@ -9,7 +9,7 @@ export function SwitchDemo() {
   return (
     <div className="flex items-center space-x-2">
       <Switch id="airplane-mode" />
-      <Label htmlFor="airplane-mode">{t("examples.p1f6bd4c6")}</Label>
+      <Label htmlFor="airplane-mode">{t("examples.switch.airplaneMode")}</Label>
     </div>
   )
 }

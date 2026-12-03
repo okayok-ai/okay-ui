@@ -17,7 +17,7 @@ export function InputGroupDemo() {
       <InputGroupAddon>
         <Search />
       </InputGroupAddon>
-      <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
+      <InputGroupAddon align="inline-end">{t("visitor.label12Results")}</InputGroupAddon>
     </InputGroup>
   )
 }

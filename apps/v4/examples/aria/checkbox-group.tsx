@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Checkbox } from "@/styles/aria-nova/ui/checkbox"
 import {
   Field,
@@ -9,13 +12,15 @@ import {
 } from "@/styles/aria-nova/ui/field"
 
 export function CheckboxGroup() {
+  const { t } = useTranslations()
+
   return (
     <FieldSet>
       <FieldLegend variant="label">
-        Show these items on the desktop:
+        {t("visitor.showTheseItemsOnTheDesktop")}
       </FieldLegend>
       <FieldDescription>
-        Select the items you want to show on the desktop.
+        {t("visitor.selectTheItemsYouWantTo")}
       </FieldDescription>
       <FieldGroup className="gap-3">
         <Field orientation="horizontal">
@@ -28,7 +33,7 @@ export function CheckboxGroup() {
             htmlFor="finder-pref-9k2-hard-disks-ljj-checkbox"
             className="font-normal"
           >
-            Hard disks
+            {t("visitor.hardDisks")}
           </FieldLabel>
         </Field>
         <Field orientation="horizontal">
@@ -41,7 +46,7 @@ export function CheckboxGroup() {
             htmlFor="finder-pref-9k2-external-disks-1yg-checkbox"
             className="font-normal"
           >
-            External disks
+            {t("visitor.externalDisks")}
           </FieldLabel>
         </Field>
         <Field orientation="horizontal">
@@ -53,7 +58,7 @@ export function CheckboxGroup() {
             htmlFor="finder-pref-9k2-cds-dvds-fzt-checkbox"
             className="font-normal"
           >
-            CDs, DVDs, and iPods
+            {t("visitor.cdsDvdsAndIpods")}
           </FieldLabel>
         </Field>
         <Field orientation="horizontal">
@@ -65,7 +70,7 @@ export function CheckboxGroup() {
             htmlFor="finder-pref-9k2-connected-servers-6l2-checkbox"
             className="font-normal"
           >
-            Connected servers
+            {t("visitor.connectedServers")}
           </FieldLabel>
         </Field>
       </FieldGroup>

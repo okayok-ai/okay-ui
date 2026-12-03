@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Dialog,
@@ -13,22 +16,24 @@ import { Input } from "@/registry/new-york-v4/ui/input"
 import { Label } from "@/registry/new-york-v4/ui/label"
 
 export default function DialogCloseButton() {
+  const { t } = useTranslations()
+
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">Share</Button>
+        <Button variant="outline">{t("create.share")}</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Share link</DialogTitle>
+          <DialogTitle>{t("examples.shareLink")}</DialogTitle>
           <DialogDescription>
-            Anyone who has this link will be able to view this.
+            {t("examples.shareDescription")}
           </DialogDescription>
         </DialogHeader>
         <div className="flex items-center gap-2">
           <div className="grid flex-1 gap-2">
             <Label htmlFor="link" className="sr-only">
-              Link
+              {t("examples.link")}
             </Label>
             <Input
               id="link"
@@ -40,7 +45,7 @@ export default function DialogCloseButton() {
         <DialogFooter className="sm:justify-start">
           <DialogClose asChild>
             <Button type="button" variant="secondary">
-              Close
+              {t("examples.close")}
             </Button>
           </DialogClose>
         </DialogFooter>

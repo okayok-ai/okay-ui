@@ -28,7 +28,7 @@ export function DropdownMenuDestructive() {
             {t("examples.edit")}</DropdownMenuItem>
           <DropdownMenuItem>
             <ShareIcon />
-            {t("examples.share")}</DropdownMenuItem>
+            {t("create.share")}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>

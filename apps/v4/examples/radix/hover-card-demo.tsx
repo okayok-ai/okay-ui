@@ -13,11 +13,11 @@ export default function HoverCardDemo() {
   return (
     <HoverCard openDelay={10} closeDelay={100}>
       <HoverCardTrigger asChild>
-        <Button variant="link">{t("examples.p06da7c80")}</Button>
+        <Button variant="link">{t("examples.hoverCard.hoverHere")}</Button>
       </HoverCardTrigger>
       <HoverCardContent className="flex w-64 flex-col gap-0.5">
         <div className="font-semibold">@nextjs</div>
-        <div>{t("examples.p23bf8ad9")}</div>
+        <div>{t("examples.hoverCard.reactFrameworkCreatedMaintained")}</div>
         <div className="mt-1 text-xs text-muted-foreground">
           Joined December 2021
         </div>

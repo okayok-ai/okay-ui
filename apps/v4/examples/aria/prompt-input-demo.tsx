@@ -147,7 +147,7 @@ export function PromptInputDemo() {
                 typeof event === "string" ? event : event.currentTarget.value
               )
             }}
-            placeholder={t("examples.pcb7da6d6")}
+            placeholder={t("examples.shared.askAgentChangeCode")}
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault()
@@ -161,7 +161,7 @@ export function PromptInputDemo() {
               size="icon-sm"
               variant="outline"
               className="rounded-full"
-              aria-label={t("examples.p137135db")}
+              aria-label={t("examples.shared.attachFiles")}
               onPress={() => inputRef.current?.click()}
             >
               <PlusIcon />

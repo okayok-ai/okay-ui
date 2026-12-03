@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
@@ -53,6 +54,8 @@ const formSchema = z.object({
 })
 
 export default function FormRhfSelect() {
+  const { t } = useTranslations()
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -80,9 +83,9 @@ export default function FormRhfSelect() {
   return (
     <Card className="w-full sm:max-w-lg">
       <CardHeader>
-        <CardTitle>Language Preferences</CardTitle>
+        <CardTitle>{t("visitor.languagePreferences")}</CardTitle>
         <CardDescription>
-          Select your preferred spoken language.
+          {t("visitor.selectYourPreferredSpokenLanguage")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -98,10 +101,10 @@ export default function FormRhfSelect() {
                 >
                   <FieldContent>
                     <FieldLabel htmlFor="form-rhf-select-language">
-                      Spoken Language
+                      {t("visitor.spokenLanguage")}
                     </FieldLabel>
                     <FieldDescription>
-                      For best results, select the language you speak.
+                      {t("visitor.forBestResultsSelectTheLanguage")}
                     </FieldDescription>
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
@@ -120,7 +123,7 @@ export default function FormRhfSelect() {
                       <SelectValue placeholder="Select" />
                     </SelectTrigger>
                     <SelectContent position="item-aligned">
-                      <SelectItem value="auto">Auto</SelectItem>
+                      <SelectItem value="auto">{t("visitor.auto")}</SelectItem>
                       <SelectSeparator />
                       {spokenLanguages.map((language) => (
                         <SelectItem key={language.value} value={language.value}>
@@ -138,10 +141,10 @@ export default function FormRhfSelect() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-rhf-select">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

@@ -24,7 +24,7 @@ export function ToolStates() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>{t("examples.pbbd9372e")}</TraceTitle>
+            <TraceTitle>{t("examples.tool.ranGitStatusShort")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -42,13 +42,13 @@ export function ToolStates() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>{t("examples.p09996948")}</TraceTitle>
+            <TraceTitle>{t("examples.shared.failedRunPnpmDev")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
           <CodeBlock size="sm">
             <CodeBlockContent wrap className="max-h-64">
-              Command timed out after 120 seconds.
+              {t("visitor.commandTimedOutAfter120Seconds")}
             </CodeBlockContent>
           </CodeBlock>
         </TraceCollapsibleContent>
@@ -57,13 +57,13 @@ export function ToolStates() {
         <TraceIcon>
           <TerminalIcon />
         </TraceIcon>
-        <TraceTitle>{t("examples.p63d0a156")}</TraceTitle>
+        <TraceTitle>{t("examples.tool.deniedRmRfDist")}</TraceTitle>
       </TraceLine>
       <TraceLine status="running">
         <TraceIcon>
           <TerminalIcon />
         </TraceIcon>
-        <TraceTitle>{t("examples.pa85d54d9")}</TraceTitle>
+        <TraceTitle>{t("examples.tool.runningPnpmTest")}</TraceTitle>
       </TraceLine>
     </Trace>
   )

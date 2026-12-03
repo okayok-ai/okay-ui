@@ -19,10 +19,10 @@ export function ContextMenuDestructive() {
     <ContextMenu>
       <ContextMenuTrigger className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm">
         <span className="hidden pointer-fine:inline-block">
-          Right click here
+          {t("visitor.rightClickHere")}
         </span>
         <span className="hidden pointer-coarse:inline-block">
-          Long press here
+          {t("visitor.longPressHere")}
         </span>
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -32,7 +32,7 @@ export function ContextMenuDestructive() {
             {t("examples.edit")}</ContextMenuItem>
           <ContextMenuItem>
             <ShareIcon />
-            {t("examples.share")}</ContextMenuItem>
+            {t("create.share")}</ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>

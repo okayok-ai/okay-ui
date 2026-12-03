@@ -27,13 +27,13 @@ export default function InputGroupIcon() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput type="email" placeholder={t("examples.p8cdbba43")} />
+        <InputGroupInput type="email" placeholder={t("examples.inputGroup.enterYourEmail")} />
         <InputGroupAddon>
           <MailIcon />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder={t("examples.p6747e707")} />
+        <InputGroupInput placeholder={t("examples.inputGroup.cardNumber")} />
         <InputGroupAddon>
           <CreditCardIcon />
         </InputGroupAddon>
@@ -42,7 +42,7 @@ export default function InputGroupIcon() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder={t("examples.p6747e707")} />
+        <InputGroupInput placeholder={t("examples.inputGroup.cardNumber")} />
         <InputGroupAddon align="inline-end">
           <StarIcon />
           <InfoIcon />

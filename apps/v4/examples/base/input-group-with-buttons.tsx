@@ -23,7 +23,7 @@ export function InputGroupWithButtons() {
         <InputGroup>
           <InputGroupInput id="input-button-13" />
           <InputGroupAddon>
-            <InputGroupButton>{t("examples.defaultLabel")}</InputGroupButton>
+            <InputGroupButton>{t("create.default")}</InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>

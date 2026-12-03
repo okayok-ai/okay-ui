@@ -22,7 +22,7 @@ export function ShimmerOnce() {
         size="sm"
         onClick={() => setKey((value) => value + 1)}
       >
-        Replay
+        {t("visitor.replay")}
       </Button>
     </div>
   )

@@ -39,9 +39,9 @@ export function SelectAlignItem() {
     <FieldGroup className="w-full max-w-xs">
       <Field orientation="horizontal">
         <FieldContent>
-          <FieldLabel htmlFor="align-item">{t("examples.p510bd426")}</FieldLabel>
+          <FieldLabel htmlFor="align-item">{t("examples.select.alignItem")}</FieldLabel>
           <FieldDescription>
-            Toggle to align the item with the trigger.
+            {t("visitor.toggleToAlignTheItemWith")}
           </FieldDescription>
         </FieldContent>
         <Switch

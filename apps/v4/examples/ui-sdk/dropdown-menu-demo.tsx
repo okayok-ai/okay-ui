@@ -22,21 +22,21 @@ export function DropdownMenuDemo() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" />}>
-        Open
+        {t("create.open")}
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-40" align="start">
         <DropdownMenuGroup>
           <DropdownMenuLabel>{t("examples.myAccount")}</DropdownMenuLabel>
           <DropdownMenuItem>
-            Profile
+            {t("examples.profile")}
             <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem>
-            Billing
+            {t("examples.billing")}
             <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem>
-            Settings
+            {t("examples.settings")}
             <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuGroup>
@@ -44,29 +44,29 @@ export function DropdownMenuDemo() {
         <DropdownMenuGroup>
           <DropdownMenuItem>{t("examples.team")}</DropdownMenuItem>
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger>{t("examples.p416bba0c")}</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger>{t("examples.dropdownMenu.inviteUsers")}</DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               <DropdownMenuItem>{t("examples.email")}</DropdownMenuItem>
               <DropdownMenuItem>{t("examples.message")}</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>{t("examples.p3c25ce15")}</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.dropdownMenu.more")}</DropdownMenuItem>
             </DropdownMenuSubContent>
           </DropdownMenuSub>
           <DropdownMenuItem>
-            New Team
+            {t("ui.tasks.newTeam")}
             <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>{t("footer.github")}</DropdownMenuItem>
-          <DropdownMenuItem>{t("examples.pf32d5a3b")}</DropdownMenuItem>
-          <DropdownMenuItem disabled>{t("examples.pd93d10ff")}</DropdownMenuItem>
+          <DropdownMenuItem>{t("homeCards.support")}</DropdownMenuItem>
+          <DropdownMenuItem disabled>{t("examples.dropdownMenu.api")}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            Log out
+            {t("examples.logOut")}
             <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuGroup>

@@ -1,6 +1,7 @@
 "use client"
 
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Alert, AlertDescription } from "@/registry/bases/base/ui/alert"
 import { Badge } from "@/registry/bases/base/ui/badge"
@@ -23,41 +24,43 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 // Agent feature descriptions.
-const agentFeatures = [
-  {
-    id: "code-reviews",
-    content: (
-      <>
-        <strong>Code reviews</strong> with full codebase context to catch{" "}
-        <strong>hard-to-find</strong> bugs.
-      </>
-    ),
-  },
-  {
-    id: "code-suggestions",
-    content: (
-      <>
-        <strong>Code suggestions</strong> validated in sandboxes before you
-        merge.
-      </>
-    ),
-  },
-  {
-    id: "root-cause",
-    content: (
-      <>
-        <strong>Root-cause analysis</strong> for production issues with
-        deployment context.{" "}
-        <Badge variant="secondary" className="bg-chart-1 text-chart-5">
-          Requires Observability Plus
-        </Badge>
-      </>
-    ),
-  },
-]
 
 export function ActivateAgentDialog() {
   const copyText = useCopy()
+  const { t } = useTranslations()
+  const agentFeatures = [
+    {
+      id: "code-reviews",
+      content: (
+        <>
+          <strong>{t("visitor.codeReviews")}</strong>{" "}
+          {t("visitor.codeReviewContext")}{" "}
+          <strong>{t("visitor.hardToFind")}</strong> {t("visitor.bugs")}
+        </>
+      ),
+    },
+    {
+      id: "code-suggestions",
+      content: (
+        <>
+          <strong>{t("visitor.codeSuggestions")}</strong>{" "}
+          {t("visitor.validatedInSandboxesBeforeYouMerge")}
+        </>
+      ),
+    },
+    {
+      id: "root-cause",
+      content: (
+        <>
+          <strong>{t("visitor.rootCauseAnalysis")}</strong>{" "}
+          {t("visitor.productionContext")}{" "}
+          <Badge variant="secondary" className="bg-chart-1 text-chart-5">
+            {t("visitor.requiresObservabilityPlus")}
+          </Badge>
+        </>
+      ),
+    },
+  ]
 
   return (
     <Card>

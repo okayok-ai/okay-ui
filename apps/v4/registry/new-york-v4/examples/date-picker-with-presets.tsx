@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { cn } from "cn"
 import { addDays, format } from "date-fns"
@@ -21,6 +22,8 @@ import {
 } from "@/registry/new-york-v4/ui/select"
 
 export default function DatePickerWithPresets() {
+  const { t } = useTranslations()
+
   const [date, setDate] = React.useState<Date>()
 
   return (
@@ -34,7 +37,7 @@ export default function DatePickerWithPresets() {
           )}
         >
           <CalendarIcon />
-          {date ? format(date, "PPP") : <span>Pick a date</span>}
+          {date ? format(date, "PPP") : <span>{t("examples.pickDate")}</span>}
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -50,10 +53,10 @@ export default function DatePickerWithPresets() {
             <SelectValue placeholder="Select" />
           </SelectTrigger>
           <SelectContent position="popper">
-            <SelectItem value="0">Today</SelectItem>
-            <SelectItem value="1">Tomorrow</SelectItem>
-            <SelectItem value="3">In 3 days</SelectItem>
-            <SelectItem value="7">In a week</SelectItem>
+            <SelectItem value="0">{t("examples.marker.today")}</SelectItem>
+            <SelectItem value="1">{t("visitor.tomorrow")}</SelectItem>
+            <SelectItem value="3">{t("visitor.in3Days")}</SelectItem>
+            <SelectItem value="7">{t("visitor.inAWeek")}</SelectItem>
           </SelectContent>
         </Select>
         <div className="rounded-md border">

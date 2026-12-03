@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   CheckIcon,
@@ -33,6 +34,8 @@ npx shadcn@latest add dialog
 Wrap the button in a \`DialogTrigger\` and put the settings form in \`DialogContent\`. Focus moves into the dialog when it opens, and **Esc** closes it.`
 
 export function MessagePattern() {
+  const { t } = useTranslations()
+
   const [copied, setCopied] = React.useState(false)
   const [feedback, setFeedback] = React.useState<"like" | "dislike" | null>(
     null
@@ -53,8 +56,7 @@ export function MessagePattern() {
         <MessageContent className="gap-2">
           <Bubble align="end" variant="muted">
             <BubbleContent>
-              How do I add a settings dialog? It should open from the gear icon
-              in the header.
+              {t("visitor.howDoIAddASettings")}
             </BubbleContent>
           </Bubble>
           <MessageFooter>

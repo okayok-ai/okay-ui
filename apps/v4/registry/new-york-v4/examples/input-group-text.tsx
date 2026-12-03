@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   InputGroup,
   InputGroupAddon,
@@ -7,6 +10,8 @@ import {
 } from "@/registry/new-york-v4/ui/input-group"
 
 export default function InputGroupTextExample() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid w-full max-w-sm gap-6">
       <InputGroup>
@@ -37,7 +42,7 @@ export default function InputGroupTextExample() {
         <InputGroupTextarea placeholder="Enter your message" />
         <InputGroupAddon align="block-end">
           <InputGroupText className="text-xs text-muted-foreground">
-            120 characters left
+            {t("visitor.label120CharactersLeft")}
           </InputGroupText>
         </InputGroupAddon>
       </InputGroup>

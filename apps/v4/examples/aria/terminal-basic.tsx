@@ -31,7 +31,7 @@ export function TerminalBasic() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>{t("examples.pd3923200")}</TraceTitle>
+            <TraceTitle>{t("examples.terminal.ranPnpmBuild")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>

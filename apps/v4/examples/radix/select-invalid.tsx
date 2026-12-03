@@ -15,20 +15,20 @@ export function SelectInvalid() {
   const { t } = useTranslations()
   return (
     <Field data-invalid className="w-full max-w-48">
-      <FieldLabel>{t("examples.p62ee7744")}</FieldLabel>
+      <FieldLabel>{t("examples.select.fruit")}</FieldLabel>
       <Select>
         <SelectTrigger aria-invalid>
-          <SelectValue placeholder={t("examples.p5fc7c535")} />
+          <SelectValue placeholder={t("examples.select.aFruit")} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectItem value="apple">{t("examples.p476432a3")}</SelectItem>
-            <SelectItem value="banana">{t("examples.pfc6fae10")}</SelectItem>
-            <SelectItem value="blueberry">{t("examples.pcf4c8275")}</SelectItem>
+            <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+            <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+            <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
           </SelectGroup>
         </SelectContent>
       </Select>
-      <FieldError>{t("examples.p640ad85c")}</FieldError>
+      <FieldError>{t("examples.select.aFruit2")}</FieldError>
     </Field>
   )
 }

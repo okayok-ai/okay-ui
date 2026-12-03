@@ -36,7 +36,7 @@ export function SelectGroups() {
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>{t("examples.pcb05f92a")}</SelectLabel>
+          <SelectLabel>{t("examples.select.fruits")}</SelectLabel>
           {fruits.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}
@@ -45,7 +45,7 @@ export function SelectGroups() {
         </SelectGroup>
         <SelectSeparator />
         <SelectGroup>
-          <SelectLabel>{t("examples.p2a4dba76")}</SelectLabel>
+          <SelectLabel>{t("examples.select.vegetables")}</SelectLabel>
           {vegetables.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}

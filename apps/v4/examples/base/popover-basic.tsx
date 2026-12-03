@@ -18,13 +18,13 @@ export function PopoverBasic() {
     <>
       <Popover>
         <PopoverTrigger render={<Button variant="outline" className="w-fit" />}>
-          Open Popover
+          {t("examples.shared.openPopover")}
         </PopoverTrigger>
         <PopoverContent align="start">
           <PopoverHeader>
             <PopoverTitle>{t("examples.dimensions")}</PopoverTitle>
             <PopoverDescription>
-              Set the dimensions for the layer.
+              {t("visitor.setTheDimensionsForTheLayer")}
             </PopoverDescription>
           </PopoverHeader>
         </PopoverContent>

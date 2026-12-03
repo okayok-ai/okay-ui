@@ -19,7 +19,7 @@ export default function CheckboxDemo() {
     <FieldGroup className="max-w-sm">
       <Field orientation="horizontal">
         <Checkbox id="terms-checkbox" name="terms-checkbox" />
-        <Label htmlFor="terms-checkbox">{t("examples.p300b07e8")}</Label>
+        <Label htmlFor="terms-checkbox">{t("examples.shared.acceptTermsAndConditions")}</Label>
       </Field>
       <Field orientation="horizontal">
         <Checkbox
@@ -29,10 +29,10 @@ export default function CheckboxDemo() {
         />
         <FieldContent>
           <FieldLabel htmlFor="terms-checkbox-2">
-            Accept terms and conditions
+            {t("examples.shared.acceptTermsAndConditions")}
           </FieldLabel>
           <FieldDescription>
-            By clicking this checkbox, you agree to the terms.
+            {t("visitor.byClickingThisCheckboxYouAgree")}
           </FieldDescription>
         </FieldContent>
       </Field>
@@ -46,7 +46,7 @@ export default function CheckboxDemo() {
           <FieldContent>
             <FieldTitle>{t("examples.enableNotifications")}</FieldTitle>
             <FieldDescription>
-              You can enable or disable notifications at any time.
+              {t("visitor.youCanEnableOrDisableNotifications")}
             </FieldDescription>
           </FieldContent>
         </Field>

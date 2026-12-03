@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   IconCheck,
@@ -22,6 +23,8 @@ import {
 } from "@/registry/new-york-v4/ui/popover"
 
 export default function InputGroupButtonExample() {
+  const { t } = useTranslations()
+
   const { copyToClipboard, isCopied } = useCopyToClipboard()
   const [isFavorite, setIsFavorite] = React.useState(false)
 
@@ -55,8 +58,8 @@ export default function InputGroupButtonExample() {
             align="start"
             className="flex flex-col gap-1 rounded-xl text-sm"
           >
-            <p className="font-medium">Your connection is not secure.</p>
-            <p>You should not enter any sensitive information on this site.</p>
+            <p className="font-medium">{t("examples.inputGroup.connectionIsNotSecure")}</p>
+            <p>{t("examples.inputGroup.enterAnySensitiveInformation")}</p>
           </PopoverContent>
         </Popover>
         <InputGroupAddon className="pl-1.5 text-muted-foreground">
@@ -78,7 +81,7 @@ export default function InputGroupButtonExample() {
       <InputGroup>
         <InputGroupInput placeholder="Type to search..." />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton variant="secondary">Search</InputGroupButton>
+          <InputGroupButton variant="secondary">{t("create.search")}</InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
     </div>

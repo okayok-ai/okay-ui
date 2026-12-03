@@ -24,29 +24,29 @@ export function InputGroupBlockEnd() {
       <Field>
         <FieldLabel htmlFor="block-end-input">{t("examples.input")}</FieldLabel>
         <InputGroup className="h-auto">
-          <InputGroupInput id="block-end-input" placeholder={t("examples.p01f20462")} />
+          <InputGroupInput id="block-end-input" placeholder={t("examples.inputGroup.enterAmount")} />
           <InputGroupAddon align="block-end">
             <InputGroupText>USD</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
-        <FieldDescription>{t("examples.p324ba305")}</FieldDescription>
+        <FieldDescription>{t("examples.inputGroup.footerPositionedBelowInput")}</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="block-end-textarea">{t("examples.p181339fc")}</FieldLabel>
+        <FieldLabel htmlFor="block-end-textarea">{t("examples.inputGroup.textarea")}</FieldLabel>
         <InputGroup>
           <InputGroupTextarea
             id="block-end-textarea"
-            placeholder={t("examples.p7b01f9dc")}
+            placeholder={t("examples.inputGroup.writeAComment")}
           />
           <InputGroupAddon align="block-end">
             <InputGroupText>0/280</InputGroupText>
             <InputGroupButton variant="default" size="sm" className="ml-auto">
-              Post
+              {t("visitor.post")}
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
         <FieldDescription>
-          Footer positioned below the textarea.
+          {t("visitor.footerPositionedBelowTheTextarea")}
         </FieldDescription>
       </Field>
     </FieldGroup>

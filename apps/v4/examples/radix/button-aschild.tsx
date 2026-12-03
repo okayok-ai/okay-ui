@@ -9,7 +9,7 @@ export default function ButtonAsChild() {
   const { t } = useTranslations()
   return (
     <Button asChild>
-      <Link href="/login">{t("examples.p4e5a2893")}</Link>
+      <Link href="/login">{t("blocks.login")}</Link>
     </Button>
   )
 }

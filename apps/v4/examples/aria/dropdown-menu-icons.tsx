@@ -21,7 +21,7 @@ export function DropdownMenuIcons() {
 
   return (
     <DropdownMenuTrigger>
-      <Button variant="outline">{t("examples.open")}</Button>
+      <Button variant="outline">{t("create.open")}</Button>
       <DropdownMenu>
         <DropdownMenuItem>
           <UserIcon />

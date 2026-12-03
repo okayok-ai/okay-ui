@@ -23,8 +23,8 @@ export function DrawerScrollableContent() {
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>{t("examples.pcd430bc0")}</DrawerTitle>
-          <DrawerDescription>{t("examples.p936bfd96")}</DrawerDescription>
+          <DrawerTitle>{t("examples.drawer.moveGoal")}</DrawerTitle>
+          <DrawerDescription>{t("examples.drawer.setDailyActivityGoal")}</DrawerDescription>
         </DrawerHeader>
         <div className="no-scrollbar overflow-y-auto px-4">
           {Array.from({ length: 10 }).map((_, index) => (
@@ -45,7 +45,7 @@ export function DrawerScrollableContent() {
         <DrawerFooter>
           <Button>{t("examples.submit")}</Button>
           <DrawerClose asChild>
-            <Button variant="outline">{t("examples.cancel")}</Button>
+            <Button variant="outline">{t("common.cancel")}</Button>
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>

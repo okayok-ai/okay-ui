@@ -41,13 +41,13 @@ export function CodeBlockActionsExample() {
         <CodeBlockHeader>
           <CodeBlockTitle>
             <TerminalIcon />
-            Terminal
+            {t("visitor.terminal")}
           </CodeBlockTitle>
           <CodeBlockActions>
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label={t("examples.pa7392043")}
+              aria-label={t("examples.codeBlock.wrapLines")}
               aria-pressed={wrap}
               className="aria-pressed:text-foreground"
               onClick={() => setWrap(!wrap)}

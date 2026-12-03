@@ -23,7 +23,7 @@ export function MessageGroupDemo() {
           <MessageAvatar />
           <MessageContent>
             <Bubble variant="muted">
-              <BubbleContent>{t("examples.p39e14028")}</BubbleContent>
+              <BubbleContent>{t("examples.message.checkedTheRegistryAddresses")}</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>
@@ -37,7 +37,7 @@ export function MessageGroupDemo() {
           <MessageContent>
             <Bubble variant="muted">
               <BubbleContent>
-                The component and example JSON now live under the UI registry.
+                {t("visitor.theComponentAndExampleJsonNow")}
               </BubbleContent>
             </Bubble>
           </MessageContent>

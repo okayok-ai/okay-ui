@@ -16,13 +16,13 @@ export function ResizableVertical() {
     >
       <ResizablePanel defaultSize="25%">
         <div className="flex h-full items-center justify-center p-6">
-          <span className="font-semibold">{t("examples.p31341c6f")}</span>
+          <span className="font-semibold">{t("examples.resizable.header")}</span>
         </div>
       </ResizablePanel>
       <ResizableHandle />
       <ResizablePanel defaultSize="75%">
         <div className="flex h-full items-center justify-center p-6">
-          <span className="font-semibold">{t("examples.p4f9be057")}</span>
+          <span className="font-semibold">{t("examples.resizable.content")}</span>
         </div>
       </ResizablePanel>
     </ResizablePanelGroup>

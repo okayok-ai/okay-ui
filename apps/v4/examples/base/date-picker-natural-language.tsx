@@ -42,12 +42,12 @@ export function DatePickerNaturalLanguage() {
 
   return (
     <Field className="mx-auto max-w-xs">
-      <FieldLabel htmlFor="date-optional">{t("examples.p7a417593")}</FieldLabel>
+      <FieldLabel htmlFor="date-optional">{t("examples.datePicker.scheduleDate")}</FieldLabel>
       <InputGroup>
         <InputGroupInput
           id="date-optional"
           value={value}
-          placeholder={t("examples.p1947d638")}
+          placeholder={t("examples.datePicker.tomorrowOrNextWeek")}
           onChange={(e) => {
             setValue(e.target.value)
             const date = parseDate(e.target.value)
@@ -70,12 +70,12 @@ export function DatePickerNaturalLanguage() {
                   id="date-picker"
                   variant="ghost"
                   size="icon-xs"
-                  aria-label={t("examples.pb84a6ecb")}
+                  aria-label={t("examples.datePicker.selectDate")}
                 />
               }
             >
               <CalendarIcon />
-              <span className="sr-only">{t("examples.pb84a6ecb")}</span>
+              <span className="sr-only">{t("examples.datePicker.selectDate")}</span>
             </PopoverTrigger>
             <PopoverContent
               className="w-auto overflow-hidden p-0"

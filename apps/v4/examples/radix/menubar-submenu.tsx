@@ -23,16 +23,16 @@ export function MenubarSubmenu() {
         <MenubarTrigger>{t("examples.file")}</MenubarTrigger>
         <MenubarContent>
           <MenubarSub>
-            <MenubarSubTrigger>{t("examples.share")}</MenubarSubTrigger>
+            <MenubarSubTrigger>{t("create.share")}</MenubarSubTrigger>
             <MenubarSubContent>
-              <MenubarItem>{t("examples.p09406ac2")}</MenubarItem>
-              <MenubarItem>{t("examples.pf1702b46")}</MenubarItem>
-              <MenubarItem>{t("examples.p70440046")}</MenubarItem>
+              <MenubarItem>{t("examples.menubar.emailLink")}</MenubarItem>
+              <MenubarItem>{t("examples.menubar.messages")}</MenubarItem>
+              <MenubarItem>{t("typeset.item.notes")}</MenubarItem>
             </MenubarSubContent>
           </MenubarSub>
           <MenubarSeparator />
           <MenubarItem>
-            Print... <MenubarShortcut>⌘P</MenubarShortcut>
+            {t("visitor.print")} <MenubarShortcut>⌘P</MenubarShortcut>
           </MenubarItem>
         </MenubarContent>
       </MenubarMenu>
@@ -40,24 +40,24 @@ export function MenubarSubmenu() {
         <MenubarTrigger>{t("examples.edit")}</MenubarTrigger>
         <MenubarContent>
           <MenubarItem>
-            Undo <MenubarShortcut>⌘Z</MenubarShortcut>
+            {t("create.undo")} <MenubarShortcut>⌘Z</MenubarShortcut>
           </MenubarItem>
           <MenubarItem>
-            Redo <MenubarShortcut>⇧⌘Z</MenubarShortcut>
+            {t("create.redo")} <MenubarShortcut>⇧⌘Z</MenubarShortcut>
           </MenubarItem>
           <MenubarSeparator />
           <MenubarSub>
-            <MenubarSubTrigger>{t("examples.pdf251b06")}</MenubarSubTrigger>
+            <MenubarSubTrigger>{t("examples.menubar.find2")}</MenubarSubTrigger>
             <MenubarSubContent>
-              <MenubarItem>{t("examples.p15943f58")}</MenubarItem>
-              <MenubarItem>{t("examples.pdeadc9fe")}</MenubarItem>
-              <MenubarItem>{t("examples.pc334d66b")}</MenubarItem>
+              <MenubarItem>{t("examples.menubar.find")}</MenubarItem>
+              <MenubarItem>{t("examples.menubar.findNext")}</MenubarItem>
+              <MenubarItem>{t("examples.menubar.findPrevious")}</MenubarItem>
             </MenubarSubContent>
           </MenubarSub>
           <MenubarSeparator />
-          <MenubarItem>{t("examples.p38d13bda")}</MenubarItem>
-          <MenubarItem>{t("examples.copy")}</MenubarItem>
-          <MenubarItem>{t("examples.pdb248300")}</MenubarItem>
+          <MenubarItem>{t("examples.shared.cut")}</MenubarItem>
+          <MenubarItem>{t("common.copy")}</MenubarItem>
+          <MenubarItem>{t("examples.shared.paste")}</MenubarItem>
         </MenubarContent>
       </MenubarMenu>
     </Menubar>

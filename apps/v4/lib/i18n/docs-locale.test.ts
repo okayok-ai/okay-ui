@@ -230,8 +230,8 @@ describe("interface copy", () => {
 
     expect(translate(zh, "examples.editProfile")).toBe("编辑资料")
     expect(translate(en, "examples.editProfile")).toBe("Edit profile")
-    expect(translate(zh, "examples.cancel")).toBe("取消")
-    expect(translate(en, "examples.cancel")).toBe("Cancel")
+    expect(translate(zh, "common.cancel")).toBe("取消")
+    expect(translate(en, "common.cancel")).toBe("Cancel")
     expect(translate(zh, "examples.saveChanges")).toBe("保存更改")
     expect(translate(en, "examples.saveChanges")).toBe("Save changes")
     expect(translate(zh, "examples.name")).toBe("姓名")

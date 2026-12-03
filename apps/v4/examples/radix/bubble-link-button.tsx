@@ -20,15 +20,15 @@ export function BubbleLinkButtonDemo() {
       <BubbleGroup>
         <Bubble variant="tinted" align="end">
           <BubbleContent asChild>
-            <button onClick={() => toast("You clicked forgot password")}>
-              I forgot my password
+            <button onClick={() => toast(t("visitor.youClickedForgotPassword"))}>
+              {t("visitor.iForgotMyPassword")}
             </button>
           </BubbleContent>
         </Bubble>
         <Bubble variant="tinted" align="end">
           <BubbleContent asChild>
-            <button onClick={() => toast("You clicked help with subscription")}>
-              I need help with my subscription
+            <button onClick={() => toast(t("visitor.youClickedHelpWithSubscription"))}>
+              {t("visitor.iNeedHelpWithMySubscription")}
             </button>
           </BubbleContent>
         </Bubble>
@@ -36,10 +36,10 @@ export function BubbleLinkButtonDemo() {
           <BubbleContent asChild>
             <button
               onClick={() =>
-                toast("You clicked something else. Talk to a human.")
+                toast(t("visitor.youClickedSomethingElseTalkTo"))
               }
             >
-              Something else. Talk to a human.
+              {t("visitor.somethingElseTalkToAHuman")}
             </button>
           </BubbleContent>
         </Bubble>

@@ -32,7 +32,7 @@ export function ItemAvatar() {
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Evil Rabbit</ItemTitle>
-          <ItemDescription>{t("examples.p35517072")}</ItemDescription>
+          <ItemDescription>{t("examples.item.lastSeen5Months")}</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button
@@ -69,9 +69,9 @@ export function ItemAvatar() {
           </div>
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>{t("examples.p5f86355c")}</ItemTitle>
+          <ItemTitle>{t("examples.shared.noTeamMembers")}</ItemTitle>
           <ItemDescription>
-            Invite your team to collaborate on this project.
+            {t("ui.noTeamMembers.inviteTeamCollaborateProject")}
           </ItemDescription>
         </ItemContent>
         <ItemActions>

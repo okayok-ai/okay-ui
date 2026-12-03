@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
@@ -32,6 +33,8 @@ const formSchema = z.object({
 })
 
 export default function FormRhfSwitch() {
+  const { t } = useTranslations()
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -59,9 +62,9 @@ export default function FormRhfSwitch() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Security Settings</CardTitle>
+        <CardTitle>{t("visitor.securitySettings")}</CardTitle>
         <CardDescription>
-          Manage your account security preferences.
+          {t("visitor.manageYourAccountSecurityPreferences")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -77,10 +80,10 @@ export default function FormRhfSwitch() {
                 >
                   <FieldContent>
                     <FieldLabel htmlFor="form-rhf-switch-twoFactor">
-                      Multi-factor authentication
+                      {t("examples.field.multiFactorAuthentication")}
                     </FieldLabel>
                     <FieldDescription>
-                      Enable multi-factor authentication to secure your account.
+                      {t("visitor.enableMultiFactorAuthenticationToSecure")}
                     </FieldDescription>
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
@@ -102,10 +105,10 @@ export default function FormRhfSwitch() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-rhf-switch">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

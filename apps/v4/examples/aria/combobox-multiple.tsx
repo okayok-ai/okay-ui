@@ -28,7 +28,7 @@ export function ComboboxMultiple() {
 
   return (
     <Combobox
-      aria-label={t("examples.paf39dd05")}
+      aria-label={t("examples.combobox.frameworks")}
       selectionMode="multiple"
       defaultValue={[frameworks[0]]}
       allowsEmptyCollection
@@ -43,7 +43,7 @@ export function ComboboxMultiple() {
       <ComboboxContent>
         <ComboboxList
           renderEmptyState={() => (
-            <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
+            <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           )}
         >
           {frameworks.map((item) => (

@@ -26,13 +26,13 @@ export function SelectGroups() {
   ]
   const allItems = [...fruits, ...vegetables]
   return (
-    <Select placeholder={t("examples.p5fc7c535")} className="w-full max-w-48">
+    <Select placeholder={t("examples.select.aFruit")} className="w-full max-w-48">
       <SelectTrigger>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>{t("examples.pcb05f92a")}</SelectLabel>
+          <SelectLabel>{t("examples.select.fruits")}</SelectLabel>
           {fruits.map((item) => (
             <SelectItem key={item.value} id={item.value}>
               {item.label}
@@ -41,7 +41,7 @@ export function SelectGroups() {
         </SelectGroup>
         <SelectSeparator />
         <SelectGroup>
-          <SelectLabel>{t("examples.p2a4dba76")}</SelectLabel>
+          <SelectLabel>{t("examples.select.vegetables")}</SelectLabel>
           {vegetables.map((item) => (
             <SelectItem key={item.value} id={item.value}>
               {item.label}

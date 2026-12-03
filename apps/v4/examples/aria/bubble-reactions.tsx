@@ -17,12 +17,12 @@ export function BubbleReactionsDemo() {
     <div className="flex w-full max-w-sm flex-col gap-12 py-12">
       <Bubble variant="muted" align="end">
         <BubbleContent>
-          I don&apos;t need tests, I know my code works.
+          {t("visitor.iDonTNeedTestsI")}
         </BubbleContent>
         <BubbleReactions
           align="start"
           role="img"
-          aria-label={t("examples.pef3a7017")}
+          aria-label={t("examples.bubble.reactionsThumbsUpSurprised")}
         >
           <span>👍</span>
           <span>😮</span>
@@ -30,12 +30,11 @@ export function BubbleReactionsDemo() {
       </Bubble>
       <Bubble variant="muted">
         <BubbleContent>
-          Bold. Fine I&apos;ll add some tests. I&apos;ll let you know when
-          they&apos;re done.
+          {t("visitor.boldFineILlAddSome")}
         </BubbleContent>
         <BubbleReactions
           role="img"
-          aria-label={t("examples.p6dfc4462")}
+          aria-label={t("examples.bubble.reactionsEyesRocket2")}
         >
           <span>👀</span>
           <span>🚀</span>
@@ -44,27 +43,27 @@ export function BubbleReactionsDemo() {
       </Bubble>
       <Bubble variant="default" align="end">
         <BubbleContent>
-          Tests passed on the first try. All 142 of them. Looking good!
+          {t("visitor.testsPassedOnTheFirstTry")}
         </BubbleContent>
         <BubbleReactions
           side="top"
           align="start"
           role="img"
-          aria-label={t("examples.p1ac5ebce")}
+          aria-label={t("examples.bubble.reactionsPartyPopperClapping")}
         >
           <span>🎉</span>
           <span>👏</span>
         </BubbleReactions>
       </Bubble>
       <Bubble variant="destructive">
-        <BubbleContent>{t("examples.pd6bc3426")}</BubbleContent>
+        <BubbleContent>{t("examples.bubble.sureRunCommand")}</BubbleContent>
         <BubbleReactions>
           <Button
             variant="ghost"
             size="xs"
-            onClick={() => toast.success("You clicked yes, running command...")}
+            onClick={() => toast.success(t("visitor.youClickedYesRunningCommand"))}
           >
-            Yes, run it
+            {t("visitor.yesRunIt")}
           </Button>
         </BubbleReactions>
       </Bubble>

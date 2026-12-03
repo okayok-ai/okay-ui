@@ -22,16 +22,15 @@ export function EmptyInCard() {
         <EmptyMedia variant="icon">
           <FolderIcon />
         </EmptyMedia>
-        <EmptyTitle>{t("examples.pcac330d7")}</EmptyTitle>
+        <EmptyTitle>{t("examples.empty.noProjectsYet")}</EmptyTitle>
         <EmptyDescription>
-          You haven&apos;t created any projects yet. Get started by creating
-          your first project.
+          {t("visitor.youHavenTCreatedAnyProjects")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <div className="flex gap-2">
-          <LinkButton href="#">{t("examples.pa8d8ff51")}</LinkButton>
-          <Button variant="outline">{t("examples.p447a25af")}</Button>
+          <LinkButton href="#">{t("examples.empty.createProject2")}</LinkButton>
+          <Button variant="outline">{t("examples.empty.importProject")}</Button>
         </div>
         <LinkButton href="#" variant="link" className="text-muted-foreground">
           {t("examples.learnMore")}<ArrowUpRightIcon />

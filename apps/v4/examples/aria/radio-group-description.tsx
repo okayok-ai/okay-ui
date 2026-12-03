@@ -14,32 +14,32 @@ export function RadioGroupDescription() {
 
   return (
     <RadioGroup
-      aria-label={t("examples.pf9160c22")}
+      aria-label={t("examples.radioGroup.density")}
       defaultValue="comfortable"
       className="w-fit"
     >
       <Field orientation="horizontal">
         <RadioGroupItem value="default" id="desc-r1" />
         <FieldContent>
-          <FieldLabel htmlFor="desc-r1">{t("examples.defaultLabel")}</FieldLabel>
+          <FieldLabel htmlFor="desc-r1">{t("create.default")}</FieldLabel>
           <FieldDescription>
-            Standard spacing for most use cases.
+            {t("visitor.standardSpacingForMostUseCases")}
           </FieldDescription>
         </FieldContent>
       </Field>
       <Field orientation="horizontal">
         <RadioGroupItem value="comfortable" id="desc-r2" />
         <FieldContent>
-          <FieldLabel htmlFor="desc-r2">{t("examples.p2313707a")}</FieldLabel>
-          <FieldDescription>{t("examples.pb1bf01c8")}</FieldDescription>
+          <FieldLabel htmlFor="desc-r2">{t("examples.radioGroup.comfortable")}</FieldLabel>
+          <FieldDescription>{t("examples.radioGroup.moreSpaceBetweenElements")}</FieldDescription>
         </FieldContent>
       </Field>
       <Field orientation="horizontal">
         <RadioGroupItem value="compact" id="desc-r3" />
         <FieldContent>
-          <FieldLabel htmlFor="desc-r3">{t("examples.p1df39aa5")}</FieldLabel>
+          <FieldLabel htmlFor="desc-r3">{t("examples.radioGroup.compact")}</FieldLabel>
           <FieldDescription>
-            Minimal spacing for dense layouts.
+            {t("visitor.minimalSpacingForDenseLayouts")}
           </FieldDescription>
         </FieldContent>
       </Field>

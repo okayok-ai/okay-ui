@@ -24,13 +24,13 @@ export function InputGroupInlineEnd() {
         <InputGroupInput
           id="inline-end-input"
           type="password"
-          placeholder={t("examples.p570591c0")}
+          placeholder={t("examples.inputGroup.enterPassword")}
         />
         <InputGroupAddon align="inline-end">
           <EyeOffIcon />
         </InputGroupAddon>
       </InputGroup>
-      <FieldDescription>{t("examples.pfa1e4000")}</FieldDescription>
+      <FieldDescription>{t("examples.inputGroup.iconPositionedEnd")}</FieldDescription>
     </Field>
   )
 }

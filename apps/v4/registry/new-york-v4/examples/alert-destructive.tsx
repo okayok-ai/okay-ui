@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { AlertCircleIcon } from "lucide-react"
 
 import {
@@ -7,12 +10,14 @@ import {
 } from "@/registry/new-york-v4/ui/alert"
 
 export default function AlertDestructive() {
+  const { t } = useTranslations()
+
   return (
     <Alert variant="destructive">
       <AlertCircleIcon />
-      <AlertTitle>Error</AlertTitle>
+      <AlertTitle>{t("examples.shared.error")}</AlertTitle>
       <AlertDescription>
-        Your session has expired. Please log in again.
+        {t("visitor.yourSessionHasExpiredPleaseLog")}
       </AlertDescription>
     </Alert>
   )

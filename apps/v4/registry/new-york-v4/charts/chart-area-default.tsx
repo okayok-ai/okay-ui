@@ -44,7 +44,7 @@ export function ChartAreaDefault() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{t("charts.card.areaChart")}</CardTitle>
+        <CardTitle>{t("charts.kind.area")}</CardTitle>
         <CardDescription>
           {t("charts.showingLast6")}
         </CardDescription>

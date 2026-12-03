@@ -1,42 +1,45 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { toast } from "sonner"
 
 import { Button } from "@/registry/new-york-v4/ui/button"
 
 export default function SonnerTypes() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex flex-wrap gap-2">
-      <Button variant="outline" onClick={() => toast("Event has been created")}>
-        Default
+      <Button variant="outline" onClick={() => toast(t("visitor.eventHasBeenCreated"))}>
+        {t("create.default")}
       </Button>
       <Button
         variant="outline"
-        onClick={() => toast.success("Event has been created")}
+        onClick={() => toast.success(t("visitor.eventHasBeenCreated"))}
       >
-        Success
-      </Button>
-      <Button
-        variant="outline"
-        onClick={() =>
-          toast.info("Be at the area 10 minutes before the event time")
-        }
-      >
-        Info
+        {t("visitor.success")}
       </Button>
       <Button
         variant="outline"
         onClick={() =>
-          toast.warning("Event start time cannot be earlier than 8am")
+          toast.info(t("visitor.beAtTheArea10Minutes"))
         }
       >
-        Warning
+        {t("examples.inputGroup.info")}
       </Button>
       <Button
         variant="outline"
-        onClick={() => toast.error("Event has not been created")}
+        onClick={() =>
+          toast.warning(t("visitor.eventStartTimeCannotBeEarlier"))
+        }
       >
-        Error
+        {t("ui.observabilityCard.warning")}
+      </Button>
+      <Button
+        variant="outline"
+        onClick={() => toast.error(t("visitor.eventHasNotBeenCreated"))}
+      >
+        {t("examples.shared.error")}
       </Button>
       <Button
         variant="outline"
@@ -54,7 +57,7 @@ export default function SonnerTypes() {
           )
         }}
       >
-        Promise
+        {t("visitor.promise")}
       </Button>
     </div>
   )

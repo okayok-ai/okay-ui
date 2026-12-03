@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ChevronDownIcon, MoreHorizontal } from "lucide-react"
 
 import {
@@ -14,6 +17,8 @@ import {
 } from "@/registry/new-york-v4/ui/input-group"
 
 export default function InputGroupDropdown() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid w-full max-w-sm gap-4">
       <InputGroup>
@@ -30,9 +35,9 @@ export default function InputGroupDropdown() {
               </InputGroupButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>Settings</DropdownMenuItem>
-              <DropdownMenuItem>Copy path</DropdownMenuItem>
-              <DropdownMenuItem>Open location</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.settings")}</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.inputGroup.copyPath")}</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.inputGroup.openLocation")}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </InputGroupAddon>
@@ -43,13 +48,13 @@ export default function InputGroupDropdown() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <InputGroupButton variant="ghost" className="pr-1.5! text-xs">
-                Search In... <ChevronDownIcon className="size-3" />
+                {t("visitor.searchIn")} <ChevronDownIcon className="size-3" />
               </InputGroupButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="[--radius:0.95rem]">
-              <DropdownMenuItem>Documentation</DropdownMenuItem>
-              <DropdownMenuItem>Blog Posts</DropdownMenuItem>
-              <DropdownMenuItem>Changelog</DropdownMenuItem>
+              <DropdownMenuItem>{t("common.documentation")}</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.inputGroup.blogPosts")}</DropdownMenuItem>
+              <DropdownMenuItem>{t("nav.changelog")}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </InputGroupAddon>

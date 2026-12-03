@@ -84,7 +84,7 @@ export function ComboboxPopup() {
         </ComboboxTrigger>
         <ComboboxContent>
           <ComboboxInput showTrigger={false} placeholder={t("create.search")} />
-          <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
+          <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
             {(item) => (
               <ComboboxItem key={item.code} value={item}>

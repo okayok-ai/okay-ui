@@ -23,9 +23,9 @@ export function ComboboxInvalid() {
 
   return (
     <Combobox items={frameworks}>
-      <ComboboxInput placeholder={t("examples.p65ffe534")} aria-invalid="true" />
+      <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} aria-invalid="true" />
       <ComboboxContent>
-        <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
+        <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
         <ComboboxList>
           {(item) => (
             <ComboboxItem key={item} value={item}>

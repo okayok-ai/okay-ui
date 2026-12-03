@@ -12,14 +12,14 @@ export function InputGroupBasic() {
     <FieldGroup>
       <Field>
         <FieldLabel htmlFor="input-default-01">
-          Default (No Input Group)
+          {t("visitor.defaultNoInputGroup")}
         </FieldLabel>
-        <Input placeholder={t("examples.ped212fa1")} id="input-default-01" />
+        <Input placeholder={t("examples.inputGroup.placeholder")} id="input-default-01" />
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-group-02">{t("examples.p96038a1d")}</FieldLabel>
+        <FieldLabel htmlFor="input-group-02">{t("examples.inputGroup.inputGroup")}</FieldLabel>
         <InputGroup>
-          <InputGroupInput id="input-group-02" placeholder={t("examples.ped212fa1")} />
+          <InputGroupInput id="input-group-02" placeholder={t("examples.inputGroup.placeholder")} />
         </InputGroup>
       </Field>
       <Field data-disabled="true">
@@ -27,17 +27,17 @@ export function InputGroupBasic() {
         <InputGroup>
           <InputGroupInput
             id="input-disabled-03"
-            placeholder={t("examples.p5b6113cf")}
+            placeholder={t("examples.inputGroup.thisFieldIsDisabled")}
             disabled
           />
         </InputGroup>
       </Field>
       <Field data-invalid="true">
-        <FieldLabel htmlFor="input-invalid-04">{t("examples.p54e07aad")}</FieldLabel>
+        <FieldLabel htmlFor="input-invalid-04">{t("examples.inputGroup.invalid")}</FieldLabel>
         <InputGroup>
           <InputGroupInput
             id="input-invalid-04"
-            placeholder={t("examples.p31f7cfc5")}
+            placeholder={t("examples.inputGroup.thisFieldIsInvalid")}
             aria-invalid="true"
           />
         </InputGroup>

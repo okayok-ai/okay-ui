@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
@@ -32,6 +33,8 @@ const formSchema = z.object({
 })
 
 export default function FormRhfTextarea() {
+  const { t } = useTranslations()
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -59,9 +62,9 @@ export default function FormRhfTextarea() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Personalization</CardTitle>
+        <CardTitle>{t("visitor.personalization")}</CardTitle>
         <CardDescription>
-          Customize your experience by telling us more about yourself.
+          {t("visitor.customizeYourExperienceByTellingUs")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -73,7 +76,7 @@ export default function FormRhfTextarea() {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-rhf-textarea-about">
-                    More about you
+                    {t("visitor.moreAboutYou")}
                   </FieldLabel>
                   <Textarea
                     {...field}
@@ -83,8 +86,7 @@ export default function FormRhfTextarea() {
                     className="min-h-[120px]"
                   />
                   <FieldDescription>
-                    Tell us more about yourself. This will be used to help us
-                    personalize your experience.
+                    {t("visitor.tellUsMoreAboutYourselfThis")}
                   </FieldDescription>
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
@@ -98,10 +100,10 @@ export default function FormRhfTextarea() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-rhf-textarea">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

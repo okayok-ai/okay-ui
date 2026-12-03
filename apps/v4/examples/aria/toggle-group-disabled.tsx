@@ -12,13 +12,13 @@ export function ToggleGroupDisabled() {
   const { t } = useTranslations()
   return (
     <ToggleGroup isDisabled>
-      <ToggleGroupItem id="bold" aria-label={t("examples.p89c9b295")}>
+      <ToggleGroupItem id="bold" aria-label={t("examples.toggle.bold")}>
         <Bold />
       </ToggleGroupItem>
-      <ToggleGroupItem id="italic" aria-label={t("examples.p4b92b97e")}>
+      <ToggleGroupItem id="italic" aria-label={t("examples.toggle.italic")}>
         <Italic />
       </ToggleGroupItem>
-      <ToggleGroupItem id="strikethrough" aria-label={t("examples.pd42925c9")}>
+      <ToggleGroupItem id="strikethrough" aria-label={t("examples.toggleGroup.toggleStrikethrough")}>
         <Underline />
       </ToggleGroupItem>
     </ToggleGroup>

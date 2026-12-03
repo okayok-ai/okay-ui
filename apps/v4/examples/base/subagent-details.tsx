@@ -25,7 +25,7 @@ export function SubagentDetails() {
             <TraceIcon>
               <CircleCheckIcon />
             </TraceIcon>
-            <TraceTitle>{t("examples.p8b09d644")}</TraceTitle>
+            <TraceTitle>{t("examples.subagent.ranTheResearchAgent")}</TraceTitle>
             <TraceDescription>48s</TraceDescription>
           </TraceLine>
         </TraceCollapsibleTrigger>
@@ -36,13 +36,13 @@ export function SubagentDetails() {
               runCommand
             </Badge>
           </div>
-          <p>{t("examples.pec047c0c")}</p>
+          <p>{t("examples.subagent.findOutWhyImage")}</p>
           <Trace>
             <TraceLine>
               <TraceIcon>
                 <CircleCheckIcon />
               </TraceIcon>
-              <TraceTitle>{t("examples.pe2ef05d9")}</TraceTitle>
+              <TraceTitle>{t("examples.subagent.ranGrepRnCache")}</TraceTitle>
             </TraceLine>
             <TraceLine>
               <TraceIcon>
@@ -53,7 +53,7 @@ export function SubagentDetails() {
               </TraceTitle>
             </TraceLine>
           </Trace>
-          <p>{t("examples.p049ec995")}</p>
+          <p>{t("examples.subagent.cacheKeyedCommitSha")}</p>
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Trace>

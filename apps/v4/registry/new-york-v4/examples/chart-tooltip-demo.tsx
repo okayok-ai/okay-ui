@@ -1,14 +1,17 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { cn } from "cn"
 
 export default function Component() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid aspect-video w-full max-w-md justify-center text-foreground md:grid-cols-2 [&>div]:relative [&>div]:flex [&>div]:h-[137px] [&>div]:w-[224px] [&>div]:items-center [&>div]:justify-center [&>div]:p-4">
       <div>
         <div className="absolute top-[45px] left-[-35px] z-10 text-sm font-medium">
-          Label
+          {t("examples.inputGroup.label")}
         </div>
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -41,7 +44,7 @@ export default function Component() {
       </div>
       <div className="items-end">
         <div className="absolute top-[0px] left-[122px] z-10 text-sm font-medium">
-          Name
+          {t("examples.name")}
         </div>
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -84,7 +87,7 @@ export default function Component() {
       </div>
       <div className="items-start! justify-start!">
         <div className="absolute top-[60px] left-[50px] z-10 text-sm font-medium">
-          Indicator
+          {t("visitor.indicator")}
         </div>
         <TooltipDemo
           label="Browser"

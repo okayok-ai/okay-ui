@@ -44,7 +44,7 @@ export function ChartRadarDefault() {
   return (
     <Card>
       <CardHeader className="items-center pb-4">
-        <CardTitle>{t("charts.card.radarChart")}</CardTitle>
+        <CardTitle>{t("charts.kind.radar")}</CardTitle>
         <CardDescription>
           {t("charts.showingLast6")}
         </CardDescription>

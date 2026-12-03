@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import Form from "next/form"
 import { toast } from "sonner"
@@ -37,6 +38,8 @@ import { complexFormAction } from "./form-next-complex-action"
 import { addons, type FormState } from "./form-next-complex-schema"
 
 export default function FormNextComplex() {
+  const { t } = useTranslations()
+
   const [formState, formAction, pending] = React.useActionState<
     FormState,
     FormData
@@ -65,9 +68,9 @@ export default function FormNextComplex() {
         <Form action={formAction} id="subscription-form">
           <FieldGroup>
             <FieldSet data-invalid={!!formState.errors?.plan?.length}>
-              <FieldLegend>Subscription Plan</FieldLegend>
+              <FieldLegend>{t("examples.subscriptionPlan")}</FieldLegend>
               <FieldDescription>
-                Choose your subscription plan.
+                {t("visitor.chooseYourSubscriptionPlan")}
               </FieldDescription>
               <RadioGroup
                 name="plan"
@@ -78,9 +81,9 @@ export default function FormNextComplex() {
                 <FieldLabel htmlFor="basic">
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <FieldTitle>Basic</FieldTitle>
+                      <FieldTitle>{t("visitor.basic")}</FieldTitle>
                       <FieldDescription>
-                        For individuals and small teams
+                        {t("examples.questionnaire.individualsSmallTeams")}
                       </FieldDescription>
                     </FieldContent>
                     <RadioGroupItem value="basic" id="basic" />
@@ -89,9 +92,9 @@ export default function FormNextComplex() {
                 <FieldLabel htmlFor="pro">
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <FieldTitle>Pro</FieldTitle>
+                      <FieldTitle>{t("examples.radioGroup.pro")}</FieldTitle>
                       <FieldDescription>
-                        For businesses with higher demands
+                        {t("visitor.forBusinessesWithHigherDemands")}
                       </FieldDescription>
                     </FieldContent>
                     <RadioGroupItem value="pro" id="pro" />
@@ -104,7 +107,7 @@ export default function FormNextComplex() {
             </FieldSet>
             <FieldSeparator />
             <Field data-invalid={!!formState.errors?.billingPeriod?.length}>
-              <FieldLabel htmlFor="billingPeriod">Billing Period</FieldLabel>
+              <FieldLabel htmlFor="billingPeriod">{t("visitor.billingPeriod")}</FieldLabel>
               <Select
                 name="billingPeriod"
                 defaultValue={formState.values.billingPeriod}
@@ -115,12 +118,12 @@ export default function FormNextComplex() {
                   <SelectValue placeholder="Select" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="monthly">Monthly</SelectItem>
-                  <SelectItem value="yearly">Yearly</SelectItem>
+                  <SelectItem value="monthly">{t("visitor.monthly")}</SelectItem>
+                  <SelectItem value="yearly">{t("visitor.yearly")}</SelectItem>
                 </SelectContent>
               </Select>
               <FieldDescription>
-                Choose how often you want to be billed.
+                {t("visitor.chooseHowOftenYouWantTo")}
               </FieldDescription>
               {formState.errors?.billingPeriod && (
                 <FieldError>{formState.errors.billingPeriod[0]}</FieldError>
@@ -128,9 +131,9 @@ export default function FormNextComplex() {
             </Field>
             <FieldSeparator />
             <FieldSet>
-              <FieldLegend>Add-ons</FieldLegend>
+              <FieldLegend>{t("visitor.addOns")}</FieldLegend>
               <FieldDescription>
-                Select additional features you&apos;d like to include.
+                {t("visitor.selectAdditionalFeaturesYouDLike")}
               </FieldDescription>
               <FieldGroup data-slot="checkbox-group">
                 {addons.map((addon) => (
@@ -164,10 +167,10 @@ export default function FormNextComplex() {
             <Field orientation="horizontal">
               <FieldContent>
                 <FieldLabel htmlFor="emailNotifications">
-                  Email Notifications
+                  {t("ui.preferences.emailNotifications")}
                 </FieldLabel>
                 <FieldDescription>
-                  Receive email updates about your subscription
+                  {t("visitor.receiveEmailUpdatesAboutYourSubscription")}
                 </FieldDescription>
               </FieldContent>
               <Switch

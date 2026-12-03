@@ -15,12 +15,12 @@ export function PopoverBasic() {
 
   return (
     <PopoverTrigger>
-      <Button variant="outline">{t("examples.p3979cd24")}</Button>
+      <Button variant="outline">{t("examples.shared.openPopover")}</Button>
       <Popover placement="bottom start">
         <PopoverHeader>
           <PopoverTitle>{t("examples.dimensions")}</PopoverTitle>
           <PopoverDescription>
-            Set the dimensions for the layer.
+            {t("visitor.setTheDimensionsForTheLayer")}
           </PopoverDescription>
         </PopoverHeader>
       </Popover>

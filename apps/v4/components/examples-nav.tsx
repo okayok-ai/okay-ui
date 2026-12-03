@@ -91,7 +91,7 @@ function ExampleLink({
       {example.name === "Examples"
         ? t("pages.examples")
         : example.name === "Dashboard"
-          ? t("pages.dashboard")
+          ? t("home.dashboardAlt")
           : example.name === "Tasks"
             ? t("pages.tasks")
             : example.name === "Playground"

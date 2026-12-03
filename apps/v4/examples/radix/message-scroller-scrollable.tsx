@@ -39,9 +39,9 @@ export function MessageScrollerScrollable() {
     <div className="mx-auto flex w-full max-w-sm flex-col gap-4">
       <Card className="h-140 w-full gap-0 overflow-hidden">
         <CardHeader className="gap-1 border-b">
-          <CardTitle>{t("examples.p5f69b9e4")}</CardTitle>
+          <CardTitle>{t("examples.messageScroller.scrollStatus")}</CardTitle>
           <CardDescription>
-            Where the reader can go scroll to based on current scroll position.
+            {t("visitor.whereTheReaderCanGoScroll")}
           </CardDescription>
         </CardHeader>
         <MessageScrollerProvider defaultScrollPosition="start">
@@ -59,7 +59,7 @@ export function MessageScrollerScrollable() {
         </MessageScrollerProvider>
       </Card>
       <div className="px-0.5 text-center text-xs text-muted-foreground">
-        Scroll the transcript to see the footer update.
+        {t("visitor.scrollTheTranscriptToSeeThe")}
       </div>
     </div>
   )

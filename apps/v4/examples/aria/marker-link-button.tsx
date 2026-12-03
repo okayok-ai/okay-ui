@@ -15,7 +15,7 @@ export function MarkerLinkButtonDemo() {
         <MarkerIcon>
           <GitBranchIcon />
         </MarkerIcon>
-        <MarkerContent>{t("examples.p845eb0d8")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.viewThePullRequest")}</MarkerContent>
       </Marker>
       <Marker
         className="transition-colors hover:text-foreground"
@@ -23,14 +23,14 @@ export function MarkerLinkButtonDemo() {
           <button
             {...props}
             type="button"
-            onClick={() => toast("You clicked the revert button")}
+            onClick={() => toast(t("visitor.youClickedTheRevertButton"))}
           />
         )}
       >
         <MarkerIcon>
           <RotateCcwIcon />
         </MarkerIcon>
-        <MarkerContent>{t("examples.pc6445468")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.revertThisChange")}</MarkerContent>
       </Marker>
     </div>
   )

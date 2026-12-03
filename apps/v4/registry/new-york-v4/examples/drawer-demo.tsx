@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Minus, Plus } from "lucide-react"
 import { Bar, BarChart, ResponsiveContainer } from "recharts"
@@ -59,6 +60,8 @@ const data = [
 ]
 
 export default function DrawerDemo() {
+  const { t } = useTranslations()
+
   const [goal, setGoal] = React.useState(350)
 
   function onClick(adjustment: number) {
@@ -68,13 +71,13 @@ export default function DrawerDemo() {
   return (
     <Drawer>
       <DrawerTrigger asChild>
-        <Button variant="outline">Open Drawer</Button>
+        <Button variant="outline">{t("examples.drawer.openDrawer")}</Button>
       </DrawerTrigger>
       <DrawerContent>
         <div className="mx-auto w-full max-w-sm">
           <DrawerHeader>
-            <DrawerTitle>Move Goal</DrawerTitle>
-            <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+            <DrawerTitle>{t("examples.drawer.moveGoal")}</DrawerTitle>
+            <DrawerDescription>{t("examples.drawer.setDailyActivityGoal")}</DrawerDescription>
           </DrawerHeader>
           <div className="p-4 pb-0">
             <div className="flex items-center justify-center space-x-2">
@@ -86,14 +89,14 @@ export default function DrawerDemo() {
                 disabled={goal <= 200}
               >
                 <Minus />
-                <span className="sr-only">Decrease</span>
+                <span className="sr-only">{t("examples.drawer.decrease")}</span>
               </Button>
               <div className="flex-1 text-center">
                 <div className="text-7xl font-bold tracking-tighter">
                   {goal}
                 </div>
                 <div className="text-[0.70rem] text-muted-foreground uppercase">
-                  Calories/day
+                  {t("visitor.caloriesDay")}
                 </div>
               </div>
               <Button
@@ -104,7 +107,7 @@ export default function DrawerDemo() {
                 disabled={goal >= 400}
               >
                 <Plus />
-                <span className="sr-only">Increase</span>
+                <span className="sr-only">{t("examples.drawer.increase")}</span>
               </Button>
             </div>
             <div className="mt-3 h-[120px]">
@@ -124,9 +127,9 @@ export default function DrawerDemo() {
             </div>
           </div>
           <DrawerFooter>
-            <Button>Submit</Button>
+            <Button>{t("examples.submit")}</Button>
             <DrawerClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">{t("common.cancel")}</Button>
             </DrawerClose>
           </DrawerFooter>
         </div>

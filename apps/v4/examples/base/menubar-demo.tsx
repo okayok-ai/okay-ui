@@ -28,22 +28,22 @@ export default function MenubarDemo() {
         <MenubarContent>
           <MenubarGroup>
             <MenubarItem>
-              New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+              {t("visitor.newTab")} <MenubarShortcut>⌘T</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
-              New Window <MenubarShortcut>⌘N</MenubarShortcut>
+              {t("visitor.newWindow")} <MenubarShortcut>⌘N</MenubarShortcut>
             </MenubarItem>
-            <MenubarItem disabled>{t("examples.p354968c3")}</MenubarItem>
+            <MenubarItem disabled>{t("examples.menubar.newIncognitoWindow")}</MenubarItem>
           </MenubarGroup>
           <MenubarSeparator />
           <MenubarGroup>
             <MenubarSub>
-              <MenubarSubTrigger>{t("examples.share")}</MenubarSubTrigger>
+              <MenubarSubTrigger>{t("create.share")}</MenubarSubTrigger>
               <MenubarSubContent>
                 <MenubarGroup>
-                  <MenubarItem>{t("examples.p09406ac2")}</MenubarItem>
-                  <MenubarItem>{t("examples.pf1702b46")}</MenubarItem>
-                  <MenubarItem>{t("examples.p70440046")}</MenubarItem>
+                  <MenubarItem>{t("examples.menubar.emailLink")}</MenubarItem>
+                  <MenubarItem>{t("examples.menubar.messages")}</MenubarItem>
+                  <MenubarItem>{t("typeset.item.notes")}</MenubarItem>
                 </MenubarGroup>
               </MenubarSubContent>
             </MenubarSub>
@@ -51,7 +51,7 @@ export default function MenubarDemo() {
           <MenubarSeparator />
           <MenubarGroup>
             <MenubarItem>
-              Print... <MenubarShortcut>⌘P</MenubarShortcut>
+              {t("visitor.print")} <MenubarShortcut>⌘P</MenubarShortcut>
             </MenubarItem>
           </MenubarGroup>
         </MenubarContent>
@@ -61,34 +61,34 @@ export default function MenubarDemo() {
         <MenubarContent>
           <MenubarGroup>
             <MenubarItem>
-              Undo <MenubarShortcut>⌘Z</MenubarShortcut>
+              {t("create.undo")} <MenubarShortcut>⌘Z</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
-              Redo <MenubarShortcut>⇧⌘Z</MenubarShortcut>
+              {t("create.redo")} <MenubarShortcut>⇧⌘Z</MenubarShortcut>
             </MenubarItem>
           </MenubarGroup>
           <MenubarSeparator />
           <MenubarGroup>
             <MenubarSub>
-              <MenubarSubTrigger>{t("examples.pdf251b06")}</MenubarSubTrigger>
+              <MenubarSubTrigger>{t("examples.menubar.find2")}</MenubarSubTrigger>
               <MenubarSubContent>
                 <MenubarGroup>
-                  <MenubarItem>{t("examples.p7f5d6925")}</MenubarItem>
+                  <MenubarItem>{t("examples.menubar.searchTheWeb")}</MenubarItem>
                 </MenubarGroup>
                 <MenubarSeparator />
                 <MenubarGroup>
-                  <MenubarItem>{t("examples.p15943f58")}</MenubarItem>
-                  <MenubarItem>{t("examples.pdeadc9fe")}</MenubarItem>
-                  <MenubarItem>{t("examples.pc334d66b")}</MenubarItem>
+                  <MenubarItem>{t("examples.menubar.find")}</MenubarItem>
+                  <MenubarItem>{t("examples.menubar.findNext")}</MenubarItem>
+                  <MenubarItem>{t("examples.menubar.findPrevious")}</MenubarItem>
                 </MenubarGroup>
               </MenubarSubContent>
             </MenubarSub>
           </MenubarGroup>
           <MenubarSeparator />
           <MenubarGroup>
-            <MenubarItem>{t("examples.p38d13bda")}</MenubarItem>
-            <MenubarItem>{t("examples.copy")}</MenubarItem>
-            <MenubarItem>{t("examples.pdb248300")}</MenubarItem>
+            <MenubarItem>{t("examples.shared.cut")}</MenubarItem>
+            <MenubarItem>{t("common.copy")}</MenubarItem>
+            <MenubarItem>{t("examples.shared.paste")}</MenubarItem>
           </MenubarGroup>
         </MenubarContent>
       </MenubarMenu>
@@ -96,8 +96,8 @@ export default function MenubarDemo() {
         <MenubarTrigger>{t("examples.view")}</MenubarTrigger>
         <MenubarContent className="w-44">
           <MenubarGroup>
-            <MenubarCheckboxItem>{t("examples.paf6eb0cd")}</MenubarCheckboxItem>
-            <MenubarCheckboxItem checked>{t("examples.pac4f73e7")}</MenubarCheckboxItem>
+            <MenubarCheckboxItem>{t("examples.menubar.bookmarksBar")}</MenubarCheckboxItem>
+            <MenubarCheckboxItem checked>{t("examples.menubar.fullUrLs")}</MenubarCheckboxItem>
           </MenubarGroup>
           <MenubarSeparator />
           <MenubarGroup>
@@ -105,21 +105,21 @@ export default function MenubarDemo() {
               {t("examples.reload")}<MenubarShortcut>⌘R</MenubarShortcut>
             </MenubarItem>
             <MenubarItem disabled inset>
-              Force Reload <MenubarShortcut>⇧⌘R</MenubarShortcut>
+              {t("visitor.forceReload")} <MenubarShortcut>⇧⌘R</MenubarShortcut>
             </MenubarItem>
           </MenubarGroup>
           <MenubarSeparator />
           <MenubarGroup>
-            <MenubarItem inset>{t("examples.p36fd1da9")}</MenubarItem>
+            <MenubarItem inset>{t("examples.menubar.toggleFullscreen")}</MenubarItem>
           </MenubarGroup>
           <MenubarSeparator />
           <MenubarGroup>
-            <MenubarItem inset>{t("examples.pddc9e396")}</MenubarItem>
+            <MenubarItem inset>{t("examples.menubar.hideSidebar")}</MenubarItem>
           </MenubarGroup>
         </MenubarContent>
       </MenubarMenu>
       <MenubarMenu>
-        <MenubarTrigger>{t("examples.p0c2a9300")}</MenubarTrigger>
+        <MenubarTrigger>{t("examples.menubar.profiles")}</MenubarTrigger>
         <MenubarContent>
           <MenubarRadioGroup value="benoit">
             <MenubarRadioItem value="andy">Andy</MenubarRadioItem>
@@ -128,11 +128,11 @@ export default function MenubarDemo() {
           </MenubarRadioGroup>
           <MenubarSeparator />
           <MenubarGroup>
-            <MenubarItem inset>{t("examples.p59c4425f")}</MenubarItem>
+            <MenubarItem inset>{t("examples.menubar.edit")}</MenubarItem>
           </MenubarGroup>
           <MenubarSeparator />
           <MenubarGroup>
-            <MenubarItem inset>{t("examples.pee9895f4")}</MenubarItem>
+            <MenubarItem inset>{t("examples.menubar.addProfile")}</MenubarItem>
           </MenubarGroup>
         </MenubarContent>
       </MenubarMenu>

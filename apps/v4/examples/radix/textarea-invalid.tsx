@@ -16,10 +16,10 @@ export function TextareaInvalid() {
       <FieldLabel htmlFor="textarea-invalid">{t("examples.message")}</FieldLabel>
       <Textarea
         id="textarea-invalid"
-        placeholder={t("examples.p70bccb10")}
+        placeholder={t("examples.textarea.typeYourMessageHere")}
         aria-invalid
       />
-      <FieldDescription>{t("examples.p1dd7f2b0")}</FieldDescription>
+      <FieldDescription>{t("examples.textarea.enterAValidMessage")}</FieldDescription>
     </Field>
   )
 }

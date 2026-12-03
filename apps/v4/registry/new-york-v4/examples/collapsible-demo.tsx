@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { ChevronsUpDown } from "lucide-react"
 
@@ -11,6 +12,8 @@ import {
 } from "@/registry/new-york-v4/ui/collapsible"
 
 export default function CollapsibleDemo() {
+  const { t } = useTranslations()
+
   const [isOpen, setIsOpen] = React.useState(false)
 
   return (
@@ -26,7 +29,7 @@ export default function CollapsibleDemo() {
         <CollapsibleTrigger asChild>
           <Button variant="ghost" size="icon" className="size-8">
             <ChevronsUpDown />
-            <span className="sr-only">Toggle</span>
+            <span className="sr-only">{t("ui.sidebar.toggle")}</span>
           </Button>
         </CollapsibleTrigger>
       </div>

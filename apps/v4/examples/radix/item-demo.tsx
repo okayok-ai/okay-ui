@@ -19,14 +19,14 @@ export function ItemDemo() {
     <div className="flex w-full max-w-md flex-col gap-6">
       <Item variant="outline">
         <ItemContent>
-          <ItemTitle>{t("examples.p7371da45")}</ItemTitle>
+          <ItemTitle>{t("examples.item.basicItem")}</ItemTitle>
           <ItemDescription>
-            A simple item with title and description.
+            {t("visitor.aSimpleItemWithTitleAnd")}
           </ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
@@ -36,7 +36,7 @@ export function ItemDemo() {
             <BadgeCheckIcon className="size-5" />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>{t("examples.pdaa5c1ee")}</ItemTitle>
+            <ItemTitle>{t("examples.item.profileHasBeenVerified")}</ItemTitle>
           </ItemContent>
           <ItemActions>
             <ChevronRightIcon className="size-4" />

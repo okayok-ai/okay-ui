@@ -45,7 +45,7 @@ export default function AccordionCard() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle>{t("examples.p65963a7f")}</CardTitle>
+        <CardTitle>{t("examples.accordion.subscriptionAndBilling")}</CardTitle>
         <CardDescription>
           {copyText("Common questions about your account, plans, payments and cancellations.")}</CardDescription>
       </CardHeader>

@@ -30,18 +30,18 @@ export function DropdownMenuCheckboxesIcons() {
           selectedKeys={notifications}
           onSelectionChange={setNotifications}
         >
-          <DropdownMenuLabel>{t("examples.pa92e15bc")}</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("examples.shared.notificationPreferences")}</DropdownMenuLabel>
           <DropdownMenuItem id="email">
             <MailIcon />
-            Email notifications
+            {t("visitor.emailNotifications")}
           </DropdownMenuItem>
           <DropdownMenuItem id="sms">
             <MessageSquareIcon />
-            SMS notifications
+            {t("visitor.smsNotifications")}
           </DropdownMenuItem>
           <DropdownMenuItem id="push">
             <BellIcon />
-            Push notifications
+            {t("visitor.pushNotifications")}
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenu>

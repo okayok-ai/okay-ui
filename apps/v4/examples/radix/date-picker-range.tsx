@@ -25,7 +25,7 @@ export function DatePickerWithRange() {
 
   return (
     <Field className="mx-auto w-60">
-      <FieldLabel htmlFor="date-picker-range">{t("examples.pfe667de2")}</FieldLabel>
+      <FieldLabel htmlFor="date-picker-range">{t("examples.datePicker.range")}</FieldLabel>
       <Popover>
         <PopoverTrigger asChild>
           <Button

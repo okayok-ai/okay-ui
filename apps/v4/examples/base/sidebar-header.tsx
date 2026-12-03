@@ -35,15 +35,15 @@ export default function AppSidebar() {
                     <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground" />
                   }
                 >
-                  Select Workspace
+                  {t("visitor.selectWorkspace")}
                   <ChevronDownIcon className="ml-auto" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-(--radix-popper-anchor-width)">
                   <DropdownMenuItem>
-                    <span>{t("examples.pb5592a40")}</span>
+                    <span>{t("examples.sidebar.acmeInc")}</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <span>{t("examples.pf8dee9f8")}</span>
+                    <span>{t("examples.sidebar.acmeCorp")}</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>

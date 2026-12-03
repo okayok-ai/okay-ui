@@ -7,7 +7,7 @@ export function SliderRange() {
   const { t } = useTranslations()
   return (
     <Slider
-      aria-label={t("examples.pa16c5bbe")}
+      aria-label={t("examples.slider.range")}
       defaultValue={[25, 50]}
       maxValue={100}
       step={5}

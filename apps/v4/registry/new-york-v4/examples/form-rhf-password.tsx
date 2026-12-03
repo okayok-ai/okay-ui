@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CheckIcon } from "lucide-react"
@@ -76,6 +77,8 @@ const formSchema = z.object({
 })
 
 export default function FormRhfPassword() {
+  const { t } = useTranslations()
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -126,9 +129,9 @@ export default function FormRhfPassword() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader className="border-b">
-        <CardTitle>Create Password</CardTitle>
+        <CardTitle>{t("visitor.createPassword")}</CardTitle>
         <CardDescription>
-          Choose a strong password to secure your account.
+          {t("visitor.chooseAStrongPasswordToSecure")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -140,7 +143,7 @@ export default function FormRhfPassword() {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-rhf-password-input">
-                    Password
+                    {t("examples.password")}
                   </FieldLabel>
                   <InputGroup>
                     <InputGroupInput
@@ -212,10 +215,10 @@ export default function FormRhfPassword() {
       <CardFooter className="border-t">
         <Field>
           <Button type="submit" form="form-rhf-password">
-            Create Password
+            {t("visitor.createPassword")}
           </Button>
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
         </Field>
       </CardFooter>

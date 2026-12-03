@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldContent,
@@ -7,14 +10,16 @@ import {
 import { Switch } from "@/styles/radix-nova/ui/switch"
 
 export function SwitchInvalid() {
+  const { t } = useTranslations()
+
   return (
     <Field orientation="horizontal" className="max-w-sm" data-invalid>
       <FieldContent>
         <FieldLabel htmlFor="switch-terms">
-          Accept terms and conditions
+          {t("examples.shared.acceptTermsAndConditions")}
         </FieldLabel>
         <FieldDescription>
-          You must accept the terms and conditions to continue.
+          {t("visitor.youMustAcceptTheTermsAnd")}
         </FieldDescription>
       </FieldContent>
       <Switch id="switch-terms" aria-invalid />

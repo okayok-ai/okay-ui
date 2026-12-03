@@ -23,7 +23,7 @@ export function DropdownMenuCheckboxes() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" />}>
-        {t("examples.open")}</DropdownMenuTrigger>
+        {t("create.open")}</DropdownMenuTrigger>
       <DropdownMenuContent className="w-40">
         <DropdownMenuGroup>
           <DropdownMenuLabel>{t("create.appearance")}</DropdownMenuLabel>
@@ -31,20 +31,20 @@ export function DropdownMenuCheckboxes() {
             checked={showStatusBar ?? false}
             onCheckedChange={setShowStatusBar}
           >
-            Status Bar
+            {t("examples.dropdownMenu.statusBar")}
           </DropdownMenuCheckboxItem>
           <DropdownMenuCheckboxItem
             checked={showActivityBar}
             onCheckedChange={setShowActivityBar}
             disabled
           >
-            Activity Bar
+            {t("visitor.activityBar")}
           </DropdownMenuCheckboxItem>
           <DropdownMenuCheckboxItem
             checked={showPanel}
             onCheckedChange={setShowPanel}
           >
-            Panel
+            {t("examples.dropdownMenu.panel")}
           </DropdownMenuCheckboxItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>

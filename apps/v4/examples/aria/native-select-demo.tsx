@@ -11,11 +11,11 @@ export default function NativeSelectDemo() {
 
   return (
     <NativeSelect>
-      <NativeSelectOption value="">{t("examples.p03320176")}</NativeSelectOption>
-      <NativeSelectOption value="todo">{t("examples.pfdebf667")}</NativeSelectOption>
-      <NativeSelectOption value="in-progress">{t("examples.pf61eadaf")}</NativeSelectOption>
-      <NativeSelectOption value="done">{t("examples.done")}</NativeSelectOption>
-      <NativeSelectOption value="cancelled">{t("examples.pa1bf92ef")}</NativeSelectOption>
+      <NativeSelectOption value="">{t("examples.nativeSelect.selectStatus")}</NativeSelectOption>
+      <NativeSelectOption value="todo">{t("examples.nativeSelect.todo")}</NativeSelectOption>
+      <NativeSelectOption value="in-progress">{t("examples.nativeSelect.inProgress")}</NativeSelectOption>
+      <NativeSelectOption value="done">{t("common.done")}</NativeSelectOption>
+      <NativeSelectOption value="cancelled">{t("examples.nativeSelect.cancelled")}</NativeSelectOption>
     </NativeSelect>
   )
 }

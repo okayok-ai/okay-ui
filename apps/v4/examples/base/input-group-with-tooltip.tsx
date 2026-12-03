@@ -54,7 +54,7 @@ export function InputGroupWithTooltip({
     <>
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="input-tooltip-20">{t("examples.pb8407e25")}</FieldLabel>
+          <FieldLabel htmlFor="input-tooltip-20">{t("examples.inputGroup.tooltip")}</FieldLabel>
           <InputGroup>
             <InputGroupInput id="input-tooltip-20" />
             <InputGroupAddon align="inline-end">
@@ -66,16 +66,16 @@ export function InputGroupWithTooltip({
                 >
                   <InfoIcon />
                 </TooltipTrigger>
-                <TooltipContent>{t("examples.pc6989ad7")}</TooltipContent>
+                <TooltipContent>{t("examples.inputGroup.contentTooltip")}</TooltipContent>
               </Tooltip>
             </InputGroupAddon>
           </InputGroup>
           <FieldDescription>
-            This is a description of the input group.
+            {t("visitor.thisIsADescriptionOfThe")}
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-dropdown-21">{t("examples.pfc2d12b9")}</FieldLabel>
+          <FieldLabel htmlFor="input-dropdown-21">{t("examples.inputGroup.dropdown")}</FieldLabel>
           <InputGroup>
             <InputGroupInput id="input-dropdown-21" />
             <InputGroupAddon>
@@ -107,11 +107,11 @@ export function InputGroupWithTooltip({
             </InputGroupAddon>
           </InputGroup>
           <FieldDescription>
-            This is a description of the input group.
+            {t("visitor.thisIsADescriptionOfThe")}
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-secure-19">{t("examples.p6c858e4a")}</FieldLabel>
+          <FieldLabel htmlFor="input-secure-19">{t("examples.inputGroup.popover")}</FieldLabel>
           <InputGroup>
             <Popover>
               <PopoverTrigger render={<InputGroupAddon />} nativeButton={false}>
@@ -121,9 +121,9 @@ export function InputGroupWithTooltip({
               </PopoverTrigger>
               <PopoverContent align="start">
                 <PopoverHeader>
-                  <PopoverTitle>{t("examples.pf252d3ce")}</PopoverTitle>
+                  <PopoverTitle>{t("examples.inputGroup.connectionIsNotSecure")}</PopoverTitle>
                   <PopoverDescription>
-                    You should not enter any sensitive information on this site.
+                    {t("examples.inputGroup.enterAnySensitiveInformation")}
                   </PopoverDescription>
                 </PopoverHeader>
               </PopoverContent>
@@ -135,18 +135,18 @@ export function InputGroupWithTooltip({
             <InputGroupAddon align="inline-end">
               <InputGroupButton
                 size="icon-xs"
-                onClick={() => toast("Added to favorites")}
+                onClick={() => toast(t("visitor.addedToFavorites"))}
               >
                 <StarIcon />
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           <FieldDescription>
-            This is a description of the input group.
+            {t("visitor.thisIsADescriptionOfThe")}
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="url">{t("examples.pc2c71e8f")}</FieldLabel>
+          <FieldLabel htmlFor="url">{t("examples.shared.buttonGroup")}</FieldLabel>
           <ButtonGroup>
             <ButtonGroupText>https://</ButtonGroupText>
             <InputGroup>
@@ -158,7 +158,7 @@ export function InputGroupWithTooltip({
             <ButtonGroupText>.com</ButtonGroupText>
           </ButtonGroup>
           <FieldDescription>
-            This is a description of the input group.
+            {t("visitor.thisIsADescriptionOfThe")}
           </FieldDescription>
         </Field>
       </FieldGroup>

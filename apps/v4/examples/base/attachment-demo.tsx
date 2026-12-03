@@ -59,10 +59,10 @@ export function AttachmentDemo() {
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
-          <AttachmentDescription>{t("examples.p8ecfb436")}</AttachmentDescription>
+          <AttachmentDescription>{t("examples.attachment.uploading64")}</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label={t("examples.p4f8b84ac")}>
+          <AttachmentAction aria-label={t("examples.attachment.cancelUpload")}>
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>
@@ -73,10 +73,10 @@ export function AttachmentDemo() {
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>message-renderer.tsx</AttachmentTitle>
-          <AttachmentDescription>{t("examples.p76c1c872")}</AttachmentDescription>
+          <AttachmentDescription>{t("examples.attachment.typeScript12Kb")}</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label={t("examples.pcb963c25")}>
+          <AttachmentAction aria-label={t("examples.attachment.removeMessageRendererTsx")}>
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>

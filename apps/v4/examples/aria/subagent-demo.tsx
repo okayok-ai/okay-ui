@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import type { UIDataTypes, UIMessage } from "ai"
@@ -231,6 +232,8 @@ function SubagentRow({
 }
 
 export function SubagentDemo() {
+  const { t } = useTranslations()
+
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
     transport,
@@ -287,7 +290,7 @@ export function SubagentDemo() {
             sendMessage(question)
           }}
         >
-          Replay
+          {t("visitor.replay")}
         </Button>
       )}
     </div>

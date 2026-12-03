@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useCopy } from "@/lib/i18n/use-copy"
 import {
   Avatar,
@@ -19,6 +20,8 @@ import {
 } from "@/registry/new-york-v4/ui/dropdown-menu"
 
 export function UserNav() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (
@@ -34,7 +37,7 @@ export function UserNav() {
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm leading-none font-medium">shadcn</p>
+            <p className="text-sm leading-none font-medium">{t("footer.shadcn")}</p>
             <p className="text-xs leading-none text-muted-foreground">
               m@example.com
             </p>

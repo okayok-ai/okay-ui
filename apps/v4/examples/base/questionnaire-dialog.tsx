@@ -54,7 +54,7 @@ export function QuestionnaireDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button variant="outline" />}>
-        Open clarification
+        {t("examples.questionnaire.openClarification")}
       </DialogTrigger>
       <DialogContent>
         <Questionnaire
@@ -66,21 +66,21 @@ export function QuestionnaireDialog() {
             <DialogHeader>
               <QuestionnaireProgress />
               <QuestionnaireTitle render={<DialogTitle />}>
-                Which files are in scope?
+                {t("visitor.whichFilesAreInScope")}
               </QuestionnaireTitle>
               <QuestionnaireDescription render={<DialogDescription />}>
-                Choose how broadly the agent can update the workspace.
+                {t("visitor.chooseHowBroadlyTheAgentCan")}
               </QuestionnaireDescription>
             </DialogHeader>
             <QuestionnaireChoices>
               <QuestionnaireChoice value="component">
-                Component only
+                {t("visitor.componentOnly")}
               </QuestionnaireChoice>
               <QuestionnaireChoice value="feature">
-                Complete feature directory
+                {t("visitor.completeFeatureDirectory")}
               </QuestionnaireChoice>
               <QuestionnaireChoice value="workspace">
-                Any related workspace file
+                {t("visitor.anyRelatedWorkspaceFile")}
               </QuestionnaireChoice>
             </QuestionnaireChoices>
             <QuestionnaireError />
@@ -90,21 +90,21 @@ export function QuestionnaireDialog() {
             <DialogHeader>
               <QuestionnaireProgress />
               <QuestionnaireTitle render={<DialogTitle />}>
-                How much verification is needed?
+                {t("visitor.howMuchVerificationIsNeeded")}
               </QuestionnaireTitle>
               <QuestionnaireDescription render={<DialogDescription />}>
-                Choose the checks the agent should run before handoff.
+                {t("visitor.chooseTheChecksTheAgentShould")}
               </QuestionnaireDescription>
             </DialogHeader>
             <QuestionnaireChoices>
               <QuestionnaireChoice value="targeted">
-                Targeted tests
+                {t("examples.questionnaire.targetedTests")}
               </QuestionnaireChoice>
               <QuestionnaireChoice value="package">
-                Package tests
+                {t("visitor.packageTests")}
               </QuestionnaireChoice>
               <QuestionnaireChoice value="full">
-                Full workspace verification
+                {t("visitor.fullWorkspaceVerification")}
               </QuestionnaireChoice>
             </QuestionnaireChoices>
             <QuestionnaireError />
@@ -112,12 +112,12 @@ export function QuestionnaireDialog() {
 
           <DialogFooter>
             <DialogClose render={<Button type="button" variant="outline" />}>
-              Cancel
+              {t("common.cancel")}
             </DialogClose>
             <QuestionnaireActions>
               <QuestionnairePrevious />
               <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
-              <QuestionnaireSubmit>{t("examples.p291a8569")}</QuestionnaireSubmit>
+              <QuestionnaireSubmit>{t("examples.questionnaire.sendAnswer")}</QuestionnaireSubmit>
             </QuestionnaireActions>
           </DialogFooter>
         </Questionnaire>

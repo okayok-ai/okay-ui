@@ -48,7 +48,7 @@ export function QuestionnaireShortcuts() {
   return (
     <div className="relative mx-auto flex h-full w-full max-w-md flex-col">
       <NativeSelect
-        aria-label={t("examples.pe4df8140")}
+        aria-label={t("examples.questionnaire.shortcutStyle")}
         className="absolute end-0 top-0"
         value={shortcuts ?? "none"}
         onChange={(event) => {
@@ -58,9 +58,9 @@ export function QuestionnaireShortcuts() {
           )
         }}
       >
-        <NativeSelectOption value="none">{t("examples.pe9c5dfdb")}</NativeSelectOption>
-        <NativeSelectOption value="letters">{t("examples.p6a37a681")}</NativeSelectOption>
-        <NativeSelectOption value="numbers">{t("examples.p7e53821f")}</NativeSelectOption>
+        <NativeSelectOption value="none">{t("examples.questionnaire.noShortcuts")}</NativeSelectOption>
+        <NativeSelectOption value="letters">{t("examples.questionnaire.letters")}</NativeSelectOption>
+        <NativeSelectOption value="numbers">{t("examples.questionnaire.numbers")}</NativeSelectOption>
       </NativeSelect>
 
       <Questionnaire
@@ -71,27 +71,27 @@ export function QuestionnaireShortcuts() {
       >
         <QuestionnaireItem name="action" required>
           <QuestionnaireTitle>
-            What should the agent do next?
+            {t("examples.questionnaire.agentDoNext")}
           </QuestionnaireTitle>
           <QuestionnaireDescription>
-            Use the displayed shortcut or navigate with the keyboard.
+            {t("visitor.useTheDisplayedShortcutOrNavigate")}
           </QuestionnaireDescription>
           <QuestionnaireChoices>
             <QuestionnaireChoice value="inspect">
-              Inspect the implementation
+              {t("visitor.inspectTheImplementation")}
             </QuestionnaireChoice>
             <QuestionnaireChoice value="tests">
-              Run the relevant tests
+              {t("visitor.runTheRelevantTests")}
             </QuestionnaireChoice>
             <QuestionnaireChoice value="patch">
-              Prepare the patch
+              {t("visitor.prepareThePatch")}
             </QuestionnaireChoice>
           </QuestionnaireChoices>
           <QuestionnaireError />
         </QuestionnaireItem>
 
         <QuestionnaireActions>
-          <QuestionnaireSubmit>{t("examples.p50649c5c")}</QuestionnaireSubmit>
+          <QuestionnaireSubmit>{t("examples.questionnaire.confirmAction")}</QuestionnaireSubmit>
         </QuestionnaireActions>
       </Questionnaire>
     </div>

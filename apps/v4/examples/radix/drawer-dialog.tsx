@@ -37,7 +37,7 @@ export function DrawerDialogDemo() {
     return (
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
-          <Button variant="outline">{t("examples.pcd280a41")}</Button>
+          <Button variant="outline">{t("examples.drawer.editProfile")}</Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
@@ -54,7 +54,7 @@ export function DrawerDialogDemo() {
   return (
     <Drawer open={open} onOpenChange={setOpen}>
       <DrawerTrigger asChild>
-        <Button variant="outline">{t("examples.pcd280a41")}</Button>
+        <Button variant="outline">{t("examples.drawer.editProfile")}</Button>
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader className="text-left">
@@ -65,7 +65,7 @@ export function DrawerDialogDemo() {
         <ProfileForm className="px-4" />
         <DrawerFooter className="pt-2">
           <DrawerClose asChild>
-            <Button variant="outline">{t("examples.cancel")}</Button>
+            <Button variant="outline">{t("common.cancel")}</Button>
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>

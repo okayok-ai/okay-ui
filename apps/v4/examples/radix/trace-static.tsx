@@ -18,7 +18,7 @@ export function TraceStatic() {
         <TraceIcon>
           <GitBranchIcon />
         </TraceIcon>
-        <TraceTitle>{t("examples.pd569fd1e")}</TraceTitle>
+        <TraceTitle>{t("examples.trace.createdBranchFixFrozen")}</TraceTitle>
       </TraceLine>
     </Trace>
   )

@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 
 import {
@@ -11,6 +14,8 @@ import {
 } from "@/registry/new-york-v4/ui/select"
 
 export default function SelectScrollable() {
+  const { t } = useTranslations()
+
   return (
     <Select>
       <SelectTrigger className="w-[280px]">
@@ -18,56 +23,56 @@ export default function SelectScrollable() {
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>North America</SelectLabel>
-          <SelectItem value="est">Eastern Standard Time (EST)</SelectItem>
-          <SelectItem value="cst">Central Standard Time (CST)</SelectItem>
-          <SelectItem value="mst">Mountain Standard Time (MST)</SelectItem>
-          <SelectItem value="pst">Pacific Standard Time (PST)</SelectItem>
-          <SelectItem value="akst">Alaska Standard Time (AKST)</SelectItem>
-          <SelectItem value="hst">Hawaii Standard Time (HST)</SelectItem>
+          <SelectLabel>{t("examples.select.northAmerica")}</SelectLabel>
+          <SelectItem value="est">{t("visitor.easternStandardTimeEst")}</SelectItem>
+          <SelectItem value="cst">{t("visitor.centralStandardTimeCst")}</SelectItem>
+          <SelectItem value="mst">{t("visitor.mountainStandardTimeMst")}</SelectItem>
+          <SelectItem value="pst">{t("visitor.pacificStandardTimePst")}</SelectItem>
+          <SelectItem value="akst">{t("visitor.alaskaStandardTimeAkst")}</SelectItem>
+          <SelectItem value="hst">{t("visitor.hawaiiStandardTimeHst")}</SelectItem>
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>Europe & Africa</SelectLabel>
-          <SelectItem value="gmt">Greenwich Mean Time (GMT)</SelectItem>
-          <SelectItem value="cet">Central European Time (CET)</SelectItem>
-          <SelectItem value="eet">Eastern European Time (EET)</SelectItem>
+          <SelectLabel>{t("examples.select.europeAndAfrica")}</SelectLabel>
+          <SelectItem value="gmt">{t("visitor.greenwichMeanTimeGmt")}</SelectItem>
+          <SelectItem value="cet">{t("visitor.centralEuropeanTimeCet")}</SelectItem>
+          <SelectItem value="eet">{t("visitor.easternEuropeanTimeEet")}</SelectItem>
           <SelectItem value="west">
-            Western European Summer Time (WEST)
+            {t("visitor.westernEuropeanSummerTimeWest")}
           </SelectItem>
-          <SelectItem value="cat">Central Africa Time (CAT)</SelectItem>
-          <SelectItem value="eat">East Africa Time (EAT)</SelectItem>
+          <SelectItem value="cat">{t("visitor.centralAfricaTimeCat")}</SelectItem>
+          <SelectItem value="eat">{t("visitor.eastAfricaTimeEat")}</SelectItem>
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>Asia</SelectLabel>
-          <SelectItem value="msk">Moscow Time (MSK)</SelectItem>
-          <SelectItem value="ist">India Standard Time (IST)</SelectItem>
-          <SelectItem value="cst_china">China Standard Time (CST)</SelectItem>
-          <SelectItem value="jst">Japan Standard Time (JST)</SelectItem>
-          <SelectItem value="kst">Korea Standard Time (KST)</SelectItem>
+          <SelectLabel>{t("examples.select.asia")}</SelectLabel>
+          <SelectItem value="msk">{t("visitor.moscowTimeMsk")}</SelectItem>
+          <SelectItem value="ist">{t("visitor.indiaStandardTimeIst")}</SelectItem>
+          <SelectItem value="cst_china">{t("visitor.chinaStandardTimeCst")}</SelectItem>
+          <SelectItem value="jst">{t("visitor.japanStandardTimeJst")}</SelectItem>
+          <SelectItem value="kst">{t("visitor.koreaStandardTimeKst")}</SelectItem>
           <SelectItem value="ist_indonesia">
-            Indonesia Central Standard Time (WITA)
+            {t("visitor.indonesiaCentralStandardTimeWita")}
           </SelectItem>
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>Australia & Pacific</SelectLabel>
+          <SelectLabel>{t("examples.select.australiaAndPacific")}</SelectLabel>
           <SelectItem value="awst">
-            Australian Western Standard Time (AWST)
+            {t("visitor.australianWesternStandardTimeAwst")}
           </SelectItem>
           <SelectItem value="acst">
-            Australian Central Standard Time (ACST)
+            {t("visitor.australianCentralStandardTimeAcst")}
           </SelectItem>
           <SelectItem value="aest">
-            Australian Eastern Standard Time (AEST)
+            {t("visitor.australianEasternStandardTimeAest")}
           </SelectItem>
-          <SelectItem value="nzst">New Zealand Standard Time (NZST)</SelectItem>
-          <SelectItem value="fjt">Fiji Time (FJT)</SelectItem>
+          <SelectItem value="nzst">{t("visitor.newZealandStandardTimeNzst")}</SelectItem>
+          <SelectItem value="fjt">{t("visitor.fijiTimeFjt")}</SelectItem>
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>South America</SelectLabel>
-          <SelectItem value="art">Argentina Time (ART)</SelectItem>
-          <SelectItem value="bot">Bolivia Time (BOT)</SelectItem>
-          <SelectItem value="brt">Brasilia Time (BRT)</SelectItem>
-          <SelectItem value="clt">Chile Standard Time (CLT)</SelectItem>
+          <SelectLabel>{t("examples.select.southAmerica")}</SelectLabel>
+          <SelectItem value="art">{t("visitor.argentinaTimeArt")}</SelectItem>
+          <SelectItem value="bot">{t("visitor.boliviaTimeBot")}</SelectItem>
+          <SelectItem value="brt">{t("visitor.brasiliaTimeBrt")}</SelectItem>
+          <SelectItem value="clt">{t("visitor.chileStandardTimeClt")}</SelectItem>
         </SelectGroup>
       </SelectContent>
     </Select>

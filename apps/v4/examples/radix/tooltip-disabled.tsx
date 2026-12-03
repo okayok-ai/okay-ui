@@ -20,7 +20,7 @@ export function TooltipDisabled() {
         </span>
       </TooltipTrigger>
       <TooltipContent>
-        <p>{t("examples.p00cb5607")}</p>
+        <p>{t("examples.tooltip.featureCurrentlyUnavailable")}</p>
       </TooltipContent>
     </Tooltip>
   )

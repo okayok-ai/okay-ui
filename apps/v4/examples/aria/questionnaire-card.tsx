@@ -69,10 +69,10 @@ export function QuestionnaireCard() {
         <QuestionnaireItem aria-labelledby={taskTitleId} name="task" required>
           <CardHeader>
             <QuestionnaireTitle id={taskTitleId} render={<CardTitle />}>
-              What should the agent work on?
+              {t("visitor.whatShouldTheAgentWorkOn")}
             </QuestionnaireTitle>
             <QuestionnaireDescription render={<CardDescription />}>
-              Choose the task that should be handled next.
+              {t("visitor.chooseTheTaskThatShouldBe")}
             </QuestionnaireDescription>
             <CardAction>
               <QuestionnaireProgress />
@@ -81,13 +81,13 @@ export function QuestionnaireCard() {
           <CardContent>
             <QuestionnaireChoices>
               <QuestionnaireChoice value="fix">
-                Fix the failing tests
+                {t("visitor.fixTheFailingTests")}
               </QuestionnaireChoice>
               <QuestionnaireChoice value="refactor">
-                Refactor the data layer
+                {t("visitor.refactorTheDataLayer")}
               </QuestionnaireChoice>
               <QuestionnaireChoice value="docs">
-                Update the integration guide
+                {t("visitor.updateTheIntegrationGuide")}
               </QuestionnaireChoice>
             </QuestionnaireChoices>
             <QuestionnaireError />
@@ -101,10 +101,10 @@ export function QuestionnaireCard() {
         >
           <CardHeader>
             <QuestionnaireTitle id={outputTitleId} render={<CardTitle />}>
-              What should the final handoff include?
+              {t("visitor.whatShouldTheFinalHandoffInclude")}
             </QuestionnaireTitle>
             <QuestionnaireDescription render={<CardDescription />}>
-              Pick the level of detail needed for review.
+              {t("visitor.pickTheLevelOfDetailNeeded")}
             </QuestionnaireDescription>
             <CardAction>
               <QuestionnaireProgress />
@@ -113,13 +113,13 @@ export function QuestionnaireCard() {
           <CardContent>
             <QuestionnaireChoices>
               <QuestionnaireChoice value="summary">
-                Summary only
+                {t("visitor.summaryOnly")}
               </QuestionnaireChoice>
               <QuestionnaireChoice value="files">
-                Summary and changed files
+                {t("visitor.summaryAndChangedFiles")}
               </QuestionnaireChoice>
               <QuestionnaireChoice value="review">
-                Full review handoff
+                {t("visitor.fullReviewHandoff")}
               </QuestionnaireChoice>
             </QuestionnaireChoices>
             <QuestionnaireError />
@@ -130,7 +130,7 @@ export function QuestionnaireCard() {
           <QuestionnaireActions className="w-full">
             <QuestionnairePrevious />
             <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
-            <QuestionnaireSubmit>{t("examples.pf1f1450f")}</QuestionnaireSubmit>
+            <QuestionnaireSubmit>{t("examples.questionnaire.createTask")}</QuestionnaireSubmit>
           </QuestionnaireActions>
         </CardFooter>
       </Card>

@@ -17,34 +17,34 @@ export function MutedItemGroup() {
     <ItemGroup>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>{t("examples.p14d5c9fd")}</ItemTitle>
-          <ItemDescription>{t("examples.p64a87f7d")}</ItemDescription>
+          <ItemTitle>{t("examples.shared.item1")}</ItemTitle>
+          <ItemDescription>{t("examples.mutedItemGroup.firstItemMutedGroup")}</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>{t("examples.p18ced5c7")}</ItemTitle>
-          <ItemDescription>{t("examples.p3c351344")}</ItemDescription>
+          <ItemTitle>{t("examples.shared.item2")}</ItemTitle>
+          <ItemDescription>{t("examples.mutedItemGroup.secondItemMutedGroup")}</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>{t("examples.pe44739c3")}</ItemTitle>
-          <ItemDescription>{t("examples.pb545d5fb")}</ItemDescription>
+          <ItemTitle>{t("examples.shared.item3")}</ItemTitle>
+          <ItemDescription>{t("examples.mutedItemGroup.thirdItemMutedGroup")}</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Action
+            {t("visitor.action")}
           </Button>
         </ItemActions>
       </Item>

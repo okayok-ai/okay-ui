@@ -21,13 +21,13 @@ export function FieldResponsive() {
       <form>
         <FieldSet>
           <FieldLegend>{t("examples.profile")}</FieldLegend>
-          <FieldDescription>{t("examples.p75f05e7f")}</FieldDescription>
+          <FieldDescription>{t("examples.field.fillProfileInformation")}</FieldDescription>
           <FieldGroup>
             <Field orientation="responsive">
               <FieldContent>
                 <FieldLabel htmlFor="name">{t("examples.name")}</FieldLabel>
                 <FieldDescription>
-                  Provide your full name for identification
+                  {t("visitor.provideYourFullNameForIdentification")}
                 </FieldDescription>
               </FieldContent>
               <Input id="name" placeholder="Evil Rabbit" required />
@@ -35,7 +35,7 @@ export function FieldResponsive() {
             <Field orientation="responsive">
               <Button type="submit">{t("examples.submit")}</Button>
               <Button type="button" variant="outline">
-                {t("examples.cancel")}</Button>
+                {t("common.cancel")}</Button>
             </Field>
           </FieldGroup>
         </FieldSet>

@@ -10,10 +10,10 @@ export function NativeSelectInvalid() {
   const { t } = useTranslations()
   return (
     <NativeSelect aria-invalid="true">
-      <NativeSelectOption value="">{t("examples.p1444a586")}</NativeSelectOption>
-      <NativeSelectOption value="apple">{t("examples.p476432a3")}</NativeSelectOption>
-      <NativeSelectOption value="banana">{t("examples.pfc6fae10")}</NativeSelectOption>
-      <NativeSelectOption value="blueberry">{t("examples.pcf4c8275")}</NativeSelectOption>
+      <NativeSelectOption value="">{t("examples.nativeSelect.errorState")}</NativeSelectOption>
+      <NativeSelectOption value="apple">{t("homeCards.apple")}</NativeSelectOption>
+      <NativeSelectOption value="banana">{t("homeCards.banana")}</NativeSelectOption>
+      <NativeSelectOption value="blueberry">{t("examples.shared.blueberry")}</NativeSelectOption>
     </NativeSelect>
   )
 }

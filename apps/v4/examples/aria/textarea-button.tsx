@@ -8,8 +8,8 @@ export function TextareaButton() {
   const { t } = useTranslations()
   return (
     <div className="grid w-full gap-2">
-      <Textarea placeholder={t("examples.p70bccb10")} />
-      <Button>{t("examples.pc70a890d")}</Button>
+      <Textarea placeholder={t("examples.textarea.typeYourMessageHere")} />
+      <Button>{t("examples.textarea.sendMessage")}</Button>
     </div>
   )
 }

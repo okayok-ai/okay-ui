@@ -20,14 +20,14 @@ export default function InputGroupTooltip() {
   return (
     <div className="grid w-full max-w-sm gap-4">
       <InputGroup>
-        <InputGroupInput placeholder={t("examples.p570591c0")} type="password" />
+        <InputGroupInput placeholder={t("examples.inputGroup.enterPassword")} type="password" />
         <InputGroupAddon align="inline-end">
           <Tooltip>
             <TooltipTrigger
               render={
                 <InputGroupButton
                   variant="ghost"
-                  aria-label={t("examples.p4b631f69")}
+                  aria-label={t("examples.inputGroup.info")}
                   size="icon-xs"
                 />
               }
@@ -35,20 +35,20 @@ export default function InputGroupTooltip() {
               <InfoIcon />
             </TooltipTrigger>
             <TooltipContent>
-              <p>{t("examples.p3e7d56a9")}</p>
+              <p>{t("examples.inputGroup.passwordMustLeast8")}</p>
             </TooltipContent>
           </Tooltip>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder={t("examples.pe1b1790d")} />
+        <InputGroupInput placeholder={t("examples.inputGroup.emailAddress")} />
         <InputGroupAddon align="inline-end">
           <Tooltip>
             <TooltipTrigger
               render={
                 <InputGroupButton
                   variant="ghost"
-                  aria-label={t("examples.pc47ae153")}
+                  aria-label={t("examples.shared.help")}
                   size="icon-xs"
                 />
               }
@@ -56,21 +56,21 @@ export default function InputGroupTooltip() {
               <HelpCircle />
             </TooltipTrigger>
             <TooltipContent>
-              <p>{t("examples.pccb2c917")}</p>
+              <p>{t("examples.inputGroup.wellUseSendNotifications")}</p>
             </TooltipContent>
           </Tooltip>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder={t("examples.p4c6bf5d5")} />
+        <InputGroupInput placeholder={t("examples.inputGroup.enterApiKey")} />
         <Tooltip>
           <TooltipTrigger render={<InputGroupAddon />}>
-            <InputGroupButton variant="ghost" aria-label={t("examples.pc47ae153")} size="icon-xs">
+            <InputGroupButton variant="ghost" aria-label={t("examples.shared.help")} size="icon-xs">
               <HelpCircle />
             </InputGroupButton>
           </TooltipTrigger>
           <TooltipContent side="left">
-            <p>{t("examples.pa8590b88")}</p>
+            <p>{t("examples.inputGroup.clickHelpApiKeys")}</p>
           </TooltipContent>
         </Tooltip>
       </InputGroup>

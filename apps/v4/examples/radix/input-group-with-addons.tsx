@@ -33,7 +33,7 @@ export function InputGroupWithAddons() {
     <FieldGroup>
       <Field>
         <FieldLabel htmlFor="input-icon-left-05">
-          Addon (inline-start)
+          {t("visitor.addonInlineStart")}
         </FieldLabel>
         <InputGroup>
           <InputGroupInput id="input-icon-left-05" />
@@ -44,7 +44,7 @@ export function InputGroupWithAddons() {
       </Field>
       <Field>
         <FieldLabel htmlFor="input-icon-right-07">
-          Addon (inline-end)
+          {t("visitor.addonInlineEnd")}
         </FieldLabel>
         <InputGroup>
           <InputGroupInput id="input-icon-right-07" />
@@ -55,7 +55,7 @@ export function InputGroupWithAddons() {
       </Field>
       <Field>
         <FieldLabel htmlFor="input-icon-both-09">
-          Addon (inline-start and inline-end)
+          {t("visitor.addonInlineStartAndInlineEnd")}
         </FieldLabel>
         <InputGroup>
           <InputGroupInput id="input-icon-both-09" />
@@ -68,7 +68,7 @@ export function InputGroupWithAddons() {
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-addon-20">{t("examples.p1558e012")}</FieldLabel>
+        <FieldLabel htmlFor="input-addon-20">{t("examples.inputGroup.addonBlockStart")}</FieldLabel>
         <InputGroup className="h-auto">
           <InputGroupInput id="input-addon-20" />
           <InputGroupAddon align="block-start">
@@ -78,24 +78,24 @@ export function InputGroupWithAddons() {
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-addon-21">{t("examples.pad70c116")}</FieldLabel>
+        <FieldLabel htmlFor="input-addon-21">{t("examples.inputGroup.addonBlockEnd")}</FieldLabel>
         <InputGroup className="h-auto">
           <InputGroupInput id="input-addon-21" />
           <InputGroupAddon align="block-end">
-            <InputGroupText>20/240 characters</InputGroupText>
+            <InputGroupText>{t("visitor.label20240Characters")}</InputGroupText>
             <InfoIcon className="ml-auto text-muted-foreground" />
           </InputGroupAddon>
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-icon-both-10">{t("examples.pf5fa1e3b")}</FieldLabel>
+        <FieldLabel htmlFor="input-icon-both-10">{t("examples.inputGroup.multipleIcons")}</FieldLabel>
         <InputGroup>
           <InputGroupInput id="input-icon-both-10" />
           <InputGroupAddon align="inline-end">
             <StarIcon />
             <InputGroupButton
               size="icon-xs"
-              onClick={() => toast("Copied to clipboard")}
+              onClick={() => toast(t("visitor.copiedToClipboard"))}
             >
               <CopyIcon />
             </InputGroupButton>
@@ -114,21 +114,21 @@ export function InputGroupWithAddons() {
           </InputGroupAddon>
         </InputGroup>
         <FieldDescription>
-          This is a description of the input group.
+          {t("visitor.thisIsADescriptionOfThe")}
         </FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-label-10">{t("examples.p74341e3c")}</FieldLabel>
+        <FieldLabel htmlFor="input-label-10">{t("examples.inputGroup.label")}</FieldLabel>
         <InputGroup>
           <InputGroupAddon>
-            <FieldLabel htmlFor="input-label-10">{t("examples.p74341e3c")}</FieldLabel>
+            <FieldLabel htmlFor="input-label-10">{t("examples.inputGroup.label")}</FieldLabel>
           </InputGroupAddon>
           <InputGroupInput id="input-label-10" />
         </InputGroup>
         <InputGroup>
           <InputGroupInput id="input-optional-12" aria-label={t("examples.optional")} />
           <InputGroupAddon align="inline-end">
-            <InputGroupText>(optional)</InputGroupText>
+            <InputGroupText>{t("visitor.optional")}</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
       </Field>

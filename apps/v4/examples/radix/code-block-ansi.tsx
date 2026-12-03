@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { TerminalIcon } from "lucide-react"
 
 import { useHighlightedCode } from "@/registry/bases/radix/hooks/use-highlighted-code"
@@ -23,6 +24,8 @@ const output = `$ pnpm test
 Tests  \x1b[31m1 failed\x1b[39m | \x1b[32m13 passed\x1b[39m (14)`
 
 export function CodeBlockAnsi() {
+  const { t } = useTranslations()
+
   const lines = useHighlightedCode(output, "ansi")
 
   return (
@@ -31,7 +34,7 @@ export function CodeBlockAnsi() {
         <CodeBlockHeader>
           <CodeBlockTitle>
             <TerminalIcon />
-            Terminal
+            {t("visitor.terminal")}
           </CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={output.replace(/\x1b\[[\d;]*m/g, "")} />

@@ -24,7 +24,7 @@ export function InputGroupWithKbd() {
   return (
     <FieldGroup>
       <Field>
-        <FieldLabel htmlFor="input-kbd-22">{t("examples.p9262425c")}</FieldLabel>
+        <FieldLabel htmlFor="input-kbd-22">{t("examples.inputGroup.withKbd")}</FieldLabel>
         <InputGroup>
           <InputGroupInput id="input-kbd-22" />
           <InputGroupAddon>
@@ -40,24 +40,24 @@ export function InputGroupWithKbd() {
         <InputGroup>
           <InputGroupInput
             id="input-search-apps-24"
-            placeholder={t("examples.peb955e60")}
+            placeholder={t("examples.inputGroup.searchForApps")}
           />
-          <InputGroupAddon align="inline-end">{t("examples.p8dbaeb8e")}</InputGroupAddon>
+          <InputGroupAddon align="inline-end">{t("examples.inputGroup.askAi")}</InputGroupAddon>
           <InputGroupAddon align="inline-end">
-            <Kbd>{t("examples.pfe06eb64")}</Kbd>
+            <Kbd>{t("examples.inputGroup.tab")}</Kbd>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
           <InputGroupInput
             id="input-search-type-25"
-            placeholder={t("examples.p6d902248")}
+            placeholder={t("examples.input.typeToSearch")}
           />
           <InputGroupAddon align="inline-start">
             <SparklesIcon />
           </InputGroupAddon>
           <InputGroupAddon align="inline-end">
             <KbdGroup>
-              <Kbd>{t("examples.pdd6a02a5")}</Kbd>
+              <Kbd>{t("examples.shared.ctrl")}</Kbd>
               <Kbd>C</Kbd>
             </KbdGroup>
           </InputGroupAddon>
@@ -74,7 +74,7 @@ export function InputGroupWithKbd() {
           </InputGroupAddon>
         </InputGroup>
         <FieldDescription className="text-green-700">
-          This username is available.
+          {t("visitor.thisUsernameIsAvailable")}
         </FieldDescription>
       </Field>
       <InputGroup>
@@ -85,7 +85,7 @@ export function InputGroupWithKbd() {
         <InputGroupAddon>
           <SearchIcon />
         </InputGroupAddon>
-        <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
+        <InputGroupAddon align="inline-end">{t("visitor.label12Results")}</InputGroupAddon>
       </InputGroup>
       <InputGroup data-disabled="true">
         <InputGroupInput
@@ -120,7 +120,7 @@ export function InputGroupWithKbd() {
       </FieldGroup>
       <Field data-disabled="true">
         <FieldLabel htmlFor="input-group-29">
-          Loading (&quot;data-disabled=&quot;true&quot;)
+          {t("visitor.loadingDataDisabledTrue")}
         </FieldLabel>
         <InputGroup>
           <InputGroupInput id="input-group-29" disabled defaultValue="shadcn" />
@@ -129,7 +129,7 @@ export function InputGroupWithKbd() {
           </InputGroupAddon>
         </InputGroup>
         <FieldDescription>
-          This is a description of the input group.
+          {t("visitor.thisIsADescriptionOfThe")}
         </FieldDescription>
       </Field>
     </FieldGroup>

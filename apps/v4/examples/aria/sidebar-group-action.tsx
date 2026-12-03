@@ -33,29 +33,29 @@ export default function AppSidebar() {
           <SidebarGroup>
             <SidebarGroupLabel>{t("examples.projects")}</SidebarGroupLabel>
             <SidebarGroupAction
-              title={t("examples.p1cb94141")}
-              onClick={() => toast("You clicked the group action!")}
+              title={t("examples.sidebar.addProject")}
+              onClick={() => toast(t("visitor.youClickedTheGroupAction"))}
             >
-              <PlusIcon /> <span className="sr-only">{t("examples.p1cb94141")}</span>
+              <PlusIcon /> <span className="sr-only">{t("examples.sidebar.addProject")}</span>
             </SidebarGroupAction>
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton href="#">
                     <FrameIcon />
-                    <span>{t("examples.pc09fa5a4")}</span>
+                    <span>{t("examples.sidebar.designEngineering")}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton href="#">
                     <PieChartIcon />
-                    <span>{t("examples.p9539b2d0")}</span>
+                    <span>{t("examples.sidebar.salesAndMarketing")}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton href="#">
                     <MapIcon />
-                    <span>{t("examples.p22fb76e4")}</span>
+                    <span>{t("examples.sidebar.travel")}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>

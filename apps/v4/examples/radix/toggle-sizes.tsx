@@ -8,11 +8,11 @@ export function ToggleSizes() {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Toggle variant="outline" aria-label={t("examples.p1b4589d1")} size="sm">
+      <Toggle variant="outline" aria-label={t("examples.toggle.small")} size="sm">
         {t("examples.small")}</Toggle>
-      <Toggle variant="outline" aria-label={t("examples.p69be2499")} size="default">
-        {t("examples.defaultLabel")}</Toggle>
-      <Toggle variant="outline" aria-label={t("examples.pffe1a87d")} size="lg">
+      <Toggle variant="outline" aria-label={t("examples.toggle.default")} size="default">
+        {t("create.default")}</Toggle>
+      <Toggle variant="outline" aria-label={t("examples.toggle.large")} size="lg">
         {t("examples.large")}</Toggle>
     </div>
   )

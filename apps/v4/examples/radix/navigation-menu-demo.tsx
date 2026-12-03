@@ -59,23 +59,23 @@ export default function NavigationMenuDemo() {
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>{t("examples.p76e7a3a3")}</NavigationMenuTrigger>
+          <NavigationMenuTrigger>{t("examples.navigationMenu.gettingStarted")}</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="w-96">
               <ListItem href="/docs" title={t("nav.introduction")}>
-                Re-usable components built with Tailwind CSS.
+                {t("visitor.reUsableComponentsBuiltWithTailwind")}
               </ListItem>
               <ListItem href="/docs/installation" title={t("nav.installation")}>
-                How to install dependencies and structure your app.
+                {t("visitor.howToInstallDependenciesAndStructure")}
               </ListItem>
-              <ListItem href="/docs/primitives/typography" title={t("examples.pf4beb9af")}>
-                Styles for headings, paragraphs, lists...etc
+              <ListItem href="/docs/primitives/typography" title={t("examples.navigationMenu.typography")}>
+                {t("visitor.stylesForHeadingsParagraphsListsEtc")}
               </ListItem>
             </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem className="hidden md:flex">
-          <NavigationMenuTrigger>{t("examples.components")}</NavigationMenuTrigger>
+          <NavigationMenuTrigger>{t("nav.components")}</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
               {components.map((component) => (

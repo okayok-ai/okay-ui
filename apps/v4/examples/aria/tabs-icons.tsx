@@ -13,10 +13,10 @@ export function TabsIcons() {
       <TabsList>
         <TabsTrigger id="preview">
           <AppWindowIcon />
-          {t("examples.preview")}</TabsTrigger>
+          {t("common.preview")}</TabsTrigger>
         <TabsTrigger id="code">
           <CodeIcon />
-          {t("examples.code")}</TabsTrigger>
+          {t("common.code")}</TabsTrigger>
       </TabsList>
     </Tabs>
   )

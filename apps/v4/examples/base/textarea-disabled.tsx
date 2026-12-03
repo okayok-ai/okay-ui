@@ -12,7 +12,7 @@ export function TextareaDisabled() {
       <FieldLabel htmlFor="textarea-disabled">{t("examples.message")}</FieldLabel>
       <Textarea
         id="textarea-disabled"
-        placeholder={t("examples.p70bccb10")}
+        placeholder={t("examples.textarea.typeYourMessageHere")}
         disabled
       />
     </Field>

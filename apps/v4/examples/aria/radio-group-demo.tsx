@@ -9,21 +9,21 @@ export function RadioGroupDemo() {
 
   return (
     <RadioGroup
-      aria-label={t("examples.pf9160c22")}
+      aria-label={t("examples.radioGroup.density")}
       defaultValue="comfortable"
       className="w-fit"
     >
       <div className="flex items-center gap-3">
         <RadioGroupItem value="default" id="r1" />
-        <Label htmlFor="r1">{t("examples.defaultLabel")}</Label>
+        <Label htmlFor="r1">{t("create.default")}</Label>
       </div>
       <div className="flex items-center gap-3">
         <RadioGroupItem value="comfortable" id="r2" />
-        <Label htmlFor="r2">{t("examples.p2313707a")}</Label>
+        <Label htmlFor="r2">{t("examples.radioGroup.comfortable")}</Label>
       </div>
       <div className="flex items-center gap-3">
         <RadioGroupItem value="compact" id="r3" />
-        <Label htmlFor="r3">{t("examples.p1df39aa5")}</Label>
+        <Label htmlFor="r3">{t("examples.radioGroup.compact")}</Label>
       </div>
     </RadioGroup>
   )

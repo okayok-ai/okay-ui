@@ -20,12 +20,12 @@ export function BreadcrumbLinkDemo() {
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink render={<Link href="#link-component" />}>
-            {t("examples.home")}</BreadcrumbLink>
+            {t("nav.home")}</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
           <BreadcrumbLink render={<Link href="#link-component" />}>
-            {t("examples.components")}</BreadcrumbLink>
+            {t("nav.components")}</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>

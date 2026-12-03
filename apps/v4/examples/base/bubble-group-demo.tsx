@@ -13,26 +13,25 @@ export function BubbleGroupDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-8 py-12">
       <Bubble variant="muted">
-        <BubbleContent>{t("examples.p40cfa677")}</BubbleContent>
+        <BubbleContent>{t("examples.bubble.tellMeWhatsIssue")}</BubbleContent>
       </Bubble>
       <BubbleGroup>
         <Bubble align="end">
-          <BubbleContent>{t("examples.pa10db717")}</BubbleContent>
+          <BubbleContent>{t("examples.bubble.tellMe")}</BubbleContent>
         </Bubble>
         <Bubble align="end">
-          <BubbleContent>{t("examples.p0391f09b")}</BubbleContent>
+          <BubbleContent>{t("examples.bubble.workedYesterdayBroke")}</BubbleContent>
         </Bubble>
         <Bubble align="end">
-          <BubbleContent>{t("examples.p46309ef7")}</BubbleContent>
-          <BubbleReactions aria-label={t("examples.p7f8b1ad5")} align="start">
+          <BubbleContent>{t("examples.bubble.findBugFix")}</BubbleContent>
+          <BubbleReactions aria-label={t("examples.bubble.reactionsEyes")} align="start">
             <span>👀</span>
           </BubbleReactions>
         </Bubble>
       </BubbleGroup>
       <Bubble variant="muted">
         <BubbleContent>
-          Want me to diff yesterday&apos;s you against today&apos;s you?
-          It&apos;s a bit embarrassing.
+          {t("visitor.wantMeToDiffYesterdayS")}
         </BubbleContent>
       </Bubble>
     </div>

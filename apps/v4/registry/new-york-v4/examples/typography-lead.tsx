@@ -1,8 +1,12 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 export default function TypographyLead() {
+  const { t } = useTranslations()
+
   return (
     <p className="text-xl text-muted-foreground">
-      A modal dialog that interrupts the user with important content and expects
-      a response.
+      {t("ui.typographyLead.modalDialogInterruptsUser")}
     </p>
   )
 }

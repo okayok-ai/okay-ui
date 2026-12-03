@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import TextareaAutosize from "react-textarea-autosize"
 
 import {
@@ -9,6 +10,8 @@ import {
 } from "@/registry/new-york-v4/ui/input-group"
 
 export default function InputGroupCustom() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid w-full max-w-sm gap-6">
       <InputGroup>
@@ -19,7 +22,7 @@ export default function InputGroupCustom() {
         />
         <InputGroupAddon align="block-end">
           <InputGroupButton className="ml-auto" size="sm" variant="default">
-            Submit
+            {t("examples.submit")}
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>

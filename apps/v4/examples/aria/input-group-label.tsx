@@ -31,14 +31,14 @@ export default function InputGroupLabel() {
           <TooltipTrigger>
             <InputGroupButton
               variant="ghost"
-              aria-label={t("examples.pc47ae153")}
+              aria-label={t("examples.shared.help")}
               className="ml-auto rounded-full"
               size="icon-xs"
             >
               <InfoIcon />
             </InputGroupButton>
             <Tooltip>
-              <p>{t("examples.pccb2c917")}</p>
+              <p>{t("examples.inputGroup.wellUseSendNotifications")}</p>
             </Tooltip>
           </TooltipTrigger>
         </InputGroupAddon>

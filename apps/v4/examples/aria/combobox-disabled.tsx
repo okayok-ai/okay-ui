@@ -22,12 +22,12 @@ export function ComboboxDisabled() {
   const { t } = useTranslations()
 
   return (
-    <Combobox allowsEmptyCollection aria-label={t("examples.pfb001b2c")}>
-      <ComboboxInput placeholder={t("examples.p65ffe534")} disabled />
+    <Combobox allowsEmptyCollection aria-label={t("examples.combobox.framework")}>
+      <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} disabled />
       <ComboboxContent>
         <ComboboxList
           renderEmptyState={() => (
-            <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
+            <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           )}
         >
           {frameworks.map((item) => (

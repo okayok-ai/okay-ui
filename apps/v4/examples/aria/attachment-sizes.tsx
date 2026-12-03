@@ -20,8 +20,8 @@ export function AttachmentSizes() {
           <FileTextIcon />
         </AttachmentMedia>
         <AttachmentContent>
-          <AttachmentTitle>{t("examples.p73540346")}</AttachmentTitle>
-          <AttachmentDescription>{t("examples.p8d4b66e9")}</AttachmentDescription>
+          <AttachmentTitle>{t("examples.attachment.defaultAttachment")}</AttachmentTitle>
+          <AttachmentDescription>{t("examples.shared.pdf24Mb")}</AttachmentDescription>
         </AttachmentContent>
       </Attachment>
       <Attachment size="sm" className="w-full">
@@ -29,8 +29,8 @@ export function AttachmentSizes() {
           <FileTextIcon />
         </AttachmentMedia>
         <AttachmentContent>
-          <AttachmentTitle>{t("examples.p7a85b571")}</AttachmentTitle>
-          <AttachmentDescription>{t("examples.p8d4b66e9")}</AttachmentDescription>
+          <AttachmentTitle>{t("examples.attachment.smallAttachment")}</AttachmentTitle>
+          <AttachmentDescription>{t("examples.shared.pdf24Mb")}</AttachmentDescription>
         </AttachmentContent>
       </Attachment>
       <Attachment size="xs" className="w-full">
@@ -38,7 +38,7 @@ export function AttachmentSizes() {
           <FileTextIcon />
         </AttachmentMedia>
         <AttachmentContent>
-          <AttachmentTitle>{t("examples.pc737b99e")}</AttachmentTitle>
+          <AttachmentTitle>{t("examples.attachment.extraSmallAttachment")}</AttachmentTitle>
         </AttachmentContent>
       </Attachment>
     </div>

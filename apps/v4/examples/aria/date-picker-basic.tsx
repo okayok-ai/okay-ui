@@ -16,7 +16,7 @@ export function DatePickerSimple() {
 
   return (
     <Field className="mx-auto w-44">
-      <FieldLabel htmlFor="date-picker-simple">{t("examples.peb9a4bc1")}</FieldLabel>
+      <FieldLabel htmlFor="date-picker-simple">{t("examples.shared.date")}</FieldLabel>
       <PopoverTrigger>
         <Button
           variant="outline"

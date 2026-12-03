@@ -71,13 +71,13 @@ export function DrawerDemo() {
   return (
     <Drawer>
       <DrawerTrigger asChild>
-        <Button variant="outline">{t("examples.pd2a893c1")}</Button>
+        <Button variant="outline">{t("examples.drawer.openDrawer")}</Button>
       </DrawerTrigger>
       <DrawerContent>
         <div className="mx-auto w-full max-w-sm">
           <DrawerHeader>
-            <DrawerTitle>{t("examples.pcd430bc0")}</DrawerTitle>
-            <DrawerDescription>{t("examples.p936bfd96")}</DrawerDescription>
+            <DrawerTitle>{t("examples.drawer.moveGoal")}</DrawerTitle>
+            <DrawerDescription>{t("examples.drawer.setDailyActivityGoal")}</DrawerDescription>
           </DrawerHeader>
           <div className="p-4 pb-0">
             <div className="flex items-center justify-center space-x-2">
@@ -89,14 +89,14 @@ export function DrawerDemo() {
                 disabled={goal <= 200}
               >
                 <Minus />
-                <span className="sr-only">{t("examples.p67e19d8b")}</span>
+                <span className="sr-only">{t("examples.drawer.decrease")}</span>
               </Button>
               <div className="flex-1 text-center">
                 <div className="text-7xl font-bold tracking-tighter">
                   {goal}
                 </div>
                 <div className="text-[0.70rem] text-muted-foreground uppercase">
-                  Calories/day
+                  {t("visitor.caloriesDay")}
                 </div>
               </div>
               <Button
@@ -107,7 +107,7 @@ export function DrawerDemo() {
                 disabled={goal >= 400}
               >
                 <Plus />
-                <span className="sr-only">{t("examples.p5a7fecfd")}</span>
+                <span className="sr-only">{t("examples.drawer.increase")}</span>
               </Button>
             </div>
             <div className="mt-3 h-[120px]">

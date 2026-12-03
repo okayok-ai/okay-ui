@@ -21,14 +21,14 @@ export default function EmptyOutline() {
         <EmptyMedia variant="icon">
           <IconCloud />
         </EmptyMedia>
-        <EmptyTitle>{t("examples.p35cfd843")}</EmptyTitle>
+        <EmptyTitle>{t("examples.empty.cloudStorageEmpty")}</EmptyTitle>
         <EmptyDescription>
-          Upload files to your cloud storage to access them anywhere.
+          {t("visitor.uploadFilesToYourCloudStorage")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button variant="outline" size="sm">
-          Upload Files
+          {t("visitor.uploadFiles")}
         </Button>
       </EmptyContent>
     </Empty>

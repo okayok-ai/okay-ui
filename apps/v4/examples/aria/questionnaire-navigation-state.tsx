@@ -68,17 +68,17 @@ export function QuestionnaireNavigationState() {
         required
         onStatusChange={(status) => setStatus("permission", status)}
       >
-        <QuestionnaireTitle>{t("examples.p57368488")}</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.questionnaire.mayTheAgentModify")}</QuestionnaireTitle>
         <QuestionnaireDescription>
-          Next is intentionally disabled until an answer is selected.
+          {t("visitor.nextIsIntentionallyDisabledUntilAn")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="files">{t("examples.p3d590cb2")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="files">{t("examples.questionnaire.projectFiles")}</QuestionnaireChoice>
           <QuestionnaireChoice value="tests">
-            Project files and tests
+            {t("visitor.projectFilesAndTests")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="config">
-            Files, tests, and configuration
+            {t("visitor.filesTestsAndConfiguration")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
@@ -90,15 +90,15 @@ export function QuestionnaireNavigationState() {
         onStatusChange={(status) => setStatus("verification", status)}
       >
         <QuestionnaireTitle>
-          What must pass before completion?
+          {t("visitor.whatMustPassBeforeCompletion")}
         </QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="tests">{t("examples.p39fdec11")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="tests">{t("examples.questionnaire.tests")}</QuestionnaireChoice>
           <QuestionnaireChoice value="types">
-            Tests and types
+            {t("visitor.testsAndTypes")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="all">
-            Tests, types, and visual QA
+            {t("visitor.testsTypesAndVisualQa")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
@@ -111,10 +111,10 @@ export function QuestionnaireNavigationState() {
           disabled={unanswered}
           variant="secondary"
         >
-          Next
+          {t("examples.next")}
         </QuestionnaireNext>
         <QuestionnaireSubmit disabled={unanswered}>
-          Save permissions
+          {t("visitor.savePermissions")}
         </QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>

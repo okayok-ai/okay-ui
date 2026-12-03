@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Form, Field as FormischField, reset, useForm } from "@formisch/react"
 import type { SubmitHandler } from "@formisch/react"
@@ -85,6 +86,8 @@ const FormSchema = v.object({
 })
 
 export default function FormFormischComplex() {
+  const { t } = useTranslations()
+
   const form = useForm({
     schema: FormSchema,
     initialInput: {
@@ -115,9 +118,9 @@ export default function FormFormischComplex() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader className="border-b">
-        <CardTitle>You&apos;re almost there!</CardTitle>
+        <CardTitle>{t("visitor.youReAlmostThere")}</CardTitle>
         <CardDescription>
-          Choose your subscription plan and billing period.
+          {t("visitor.chooseYourSubscriptionPlanAndBilling")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -126,9 +129,9 @@ export default function FormFormischComplex() {
             <FormischField of={form} path={["plan"]}>
               {(field) => (
                 <FieldSet data-invalid={field.errors !== null}>
-                  <FieldLegend variant="label">Subscription Plan</FieldLegend>
+                  <FieldLegend variant="label">{t("examples.subscriptionPlan")}</FieldLegend>
                   <FieldDescription>
-                    Choose your subscription plan.
+                    {t("visitor.chooseYourSubscriptionPlan")}
                   </FieldDescription>
                   <RadioGroup
                     value={field.input ?? ""}
@@ -138,9 +141,9 @@ export default function FormFormischComplex() {
                     <FieldLabel htmlFor="form-formisch-complex-basic">
                       <Field orientation="horizontal">
                         <FieldContent>
-                          <FieldTitle>Basic</FieldTitle>
+                          <FieldTitle>{t("visitor.basic")}</FieldTitle>
                           <FieldDescription>
-                            For individuals and small teams
+                            {t("examples.questionnaire.individualsSmallTeams")}
                           </FieldDescription>
                         </FieldContent>
                         <RadioGroupItem
@@ -152,9 +155,9 @@ export default function FormFormischComplex() {
                     <FieldLabel htmlFor="form-formisch-complex-pro">
                       <Field orientation="horizontal">
                         <FieldContent>
-                          <FieldTitle>Pro</FieldTitle>
+                          <FieldTitle>{t("examples.radioGroup.pro")}</FieldTitle>
                           <FieldDescription>
-                            For businesses with higher demands
+                            {t("visitor.forBusinessesWithHigherDemands")}
                           </FieldDescription>
                         </FieldContent>
                         <RadioGroupItem
@@ -177,7 +180,7 @@ export default function FormFormischComplex() {
               {(field) => (
                 <Field data-invalid={field.errors !== null}>
                   <FieldLabel htmlFor="form-formisch-complex-billingPeriod">
-                    Billing Period
+                    {t("visitor.billingPeriod")}
                   </FieldLabel>
                   <Select
                     value={field.input ?? ""}
@@ -190,12 +193,12 @@ export default function FormFormischComplex() {
                       <SelectValue placeholder="Select" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="monthly">Monthly</SelectItem>
-                      <SelectItem value="yearly">Yearly</SelectItem>
+                      <SelectItem value="monthly">{t("visitor.monthly")}</SelectItem>
+                      <SelectItem value="yearly">{t("visitor.yearly")}</SelectItem>
                     </SelectContent>
                   </Select>
                   <FieldDescription>
-                    Choose how often you want to be billed.
+                    {t("visitor.chooseHowOftenYouWantTo")}
                   </FieldDescription>
                   {field.errors && (
                     <FieldError
@@ -211,9 +214,9 @@ export default function FormFormischComplex() {
                 const current = field.input ?? []
                 return (
                   <FieldSet>
-                    <FieldLegend>Add-ons</FieldLegend>
+                    <FieldLegend>{t("visitor.addOns")}</FieldLegend>
                     <FieldDescription>
-                      Select additional features you&apos;d like to include.
+                      {t("visitor.selectAdditionalFeaturesYouDLike")}
                     </FieldDescription>
                     <FieldGroup data-slot="checkbox-group">
                       {addons.map((addon) => (
@@ -267,10 +270,10 @@ export default function FormFormischComplex() {
                 >
                   <FieldContent>
                     <FieldLabel htmlFor="form-formisch-complex-emailNotifications">
-                      Email Notifications
+                      {t("ui.preferences.emailNotifications")}
                     </FieldLabel>
                     <FieldDescription>
-                      Receive email updates about your subscription
+                      {t("visitor.receiveEmailUpdatesAboutYourSubscription")}
                     </FieldDescription>
                   </FieldContent>
                   <Switch
@@ -293,10 +296,10 @@ export default function FormFormischComplex() {
       <CardFooter className="border-t">
         <Field>
           <Button type="submit" form="form-formisch-complex">
-            Save Preferences
+            {t("homeCards.savePreferences")}
           </Button>
           <Button type="button" variant="outline" onClick={() => reset(form)}>
-            Reset
+            {t("create.reset")}
           </Button>
         </Field>
       </CardFooter>

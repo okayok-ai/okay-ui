@@ -1,9 +1,12 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import { toast } from "@/styles/base-nova/ui/toast"
 
 export function ToastPromise() {
+  const { t } = useTranslations()
+
   function showToast() {
     toast.promise(
       new Promise<{ name: string }>((resolve) => {
@@ -19,7 +22,7 @@ export function ToastPromise() {
 
   return (
     <Button variant="outline" onClick={showToast}>
-      Create Event
+      {t("visitor.createEvent")}
     </Button>
   )
 }

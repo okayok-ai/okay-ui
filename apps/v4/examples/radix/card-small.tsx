@@ -16,20 +16,19 @@ export function CardSmall() {
   return (
     <Card size="sm" className="mx-auto w-full max-w-sm">
       <CardHeader>
-        <CardTitle>{t("examples.pf76bd2fa")}</CardTitle>
+        <CardTitle>{t("examples.card.smallCard")}</CardTitle>
         <CardDescription>
-          This card uses the small size variant.
+          {t("visitor.thisCardUsesTheSmallSize")}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <p>
-          The card component supports a size prop that can be set to
-          &quot;sm&quot; for a more compact appearance.
+          {t("visitor.theCardComponentSupportsASize")}
         </p>
       </CardContent>
       <CardFooter>
         <Button variant="outline" size="sm" className="w-full">
-          Action
+          {t("visitor.action")}
         </Button>
       </CardFooter>
     </Card>

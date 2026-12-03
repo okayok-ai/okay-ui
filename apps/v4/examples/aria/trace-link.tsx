@@ -25,7 +25,7 @@ export function TraceLink() {
           <TraceIcon>
             <FileTextIcon />
           </TraceIcon>
-          <TraceTitle>{t("examples.p3e6d7c76")}</TraceTitle>
+          <TraceTitle>{t("examples.trace.readAppsV4Lib")}</TraceTitle>
           <TraceIcon>
             <ChevronRightIcon />
           </TraceIcon>
@@ -41,7 +41,7 @@ export function TraceLink() {
             <GlobeIcon />
           </TraceIcon>
           <TraceTitle>
-            Install Astro | docs.astro.build
+            {t("visitor.installAstroDocsAstroBuild")}
             <span className="sr-only"> {t("examples.opensInNewTab")}</span>
           </TraceTitle>
           <TraceIcon>

@@ -84,17 +84,16 @@ export function MessageScrollerAnimation() {
     <div className="relative flex flex-col gap-4">
       <Card className="mx-auto h-140 w-full max-w-sm gap-0">
         <CardHeader className="border-b">
-          <CardTitle>{t("examples.p62afd21e")}</CardTitle>
+          <CardTitle>{t("examples.messageScroller.animation")}</CardTitle>
           <CardDescription>
-            Choose how user messages are animated when they are added to the
-            conversation.
+            {t("visitor.chooseHowUserMessagesAreAnimated")}
           </CardDescription>
           <CardAction className="flex items-center gap-2">
             <Button
               type="button"
               variant="outline"
               size="icon"
-              aria-label={t("examples.p01e15597")}
+              aria-label={t("examples.messageScroller.resetAnimatedMessages")}
               isDisabled={messages.length === 0 || isBusy}
               onClick={() => setMessages(initialMessages)}
             >
@@ -109,9 +108,9 @@ export function MessageScrollerAnimation() {
                 <EmptyMedia variant="icon">
                   <MessageCircleDashedIcon />
                 </EmptyMedia>
-                <EmptyTitle>{t("examples.p9d503800")}</EmptyTitle>
+                <EmptyTitle>{t("examples.messageScroller.noMessagesYet")}</EmptyTitle>
                 <EmptyDescription>
-                  Click the button below to send the first message.
+                  {t("visitor.clickTheButtonBelowToSend")}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -146,7 +145,7 @@ export function MessageScrollerAnimation() {
               setPresetId(value as MessageAnimationId)
             }}
           >
-            <SelectTrigger aria-label={t("examples.p8115928b")}>
+            <SelectTrigger aria-label={t("examples.messageScroller.animationPreset")}>
               <SelectValue>{preset.name}</SelectValue>
             </SelectTrigger>
             <SelectContent placement="top start">
@@ -173,12 +172,12 @@ export function MessageScrollerAnimation() {
             }}
           >
             <ArrowUpIcon />
-            <span className="sr-only">{t("examples.p6dcd1512")}</span>
+            <span className="sr-only">{t("examples.messageScroller.sendMessage")}</span>
           </Button>
         </CardFooter>
       </Card>
       <div className="mx-auto max-w-sm px-0.5 text-center text-xs text-balance text-muted-foreground">
-        Select an animation then click send to see it in action.
+        {t("visitor.selectAnAnimationThenClickSend")}
       </div>
     </div>
   )

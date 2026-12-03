@@ -11,20 +11,20 @@ export function SeparatorMenu() {
       <div className="flex flex-col gap-1">
         <span className="font-medium">{t("examples.settings")}</span>
         <span className="text-xs text-muted-foreground">
-          Manage preferences
+          {t("visitor.managePreferences")}
         </span>
       </div>
       <Separator orientation="vertical" />
       <div className="flex flex-col gap-1">
         <span className="font-medium">{t("examples.account")}</span>
         <span className="text-xs text-muted-foreground">
-          Profile & security
+          {t("visitor.profileSecurity")}
         </span>
       </div>
       <Separator orientation="vertical" className="hidden md:block" />
       <div className="hidden flex-col gap-1 md:flex">
-        <span className="font-medium">{t("examples.pc47ae153")}</span>
-        <span className="text-xs text-muted-foreground">{t("examples.pc3078c56")}</span>
+        <span className="font-medium">{t("examples.shared.help")}</span>
+        <span className="text-xs text-muted-foreground">{t("examples.separator.supportAndDocs")}</span>
       </div>
     </div>
   )

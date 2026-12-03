@@ -17,10 +17,10 @@ export function InputField() {
       <Input
         id="input-field-username"
         type="text"
-        placeholder={t("examples.pc2c1706d")}
+        placeholder={t("examples.input.enterYourUsername")}
       />
       <FieldDescription>
-        Choose a unique username for your account.
+        {t("visitor.chooseAUniqueUsernameForYour")}
       </FieldDescription>
     </Field>
   )

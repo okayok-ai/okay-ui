@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { cn } from "cn"
 import { format } from "date-fns"
@@ -14,6 +15,8 @@ import {
 } from "@/registry/new-york-v4/ui/popover"
 
 export default function DatePickerDemo() {
+  const { t } = useTranslations()
+
   const [date, setDate] = React.useState<Date>()
 
   return (
@@ -27,7 +30,7 @@ export default function DatePickerDemo() {
           )}
         >
           <CalendarIcon />
-          {date ? format(date, "PPP") : <span>Pick a date</span>}
+          {date ? format(date, "PPP") : <span>{t("examples.pickDate")}</span>}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0" align="start">

@@ -22,10 +22,10 @@ export function ContextMenuSides() {
             className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm"
           >
             <span className="hidden pointer-fine:inline-block">
-              Right click (top)
+              {t("visitor.rightClickTop")}
             </span>
             <span className="hidden pointer-coarse:inline-block">
-              Long press (top)
+              {t("visitor.longPressTop")}
             </span>
           </div>
         </Pressable>
@@ -44,10 +44,10 @@ export function ContextMenuSides() {
             className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm"
           >
             <span className="hidden pointer-fine:inline-block">
-              Right click (right)
+              {t("visitor.rightClickRight")}
             </span>
             <span className="hidden pointer-coarse:inline-block">
-              Long press (right)
+              {t("visitor.longPressRight")}
             </span>
           </div>
         </Pressable>
@@ -66,10 +66,10 @@ export function ContextMenuSides() {
             className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm"
           >
             <span className="hidden pointer-fine:inline-block">
-              Right click (bottom)
+              {t("visitor.rightClickBottom")}
             </span>
             <span className="hidden pointer-coarse:inline-block">
-              Long press (bottom)
+              {t("visitor.longPressBottom")}
             </span>
           </div>
         </Pressable>
@@ -88,10 +88,10 @@ export function ContextMenuSides() {
             className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm"
           >
             <span className="hidden pointer-fine:inline-block">
-              Right click (left)
+              {t("visitor.rightClickLeft")}
             </span>
             <span className="hidden pointer-coarse:inline-block">
-              Long press (left)
+              {t("visitor.longPressLeft")}
             </span>
           </div>
         </Pressable>

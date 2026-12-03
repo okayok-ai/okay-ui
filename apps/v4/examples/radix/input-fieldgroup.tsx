@@ -27,12 +27,12 @@ export function InputFieldgroup() {
           placeholder="name@example.com"
         />
         <FieldDescription>
-          We&apos;ll send updates to this address.
+          {t("visitor.weLlSendUpdatesToThis")}
         </FieldDescription>
       </Field>
       <Field orientation="horizontal">
         <Button type="reset" variant="outline">
-          {t("examples.reset")}</Button>
+          {t("create.reset")}</Button>
         <Button type="submit">{t("examples.submit")}</Button>
       </Field>
     </FieldGroup>

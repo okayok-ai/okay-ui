@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { XIcon } from "lucide-react"
@@ -44,6 +45,8 @@ const formSchema = z.object({
 })
 
 export default function FormRhfArray() {
+  const { t } = useTranslations()
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -76,15 +79,15 @@ export default function FormRhfArray() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader className="border-b">
-        <CardTitle>Contact Emails</CardTitle>
-        <CardDescription>Manage your contact email addresses.</CardDescription>
+        <CardTitle>{t("visitor.contactEmails")}</CardTitle>
+        <CardDescription>{t("visitor.manageYourContactEmailAddresses")}</CardDescription>
       </CardHeader>
       <CardContent>
         <form id="form-rhf-array" onSubmit={form.handleSubmit(onSubmit)}>
           <FieldSet className="gap-4">
-            <FieldLegend variant="label">Email Addresses</FieldLegend>
+            <FieldLegend variant="label">{t("visitor.emailAddresses")}</FieldLegend>
             <FieldDescription>
-              Add up to 5 email addresses where we can contact you.
+              {t("visitor.addUpTo5EmailAddresses")}
             </FieldDescription>
             <FieldGroup className="gap-4">
               {fields.map((field, index) => (
@@ -136,7 +139,7 @@ export default function FormRhfArray() {
                 onClick={() => append({ address: "" })}
                 disabled={fields.length >= 5}
               >
-                Add Email Address
+                {t("visitor.addEmailAddress")}
               </Button>
             </FieldGroup>
             {form.formState.errors.emails?.root && (
@@ -148,10 +151,10 @@ export default function FormRhfArray() {
       <CardFooter className="border-t">
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-rhf-array">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

@@ -35,25 +35,25 @@ export default function ButtonGroupDemo() {
   return (
     <ButtonGroup>
       <ButtonGroup className="hidden sm:flex">
-        <Button variant="outline" size="icon" aria-label={t("examples.pf03e2d07")}>
+        <Button variant="outline" size="icon" aria-label={t("examples.buttonGroup.goBack")}>
           <ArrowLeftIcon />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
         <Button variant="outline">{t("examples.archive")}</Button>
-        <Button variant="outline">{t("examples.pee45c303")}</Button>
+        <Button variant="outline">{t("examples.buttonGroup.report")}</Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">{t("examples.pe2b51688")}</Button>
+        <Button variant="outline">{t("examples.buttonGroup.snooze")}</Button>
         <DropdownMenuTrigger>
-          <Button variant="outline" size="icon" aria-label={t("examples.pe36f592d")}>
+          <Button variant="outline" size="icon" aria-label={t("examples.buttonGroup.moreOptions")}>
             <MoreHorizontalIcon />
           </Button>
           <DropdownMenu placement="bottom end" className="w-40">
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <MailCheckIcon />
-                Mark as Read
+                {t("homeCards.markAsRead")}
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <ArchiveIcon />
@@ -63,29 +63,29 @@ export default function ButtonGroupDemo() {
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <ClockIcon />
-                Snooze
+                {t("examples.buttonGroup.snooze")}
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <CalendarPlusIcon />
-                Add to Calendar
+                {t("visitor.addToCalendar")}
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <ListFilterIcon />
-                Add to List
+                {t("visitor.addToList")}
               </DropdownMenuItem>
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
                   <TagIcon />
-                  Label As...
+                  {t("visitor.labelAs")}
                 </DropdownMenuSubTrigger>
                 <DropdownMenuSubContent
                   selectionMode="single"
                   selectedKeys={[label]}
                   onSelectionChange={(keys) => setLabel([...keys][0] as string)}
                 >
-                  <DropdownMenuItem id="personal">{t("examples.p40f07323")}</DropdownMenuItem>
-                  <DropdownMenuItem id="work">{t("examples.p00040bab")}</DropdownMenuItem>
-                  <DropdownMenuItem id="other">{t("examples.p6e6a6f20")}</DropdownMenuItem>
+                  <DropdownMenuItem id="personal">{t("examples.buttonGroup.personal")}</DropdownMenuItem>
+                  <DropdownMenuItem id="work">{t("examples.buttonGroup.work")}</DropdownMenuItem>
+                  <DropdownMenuItem id="other">{t("charts.label.other")}</DropdownMenuItem>
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
             </DropdownMenuGroup>
@@ -93,7 +93,7 @@ export default function ButtonGroupDemo() {
             <DropdownMenuGroup>
               <DropdownMenuItem variant="destructive">
                 <Trash2Icon />
-                Trash
+                {t("ui.sidebar.trash")}
               </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenu>

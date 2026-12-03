@@ -21,8 +21,8 @@ export function OutlineItemGroup() {
           <InboxIcon />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>{t("examples.p14d5c9fd")}</ItemTitle>
-          <ItemDescription>{t("examples.p67aa0ebe")}</ItemDescription>
+          <ItemTitle>{t("examples.shared.item1")}</ItemTitle>
+          <ItemDescription>{t("examples.outlineItemGroup.firstItemWithIcon")}</ItemDescription>
         </ItemContent>
       </Item>
       <Item variant="outline">
@@ -30,8 +30,8 @@ export function OutlineItemGroup() {
           <InboxIcon />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>{t("examples.p18ced5c7")}</ItemTitle>
-          <ItemDescription>{t("examples.pf9731d2d")}</ItemDescription>
+          <ItemTitle>{t("examples.shared.item2")}</ItemTitle>
+          <ItemDescription>{t("examples.outlineItemGroup.secondItemWithIcon")}</ItemDescription>
         </ItemContent>
       </Item>
       <Item variant="outline">
@@ -39,8 +39,8 @@ export function OutlineItemGroup() {
           <InboxIcon />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>{t("examples.pe44739c3")}</ItemTitle>
-          <ItemDescription>{t("examples.pea8c1568")}</ItemDescription>
+          <ItemTitle>{t("examples.shared.item3")}</ItemTitle>
+          <ItemDescription>{t("examples.outlineItemGroup.thirdItemWithIcon")}</ItemDescription>
         </ItemContent>
       </Item>
     </ItemGroup>

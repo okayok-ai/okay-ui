@@ -10,11 +10,11 @@ export function ToggleGroupOutline() {
   const { t } = useTranslations()
   return (
     <ToggleGroup variant="outline" defaultSelectedKeys={["all"]}>
-      <ToggleGroupItem id="all" aria-label={t("examples.p8e2d31a3")}>
-        All
+      <ToggleGroupItem id="all" aria-label={t("examples.toggleGroup.toggleAll")}>
+        {t("visitor.all")}
       </ToggleGroupItem>
-      <ToggleGroupItem id="missed" aria-label={t("examples.pf3eaefe5")}>
-        Missed
+      <ToggleGroupItem id="missed" aria-label={t("examples.toggleGroup.toggleMissed")}>
+        {t("visitor.missed")}
       </ToggleGroupItem>
     </ToggleGroup>
   )

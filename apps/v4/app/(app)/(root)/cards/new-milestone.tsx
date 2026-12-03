@@ -47,7 +47,7 @@ export function NewMilestone() {
       <CardFooter className="flex-col gap-2">
         <Button className="w-full">{t("homeCards.createGoal")}</Button>
         <Button variant="outline" className="w-full">
-          {t("examples.cancel")}
+          {t("common.cancel")}
         </Button>
       </CardFooter>
     </Card>

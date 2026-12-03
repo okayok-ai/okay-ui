@@ -20,7 +20,7 @@ export function CodeBlockDestructive() {
     <div className="w-full max-w-md">
       <CodeBlock variant="destructive">
         <CodeBlockHeader>
-          <CodeBlockTitle>{t("examples.p7f2f6a15")}</CodeBlockTitle>
+          <CodeBlockTitle>{t("examples.shared.error")}</CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={error} />
           </CodeBlockActions>

@@ -62,12 +62,12 @@ export function TableFooterExample() {
 
   return (
     <Table>
-      <TableCaption>{t("examples.ped0e0e12")}</TableCaption>
+      <TableCaption>{t("examples.table.listRecentInvoices")}</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-[100px]">{t("examples.pf9f38818")}</TableHead>
+          <TableHead className="w-[100px]">{t("examples.table.invoice")}</TableHead>
           <TableHead>{t("examples.status")}</TableHead>
-          <TableHead>{t("examples.p88306943")}</TableHead>
+          <TableHead>{t("examples.table.method")}</TableHead>
           <TableHead className="text-right">{t("examples.amount")}</TableHead>
         </TableRow>
       </TableHeader>
@@ -83,7 +83,7 @@ export function TableFooterExample() {
       </TableBody>
       <TableFooter>
         <TableRow>
-          <TableCell colSpan={3}>{t("examples.pb25928c6")}</TableCell>
+          <TableCell colSpan={3}>{t("examples.table.total")}</TableCell>
           <TableCell className="text-right">$2,500.00</TableCell>
         </TableRow>
       </TableFooter>

@@ -73,7 +73,7 @@ export function ModelSelectorDemo() {
           <InputGroupTextarea
             value={text}
             onChange={(event) => setText(event.target.value)}
-            placeholder={t("examples.pcb7da6d6")}
+            placeholder={t("examples.shared.askAgentChangeCode")}
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault()
@@ -89,7 +89,7 @@ export function ModelSelectorDemo() {
               variant="outline"
               className="rounded-full"
               disabled={canSend}
-              aria-label={t("examples.p1afff015")}
+              aria-label={t("examples.modelSelectorDemo.attach")}
             >
               <PlusIcon />
             </InputGroupButton>

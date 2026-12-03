@@ -91,16 +91,16 @@ export function MessageScrollerAnchoring() {
     <div className="relative flex flex-col gap-4">
       <Card className="mx-auto h-140 w-full max-w-sm gap-0">
         <CardHeader className="border-b">
-          <CardTitle>{t("examples.p9b240096")}</CardTitle>
+          <CardTitle>{t("examples.messageScroller.anchoringTurns")}</CardTitle>
           <CardDescription>
-            Choose which role settles near the top edge.
+            {t("visitor.chooseWhichRoleSettlesNearThe")}
           </CardDescription>
           <CardAction>
             <Button
               type="button"
               variant="outline"
               size="icon"
-              aria-label={t("examples.p23c9eec2")}
+              aria-label={t("examples.messageScroller.resetAnchoredTurns")}
               disabled={messages.length === 0}
               onClick={() => {
                 setMessages([])
@@ -118,9 +118,9 @@ export function MessageScrollerAnchoring() {
                 <EmptyMedia variant="icon">
                   <MessageCircleDashedIcon />
                 </EmptyMedia>
-                <EmptyTitle>{t("examples.p94c69c5d")}</EmptyTitle>
+                <EmptyTitle>{t("examples.messageScroller.noAnchoredMessagesYet")}</EmptyTitle>
                 <EmptyDescription>
-                  Send the first message to see the selected role anchor.
+                  {t("visitor.sendTheFirstMessageToSee")}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -148,7 +148,7 @@ export function MessageScrollerAnchoring() {
         <CardFooter>
           <ToggleGroup
             type="single"
-            aria-label={t("examples.p5e1c8346")}
+            aria-label={t("examples.messageScroller.selectScrollAnchorRole")}
             value={anchorRole}
             onValueChange={(value) => {
               if (value === "user" || value === "assistant") {
@@ -158,14 +158,14 @@ export function MessageScrollerAnchoring() {
               }
             }}
           >
-            <ToggleGroupItem value="user" aria-label={t("examples.p1ae9cefe")}>
-              User
+            <ToggleGroupItem value="user" aria-label={t("examples.messageScroller.anchorUserMessages")}>
+              {t("visitor.user")}
             </ToggleGroupItem>
             <ToggleGroupItem
               value="assistant"
-              aria-label={t("examples.p00e8f588")}
+              aria-label={t("examples.messageScroller.anchorAssistantMessages")}
             >
-              Assistant
+              {t("visitor.assistant")}
             </ToggleGroupItem>
           </ToggleGroup>
           <Button
@@ -183,13 +183,12 @@ export function MessageScrollerAnchoring() {
             }}
           >
             <ArrowUpIcon />
-            <span className="sr-only">{t("examples.p6dcd1512")}</span>
+            <span className="sr-only">{t("examples.messageScroller.sendMessage")}</span>
           </Button>
         </CardFooter>
       </Card>
       <div className="mx-auto max-w-xs px-0.5 text-center text-xs text-muted-foreground">
-        Toggle the anchor role, then send messages to compare where turns
-        settle.
+        {t("visitor.toggleTheAnchorRoleThenSend")}
       </div>
     </div>
   )

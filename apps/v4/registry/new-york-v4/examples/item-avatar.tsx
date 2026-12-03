@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Plus } from "lucide-react"
 
 import {
@@ -16,6 +19,8 @@ import {
 } from "@/registry/new-york-v4/ui/item"
 
 export default function ItemAvatar() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex w-full max-w-lg flex-col gap-6">
       <Item variant="outline">
@@ -27,7 +32,7 @@ export default function ItemAvatar() {
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Evil Rabbit</ItemTitle>
-          <ItemDescription>Last seen 5 months ago</ItemDescription>
+          <ItemDescription>{t("examples.item.lastSeen5Months")}</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button
@@ -64,14 +69,14 @@ export default function ItemAvatar() {
           </div>
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>No Team Members</ItemTitle>
+          <ItemTitle>{t("examples.shared.noTeamMembers")}</ItemTitle>
           <ItemDescription>
-            Invite your team to collaborate on this project.
+            {t("ui.noTeamMembers.inviteTeamCollaborateProject")}
           </ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button size="sm" variant="outline">
-            Invite
+            {t("examples.invite")}
           </Button>
         </ItemActions>
       </Item>

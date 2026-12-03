@@ -206,6 +206,8 @@ function TeamSwitcher({
     plan: string
   }[]
 }) {
+  const { t } = useTranslations()
+
   const { isMobile } = useSidebar()
   const [activeTeam, setActiveTeam] = React.useState(teams[0])
 
@@ -237,7 +239,7 @@ function TeamSwitcher({
           >
             <DropdownMenuGroup>
               <DropdownMenuLabel className="text-xs text-muted-foreground">
-                Teams
+                {t("ui.sidebar.teams")}
               </DropdownMenuLabel>
               {teams.map((team, index) => (
                 <DropdownMenuItem
@@ -260,7 +262,7 @@ function TeamSwitcher({
                   <Plus className="size-4" />
                 </div>
                 <div className="font-medium text-muted-foreground">
-                  Add team
+                  {t("ui.sidebar.addTeam")}
                 </div>
               </DropdownMenuItem>
             </DropdownMenuGroup>
@@ -289,7 +291,7 @@ function NavMain({
 
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>{t("examples.p123a7f2f")}</SidebarGroupLabel>
+      <SidebarGroupLabel>{t("examples.sidebar.platform")}</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <Collapsible
@@ -356,16 +358,16 @@ function NavProjects({
               >
                 <DropdownMenuItem>
                   <Folder className="text-muted-foreground" />
-                  <span>{t("examples.pdfef77c8")}</span>
+                  <span>{t("examples.sidebar.viewProject")}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <Forward className="text-muted-foreground" />
-                  <span>{t("examples.pc0e759ee")}</span>
+                  <span>{t("examples.shared.shareProject")}</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
                   <Trash2 className="text-muted-foreground" />
-                  <span>{t("examples.p420e6c85")}</span>
+                  <span>{t("examples.sidebar.deleteProject")}</span>
                 </DropdownMenuItem>
               </DropdownMenu>
             </DropdownMenuTrigger>
@@ -436,7 +438,7 @@ function NavUser({
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <Sparkles />
-                Upgrade to Pro
+                {t("ui.sidebar.upgradeToPro")}
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />

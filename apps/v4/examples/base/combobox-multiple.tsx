@@ -49,7 +49,7 @@ export function ComboboxMultiple() {
         </ComboboxValue>
       </ComboboxChips>
       <ComboboxContent anchor={anchor}>
-        <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
+        <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
         <ComboboxList>
           {(item) => (
             <ComboboxItem key={item} value={item}>

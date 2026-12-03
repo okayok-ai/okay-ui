@@ -42,7 +42,7 @@ export function DialogDemo() {
           </FieldGroup>
           <DialogFooter>
             <DialogClose render={<Button variant="outline" />}>
-              {t("examples.cancel")}</DialogClose>
+              {t("common.cancel")}</DialogClose>
             <Button type="submit">{t("examples.saveChanges")}</Button>
           </DialogFooter>
         </DialogContent>

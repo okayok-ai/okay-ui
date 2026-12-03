@@ -15,17 +15,17 @@ export function ToggleGroupSpacing() {
       variant="outline"
       spacing={2}
     >
-      <ToggleGroupItem id="top" aria-label={t("examples.p5b171ef2")}>
-        Top
+      <ToggleGroupItem id="top" aria-label={t("examples.toggleGroup.toggleTop")}>
+        {t("examples.dropdownMenu.top")}
       </ToggleGroupItem>
-      <ToggleGroupItem id="bottom" aria-label={t("examples.pdebc2ab3")}>
-        Bottom
+      <ToggleGroupItem id="bottom" aria-label={t("examples.toggleGroup.toggleBottom")}>
+        {t("examples.dropdownMenu.bottom")}
       </ToggleGroupItem>
-      <ToggleGroupItem id="left" aria-label={t("examples.pac4b9210")}>
-        Left
+      <ToggleGroupItem id="left" aria-label={t("examples.toggleGroup.toggleLeft")}>
+        {t("visitor.left")}
       </ToggleGroupItem>
-      <ToggleGroupItem id="right" aria-label={t("examples.p457bfde0")}>
-        Right
+      <ToggleGroupItem id="right" aria-label={t("examples.toggleGroup.toggleRight")}>
+        {t("examples.dropdownMenu.right")}
       </ToggleGroupItem>
     </ToggleGroup>
   )

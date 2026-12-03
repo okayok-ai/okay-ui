@@ -11,10 +11,10 @@ export function InputButtonGroup() {
 
   return (
     <Field>
-      <FieldLabel htmlFor="input-button-group">{t("examples.search")}</FieldLabel>
+      <FieldLabel htmlFor="input-button-group">{t("create.search")}</FieldLabel>
       <ButtonGroup>
-        <Input id="input-button-group" placeholder={t("examples.p6d902248")} />
-        <Button variant="outline">{t("examples.search")}</Button>
+        <Input id="input-button-group" placeholder={t("examples.input.typeToSearch")} />
+        <Button variant="outline">{t("create.search")}</Button>
       </ButtonGroup>
     </Field>
   )

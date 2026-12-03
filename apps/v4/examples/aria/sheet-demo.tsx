@@ -19,7 +19,7 @@ export default function SheetDemo() {
 
   return (
     <SheetTrigger>
-      <Button variant="outline">{t("examples.open")}</Button>
+      <Button variant="outline">{t("create.open")}</Button>
       <Sheet>
         <SheetHeader>
           <SheetTitle>{t("examples.editProfile")}</SheetTitle>

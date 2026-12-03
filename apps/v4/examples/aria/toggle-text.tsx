@@ -8,9 +8,9 @@ import { Toggle } from "@/styles/aria-nova/ui/toggle"
 export function ToggleText() {
   const { t } = useTranslations()
   return (
-    <Toggle aria-label={t("examples.p4b92b97e")}>
+    <Toggle aria-label={t("examples.toggle.italic")}>
       <ItalicIcon />
-      Italic
+      {t("ui.italic")}
     </Toggle>
   )
 }

@@ -51,7 +51,7 @@ export function ChartTooltipLabelCustom() {
       <CardHeader>
         <CardTitle>{t("charts.card.tooltipCustomLabel")}</CardTitle>
         <CardDescription>
-          Tooltip with custom label from chartLabels.
+          {t("visitor.tooltipWithCustomLabelFromChartlabels")}
         </CardDescription>
       </CardHeader>
       <CardContent>

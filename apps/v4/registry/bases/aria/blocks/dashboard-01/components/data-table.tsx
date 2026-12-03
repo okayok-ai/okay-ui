@@ -1,7 +1,9 @@
 "use client"
 
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useCopy } from "@/lib/i18n/use-copy"
+import { fillMessage } from "@/lib/i18n/messages"
 import * as React from "react"
 import {
   columnFilteringFeature,
@@ -308,6 +310,8 @@ export function DataTable({
 }: {
   data: z.infer<typeof schema>[]
 }) {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const list = useListData({
@@ -385,10 +389,10 @@ export function DataTable({
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectItem id="outline">Outline</SelectItem>
-              <SelectItem id="past-performance">Past Performance</SelectItem>
-              <SelectItem id="key-personnel">Key Personnel</SelectItem>
-              <SelectItem id="focus-documents">Focus Documents</SelectItem>
+              <SelectItem id="outline">{t("examples.outline")}</SelectItem>
+              <SelectItem id="past-performance">{t("ui.dashboard.pastPerformance")}</SelectItem>
+              <SelectItem id="key-personnel">{t("ui.dashboard.keyPersonnel")}</SelectItem>
+              <SelectItem id="focus-documents">{t("ui.dashboard.focusDocuments")}</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select> */}
@@ -413,7 +417,7 @@ export function DataTable({
                 remixicon="RiLayoutColumnLine"
                 data-icon="inline-start"
               />
-              Columns
+              {t("ui.dashboard.columns")}
               <IconPlaceholder
                 lucide="ChevronDownIcon"
                 tabler="IconChevronDown"
@@ -551,9 +555,10 @@ export function DataTable({
         </div>
         <div className="flex items-center justify-between px-4">
           <div className="hidden flex-1 text-sm text-muted-foreground lg:flex">
-            {copyText("{selected} of {total} row(s) selected.")
-              .replace("{selected}", String(table.getFilteredSelectedRowModel().rows.length))
-              .replace("{total}", String(table.getFilteredRowModel().rows.length))}</div>
+            {fillMessage(copyText("{selected} of {total} row(s) selected."), {
+              selected: String(table.getFilteredSelectedRowModel().rows.length),
+              total: String(table.getFilteredRowModel().rows.length),
+            })}</div>
           <div className="flex w-full items-center gap-8 lg:w-fit">
             <div className="hidden items-center gap-2 lg:flex">
               <Label htmlFor="rows-per-page" className="text-sm font-medium">
@@ -581,9 +586,10 @@ export function DataTable({
               </Select>
             </div>
             <div className="flex w-fit items-center justify-center text-sm font-medium">
-              {copyText("Page {current} of {total}")
-                .replace("{current}", String(table.state.pagination.pageIndex + 1))
-                .replace("{total}", String(table.getPageCount()))}
+              {fillMessage(copyText("Page {current} of {total}"), {
+                current: String(table.state.pagination.pageIndex + 1),
+                total: String(table.getPageCount()),
+              })}
             </div>
             <div className="ml-auto flex items-center gap-2 lg:ml-0">
               <Button
@@ -710,6 +716,8 @@ function buildChartConfig(copyText: (text: string) => string) {
 } satisfies ChartConfig
 }
 function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const isMobile = useIsMobile()
@@ -814,18 +822,18 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                       <SelectItem id="Table of Contents">
                         {copyText("Table of Contents")}</SelectItem>
                       <SelectItem id="Executive Summary">
-                        Executive Summary
+                        {t("ui.dashboard.executiveSummary")}
                       </SelectItem>
                       <SelectItem id="Technical Approach">
-                        Technical Approach
+                        {t("ui.dashboard.technicalApproach")}
                       </SelectItem>
                       <SelectItem id="Design">{copyText("Design")}</SelectItem>
                       <SelectItem id="Capabilities">{copyText("Capabilities")}</SelectItem>
                       <SelectItem id="Focus Documents">
-                        Focus Documents
+                        {t("ui.dashboard.focusDocuments")}
                       </SelectItem>
                       <SelectItem id="Narrative">{copyText("Narrative")}</SelectItem>
-                      <SelectItem id="Cover Page">Cover Page</SelectItem>
+                      <SelectItem id="Cover Page">{t("ui.dashboard.coverPage")}</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>
@@ -843,8 +851,8 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                   <SelectContent>
                     <SelectGroup>
                       <SelectItem id="Done">{copyText("Done")}</SelectItem>
-                      <SelectItem id="In Progress">In Progress</SelectItem>
-                      <SelectItem id="Not Started">Not Started</SelectItem>
+                      <SelectItem id="In Progress">{t("examples.nativeSelect.inProgress")}</SelectItem>
+                      <SelectItem id="Not Started">{t("ui.dashboard.notStarted")}</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>

@@ -75,7 +75,7 @@ export function ModelSelectorDemo() {
                 typeof event === "string" ? event : event.currentTarget.value
               )
             }}
-            placeholder={t("examples.pcb7da6d6")}
+            placeholder={t("examples.shared.askAgentChangeCode")}
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault()
@@ -91,7 +91,7 @@ export function ModelSelectorDemo() {
               variant="outline"
               className="rounded-full"
               isDisabled={canSend}
-              aria-label={t("examples.p1afff015")}
+              aria-label={t("examples.modelSelectorDemo.attach")}
             >
               <PlusIcon />
             </InputGroupButton>

@@ -24,7 +24,7 @@ export function ToolBasic() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>{t("examples.pbbd9372e")}</TraceTitle>
+            <TraceTitle>{t("examples.tool.ranGitStatusShort")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>

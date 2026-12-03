@@ -17,11 +17,11 @@ export function BreadcrumbBasic() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="#">{t("examples.home")}</BreadcrumbLink>
+          <BreadcrumbLink href="#">{t("nav.home")}</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink href="#">{t("examples.components")}</BreadcrumbLink>
+          <BreadcrumbLink href="#">{t("nav.components")}</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>

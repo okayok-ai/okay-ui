@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 /* eslint-disable react/no-children-prop */
 "use client"
 
@@ -80,6 +81,8 @@ const formSchema = z.object({
 })
 
 export default function FormTanstackComplex() {
+  const { t } = useTranslations()
+
   const form = useForm({
     defaultValues: {
       plan: "basic",
@@ -126,9 +129,9 @@ export default function FormTanstackComplex() {
                   field.state.meta.isTouched && !field.state.meta.isValid
                 return (
                   <FieldSet>
-                    <FieldLegend>Subscription Plan</FieldLegend>
+                    <FieldLegend>{t("examples.subscriptionPlan")}</FieldLegend>
                     <FieldDescription>
-                      Choose your subscription plan.
+                      {t("visitor.chooseYourSubscriptionPlan")}
                     </FieldDescription>
                     <RadioGroup
                       name={field.name}
@@ -141,9 +144,9 @@ export default function FormTanstackComplex() {
                           data-invalid={isInvalid}
                         >
                           <FieldContent>
-                            <FieldTitle>Basic</FieldTitle>
+                            <FieldTitle>{t("visitor.basic")}</FieldTitle>
                             <FieldDescription>
-                              For individuals and small teams
+                              {t("examples.questionnaire.individualsSmallTeams")}
                             </FieldDescription>
                           </FieldContent>
                           <RadioGroupItem
@@ -159,9 +162,9 @@ export default function FormTanstackComplex() {
                           data-invalid={isInvalid}
                         >
                           <FieldContent>
-                            <FieldTitle>Pro</FieldTitle>
+                            <FieldTitle>{t("examples.radioGroup.pro")}</FieldTitle>
                             <FieldDescription>
-                              For businesses with higher demands
+                              {t("visitor.forBusinessesWithHigherDemands")}
                             </FieldDescription>
                           </FieldContent>
                           <RadioGroupItem
@@ -187,7 +190,7 @@ export default function FormTanstackComplex() {
                   field.state.meta.isTouched && !field.state.meta.isValid
                 return (
                   <Field data-invalid={isInvalid}>
-                    <FieldLabel htmlFor={field.name}>Billing Period</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>{t("visitor.billingPeriod")}</FieldLabel>
                     <Select
                       name={field.name}
                       value={field.state.value}
@@ -198,12 +201,12 @@ export default function FormTanstackComplex() {
                         <SelectValue placeholder="Select" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="monthly">Monthly</SelectItem>
-                        <SelectItem value="yearly">Yearly</SelectItem>
+                        <SelectItem value="monthly">{t("visitor.monthly")}</SelectItem>
+                        <SelectItem value="yearly">{t("visitor.yearly")}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FieldDescription>
-                      Choose how often you want to be billed.
+                      {t("visitor.chooseHowOftenYouWantTo")}
                     </FieldDescription>
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -221,9 +224,9 @@ export default function FormTanstackComplex() {
                   field.state.meta.isTouched && !field.state.meta.isValid
                 return (
                   <FieldSet>
-                    <FieldLegend>Add-ons</FieldLegend>
+                    <FieldLegend>{t("visitor.addOns")}</FieldLegend>
                     <FieldDescription>
-                      Select additional features you&apos;d like to include.
+                      {t("visitor.selectAdditionalFeaturesYouDLike")}
                     </FieldDescription>
                     <FieldGroup data-slot="checkbox-group">
                       {addons.map((addon) => (
@@ -278,10 +281,10 @@ export default function FormTanstackComplex() {
                   <Field orientation="horizontal" data-invalid={isInvalid}>
                     <FieldContent>
                       <FieldLabel htmlFor={field.name}>
-                        Email Notifications
+                        {t("ui.preferences.emailNotifications")}
                       </FieldLabel>
                       <FieldDescription>
-                        Receive email updates about your subscription
+                        {t("visitor.receiveEmailUpdatesAboutYourSubscription")}
                       </FieldDescription>
                     </FieldContent>
                     <Switch
@@ -304,7 +307,7 @@ export default function FormTanstackComplex() {
       <CardFooter>
         <Field orientation="horizontal" className="justify-end">
           <Button type="submit" form="subscription-form">
-            Save Preferences
+            {t("homeCards.savePreferences")}
           </Button>
         </Field>
       </CardFooter>

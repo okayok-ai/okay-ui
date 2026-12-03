@@ -138,7 +138,7 @@ export function QuestionnaireDemo() {
         <QuestionnairePrevious />
         <QuestionnaireSkip />
         <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
-        <QuestionnaireSubmit>{t("examples.p842dc280")}</QuestionnaireSubmit>
+        <QuestionnaireSubmit>{t("examples.questionnaire.savePlan")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

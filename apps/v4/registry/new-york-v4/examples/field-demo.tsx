@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import { Checkbox } from "@/registry/new-york-v4/ui/checkbox"
 import {
@@ -20,19 +23,21 @@ import {
 import { Textarea } from "@/registry/new-york-v4/ui/textarea"
 
 export default function FieldDemo() {
+  const { t } = useTranslations()
+
   return (
     <div className="w-full max-w-md">
       <form>
         <FieldGroup>
           <FieldSet>
-            <FieldLegend>Payment Method</FieldLegend>
+            <FieldLegend>{t("examples.shared.paymentMethod")}</FieldLegend>
             <FieldDescription>
-              All transactions are secure and encrypted
+              {t("visitor.allTransactionsAreSecureAndEncrypted")}
             </FieldDescription>
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="checkout-7j9-card-name-43j">
-                  Name on Card
+                  {t("visitor.nameOnCard")}
                 </FieldLabel>
                 <Input
                   id="checkout-7j9-card-name-43j"
@@ -42,7 +47,7 @@ export default function FieldDemo() {
               </Field>
               <Field>
                 <FieldLabel htmlFor="checkout-7j9-card-number-uw1">
-                  Card Number
+                  {t("visitor.cardNumber")}
                 </FieldLabel>
                 <Input
                   id="checkout-7j9-card-number-uw1"
@@ -50,13 +55,13 @@ export default function FieldDemo() {
                   required
                 />
                 <FieldDescription>
-                  Enter your 16-digit card number
+                  {t("visitor.enterYour16DigitCardNumber")}
                 </FieldDescription>
               </Field>
               <div className="grid grid-cols-3 gap-4">
                 <Field>
                   <FieldLabel htmlFor="checkout-exp-month-ts6">
-                    Month
+                    {t("visitor.month")}
                   </FieldLabel>
                   <Select defaultValue="">
                     <SelectTrigger id="checkout-exp-month-ts6">
@@ -80,7 +85,7 @@ export default function FieldDemo() {
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="checkout-7j9-exp-year-f59">
-                    Year
+                    {t("visitor.year")}
                   </FieldLabel>
                   <Select defaultValue="">
                     <SelectTrigger id="checkout-7j9-exp-year-f59">
@@ -105,9 +110,9 @@ export default function FieldDemo() {
           </FieldSet>
           <FieldSeparator />
           <FieldSet>
-            <FieldLegend>Billing Address</FieldLegend>
+            <FieldLegend>{t("examples.field.billingAddress")}</FieldLegend>
             <FieldDescription>
-              The billing address associated with your payment method
+              {t("visitor.theBillingAddressAssociatedWithYour")}
             </FieldDescription>
             <FieldGroup>
               <Field orientation="horizontal">
@@ -119,7 +124,7 @@ export default function FieldDemo() {
                   htmlFor="checkout-7j9-same-as-shipping-wgm"
                   className="font-normal"
                 >
-                  Same as shipping address
+                  {t("visitor.sameAsShippingAddress")}
                 </FieldLabel>
               </Field>
             </FieldGroup>
@@ -128,7 +133,7 @@ export default function FieldDemo() {
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="checkout-7j9-optional-comments">
-                  Comments
+                  {t("visitor.comments")}
                 </FieldLabel>
                 <Textarea
                   id="checkout-7j9-optional-comments"
@@ -139,9 +144,9 @@ export default function FieldDemo() {
             </FieldGroup>
           </FieldSet>
           <Field orientation="horizontal">
-            <Button type="submit">Submit</Button>
+            <Button type="submit">{t("examples.submit")}</Button>
             <Button variant="outline" type="button">
-              Cancel
+              {t("common.cancel")}
             </Button>
           </Field>
         </FieldGroup>

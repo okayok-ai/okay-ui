@@ -19,10 +19,9 @@ export function SwitchChoiceCard() {
       <FieldLabel htmlFor="switch-share">
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldTitle>{t("examples.p706c5aa4")}</FieldTitle>
+            <FieldTitle>{t("examples.switch.shareAcrossDevices")}</FieldTitle>
             <FieldDescription>
-              Focus is shared across devices, and turns off when you leave the
-              app.
+              {t("visitor.focusIsSharedAcrossDevicesAnd")}
             </FieldDescription>
           </FieldContent>
           <Switch id="switch-share" />
@@ -33,7 +32,7 @@ export function SwitchChoiceCard() {
           <FieldContent>
             <FieldTitle>{t("examples.enableNotifications")}</FieldTitle>
             <FieldDescription>
-              Receive notifications when focus mode is enabled or disabled.
+              {t("visitor.receiveNotificationsWhenFocusModeIs")}
             </FieldDescription>
           </FieldContent>
           <Switch id="switch-notifications" defaultChecked />

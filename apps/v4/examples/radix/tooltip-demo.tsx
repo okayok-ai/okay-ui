@@ -13,10 +13,10 @@ export function TooltipDemo() {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline">{t("examples.p270d13d8")}</Button>
+        <Button variant="outline">{t("examples.tooltip.hover")}</Button>
       </TooltipTrigger>
       <TooltipContent>
-        <p>{t("examples.p5a2dd6eb")}</p>
+        <p>{t("examples.tooltip.addToLibrary")}</p>
       </TooltipContent>
     </Tooltip>
   )

@@ -45,7 +45,7 @@ export default function ButtonGroupInputGroup() {
               >
                 <AudioLinesIcon />
               </InputGroupButton>
-              <Tooltip>{t("examples.p38396af4")}</Tooltip>
+              <Tooltip>{t("examples.buttonGroup.voiceMode")}</Tooltip>
             </TooltipTrigger>
           </InputGroupAddon>
         </InputGroup>

@@ -20,7 +20,7 @@ export function TaskBasic() {
       <TraceCollapsible defaultOpen>
         <TraceCollapsibleTrigger>
           <TraceLine>
-            <TraceTitle>{t("examples.p9c9c361b")}</TraceTitle>
+            <TraceTitle>{t("examples.task.foundTheProjectFiles")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent keepMounted>
@@ -29,28 +29,28 @@ export function TaskBasic() {
               <TraceIcon>
                 <SearchIcon />
               </TraceIcon>
-              <TraceTitle>{t("examples.p83f14927")}</TraceTitle>
+              <TraceTitle>{t("examples.task.searchedAppPageTsx")}</TraceTitle>
             </TraceLine>
             <a href="#task">
               <TraceLine>
                 <TraceIcon>
                   <FileTextIcon />
                 </TraceIcon>
-                <TraceTitle>{t("examples.pdd951551")}</TraceTitle>
+                <TraceTitle>{t("examples.task.readAppPageTsx")}</TraceTitle>
               </TraceLine>
             </a>
             <TraceLine>
               <TraceIcon>
                 <FileSearchIcon />
               </TraceIcon>
-              <TraceTitle>{t("examples.pdeee2332")}</TraceTitle>
+              <TraceTitle>{t("examples.task.scanned52Files")}</TraceTitle>
             </TraceLine>
             <a href="#task">
               <TraceLine>
                 <TraceIcon>
                   <FileTextIcon />
                 </TraceIcon>
-                <TraceTitle>{t("examples.p0bdf3191")}</TraceTitle>
+                <TraceTitle>{t("examples.task.readAppLayoutTsx")}</TraceTitle>
               </TraceLine>
             </a>
           </Trace>

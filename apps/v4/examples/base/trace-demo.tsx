@@ -234,6 +234,8 @@ function SourcesRow({
 }
 
 export function TraceDemo() {
+  const { t } = useTranslations()
+
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
     transport,
@@ -308,7 +310,7 @@ export function TraceDemo() {
             sendMessage(question)
           }}
         >
-          Replay
+          {t("visitor.replay")}
         </Button>
       )}
     </div>

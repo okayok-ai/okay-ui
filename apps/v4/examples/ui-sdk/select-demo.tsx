@@ -22,13 +22,13 @@ const items = [
 export function SelectDemo() {
   const { t } = useTranslations()
   return (
-    <Select items={items} placeholder={t("examples.p5fc7c535")}>
+    <Select items={items} placeholder={t("examples.select.aFruit")}>
       <SelectTrigger className="w-full max-w-48">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>{t("examples.pcb05f92a")}</SelectLabel>
+          <SelectLabel>{t("examples.select.fruits")}</SelectLabel>
           {items.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}

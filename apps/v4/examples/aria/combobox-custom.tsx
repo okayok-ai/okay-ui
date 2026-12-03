@@ -72,12 +72,12 @@ const countries = [
 export function ComboboxWithCustomItems() {
   const { t } = useTranslations()
   return (
-    <Combobox allowsEmptyCollection aria-label={t("examples.pd523ebbd")}>
-      <ComboboxInput placeholder={t("examples.p6ee0a6b9")} />
+    <Combobox allowsEmptyCollection aria-label={t("examples.shared.country")}>
+      <ComboboxInput placeholder={t("examples.combobox.searchCountries")} />
       <ComboboxContent>
         <ComboboxList
           renderEmptyState={() => (
-            <ComboboxEmpty>{t("examples.pc9bbf964")}</ComboboxEmpty>
+            <ComboboxEmpty>{t("examples.combobox.noCountriesFound")}</ComboboxEmpty>
           )}
         >
           {countries

@@ -30,10 +30,9 @@ export function CodeBlockTypeset() {
 
   return (
     <div className="typeset w-full max-w-md">
-      <h3>{t("examples.pb371e41c")}</h3>
+      <h3>{t("examples.codeBlock.streamAResponse2")}</h3>
       <p>
-        Create a route handler that calls <code>streamText</code> and returns
-        the stream to the client.
+        {t("visitor.createARouteHandlerThatCalls")} <code>streamText</code> {t("visitor.andReturnsTheStreamToThe")}
       </p>
       <CodeBlock>
         <CodeBlockHeader>
@@ -52,8 +51,7 @@ export function CodeBlockTypeset() {
         </CodeBlockContent>
       </CodeBlock>
       <p>
-        The <code>useChat</code> hook reads the stream on the client and renders
-        the answer while it is written.
+        The <code>useChat</code> {t("visitor.hookReadsTheStreamOnThe")}
       </p>
     </div>
   )

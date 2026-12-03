@@ -9,7 +9,7 @@ export function ProgressWithLabel() {
   return (
     <Field className="w-full max-w-sm">
       <FieldLabel htmlFor="progress-upload">
-        <span>{t("examples.p927d75fe")}</span>
+        <span>{t("examples.progress.uploadProgress")}</span>
         <span className="ml-auto">66%</span>
       </FieldLabel>
       <Progress value={66} id="progress-upload" />

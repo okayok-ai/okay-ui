@@ -14,8 +14,8 @@ export function TextareaField() {
   return (
     <Field>
       <FieldLabel htmlFor="textarea-message">{t("examples.message")}</FieldLabel>
-      <FieldDescription>{t("examples.pf308780d")}</FieldDescription>
-      <Textarea id="textarea-message" placeholder={t("examples.p70bccb10")} />
+      <FieldDescription>{t("examples.textarea.enterYourMessageBelow")}</FieldDescription>
+      <Textarea id="textarea-message" placeholder={t("examples.textarea.typeYourMessageHere")} />
     </Field>
   )
 }

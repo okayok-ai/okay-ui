@@ -26,10 +26,10 @@ export function ContextMenuCheckboxes() {
           className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm"
         >
           <span className="hidden pointer-fine:inline-block">
-            Right click here
+            {t("visitor.rightClickHere")}
           </span>
           <span className="hidden pointer-coarse:inline-block">
-            Long press here
+            {t("visitor.longPressHere")}
           </span>
         </div>
       </Pressable>
@@ -40,11 +40,11 @@ export function ContextMenuCheckboxes() {
           onSelectionChange={setSelectedKeys}
         >
           <ContextMenuItem id="bookmarks-bar">
-            Show Bookmarks Bar
+            {t("visitor.showBookmarksBar")}
           </ContextMenuItem>
-          <ContextMenuItem>{t("examples.pd56b08b5")}</ContextMenuItem>
+          <ContextMenuItem>{t("examples.contextMenu.showFullUrLs")}</ContextMenuItem>
           <ContextMenuItem id="developer-tools">
-            Show Developer Tools
+            {t("visitor.showDeveloperTools")}
           </ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenu>

@@ -53,7 +53,7 @@ export default function SheetSide() {
             <SheetFooter>
               <Button type="submit">{t("examples.saveChanges")}</Button>
               <SheetClose render={<Button variant="outline" />}>
-                {t("examples.cancel")}</SheetClose>
+                {t("common.cancel")}</SheetClose>
             </SheetFooter>
           </SheetContent>
         </Sheet>

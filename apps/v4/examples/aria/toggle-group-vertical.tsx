@@ -17,13 +17,13 @@ export function ToggleGroupVertical() {
       spacing={1}
       defaultSelectedKeys={["bold", "italic"]}
     >
-      <ToggleGroupItem id="bold" aria-label={t("examples.p89c9b295")}>
+      <ToggleGroupItem id="bold" aria-label={t("examples.toggle.bold")}>
         <BoldIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem id="italic" aria-label={t("examples.p4b92b97e")}>
+      <ToggleGroupItem id="italic" aria-label={t("examples.toggle.italic")}>
         <ItalicIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem id="underline" aria-label={t("examples.p7d514f17")}>
+      <ToggleGroupItem id="underline" aria-label={t("examples.toggleGroup.toggleUnderline")}>
         <UnderlineIcon />
       </ToggleGroupItem>
     </ToggleGroup>

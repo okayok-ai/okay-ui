@@ -20,7 +20,7 @@ export function SelectDisabled() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Select isDisabled placeholder={t("examples.p5fc7c535")} className="w-full max-w-48">
+    <Select isDisabled placeholder={t("examples.select.aFruit")} className="w-full max-w-48">
       <SelectTrigger>
         <SelectValue />
       </SelectTrigger>

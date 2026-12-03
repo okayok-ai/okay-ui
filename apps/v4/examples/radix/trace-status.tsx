@@ -30,19 +30,19 @@ export function TraceStatus() {
         <TraceIcon>
           <CircleAlertIcon />
         </TraceIcon>
-        <TraceTitle>{t("examples.p576c89df")}</TraceTitle>
+        <TraceTitle>{t("examples.trace.failedRunPnpmLint")}</TraceTitle>
       </TraceLine>
       <TraceLine status="running">
         <TraceIcon>
           <LoaderCircleIcon className="animate-spin" />
         </TraceIcon>
-        <TraceTitle>{t("examples.pfb17ee4f")}</TraceTitle>
+        <TraceTitle>{t("examples.trace.runningPnpmBuild")}</TraceTitle>
       </TraceLine>
       <TraceLine status="pending">
         <TraceIcon>
           <CircleIcon />
         </TraceIcon>
-        <TraceTitle>{t("examples.p466934ec")}</TraceTitle>
+        <TraceTitle>{t("examples.trace.runPnpmTest")}</TraceTitle>
       </TraceLine>
     </Trace>
   )

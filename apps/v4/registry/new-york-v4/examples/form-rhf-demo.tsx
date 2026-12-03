@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
@@ -42,6 +43,8 @@ const formSchema = z.object({
 })
 
 export default function BugReportForm() {
+  const { t } = useTranslations()
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -70,9 +73,9 @@ export default function BugReportForm() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Bug Report</CardTitle>
+        <CardTitle>{t("ui.typographySpecimen.bugReport")}</CardTitle>
         <CardDescription>
-          Help us improve by reporting bugs you encounter.
+          {t("visitor.helpUsImproveByReportingBugs")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -105,7 +108,7 @@ export default function BugReportForm() {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-rhf-demo-description">
-                    Description
+                    {t("examples.description")}
                   </FieldLabel>
                   <InputGroup>
                     <InputGroupTextarea
@@ -123,8 +126,7 @@ export default function BugReportForm() {
                     </InputGroupAddon>
                   </InputGroup>
                   <FieldDescription>
-                    Include steps to reproduce, expected behavior, and what
-                    actually happened.
+                    {t("visitor.includeStepsToReproduceExpectedBehavior")}
                   </FieldDescription>
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
@@ -138,10 +140,10 @@ export default function BugReportForm() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-rhf-demo">
-            Submit
+            {t("examples.submit")}
           </Button>
         </Field>
       </CardFooter>

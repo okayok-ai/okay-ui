@@ -8,13 +8,13 @@ export function MarkerVariantsDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-8 py-12">
       <Marker>
-        <MarkerContent>{t("examples.pb6c1489f")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.defaultMarkerInlineNotes")}</MarkerContent>
       </Marker>
       <Marker variant="separator">
-        <MarkerContent>{t("examples.p01f99a96")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.separatorMarker")}</MarkerContent>
       </Marker>
       <Marker variant="border">
-        <MarkerContent>{t("examples.p2ebb7bd2")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.borderMarkerRowBoundaries")}</MarkerContent>
       </Marker>
     </div>
   )

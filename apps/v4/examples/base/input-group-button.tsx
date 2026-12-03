@@ -56,8 +56,8 @@ export default function InputGroupButtonExample() {
             align="start"
             className="flex flex-col gap-1 rounded-xl text-sm"
           >
-            <p className="font-medium">{t("examples.pf252d3ce")}</p>
-            <p>{t("examples.p7c8ed758")}</p>
+            <p className="font-medium">{t("examples.inputGroup.connectionIsNotSecure")}</p>
+            <p>{t("examples.inputGroup.enterAnySensitiveInformation")}</p>
           </PopoverContent>
         </Popover>
         <InputGroupAddon className="pl-1.5 text-muted-foreground">
@@ -77,9 +77,9 @@ export default function InputGroupButtonExample() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder={t("examples.p6d902248")} />
+        <InputGroupInput placeholder={t("examples.input.typeToSearch")} />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton variant="secondary">{t("examples.search")}</InputGroupButton>
+          <InputGroupButton variant="secondary">{t("create.search")}</InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
     </div>

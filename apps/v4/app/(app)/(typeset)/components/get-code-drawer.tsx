@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
@@ -15,6 +16,8 @@ import {
 import { TypesetDocsContent } from "@/app/(app)/(typeset)/components/docs-panel"
 
 export function TypesetGetCodeDrawer({ className }: { className?: string }) {
+  const { t } = useTranslations()
+
   const isMobile = useIsMobile()
 
   return (
@@ -22,7 +25,7 @@ export function TypesetGetCodeDrawer({ className }: { className?: string }) {
       <DrawerTrigger
         render={
           <Button variant="outline" className={className}>
-            Get Code
+            {t("create.getCode")}
           </Button>
         }
       />
@@ -31,14 +34,14 @@ export function TypesetGetCodeDrawer({ className }: { className?: string }) {
         className="data-[mobile=true]:max-h-[85svh]"
       >
         <DrawerHeader>
-          <DrawerTitle>Get Code</DrawerTitle>
+          <DrawerTitle>{t("create.getCode")}</DrawerTitle>
           <DrawerDescription>
-            Install typeset with the values you picked.
+            {t("visitor.installTypesetWithTheValuesYou")}
           </DrawerDescription>
         </DrawerHeader>
         <TypesetDocsContent />
         <DrawerFooter>
-          <DrawerClose render={<Button variant="outline" />}>Done</DrawerClose>
+          <DrawerClose render={<Button variant="outline" />}>{t("common.done")}</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

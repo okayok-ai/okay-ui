@@ -11,14 +11,14 @@ export default function NativeSelectGroups() {
   const { t } = useTranslations()
   return (
     <NativeSelect>
-      <NativeSelectOption value="">{t("examples.pa8e8d328")}</NativeSelectOption>
+      <NativeSelectOption value="">{t("examples.nativeSelect.selectDepartment")}</NativeSelectOption>
       <NativeSelectOptGroup label="Engineering">
-        <NativeSelectOption value="frontend">{t("examples.p152d1cf2")}</NativeSelectOption>
-        <NativeSelectOption value="backend">{t("examples.pe758ca64")}</NativeSelectOption>
-        <NativeSelectOption value="devops">{t("examples.p7f3f11f5")}</NativeSelectOption>
+        <NativeSelectOption value="frontend">{t("examples.nativeSelect.frontend")}</NativeSelectOption>
+        <NativeSelectOption value="backend">{t("examples.nativeSelect.backend")}</NativeSelectOption>
+        <NativeSelectOption value="devops">{t("examples.nativeSelect.devOps")}</NativeSelectOption>
       </NativeSelectOptGroup>
       <NativeSelectOptGroup label="Sales">
-        <NativeSelectOption value="sales-rep">{t("examples.pe02f51d4")}</NativeSelectOption>
+        <NativeSelectOption value="sales-rep">{t("examples.nativeSelect.salesRep")}</NativeSelectOption>
         <NativeSelectOption value="account-manager">
           Account Manager
         </NativeSelectOption>
@@ -28,7 +28,7 @@ export default function NativeSelectGroups() {
       </NativeSelectOptGroup>
       <NativeSelectOptGroup label="Operations">
         <NativeSelectOption value="support">
-          Customer Support
+          {t("examples.field.customerSupport")}
         </NativeSelectOption>
         <NativeSelectOption value="product-manager">
           Product Manager

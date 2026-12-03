@@ -11,7 +11,7 @@ export function InputInline() {
   return (
     <Field orientation="horizontal">
       <Input type="search" placeholder={t("command.search")} />
-      <Button>{t("examples.search")}</Button>
+      <Button>{t("create.search")}</Button>
     </Field>
   )
 }

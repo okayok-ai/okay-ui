@@ -30,8 +30,8 @@ export default function FieldSelect() {
   const { t } = useTranslations()
   return (
     <Field className="w-full max-w-xs">
-      <FieldLabel>{t("examples.pdb40106a")}</FieldLabel>
-      <Select placeholder={t("examples.pf47b9d17")}>
+      <FieldLabel>{t("examples.field.department")}</FieldLabel>
+      <Select placeholder={t("examples.field.chooseDepartment")}>
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
@@ -46,7 +46,7 @@ export default function FieldSelect() {
         </SelectContent>
       </Select>
       <FieldDescription>
-        Select your department or area of work.
+        {t("visitor.selectYourDepartmentOrAreaOf")}
       </FieldDescription>
     </Field>
   )

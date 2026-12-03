@@ -111,10 +111,9 @@ export function MessageScrollerGroupChat() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>{t("examples.p62c5c009")}</CardTitle>
+            <CardTitle>{t("examples.messageScroller.groupChat")}</CardTitle>
             <CardDescription>
-              A group chat with several participants and an assistant. The
-              Marker is marked as a turn.
+              {t("visitor.aGroupChatWithSeveralParticipants")}
             </CardDescription>
             <CardAction>
               <TooltipTrigger>
@@ -122,7 +121,7 @@ export function MessageScrollerGroupChat() {
                   type="button"
                   variant="outline"
                   size="icon"
-                  aria-label={t("examples.p5f110bbc")}
+                  aria-label={t("examples.shared.resetConversation")}
                   isDisabled={rockyTurn === "idle"}
                   onPress={() => {
                     setRockyTurn("idle")
@@ -132,7 +131,7 @@ export function MessageScrollerGroupChat() {
                   <RotateCwIcon />
                 </Button>
                 <Tooltip>
-                  <p>{t("examples.reset")}</p>
+                  <p>{t("create.reset")}</p>
                 </Tooltip>
               </TooltipTrigger>
             </CardAction>
@@ -179,8 +178,7 @@ export function MessageScrollerGroupChat() {
           </CardFooter>
         </Card>
         <div className="mx-auto max-w-sm px-0.5 text-center text-xs text-balance text-muted-foreground">
-          When a user joins, a marker is created. scrollAnchor on the marker
-          marks it as the next turn
+          {t("visitor.whenAUserJoinsAMarker")}
         </div>
       </div>
     </MessageScrollerProvider>

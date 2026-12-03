@@ -77,33 +77,33 @@ export function QuestionnaireDemo() {
 
       <QuestionnaireItem name="direction" required>
         <QuestionnaireTitle>
-          What should the agent build next?
+          {t("visitor.whatShouldTheAgentBuildNext")}
         </QuestionnaireTitle>
         <QuestionnaireDescription>
-          Choose a direction or describe another task.
+          {t("visitor.chooseADirectionOrDescribeAnother")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="tool-calls">
-            <span className="font-medium">{t("examples.pb43fb7c9")}</span>
+            <span className="font-medium">{t("examples.questionnaire.toolCallTimeline")}</span>
             <span className="text-muted-foreground">
-              Show what the agent ran and what came back.
+              {t("visitor.showWhatTheAgentRanAnd")}
             </span>
           </QuestionnaireChoice>
           <QuestionnaireChoice value="approvals">
-            <span className="font-medium">{t("examples.pc45ad83e")}</span>
+            <span className="font-medium">{t("examples.questionnaire.approvalCheckpoints")}</span>
             <span className="text-muted-foreground">
-              Ask before sensitive or destructive actions.
+              {t("visitor.askBeforeSensitiveOrDestructiveActions")}
             </span>
           </QuestionnaireChoice>
           <QuestionnaireChoice value="handoffs">
-            <span className="font-medium">{t("examples.pc3843fab")}</span>
+            <span className="font-medium">{t("examples.questionnaire.subAgentHandoffs")}</span>
             <span className="text-muted-foreground">
-              Make delegated work and results easier to follow.
+              {t("visitor.makeDelegatedWorkAndResultsEasier")}
             </span>
           </QuestionnaireChoice>
           <QuestionnaireInput
-            aria-label={t("examples.paf685249")}
-            placeholder={t("examples.p07a6d753")}
+            aria-label={t("examples.questionnaire.anotherAgentFeature")}
+            placeholder={t("examples.questionnaire.describeAnotherFeature")}
           />
         </QuestionnaireChoices>
         <QuestionnaireError />
@@ -111,32 +111,32 @@ export function QuestionnaireDemo() {
 
       <QuestionnaireItem name="signals" multiple>
         <QuestionnaireTitle>
-          What should every progress update include?
+          {t("examples.questionnaire.everyProgressUpdateInclude")}
         </QuestionnaireTitle>
         <QuestionnaireDescription>
-          Select all that apply, or skip this question.
+          {t("examples.questionnaire.selectAllApplySkip")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="progress">{t("examples.p1b90271d")}</QuestionnaireChoice>
-          <QuestionnaireChoice value="decisions">{t("examples.paf2f32cc")}</QuestionnaireChoice>
-          <QuestionnaireChoice value="risks">{t("examples.p92ddd0d2")}</QuestionnaireChoice>
-          <QuestionnaireChoice value="next-step">{t("examples.p5500eef9")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="progress">{t("examples.shared.progress")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="decisions">{t("examples.questionnaire.decisions")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="risks">{t("examples.questionnaire.risks")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="next-step">{t("examples.questionnaire.nextStep")}</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
 
       <QuestionnaireItem name="timing" required>
-        <QuestionnaireTitle>{t("examples.p708777a7")}</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.questionnaire.workBegin")}</QuestionnaireTitle>
         <QuestionnaireDescription>
-          Choose when the agent should begin the work.
+          {t("visitor.chooseWhenTheAgentShouldBegin")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="now">{t("examples.p67a04c79")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="now">{t("examples.questionnaire.startNow")}</QuestionnaireChoice>
           <QuestionnaireChoice value="next-cycle">
-            Next development cycle
+            {t("visitor.nextDevelopmentCycle")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="backlog">
-            Add it to the backlog
+            {t("visitor.addItToTheBacklog")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
@@ -146,7 +146,7 @@ export function QuestionnaireDemo() {
         <QuestionnairePrevious />
         <QuestionnaireSkip />
         <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
-        <QuestionnaireSubmit>{t("examples.p842dc280")}</QuestionnaireSubmit>
+        <QuestionnaireSubmit>{t("examples.questionnaire.savePlan")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

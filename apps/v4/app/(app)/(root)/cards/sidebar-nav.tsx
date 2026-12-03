@@ -117,7 +117,7 @@ export function SidebarNav() {
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={File02Icon} strokeWidth={2} />
-            {t("examples.p687c8286")}
+            {t("examples.shared.documents")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
@@ -207,7 +207,7 @@ export function SidebarNav() {
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={ShieldIcon} strokeWidth={2} />
-            {t("examples.pf25ce1b8")}
+            {t("examples.shared.security")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>

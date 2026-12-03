@@ -23,9 +23,9 @@ export default function ComboboxBasic() {
 
   return (
     <Combobox items={frameworks}>
-      <ComboboxInput placeholder={t("examples.p65ffe534")} />
+      <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} />
       <ComboboxContent>
-        <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
+        <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
         <ComboboxList>
           {(item) => (
             <ComboboxItem key={item} value={item}>

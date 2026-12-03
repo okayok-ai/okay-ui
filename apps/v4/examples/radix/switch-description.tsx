@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldContent,
@@ -7,14 +10,16 @@ import {
 import { Switch } from "@/styles/radix-nova/ui/switch"
 
 export function SwitchDescription() {
+  const { t } = useTranslations()
+
   return (
     <Field orientation="horizontal" className="max-w-sm">
       <FieldContent>
         <FieldLabel htmlFor="switch-focus-mode">
-          Share across devices
+          {t("examples.switch.shareAcrossDevices")}
         </FieldLabel>
         <FieldDescription>
-          Focus is shared across devices, and turns off when you leave the app.
+          {t("visitor.focusIsSharedAcrossDevicesAnd")}
         </FieldDescription>
       </FieldContent>
       <Switch id="switch-focus-mode" />

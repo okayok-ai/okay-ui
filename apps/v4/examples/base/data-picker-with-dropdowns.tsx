@@ -24,7 +24,7 @@ export function DataPickerWithDropdowns() {
     <Field className="mx-auto w-72">
       <Popover open={open} onOpenChange={setOpen}>
         <FieldLabel htmlFor="date-picker-with-dropdowns-desktop">
-          Date
+          {t("examples.shared.date")}
         </FieldLabel>
         <PopoverTrigger
           render={
@@ -52,7 +52,7 @@ export function DataPickerWithDropdowns() {
               className="w-full"
               onClick={() => setOpen(false)}
             >
-              {t("examples.done")}</Button>
+              {t("common.done")}</Button>
           </div>
         </PopoverContent>
       </Popover>

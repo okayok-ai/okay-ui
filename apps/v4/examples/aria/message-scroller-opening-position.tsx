@@ -73,9 +73,9 @@ export function MessageScrollerOpeningPosition() {
     <div className="relative flex flex-col gap-4">
       <Card className="mx-auto h-140 w-full max-w-sm gap-0">
         <CardHeader className="gap-1 border-b">
-          <CardTitle>{t("examples.p929d0dcd")}</CardTitle>
+          <CardTitle>{t("examples.messageScroller.openingPosition")}</CardTitle>
           <CardDescription>
-            Choose where a saved transcript opens.
+            {t("visitor.chooseWhereASavedTranscriptOpens")}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex-1 overflow-hidden p-0">
@@ -112,8 +112,7 @@ export function MessageScrollerOpeningPosition() {
         </CardFooter>
       </Card>
       <div className="mx-auto max-w-sm px-0.5 text-center text-xs text-muted-foreground">
-        Toggle the defaultScrollPosition to see where the transcript starts when
-        you open the thread
+        {t("visitor.toggleTheDefaultscrollpositionToSeeWhere")}
       </div>
     </div>
   )

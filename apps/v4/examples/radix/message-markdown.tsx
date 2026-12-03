@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Markdown } from "@/components/markdown"
 import { Bubble, BubbleContent } from "@/styles/radix-rhea/ui/bubble"
 import { Message, MessageContent } from "@/styles/radix-rhea/ui/message"
@@ -10,13 +13,15 @@ const response = `Here's how to render markdown in a message:
 `
 
 export function MessageMarkdownDemo() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex w-full max-w-sm flex-col gap-8 py-12">
       <Message align="end">
         <MessageContent>
           <Bubble>
             <BubbleContent>
-              How do I render markdown in a message?
+              {t("visitor.howDoIRenderMarkdownIn")}
             </BubbleContent>
           </Bubble>
         </MessageContent>

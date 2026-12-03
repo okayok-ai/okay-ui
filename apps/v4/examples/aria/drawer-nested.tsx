@@ -24,13 +24,13 @@ export function DrawerNested() {
   return (
     <Drawer showSwipeHandle={isMobile} swipeDirection={swipeDirection}>
       <DrawerTrigger render={<Button variant="secondary" />}>
-        Open Drawer
+        {t("examples.drawer.openDrawer")}
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>{t("examples.p3bc984e5")}</DrawerTitle>
+          <DrawerTitle>{t("examples.drawer.drawer")}</DrawerTitle>
           <DrawerDescription>
-            Open another drawer from the same direction.
+            {t("visitor.openAnotherDrawerFromTheSame")}
           </DrawerDescription>
         </DrawerHeader>
         <div className="flex-1 p-4">
@@ -39,13 +39,13 @@ export function DrawerNested() {
         <DrawerFooter>
           <Drawer showSwipeHandle={isMobile} swipeDirection={swipeDirection}>
             <DrawerTrigger render={<Button variant="outline" />}>
-              Open Nested Drawer
+              {t("visitor.openNestedDrawer")}
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
-                <DrawerTitle>{t("examples.p43e8ef3e")}</DrawerTitle>
+                <DrawerTitle>{t("examples.drawer.nestedDrawer")}</DrawerTitle>
                 <DrawerDescription>
-                  The parent drawer stays mounted behind this one.
+                  {t("visitor.theParentDrawerStaysMountedBehind")}
                 </DrawerDescription>
               </DrawerHeader>
               <div className="flex-1 p-4">
@@ -57,13 +57,13 @@ export function DrawerNested() {
                   swipeDirection={swipeDirection}
                 >
                   <DrawerTrigger render={<Button variant="outline" />}>
-                    Open Third Drawer
+                    {t("visitor.openThirdDrawer")}
                   </DrawerTrigger>
                   <DrawerContent>
                     <DrawerHeader>
-                      <DrawerTitle>{t("examples.p7876dd81")}</DrawerTitle>
+                      <DrawerTitle>{t("examples.drawer.thirdDrawer")}</DrawerTitle>
                       <DrawerDescription>
-                        Two drawers are stacked behind this one.
+                        {t("visitor.twoDrawersAreStackedBehindThis")}
                       </DrawerDescription>
                     </DrawerHeader>
                     <div className="flex-1 p-4">
@@ -75,13 +75,13 @@ export function DrawerNested() {
                         swipeDirection={swipeDirection}
                       >
                         <DrawerTrigger render={<Button variant="outline" />}>
-                          Open Fourth Drawer
+                          {t("visitor.openFourthDrawer")}
                         </DrawerTrigger>
                         <DrawerContent>
                           <DrawerHeader>
-                            <DrawerTitle>{t("examples.pa3cba3e5")}</DrawerTitle>
+                            <DrawerTitle>{t("examples.drawer.fourthDrawer")}</DrawerTitle>
                             <DrawerDescription>
-                              This is the frontmost drawer in the stack.
+                              {t("visitor.thisIsTheFrontmostDrawerIn")}
                             </DrawerDescription>
                           </DrawerHeader>
                           <div className="flex-1 p-4">

@@ -39,9 +39,9 @@ export function MessageScrollerState() {
   return (
     <Card className="mx-auto h-112 w-full max-w-md gap-0">
       <CardHeader className="border-b">
-        <CardTitle>{t("examples.pe1c710df")}</CardTitle>
+        <CardTitle>{t("examples.messageScroller.scrollState")}</CardTitle>
         <CardDescription>
-          Read scroll state in JavaScript with the state hook.
+          {t("visitor.readScrollStateInJavascriptWith")}
         </CardDescription>
       </CardHeader>
       <CardContent className="min-h-0 flex-1 p-0">

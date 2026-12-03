@@ -21,8 +21,8 @@ export function SelectInvalid() {
   const { t } = useTranslations()
   return (
     <Field data-invalid className="w-full max-w-48">
-      <FieldLabel>{t("examples.p62ee7744")}</FieldLabel>
-      <Select placeholder={t("examples.p5fc7c535")} isInvalid>
+      <FieldLabel>{t("examples.select.fruit")}</FieldLabel>
+      <Select placeholder={t("examples.select.aFruit")} isInvalid>
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
@@ -36,7 +36,7 @@ export function SelectInvalid() {
           </SelectGroup>
         </SelectContent>
       </Select>
-      <FieldError>{t("examples.p640ad85c")}</FieldError>
+      <FieldError>{t("examples.select.aFruit2")}</FieldError>
     </Field>
   )
 }

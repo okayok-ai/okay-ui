@@ -20,12 +20,12 @@ export default function CardDemo() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle>{t("examples.p2c79cba0")}</CardTitle>
+        <CardTitle>{t("examples.card.loginToYourAccount")}</CardTitle>
         <CardDescription>
-          Enter your email below to login to your account
+          {t("ui.login.enterEmailBelowLogin")}
         </CardDescription>
         <CardAction>
-          <Button variant="link">{t("examples.p2ba4023d")}</Button>
+          <Button variant="link">{t("examples.card.signUp")}</Button>
         </CardAction>
       </CardHeader>
       <CardContent>
@@ -47,7 +47,7 @@ export default function CardDemo() {
                   href="#"
                   className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
                 >
-                  Forgot your password?
+                  {t("ui.login.forgotYourPassword")}
                 </a>
               </div>
               <Input id="password" type="password" required />
@@ -57,10 +57,10 @@ export default function CardDemo() {
       </CardContent>
       <CardFooter className="flex-col gap-2">
         <Button type="submit" className="w-full">
-          Login
+          {t("blocks.login")}
         </Button>
         <Button variant="outline" className="w-full">
-          Login with Google
+          {t("ui.login.withGoogle")}
         </Button>
       </CardFooter>
     </Card>

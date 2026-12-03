@@ -34,9 +34,9 @@ export function DrawerWithSides() {
           </DrawerTrigger>
           <DrawerContent className="data-[vaul-drawer-direction=bottom]:max-h-[50vh] data-[vaul-drawer-direction=top]:max-h-[50vh]">
             <DrawerHeader>
-              <DrawerTitle>{t("examples.pcd430bc0")}</DrawerTitle>
+              <DrawerTitle>{t("examples.drawer.moveGoal")}</DrawerTitle>
               <DrawerDescription>
-                Set your daily activity goal.
+                {t("examples.drawer.setDailyActivityGoal")}
               </DrawerDescription>
             </DrawerHeader>
             <div className="no-scrollbar overflow-y-auto px-4">
@@ -59,7 +59,7 @@ export function DrawerWithSides() {
             <DrawerFooter>
               <Button>{t("examples.submit")}</Button>
               <DrawerClose asChild>
-                <Button variant="outline">{t("examples.cancel")}</Button>
+                <Button variant="outline">{t("common.cancel")}</Button>
               </DrawerClose>
             </DrawerFooter>
           </DrawerContent>

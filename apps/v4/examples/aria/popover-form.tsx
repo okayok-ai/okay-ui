@@ -18,24 +18,24 @@ export function PopoverForm() {
   return (
     <>
       <PopoverTrigger>
-        <Button variant="outline">{t("examples.p3979cd24")}</Button>
+        <Button variant="outline">{t("examples.shared.openPopover")}</Button>
         <Popover className="w-64" placement="bottom start">
           <PopoverHeader>
             <PopoverTitle>{t("examples.dimensions")}</PopoverTitle>
             <PopoverDescription>
-              Set the dimensions for the layer.
+              {t("visitor.setTheDimensionsForTheLayer")}
             </PopoverDescription>
           </PopoverHeader>
           <FieldGroup className="gap-4">
             <Field orientation="horizontal">
               <FieldLabel htmlFor="width" className="w-1/2">
-                Width
+                {t("examples.popover.width")}
               </FieldLabel>
               <Input id="width" defaultValue="100%" />
             </Field>
             <Field orientation="horizontal">
               <FieldLabel htmlFor="height" className="w-1/2">
-                Height
+                {t("examples.popover.height")}
               </FieldLabel>
               <Input id="height" defaultValue="25px" />
             </Field>

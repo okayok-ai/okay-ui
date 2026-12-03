@@ -21,14 +21,14 @@ export function SpinnerEmpty() {
         <EmptyMedia variant="icon">
           <Spinner />
         </EmptyMedia>
-        <EmptyTitle>{t("examples.pb3d14257")}</EmptyTitle>
+        <EmptyTitle>{t("examples.spinner.processingYourRequest")}</EmptyTitle>
         <EmptyDescription>
-          Please wait while we process your request. Do not refresh the page.
+          {t("visitor.pleaseWaitWhileWeProcessYour")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button variant="outline" size="sm">
-          {t("examples.cancel")}</Button>
+          {t("common.cancel")}</Button>
       </EmptyContent>
     </Empty>
   )

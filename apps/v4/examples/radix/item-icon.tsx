@@ -22,14 +22,14 @@ export function ItemIcon() {
           <ShieldAlertIcon />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>{t("examples.p12500565")}</ItemTitle>
+          <ItemTitle>{t("examples.item.securityAlert")}</ItemTitle>
           <ItemDescription>
-            New login detected from unknown device.
+            {t("visitor.newLoginDetectedFromUnknownDevice")}
           </ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button size="sm" variant="outline">
-            Review
+            {t("visitor.review")}
           </Button>
         </ItemActions>
       </Item>

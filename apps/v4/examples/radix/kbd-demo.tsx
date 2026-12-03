@@ -14,7 +14,7 @@ export default function KbdDemo() {
         <Kbd>⌃</Kbd>
       </KbdGroup>
       <KbdGroup>
-        <Kbd>{t("examples.pdd6a02a5")}</Kbd>
+        <Kbd>{t("examples.shared.ctrl")}</Kbd>
         <span>+</span>
         <Kbd>B</Kbd>
       </KbdGroup>

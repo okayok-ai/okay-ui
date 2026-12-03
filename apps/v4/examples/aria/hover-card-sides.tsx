@@ -18,7 +18,7 @@ export function HoverCardSides() {
           </Button>
           <HoverCard placement={placement}>
             <div className="flex flex-col gap-1">
-              <h4 className="font-medium">{t("examples.pf72a4b97")}</h4>
+              <h4 className="font-medium">{t("examples.hoverCard.hoverCard")}</h4>
               <p>
                 This hover card appears on the {placement} side of the trigger.
               </p>

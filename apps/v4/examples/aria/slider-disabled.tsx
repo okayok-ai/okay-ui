@@ -7,7 +7,7 @@ export function SliderDisabled() {
   const { t } = useTranslations()
   return (
     <Slider
-      aria-label={t("examples.p78c1f130")}
+      aria-label={t("examples.slider.disabledSlider")}
       defaultValue={[50]}
       maxValue={100}
       step={1}

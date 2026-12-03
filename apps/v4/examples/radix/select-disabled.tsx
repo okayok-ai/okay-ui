@@ -15,17 +15,17 @@ export function SelectDisabled() {
   return (
     <Select disabled>
       <SelectTrigger className="w-full max-w-48">
-        <SelectValue placeholder={t("examples.p5fc7c535")} />
+        <SelectValue placeholder={t("examples.select.aFruit")} />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectItem value="apple">{t("examples.p476432a3")}</SelectItem>
-          <SelectItem value="banana">{t("examples.pfc6fae10")}</SelectItem>
-          <SelectItem value="blueberry">{t("examples.pcf4c8275")}</SelectItem>
+          <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+          <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+          <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
           <SelectItem value="grapes" disabled>
-            Grapes
+            {t("examples.select.grapes")}
           </SelectItem>
-          <SelectItem value="pineapple">{t("examples.p347aecd5")}</SelectItem>
+          <SelectItem value="pineapple">{t("examples.select.pineapple")}</SelectItem>
         </SelectGroup>
       </SelectContent>
     </Select>

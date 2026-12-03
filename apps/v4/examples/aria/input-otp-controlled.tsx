@@ -32,7 +32,7 @@ export default function InputOTPControlled() {
       </InputOTP>
       <div className="text-center text-sm">
         {value === "" ? (
-          <>{t("examples.p2d3c9edc")}</>
+          <>{t("examples.inputOtp.enterOneTimePassword")}</>
         ) : (
           <>You entered: {value}</>
         )}

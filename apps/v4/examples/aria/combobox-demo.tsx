@@ -22,12 +22,12 @@ export default function ComboboxBasic() {
   const { t } = useTranslations()
 
   return (
-    <Combobox allowsEmptyCollection aria-label={t("examples.pfb001b2c")}>
-      <ComboboxInput placeholder={t("examples.p65ffe534")} />
+    <Combobox allowsEmptyCollection aria-label={t("examples.combobox.framework")}>
+      <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} />
       <ComboboxContent>
         <ComboboxList
           renderEmptyState={() => (
-            <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
+            <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           )}
         >
           {frameworks.map((item) => (

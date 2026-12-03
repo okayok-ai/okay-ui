@@ -1,14 +1,19 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Badge } from "@/styles/aria-nova/ui/badge"
 import { Field, FieldLabel } from "@/styles/aria-nova/ui/field"
 import { Input } from "@/styles/aria-nova/ui/input"
 
 export function InputBadge() {
+  const { t } = useTranslations()
+
   return (
     <Field>
       <FieldLabel htmlFor="input-badge">
         Webhook URL{" "}
         <Badge variant="secondary" className="ml-auto">
-          Beta
+          {t("visitor.beta")}
         </Badge>
       </FieldLabel>
       <Input

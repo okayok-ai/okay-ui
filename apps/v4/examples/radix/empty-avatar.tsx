@@ -30,14 +30,13 @@ export default function EmptyAvatar() {
             <AvatarFallback>LR</AvatarFallback>
           </Avatar>
         </EmptyMedia>
-        <EmptyTitle>{t("examples.pefec68e6")}</EmptyTitle>
+        <EmptyTitle>{t("examples.empty.userOffline")}</EmptyTitle>
         <EmptyDescription>
-          This user is currently offline. You can leave a message to notify them
-          or try again later.
+          {t("visitor.thisUserIsCurrentlyOfflineYou")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button size="sm">{t("examples.pdcb03867")}</Button>
+        <Button size="sm">{t("examples.empty.leaveMessage")}</Button>
       </EmptyContent>
     </Empty>
   )

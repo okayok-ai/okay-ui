@@ -20,7 +20,7 @@ export function DropdownMenuDemo() {
 
   return (
     <DropdownMenuTrigger>
-      <Button variant="outline">{t("examples.open")}</Button>
+      <Button variant="outline">{t("create.open")}</Button>
       <DropdownMenu className="w-40" placement="bottom start">
         <DropdownMenuGroup>
           <DropdownMenuLabel>{t("examples.myAccount")}</DropdownMenuLabel>
@@ -38,25 +38,25 @@ export function DropdownMenuDemo() {
         <DropdownMenuGroup>
           <DropdownMenuItem>{t("examples.team")}</DropdownMenuItem>
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger>{t("examples.p416bba0c")}</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger>{t("examples.dropdownMenu.inviteUsers")}</DropdownMenuSubTrigger>
 
             <DropdownMenuSubContent>
               <DropdownMenuItem>{t("examples.email")}</DropdownMenuItem>
               <DropdownMenuItem>{t("examples.message")}</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>{t("examples.p3c25ce15")}</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.dropdownMenu.more")}</DropdownMenuItem>
             </DropdownMenuSubContent>
           </DropdownMenuSub>
           <DropdownMenuItem>
-            New Team
+            {t("ui.tasks.newTeam")}
             <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem>{t("footer.github")}</DropdownMenuItem>
-          <DropdownMenuItem>{t("examples.pf32d5a3b")}</DropdownMenuItem>
-          <DropdownMenuItem isDisabled>{t("examples.pd93d10ff")}</DropdownMenuItem>
+          <DropdownMenuItem>{t("homeCards.support")}</DropdownMenuItem>
+          <DropdownMenuItem isDisabled>{t("examples.dropdownMenu.api")}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>

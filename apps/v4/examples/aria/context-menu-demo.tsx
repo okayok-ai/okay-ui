@@ -27,10 +27,10 @@ export function ContextMenuDemo() {
           className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm"
         >
           <span className="hidden pointer-fine:inline-block">
-            Right click here
+            {t("visitor.rightClickHere")}
           </span>
           <span className="hidden pointer-coarse:inline-block">
-            Long press here
+            {t("visitor.longPressHere")}
           </span>
         </div>
       </Pressable>
@@ -46,16 +46,16 @@ export function ContextMenuDemo() {
             {t("examples.reload")}<ContextMenuShortcut>⌘R</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuSub>
-            <ContextMenuSubTrigger>{t("examples.p44580e12")}</ContextMenuSubTrigger>
+            <ContextMenuSubTrigger>{t("examples.contextMenu.moreTools")}</ContextMenuSubTrigger>
             <ContextMenuSubContent className="w-44">
               <ContextMenuGroup>
-                <ContextMenuItem>{t("examples.p1e5b6965")}</ContextMenuItem>
-                <ContextMenuItem>{t("examples.p3d05d79c")}</ContextMenuItem>
-                <ContextMenuItem>{t("examples.pd4a4929e")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.contextMenu.savePage")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.contextMenu.createShortcut")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.contextMenu.nameWindow")}</ContextMenuItem>
               </ContextMenuGroup>
               <ContextMenuSeparator />
               <ContextMenuGroup>
-                <ContextMenuItem>{t("examples.pb0608ab1")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.contextMenu.developerTools")}</ContextMenuItem>
               </ContextMenuGroup>
               <ContextMenuSeparator />
               <ContextMenuGroup>
@@ -69,15 +69,15 @@ export function ContextMenuDemo() {
           selectionMode="multiple"
           defaultSelectedKeys={["bookmarks"]}
         >
-          <ContextMenuItem id="bookmarks">{t("examples.pc2462bda")}</ContextMenuItem>
-          <ContextMenuItem id="urls">{t("examples.pd56b08b5")}</ContextMenuItem>
+          <ContextMenuItem id="bookmarks">{t("examples.contextMenu.showBookmarks")}</ContextMenuItem>
+          <ContextMenuItem id="urls">{t("examples.contextMenu.showFullUrLs")}</ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup
           selectionMode="single"
           defaultSelectedKeys={["pedro"]}
         >
-          <ContextMenuLabel>{t("examples.pb37554f6")}</ContextMenuLabel>
+          <ContextMenuLabel>{t("examples.contextMenu.people")}</ContextMenuLabel>
           <ContextMenuItem id="pedro">Pedro Duarte</ContextMenuItem>
           <ContextMenuItem id="colm">Colm Tuite</ContextMenuItem>
         </ContextMenuGroup>

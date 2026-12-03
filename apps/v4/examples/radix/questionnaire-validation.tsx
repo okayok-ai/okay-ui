@@ -132,10 +132,10 @@ export function QuestionnaireValidation() {
         >
           <CardHeader>
             <QuestionnaireTitle>
-              How much detail should the answer include?
+              {t("visitor.howMuchDetailShouldTheAnswer")}
             </QuestionnaireTitle>
             <QuestionnaireDescription>
-              Choose the response depth.
+              {t("visitor.chooseTheResponseDepth")}
             </QuestionnaireDescription>
             <CardAction>
               <ValidationProgress />
@@ -147,13 +147,13 @@ export function QuestionnaireValidation() {
                 value="summary"
                 onChange={() => clearError("detail")}
               >
-                Concise summary
+                {t("visitor.conciseSummary")}
               </QuestionnaireChoice>
               <QuestionnaireChoice
                 value="complete"
                 onChange={() => clearError("detail")}
               >
-                Complete answer
+                {t("visitor.completeAnswer")}
               </QuestionnaireChoice>
             </QuestionnaireChoices>
             <QuestionnaireError>{errors.detail}</QuestionnaireError>
@@ -166,9 +166,9 @@ export function QuestionnaireValidation() {
           required
         >
           <CardHeader>
-            <QuestionnaireTitle>{t("examples.pd78e1875")}</QuestionnaireTitle>
+            <QuestionnaireTitle>{t("examples.questionnaire.willReadTheAnswer")}</QuestionnaireTitle>
             <QuestionnaireDescription>
-              Public answers require complete context.
+              {t("visitor.publicAnswersRequireCompleteContext")}
             </QuestionnaireDescription>
             <CardAction>
               <ValidationProgress />
@@ -180,13 +180,13 @@ export function QuestionnaireValidation() {
                 value="team"
                 onChange={() => clearError("audience")}
               >
-                My team
+                {t("visitor.myTeam")}
               </QuestionnaireChoice>
               <QuestionnaireChoice
                 value="public"
                 onChange={() => clearError("audience")}
               >
-                Public audience
+                {t("visitor.publicAudience")}
               </QuestionnaireChoice>
             </QuestionnaireChoices>
             <QuestionnaireError>{errors.audience}</QuestionnaireError>
@@ -197,7 +197,7 @@ export function QuestionnaireValidation() {
           <QuestionnaireActions>
             <QuestionnairePrevious />
             <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
-            <QuestionnaireSubmit>{t("examples.p3653802b")}</QuestionnaireSubmit>
+            <QuestionnaireSubmit>{t("examples.questionnaire.validateAnswers")}</QuestionnaireSubmit>
           </QuestionnaireActions>
         </CardFooter>
       </Card>

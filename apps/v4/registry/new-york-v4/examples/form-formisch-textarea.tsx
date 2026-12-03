@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Form, Field as FormischField, reset, useForm } from "@formisch/react"
 import type { SubmitHandler } from "@formisch/react"
@@ -33,6 +34,8 @@ const FormSchema = v.object({
 })
 
 export default function FormFormischTextarea() {
+  const { t } = useTranslations()
+
   const form = useForm({
     schema: FormSchema,
     initialInput: {
@@ -60,9 +63,9 @@ export default function FormFormischTextarea() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Personalization</CardTitle>
+        <CardTitle>{t("visitor.personalization")}</CardTitle>
         <CardDescription>
-          Customize your experience by telling us more about yourself.
+          {t("visitor.customizeYourExperienceByTellingUs")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -72,7 +75,7 @@ export default function FormFormischTextarea() {
               {(field) => (
                 <Field data-invalid={field.errors !== null}>
                   <FieldLabel htmlFor="form-formisch-textarea-about">
-                    More about you
+                    {t("visitor.moreAboutYou")}
                   </FieldLabel>
                   <Textarea
                     {...field.props}
@@ -83,8 +86,7 @@ export default function FormFormischTextarea() {
                     className="min-h-[120px]"
                   />
                   <FieldDescription>
-                    Tell us more about yourself. This will be used to help us
-                    personalize your experience.
+                    {t("visitor.tellUsMoreAboutYourselfThis")}
                   </FieldDescription>
                   {field.errors && (
                     <FieldError
@@ -100,10 +102,10 @@ export default function FormFormischTextarea() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => reset(form)}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-formisch-textarea">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

@@ -29,7 +29,7 @@ export function BreadcrumbDemo() {
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
-            <Link href="#">{t("examples.home")}</Link>
+            <Link href="#">{t("nav.home")}</Link>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
@@ -38,13 +38,13 @@ export function BreadcrumbDemo() {
             <DropdownMenuTrigger asChild>
               <Button size="icon-sm" variant="ghost">
                 <BreadcrumbEllipsis />
-                <span className="sr-only">{t("examples.p52092247")}</span>
+                <span className="sr-only">{t("examples.breadcrumb.toggleMenu")}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
               <DropdownMenuGroup>
-                <DropdownMenuItem>{t("examples.documentation")}</DropdownMenuItem>
-                <DropdownMenuItem>{t("examples.p94d5186b")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("common.documentation")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.breadcrumb.themes")}</DropdownMenuItem>
                 <DropdownMenuItem>{t("footer.github")}</DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>
@@ -53,7 +53,7 @@ export function BreadcrumbDemo() {
         <BreadcrumbSeparator />
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
-            <Link href="#">{t("examples.components")}</Link>
+            <Link href="#">{t("nav.components")}</Link>
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />

@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Empty,
@@ -10,20 +13,22 @@ import {
 import { Spinner } from "@/registry/new-york-v4/ui/spinner"
 
 export default function SpinnerEmpty() {
+  const { t } = useTranslations()
+
   return (
     <Empty className="w-full">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <Spinner />
         </EmptyMedia>
-        <EmptyTitle>Processing your request</EmptyTitle>
+        <EmptyTitle>{t("examples.spinner.processingYourRequest")}</EmptyTitle>
         <EmptyDescription>
-          Please wait while we process your request. Do not refresh the page.
+          {t("visitor.pleaseWaitWhileWeProcessYour")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button variant="outline" size="sm">
-          Cancel
+          {t("common.cancel")}
         </Button>
       </EmptyContent>
     </Empty>

@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldContent,
@@ -7,14 +10,15 @@ import {
 import { Switch } from "@/registry/new-york-v4/ui/switch"
 
 export default function FieldSwitch() {
+  const { t } = useTranslations()
+
   return (
     <div className="w-full max-w-md">
       <Field orientation="horizontal">
         <FieldContent>
-          <FieldLabel htmlFor="2fa">Multi-factor authentication</FieldLabel>
+          <FieldLabel htmlFor="2fa">{t("examples.field.multiFactorAuthentication")}</FieldLabel>
           <FieldDescription>
-            Enable multi-factor authentication. If you do not have a two-factor
-            device, you can use a one-time code sent to your email.
+            {t("visitor.enableMultiFactorAuthenticationIfYou")}
           </FieldDescription>
         </FieldContent>
         <Switch id="2fa" />

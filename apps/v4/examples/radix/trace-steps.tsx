@@ -22,7 +22,7 @@ export function TraceSteps() {
       <TraceCollapsible defaultOpen>
         <TraceCollapsibleTrigger>
           <TraceLine status="running">
-            <TraceTitle>{t("examples.pc2ff0956")}</TraceTitle>
+            <TraceTitle>{t("examples.trace.lookingSlowDeploy")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -33,7 +33,7 @@ export function TraceSteps() {
                   <TraceIcon>
                     <SearchIcon />
                   </TraceIcon>
-                  <TraceTitle>{t("examples.p5aeb25f1")}</TraceTitle>
+                  <TraceTitle>{t("examples.trace.searchedCheckoutBuildLog")}</TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent className="flex flex-wrap gap-1.5">
@@ -46,7 +46,7 @@ export function TraceSteps() {
                 <TraceIcon>
                   <FileTextIcon />
                 </TraceIcon>
-                <TraceTitle>{t("examples.p5b712ffd")}</TraceTitle>
+                <TraceTitle>{t("examples.trace.readLastTwelveDeploys")}</TraceTitle>
                 <TraceIcon>
                   <ChevronRightIcon />
                 </TraceIcon>
@@ -58,13 +58,13 @@ export function TraceSteps() {
                   <TraceIcon>
                     <SearchIcon />
                   </TraceIcon>
-                  <TraceTitle>{t("examples.pe82fb911")}</TraceTitle>
+                  <TraceTitle>{t("examples.trace.searchingCacheKey")}</TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent>
                 <CodeBlock size="sm">
                   <CodeBlockContent wrap className="max-h-64">
-                    cache key image optimization
+                    {t("visitor.cacheKeyImageOptimization")}
                   </CodeBlockContent>
                 </CodeBlock>
               </TraceCollapsibleContent>

@@ -25,10 +25,10 @@ export function ContextMenuDemo() {
     <ContextMenu>
       <ContextMenuTrigger className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm">
         <span className="hidden pointer-fine:inline-block">
-          Right click here
+          {t("visitor.rightClickHere")}
         </span>
         <span className="hidden pointer-coarse:inline-block">
-          Long press here
+          {t("visitor.longPressHere")}
         </span>
       </ContextMenuTrigger>
       <ContextMenuContent className="w-48">
@@ -43,16 +43,16 @@ export function ContextMenuDemo() {
             {t("examples.reload")}<ContextMenuShortcut>⌘R</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuSub>
-            <ContextMenuSubTrigger>{t("examples.p44580e12")}</ContextMenuSubTrigger>
+            <ContextMenuSubTrigger>{t("examples.contextMenu.moreTools")}</ContextMenuSubTrigger>
             <ContextMenuSubContent className="w-44">
               <ContextMenuGroup>
-                <ContextMenuItem>{t("examples.p1e5b6965")}</ContextMenuItem>
-                <ContextMenuItem>{t("examples.p3d05d79c")}</ContextMenuItem>
-                <ContextMenuItem>{t("examples.pd4a4929e")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.contextMenu.savePage")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.contextMenu.createShortcut")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.contextMenu.nameWindow")}</ContextMenuItem>
               </ContextMenuGroup>
               <ContextMenuSeparator />
               <ContextMenuGroup>
-                <ContextMenuItem>{t("examples.pb0608ab1")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.contextMenu.developerTools")}</ContextMenuItem>
               </ContextMenuGroup>
               <ContextMenuSeparator />
               <ContextMenuGroup>
@@ -64,14 +64,14 @@ export function ContextMenuDemo() {
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuCheckboxItem checked>
-            Show Bookmarks
+            {t("examples.contextMenu.showBookmarks")}
           </ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem>{t("examples.pd56b08b5")}</ContextMenuCheckboxItem>
+          <ContextMenuCheckboxItem>{t("examples.contextMenu.showFullUrLs")}</ContextMenuCheckboxItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuRadioGroup value="pedro">
-            <ContextMenuLabel>{t("examples.pb37554f6")}</ContextMenuLabel>
+            <ContextMenuLabel>{t("examples.contextMenu.people")}</ContextMenuLabel>
             <ContextMenuRadioItem value="pedro">
               Pedro Duarte
             </ContextMenuRadioItem>

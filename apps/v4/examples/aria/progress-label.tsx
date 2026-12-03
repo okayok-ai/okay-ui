@@ -11,7 +11,7 @@ export function ProgressWithLabel() {
   const { t } = useTranslations()
   return (
     <Progress value={56} className="w-full max-w-sm">
-      <ProgressLabel>{t("examples.p927d75fe")}</ProgressLabel>
+      <ProgressLabel>{t("examples.progress.uploadProgress")}</ProgressLabel>
       <ProgressValue />
     </Progress>
   )

@@ -23,17 +23,17 @@ export function BubblePopoverDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-4 py-12">
       <Bubble align="end">
-        <BubbleContent>{t("examples.p22f50700")}</BubbleContent>
+        <BubbleContent>{t("examples.bubble.runTheBuildScript")}</BubbleContent>
       </Bubble>
       <Bubble variant="destructive">
-        <BubbleContent>{t("examples.p74d1a002")}</BubbleContent>
+        <BubbleContent>{t("examples.bubble.failedRunCommand")}</BubbleContent>
         <BubbleReactions>
           <Popover>
             <PopoverTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon-xs"
-                aria-label={t("examples.p72366265")}
+                aria-label={t("examples.bubble.showErrorDetails")}
                 className="aria-expanded:text-destructive"
               >
                 <InfoIcon />
@@ -42,7 +42,7 @@ export function BubblePopoverDemo() {
             <PopoverContent>
               <PopoverHeader>
                 <PopoverTitle className="text-sm">
-                  Command failed with exit code 1
+                  {t("visitor.commandFailedWithExitCode1")}
                 </PopoverTitle>
                 <PopoverDescription className="text-sm">
                   ENOENT: no such file or directory, open pnpm-lock.yaml

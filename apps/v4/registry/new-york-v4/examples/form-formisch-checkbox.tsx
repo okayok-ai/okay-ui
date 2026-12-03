@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Form, Field as FormischField, reset, useForm } from "@formisch/react"
 import type { SubmitHandler } from "@formisch/react"
@@ -51,6 +52,8 @@ const FormSchema = v.object({
 })
 
 export default function FormFormischCheckbox() {
+  const { t } = useTranslations()
+
   const form = useForm({
     schema: FormSchema,
     initialInput: {
@@ -79,8 +82,8 @@ export default function FormFormischCheckbox() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Notifications</CardTitle>
-        <CardDescription>Manage your notification preferences.</CardDescription>
+        <CardTitle>{t("examples.notifications")}</CardTitle>
+        <CardDescription>{t("visitor.manageYourNotificationPreferences")}</CardDescription>
       </CardHeader>
       <CardContent>
         <Form of={form} id="form-formisch-checkbox" onSubmit={handleSubmit}>
@@ -89,10 +92,9 @@ export default function FormFormischCheckbox() {
               {(field) => (
                 <div>
                   <FieldSet data-invalid={field.errors !== null}>
-                    <FieldLegend variant="label">Responses</FieldLegend>
+                    <FieldLegend variant="label">{t("examples.field.responses")}</FieldLegend>
                     <FieldDescription>
-                      Get notified for requests that take time, like research or
-                      image generation.
+                      {t("visitor.getNotifiedForRequestsThatTake")}
                     </FieldDescription>
                     <FieldGroup data-slot="checkbox-group">
                       <Field orientation="horizontal">
@@ -108,7 +110,7 @@ export default function FormFormischCheckbox() {
                           htmlFor="form-formisch-checkbox-responses"
                           className="font-normal"
                         >
-                          Push notifications
+                          {t("visitor.pushNotifications")}
                         </FieldLabel>
                       </Field>
                     </FieldGroup>
@@ -126,9 +128,9 @@ export default function FormFormischCheckbox() {
               {(field) => (
                 <FieldGroup>
                   <FieldSet data-invalid={field.errors !== null}>
-                    <FieldLegend variant="label">Tasks</FieldLegend>
+                    <FieldLegend variant="label">{t("pages.tasks")}</FieldLegend>
                     <FieldDescription>
-                      Get notified when tasks you&apos;ve created have updates.
+                      {t("visitor.getNotifiedWhenTasksYouVe")}
                     </FieldDescription>
                     <FieldGroup data-slot="checkbox-group">
                       {tasks.map((task) => {
@@ -178,10 +180,10 @@ export default function FormFormischCheckbox() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => reset(form)}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-formisch-checkbox">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

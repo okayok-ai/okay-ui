@@ -21,20 +21,20 @@ export function AlertDialogDestructive() {
 
   return (
     <AlertDialogTrigger>
-      <Button variant="destructive">{t("examples.p618be197")}</Button>
+      <Button variant="destructive">{t("examples.alertDialog.deleteChat")}</Button>
       <AlertDialog size="sm">
         <AlertDialogHeader>
           <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
             <Trash2Icon />
           </AlertDialogMedia>
-          <AlertDialogTitle>{t("examples.p91a43efb")}</AlertDialogTitle>
+          <AlertDialogTitle>{t("examples.alertDialog.deleteChat2")}</AlertDialogTitle>
           <AlertDialogDescription>
             This will permanently delete this chat conversation. View{" "}
-            <a href="#">{t("examples.settings")}</a> delete any memories saved during this chat.
+            <a href="#">{t("examples.settings")}</a> {t("visitor.deleteAnyMemoriesSavedDuringThis")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel variant="outline">{t("examples.cancel")}</AlertDialogCancel>
+          <AlertDialogCancel variant="outline">{t("common.cancel")}</AlertDialogCancel>
           <AlertDialogAction variant="destructive">{t("examples.delete")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialog>

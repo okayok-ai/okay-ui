@@ -12,9 +12,9 @@ export function InputFile() {
   const { t } = useTranslations()
   return (
     <Field>
-      <FieldLabel htmlFor="picture">{t("examples.p61852524")}</FieldLabel>
+      <FieldLabel htmlFor="picture">{t("examples.input.picture")}</FieldLabel>
       <Input id="picture" type="file" />
-      <FieldDescription>{t("examples.p7ad452cf")}</FieldDescription>
+      <FieldDescription>{t("examples.input.selectPictureUpload")}</FieldDescription>
     </Field>
   )
 }

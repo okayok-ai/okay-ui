@@ -19,17 +19,17 @@ export function DropdownMenuRadioGroupDemo() {
 
   return (
     <DropdownMenuTrigger>
-      <Button variant="outline">{t("examples.open")}</Button>
+      <Button variant="outline">{t("create.open")}</Button>
       <DropdownMenu className="w-32">
         <DropdownMenuGroup
           selectionMode="single"
           selectedKeys={[position]}
           onSelectionChange={(keys) => setPosition([...keys][0] as string)}
         >
-          <DropdownMenuLabel>{t("examples.p50fce045")}</DropdownMenuLabel>
-          <DropdownMenuItem id="top">{t("examples.pcae0435c")}</DropdownMenuItem>
-          <DropdownMenuItem id="bottom">{t("examples.pcce7f2f2")}</DropdownMenuItem>
-          <DropdownMenuItem id="right">{t("examples.p954daa8b")}</DropdownMenuItem>
+          <DropdownMenuLabel>{t("examples.dropdownMenu.panelPosition")}</DropdownMenuLabel>
+          <DropdownMenuItem id="top">{t("examples.dropdownMenu.top")}</DropdownMenuItem>
+          <DropdownMenuItem id="bottom">{t("examples.dropdownMenu.bottom")}</DropdownMenuItem>
+          <DropdownMenuItem id="right">{t("examples.dropdownMenu.right")}</DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenu>
     </DropdownMenuTrigger>

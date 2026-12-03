@@ -29,7 +29,7 @@ export function InputOTPForm() {
   return (
     <Card className="mx-auto max-w-md">
       <CardHeader>
-        <CardTitle>{t("examples.p061afb8b")}</CardTitle>
+        <CardTitle>{t("examples.inputOtp.verifyYourLogin")}</CardTitle>
         <CardDescription>
           Enter the verification code we sent to your email address:{" "}
           <span className="font-medium">m@example.com</span>.
@@ -39,11 +39,11 @@ export function InputOTPForm() {
         <Field>
           <div className="flex items-center justify-between">
             <FieldLabel htmlFor="otp-verification">
-              Verification code
+              {t("visitor.verificationCode")}
             </FieldLabel>
             <Button variant="outline" size="xs">
               <RefreshCwIcon />
-              Resend Code
+              {t("visitor.resendCode")}
             </Button>
           </div>
           <InputOTP maxLength={6} id="otp-verification" required>
@@ -60,14 +60,14 @@ export function InputOTPForm() {
             </InputOTPGroup>
           </InputOTP>
           <FieldDescription>
-            <a href="#">{t("examples.p323a5149")}</a>
+            <a href="#">{t("examples.inputOtp.noLongerHaveAccess")}</a>
           </FieldDescription>
         </Field>
       </CardContent>
       <CardFooter>
         <Field>
           <Button type="submit" className="w-full">
-            Verify
+            {t("visitor.verify")}
           </Button>
           <div className="text-sm text-muted-foreground">
             Having trouble signing in?{" "}
@@ -75,7 +75,7 @@ export function InputOTPForm() {
               href="#"
               className="underline underline-offset-4 transition-colors hover:text-primary"
             >
-              Contact support
+              {t("examples.empty.contactSupport")}
             </a>
           </div>
         </Field>

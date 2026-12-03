@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { cn } from "cn"
 
 import { Button } from "@/styles/base-nova/ui/button"
@@ -10,6 +11,8 @@ export function TypesetRandomButton({
   className,
   ...props
 }: React.ComponentProps<typeof Button>) {
+  const { t } = useTranslations()
+
   const { shuffle } = useShuffle()
 
   return (
@@ -22,7 +25,7 @@ export function TypesetRandomButton({
       )}
       {...props}
     >
-      <span className="w-full truncate text-center font-medium">Shuffle</span>
+      <span className="w-full truncate text-center font-medium">{t("create.shuffle")}</span>
     </Button>
   )
 }

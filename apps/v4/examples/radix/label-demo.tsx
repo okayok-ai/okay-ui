@@ -9,7 +9,7 @@ export default function LabelDemo() {
   return (
     <div className="flex gap-2">
       <Checkbox id="terms" />
-      <Label htmlFor="terms">{t("examples.p300b07e8")}</Label>
+      <Label htmlFor="terms">{t("examples.shared.acceptTermsAndConditions")}</Label>
     </div>
   )
 }

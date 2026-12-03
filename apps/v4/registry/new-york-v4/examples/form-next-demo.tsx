@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import Form from "next/form"
 import { toast } from "sonner"
@@ -33,6 +34,8 @@ import { demoFormAction } from "./form-next-demo-action"
 import { type FormState } from "./form-next-demo-schema"
 
 export default function FormNextDemo() {
+  const { t } = useTranslations()
+
   const [formState, formAction, pending] = React.useActionState<
     FormState,
     FormData
@@ -61,9 +64,9 @@ export default function FormNextDemo() {
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
-        <CardTitle>Bug Report</CardTitle>
+        <CardTitle>{t("ui.typographySpecimen.bugReport")}</CardTitle>
         <CardDescription>
-          Help us improve by reporting bugs you encounter.
+          {t("visitor.helpUsImproveByReportingBugs")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -85,7 +88,7 @@ export default function FormNextDemo() {
               )}
             </Field>
             <Field data-invalid={!!formState.errors?.description?.length}>
-              <FieldLabel htmlFor="description">Description</FieldLabel>
+              <FieldLabel htmlFor="description">{t("examples.description")}</FieldLabel>
               <InputGroup>
                 <InputGroupTextarea
                   id="description"
@@ -105,8 +108,7 @@ export default function FormNextDemo() {
                 </InputGroupAddon>
               </InputGroup>
               <FieldDescription>
-                Include steps to reproduce, expected behavior, and what actually
-                happened.
+                {t("visitor.includeStepsToReproduceExpectedBehavior")}
               </FieldDescription>
               {formState.errors?.description && (
                 <FieldError>{formState.errors.description[0]}</FieldError>

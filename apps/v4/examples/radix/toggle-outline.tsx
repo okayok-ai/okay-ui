@@ -9,13 +9,13 @@ export function ToggleOutline() {
   const { t } = useTranslations()
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Toggle variant="outline" aria-label={t("examples.p4b92b97e")}>
+      <Toggle variant="outline" aria-label={t("examples.toggle.italic")}>
         <ItalicIcon />
-        Italic
+        {t("ui.italic")}
       </Toggle>
-      <Toggle variant="outline" aria-label={t("examples.p89c9b295")}>
+      <Toggle variant="outline" aria-label={t("examples.toggle.bold")}>
         <BoldIcon />
-        Bold
+        {t("examples.toggleGroup.bold")}
       </Toggle>
     </div>
   )

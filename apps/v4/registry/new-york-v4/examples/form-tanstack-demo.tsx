@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 /* eslint-disable react/no-children-prop */
 "use client"
 
@@ -42,6 +43,8 @@ const formSchema = z.object({
 })
 
 export default function BugReportForm() {
+  const { t } = useTranslations()
+
   const form = useForm({
     defaultValues: {
       title: "",
@@ -71,9 +74,9 @@ export default function BugReportForm() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Bug Report</CardTitle>
+        <CardTitle>{t("ui.typographySpecimen.bugReport")}</CardTitle>
         <CardDescription>
-          Help us improve by reporting bugs you encounter.
+          {t("visitor.helpUsImproveByReportingBugs")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -117,7 +120,7 @@ export default function BugReportForm() {
                   field.state.meta.isTouched && !field.state.meta.isValid
                 return (
                   <Field data-invalid={isInvalid}>
-                    <FieldLabel htmlFor={field.name}>Description</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>{t("examples.description")}</FieldLabel>
                     <InputGroup>
                       <InputGroupTextarea
                         id={field.name}
@@ -137,8 +140,7 @@ export default function BugReportForm() {
                       </InputGroupAddon>
                     </InputGroup>
                     <FieldDescription>
-                      Include steps to reproduce, expected behavior, and what
-                      actually happened.
+                      {t("visitor.includeStepsToReproduceExpectedBehavior")}
                     </FieldDescription>
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -153,10 +155,10 @@ export default function BugReportForm() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="bug-report-form">
-            Submit
+            {t("examples.submit")}
           </Button>
         </Field>
       </CardFooter>

@@ -18,7 +18,7 @@ export default function InputGroupCustom() {
         <TextareaAutosize
           data-slot="input-group-control"
           className="flex field-sizing-content min-h-16 w-full resize-none rounded-md bg-transparent px-3 py-2.5 text-base transition-[color,box-shadow] outline-none md:text-sm"
-          placeholder={t("examples.pd1e71b83")}
+          placeholder={t("examples.inputGroup.autoresizeTextarea")}
         />
         <InputGroupAddon align="block-end">
           <InputGroupButton className="ml-auto" size="sm" variant="default">

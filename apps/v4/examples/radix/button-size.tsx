@@ -12,7 +12,7 @@ export default function ButtonSize() {
     <div className="flex flex-col items-start gap-8 sm:flex-row">
       <div className="flex items-start gap-2">
         <Button size="xs" variant="outline">
-          Extra Small
+          {t("visitor.extraSmall")}
         </Button>
         <Button size="icon-xs" aria-label={t("examples.submit")} variant="outline">
           <ArrowUpRightIcon />
@@ -26,7 +26,7 @@ export default function ButtonSize() {
         </Button>
       </div>
       <div className="flex items-start gap-2">
-        <Button variant="outline">{t("examples.defaultLabel")}</Button>
+        <Button variant="outline">{t("create.default")}</Button>
         <Button size="icon" aria-label={t("examples.submit")} variant="outline">
           <ArrowUpRightIcon />
         </Button>

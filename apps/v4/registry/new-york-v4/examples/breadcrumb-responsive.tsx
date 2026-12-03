@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import Link from "next/link"
 
@@ -42,6 +43,8 @@ const items = [
 const ITEMS_TO_DISPLAY = 3
 
 export default function BreadcrumbResponsive() {
+  const { t } = useTranslations()
+
   const [open, setOpen] = React.useState(false)
   const isDesktop = useMediaQuery("(min-width: 768px)")
 
@@ -82,9 +85,9 @@ export default function BreadcrumbResponsive() {
                   </DrawerTrigger>
                   <DrawerContent>
                     <DrawerHeader className="text-left">
-                      <DrawerTitle>Navigate to</DrawerTitle>
+                      <DrawerTitle>{t("visitor.navigateTo")}</DrawerTitle>
                       <DrawerDescription>
-                        Select a page to navigate to.
+                        {t("visitor.selectAPageToNavigateTo")}
                       </DrawerDescription>
                     </DrawerHeader>
                     <div className="grid gap-1 px-4">
@@ -100,7 +103,7 @@ export default function BreadcrumbResponsive() {
                     </div>
                     <DrawerFooter className="pt-4">
                       <DrawerClose asChild>
-                        <Button variant="outline">Close</Button>
+                        <Button variant="outline">{t("examples.close")}</Button>
                       </DrawerClose>
                     </DrawerFooter>
                   </DrawerContent>

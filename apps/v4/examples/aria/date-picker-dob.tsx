@@ -17,7 +17,7 @@ export function DatePickerSimple() {
 
   return (
     <Field className="mx-auto w-44">
-      <FieldLabel htmlFor="date">{t("examples.p9518425f")}</FieldLabel>
+      <FieldLabel htmlFor="date">{t("examples.datePicker.dateOfBirth")}</FieldLabel>
       <PopoverTrigger isOpen={open} onOpenChange={setOpen}>
         <Button
           variant="outline"

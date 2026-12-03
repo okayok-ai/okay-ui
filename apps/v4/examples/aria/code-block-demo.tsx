@@ -57,7 +57,7 @@ export function CodeBlockDemo() {
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label={t("examples.pa7392043")}
+              aria-label={t("examples.codeBlock.wrapLines")}
               aria-pressed={wrap}
               className="aria-pressed:text-foreground"
               onPress={() => setWrap(!wrap)}

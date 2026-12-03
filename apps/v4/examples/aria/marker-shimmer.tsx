@@ -12,7 +12,7 @@ export function MarkerShimmerDemo() {
         <MarkerContent className="shimmer">{t("examples.thinking")}</MarkerContent>
       </Marker>
       <Marker variant="separator" role="status">
-        <MarkerContent className="shimmer">{t("examples.p23f538a2")}</MarkerContent>
+        <MarkerContent className="shimmer">{t("examples.shared.reading4Files")}</MarkerContent>
       </Marker>
     </div>
   )

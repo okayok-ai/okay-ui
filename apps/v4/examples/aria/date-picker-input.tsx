@@ -54,12 +54,12 @@ export function DatePickerInput() {
 
   return (
     <Field className="mx-auto w-48">
-      <FieldLabel htmlFor="date-required">{t("examples.p4d81098c")}</FieldLabel>
+      <FieldLabel htmlFor="date-required">{t("examples.datePicker.subscriptionDate")}</FieldLabel>
       <InputGroup>
         <InputGroupInput
           id="date-required"
           value={value}
-          placeholder={t("examples.pe1e44428")}
+          placeholder={t("examples.datePicker.june012025")}
           onChange={(e) => {
             const date = new Date(e.target.value)
             setValue(e.target.value)
@@ -81,10 +81,10 @@ export function DatePickerInput() {
               id="date-picker"
               variant="ghost"
               size="icon-xs"
-              aria-label={t("examples.pb84a6ecb")}
+              aria-label={t("examples.datePicker.selectDate")}
             >
               <CalendarIcon />
-              <span className="sr-only">{t("examples.pb84a6ecb")}</span>
+              <span className="sr-only">{t("examples.datePicker.selectDate")}</span>
             </InputGroupButton>
             <Popover
               className="w-auto overflow-hidden p-0"

@@ -64,13 +64,13 @@ const items = [
 export function SelectScrollable() {
   const { t } = useTranslations()
   return (
-    <Select placeholder={t("examples.p74506255")} className="w-full max-w-64">
+    <Select placeholder={t("examples.shared.selectATimezone")} className="w-full max-w-64">
       <SelectTrigger>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>{t("examples.p247ce5d5")}</SelectLabel>
+          <SelectLabel>{t("examples.select.northAmerica")}</SelectLabel>
           {northAmerica.map((item) => (
             <SelectItem key={item.value} id={item.value}>
               {item.label}
@@ -78,7 +78,7 @@ export function SelectScrollable() {
           ))}
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>{t("examples.pa1236490")}</SelectLabel>
+          <SelectLabel>{t("examples.select.europeAndAfrica")}</SelectLabel>
           {europeAfrica.map((item) => (
             <SelectItem key={item.value} id={item.value}>
               {item.label}
@@ -86,7 +86,7 @@ export function SelectScrollable() {
           ))}
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>{t("examples.pa173e725")}</SelectLabel>
+          <SelectLabel>{t("examples.select.asia")}</SelectLabel>
           {asia.map((item) => (
             <SelectItem key={item.value} id={item.value}>
               {item.label}
@@ -94,7 +94,7 @@ export function SelectScrollable() {
           ))}
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>{t("examples.pf34cf024")}</SelectLabel>
+          <SelectLabel>{t("examples.select.australiaAndPacific")}</SelectLabel>
           {australiaPacific.map((item) => (
             <SelectItem key={item.value} id={item.value}>
               {item.label}
@@ -102,7 +102,7 @@ export function SelectScrollable() {
           ))}
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>{t("examples.pb1ffb4c0")}</SelectLabel>
+          <SelectLabel>{t("examples.select.southAmerica")}</SelectLabel>
           {southAmerica.map((item) => (
             <SelectItem key={item.value} id={item.value}>
               {item.label}

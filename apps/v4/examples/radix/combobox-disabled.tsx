@@ -23,9 +23,9 @@ export function ComboboxDisabled() {
 
   return (
     <Combobox items={frameworks}>
-      <ComboboxInput placeholder={t("examples.p65ffe534")} disabled />
+      <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} disabled />
       <ComboboxContent>
-        <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
+        <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
         <ComboboxList>
           {(item) => (
             <ComboboxItem key={item} value={item}>

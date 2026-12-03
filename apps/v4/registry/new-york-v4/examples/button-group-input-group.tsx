@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { AudioLinesIcon, PlusIcon } from "lucide-react"
 
@@ -18,6 +19,8 @@ import {
 } from "@/registry/new-york-v4/ui/tooltip"
 
 export default function ButtonGroupInputGroup() {
+  const { t } = useTranslations()
+
   const [voiceEnabled, setVoiceEnabled] = React.useState(false)
 
   return (
@@ -48,7 +51,7 @@ export default function ButtonGroupInputGroup() {
                   <AudioLinesIcon />
                 </InputGroupButton>
               </TooltipTrigger>
-              <TooltipContent>Voice Mode</TooltipContent>
+              <TooltipContent>{t("examples.buttonGroup.voiceMode")}</TooltipContent>
             </Tooltip>
           </InputGroupAddon>
         </InputGroup>

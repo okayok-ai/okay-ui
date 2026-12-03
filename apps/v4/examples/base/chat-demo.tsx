@@ -196,9 +196,9 @@ export function ChatDemo() {
         <div className="flex h-200 w-full flex-col gap-4">
           <div className="flex items-start justify-between gap-4 p-8 pb-4">
             <div className="flex flex-col gap-1">
-              <div className="font-medium">{t("examples.p66826f91")}</div>
+              <div className="font-medium">{t("examples.chat.newThread")}</div>
               <div className="text-sm text-muted-foreground">
-                Ask the agent to change your code.
+                {t("visitor.askTheAgentToChangeYour")}
               </div>
             </div>
             <Tooltip>
@@ -207,7 +207,7 @@ export function ChatDemo() {
                   <Button
                     variant="outline"
                     size="icon"
-                    aria-label={t("examples.p5f110bbc")}
+                    aria-label={t("examples.shared.resetConversation")}
                     onClick={() => {
                       setMessages(initialMessages)
                       setDraft(null)
@@ -230,10 +230,9 @@ export function ChatDemo() {
                   <EmptyMedia variant="icon">
                     <MessageCircleDashedIcon />
                   </EmptyMedia>
-                  <EmptyTitle>{t("examples.pbb9ef2a8")}</EmptyTitle>
+                  <EmptyTitle>{t("examples.chat.weBuild")}</EmptyTitle>
                   <EmptyDescription>
-                    The agent can read your code, run commands and make changes.
-                    Press send to start.
+                    {t("visitor.theAgentCanReadYourCode")}
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
@@ -312,7 +311,7 @@ export function ChatDemo() {
                 <InputGroupTextarea
                   value={text}
                   onChange={(event) => setDraft(event.target.value)}
-                  placeholder={t("examples.p9c6025f8")}
+                  placeholder={t("examples.chat.askTheAgent")}
                   aria-label={t("examples.message")}
                   className="min-h-14"
                   onKeyDown={(event) => {
@@ -327,7 +326,7 @@ export function ChatDemo() {
                     <DropdownMenuTrigger
                       render={
                         <InputGroupButton
-                          aria-label={t("examples.p08dae0bb")}
+                          aria-label={t("examples.chat.addContext")}
                           type="button"
                           size="icon-sm"
                           variant="outline"
@@ -343,16 +342,16 @@ export function ChatDemo() {
                     >
                       <DropdownMenuItem>
                         <PaperclipIcon />
-                        Add Photos & Files
+                        {t("homeCards.addPhotos")}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem>
                         <TelescopeIcon />
-                        Deep Research
+                        {t("homeCards.deepResearch")}
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <GlobeIcon />
-                        Web Search
+                        {t("homeCards.webSearch")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

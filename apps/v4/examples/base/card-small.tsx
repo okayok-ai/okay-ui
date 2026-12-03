@@ -22,31 +22,31 @@ export function CardSmall() {
       <CardHeader>
         <CardTitle>{featureName}</CardTitle>
         <CardDescription>
-          Weekly snapshots. No more manual exports.
+          {t("visitor.weeklySnapshotsNoMoreManualExports")}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <ul className="grid gap-2 py-2 text-sm">
           <li className="flex gap-2">
             <ChevronRightIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-            <span>{t("examples.pb2c8d2a4")}</span>
+            <span>{t("examples.card.chooseScheduleDailyWeekly")}</span>
           </li>
           <li className="flex gap-2">
             <ChevronRightIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-            <span>{t("examples.pf4b87124")}</span>
+            <span>{t("examples.card.sendChannelsSpecificTeammates")}</span>
           </li>
           <li className="flex gap-2">
             <ChevronRightIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-            <span>{t("examples.p71c9517b")}</span>
+            <span>{t("examples.card.includeChartsTablesKey")}</span>
           </li>
         </ul>
       </CardContent>
       <CardFooter className="flex-col gap-2">
         <Button size="sm" className="w-full">
-          Set up scheduled reports
+          {t("visitor.setUpScheduledReports")}
         </Button>
         <Button variant="outline" size="sm" className="w-full">
-          See what&apos;s new
+          {t("visitor.seeWhatSNew")}
         </Button>
       </CardFooter>
     </Card>

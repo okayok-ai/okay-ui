@@ -102,7 +102,7 @@ export function MessageScrollerDemo() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>{t("examples.p364e701f")}</CardTitle>
+            <CardTitle>{t("examples.shared.newChat")}</CardTitle>
             <CardDescription>{t("examples.helpToday")}</CardDescription>
             <CardAction>
               <Tooltip>
@@ -111,7 +111,7 @@ export function MessageScrollerDemo() {
                     <Button
                       variant="outline"
                       size="icon"
-                      aria-label={t("examples.p5f110bbc")}
+                      aria-label={t("examples.shared.resetConversation")}
                       onClick={() => setMessages(initialMessages)}
                       disabled={isBusy}
                     />
@@ -120,7 +120,7 @@ export function MessageScrollerDemo() {
                   <RotateCwIcon />
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>{t("examples.reset")}</p>
+                  <p>{t("create.reset")}</p>
                 </TooltipContent>
               </Tooltip>
             </CardAction>
@@ -132,10 +132,9 @@ export function MessageScrollerDemo() {
                   <EmptyMedia variant="icon">
                     <MessageCircleDashedIcon />
                   </EmptyMedia>
-                  <EmptyTitle>{t("examples.p9e28701f")}</EmptyTitle>
+                  <EmptyTitle>{t("examples.shared.morningShadcn")}</EmptyTitle>
                   <EmptyDescription>
-                    What are we working on today? Press send to start a new
-                    conversation
+                    {t("homeCards.chatEmpty")}
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
@@ -180,7 +179,7 @@ export function MessageScrollerDemo() {
                       getMessageText(nextMessage)
                     ) : (
                       <span className="text-muted-foreground">
-                        No messages queued. Reset the conversation.
+                        {t("homeCards.noMessagesQueued")}
                       </span>
                     )}
                   </span>
@@ -190,7 +189,7 @@ export function MessageScrollerDemo() {
                     <DropdownMenuTrigger
                       render={
                         <InputGroupButton
-                          aria-label={t("examples.pc06342c8")}
+                          aria-label={t("examples.shared.addFiles")}
                           type="button"
                           size="icon-sm"
                           variant="outline"
@@ -206,20 +205,20 @@ export function MessageScrollerDemo() {
                     >
                       <DropdownMenuItem>
                         <PaperclipIcon />
-                        Add Photos & Files
+                        {t("homeCards.addPhotos")}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem>
                         <ImageIcon />
-                        Create Image
+                        {t("homeCards.createImage")}
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <TelescopeIcon />
-                        Deep Research
+                        {t("homeCards.deepResearch")}
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <GlobeIcon />
-                        Web Search
+                        {t("homeCards.webSearch")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -239,7 +238,7 @@ export function MessageScrollerDemo() {
           </CardFooter>
         </Card>
         <div className="px-0.5 text-center text-xs text-muted-foreground">
-          Demo is read only. Press send to send messages.
+          {t("homeCards.demoReadOnly")}
         </div>
       </div>
     </MessageScrollerProvider>

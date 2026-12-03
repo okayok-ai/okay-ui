@@ -97,23 +97,23 @@ export function MessageScrollerStreaming() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>{t("examples.p1aeb866d")}</CardTitle>
+            <CardTitle>{t("examples.messageScroller.streamingMessages")}</CardTitle>
             <CardDescription>
-              Auto-scroll follows the live edge of the conversation.
+              {t("visitor.autoScrollFollowsTheLiveEdge")}
             </CardDescription>
             <CardAction>
               <TooltipTrigger>
                 <Button
                   variant="outline"
                   size="icon"
-                  aria-label={t("examples.p68f137c8")}
+                  aria-label={t("examples.messageScroller.resetStream")}
                   onPress={() => setMessages(initialMessages)}
                   isDisabled={messages.length === 0 || isBusy}
                 >
                   <RotateCwIcon />
                 </Button>
                 <Tooltip>
-                  <p>{t("examples.reset")}</p>
+                  <p>{t("create.reset")}</p>
                 </Tooltip>
               </TooltipTrigger>
             </CardAction>
@@ -125,9 +125,9 @@ export function MessageScrollerStreaming() {
                   <EmptyMedia variant="icon">
                     <MessageCircleDashedIcon />
                   </EmptyMedia>
-                  <EmptyTitle>{t("examples.p7e89fae7")}</EmptyTitle>
+                  <EmptyTitle>{t("examples.messageScroller.readyToStream")}</EmptyTitle>
                   <EmptyDescription>
-                    Press send to stream a scripted launch summary.
+                    {t("visitor.pressSendToStreamAScripted")}
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
@@ -172,7 +172,7 @@ export function MessageScrollerStreaming() {
                       getMessageText(nextMessage)
                     ) : (
                       <span className="text-muted-foreground">
-                        No messages queued. Reset the stream.
+                        {t("visitor.noMessagesQueuedResetTheStream")}
                       </span>
                     )}
                   </span>
@@ -180,7 +180,7 @@ export function MessageScrollerStreaming() {
                 <InputGroupAddon align="block-end" className="pt-1">
                   <DropdownMenuTrigger>
                     <InputGroupButton
-                      aria-label={t("examples.pc06342c8")}
+                      aria-label={t("examples.shared.addFiles")}
                       type="button"
                       size="icon-sm"
                       variant="outline"
@@ -190,20 +190,20 @@ export function MessageScrollerStreaming() {
                     <DropdownMenu placement="top start" className="w-44">
                       <DropdownMenuItem>
                         <PaperclipIcon />
-                        Add Photos & Files
+                        {t("homeCards.addPhotos")}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem>
                         <ImageIcon />
-                        Create Image
+                        {t("homeCards.createImage")}
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <TelescopeIcon />
-                        Deep Research
+                        {t("homeCards.deepResearch")}
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <GlobeIcon />
-                        Web Search
+                        {t("homeCards.webSearch")}
                       </DropdownMenuItem>
                     </DropdownMenu>
                   </DropdownMenuTrigger>

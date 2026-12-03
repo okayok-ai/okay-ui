@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Accordion,
   AccordionContent,
@@ -6,6 +9,8 @@ import {
 } from "@/registry/new-york-v4/ui/accordion"
 
 export default function AccordionDemo() {
+  const { t } = useTranslations()
+
   return (
     <Accordion
       type="single"
@@ -14,35 +19,29 @@ export default function AccordionDemo() {
       defaultValue="item-1"
     >
       <AccordionItem value="item-1">
-        <AccordionTrigger>Product Information</AccordionTrigger>
+        <AccordionTrigger>{t("visitor.productInformation")}</AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4 text-balance">
           <p>
-            Our flagship product combines cutting-edge technology with sleek
-            design. Built with premium materials, it offers unparalleled
-            performance and reliability.
+            {t("visitor.ourFlagshipProductCombinesCuttingEdge")}
           </p>
           <p>
-            Key features include advanced processing capabilities, and an
-            intuitive user interface designed for both beginners and experts.
+            {t("visitor.keyFeaturesIncludeAdvancedProcessingCapabilities")}
           </p>
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="item-2">
-        <AccordionTrigger>Shipping Details</AccordionTrigger>
+        <AccordionTrigger>{t("visitor.shippingDetails")}</AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4 text-balance">
           <p>
-            We offer worldwide shipping through trusted courier partners.
-            Standard delivery takes 3-5 business days, while express shipping
-            ensures delivery within 1-2 business days.
+            {t("visitor.weOfferWorldwideShippingThroughTrusted")}
           </p>
           <p>
-            All orders are carefully packaged and fully insured. Track your
-            shipment in real-time through our dedicated tracking portal.
+            {t("visitor.allOrdersAreCarefullyPackagedAnd")}
           </p>
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="item-3">
-        <AccordionTrigger>Return Policy</AccordionTrigger>
+        <AccordionTrigger>{t("visitor.returnPolicy")}</AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4 text-balance">
           <p>
             We stand behind our products with a comprehensive 30-day return

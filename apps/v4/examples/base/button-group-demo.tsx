@@ -38,20 +38,20 @@ export default function ButtonGroupDemo() {
   return (
     <ButtonGroup>
       <ButtonGroup className="hidden sm:flex">
-        <Button variant="outline" size="icon" aria-label={t("examples.pf03e2d07")}>
+        <Button variant="outline" size="icon" aria-label={t("examples.buttonGroup.goBack")}>
           <ArrowLeftIcon />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
         <Button variant="outline">{t("examples.archive")}</Button>
-        <Button variant="outline">{t("examples.pee45c303")}</Button>
+        <Button variant="outline">{t("examples.buttonGroup.report")}</Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">{t("examples.pe2b51688")}</Button>
+        <Button variant="outline">{t("examples.buttonGroup.snooze")}</Button>
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
-              <Button variant="outline" size="icon" aria-label={t("examples.pe36f592d")} />
+              <Button variant="outline" size="icon" aria-label={t("examples.buttonGroup.moreOptions")} />
             }
           >
             <MoreHorizontalIcon />
@@ -60,7 +60,7 @@ export default function ButtonGroupDemo() {
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <MailCheckIcon />
-                Mark as Read
+                {t("homeCards.markAsRead")}
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <ArchiveIcon />
@@ -70,20 +70,20 @@ export default function ButtonGroupDemo() {
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <ClockIcon />
-                Snooze
+                {t("examples.buttonGroup.snooze")}
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <CalendarPlusIcon />
-                Add to Calendar
+                {t("visitor.addToCalendar")}
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <ListFilterIcon />
-                Add to List
+                {t("visitor.addToList")}
               </DropdownMenuItem>
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
                   <TagIcon />
-                  Label As...
+                  {t("visitor.labelAs")}
                 </DropdownMenuSubTrigger>
                 <DropdownMenuSubContent>
                   <DropdownMenuRadioGroup
@@ -91,13 +91,13 @@ export default function ButtonGroupDemo() {
                     onValueChange={setLabel}
                   >
                     <DropdownMenuRadioItem value="personal">
-                      Personal
+                      {t("examples.buttonGroup.personal")}
                     </DropdownMenuRadioItem>
                     <DropdownMenuRadioItem value="work">
-                      Work
+                      {t("examples.buttonGroup.work")}
                     </DropdownMenuRadioItem>
                     <DropdownMenuRadioItem value="other">
-                      Other
+                      {t("charts.label.other")}
                     </DropdownMenuRadioItem>
                   </DropdownMenuRadioGroup>
                 </DropdownMenuSubContent>
@@ -107,7 +107,7 @@ export default function ButtonGroupDemo() {
             <DropdownMenuGroup>
               <DropdownMenuItem variant="destructive">
                 <Trash2Icon />
-                Trash
+                {t("ui.sidebar.trash")}
               </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>

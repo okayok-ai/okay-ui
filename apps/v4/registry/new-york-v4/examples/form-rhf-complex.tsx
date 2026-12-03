@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
@@ -87,6 +88,8 @@ const formSchema = z.object({
 })
 
 export default function FormRhfComplex() {
+  const { t } = useTranslations()
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -117,9 +120,9 @@ export default function FormRhfComplex() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader className="border-b">
-        <CardTitle>You&apos;re almost there!</CardTitle>
+        <CardTitle>{t("visitor.youReAlmostThere")}</CardTitle>
         <CardDescription>
-          Choose your subscription plan and billing period.
+          {t("visitor.chooseYourSubscriptionPlanAndBilling")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -132,9 +135,9 @@ export default function FormRhfComplex() {
                 const isInvalid = fieldState.invalid
                 return (
                   <FieldSet data-invalid={isInvalid}>
-                    <FieldLegend variant="label">Subscription Plan</FieldLegend>
+                    <FieldLegend variant="label">{t("examples.subscriptionPlan")}</FieldLegend>
                     <FieldDescription>
-                      Choose your subscription plan.
+                      {t("visitor.chooseYourSubscriptionPlan")}
                     </FieldDescription>
                     <RadioGroup
                       name={field.name}
@@ -145,9 +148,9 @@ export default function FormRhfComplex() {
                       <FieldLabel htmlFor="form-rhf-complex-basic">
                         <Field orientation="horizontal">
                           <FieldContent>
-                            <FieldTitle>Basic</FieldTitle>
+                            <FieldTitle>{t("visitor.basic")}</FieldTitle>
                             <FieldDescription>
-                              For individuals and small teams
+                              {t("examples.questionnaire.individualsSmallTeams")}
                             </FieldDescription>
                           </FieldContent>
                           <RadioGroupItem
@@ -159,9 +162,9 @@ export default function FormRhfComplex() {
                       <FieldLabel htmlFor="form-rhf-complex-pro">
                         <Field orientation="horizontal">
                           <FieldContent>
-                            <FieldTitle>Pro</FieldTitle>
+                            <FieldTitle>{t("examples.radioGroup.pro")}</FieldTitle>
                             <FieldDescription>
-                              For businesses with higher demands
+                              {t("visitor.forBusinessesWithHigherDemands")}
                             </FieldDescription>
                           </FieldContent>
                           <RadioGroupItem
@@ -183,7 +186,7 @@ export default function FormRhfComplex() {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-rhf-complex-billingPeriod">
-                    Billing Period
+                    {t("visitor.billingPeriod")}
                   </FieldLabel>
                   <Select
                     name={field.name}
@@ -197,12 +200,12 @@ export default function FormRhfComplex() {
                       <SelectValue placeholder="Select" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="monthly">Monthly</SelectItem>
-                      <SelectItem value="yearly">Yearly</SelectItem>
+                      <SelectItem value="monthly">{t("visitor.monthly")}</SelectItem>
+                      <SelectItem value="yearly">{t("visitor.yearly")}</SelectItem>
                     </SelectContent>
                   </Select>
                   <FieldDescription>
-                    Choose how often you want to be billed.
+                    {t("visitor.chooseHowOftenYouWantTo")}
                   </FieldDescription>
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
@@ -216,9 +219,9 @@ export default function FormRhfComplex() {
               control={form.control}
               render={({ field, fieldState }) => (
                 <FieldSet>
-                  <FieldLegend>Add-ons</FieldLegend>
+                  <FieldLegend>{t("visitor.addOns")}</FieldLegend>
                   <FieldDescription>
-                    Select additional features you&apos;d like to include.
+                    {t("visitor.selectAdditionalFeaturesYouDLike")}
                   </FieldDescription>
                   <FieldGroup data-slot="checkbox-group">
                     {addons.map((addon) => (
@@ -270,10 +273,10 @@ export default function FormRhfComplex() {
                 >
                   <FieldContent>
                     <FieldLabel htmlFor="form-rhf-complex-emailNotifications">
-                      Email Notifications
+                      {t("ui.preferences.emailNotifications")}
                     </FieldLabel>
                     <FieldDescription>
-                      Receive email updates about your subscription
+                      {t("visitor.receiveEmailUpdatesAboutYourSubscription")}
                     </FieldDescription>
                   </FieldContent>
                   <Switch
@@ -295,10 +298,10 @@ export default function FormRhfComplex() {
       <CardFooter className="border-t">
         <Field>
           <Button type="submit" form="form-rhf-complex">
-            Save Preferences
+            {t("homeCards.savePreferences")}
           </Button>
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
         </Field>
       </CardFooter>

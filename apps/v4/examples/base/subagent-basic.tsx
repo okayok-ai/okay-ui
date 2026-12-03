@@ -23,7 +23,7 @@ export function SubagentBasic() {
             <TraceIcon>
               <CircleCheckIcon />
             </TraceIcon>
-            <TraceTitle>{t("examples.p8b09d644")}</TraceTitle>
+            <TraceTitle>{t("examples.subagent.ranTheResearchAgent")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent keepMounted className="flex flex-col gap-3">
@@ -32,7 +32,7 @@ export function SubagentBasic() {
               <TraceIcon>
                 <CircleCheckIcon />
               </TraceIcon>
-              <TraceTitle>{t("examples.pe2ef05d9")}</TraceTitle>
+              <TraceTitle>{t("examples.subagent.ranGrepRnCache")}</TraceTitle>
             </TraceLine>
             <TraceLine>
               <TraceIcon>
@@ -43,7 +43,7 @@ export function SubagentBasic() {
               </TraceTitle>
             </TraceLine>
           </Trace>
-          <p>{t("examples.p049ec995")}</p>
+          <p>{t("examples.subagent.cacheKeyedCommitSha")}</p>
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Trace>

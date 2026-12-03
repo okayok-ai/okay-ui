@@ -1,7 +1,9 @@
 "use client"
 
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useCopy } from "@/lib/i18n/use-copy"
+import { fillMessage } from "@/lib/i18n/messages"
 import * as React from "react"
 import {
   closestCenter,
@@ -582,9 +584,10 @@ export function DataTable({
         </div>
         <div className="flex items-center justify-between px-4">
           <div className="hidden flex-1 text-sm text-muted-foreground lg:flex">
-            {copyText("{selected} of {total} row(s) selected.")
-              .replace("{selected}", String(table.getFilteredSelectedRowModel().rows.length))
-              .replace("{total}", String(table.getFilteredRowModel().rows.length))}</div>
+            {fillMessage(copyText("{selected} of {total} row(s) selected."), {
+              selected: String(table.getFilteredSelectedRowModel().rows.length),
+              total: String(table.getFilteredRowModel().rows.length),
+            })}</div>
           <div className="flex w-full items-center gap-8 lg:w-fit">
             <div className="hidden items-center gap-2 lg:flex">
               <Label htmlFor="rows-per-page" className="text-sm font-medium">
@@ -610,9 +613,10 @@ export function DataTable({
               </Select>
             </div>
             <div className="flex w-fit items-center justify-center text-sm font-medium">
-              {copyText("Page {current} of {total}")
-                .replace("{current}", String(table.state.pagination.pageIndex + 1))
-                .replace("{total}", String(table.getPageCount()))}
+              {fillMessage(copyText("Page {current} of {total}"), {
+                current: String(table.state.pagination.pageIndex + 1),
+                total: String(table.getPageCount()),
+              })}
             </div>
             <div className="ml-auto flex items-center gap-2 lg:ml-0">
               <Button
@@ -724,6 +728,8 @@ function buildChartConfig(copyText: (text: string) => string) {
 }
 
 function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const isMobile = useIsMobile()
@@ -820,18 +826,18 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                       <SelectItem value="Table of Contents">
                         {copyText("Table of Contents")}</SelectItem>
                       <SelectItem value="Executive Summary">
-                        Executive Summary
+                        {t("ui.dashboard.executiveSummary")}
                       </SelectItem>
                       <SelectItem value="Technical Approach">
-                        Technical Approach
+                        {t("ui.dashboard.technicalApproach")}
                       </SelectItem>
                       <SelectItem value="Design">{copyText("Design")}</SelectItem>
                       <SelectItem value="Capabilities">{copyText("Capabilities")}</SelectItem>
                       <SelectItem value="Focus Documents">
-                        Focus Documents
+                        {t("ui.dashboard.focusDocuments")}
                       </SelectItem>
                       <SelectItem value="Narrative">{copyText("Narrative")}</SelectItem>
-                      <SelectItem value="Cover Page">Cover Page</SelectItem>
+                      <SelectItem value="Cover Page">{t("ui.dashboard.coverPage")}</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>
@@ -845,8 +851,8 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                   <SelectContent>
                     <SelectGroup>
                       <SelectItem value="Done">{copyText("Done")}</SelectItem>
-                      <SelectItem value="In Progress">In Progress</SelectItem>
-                      <SelectItem value="Not Started">Not Started</SelectItem>
+                      <SelectItem value="In Progress">{t("examples.nativeSelect.inProgress")}</SelectItem>
+                      <SelectItem value="Not Started">{t("ui.dashboard.notStarted")}</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>

@@ -17,14 +17,13 @@ export default function SheetNoCloseButton() {
   return (
     <Sheet>
       <SheetTrigger render={<Button variant="outline" />}>
-        Open Sheet
+        {t("examples.sheet.openSheet")}
       </SheetTrigger>
       <SheetContent showCloseButton={false}>
         <SheetHeader>
           <SheetTitle>{t("examples.noCloseButton")}</SheetTitle>
           <SheetDescription>
-            This sheet doesn&apos;t have a close button in the top-right corner.
-            Click outside to close.
+            {t("visitor.thisSheetDoesnTHaveA")}
           </SheetDescription>
         </SheetHeader>
       </SheetContent>

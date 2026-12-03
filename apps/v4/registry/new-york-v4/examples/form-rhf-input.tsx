@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -35,6 +36,8 @@ const formSchema = z.object({
 })
 
 export default function FormRhfInput() {
+  const { t } = useTranslations()
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -62,9 +65,9 @@ export default function FormRhfInput() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Profile Settings</CardTitle>
+        <CardTitle>{t("visitor.profileSettings")}</CardTitle>
         <CardDescription>
-          Update your profile information below.
+          {t("visitor.updateYourProfileInformationBelow")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -76,7 +79,7 @@ export default function FormRhfInput() {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-rhf-input-username">
-                    Username
+                    {t("examples.username")}
                   </FieldLabel>
                   <Input
                     {...field}
@@ -86,9 +89,7 @@ export default function FormRhfInput() {
                     autoComplete="username"
                   />
                   <FieldDescription>
-                    This is your public display name. Must be between 3 and 10
-                    characters. Must only contain letters, numbers, and
-                    underscores.
+                    {t("visitor.thisIsYourPublicDisplayName")}
                   </FieldDescription>
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
@@ -102,10 +103,10 @@ export default function FormRhfInput() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-rhf-input">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

@@ -15,7 +15,7 @@ export function InputInputGroup() {
   const { t } = useTranslations()
   return (
     <Field>
-      <FieldLabel htmlFor="input-group-url">{t("examples.pb32233ad")}</FieldLabel>
+      <FieldLabel htmlFor="input-group-url">{t("examples.input.websiteUrl")}</FieldLabel>
       <InputGroup>
         <InputGroupInput id="input-group-url" placeholder="example.com" />
         <InputGroupAddon>

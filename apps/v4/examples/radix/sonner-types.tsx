@@ -10,35 +10,35 @@ export function SonnerTypes() {
 
   return (
     <div className="flex flex-wrap gap-2">
-      <Button variant="outline" onClick={() => toast("Event has been created")}>
-        {t("examples.defaultLabel")}</Button>
+      <Button variant="outline" onClick={() => toast(t("visitor.eventHasBeenCreated"))}>
+        {t("create.default")}</Button>
       <Button
         variant="outline"
-        onClick={() => toast.success("Event has been created")}
+        onClick={() => toast.success(t("visitor.eventHasBeenCreated"))}
       >
-        Success
+        {t("visitor.success")}
       </Button>
       <Button
         variant="outline"
         onClick={() =>
-          toast.info("Be at the area 10 minutes before the event time")
+          toast.info(t("visitor.beAtTheArea10Minutes"))
         }
       >
-        Info
+        {t("examples.inputGroup.info")}
       </Button>
       <Button
         variant="outline"
         onClick={() =>
-          toast.warning("Event start time cannot be earlier than 8am")
+          toast.warning(t("visitor.eventStartTimeCannotBeEarlier"))
         }
       >
-        Warning
+        {t("ui.observabilityCard.warning")}
       </Button>
       <Button
         variant="outline"
-        onClick={() => toast.error("Event has not been created")}
+        onClick={() => toast.error(t("visitor.eventHasNotBeenCreated"))}
       >
-        Error
+        {t("examples.shared.error")}
       </Button>
       <Button
         variant="outline"
@@ -56,7 +56,7 @@ export function SonnerTypes() {
           )
         }}
       >
-        Promise
+        {t("visitor.promise")}
       </Button>
     </div>
   )

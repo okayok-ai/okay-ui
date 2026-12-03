@@ -15,7 +15,7 @@ export function SwitchSizes() {
       </Field>
       <Field orientation="horizontal">
         <Switch id="switch-size-default" size="default" />
-        <FieldLabel htmlFor="switch-size-default">{t("examples.defaultLabel")}</FieldLabel>
+        <FieldLabel htmlFor="switch-size-default">{t("create.default")}</FieldLabel>
       </Field>
     </FieldGroup>
   )

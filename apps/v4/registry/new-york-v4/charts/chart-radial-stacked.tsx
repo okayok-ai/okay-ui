@@ -99,7 +99,7 @@ export function ChartRadialStacked() {
                           y={(viewBox.cy || 0) + 4}
                           className="fill-muted-foreground"
                         >
-                          Visitors
+                          {t("homeCards.visitors")}
                         </tspan>
                       </text>
                     )

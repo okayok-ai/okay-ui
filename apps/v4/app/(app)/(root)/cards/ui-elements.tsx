@@ -84,7 +84,7 @@ export function UIElements() {
         </FieldGroup>
         <div className="flex items-center gap-2">
           <div className="flex gap-2">
-            <Badge>{t("examples.p6d12c8ad")}</Badge>
+            <Badge>{t("examples.shared.badge")}</Badge>
             <Badge variant="secondary">{t("examples.secondary")}</Badge>
             <Badge variant="outline" className="hidden 4xl:flex">
               {t("examples.outline")}
@@ -134,8 +134,8 @@ export function UIElements() {
           </AlertDialog>
           <ButtonGroup className="ml-auto">
             <Button variant="outline">
-              <span className="style-sera:hidden">{t("examples.pc2c71e8f")}</span>
-              <span className="hidden style-sera:block">{t("examples.p171a0606")}</span>
+              <span className="style-sera:hidden">{t("examples.shared.buttonGroup")}</span>
+              <span className="hidden style-sera:block">{t("examples.shared.group")}</span>
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger

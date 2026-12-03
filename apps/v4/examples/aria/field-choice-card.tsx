@@ -18,17 +18,17 @@ export default function FieldChoiceCard() {
   return (
     <FieldGroup className="w-full max-w-xs">
       <FieldSet>
-        <FieldLegend variant="label">{t("examples.pa1828eff")}</FieldLegend>
+        <FieldLegend variant="label">{t("examples.field.computeEnvironment")}</FieldLegend>
         <FieldDescription>
-          Select the compute environment for your cluster.
+          {t("visitor.selectTheComputeEnvironmentForYour")}
         </FieldDescription>
         <RadioGroup defaultValue="kubernetes">
           <FieldLabel htmlFor="kubernetes-r2h">
             <Field orientation="horizontal">
               <FieldContent>
-                <FieldTitle>{t("examples.pbee0cb05")}</FieldTitle>
+                <FieldTitle>{t("examples.field.kubernetes")}</FieldTitle>
                 <FieldDescription>
-                  Run GPU workloads on a K8s cluster.
+                  {t("visitor.runGpuWorkloadsOnAK8s")}
                 </FieldDescription>
               </FieldContent>
               <RadioGroupItem value="kubernetes" id="kubernetes-r2h" />
@@ -37,9 +37,9 @@ export default function FieldChoiceCard() {
           <FieldLabel htmlFor="vm-z4k">
             <Field orientation="horizontal">
               <FieldContent>
-                <FieldTitle>{t("examples.p20983738")}</FieldTitle>
+                <FieldTitle>{t("examples.field.virtualMachine")}</FieldTitle>
                 <FieldDescription>
-                  Access a cluster to run GPU workloads.
+                  {t("visitor.accessAClusterToRunGpu")}
                 </FieldDescription>
               </FieldContent>
               <RadioGroupItem value="vm" id="vm-z4k" />

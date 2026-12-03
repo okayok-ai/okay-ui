@@ -12,10 +12,10 @@ export function InputDemo() {
   const { t } = useTranslations()
   return (
     <Field>
-      <FieldLabel htmlFor="input-demo-api-key">{t("examples.p47acd202")}</FieldLabel>
+      <FieldLabel htmlFor="input-demo-api-key">{t("examples.input.apiKey")}</FieldLabel>
       <Input id="input-demo-api-key" type="password" placeholder="sk-..." />
       <FieldDescription>
-        Your API key is encrypted and stored securely.
+        {t("visitor.yourApiKeyIsEncryptedAnd")}
       </FieldDescription>
     </Field>
   )

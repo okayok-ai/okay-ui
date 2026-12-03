@@ -20,9 +20,9 @@ export function ItemVariant() {
           <InboxIcon />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>{t("examples.p3697bae8")}</ItemTitle>
+          <ItemTitle>{t("examples.item.defaultVariant")}</ItemTitle>
           <ItemDescription>
-            Transparent background with no border.
+            {t("visitor.transparentBackgroundWithNoBorder")}
           </ItemDescription>
         </ItemContent>
       </Item>
@@ -31,9 +31,9 @@ export function ItemVariant() {
           <InboxIcon />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>{t("examples.p764097c5")}</ItemTitle>
+          <ItemTitle>{t("examples.item.outlineVariant")}</ItemTitle>
           <ItemDescription>
-            Outlined style with a visible border.
+            {t("visitor.outlinedStyleWithAVisibleBorder")}
           </ItemDescription>
         </ItemContent>
       </Item>
@@ -42,9 +42,9 @@ export function ItemVariant() {
           <InboxIcon />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>{t("examples.p0719820e")}</ItemTitle>
+          <ItemTitle>{t("examples.item.mutedVariant")}</ItemTitle>
           <ItemDescription>
-            Muted background for secondary content.
+            {t("visitor.mutedBackgroundForSecondaryContent")}
           </ItemDescription>
         </ItemContent>
       </Item>

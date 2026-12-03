@@ -45,15 +45,15 @@ export default function EmptyAvatarGroup() {
             </Avatar>
           </div>
         </EmptyMedia>
-        <EmptyTitle>{t("examples.p5f86355c")}</EmptyTitle>
+        <EmptyTitle>{t("examples.shared.noTeamMembers")}</EmptyTitle>
         <EmptyDescription>
-          Invite your team to collaborate on this project.
+          {t("ui.noTeamMembers.inviteTeamCollaborateProject")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button size="sm">
           <PlusIcon />
-          Invite Members
+          {t("ui.noTeamMembers.inviteMembers")}
         </Button>
       </EmptyContent>
     </Empty>

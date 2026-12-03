@@ -8,7 +8,7 @@ export function BadgeVariants() {
 
   return (
     <div className="flex flex-wrap gap-2">
-      <Badge>{t("examples.defaultLabel")}</Badge>
+      <Badge>{t("create.default")}</Badge>
       <Badge variant="secondary">{t("examples.secondary")}</Badge>
       <Badge variant="destructive">{t("examples.destructive")}</Badge>
       <Badge variant="outline">{t("examples.outline")}</Badge>

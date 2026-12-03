@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { TerminalIcon } from "lucide-react"
 
 import {
@@ -14,13 +17,15 @@ Progress: resolved 412, reused 398, downloaded 14, added 14, done
 Done in 2.8s using pnpm v10.18.0`
 
 export function CodeBlockSize() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
       <CodeBlock>
         <CodeBlockHeader>
           <CodeBlockTitle>
             <TerminalIcon />
-            Terminal
+            {t("visitor.terminal")}
           </CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={output} />
@@ -32,7 +37,7 @@ export function CodeBlockSize() {
         <CodeBlockHeader>
           <CodeBlockTitle>
             <TerminalIcon />
-            Terminal
+            {t("visitor.terminal")}
           </CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={output} />

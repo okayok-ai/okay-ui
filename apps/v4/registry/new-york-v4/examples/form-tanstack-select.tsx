@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 /* eslint-disable react/no-children-prop */
 "use client"
 
@@ -52,6 +53,8 @@ const formSchema = z.object({
 })
 
 export default function FormTanstackSelect() {
+  const { t } = useTranslations()
+
   const form = useForm({
     defaultValues: {
       language: "",
@@ -80,9 +83,9 @@ export default function FormTanstackSelect() {
   return (
     <Card className="w-full sm:max-w-lg">
       <CardHeader>
-        <CardTitle>Language Preferences</CardTitle>
+        <CardTitle>{t("visitor.languagePreferences")}</CardTitle>
         <CardDescription>
-          Select your preferred spoken language.
+          {t("visitor.selectYourPreferredSpokenLanguage")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -103,10 +106,10 @@ export default function FormTanstackSelect() {
                   <Field orientation="responsive" data-invalid={isInvalid}>
                     <FieldContent>
                       <FieldLabel htmlFor="form-tanstack-select-language">
-                        Spoken Language
+                        {t("visitor.spokenLanguage")}
                       </FieldLabel>
                       <FieldDescription>
-                        For best results, select the language you speak.
+                        {t("visitor.forBestResultsSelectTheLanguage")}
                       </FieldDescription>
                       {isInvalid && (
                         <FieldError errors={field.state.meta.errors} />
@@ -125,7 +128,7 @@ export default function FormTanstackSelect() {
                         <SelectValue placeholder="Select" />
                       </SelectTrigger>
                       <SelectContent position="item-aligned">
-                        <SelectItem value="auto">Auto</SelectItem>
+                        <SelectItem value="auto">{t("visitor.auto")}</SelectItem>
                         <SelectSeparator />
                         {spokenLanguages.map((language) => (
                           <SelectItem
@@ -147,10 +150,10 @@ export default function FormTanstackSelect() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-tanstack-select">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

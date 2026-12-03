@@ -72,3 +72,15 @@ export function translate(
   }
   return fallback ?? key
 }
+
+/** 按名称替换文案里的 {done}、{total} 这类占位符；缺的占位符保持原样。 */
+export function fillMessage(
+  template: string,
+  values: Record<string, string | number>
+): string {
+  return template.replace(/\{([A-Za-z0-9_]+)\}/g, (match, name) => {
+    if (typeof name !== "string") return match
+    if (!Object.prototype.hasOwnProperty.call(values, name)) return match
+    return String(values[name])
+  })
+}

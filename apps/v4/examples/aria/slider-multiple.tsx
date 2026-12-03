@@ -7,7 +7,7 @@ export function SliderMultiple() {
   const { t } = useTranslations()
   return (
     <Slider
-      aria-label={t("examples.p5e15b29d")}
+      aria-label={t("examples.slider.multipleSlider")}
       defaultValue={[10, 20, 70]}
       maxValue={100}
       step={10}

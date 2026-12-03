@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { BookmarkIcon, HeartIcon, StarIcon } from "lucide-react"
 
 import {
@@ -6,6 +9,8 @@ import {
 } from "@/registry/new-york-v4/ui/toggle-group"
 
 export default function ToggleGroupSpacing() {
+  const { t } = useTranslations()
+
   return (
     <ToggleGroup type="multiple" variant="outline" spacing={2} size="sm">
       <ToggleGroupItem
@@ -14,7 +19,7 @@ export default function ToggleGroupSpacing() {
         className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-yellow-500 data-[state=on]:*:[svg]:stroke-yellow-500"
       >
         <StarIcon />
-        Star
+        {t("visitor.star")}
       </ToggleGroupItem>
       <ToggleGroupItem
         value="heart"
@@ -22,7 +27,7 @@ export default function ToggleGroupSpacing() {
         className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-red-500 data-[state=on]:*:[svg]:stroke-red-500"
       >
         <HeartIcon />
-        Heart
+        {t("visitor.heart")}
       </ToggleGroupItem>
       <ToggleGroupItem
         value="bookmark"
@@ -30,7 +35,7 @@ export default function ToggleGroupSpacing() {
         className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500"
       >
         <BookmarkIcon />
-        Bookmark
+        {t("visitor.bookmark")}
       </ToggleGroupItem>
     </ToggleGroup>
   )

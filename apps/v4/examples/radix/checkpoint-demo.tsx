@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import type { UIMessage } from "ai"
@@ -43,6 +44,8 @@ const transcript = chat.get()
 const transport = chat.transport({ delayMs: 20 })
 
 export function CheckpointDemo() {
+  const { t } = useTranslations()
+
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
     transport,
@@ -97,7 +100,7 @@ export function CheckpointDemo() {
                       aria-label={`Restore to ${checkpoint.data.label}`}
                       onClick={() => restore(message.id)}
                     >
-                      Restore
+                      {t("visitor.restore")}
                     </Button>
                   )}
                 </MarkerContent>
@@ -113,7 +116,7 @@ export function CheckpointDemo() {
           className="mt-auto self-start"
           onClick={() => sendMessage(nextMessage)}
         >
-          Continue
+          {t("examples.continue")}
         </Button>
       )}
     </div>

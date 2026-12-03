@@ -103,7 +103,7 @@ export function TraceCommit() {
             <TraceIcon>
               <GitCommitHorizontalIcon />
             </TraceIcon>
-            <TraceTitle>{t("examples.p07d3e59a")}</TraceTitle>
+            <TraceTitle>{t("examples.trace.committedA1b2c3FixLogin")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>

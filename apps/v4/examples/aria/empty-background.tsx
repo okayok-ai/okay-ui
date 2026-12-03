@@ -23,9 +23,9 @@ export function EmptyMuted() {
         <EmptyMedia variant="icon">
           <IconBell />
         </EmptyMedia>
-        <EmptyTitle>{t("examples.pa72159dd")}</EmptyTitle>
+        <EmptyTitle>{t("examples.empty.noNotifications")}</EmptyTitle>
         <EmptyDescription className="max-w-xs text-pretty">
-          You&apos;re all caught up. New notifications will appear here.
+          {t("visitor.youReAllCaughtUpNew")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>

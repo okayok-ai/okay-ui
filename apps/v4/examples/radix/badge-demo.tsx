@@ -8,7 +8,7 @@ export default function BadgeDemo() {
 
   return (
     <div className="flex w-full flex-wrap justify-center gap-2">
-      <Badge>{t("examples.p6d12c8ad")}</Badge>
+      <Badge>{t("examples.shared.badge")}</Badge>
       <Badge variant="secondary">{t("examples.secondary")}</Badge>
       <Badge variant="destructive">{t("examples.destructive")}</Badge>
       <Badge variant="outline">{t("examples.outline")}</Badge>

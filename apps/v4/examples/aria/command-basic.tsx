@@ -25,10 +25,10 @@ export function CommandBasic() {
         {t("examples.openMenuCapital")}</Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command>
-          <CommandInput placeholder={t("examples.paf381432")} />
+          <CommandInput placeholder={t("examples.command.typeCommandSearch")} />
           <CommandList
             renderEmptyState={() => (
-              <CommandEmpty>{t("examples.noResults")}</CommandEmpty>
+              <CommandEmpty>{t("command.noResults")}</CommandEmpty>
             )}
           >
             <CommandGroup heading="Suggestions">

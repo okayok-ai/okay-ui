@@ -91,7 +91,7 @@ export function ChartRadialShape() {
                           y={(viewBox.cy || 0) + 24}
                           className="fill-muted-foreground"
                         >
-                          Visitors
+                          {t("homeCards.visitors")}
                         </tspan>
                       </text>
                     )

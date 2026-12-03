@@ -23,7 +23,7 @@ export function MenubarRadio() {
   return (
     <Menubar className="w-72">
       <MenubarMenu>
-        <MenubarTrigger>{t("examples.p0c2a9300")}</MenubarTrigger>
+        <MenubarTrigger>{t("examples.menubar.profiles")}</MenubarTrigger>
         <MenubarContent>
           <MenubarRadioGroup value={user} onValueChange={setUser}>
             <MenubarRadioItem value="andy">Andy</MenubarRadioItem>
@@ -31,8 +31,8 @@ export function MenubarRadio() {
             <MenubarRadioItem value="luis">Luis</MenubarRadioItem>
           </MenubarRadioGroup>
           <MenubarSeparator />
-          <MenubarItem inset>{t("examples.p59c4425f")}</MenubarItem>
-          <MenubarItem inset>{t("examples.pee9895f4")}</MenubarItem>
+          <MenubarItem inset>{t("examples.menubar.edit")}</MenubarItem>
+          <MenubarItem inset>{t("examples.menubar.addProfile")}</MenubarItem>
         </MenubarContent>
       </MenubarMenu>
       <MenubarMenu>

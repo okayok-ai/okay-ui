@@ -55,9 +55,9 @@ export function ComboboxWithGroupsAndSeparator() {
   const { t } = useTranslations()
   return (
     <Combobox items={timezones}>
-      <ComboboxInput placeholder={t("examples.p74506255")} />
+      <ComboboxInput placeholder={t("examples.shared.selectATimezone")} />
       <ComboboxContent>
-        <ComboboxEmpty>{t("examples.pad997224")}</ComboboxEmpty>
+        <ComboboxEmpty>{t("examples.combobox.noTimezonesFound")}</ComboboxEmpty>
         <ComboboxList>
           {(group, index) => (
             <ComboboxGroup key={group.value} items={group.items}>

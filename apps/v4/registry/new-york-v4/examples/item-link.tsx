@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ChevronRightIcon, ExternalLinkIcon } from "lucide-react"
 
 import {
@@ -9,14 +12,16 @@ import {
 } from "@/registry/new-york-v4/ui/item"
 
 export default function ItemLink() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
       <Item asChild>
         <a href="#">
           <ItemContent>
-            <ItemTitle>Visit our documentation</ItemTitle>
+            <ItemTitle>{t("examples.item.visitOurDocumentation")}</ItemTitle>
             <ItemDescription>
-              Learn how to get started with our components.
+              {t("visitor.learnHowToGetStartedWith")}
             </ItemDescription>
           </ItemContent>
           <ItemActions>
@@ -27,9 +32,9 @@ export default function ItemLink() {
       <Item variant="outline" asChild>
         <a href="#" target="_blank" rel="noopener noreferrer">
           <ItemContent>
-            <ItemTitle>External resource</ItemTitle>
+            <ItemTitle>{t("examples.item.externalResource")}</ItemTitle>
             <ItemDescription>
-              Opens in a new tab with security attributes.
+              {t("visitor.opensInANewTabWith")}
             </ItemDescription>
           </ItemContent>
           <ItemActions>

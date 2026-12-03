@@ -15,22 +15,22 @@ export function FieldFieldset() {
   const { t } = useTranslations()
   return (
     <FieldSet className="w-full max-w-sm">
-      <FieldLegend>{t("examples.p477f95df")}</FieldLegend>
+      <FieldLegend>{t("examples.field.addressInformation")}</FieldLegend>
       <FieldDescription>
-        We need your address to deliver your order.
+        {t("visitor.weNeedYourAddressToDeliver")}
       </FieldDescription>
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="street">{t("examples.pea00c66e")}</FieldLabel>
+          <FieldLabel htmlFor="street">{t("examples.field.streetAddress")}</FieldLabel>
           <Input id="street" type="text" placeholder="123 Main St" />
         </Field>
         <div className="grid grid-cols-2 gap-4">
           <Field>
-            <FieldLabel htmlFor="city">{t("examples.p4271627f")}</FieldLabel>
-            <Input id="city" type="text" placeholder={t("examples.p3dddf7fe")} />
+            <FieldLabel htmlFor="city">{t("examples.field.city")}</FieldLabel>
+            <Input id="city" type="text" placeholder={t("examples.field.newYork")} />
           </Field>
           <Field>
-            <FieldLabel htmlFor="zip">{t("examples.pc7ac934c")}</FieldLabel>
+            <FieldLabel htmlFor="zip">{t("examples.field.postalCode")}</FieldLabel>
             <Input id="zip" type="text" placeholder="90502" />
           </Field>
         </div>

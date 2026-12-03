@@ -16,52 +16,52 @@ export function SelectScrollable() {
   return (
     <Select>
       <SelectTrigger className="w-full max-w-64">
-        <SelectValue placeholder={t("examples.p74506255")} />
+        <SelectValue placeholder={t("examples.shared.selectATimezone")} />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>{t("examples.p247ce5d5")}</SelectLabel>
-          <SelectItem value="est">{t("examples.p180b5e6b")}</SelectItem>
-          <SelectItem value="cst">{t("examples.pa7d8fde0")}</SelectItem>
-          <SelectItem value="mst">{t("examples.pb35b7feb")}</SelectItem>
-          <SelectItem value="pst">{t("examples.pf906ec87")}</SelectItem>
-          <SelectItem value="akst">{t("examples.p263a2214")}</SelectItem>
-          <SelectItem value="hst">{t("examples.p894f6dec")}</SelectItem>
+          <SelectLabel>{t("examples.select.northAmerica")}</SelectLabel>
+          <SelectItem value="est">{t("examples.select.easternStandardTime")}</SelectItem>
+          <SelectItem value="cst">{t("examples.select.centralStandardTime")}</SelectItem>
+          <SelectItem value="mst">{t("examples.select.mountainStandardTime")}</SelectItem>
+          <SelectItem value="pst">{t("examples.select.pacificStandardTime")}</SelectItem>
+          <SelectItem value="akst">{t("examples.select.alaskaStandardTime")}</SelectItem>
+          <SelectItem value="hst">{t("examples.select.hawaiiStandardTime")}</SelectItem>
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>{t("examples.pa1236490")}</SelectLabel>
-          <SelectItem value="gmt">{t("examples.pfafd8001")}</SelectItem>
-          <SelectItem value="cet">{t("examples.p893f8f4d")}</SelectItem>
-          <SelectItem value="eet">{t("examples.p5b7aae37")}</SelectItem>
-          <SelectItem value="west">{t("examples.pe70f6577")}</SelectItem>
-          <SelectItem value="cat">{t("examples.p6d098fde")}</SelectItem>
-          <SelectItem value="eat">{t("examples.p27a4b022")}</SelectItem>
+          <SelectLabel>{t("examples.select.europeAndAfrica")}</SelectLabel>
+          <SelectItem value="gmt">{t("examples.select.greenwichMeanTime")}</SelectItem>
+          <SelectItem value="cet">{t("examples.select.centralEuropeanTime")}</SelectItem>
+          <SelectItem value="eet">{t("examples.select.easternEuropeanTime")}</SelectItem>
+          <SelectItem value="west">{t("examples.select.westernEuropeanSummerTime")}</SelectItem>
+          <SelectItem value="cat">{t("examples.select.centralAfricaTime")}</SelectItem>
+          <SelectItem value="eat">{t("examples.select.eastAfricaTime")}</SelectItem>
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>{t("examples.pa173e725")}</SelectLabel>
-          <SelectItem value="msk">{t("examples.pd1da0079")}</SelectItem>
-          <SelectItem value="ist">{t("examples.p915c2105")}</SelectItem>
-          <SelectItem value="cst_china">{t("examples.p50bd7fbc")}</SelectItem>
-          <SelectItem value="jst">{t("examples.pc5fe3fd4")}</SelectItem>
-          <SelectItem value="kst">{t("examples.pcef59597")}</SelectItem>
+          <SelectLabel>{t("examples.select.asia")}</SelectLabel>
+          <SelectItem value="msk">{t("examples.select.moscowTime")}</SelectItem>
+          <SelectItem value="ist">{t("examples.select.indiaStandardTime")}</SelectItem>
+          <SelectItem value="cst_china">{t("examples.select.chinaStandardTime")}</SelectItem>
+          <SelectItem value="jst">{t("examples.select.japanStandardTime")}</SelectItem>
+          <SelectItem value="kst">{t("examples.select.koreaStandardTime")}</SelectItem>
           <SelectItem value="ist_indonesia">
-            Indonesia Central Standard Time
+            {t("visitor.indonesiaCentralStandardTime")}
           </SelectItem>
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>{t("examples.pf34cf024")}</SelectLabel>
-          <SelectItem value="awst">{t("examples.p303fa255")}</SelectItem>
-          <SelectItem value="acst">{t("examples.p16e9853b")}</SelectItem>
-          <SelectItem value="aest">{t("examples.pb04669c8")}</SelectItem>
-          <SelectItem value="nzst">{t("examples.p4bdce966")}</SelectItem>
-          <SelectItem value="fjt">{t("examples.p7f592bbd")}</SelectItem>
+          <SelectLabel>{t("examples.select.australiaAndPacific")}</SelectLabel>
+          <SelectItem value="awst">{t("examples.select.australianWesternStandardTime")}</SelectItem>
+          <SelectItem value="acst">{t("examples.select.australianCentralStandardTime")}</SelectItem>
+          <SelectItem value="aest">{t("examples.select.australianEasternStandardTime")}</SelectItem>
+          <SelectItem value="nzst">{t("examples.select.newZealandStandardTime")}</SelectItem>
+          <SelectItem value="fjt">{t("examples.select.fijiTime")}</SelectItem>
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>{t("examples.pb1ffb4c0")}</SelectLabel>
-          <SelectItem value="art">{t("examples.p450d0af2")}</SelectItem>
-          <SelectItem value="bot">{t("examples.p5abd8626")}</SelectItem>
-          <SelectItem value="brt">{t("examples.p0bd3a1db")}</SelectItem>
-          <SelectItem value="clt">{t("examples.p0e7b6fa5")}</SelectItem>
+          <SelectLabel>{t("examples.select.southAmerica")}</SelectLabel>
+          <SelectItem value="art">{t("examples.select.argentinaTime")}</SelectItem>
+          <SelectItem value="bot">{t("examples.select.boliviaTime")}</SelectItem>
+          <SelectItem value="brt">{t("examples.select.brasiliaTime")}</SelectItem>
+          <SelectItem value="clt">{t("examples.select.chileStandardTime")}</SelectItem>
         </SelectGroup>
       </SelectContent>
     </Select>

@@ -33,7 +33,7 @@ export function MessageDemo() {
         </MessageAvatar>
         <MessageContent>
           <Bubble>
-            <BubbleContent>{t("examples.p7b5a448f")}</BubbleContent>
+            <BubbleContent>{t("examples.message.deployingProdRealQuick")}</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -46,7 +46,7 @@ export function MessageDemo() {
         </MessageAvatar>
         <MessageContent>
           <Bubble variant="muted">
-            <BubbleContent>{t("examples.pf6f3e079")}</BubbleContent>
+            <BubbleContent>{t("examples.message.label55PmFriday4")}</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -59,9 +59,9 @@ export function MessageDemo() {
         </MessageAvatar>
         <MessageContent>
           <Bubble>
-            <BubbleContent>{t("examples.pb7b733ff")}</BubbleContent>
+            <BubbleContent>{t("examples.message.oneLineChange")}</BubbleContent>
           </Bubble>
-          <MessageFooter>{t("examples.peea956cd")}</MessageFooter>
+          <MessageFooter>{t("examples.message.delivered")}</MessageFooter>
         </MessageContent>
       </Message>
       <Message>
@@ -75,12 +75,12 @@ export function MessageDemo() {
           <BubbleGroup>
             <Bubble variant="muted">
               <BubbleContent>
-                It&apos;s always a one-line change 😭.
+                {t("visitor.itSAlwaysAOneLine")}
               </BubbleContent>
             </Bubble>
             <Bubble variant="muted">
-              <BubbleContent>{t("examples.p9220d578")}</BubbleContent>
-              <BubbleReactions aria-label={t("examples.p0c69c43f")}>
+              <BubbleContent>{t("examples.message.alrightLetMeTake")}</BubbleContent>
+              <BubbleReactions aria-label={t("examples.message.reactionsThumbsUp")}>
                 <span>👍</span>
               </BubbleReactions>
             </Bubble>

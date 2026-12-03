@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { AlertCircleIcon, CheckCircle2Icon, PopcornIcon } from "lucide-react"
 
 import {
@@ -7,30 +10,32 @@ import {
 } from "@/registry/new-york-v4/ui/alert"
 
 export default function AlertDemo() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid w-full max-w-xl items-start gap-4">
       <Alert>
         <CheckCircle2Icon />
-        <AlertTitle>Success! Your changes have been saved</AlertTitle>
+        <AlertTitle>{t("visitor.successYourChangesHaveBeenSaved")}</AlertTitle>
         <AlertDescription>
-          This is an alert with icon, title and description.
+          {t("visitor.thisIsAnAlertWithIcon")}
         </AlertDescription>
       </Alert>
       <Alert>
         <PopcornIcon />
         <AlertTitle>
-          This Alert has a title and an icon. No description.
+          {t("visitor.thisAlertHasATitleAnd")}
         </AlertTitle>
       </Alert>
       <Alert variant="destructive">
         <AlertCircleIcon />
-        <AlertTitle>Unable to process your payment.</AlertTitle>
+        <AlertTitle>{t("visitor.unableToProcessYourPayment")}</AlertTitle>
         <AlertDescription>
-          <p>Please verify your billing information and try again.</p>
+          <p>{t("visitor.pleaseVerifyYourBillingInformationAnd")}</p>
           <ul className="list-inside list-disc text-sm">
-            <li>Check your card details</li>
-            <li>Ensure sufficient funds</li>
-            <li>Verify billing address</li>
+            <li>{t("visitor.checkYourCardDetails")}</li>
+            <li>{t("visitor.ensureSufficientFunds")}</li>
+            <li>{t("visitor.verifyBillingAddress")}</li>
           </ul>
         </AlertDescription>
       </Alert>

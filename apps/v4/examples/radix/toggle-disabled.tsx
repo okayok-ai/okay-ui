@@ -8,9 +8,9 @@ export function ToggleDisabled() {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Toggle aria-label={t("examples.pb7494d36")} disabled>
+      <Toggle aria-label={t("examples.toggle.disabled")} disabled>
         {t("examples.disabled")}</Toggle>
-      <Toggle variant="outline" aria-label={t("examples.p8b65f9aa")} disabled>
+      <Toggle variant="outline" aria-label={t("examples.toggle.disabledOutline")} disabled>
         {t("examples.disabled")}</Toggle>
     </div>
   )

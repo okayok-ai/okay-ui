@@ -88,13 +88,13 @@ export function DrawerDemo() {
       swipeDirection={isMobile ? "down" : "right"}
     >
       <DrawerTrigger render={<Button variant="secondary" />}>
-        Open Drawer
+        {t("examples.drawer.openDrawer")}
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>{t("examples.pa685fc5d")}</DrawerTitle>
+          <DrawerTitle>{t("examples.drawer.pickADeliveryTime")}</DrawerTitle>
           <DrawerDescription>
-            We&apos;ll prepare your order as soon as possible.
+            {t("visitor.weLlPrepareYourOrderAs")}
           </DrawerDescription>
         </DrawerHeader>
         <div className="flex-1 scroll-fade overflow-y-auto p-4">
@@ -123,10 +123,10 @@ export function DrawerDemo() {
         </div>
         <DrawerFooter>
           <Button onClick={handleConfirm} className="h-[34px]">
-            Confirm Delivery Time
+            {t("visitor.confirmDeliveryTime")}
           </Button>
           <DrawerClose render={<Button variant="outline" />}>
-            Cancel
+            {t("common.cancel")}
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>

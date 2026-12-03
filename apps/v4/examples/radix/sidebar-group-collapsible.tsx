@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ChevronDownIcon, LifeBuoyIcon, SendIcon } from "lucide-react"
 
 import {
@@ -20,6 +21,8 @@ import {
 } from "@/styles/radix-nova/ui/sidebar"
 
 export default function AppSidebar() {
+  const { t } = useTranslations()
+
   return (
     <SidebarProvider>
       <Sidebar>
@@ -31,7 +34,7 @@ export default function AppSidebar() {
                 className="text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
               >
                 <CollapsibleTrigger>
-                  Help
+                  {t("examples.shared.help")}
                   <ChevronDownIcon className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
                 </CollapsibleTrigger>
               </SidebarGroupLabel>
@@ -41,13 +44,13 @@ export default function AppSidebar() {
                     <SidebarMenuItem>
                       <SidebarMenuButton>
                         <LifeBuoyIcon />
-                        Support
+                        {t("homeCards.support")}
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton>
                         <SendIcon />
-                        Feedback
+                        {t("examples.field.feedback")}
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   </SidebarMenu>

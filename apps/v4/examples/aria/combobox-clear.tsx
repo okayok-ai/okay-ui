@@ -25,13 +25,13 @@ export function ComboboxWithClear() {
     <Combobox
       defaultValue={frameworks[0]}
       allowsEmptyCollection
-      aria-label={t("examples.pfb001b2c")}
+      aria-label={t("examples.combobox.framework")}
     >
-      <ComboboxInput placeholder={t("examples.p65ffe534")} showClear />
+      <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} showClear />
       <ComboboxContent>
         <ComboboxList
           renderEmptyState={() => (
-            <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
+            <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           )}
         >
           {frameworks.map((item) => (

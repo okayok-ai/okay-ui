@@ -23,15 +23,15 @@ export function TableActions() {
   const { t } = useTranslations()
 
   return (
-    <Table aria-label={t("examples.pfe0a091f")}>
+    <Table aria-label={t("examples.table.products")}>
       <TableHeader>
-        <TableHead isRowHeader>{t("examples.pdd3b86d1")}</TableHead>
-        <TableHead>{t("examples.p3e8248e3")}</TableHead>
+        <TableHead isRowHeader>{t("examples.table.product")}</TableHead>
+        <TableHead>{t("examples.table.price")}</TableHead>
         <TableHead className="text-right">{t("examples.actions")}</TableHead>
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell className="font-medium">{t("examples.p7493f3aa")}</TableCell>
+          <TableCell className="font-medium">{t("examples.table.wirelessMouse")}</TableCell>
           <TableCell>$29.99</TableCell>
           <TableCell className="text-right">
             <DropdownMenuTrigger>
@@ -50,7 +50,7 @@ export function TableActions() {
           </TableCell>
         </TableRow>
         <TableRow>
-          <TableCell className="font-medium">{t("examples.pc9611f06")}</TableCell>
+          <TableCell className="font-medium">{t("examples.table.mechanicalKeyboard")}</TableCell>
           <TableCell>$129.99</TableCell>
           <TableCell className="text-right">
             <DropdownMenuTrigger>
@@ -69,7 +69,7 @@ export function TableActions() {
           </TableCell>
         </TableRow>
         <TableRow>
-          <TableCell className="font-medium">{t("examples.p7f015d7e")}</TableCell>
+          <TableCell className="font-medium">{t("examples.table.usbCHub")}</TableCell>
           <TableCell>$49.99</TableCell>
           <TableCell className="text-right">
             <DropdownMenuTrigger>

@@ -16,38 +16,37 @@ export default function FieldGroupExample() {
   return (
     <FieldGroup className="w-full max-w-xs">
       <FieldSet>
-        <FieldLabel>{t("examples.p633f6e8b")}</FieldLabel>
+        <FieldLabel>{t("examples.field.responses")}</FieldLabel>
         <FieldDescription>
-          Get notified when ChatGPT responds to requests that take time, like
-          research or image generation.
+          {t("visitor.getNotifiedWhenChatgptRespondsTo")}
         </FieldDescription>
         <FieldGroup data-slot="checkbox-group">
           <Field orientation="horizontal">
             <Checkbox id="push" defaultSelected isDisabled />
             <FieldLabel htmlFor="push" className="font-normal">
-              Push notifications
+              {t("visitor.pushNotifications")}
             </FieldLabel>
           </Field>
         </FieldGroup>
       </FieldSet>
       <FieldSeparator />
       <FieldSet>
-        <FieldLabel>{t("examples.p090ec5f5")}</FieldLabel>
+        <FieldLabel>{t("pages.tasks")}</FieldLabel>
         <FieldDescription>
           Get notified when tasks you&apos;ve created have updates.{" "}
-          <a href="#">{t("examples.pf2c2a807")}</a>
+          <a href="#">{t("examples.field.manageTasks")}</a>
         </FieldDescription>
         <FieldGroup data-slot="checkbox-group">
           <Field orientation="horizontal">
             <Checkbox id="push-tasks" />
             <FieldLabel htmlFor="push-tasks" className="font-normal">
-              Push notifications
+              {t("visitor.pushNotifications")}
             </FieldLabel>
           </Field>
           <Field orientation="horizontal">
             <Checkbox id="email-tasks" />
             <FieldLabel htmlFor="email-tasks" className="font-normal">
-              Email notifications
+              {t("visitor.emailNotifications")}
             </FieldLabel>
           </Field>
         </FieldGroup>

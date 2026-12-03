@@ -58,11 +58,11 @@ export function PowerUsage() {
             <span className="text-sm text-muted-foreground">
               {t("homeCards.currentlyUsing")}
             </span>
-            <span className="text-lg font-semibold tabular-nums">3.4 kW</span>
+            <span className="text-lg font-semibold tabular-nums">{t("ui.powerUsage.label4KW3")}</span>
           </div>
           <div className="flex flex-col gap-0.5">
             <span className="text-sm text-muted-foreground">{t("homeCards.solarGen")}</span>
-            <span className="text-lg font-semibold tabular-nums">+1.2 kW</span>
+            <span className="text-lg font-semibold tabular-nums">{t("ui.powerUsage.label2KW1")}</span>
           </div>
         </div>
       </CardContent>

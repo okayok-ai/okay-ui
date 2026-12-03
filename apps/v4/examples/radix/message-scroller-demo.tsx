@@ -114,7 +114,7 @@ export function MessageScrollerDemo() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>{t("examples.p364e701f")}</CardTitle>
+            <CardTitle>{t("examples.shared.newChat")}</CardTitle>
             <CardDescription>{t("examples.helpToday")}</CardDescription>
             <CardAction>
               <Tooltip>
@@ -122,7 +122,7 @@ export function MessageScrollerDemo() {
                   <Button
                     variant="outline"
                     size="icon"
-                    aria-label={t("examples.p5f110bbc")}
+                    aria-label={t("examples.shared.resetConversation")}
                     onClick={() => setMessages(initialMessages)}
                     disabled={isBusy}
                   >
@@ -130,7 +130,7 @@ export function MessageScrollerDemo() {
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>{t("examples.reset")}</p>
+                  <p>{t("create.reset")}</p>
                 </TooltipContent>
               </Tooltip>
             </CardAction>
@@ -142,7 +142,7 @@ export function MessageScrollerDemo() {
                   <EmptyMedia variant="icon">
                     <MessageCircleDashedIcon />
                   </EmptyMedia>
-                  <EmptyTitle>{t("examples.p9e28701f")}</EmptyTitle>
+                  <EmptyTitle>{t("examples.shared.morningShadcn")}</EmptyTitle>
 <EmptyDescription>
                     {t("homeCards.chatEmpty")}
                   </EmptyDescription>
@@ -198,7 +198,7 @@ export function MessageScrollerDemo() {
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <InputGroupButton
-                        aria-label={t("examples.pc06342c8")}
+                        aria-label={t("examples.shared.addFiles")}
                         type="button"
                         size="icon-sm"
                         variant="outline"

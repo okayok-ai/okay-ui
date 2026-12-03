@@ -28,13 +28,13 @@ export function InputGroupInCard() {
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle>{t("examples.p2f0f644b")}</CardTitle>
-        <CardDescription>{t("examples.p44914a07")}</CardDescription>
+        <CardTitle>{t("examples.inputGroup.cardWithInputGroup")}</CardTitle>
+        <CardDescription>{t("examples.inputGroup.cardInputGroup")}</CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="email-input">{t("examples.p09ba557f")}</FieldLabel>
+            <FieldLabel htmlFor="email-input">{t("homeCards.emailAddress")}</FieldLabel>
             <InputGroup>
               <InputGroupInput
                 id="email-input"
@@ -47,7 +47,7 @@ export function InputGroupInCard() {
             </InputGroup>
           </Field>
           <Field>
-            <FieldLabel htmlFor="website-input">{t("examples.pb32233ad")}</FieldLabel>
+            <FieldLabel htmlFor="website-input">{t("examples.input.websiteUrl")}</FieldLabel>
             <InputGroup>
               <InputGroupAddon>
                 <InputGroupText>https://</InputGroupText>
@@ -60,23 +60,23 @@ export function InputGroupInCard() {
           </Field>
           <Field>
             <FieldLabel htmlFor="feedback-textarea">
-              Feedback & Comments
+              {t("visitor.feedbackComments")}
             </FieldLabel>
             <InputGroup>
               <InputGroupTextarea
                 id="feedback-textarea"
-                placeholder={t("examples.p10302743")}
+                placeholder={t("examples.inputGroup.shareYourThoughts")}
                 className="min-h-[100px]"
               />
               <InputGroupAddon align="block-end">
-                <InputGroupText>0/500 characters</InputGroupText>
+                <InputGroupText>{t("visitor.label0500Characters")}</InputGroupText>
               </InputGroupAddon>
             </InputGroup>
           </Field>
         </FieldGroup>
       </CardContent>
       <CardFooter className="justify-end gap-2">
-        <Button variant="outline">{t("examples.cancel")}</Button>
+        <Button variant="outline">{t("common.cancel")}</Button>
         <Button>{t("examples.submit")}</Button>
       </CardFooter>
     </Card>

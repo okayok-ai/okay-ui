@@ -50,7 +50,7 @@ export function CodeBlockTrace() {
               <TraceIcon>
                 <TerminalIcon />
               </TraceIcon>
-              <TraceTitle>{t("examples.p09996948")}</TraceTitle>
+              <TraceTitle>{t("examples.shared.failedRunPnpmDev")}</TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>

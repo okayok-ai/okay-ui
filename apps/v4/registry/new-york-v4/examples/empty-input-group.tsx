@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { SearchIcon } from "lucide-react"
 
 import {
@@ -15,13 +18,14 @@ import {
 import { Kbd } from "@/registry/new-york-v4/ui/kbd"
 
 export default function EmptyInputGroup() {
+  const { t } = useTranslations()
+
   return (
     <Empty>
       <EmptyHeader>
-        <EmptyTitle>404 - Not Found</EmptyTitle>
+        <EmptyTitle>{t("ui.notFound.notFound404")}</EmptyTitle>
         <EmptyDescription>
-          The page you&apos;re looking for doesn&apos;t exist. Try searching for
-          what you need below.
+          {t("ui.notFound.pageYoureLookingDoesnt")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
@@ -35,7 +39,7 @@ export default function EmptyInputGroup() {
           </InputGroupAddon>
         </InputGroup>
         <EmptyDescription>
-          Need help? <a href="#">Contact support</a>
+          {t("visitor.needHelp")} <a href="#">{t("examples.empty.contactSupport")}</a>
         </EmptyDescription>
       </EmptyContent>
     </Empty>

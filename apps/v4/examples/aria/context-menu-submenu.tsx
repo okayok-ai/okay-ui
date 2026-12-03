@@ -26,34 +26,34 @@ export function ContextMenuSubmenu() {
           className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm"
         >
           <span className="hidden pointer-fine:inline-block">
-            Right click here
+            {t("visitor.rightClickHere")}
           </span>
           <span className="hidden pointer-coarse:inline-block">
-            Long press here
+            {t("visitor.longPressHere")}
           </span>
         </div>
       </Pressable>
       <ContextMenu>
         <ContextMenuGroup>
           <ContextMenuItem>
-            {t("examples.copy")}<ContextMenuShortcut>⌘C</ContextMenuShortcut>
+            {t("common.copy")}<ContextMenuShortcut>⌘C</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
-            Cut
+            {t("examples.shared.cut")}
             <ContextMenuShortcut>⌘X</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSub>
-          <ContextMenuSubTrigger>{t("examples.p44580e12")}</ContextMenuSubTrigger>
+          <ContextMenuSubTrigger>{t("examples.contextMenu.moreTools")}</ContextMenuSubTrigger>
           <ContextMenuSubContent>
             <ContextMenuGroup>
-              <ContextMenuItem>{t("examples.p1e5b6965")}</ContextMenuItem>
-              <ContextMenuItem>{t("examples.p3d05d79c")}</ContextMenuItem>
-              <ContextMenuItem>{t("examples.pd4a4929e")}</ContextMenuItem>
+              <ContextMenuItem>{t("examples.contextMenu.savePage")}</ContextMenuItem>
+              <ContextMenuItem>{t("examples.contextMenu.createShortcut")}</ContextMenuItem>
+              <ContextMenuItem>{t("examples.contextMenu.nameWindow")}</ContextMenuItem>
             </ContextMenuGroup>
             <ContextMenuSeparator />
             <ContextMenuGroup>
-              <ContextMenuItem>{t("examples.pb0608ab1")}</ContextMenuItem>
+              <ContextMenuItem>{t("examples.contextMenu.developerTools")}</ContextMenuItem>
             </ContextMenuGroup>
             <ContextMenuSeparator />
             <ContextMenuGroup>

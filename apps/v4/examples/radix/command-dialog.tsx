@@ -48,9 +48,9 @@ export function CommandDialogDemo() {
         </kbd>
       </p>
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput placeholder={t("examples.paf381432")} />
+        <CommandInput placeholder={t("examples.command.typeCommandSearch")} />
         <CommandList>
-          <CommandEmpty>{t("examples.noResults")}</CommandEmpty>
+          <CommandEmpty>{t("command.noResults")}</CommandEmpty>
           <CommandGroup heading="Suggestions">
             <CommandItem>
               <Calendar />

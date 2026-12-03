@@ -13,14 +13,14 @@ export function InputRequired() {
   return (
     <Field>
       <FieldLabel htmlFor="input-required">
-        Required Field <span className="text-destructive">*</span>
+        {t("visitor.requiredField")} <span className="text-destructive">*</span>
       </FieldLabel>
       <Input
         id="input-required"
-        placeholder={t("examples.pdedbaded")}
+        placeholder={t("examples.input.thisFieldIsRequired")}
         required
       />
-      <FieldDescription>{t("examples.p15921756")}</FieldDescription>
+      <FieldDescription>{t("examples.input.fieldMustFilledOut")}</FieldDescription>
     </Field>
   )
 }

@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 /* eslint-disable react/no-children-prop */
 "use client"
 
@@ -51,6 +52,8 @@ const formSchema = z.object({
 })
 
 export default function FormTanstackCheckbox() {
+  const { t } = useTranslations()
+
   const form = useForm({
     defaultValues: {
       responses: true,
@@ -80,8 +83,8 @@ export default function FormTanstackCheckbox() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Notifications</CardTitle>
-        <CardDescription>Manage your notification preferences.</CardDescription>
+        <CardTitle>{t("examples.notifications")}</CardTitle>
+        <CardDescription>{t("visitor.manageYourNotificationPreferences")}</CardDescription>
       </CardHeader>
       <CardContent>
         <form
@@ -100,10 +103,9 @@ export default function FormTanstackCheckbox() {
                 return (
                   <div>
                     <FieldSet>
-                      <FieldLegend variant="label">Responses</FieldLegend>
+                      <FieldLegend variant="label">{t("examples.field.responses")}</FieldLegend>
                       <FieldDescription>
-                        Get notified for requests that take time, like research
-                        or image generation.
+                        {t("visitor.getNotifiedForRequestsThatTake")}
                       </FieldDescription>
                       <FieldGroup data-slot="checkbox-group">
                         <Field
@@ -123,7 +125,7 @@ export default function FormTanstackCheckbox() {
                             htmlFor="form-tanstack-checkbox-responses"
                             className="font-normal"
                           >
-                            Push notifications
+                            {t("visitor.pushNotifications")}
                           </FieldLabel>
                         </Field>
                       </FieldGroup>
@@ -145,10 +147,9 @@ export default function FormTanstackCheckbox() {
                 return (
                   <FieldGroup>
                     <FieldSet data-invalid={isInvalid}>
-                      <FieldLegend variant="label">Tasks</FieldLegend>
+                      <FieldLegend variant="label">{t("pages.tasks")}</FieldLegend>
                       <FieldDescription>
-                        Get notified when tasks you&apos;ve created have
-                        updates.
+                        {t("visitor.getNotifiedWhenTasksYouVe")}
                       </FieldDescription>
                       <FieldGroup data-slot="checkbox-group">
                         {tasks.map((task) => (
@@ -198,10 +199,10 @@ export default function FormTanstackCheckbox() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-tanstack-checkbox">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

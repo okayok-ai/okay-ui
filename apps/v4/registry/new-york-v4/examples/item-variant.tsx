@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Item,
@@ -8,44 +11,46 @@ import {
 } from "@/registry/new-york-v4/ui/item"
 
 export default function ItemVariant() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex flex-col gap-6">
       <Item>
         <ItemContent>
-          <ItemTitle>Default Variant</ItemTitle>
+          <ItemTitle>{t("examples.item.defaultVariant")}</ItemTitle>
           <ItemDescription>
-            Standard styling with subtle background and borders.
+            {t("visitor.standardStylingWithSubtleBackgroundAnd")}
           </ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Open
+            {t("create.open")}
           </Button>
         </ItemActions>
       </Item>
       <Item variant="outline">
         <ItemContent>
-          <ItemTitle>Outline Variant</ItemTitle>
+          <ItemTitle>{t("examples.item.outlineVariant")}</ItemTitle>
           <ItemDescription>
-            Outlined style with clear borders and transparent background.
+            {t("visitor.outlinedStyleWithClearBordersAnd")}
           </ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Open
+            {t("create.open")}
           </Button>
         </ItemActions>
       </Item>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>Muted Variant</ItemTitle>
+          <ItemTitle>{t("examples.item.mutedVariant")}</ItemTitle>
           <ItemDescription>
-            Subdued appearance with muted colors for secondary content.
+            {t("visitor.subduedAppearanceWithMutedColorsFor")}
           </ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
-            Open
+            {t("create.open")}
           </Button>
         </ItemActions>
       </Item>

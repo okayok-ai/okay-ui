@@ -13,19 +13,19 @@ export function MarkerBorderDemo() {
         <MarkerIcon>
           <GitBranchIcon />
         </MarkerIcon>
-        <MarkerContent>{t("examples.p2a918ad8")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.switchedToReleaseCandidate")}</MarkerContent>
       </Marker>
       <Marker variant="border">
         <MarkerIcon>
           <SearchIcon />
         </MarkerIcon>
-        <MarkerContent>{t("examples.p715a3cdd")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.reviewed8RelatedFiles")}</MarkerContent>
       </Marker>
       <Marker variant="border">
         <MarkerIcon>
           <FileTextIcon />
         </MarkerIcon>
-        <MarkerContent>{t("examples.p885bff54")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.openedImplementationNotes")}</MarkerContent>
       </Marker>
     </div>
   )

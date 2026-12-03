@@ -1,11 +1,14 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import { Separator } from "@/registry/new-york-v4/ui/separator"
 import { SidebarTrigger } from "@/registry/new-york-v4/ui/sidebar"
 
 export function SiteHeader() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   return (
@@ -25,7 +28,7 @@ export function SiteHeader() {
               target="_blank"
               className="dark:text-foreground"
             >
-              GitHub
+              {t("footer.github")}
             </a>
           </Button>
         </div>

@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { MoreHorizontal } from "lucide-react"
 
@@ -37,6 +38,8 @@ const labels = [
 ]
 
 export default function ComboboxDropdownMenu() {
+  const { t } = useTranslations()
+
   const [label, setLabel] = React.useState("feature")
   const [open, setOpen] = React.useState(false)
 
@@ -46,7 +49,7 @@ export default function ComboboxDropdownMenu() {
         <span className="mr-2 rounded-lg bg-primary px-2 py-1 text-xs text-primary-foreground">
           {label}
         </span>
-        <span className="text-muted-foreground">Create a new project</span>
+        <span className="text-muted-foreground">{t("visitor.createANewProject")}</span>
       </p>
       <DropdownMenu open={open} onOpenChange={setOpen}>
         <DropdownMenuTrigger asChild>
@@ -55,13 +58,13 @@ export default function ComboboxDropdownMenu() {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-[200px]">
-          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("examples.actions")}</DropdownMenuLabel>
           <DropdownMenuGroup>
-            <DropdownMenuItem>Assign to...</DropdownMenuItem>
-            <DropdownMenuItem>Set due date...</DropdownMenuItem>
+            <DropdownMenuItem>{t("visitor.assignTo")}</DropdownMenuItem>
+            <DropdownMenuItem>{t("visitor.setDueDate")}</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuSub>
-              <DropdownMenuSubTrigger>Apply label</DropdownMenuSubTrigger>
+              <DropdownMenuSubTrigger>{t("visitor.applyLabel")}</DropdownMenuSubTrigger>
               <DropdownMenuSubContent className="p-0">
                 <Command>
                   <CommandInput
@@ -70,7 +73,7 @@ export default function ComboboxDropdownMenu() {
                     className="h-9"
                   />
                   <CommandList>
-                    <CommandEmpty>No label found.</CommandEmpty>
+                    <CommandEmpty>{t("visitor.noLabelFound")}</CommandEmpty>
                     <CommandGroup>
                       {labels.map((label) => (
                         <CommandItem
@@ -91,7 +94,7 @@ export default function ComboboxDropdownMenu() {
             </DropdownMenuSub>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="text-red-600">
-              Delete
+              {t("examples.delete")}
               <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
             </DropdownMenuItem>
           </DropdownMenuGroup>

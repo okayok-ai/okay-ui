@@ -88,10 +88,10 @@ export default function AppSidebar() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent side="right" align="start">
                         <DropdownMenuItem>
-                          <span>{t("examples.pf2266ad8")}</span>
+                          <span>{t("examples.sidebar.editProject")}</span>
                         </DropdownMenuItem>
                         <DropdownMenuItem>
-                          <span>{t("examples.p420e6c85")}</span>
+                          <span>{t("examples.sidebar.deleteProject")}</span>
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>

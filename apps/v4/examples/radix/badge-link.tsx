@@ -1,12 +1,17 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ArrowUpRightIcon } from "lucide-react"
 
 import { Badge } from "@/styles/radix-nova/ui/badge"
 
 export function BadgeAsLink() {
+  const { t } = useTranslations()
+
   return (
     <Badge asChild>
       <a href="#link">
-        Open Link <ArrowUpRightIcon data-icon="inline-end" />
+        {t("visitor.openLink")} <ArrowUpRightIcon data-icon="inline-end" />
       </a>
     </Badge>
   )

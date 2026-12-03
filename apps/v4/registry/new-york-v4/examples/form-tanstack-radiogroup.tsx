@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 /* eslint-disable react/no-children-prop */
 "use client"
 
@@ -53,6 +54,8 @@ const formSchema = z.object({
 })
 
 export default function FormTanstackRadioGroup() {
+  const { t } = useTranslations()
+
   const form = useForm({
     defaultValues: {
       plan: "",
@@ -81,9 +84,9 @@ export default function FormTanstackRadioGroup() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Subscription Plan</CardTitle>
+        <CardTitle>{t("examples.subscriptionPlan")}</CardTitle>
         <CardDescription>
-          See pricing and features for each plan.
+          {t("visitor.seePricingAndFeaturesForEach")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -102,9 +105,9 @@ export default function FormTanstackRadioGroup() {
                   field.state.meta.isTouched && !field.state.meta.isValid
                 return (
                   <FieldSet>
-                    <FieldLegend>Plan</FieldLegend>
+                    <FieldLegend>{t("visitor.plan")}</FieldLegend>
                     <FieldDescription>
-                      You can upgrade or downgrade your plan at any time.
+                      {t("visitor.youCanUpgradeOrDowngradeYour")}
                     </FieldDescription>
                     <RadioGroup
                       name={field.name}
@@ -148,10 +151,10 @@ export default function FormTanstackRadioGroup() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-tanstack-radiogroup">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

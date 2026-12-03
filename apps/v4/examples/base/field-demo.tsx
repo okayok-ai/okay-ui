@@ -57,14 +57,14 @@ export default function FieldDemo() {
       <form>
         <FieldGroup>
           <FieldSet>
-            <FieldLegend>{t("examples.pf383f6a2")}</FieldLegend>
+            <FieldLegend>{t("examples.shared.paymentMethod")}</FieldLegend>
             <FieldDescription>
-              All transactions are secure and encrypted
+              {t("visitor.allTransactionsAreSecureAndEncrypted")}
             </FieldDescription>
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="checkout-7j9-card-name-43j">
-                  Name on Card
+                  {t("visitor.nameOnCard")}
                 </FieldLabel>
                 <Input
                   id="checkout-7j9-card-name-43j"
@@ -74,7 +74,7 @@ export default function FieldDemo() {
               </Field>
               <Field>
                 <FieldLabel htmlFor="checkout-7j9-card-number-uw1">
-                  Card Number
+                  {t("visitor.cardNumber")}
                 </FieldLabel>
                 <Input
                   id="checkout-7j9-card-number-uw1"
@@ -82,13 +82,13 @@ export default function FieldDemo() {
                   required
                 />
                 <FieldDescription>
-                  Enter your 16-digit card number
+                  {t("visitor.enterYour16DigitCardNumber")}
                 </FieldDescription>
               </Field>
               <div className="grid grid-cols-3 gap-4">
                 <Field>
                   <FieldLabel htmlFor="checkout-exp-month-ts6">
-                    Month
+                    {t("visitor.month")}
                   </FieldLabel>
                   <Select items={months}>
                     <SelectTrigger id="checkout-exp-month-ts6">
@@ -107,7 +107,7 @@ export default function FieldDemo() {
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="checkout-7j9-exp-year-f59">
-                    Year
+                    {t("visitor.year")}
                   </FieldLabel>
                   <Select items={years}>
                     <SelectTrigger id="checkout-7j9-exp-year-f59">
@@ -133,9 +133,9 @@ export default function FieldDemo() {
           </FieldSet>
           <FieldSeparator />
           <FieldSet>
-            <FieldLegend>{t("examples.p48af96f6")}</FieldLegend>
+            <FieldLegend>{t("examples.field.billingAddress")}</FieldLegend>
             <FieldDescription>
-              The billing address associated with your payment method
+              {t("visitor.theBillingAddressAssociatedWithYour")}
             </FieldDescription>
             <FieldGroup>
               <Field orientation="horizontal">
@@ -147,7 +147,7 @@ export default function FieldDemo() {
                   htmlFor="checkout-7j9-same-as-shipping-wgm"
                   className="font-normal"
                 >
-                  Same as shipping address
+                  {t("visitor.sameAsShippingAddress")}
                 </FieldLabel>
               </Field>
             </FieldGroup>
@@ -156,11 +156,11 @@ export default function FieldDemo() {
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="checkout-7j9-optional-comments">
-                  Comments
+                  {t("visitor.comments")}
                 </FieldLabel>
                 <Textarea
                   id="checkout-7j9-optional-comments"
-                  placeholder={t("examples.p395a498a")}
+                  placeholder={t("examples.field.addAnyAdditionalComments")}
                   className="resize-none"
                 />
               </Field>
@@ -169,7 +169,7 @@ export default function FieldDemo() {
           <Field orientation="horizontal">
             <Button type="submit">{t("examples.submit")}</Button>
             <Button variant="outline" type="button">
-              {t("examples.cancel")}</Button>
+              {t("common.cancel")}</Button>
           </Field>
         </FieldGroup>
       </form>

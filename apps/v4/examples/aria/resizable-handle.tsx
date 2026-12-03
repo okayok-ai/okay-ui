@@ -16,13 +16,13 @@ export default function ResizableHandleDemo() {
     >
       <ResizablePanel defaultSize="25%">
         <div className="flex h-full items-center justify-center p-6">
-          <span className="font-semibold">{t("examples.pf5171c93")}</span>
+          <span className="font-semibold">{t("blocks.sidebar")}</span>
         </div>
       </ResizablePanel>
       <ResizableHandle withHandle />
       <ResizablePanel defaultSize="75%">
         <div className="flex h-full items-center justify-center p-6">
-          <span className="font-semibold">{t("examples.p4f9be057")}</span>
+          <span className="font-semibold">{t("examples.resizable.content")}</span>
         </div>
       </ResizablePanel>
     </ResizablePanelGroup>

@@ -15,7 +15,7 @@ export function MarkerDemo() {
         <MarkerIcon>
           <GitBranchIcon />
         </MarkerIcon>
-        <MarkerContent>{t("examples.p61b781a8")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.switchedNewBranch")}</MarkerContent>
       </Marker>
       <Marker role="status">
         <MarkerIcon>
@@ -24,7 +24,7 @@ export function MarkerDemo() {
         <MarkerContent className="shimmer">{t("examples.thinking")}</MarkerContent>
       </Marker>
       <Marker variant="separator">
-        <MarkerContent>{t("examples.pdb37e45f")}</MarkerContent>
+        <MarkerContent>{t("examples.marker.conversationCompacted")}</MarkerContent>
       </Marker>
       <Marker>
         <MarkerIcon>

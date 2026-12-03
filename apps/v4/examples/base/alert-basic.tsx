@@ -14,10 +14,9 @@ export default function AlertBasic() {
   return (
     <Alert className="max-w-md">
       <CheckCircle2Icon />
-      <AlertTitle>{t("examples.pca2b1f4d")}</AlertTitle>
+      <AlertTitle>{t("examples.alert.accountUpdatedSuccessfully")}</AlertTitle>
       <AlertDescription>
-        Your profile information has been saved. Changes will be reflected
-        immediately.
+        {t("visitor.yourProfileInformationHasBeenSaved")}
       </AlertDescription>
     </Alert>
   )

@@ -9,7 +9,7 @@ export function TabsDisabled() {
   return (
     <Tabs defaultSelectedKey="home">
       <TabsList>
-        <TabsTrigger id="home">{t("examples.home")}</TabsTrigger>
+        <TabsTrigger id="home">{t("nav.home")}</TabsTrigger>
         <TabsTrigger id="settings" isDisabled>
           {t("examples.disabled")}</TabsTrigger>
       </TabsList>

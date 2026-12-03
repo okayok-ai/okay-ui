@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { SaveIcon } from "lucide-react"
 
 import { Button } from "@/styles/radix-nova/ui/button"
@@ -9,6 +12,8 @@ import {
 } from "@/styles/radix-nova/ui/tooltip"
 
 export function TooltipKeyboard() {
+  const { t } = useTranslations()
+
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -17,7 +22,7 @@ export function TooltipKeyboard() {
         </Button>
       </TooltipTrigger>
       <TooltipContent>
-        Save Changes <Kbd>S</Kbd>
+        {t("ui.saveChanges")} <Kbd>S</Kbd>
       </TooltipContent>
     </Tooltip>
   )

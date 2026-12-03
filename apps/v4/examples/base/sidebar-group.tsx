@@ -23,19 +23,19 @@ export default function AppSidebar() {
       <Sidebar>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>{t("examples.pc47ae153")}</SidebarGroupLabel>
+            <SidebarGroupLabel>{t("examples.shared.help")}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
                     <LifeBuoyIcon />
-                    Support
+                    {t("homeCards.support")}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton>
                     <SendIcon />
-                    Feedback
+                    {t("examples.field.feedback")}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>

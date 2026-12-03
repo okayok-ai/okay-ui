@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Checkbox } from "@/styles/radix-nova/ui/checkbox"
 import {
   Field,
@@ -8,6 +11,8 @@ import {
 } from "@/styles/radix-nova/ui/field"
 
 export function CheckboxDescription() {
+  const { t } = useTranslations()
+
   return (
     <FieldGroup className="mx-auto w-72">
       <Field orientation="horizontal">
@@ -18,10 +23,10 @@ export function CheckboxDescription() {
         />
         <FieldContent>
           <FieldLabel htmlFor="terms-checkbox-desc">
-            Accept terms and conditions
+            {t("examples.shared.acceptTermsAndConditions")}
           </FieldLabel>
           <FieldDescription>
-            By clicking this checkbox, you agree to the terms and conditions.
+            {t("visitor.byClickingThisCheckboxYouAgree2")}
           </FieldDescription>
         </FieldContent>
       </Field>

@@ -27,10 +27,10 @@ export function ContextMenuRadio() {
           className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm"
         >
           <span className="hidden pointer-fine:inline-block">
-            Right click here
+            {t("visitor.rightClickHere")}
           </span>
           <span className="hidden pointer-coarse:inline-block">
-            Long press here
+            {t("visitor.longPressHere")}
           </span>
         </div>
       </Pressable>
@@ -44,7 +44,7 @@ export function ContextMenuRadio() {
             )
           }
         >
-          <ContextMenuLabel>{t("examples.pb37554f6")}</ContextMenuLabel>
+          <ContextMenuLabel>{t("examples.contextMenu.people")}</ContextMenuLabel>
           <ContextMenuItem id="pedro">Pedro Duarte</ContextMenuItem>
           <ContextMenuItem id="colm">Colm Tuite</ContextMenuItem>
         </ContextMenuGroup>

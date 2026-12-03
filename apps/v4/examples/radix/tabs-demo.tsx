@@ -31,12 +31,11 @@ export function TabsDemo() {
           <CardHeader>
             <CardTitle>{t("examples.overview")}</CardTitle>
             <CardDescription>
-              View your key metrics and recent project activity. Track progress
-              across all your active projects.
+              {t("visitor.viewYourKeyMetricsAndRecent")}
             </CardDescription>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            You have 12 active projects and 3 pending tasks.
+            {t("visitor.youHave12ActiveProjectsAnd")}
           </CardContent>
         </Card>
       </TabsContent>
@@ -45,12 +44,11 @@ export function TabsDemo() {
           <CardHeader>
             <CardTitle>{t("examples.analytics")}</CardTitle>
             <CardDescription>
-              Track performance and user engagement metrics. Monitor trends and
-              identify growth opportunities.
+              {t("visitor.trackPerformanceAndUserEngagementMetrics")}
             </CardDescription>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            Page views are up 25% compared to last month.
+            {t("visitor.pageViewsAreUp25Compared")}
           </CardContent>
         </Card>
       </TabsContent>
@@ -59,12 +57,11 @@ export function TabsDemo() {
           <CardHeader>
             <CardTitle>{t("examples.reports")}</CardTitle>
             <CardDescription>
-              Generate and download your detailed reports. Export data in
-              multiple formats for analysis.
+              {t("visitor.generateAndDownloadYourDetailedReports")}
             </CardDescription>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            You have 5 reports ready and available to export.
+            {t("visitor.youHave5ReportsReadyAnd")}
           </CardContent>
         </Card>
       </TabsContent>
@@ -73,12 +70,11 @@ export function TabsDemo() {
           <CardHeader>
             <CardTitle>{t("examples.settings")}</CardTitle>
             <CardDescription>
-              Manage your account preferences and options. Customize your
-              experience to fit your needs.
+              {t("visitor.manageYourAccountPreferencesAndOptions")}
             </CardDescription>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            Configure notifications, security, and themes.
+            {t("visitor.configureNotificationsSecurityAndThemes")}
           </CardContent>
         </Card>
       </TabsContent>

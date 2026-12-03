@@ -17,21 +17,21 @@ export function SelectGroups() {
   return (
     <Select>
       <SelectTrigger className="w-full max-w-48">
-        <SelectValue placeholder={t("examples.p5fc7c535")} />
+        <SelectValue placeholder={t("examples.select.aFruit")} />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>{t("examples.pcb05f92a")}</SelectLabel>
-          <SelectItem value="apple">{t("examples.p476432a3")}</SelectItem>
-          <SelectItem value="banana">{t("examples.pfc6fae10")}</SelectItem>
-          <SelectItem value="blueberry">{t("examples.pcf4c8275")}</SelectItem>
+          <SelectLabel>{t("examples.select.fruits")}</SelectLabel>
+          <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
+          <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
+          <SelectItem value="blueberry">{t("examples.shared.blueberry")}</SelectItem>
         </SelectGroup>
         <SelectSeparator />
         <SelectGroup>
-          <SelectLabel>{t("examples.p2a4dba76")}</SelectLabel>
-          <SelectItem value="carrot">{t("examples.p617fec0e")}</SelectItem>
-          <SelectItem value="broccoli">{t("examples.p6b23b661")}</SelectItem>
-          <SelectItem value="spinach">{t("examples.p4f5cdfd6")}</SelectItem>
+          <SelectLabel>{t("examples.select.vegetables")}</SelectLabel>
+          <SelectItem value="carrot">{t("examples.select.carrot")}</SelectItem>
+          <SelectItem value="broccoli">{t("examples.select.broccoli")}</SelectItem>
+          <SelectItem value="spinach">{t("examples.select.spinach")}</SelectItem>
         </SelectGroup>
       </SelectContent>
     </Select>

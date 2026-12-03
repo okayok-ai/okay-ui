@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 /* eslint-disable react/no-children-prop */
 "use client"
 
@@ -35,6 +36,8 @@ const formSchema = z.object({
 })
 
 export default function FormTanstackInput() {
+  const { t } = useTranslations()
+
   const form = useForm({
     defaultValues: {
       username: "",
@@ -63,9 +66,9 @@ export default function FormTanstackInput() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Profile Settings</CardTitle>
+        <CardTitle>{t("visitor.profileSettings")}</CardTitle>
         <CardDescription>
-          Update your profile information below.
+          {t("visitor.updateYourProfileInformationBelow")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -85,7 +88,7 @@ export default function FormTanstackInput() {
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor="form-tanstack-input-username">
-                      Username
+                      {t("examples.username")}
                     </FieldLabel>
                     <Input
                       id="form-tanstack-input-username"
@@ -98,9 +101,7 @@ export default function FormTanstackInput() {
                       autoComplete="username"
                     />
                     <FieldDescription>
-                      This is your public display name. Must be between 3 and 10
-                      characters. Must only contain letters, numbers, and
-                      underscores.
+                      {t("visitor.thisIsYourPublicDisplayName")}
                     </FieldDescription>
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -115,10 +116,10 @@ export default function FormTanstackInput() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-tanstack-input">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

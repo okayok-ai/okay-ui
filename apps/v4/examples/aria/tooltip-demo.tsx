@@ -8,9 +8,9 @@ export function TooltipDemo() {
   const { t } = useTranslations()
   return (
     <TooltipTrigger>
-      <Button variant="outline">{t("examples.p270d13d8")}</Button>
+      <Button variant="outline">{t("examples.tooltip.hover")}</Button>
       <Tooltip>
-        <p>{t("examples.p5a2dd6eb")}</p>
+        <p>{t("examples.tooltip.addToLibrary")}</p>
       </Tooltip>
     </TooltipTrigger>
   )

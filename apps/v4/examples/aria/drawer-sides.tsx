@@ -19,12 +19,12 @@ export function DrawerWithSides() {
   return (
     <Drawer swipeDirection="left">
       <DrawerTrigger render={<Button variant="secondary" />}>
-        Open Left Drawer
+        {t("visitor.openLeftDrawer")}
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>{t("examples.pcd430bc0")}</DrawerTitle>
-          <DrawerDescription>{t("examples.p936bfd96")}</DrawerDescription>
+          <DrawerTitle>{t("examples.drawer.moveGoal")}</DrawerTitle>
+          <DrawerDescription>{t("examples.drawer.setDailyActivityGoal")}</DrawerDescription>
         </DrawerHeader>
         <div className="flex-1 p-4">
           <div className="size-full rounded-2xl bg-muted" />

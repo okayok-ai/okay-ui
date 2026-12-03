@@ -55,28 +55,28 @@ export function DropdownMenuComplex() {
 
   return (
     <DropdownMenuTrigger>
-      <Button variant="outline">{t("examples.pdd8e68ad")}</Button>
+      <Button variant="outline">{t("examples.dropdownMenu.complexMenu")}</Button>
       <DropdownMenu className="w-44">
         <DropdownMenuGroup>
           <DropdownMenuLabel>{t("examples.file")}</DropdownMenuLabel>
           <DropdownMenuItem>
             <FileIcon />
-            New File
+            {t("examples.command.newFile")}
             <DropdownMenuShortcut>⌘N</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem>
             <FolderIcon />
-            New Folder
+            {t("examples.command.newFolder")}
             <DropdownMenuShortcut>⇧⌘N</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
               <FolderOpenIcon />
-              Open Recent
+              {t("visitor.openRecent")}
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               <DropdownMenuGroup>
-                <DropdownMenuLabel>{t("examples.p901c6d74")}</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("examples.dropdownMenu.recentProjects")}</DropdownMenuLabel>
                 <DropdownMenuItem>
                   <FileCodeIcon />
                   Project Alpha
@@ -88,7 +88,7 @@ export function DropdownMenuComplex() {
                 <DropdownMenuSub>
                   <DropdownMenuSubTrigger>
                     <MoreHorizontalIcon />
-                    More Projects
+                    {t("visitor.moreProjects")}
                   </DropdownMenuSubTrigger>
                   <DropdownMenuSubContent>
                     <DropdownMenuItem>
@@ -106,7 +106,7 @@ export function DropdownMenuComplex() {
               <DropdownMenuGroup>
                 <DropdownMenuItem>
                   <FolderSearchIcon />
-                  Browse...
+                  {t("visitor.browse")}
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuSubContent>
@@ -118,7 +118,7 @@ export function DropdownMenuComplex() {
           </DropdownMenuItem>
           <DropdownMenuItem>
             <DownloadIcon />
-            Export
+            {t("ui.sidebar.export")}
             <DropdownMenuShortcut>⇧⌘E</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuGroup>
@@ -131,16 +131,16 @@ export function DropdownMenuComplex() {
           <DropdownMenuLabel>{t("examples.view")}</DropdownMenuLabel>
           <DropdownMenuItem id="email">
             <EyeIcon />
-            Show Sidebar
+            {t("visitor.showSidebar")}
           </DropdownMenuItem>
           <DropdownMenuItem id="sms">
             <LayoutIcon />
-            Show Status Bar
+            {t("visitor.showStatusBar")}
           </DropdownMenuItem>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
               <PaletteIcon />
-              Theme
+              {t("create.theme")}
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               <DropdownMenuGroup
@@ -178,14 +178,14 @@ export function DropdownMenuComplex() {
               {t("examples.settings")}</DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               <DropdownMenuGroup>
-                <DropdownMenuLabel>{t("examples.p9dfd349e")}</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("examples.dropdownMenu.preferences")}</DropdownMenuLabel>
                 <DropdownMenuItem>
                   <KeyboardIcon />
-                  Keyboard Shortcuts
+                  {t("visitor.keyboardShortcuts")}
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <LanguagesIcon />
-                  Language
+                  {t("visitor.language")}
                 </DropdownMenuItem>
                 <DropdownMenuSub>
                   <DropdownMenuSubTrigger>
@@ -197,14 +197,14 @@ export function DropdownMenuComplex() {
                       selectedKeys={notifications}
                       onSelectionChange={setNotifications}
                     >
-                      <DropdownMenuLabel>{t("examples.p7491c406")}</DropdownMenuLabel>
+                      <DropdownMenuLabel>{t("examples.dropdownMenu.notificationTypes")}</DropdownMenuLabel>
                       <DropdownMenuItem id="push">
                         <BellIcon />
-                        Push Notifications
+                        {t("visitor.pushNotifications2")}
                       </DropdownMenuItem>
                       <DropdownMenuItem id="email">
                         <MailIcon />
-                        Email Notifications
+                        {t("ui.preferences.emailNotifications")}
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
                   </DropdownMenuSubContent>
@@ -214,7 +214,7 @@ export function DropdownMenuComplex() {
               <DropdownMenuGroup>
                 <DropdownMenuItem>
                   <ShieldIcon />
-                  Privacy & Security
+                  {t("visitor.privacySecurity")}
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuSubContent>
@@ -224,17 +224,17 @@ export function DropdownMenuComplex() {
         <DropdownMenuGroup>
           <DropdownMenuItem>
             <HelpCircleIcon />
-            Help & Support
+            {t("examples.command.helpAndSupport")}
           </DropdownMenuItem>
           <DropdownMenuItem>
             <FileTextIcon />
-            {t("examples.documentation")}</DropdownMenuItem>
+            {t("common.documentation")}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem variant="destructive">
             <LogOutIcon />
-            Sign Out
+            {t("visitor.signOut")}
             <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuGroup>

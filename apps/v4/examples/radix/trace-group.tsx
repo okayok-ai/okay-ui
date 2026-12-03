@@ -19,13 +19,13 @@ export function TraceGroupDemo() {
         <TraceIcon>
           <SearchIcon />
         </TraceIcon>
-        <TraceTitle>{t("examples.p6b9b8b75")}</TraceTitle>
+        <TraceTitle>{t("examples.trace.searchedMinimumReleaseAge")}</TraceTitle>
       </TraceLine>
       <TraceLine>
         <TraceIcon>
           <FileTextIcon />
         </TraceIcon>
-        <TraceTitle>{t("examples.pbdf3e107")}</TraceTitle>
+        <TraceTitle>{t("examples.trace.readPnpmWorkspaceYaml")}</TraceTitle>
       </TraceLine>
       <TraceLine>
         <TraceIcon>

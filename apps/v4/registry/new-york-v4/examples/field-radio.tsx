@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldDescription,
@@ -10,30 +13,32 @@ import {
 } from "@/registry/new-york-v4/ui/radio-group"
 
 export default function FieldRadio() {
+  const { t } = useTranslations()
+
   return (
     <div className="w-full max-w-md">
       <FieldSet>
-        <FieldLabel>Subscription Plan</FieldLabel>
+        <FieldLabel>{t("examples.subscriptionPlan")}</FieldLabel>
         <FieldDescription>
-          Yearly and lifetime plans offer significant savings.
+          {t("visitor.yearlyAndLifetimePlansOfferSignificant")}
         </FieldDescription>
         <RadioGroup defaultValue="monthly">
           <Field orientation="horizontal">
             <RadioGroupItem value="monthly" id="plan-monthly" />
             <FieldLabel htmlFor="plan-monthly" className="font-normal">
-              Monthly ($9.99/month)
+              {t("visitor.monthly999Month")}
             </FieldLabel>
           </Field>
           <Field orientation="horizontal">
             <RadioGroupItem value="yearly" id="plan-yearly" />
             <FieldLabel htmlFor="plan-yearly" className="font-normal">
-              Yearly ($99.99/year)
+              {t("visitor.yearly9999Year")}
             </FieldLabel>
           </Field>
           <Field orientation="horizontal">
             <RadioGroupItem value="lifetime" id="plan-lifetime" />
             <FieldLabel htmlFor="plan-lifetime" className="font-normal">
-              Lifetime ($299.99)
+              {t("visitor.lifetime29999")}
             </FieldLabel>
           </Field>
         </RadioGroup>

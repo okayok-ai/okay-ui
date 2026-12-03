@@ -50,22 +50,22 @@ export function QuestionnaireResume() {
       className="mx-auto max-w-md"
       defaultItem="verification"
       items={items}
-      onReset={() => toast("Saved answers restored")}
+      onReset={() => toast(t("visitor.savedAnswersRestored"))}
       onSubmit={handleSubmit}
     >
       <QuestionnaireProgress />
 
       <QuestionnaireItem name="change" required>
-        <QuestionnaireTitle>{t("examples.p455fddf7")}</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.questionnaire.kindMigration")}</QuestionnaireTitle>
         <QuestionnaireDescription>
-          This answer was saved during the previous session.
+          {t("visitor.thisAnswerWasSavedDuringThe")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="incremental" defaultChecked>
-            Incremental migration
+            {t("visitor.incrementalMigration")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="cutover">
-            Single cutover
+            {t("visitor.singleCutover")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
@@ -73,20 +73,20 @@ export function QuestionnaireResume() {
 
       <QuestionnaireItem name="verification" multiple required>
         <QuestionnaireTitle>
-          How should the migration be verified?
+          {t("visitor.howShouldTheMigrationBeVerified")}
         </QuestionnaireTitle>
         <QuestionnaireDescription>
-          These checks were selected during the previous session.
+          {t("visitor.theseChecksWereSelectedDuringThe")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="tests" defaultChecked>
-            Run migration tests
+            {t("visitor.runMigrationTests")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="typecheck" defaultChecked>
-            Run the typecheck
+            {t("visitor.runTheTypecheck")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="manual">
-            Perform a manual smoke test
+            {t("visitor.performAManualSmokeTest")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
@@ -94,24 +94,24 @@ export function QuestionnaireResume() {
 
       <QuestionnaireItem name="notes">
         <QuestionnaireTitle>
-          Anything else the agent should remember?
+          {t("visitor.anythingElseTheAgentShouldRemember")}
         </QuestionnaireTitle>
         <QuestionnaireDescription>
-          This note was saved with the draft.
+          {t("visitor.thisNoteWasSavedWithThe")}
         </QuestionnaireDescription>
         <QuestionnaireInput
-          aria-label={t("examples.p56236efc")}
+          aria-label={t("examples.questionnaire.savedMigrationNote")}
           defaultValue="Keep the existing public API stable."
         />
       </QuestionnaireItem>
 
       <QuestionnaireActions>
         <Button type="reset" variant="outline">
-          Reset changes
+          {t("visitor.resetChanges")}
         </Button>
         <QuestionnairePrevious />
         <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
-        <QuestionnaireSubmit>{t("examples.p34244b33")}</QuestionnaireSubmit>
+        <QuestionnaireSubmit>{t("examples.questionnaire.updateDraft")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

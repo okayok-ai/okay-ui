@@ -46,12 +46,12 @@ export function ContextDemo() {
         </HoverCardTrigger>
         <HoverCardContent className="flex w-64 flex-col gap-3">
           <div className="flex items-center justify-between gap-3 text-sm">
-            <span className="font-medium">{t("examples.pcc11b3a2")}</span>
+            <span className="font-medium">{t("examples.context.context")}</span>
             <span className="text-muted-foreground">
               {formatTokens(used)} / {formatTokens(usage.limit)}
             </span>
           </div>
-          <Progress value={percent} aria-label={t("examples.p2086c133")} />
+          <Progress value={percent} aria-label={t("examples.context.used")} />
           <div className="flex flex-col gap-1 text-sm">
             {rows.map((row) => (
               <div key={row.label} className="flex justify-between gap-3">

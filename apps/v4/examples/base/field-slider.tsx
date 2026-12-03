@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { fillMessage } from "@/lib/i18n/messages"
 
 import * as React from "react"
 
@@ -17,11 +18,9 @@ export default function FieldSlider() {
 
   return (
     <Field className="w-full max-w-xs">
-      <FieldTitle>{t("examples.p42363d0b")}</FieldTitle>
+      <FieldTitle>{t("examples.field.priceRange")}</FieldTitle>
       <FieldDescription>
-        Set your budget range ($
-        <span className="font-medium tabular-nums">{value[0]}</span> -{" "}
-        <span className="font-medium tabular-nums">{value[1]}</span>).
+        {fillMessage(t("visitor.setYourBudgetRangeMinMax"), { min: value[0], max: value[1] })}
       </FieldDescription>
       <Slider
         value={value}
@@ -30,7 +29,7 @@ export default function FieldSlider() {
         min={0}
         step={10}
         className="mt-2 w-full"
-        aria-label={t("examples.p42363d0b")}
+        aria-label={t("examples.field.priceRange")}
       />
     </Field>
   )

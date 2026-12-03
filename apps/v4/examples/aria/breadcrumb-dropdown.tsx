@@ -32,18 +32,18 @@ export function BreadcrumbDropdown() {
               "href" in props ? <Link {...props} /> : <span {...props} />
             }
           >
-            {t("examples.home")}</BreadcrumbLink>
+            {t("nav.home")}</BreadcrumbLink>
         </BreadcrumbItem>
 
         <BreadcrumbItem>
           <DropdownMenuTrigger>
             <Button className="flex items-center gap-1">
-              {t("examples.components")}<ChevronDownIcon data-icon="inline-end" className="size-3.5" />
+              {t("nav.components")}<ChevronDownIcon data-icon="inline-end" className="size-3.5" />
             </Button>
             <DropdownMenu placement="bottom start">
               <DropdownMenuGroup>
-                <DropdownMenuItem>{t("examples.documentation")}</DropdownMenuItem>
-                <DropdownMenuItem>{t("examples.p94d5186b")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("common.documentation")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.breadcrumb.themes")}</DropdownMenuItem>
                 <DropdownMenuItem>{t("footer.github")}</DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenu>

@@ -14,10 +14,9 @@ export default function AlertDestructive() {
   return (
     <Alert variant="destructive" className="max-w-md">
       <AlertCircleIcon />
-      <AlertTitle>{t("examples.pb1e8e75f")}</AlertTitle>
+      <AlertTitle>{t("examples.alert.paymentFailed")}</AlertTitle>
       <AlertDescription>
-        Your payment could not be processed. Please check your payment method
-        and try again.
+        {t("visitor.yourPaymentCouldNotBeProcessed")}
       </AlertDescription>
     </Alert>
   )

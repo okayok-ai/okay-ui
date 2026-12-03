@@ -20,25 +20,25 @@ export function PopoverForm() {
     <>
       <Popover>
         <PopoverTrigger render={<Button variant="outline" />}>
-          Open Popover
+          {t("examples.shared.openPopover")}
         </PopoverTrigger>
         <PopoverContent className="w-64" align="start">
           <PopoverHeader>
             <PopoverTitle>{t("examples.dimensions")}</PopoverTitle>
             <PopoverDescription>
-              Set the dimensions for the layer.
+              {t("visitor.setTheDimensionsForTheLayer")}
             </PopoverDescription>
           </PopoverHeader>
           <FieldGroup className="gap-4">
             <Field orientation="horizontal">
               <FieldLabel htmlFor="width" className="w-1/2">
-                Width
+                {t("examples.popover.width")}
               </FieldLabel>
               <Input id="width" defaultValue="100%" />
             </Field>
             <Field orientation="horizontal">
               <FieldLabel htmlFor="height" className="w-1/2">
-                Height
+                {t("examples.popover.height")}
               </FieldLabel>
               <Input id="height" defaultValue="25px" />
             </Field>

@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 /* eslint-disable react/no-children-prop */
 "use client"
 
@@ -31,6 +32,8 @@ const formSchema = z.object({
 })
 
 export default function FormTanstackTextarea() {
+  const { t } = useTranslations()
+
   const form = useForm({
     defaultValues: {
       about: "",
@@ -59,9 +62,9 @@ export default function FormTanstackTextarea() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Personalization</CardTitle>
+        <CardTitle>{t("visitor.personalization")}</CardTitle>
         <CardDescription>
-          Customize your experience by telling us more about yourself.
+          {t("visitor.customizeYourExperienceByTellingUs")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -81,7 +84,7 @@ export default function FormTanstackTextarea() {
                 return (
                   <Field data-invalid={isInvalid}>
                     <FieldLabel htmlFor="form-tanstack-textarea-about">
-                      More about you
+                      {t("visitor.moreAboutYou")}
                     </FieldLabel>
                     <Textarea
                       id="form-tanstack-textarea-about"
@@ -94,8 +97,7 @@ export default function FormTanstackTextarea() {
                       className="min-h-[120px]"
                     />
                     <FieldDescription>
-                      Tell us more about yourself. This will be used to help us
-                      personalize your experience.
+                      {t("visitor.tellUsMoreAboutYourselfThis")}
                     </FieldDescription>
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
@@ -110,10 +112,10 @@ export default function FormTanstackTextarea() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-tanstack-textarea">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

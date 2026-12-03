@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import {
@@ -69,6 +70,8 @@ const initialMessages = chat.get(0)
 const transport = chat.transport({ delayMs: 20 })
 
 export function ConfirmationDemo() {
+  const { t } = useTranslations()
+
   const {
     messages,
     sendMessage,
@@ -131,7 +134,7 @@ export function ConfirmationDemo() {
                       <ItemContent>
                         <ItemTitle>Run {part.input.command}?</ItemTitle>
                         <ItemDescription>
-                          The command runs in this project.
+                          {t("visitor.theCommandRunsInThisProject")}
                         </ItemDescription>
                       </ItemContent>
                       <ItemActions>
@@ -145,7 +148,7 @@ export function ConfirmationDemo() {
                             })
                           }
                         >
-                          Deny
+                          {t("visitor.deny")}
                         </Button>
                         <Button
                           size="sm"
@@ -156,7 +159,7 @@ export function ConfirmationDemo() {
                             })
                           }
                         >
-                          Approve
+                          {t("visitor.approve")}
                         </Button>
                       </ItemActions>
                     </Item>

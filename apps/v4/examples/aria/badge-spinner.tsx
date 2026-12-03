@@ -1,15 +1,20 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Badge } from "@/styles/aria-nova/ui/badge"
 import { Spinner } from "@/styles/aria-nova/ui/spinner"
 
 export function BadgeWithSpinner() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex flex-wrap gap-2">
       <Badge variant="destructive">
         <Spinner data-icon="inline-start" />
-        Deleting
+        {t("visitor.deleting")}
       </Badge>
       <Badge variant="secondary">
-        Generating
+        {t("visitor.generating")}
         <Spinner data-icon="inline-end" />
       </Badge>
     </div>

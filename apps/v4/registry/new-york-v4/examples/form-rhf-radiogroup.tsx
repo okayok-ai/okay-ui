@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
@@ -54,6 +55,8 @@ const formSchema = z.object({
 })
 
 export default function FormRhfRadioGroup() {
+  const { t } = useTranslations()
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -81,9 +84,9 @@ export default function FormRhfRadioGroup() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader>
-        <CardTitle>Subscription Plan</CardTitle>
+        <CardTitle>{t("examples.subscriptionPlan")}</CardTitle>
         <CardDescription>
-          See pricing and features for each plan.
+          {t("visitor.seePricingAndFeaturesForEach")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -94,9 +97,9 @@ export default function FormRhfRadioGroup() {
               control={form.control}
               render={({ field, fieldState }) => (
                 <FieldSet data-invalid={fieldState.invalid}>
-                  <FieldLegend>Plan</FieldLegend>
+                  <FieldLegend>{t("visitor.plan")}</FieldLegend>
                   <FieldDescription>
-                    You can upgrade or downgrade your plan at any time.
+                    {t("visitor.youCanUpgradeOrDowngradeYour")}
                   </FieldDescription>
                   <RadioGroup
                     name={field.name}
@@ -140,10 +143,10 @@ export default function FormRhfRadioGroup() {
       <CardFooter>
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => form.reset()}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-rhf-radiogroup">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

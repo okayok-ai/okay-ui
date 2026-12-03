@@ -26,12 +26,11 @@ export function AlertDialogBasic() {
         <AlertDialogHeader>
           <AlertDialogTitle>{t("examples.sure")}</AlertDialogTitle>
           <AlertDialogDescription>
-            This action cannot be undone. This will permanently delete your
-            account and remove your data from our servers.
+            {t("ui.actionCannotUndonePermanently")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>{t("examples.cancel")}</AlertDialogCancel>
+          <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
           <AlertDialogAction>{t("examples.continue")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

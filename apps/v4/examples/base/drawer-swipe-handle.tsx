@@ -19,12 +19,12 @@ export function DrawerSwipeHandle() {
   return (
     <Drawer showSwipeHandle>
       <DrawerTrigger render={<Button variant="secondary" />}>
-        Open Drawer
+        {t("examples.drawer.openDrawer")}
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>{t("examples.p3bc984e5")}</DrawerTitle>
-          <DrawerDescription>{t("examples.pc84cfe10")}</DrawerDescription>
+          <DrawerTitle>{t("examples.drawer.drawer")}</DrawerTitle>
+          <DrawerDescription>{t("examples.drawer.swipeHandle")}</DrawerDescription>
         </DrawerHeader>
         <div className="flex-1 p-4">
           <div className="rounded-2xl bg-muted group-data-[swipe-axis=x]/drawer-popup:size-full group-data-[swipe-axis=y]/drawer-popup:h-80 group-data-[swipe-axis=y]/drawer-popup:w-full" />

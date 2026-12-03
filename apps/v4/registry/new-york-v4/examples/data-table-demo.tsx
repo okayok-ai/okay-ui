@@ -1,7 +1,9 @@
 "use client"
 
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useCopy } from "@/lib/i18n/use-copy"
+import { fillMessage } from "@/lib/i18n/messages"
 import * as React from "react"
 import {
   columnFilteringFeature,
@@ -138,7 +140,7 @@ export const columns = columnHelper.columns([
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Email
+          {t("examples.email")}
           <ArrowUpDown />
         </Button>
       )
@@ -146,7 +148,7 @@ export const columns = columnHelper.columns([
     cell: ({ row }) => <div className="lowercase">{row.getValue("email")}</div>,
   }),
   columnHelper.accessor("amount", {
-    header: () => <div className="text-right">Amount</div>,
+    header: () => <div className="text-right">{t("examples.amount")}</div>,
     cell: ({ row }) => {
       const amount = parseFloat(row.getValue("amount"))
 
@@ -169,20 +171,20 @@ export const columns = columnHelper.columns([
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="h-8 w-8 p-0">
-              <span className="sr-only">Open menu</span>
+              <span className="sr-only">{t("examples.openMenu")}</span>
               <MoreHorizontal />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("examples.actions")}</DropdownMenuLabel>
             <DropdownMenuItem
               onClick={() => navigator.clipboard.writeText(payment.id)}
             >
-              Copy payment ID
+              {t("visitor.copyPaymentId")}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>View customer</DropdownMenuItem>
-            <DropdownMenuItem>View payment details</DropdownMenuItem>
+            <DropdownMenuItem>{t("examples.dataTable.viewCustomer")}</DropdownMenuItem>
+            <DropdownMenuItem>{t("examples.dataTable.viewPaymentDetails")}</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       )
@@ -191,6 +193,8 @@ export const columns = columnHelper.columns([
 ])
 
 export default function DataTableDemo() {
+  const { t } = useTranslations()
+
   const copyText = useCopy()
 
   const [sorting, setSorting] = React.useState<SortingState>([])
@@ -231,7 +235,7 @@ export default function DataTableDemo() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" className="ml-auto">
-              Columns <ChevronDown />
+              {t("ui.dashboard.columns")} <ChevronDown />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -301,9 +305,10 @@ export default function DataTableDemo() {
       </div>
       <div className="flex items-center justify-end space-x-2 py-4">
         <div className="flex-1 text-sm text-muted-foreground">
-          {copyText("{selected} of {total} row(s) selected.")
-            .replace("{selected}", String(table.getFilteredSelectedRowModel().rows.length))
-            .replace("{total}", String(table.getFilteredRowModel().rows.length))}
+          {fillMessage(copyText("{selected} of {total} row(s) selected."), {
+            selected: String(table.getFilteredSelectedRowModel().rows.length),
+            total: String(table.getFilteredRowModel().rows.length),
+          })}
         </div>
         <div className="space-x-2">
           <Button
@@ -312,7 +317,7 @@ export default function DataTableDemo() {
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            Previous
+            {t("examples.previous")}
           </Button>
           <Button
             variant="outline"
@@ -320,7 +325,7 @@ export default function DataTableDemo() {
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            Next
+            {t("examples.next")}
           </Button>
         </div>
       </div>

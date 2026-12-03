@@ -44,7 +44,7 @@ export function TraceDialog() {
             <TraceIcon>
               <GlobeIcon />
             </TraceIcon>
-            <TraceTitle>{t("examples.p9a8850bd")}</TraceTitle>
+            <TraceTitle>{t("examples.trace.searchedWebCacheKeys")}</TraceTitle>
             <TraceIcon>
               <ChevronRightIcon />
             </TraceIcon>
@@ -52,9 +52,9 @@ export function TraceDialog() {
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{t("examples.p9a8850bd")}</DialogTitle>
+            <DialogTitle>{t("examples.trace.searchedWebCacheKeys")}</DialogTitle>
             <DialogDescription>
-              Three results were used in the response.
+              {t("visitor.threeResultsWereUsedInThe")}
             </DialogDescription>
           </DialogHeader>
           <Trace>

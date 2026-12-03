@@ -24,12 +24,12 @@ export function ButtonGroupNested() {
       </ButtonGroup>
       <ButtonGroup>
         <InputGroup>
-          <InputGroupInput placeholder={t("examples.p446ef051")} />
+          <InputGroupInput placeholder={t("examples.shared.sendAMessage")} />
           <TooltipTrigger>
             <InputGroupAddon align="inline-end">
               <AudioLinesIcon />
             </InputGroupAddon>
-            <Tooltip>{t("examples.p38396af4")}</Tooltip>
+            <Tooltip>{t("examples.buttonGroup.voiceMode")}</Tooltip>
           </TooltipTrigger>
         </InputGroup>
       </ButtonGroup>

@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   FieldArray,
@@ -57,6 +58,8 @@ const FormSchema = v.object({
 })
 
 export default function FormFormischArray() {
+  const { t } = useTranslations()
+
   const form = useForm({
     schema: FormSchema,
     initialInput: {
@@ -84,17 +87,17 @@ export default function FormFormischArray() {
   return (
     <Card className="w-full sm:max-w-md">
       <CardHeader className="border-b">
-        <CardTitle>Contact Emails</CardTitle>
-        <CardDescription>Manage your contact email addresses.</CardDescription>
+        <CardTitle>{t("visitor.contactEmails")}</CardTitle>
+        <CardDescription>{t("visitor.manageYourContactEmailAddresses")}</CardDescription>
       </CardHeader>
       <CardContent>
         <Form of={form} id="form-formisch-array" onSubmit={handleSubmit}>
           <FieldArray of={form} path={["emails"]}>
             {(fieldArray) => (
               <FieldSet className="gap-4">
-                <FieldLegend variant="label">Email Addresses</FieldLegend>
+                <FieldLegend variant="label">{t("visitor.emailAddresses")}</FieldLegend>
                 <FieldDescription>
-                  Add up to 5 email addresses where we can contact you.
+                  {t("visitor.addUpTo5EmailAddresses")}
                 </FieldDescription>
                 <FieldGroup className="gap-4">
                   {fieldArray.items.map((item, index) => (
@@ -162,7 +165,7 @@ export default function FormFormischArray() {
                     }
                     disabled={fieldArray.items.length >= 5}
                   >
-                    Add Email Address
+                    {t("visitor.addEmailAddress")}
                   </Button>
                 </FieldGroup>
                 {fieldArray.errors && (
@@ -178,10 +181,10 @@ export default function FormFormischArray() {
       <CardFooter className="border-t">
         <Field orientation="horizontal">
           <Button type="button" variant="outline" onClick={() => reset(form)}>
-            Reset
+            {t("create.reset")}
           </Button>
           <Button type="submit" form="form-formisch-array">
-            Save
+            {t("examples.save")}
           </Button>
         </Field>
       </CardFooter>

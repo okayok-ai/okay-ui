@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { HelpCircle, InfoIcon } from "lucide-react"
 
 import {
@@ -13,6 +16,8 @@ import {
 } from "@/registry/new-york-v4/ui/tooltip"
 
 export default function InputGroupTooltip() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid w-full max-w-sm gap-4">
       <InputGroup>
@@ -29,7 +34,7 @@ export default function InputGroupTooltip() {
               </InputGroupButton>
             </TooltipTrigger>
             <TooltipContent>
-              <p>Password must be at least 8 characters</p>
+              <p>{t("examples.inputGroup.passwordMustLeast8")}</p>
             </TooltipContent>
           </Tooltip>
         </InputGroupAddon>
@@ -48,7 +53,7 @@ export default function InputGroupTooltip() {
               </InputGroupButton>
             </TooltipTrigger>
             <TooltipContent>
-              <p>We&apos;ll use this to send you notifications</p>
+              <p>{t("examples.inputGroup.wellUseSendNotifications")}</p>
             </TooltipContent>
           </Tooltip>
         </InputGroupAddon>
@@ -68,7 +73,7 @@ export default function InputGroupTooltip() {
             </InputGroupAddon>
           </TooltipTrigger>
           <TooltipContent side="left">
-            <p>Click for help with API keys</p>
+            <p>{t("examples.inputGroup.clickHelpApiKeys")}</p>
           </TooltipContent>
         </Tooltip>
       </InputGroup>

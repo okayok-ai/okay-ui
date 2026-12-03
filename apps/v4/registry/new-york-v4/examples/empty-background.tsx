@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { IconBell } from "@tabler/icons-react"
 import { RefreshCcwIcon } from "lucide-react"
 
@@ -12,21 +15,23 @@ import {
 } from "@/registry/new-york-v4/ui/empty"
 
 export default function EmptyMuted() {
+  const { t } = useTranslations()
+
   return (
     <Empty className="h-full bg-gradient-to-b from-muted/50 from-30% to-background">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <IconBell />
         </EmptyMedia>
-        <EmptyTitle>No Notifications</EmptyTitle>
+        <EmptyTitle>{t("examples.empty.noNotifications")}</EmptyTitle>
         <EmptyDescription>
-          You&apos;re all caught up. New notifications will appear here.
+          {t("visitor.youReAllCaughtUpNew")}
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button variant="outline" size="sm">
           <RefreshCcwIcon />
-          Refresh
+          {t("examples.refresh")}
         </Button>
       </EmptyContent>
     </Empty>

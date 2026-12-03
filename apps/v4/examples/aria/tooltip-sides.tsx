@@ -14,7 +14,7 @@ export function TooltipSides() {
             {side}
           </Button>
           <Tooltip placement={side}>
-            <p>{t("examples.p5a2dd6eb")}</p>
+            <p>{t("examples.tooltip.addToLibrary")}</p>
           </Tooltip>
         </TooltipTrigger>
       ))}

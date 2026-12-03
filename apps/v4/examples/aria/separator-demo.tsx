@@ -1,18 +1,22 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Separator } from "@/styles/aria-nova/ui/separator"
 
 export default function SeparatorDemo() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex max-w-sm flex-col gap-4 text-sm">
       <div className="flex flex-col gap-1.5">
         <div className="leading-none font-medium">shadcn/ui</div>
         <div className="text-muted-foreground">
-          The Foundation for your Design System
+          {t("home.title")}
         </div>
       </div>
       <Separator />
       <div>
-        A set of beautifully designed components that you can customize, extend,
-        and build on.
+        {t("visitor.aSetOfBeautifullyDesignedComponents")}
       </div>
     </div>
   )

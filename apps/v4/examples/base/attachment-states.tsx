@@ -31,10 +31,10 @@ export function AttachmentStates() {
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>selected-file.pdf</AttachmentTitle>
-          <AttachmentDescription>{t("examples.p98dc2619")}</AttachmentDescription>
+          <AttachmentDescription>{t("examples.attachment.readyToUpload")}</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label={t("examples.pea0ad20d")}>
+          <AttachmentAction aria-label={t("examples.attachment.removeSelectedFilePdf")}>
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>
@@ -45,10 +45,10 @@ export function AttachmentStates() {
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>design-system.zip</AttachmentTitle>
-          <AttachmentDescription>{t("examples.p8ecfb436")}</AttachmentDescription>
+          <AttachmentDescription>{t("examples.attachment.uploading64")}</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label={t("examples.p4f8b84ac")}>
+          <AttachmentAction aria-label={t("examples.attachment.cancelUpload")}>
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>
@@ -59,10 +59,10 @@ export function AttachmentStates() {
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>market-research.pdf</AttachmentTitle>
-          <AttachmentDescription>{t("examples.p35ac7f09")}</AttachmentDescription>
+          <AttachmentDescription>{t("examples.attachment.processingDocument")}</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label={t("examples.p20dfb6ea")}>
+          <AttachmentAction aria-label={t("examples.attachment.removeMarketResearchPdf")}>
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>
@@ -74,14 +74,14 @@ export function AttachmentStates() {
         <AttachmentContent>
           <AttachmentTitle>financial-model.xlsx</AttachmentTitle>
           <AttachmentDescription>
-            Upload failed. Try again.
+            {t("visitor.uploadFailedTryAgain")}
           </AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label={t("examples.p5a288cc9")}>
+          <AttachmentAction aria-label={t("examples.attachment.retryUpload")}>
             <RefreshCwIcon />
           </AttachmentAction>
-          <AttachmentAction aria-label={t("examples.p60543723")}>
+          <AttachmentAction aria-label={t("examples.attachment.removeFinancialModelXlsx")}>
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>
@@ -92,10 +92,10 @@ export function AttachmentStates() {
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>uploaded-report.pdf</AttachmentTitle>
-          <AttachmentDescription>{t("examples.p037189a3")}</AttachmentDescription>
+          <AttachmentDescription>{t("examples.attachment.uploaded18Mb")}</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label={t("examples.pe8b9e4c3")}>
+          <AttachmentAction aria-label={t("examples.attachment.removeUploadedReportPdf")}>
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>

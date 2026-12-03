@@ -18,16 +18,15 @@ export function CollapsibleBasic() {
         <Collapsible className="rounded-md data-[state=open]:bg-muted">
           <CollapsibleTrigger asChild>
             <Button variant="ghost" className="group w-full">
-              Product details
+              {t("visitor.productDetails")}
               <ChevronDownIcon className="ml-auto group-data-[state=open]:rotate-180" />
             </Button>
           </CollapsibleTrigger>
           <CollapsibleContent className="flex flex-col items-start gap-2 p-2.5 pt-0 text-sm">
             <div>
-              This panel can be expanded or collapsed to reveal additional
-              content.
+              {t("visitor.thisPanelCanBeExpandedOr")}
             </div>
-            <Button size="xs">{t("examples.p378cbbf5")}</Button>
+            <Button size="xs">{t("examples.collapsible.learnMore")}</Button>
           </CollapsibleContent>
         </Collapsible>
       </CardContent>
