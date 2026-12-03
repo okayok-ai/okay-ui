@@ -3792,5 +3792,18 @@
   "chatPreview.reason.ask2": "我应该先修什么？",
   "chatPreview.reason.r4": "用户要的是优先级，不是另一份诊断清单。\n\n对仪表盘来说，立刻反馈和布局稳定通常比微优化更重要。我应该推荐一个修复，并说清怎么衡量成功。",
   "chatPreview.reason.answer2": "先修**立刻反馈**。\n\n有人点击“刷新”时，按钮应在一帧内禁用并显示加载指示，赶在网络往返之前。这一处改动常常能把体感延迟减半。\n\n用屏幕录制测量，数一下从点击到视觉响应隔了多少帧。",
-  "examples.phrase.customizationDetail": "启用自定义，让 ChatGPT 更贴近你。"
+  "examples.phrase.customizationDetail": "启用自定义，让 ChatGPT 更贴近你。",
+  "chatPreview.trace.weatherAsk": "里斯本和东京的天气怎么样？",
+  "chatPreview.trace.weatherReason": "用户要两个城市的天气。我会一起查，再用一句话比较。",
+  "chatPreview.trace.clear": "大部晴朗",
+  "chatPreview.trace.clearSky": "晴空",
+  "chatPreview.trace.weatherReply": "里斯本 18°C，大部晴朗。东京更暖，26°C，晴空。",
+  "chatPreview.trace.wikiAsk": "在维基百科搜索旅行者探测器，并用来源做摘要。",
+  "chatPreview.trace.wikiReason": "先搜维基百科。旅行者 1 号的条目应该写着探测器现在在哪。",
+  "chatPreview.trace.wikiExcerpt": "旅行者 1 号是 NASA 于 1977 年 9 月 5 日发射的空间探测器。它是离地球最远的人造物。",
+  "chatPreview.trace.wikiReply": "NASA 在 1977 年发射了两艘旅行者探测器，用来研究外行星。两艘都已进入星际空间，旅行者 1 号是离地球最远的人造物。",
+  "chatPreview.trace.readmeAsk": "读 README 和更新日志，然后查看 Node 版本。",
+  "chatPreview.trace.readmeReason": "先读这两个文件。运行命令需要用户批准。",
+  "chatPreview.trace.readmeYes": "README 写了安装和聊天路由。没有更新日志。项目运行在 Node v24.18.0。",
+  "chatPreview.trace.readmeNo": "README 写了安装和聊天路由。没有更新日志。我没有运行那条命令。"
 }

@@ -3792,5 +3792,18 @@
   "chatPreview.reason.ask2": "What should I fix first?",
   "chatPreview.reason.r4": "The user wants prioritization, not another diagnostic list.\n\nGiven the dashboard context, immediate feedback and layout stability usually beat micro-optimizations. I should recommend one fix with a clear way to measure success.",
   "chatPreview.reason.answer2": "Fix **immediate feedback** first.\n\nWhen someone clicks \"Refresh\", the button should disable and show a spinner within one frame — before the network round trip. That single change often cuts perceived latency in half.\n\nMeasure it with a screen recording and count frames between click and visual response.",
-  "examples.phrase.customizationDetail": "Enable customizations to make ChatGPT more personalized."
+  "examples.phrase.customizationDetail": "Enable customizations to make ChatGPT more personalized.",
+  "chatPreview.trace.weatherAsk": "What's the weather in Lisbon and Tokyo?",
+  "chatPreview.trace.weatherReason": "The user wants the weather in two cities. I'll look both up at once, then compare them in a sentence.",
+  "chatPreview.trace.clear": "Mainly clear",
+  "chatPreview.trace.clearSky": "Clear sky",
+  "chatPreview.trace.weatherReply": "Lisbon is 18°C and mainly clear. Tokyo is warmer at 26°C under a clear sky.",
+  "chatPreview.trace.wikiAsk": "Search Wikipedia for the Voyager probes and summarise with sources.",
+  "chatPreview.trace.wikiReason": "Start with a Wikipedia search. The Voyager 1 article should say where the probe is now.",
+  "chatPreview.trace.wikiExcerpt": "Voyager 1 is a space probe launched by NASA on September 5, 1977. It is the most distant human-made object from Earth.",
+  "chatPreview.trace.wikiReply": "NASA launched both Voyager probes in 1977 to study the outer planets. Both have since reached interstellar space, and Voyager 1 is the most distant human-made object from Earth.",
+  "chatPreview.trace.readmeAsk": "Read the README and the changelog, then check the Node version.",
+  "chatPreview.trace.readmeReason": "Read both files first. Running a command needs the user's approval.",
+  "chatPreview.trace.readmeYes": "The README covers setup and the chat route. There is no changelog. The project runs on Node v24.18.0.",
+  "chatPreview.trace.readmeNo": "The README covers setup and the chat route. There is no changelog. I didn't run the command."
 }

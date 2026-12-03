@@ -130,20 +130,19 @@ pnpm dev
 app/api/chat/route.ts streams responses through the AI Gateway.
 Set AI_GATEWAY_API_KEY in .env.local.`
 
-const chatbot = createChat<ChatbotMessage>()
-  .user("What's the weather in Lisbon and Tokyo?")
+function createTraceChat(t: (key: string) => string) {
+  return createChat<ChatbotMessage>()
+  .user(t("chatPreview.trace.weatherAsk"))
   .sleep(800)
   .assistant(({ writer }) => {
-    writer.reasoning(
-      "The user wants the weather in two cities. I'll look both up at once, then compare them in a sentence."
-    )
+    writer.reasoning(t("chatPreview.trace.weatherReason"))
     writer
       .tool("getWeather", { input: { city: "Lisbon" } })
       .sleep(1200)
       .output({
         location: "Lisbon, Portugal",
         temperature: 18,
-        condition: "Mainly clear",
+        condition: t("chatPreview.trace.clear"),
       })
     writer
       .tool("getWeather", { input: { city: "Tokyo" } })
@@ -151,18 +150,14 @@ const chatbot = createChat<ChatbotMessage>()
       .output({
         location: "Tokyo, Japan",
         temperature: 26,
-        condition: "Clear sky",
+        condition: t("chatPreview.trace.clearSky"),
       })
-    writer.text(
-      "Lisbon is 18°C and mainly clear. Tokyo is warmer at 26°C under a clear sky."
-    )
+    writer.text(t("chatPreview.trace.weatherReply"))
   })
-  .user("Search Wikipedia for the Voyager probes and summarise with sources.")
+  .user(t("chatPreview.trace.wikiAsk"))
   .sleep(800)
   .assistant(({ writer }) => {
-    writer.reasoning(
-      "Start with a Wikipedia search. The Voyager 1 article should say where the probe is now."
-    )
+    writer.reasoning(t("chatPreview.trace.wikiReason"))
     writer
       .tool("searchWikipedia", { input: { query: "Voyager probes" } })
       .sleep(1000)
@@ -190,12 +185,9 @@ const chatbot = createChat<ChatbotMessage>()
       .output({
         status: 200,
         title: "Voyager 1 - Wikipedia",
-        excerpt:
-          "Voyager 1 is a space probe launched by NASA on September 5, 1977. It is the most distant human-made object from Earth.",
+        excerpt: t("chatPreview.trace.wikiExcerpt"),
       })
-    writer.text(
-      "NASA launched both Voyager probes in 1977 to study the outer planets. Both have since reached interstellar space, and Voyager 1 is the most distant human-made object from Earth."
-    )
+    writer.text(t("chatPreview.trace.wikiReply"))
     writer.sourceUrl({
       url: "https://en.wikipedia.org/wiki/Voyager_program",
       title: "Voyager program",
@@ -205,12 +197,10 @@ const chatbot = createChat<ChatbotMessage>()
       title: "Voyager 1",
     })
   })
-  .user("Read the README and the changelog, then check the Node version.")
+  .user(t("chatPreview.trace.readmeAsk"))
   .sleep(800)
   .assistant(({ writer }) => {
-    writer.reasoning(
-      "Read both files first. Running a command needs the user's approval."
-    )
+    writer.reasoning(t("chatPreview.trace.readmeReason"))
     writer
       .tool("readFile", { input: { path: "README.md" } })
       .sleep(700)
@@ -228,15 +218,22 @@ const chatbot = createChat<ChatbotMessage>()
   .assistant(({ writer, toolCall }) => {
     writer.text(
       toolCall?.approved
-        ? "The README covers setup and the chat route. There is no changelog. The project runs on Node v24.18.0."
-        : "The README covers setup and the chat route. There is no changelog. I didn't run the command."
+        ? t("chatPreview.trace.readmeYes")
+        : t("chatPreview.trace.readmeNo")
     )
   })
 
-const chatbotTransport = chatbot.transport({ delayMs: 20 })
+}
 
 function TraceChat() {
-  const { t } = useTranslations()
+  const { locale, t } = useTranslations()
+  const script = React.useMemo(() => {
+    const chatbot = createTraceChat(t)
+    return {
+      chatbot,
+      transport: chatbot.transport({ delayMs: 20 }),
+    }
+  }, [locale])
   const {
     messages,
     sendMessage,
@@ -244,11 +241,11 @@ function TraceChat() {
     status,
     addToolApprovalResponse,
   } = useChat<ChatbotMessage>({
-    messages: chatbot.get(0),
-    transport: chatbotTransport,
+    messages: script.chatbot.get(0),
+    transport: script.transport,
     sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
   })
-  const nextMessage = chatbot.next(messages)
+  const nextMessage = script.chatbot.next(messages)
   const isBusy = status === "submitted" || status === "streaming"
   const lastMessage = messages.at(-1)
 
@@ -258,7 +255,7 @@ function TraceChat() {
       return
     }
 
-    setMessages(chatbot.get(0))
+    setMessages(script.chatbot.get(0))
   }
 
   return (
