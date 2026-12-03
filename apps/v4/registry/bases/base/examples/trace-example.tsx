@@ -119,7 +119,7 @@ type ApprovalResponse = { id: string; approved: boolean }
 
 const README = `# Acme Chat
 
-{t("examples.phrase.p020")}
+A chat app built with Next.js and the AI SDK.
 
 ## Getting started
 

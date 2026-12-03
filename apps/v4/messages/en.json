@@ -3791,5 +3791,6 @@
   "chatPreview.reason.answer1": "The API can be fast while the interface still **feels** slow.\n\nStart by checking:\n\n- whether the button gives immediate feedback\n- whether skeletons match the final layout\n- whether any reflow happens after data arrives\n- whether the loading state appears near the content it replaces",
   "chatPreview.reason.ask2": "What should I fix first?",
   "chatPreview.reason.r4": "The user wants prioritization, not another diagnostic list.\n\nGiven the dashboard context, immediate feedback and layout stability usually beat micro-optimizations. I should recommend one fix with a clear way to measure success.",
-  "chatPreview.reason.answer2": "Fix **immediate feedback** first.\n\nWhen someone clicks \"Refresh\", the button should disable and show a spinner within one frame — before the network round trip. That single change often cuts perceived latency in half.\n\nMeasure it with a screen recording and count frames between click and visual response."
+  "chatPreview.reason.answer2": "Fix **immediate feedback** first.\n\nWhen someone clicks \"Refresh\", the button should disable and show a spinner within one frame — before the network round trip. That single change often cuts perceived latency in half.\n\nMeasure it with a screen recording and count frames between click and visual response.",
+  "examples.phrase.customizationDetail": "Enable customizations to make ChatGPT more personalized."
 }

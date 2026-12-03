@@ -213,7 +213,7 @@ function SelectFields() {
     { label: "Option 3", value: "option3" },
   ]
   const countryItems = [
-    { label: "{t("examples.phrase.p065")}", value: null },
+    { label: t("examples.phrase.p065"), value: null },
     { label: "United States", value: "us" },
     { label: "United Kingdom", value: "uk" },
     { label: "Canada", value: "ca" },
@@ -225,7 +225,7 @@ function SelectFields() {
     { label: "Pacific Time", value: "pst" },
   ]
   const invalidItems = [
-    { label: "{t("examples.phrase.p069")}", value: null },
+    { label: t("examples.phrase.p069"), value: null },
     { label: "Option 1", value: "option1" },
     { label: "Option 2", value: "option2" },
     { label: "Option 3", value: "option3" },

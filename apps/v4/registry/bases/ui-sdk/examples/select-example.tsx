@@ -158,7 +158,7 @@ function SelectWithIcons() {
               <SelectValue>
                 {(state) =>
                   state.placeholder ? (
-                    state.label || "{t("examples.phrase.p001")}"
+                    state.label || t("examples.phrase.p001")
                   ) : (
                     <>
                       {icons[state.value as string]}

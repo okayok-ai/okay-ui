@@ -528,8 +528,7 @@ function DialogChatSettings() {
                             {t("examples.phrase.p100")}
                           </FieldLabel>
                           <FieldDescription>
-                            {t("examples.phrase.p100")} to make ChatGPT more
-                            personalized.
+                            {t("examples.phrase.customizationDetail")}
                           </FieldDescription>
                         </FieldContent>
                         <Switch id="customization" defaultChecked />

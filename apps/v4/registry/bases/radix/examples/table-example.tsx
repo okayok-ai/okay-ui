@@ -40,7 +40,7 @@ const invoices = [
     invoice: "INV001",
     paymentStatus: "Paid",
     totalAmount: "$250.00",
-    paymentMethod: "{t("examples.phrase.p003")}",
+    paymentMethod: "Credit Card",
   },
   {
     invoice: "INV002",
@@ -58,7 +58,7 @@ const invoices = [
     invoice: "INV004",
     paymentStatus: "Paid",
     totalAmount: "$450.00",
-    paymentMethod: "{t("examples.phrase.p003")}",
+    paymentMethod: "Credit Card",
   },
   {
     invoice: "INV005",
@@ -76,7 +76,7 @@ const invoices = [
     invoice: "INV007",
     paymentStatus: "Unpaid",
     totalAmount: "$300.00",
-    paymentMethod: "{t("examples.phrase.p003")}",
+    paymentMethod: "Credit Card",
   },
 ]
 
@@ -113,7 +113,11 @@ function TableBasic() {
             <TableRow key={invoice.invoice}>
               <TableCell className="font-medium">{invoice.invoice}</TableCell>
               <TableCell>{invoice.paymentStatus}</TableCell>
-              <TableCell>{invoice.paymentMethod}</TableCell>
+              <TableCell>
+                {invoice.paymentMethod === "Credit Card"
+                  ? t("examples.phrase.p003")
+                  : invoice.paymentMethod}
+              </TableCell>
               <TableCell className="text-right">
                 {invoice.totalAmount}
               </TableCell>
@@ -144,7 +148,11 @@ function TableWithFooter() {
             <TableRow key={invoice.invoice}>
               <TableCell className="font-medium">{invoice.invoice}</TableCell>
               <TableCell>{invoice.paymentStatus}</TableCell>
-              <TableCell>{invoice.paymentMethod}</TableCell>
+              <TableCell>
+                {invoice.paymentMethod === "Credit Card"
+                  ? t("examples.phrase.p003")
+                  : invoice.paymentMethod}
+              </TableCell>
               <TableCell className="text-right">
                 {invoice.totalAmount}
               </TableCell>
