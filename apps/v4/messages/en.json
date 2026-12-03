@@ -3845,5 +3845,8 @@
   "examples.status.s11": "Text",
   "examples.word.w1": "read",
   "examples.word.w2": "Tooltip",
-  "examples.word.w3": "Australia"
+  "examples.word.w3": "Australia",
+  "examples.country.mexico": "Mexico",
+  "examples.country.france": "France",
+  "examples.country.germany": "Germany"
 }

@@ -393,12 +393,12 @@ function NativeSelectFields() {
             <NativeSelectOptGroup label={t("examples.select.northAmerica")}>
               <NativeSelectOption value="us">{t("examples.input.unitedStates")}</NativeSelectOption>
               <NativeSelectOption value="ca">{t("examples.input.canada")}</NativeSelectOption>
-              <NativeSelectOption value="mx">Mexico</NativeSelectOption>
+              <NativeSelectOption value="mx">{t("examples.country.mexico")}</NativeSelectOption>
             </NativeSelectOptGroup>
             <NativeSelectOptGroup label={t("examples.aria.a011")}>
               <NativeSelectOption value="uk">{t("examples.input.unitedKingdom")}</NativeSelectOption>
-              <NativeSelectOption value="fr">France</NativeSelectOption>
-              <NativeSelectOption value="de">Germany</NativeSelectOption>
+              <NativeSelectOption value="fr">{t("examples.country.france")}</NativeSelectOption>
+              <NativeSelectOption value="de">{t("examples.country.germany")}</NativeSelectOption>
             </NativeSelectOptGroup>
           </NativeSelect>
           <FieldDescription>
