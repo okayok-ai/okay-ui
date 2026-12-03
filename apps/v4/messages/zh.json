@@ -3823,5 +3823,9 @@
   "examples.tail.t05": "已查看的文件",
   "examples.tail.t06": "2 天前创建",
   "examples.tail.t07": "运行了 3 条命令，1 条失败",
-  "examples.tail.t08": "已上传 · 1.2 MB"
+  "examples.tail.t08": "已上传 · 1.2 MB",
+  "directory.clear": "清除",
+  "directory.registryOne": "个注册表",
+  "directory.registryMany": "个注册表",
+  "theme.select": "选择主题"
 }

@@ -134,7 +134,7 @@ function DirectoryPaginationPrevious({
 
   return (
     <DirectoryPaginationLink
-      aria-label="Go to previous page"
+      aria-label={t("ui.goToPreviousPage")}
       size="default"
       className={cn("pl-1.5!", className)}
       {...props}
@@ -154,7 +154,7 @@ function DirectoryPaginationNext({
 
   return (
     <DirectoryPaginationLink
-      aria-label="Go to next page"
+      aria-label={t("ui.goToNextPage")}
       size="default"
       className={cn("pr-1.5!", className)}
       {...props}

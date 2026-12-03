@@ -40,7 +40,7 @@ export function ThemeSelector({ className }: React.ComponentProps<"div">) {
         onValueChange={(value) => value && setActiveTheme(value)}
       >
         <SelectTrigger id="theme-selector" className="w-36">
-          <SelectValue placeholder="Select a theme" />
+          <SelectValue placeholder={t("theme.select")} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>

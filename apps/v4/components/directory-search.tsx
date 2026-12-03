@@ -37,7 +37,9 @@ export function SearchDirectory({
         <InputGroupAddon align="inline-end">
           <span className="text-muted-foreground tabular-nums sm:text-xs">
             {registriesCount}{" "}
-            {registriesCount === 1 ? "registry" : "registries"}
+            {registriesCount === 1
+              ? t("directory.registryOne")
+              : t("directory.registryMany")}
           </span>
         </InputGroupAddon>
         <InputGroupAddon
@@ -46,8 +48,8 @@ export function SearchDirectory({
           className="data-[disabled=true]:hidden"
         >
           <InputGroupButton
-            aria-label="Clear"
-            title="Clear"
+            aria-label={t("directory.clear")}
+            title={t("directory.clear")}
             size="icon-xs"
             onClick={() => setQuery(null)}
           >

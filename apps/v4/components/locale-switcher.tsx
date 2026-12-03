@@ -8,6 +8,7 @@ import {
   LOCALE_OPTIONS,
   type Locale,
 } from "@/lib/i18n/locales"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useLocale } from "@/components/locale-provider"
 import {
   Select,
@@ -26,6 +27,7 @@ function writeLocaleCookie(locale: Locale) {
 
 export function LocaleSwitcher() {
   const locale = useLocale()
+  const { t } = useTranslations()
   const router = useRouter()
 
   function onLocaleChange(next: string) {
@@ -40,7 +42,7 @@ export function LocaleSwitcher() {
     <Select value={locale} onValueChange={onLocaleChange}>
       <SelectTrigger
         size="sm"
-        aria-label="Language"
+        aria-label={t("visitor.language")}
         className="h-8 w-fit border-transparent bg-transparent px-2 shadow-none hover:bg-muted dark:bg-transparent dark:hover:bg-muted"
       >
         <SelectValue />

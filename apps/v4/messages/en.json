@@ -3823,5 +3823,9 @@
   "examples.tail.t05": "Explored files",
   "examples.tail.t06": "Created 2 days ago",
   "examples.tail.t07": "Ran 3 commands, 1 failed",
-  "examples.tail.t08": "Uploaded · 1.2 MB"
+  "examples.tail.t08": "Uploaded · 1.2 MB",
+  "directory.clear": "Clear",
+  "directory.registryOne": "registry",
+  "directory.registryMany": "registries",
+  "theme.select": "Select a theme"
 }
