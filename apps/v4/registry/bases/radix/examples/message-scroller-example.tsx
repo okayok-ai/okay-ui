@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { fillMessage } from "@/lib/i18n/messages"
 
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
@@ -51,85 +52,45 @@ export default function MessageScrollerExample() {
   )
 }
 
-const chat = createChat()
-  .user("Hello there!")
-  .sleep(2000)
-  .assistant("Hey, how's it going?")
-  .user(
-    `I'm prototyping an AI chat surface for our product docs.
+function createScrollerChat(t: (key: string) => string) {
+  const chat = createChat()
+    .user(t("examples.messageScroller.hello"))
+    .sleep(2000)
+    .assistant(t("examples.messageScroller.hey"))
+    .user(t("examples.messageScroller.askBreakdown"))
+    .sleep(2000)
+    .assistant(t("examples.messageScroller.layout"))
+    .user(t("examples.messageScroller.spacingQuestion"))
+    .sleep(2000)
+    .assistant(t("examples.messageScroller.spacingAnswer"))
+    .user(t("examples.messageScroller.thanks"))
+    .sleep(1000)
+    .assistant(t("examples.messageScroller.happyToHelp"))
 
-Can you sketch a sensible component breakdown and call out anything I'd regret baking into v1?`
-  )
-  .sleep(2000)
-  .assistant(
-    `## Recommended layout
+  return {
+    chat,
+    initialMessages: chat.get(0),
+    transport: chat.transport({ delayMs: 10 }),
+  }
+}
 
-Treat the chat as three layers so scrolling and the composer never fight each other:
-
-| Layer | Responsibility |
-| --- | --- |
-| **Shell** | Card or page frame, title, status indicator |
-| **Transcript** | \`overflow-y-auto\` message list |
-| **Composer** | Input group, send, stop |
-
-### Message rendering
-
-- **User messages**: right-aligned, muted background, \`max-w-[80%]\`.
-- **Assistant messages**: full width within the column; use \`whitespace-pre-wrap\` for text.
-
-### Suggested component split
-
-\`\`\`tsx
-<ChatCard>
-  <ChatHeader status={status} />
-  <ChatTranscript messages={messages} />
-  <ChatComposer onSubmit={sendMessage} onStop={stop} />
-</ChatCard>
-\`\`\`
-
-### v1 pitfalls to avoid
-
-1. **Inlining transport logic in the UI** — keep scripted/demo transport beside your example, not inside shared components.
-2. **Fixed transcript height without \`overflow-hidden\`** — parent must clip, child must scroll, or the composer jumps.
-3. **Not giving the scroller a ref or auto-scroll flag** — long replies should stay pinned to the bottom unless the user scrolls up.
-
-### Practical next step
-
-Start with plain \`whitespace-pre-wrap\` text to validate spacing and scroll behavior. Once the transcript feels right, you can swap assistant text rendering to a richer renderer if you need it.
-
-Want me to walk through auto-scroll vs. manual scroll-to-bottom next?`
-  )
-  .user(
-    "What about message spacing when one reply is short and the next is really long?"
-  )
-  .sleep(2000)
-  .assistant(
-    `Good question. The scroll container should own vertical rhythm, not individual bubbles.
-
-Use a consistent \`gap\` on the message list (something like \`gap-4\` or \`gap-6\`) so short and long messages sit on the same grid. For assistant replies that span many paragraphs, keep everything in one bubble rather than splitting on every line break — otherwise the transcript feels choppy when you're skimming.
-
-When a long reply streams in, pin the viewport to the bottom with \`MessageScroller autoScroll\` until the user scrolls up. If they've scrolled away, show a scroll-to-bottom affordance instead of yanking them back mid-read.
-
-That's usually enough for v1. Fancy diff animations or per-paragraph fade-ins can wait until you've validated that the base scroll + composer layout holds up on real devices.`
-  )
-  .user("Thanks, that helps.")
-  .sleep(1000)
-  .assistant(
-    "Happy to help — send another message when you're ready to keep stepping through the demo."
-  )
-
-const initialMessages = chat.get(0)
-const transport = chat.transport({
-  delayMs: 10,
-})
+/** 把聊天状态值显示成当前语言。 */
+function scrollerStatus(status: string, t: (key: string) => string) {
+  if (status === "ready") return t("examples.messageScroller.statusReady")
+  if (status === "submitted") return t("examples.messageScroller.statusSubmitted")
+  if (status === "streaming") return t("examples.messageScroller.statusStreaming")
+  if (status === "error") return t("examples.messageScroller.statusError")
+  return status
+}
 
 function MessageScrollerDemo() {
-  const { t } = useTranslations()
+  const { locale, t } = useTranslations()
+  const script = React.useMemo(() => createScrollerChat(t), [locale])
   const { messages, sendMessage, status, stop } = useChat({
-    messages: initialMessages,
-    transport,
+    messages: script.initialMessages,
+    transport: script.transport,
   })
-  const nextMessage = chat.next(messages)
+  const nextMessage = script.chat.next(messages)
   const isBusy = status === "submitted" || status === "streaming"
 
   function handleFormSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -146,7 +107,7 @@ function MessageScrollerDemo() {
       <Card className="h-140">
         <CardHeader>
           <CardTitle>{t("examples.helpToday")}</CardTitle>
-          <CardDescription>Status: {status}</CardDescription>
+          <CardDescription>{fillMessage(t("examples.messageScroller.status"), { status: scrollerStatus(status, t) })}</CardDescription>
         </CardHeader>
         <CardContent className="min-h-0 flex-1 overflow-hidden p-0">
           <MessageScrollerProvider>

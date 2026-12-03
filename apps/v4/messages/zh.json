@@ -4040,5 +4040,18 @@
   "examples.bubble.needHelp": "我的账户需要帮助。",
   "examples.bubble.forgotPassword": "我忘记密码了。",
   "examples.bubble.anotherQuestion": "我还有一个问题。我想和人工客服沟通，可以帮我吗？",
-  "examples.bubble.anotherQuestionShort": "我还有一个问题。"
+  "examples.bubble.anotherQuestionShort": "我还有一个问题。",
+  "examples.messageScroller.hello": "你好！",
+  "examples.messageScroller.hey": "嘿，最近怎么样？",
+  "examples.messageScroller.askBreakdown": "我在为我们的产品文档做一版 AI 聊天界面。\n\n能画一个合理的组件拆分，并指出哪些不该写死在第一版里吗？",
+  "examples.messageScroller.layout": "## 建议的布局\n\n把聊天分成三层，这样滚动和输入区就不会互相打架：\n\n| 层级 | 职责 |\n| --- | --- |\n| **外壳** | 卡片或页面框架、标题、状态指示 |\n| **记录** | `overflow-y-auto` 消息列表 |\n| **输入区** | 输入组、发送、停止 |\n\n### 消息渲染\n\n- **用户消息**：靠右、浅色背景、`max-w-[80%]`。\n- **助手消息**：在栏内占满宽度；文字使用 `whitespace-pre-wrap`。\n\n### 建议的组件拆分\n\n```tsx\n<ChatCard>\n  <ChatHeader status={status} />\n  <ChatTranscript messages={messages} />\n  <ChatComposer onSubmit={sendMessage} onStop={stop} />\n</ChatCard>\n```\n\n### 第一版要避开的问题\n\n1. **把传输逻辑写进界面** — 脚本化的演示传输放在示例旁边，不要放进共享组件。\n2. **记录区固定高度却没有 `overflow-hidden`** — 父级必须裁切，子级必须滚动，否则输入区会跳动。\n3. **没有给滚动容器 ref 或自动滚动标记** — 长回复应停在底部，除非用户向上滚动。\n\n### 下一步\n\n先用普通的 `whitespace-pre-wrap` 文字确认间距和滚动。记录区感觉对了之后，再把助手文字换成更丰富的渲染。\n\n要我接着讲自动滚动和手动滚到底的区别吗？",
+  "examples.messageScroller.spacingQuestion": "一条回复很短、下一条特别长时，消息间距怎么处理？",
+  "examples.messageScroller.spacingAnswer": "问得好。垂直节奏应该由滚动容器负责，而不是每一条气泡。\n\n消息列表使用统一的 `gap`（例如 `gap-4` 或 `gap-6`），短消息和长消息就落在同一套间距上。助手回复如果跨了很多段，放在同一个气泡里，不要按每个换行拆开，否则浏览时会显得碎。\n\n长回复流入时，用 `MessageScroller autoScroll` 把视口钉在底部，直到用户向上滚动。如果用户已经离开底部，就显示一个滚到底的操作，不要在阅读中途把人拽回去。\n\n第一版通常这样就够了。花哨的差异动画或逐段淡入，可以等你确认基础滚动和输入区在真实设备上站得住之后再加。",
+  "examples.messageScroller.thanks": "谢谢，这很有帮助。",
+  "examples.messageScroller.happyToHelp": "乐意帮忙。准备好继续看演示时，再发一条消息。",
+  "examples.messageScroller.status": "状态：{status}",
+  "examples.messageScroller.statusReady": "就绪",
+  "examples.messageScroller.statusSubmitted": "已提交",
+  "examples.messageScroller.statusStreaming": "输出中",
+  "examples.messageScroller.statusError": "出错"
 }
