@@ -235,7 +235,7 @@ function InputGroupWithAddons() {
               />
               <InputGroupButton
                 size="icon-xs"
-                onClick={() => toast("Copied to clipboard")}
+                onClick={() => toast(t("examples.toast.copied"))}
               >
                 <IconPlaceholder
                   lucide="CopyIcon"

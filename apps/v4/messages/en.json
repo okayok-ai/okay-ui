@@ -4055,5 +4055,20 @@
   "examples.messageScroller.statusStreaming": "streaming",
   "examples.messageScroller.statusError": "error",
   "examples.section.withRadioGroup": "With Radio Group",
-  "examples.field.iAmA": "I am a..."
+  "examples.field.iAmA": "I am a...",
+  "examples.plan.starter": "Starter",
+  "examples.plan.starterDescription": "Perfect for individuals getting started.",
+  "examples.plan.professional": "Professional",
+  "examples.plan.professionalDescription": "Ideal for growing teams and businesses.",
+  "examples.plan.enterprise": "Enterprise",
+  "examples.plan.enterpriseDescription": "Advanced features for large organizations.",
+  "examples.select.strawberry": "Strawberry",
+  "examples.select.watermelon": "Watermelon",
+  "examples.field.invalidFruit": "Please select a valid fruit.",
+  "examples.toast.bubbleReaction": "You clicked the button in the bubble reaction",
+  "examples.toast.clickedButton": "You clicked the button",
+  "examples.toast.copied": "Copied to clipboard",
+  "examples.message.foundError": "I found the following error in the logs:",
+  "examples.message.checkUsers": "Can you check if the users are being created?",
+  "examples.message.canYouCheck": "can you check?"
 }

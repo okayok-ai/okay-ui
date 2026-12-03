@@ -75,11 +75,11 @@ export default function SelectExample() {
 function SelectBasic() {
   const { t } = useTranslations()
   const items = [
-    { label: "Apple", value: "apple" },
-    { label: "Banana", value: "banana" },
-    { label: "Blueberry", value: "blueberry" },
-    { label: "Grapes", value: "grapes" },
-    { label: "Pineapple", value: "pineapple" },
+    { label: t("homeCards.apple"), value: "apple" },
+    { label: t("homeCards.banana"), value: "banana" },
+    { label: t("examples.shared.blueberry"), value: "blueberry" },
+    { label: t("examples.select.grapes"), value: "grapes" },
+    { label: t("examples.select.pineapple"), value: "pineapple" },
   ]
   return (
     <Example title={t("visitor.basic")}>
@@ -104,9 +104,9 @@ function SelectBasic() {
 function SelectSides() {
   const { t } = useTranslations()
   const items = [
-    { label: "Apple", value: "apple" },
-    { label: "Banana", value: "banana" },
-    { label: "Blueberry", value: "blueberry" },
+    { label: t("homeCards.apple"), value: "apple" },
+    { label: t("homeCards.banana"), value: "banana" },
+    { label: t("examples.shared.blueberry"), value: "blueberry" },
   ]
   return (
     <Example title={t("examples.section.s003")} containerClassName="col-span-2">
@@ -257,9 +257,9 @@ function SelectWithIcons() {
 function SelectWithGroups() {
   const { t } = useTranslations()
   const fruits = [
-    { label: "Apple", value: "apple" },
-    { label: "Banana", value: "banana" },
-    { label: "Blueberry", value: "blueberry" },
+    { label: t("homeCards.apple"), value: "apple" },
+    { label: t("homeCards.banana"), value: "banana" },
+    { label: t("examples.shared.blueberry"), value: "blueberry" },
   ]
   const vegetables = [
     { label: "Carrot", value: "carrot" },
@@ -325,9 +325,9 @@ function SelectLargeList() {
 function SelectSizes() {
   const { t } = useTranslations()
   const items = [
-    { label: "Apple", value: "apple" },
-    { label: "Banana", value: "banana" },
-    { label: "Blueberry", value: "blueberry" },
+    { label: t("homeCards.apple"), value: "apple" },
+    { label: t("homeCards.banana"), value: "banana" },
+    { label: t("examples.shared.blueberry"), value: "blueberry" },
   ]
   return (
     <Example title={t("examples.section.s002")}>
@@ -368,9 +368,9 @@ function SelectSizes() {
 function SelectWithButton() {
   const { t } = useTranslations()
   const items = [
-    { label: "Apple", value: "apple" },
-    { label: "Banana", value: "banana" },
-    { label: "Blueberry", value: "blueberry" },
+    { label: t("homeCards.apple"), value: "apple" },
+    { label: t("homeCards.banana"), value: "banana" },
+    { label: t("examples.shared.blueberry"), value: "blueberry" },
   ]
   return (
     <Example title={t("examples.section.s028")}>
@@ -419,11 +419,11 @@ function SelectWithButton() {
 function SelectItemAligned() {
   const { t } = useTranslations()
   const items = [
-    { label: "Apple", value: "apple" },
-    { label: "Banana", value: "banana" },
-    { label: "Blueberry", value: "blueberry" },
-    { label: "Grapes", value: "grapes", disabled: true },
-    { label: "Pineapple", value: "pineapple" },
+    { label: t("homeCards.apple"), value: "apple" },
+    { label: t("homeCards.banana"), value: "banana" },
+    { label: t("examples.shared.blueberry"), value: "blueberry" },
+    { label: t("examples.select.grapes"), value: "grapes", disabled: true },
+    { label: t("examples.select.pineapple"), value: "pineapple" },
   ]
   return (
     <Example title={t("examples.heading.h156")}>
@@ -452,11 +452,11 @@ function SelectItemAligned() {
 function SelectWithField() {
   const { t } = useTranslations()
   const items = [
-    { label: "Apple", value: "apple" },
-    { label: "Banana", value: "banana" },
-    { label: "Blueberry", value: "blueberry" },
-    { label: "Grapes", value: "grapes" },
-    { label: "Pineapple", value: "pineapple" },
+    { label: t("homeCards.apple"), value: "apple" },
+    { label: t("homeCards.banana"), value: "banana" },
+    { label: t("examples.shared.blueberry"), value: "blueberry" },
+    { label: t("examples.select.grapes"), value: "grapes" },
+    { label: t("examples.select.pineapple"), value: "pineapple" },
   ]
   return (
     <Example title={t("examples.section.s031")}>
@@ -487,11 +487,11 @@ function SelectWithField() {
 function SelectInvalid() {
   const { t } = useTranslations()
   const items = [
-    { label: "Apple", value: "apple" },
-    { label: "Banana", value: "banana" },
-    { label: "Blueberry", value: "blueberry" },
-    { label: "Grapes", value: "grapes" },
-    { label: "Pineapple", value: "pineapple" },
+    { label: t("homeCards.apple"), value: "apple" },
+    { label: t("homeCards.banana"), value: "banana" },
+    { label: t("examples.shared.blueberry"), value: "blueberry" },
+    { label: t("examples.select.grapes"), value: "grapes" },
+    { label: t("examples.select.pineapple"), value: "pineapple" },
   ]
   return (
     <Example title={t("examples.inputGroup.invalid")}>
@@ -526,7 +526,7 @@ function SelectInvalid() {
               </SelectGroup>
             </SelectContent>
           </Select>
-          <FieldError errors={[{ message: "Please select a valid fruit." }]} />
+          <FieldError errors={[{ message: t("examples.field.invalidFruit") }]} />
         </Field>
       </div>
     </Example>
@@ -572,11 +572,11 @@ function SelectInline() {
 function SelectDisabled() {
   const { t } = useTranslations()
   const items = [
-    { label: "Apple", value: "apple" },
-    { label: "Banana", value: "banana" },
-    { label: "Blueberry", value: "blueberry" },
-    { label: "Grapes", value: "grapes", disabled: true },
-    { label: "Pineapple", value: "pineapple" },
+    { label: t("homeCards.apple"), value: "apple" },
+    { label: t("homeCards.banana"), value: "banana" },
+    { label: t("examples.shared.blueberry"), value: "blueberry" },
+    { label: t("examples.select.grapes"), value: "grapes", disabled: true },
+    { label: t("examples.select.pineapple"), value: "pineapple" },
   ]
   return (
     <Example title={t("examples.disabled")}>
@@ -605,15 +605,18 @@ function SelectDisabled() {
 const plans = [
   {
     name: "Starter",
-    description: "Perfect for individuals getting started.",
+    nameKey: "examples.plan.starter",
+    descriptionKey: "examples.plan.starterDescription",
   },
   {
     name: "Professional",
-    description: "Ideal for growing teams and businesses.",
+    nameKey: "examples.plan.professional",
+    descriptionKey: "examples.plan.professionalDescription",
   },
   {
     name: "Enterprise",
-    description: "Advanced features for large organizations.",
+    nameKey: "examples.plan.enterprise",
+    descriptionKey: "examples.plan.enterpriseDescription",
   },
 ]
 
@@ -640,12 +643,13 @@ function SelectPlan() {
 }
 
 function SelectPlanItem({ plan }: { plan: (typeof plans)[number] }) {
+  const { t } = useTranslations()
   return (
     <Item size="xs" className="w-full p-0">
       <ItemContent className="gap-0 normal-case">
-        <ItemTitle className="font-sans">{plan.name}</ItemTitle>
+        <ItemTitle className="font-sans">{t(plan.nameKey)}</ItemTitle>
         <ItemDescription className="text-xs font-normal tracking-normal">
-          {plan.description}
+          {t(plan.descriptionKey)}
         </ItemDescription>
       </ItemContent>
     </Item>
@@ -655,13 +659,13 @@ function SelectPlanItem({ plan }: { plan: (typeof plans)[number] }) {
 function SelectMultiple() {
   const { t } = useTranslations()
   const items = [
-    { label: "Apple", value: "apple" },
-    { label: "Banana", value: "banana" },
-    { label: "Blueberry", value: "blueberry" },
-    { label: "Grapes", value: "grapes" },
-    { label: "Pineapple", value: "pineapple" },
-    { label: "Strawberry", value: "strawberry" },
-    { label: "Watermelon", value: "watermelon" },
+    { label: t("homeCards.apple"), value: "apple" },
+    { label: t("homeCards.banana"), value: "banana" },
+    { label: t("examples.shared.blueberry"), value: "blueberry" },
+    { label: t("examples.select.grapes"), value: "grapes" },
+    { label: t("examples.select.pineapple"), value: "pineapple" },
+    { label: t("examples.select.strawberry"), value: "strawberry" },
+    { label: t("examples.select.watermelon"), value: "watermelon" },
   ]
 
   return (
@@ -691,11 +695,11 @@ function SelectMultiple() {
 function SelectInDialog() {
   const { t } = useTranslations()
   const items = [
-    { label: "Apple", value: "apple" },
-    { label: "Banana", value: "banana" },
-    { label: "Blueberry", value: "blueberry" },
-    { label: "Grapes", value: "grapes" },
-    { label: "Pineapple", value: "pineapple" },
+    { label: t("homeCards.apple"), value: "apple" },
+    { label: t("homeCards.banana"), value: "banana" },
+    { label: t("examples.shared.blueberry"), value: "blueberry" },
+    { label: t("examples.select.grapes"), value: "grapes" },
+    { label: t("examples.select.pineapple"), value: "pineapple" },
   ]
   return (
     <Example title={t("examples.section.s004")}>
@@ -769,13 +773,13 @@ const countries = [
   {
     code: "gb",
     value: "united-kingdom",
-    label: "United Kingdom",
+    label: t("examples.input.unitedKingdom"),
     continent: "Europe",
   },
   {
     code: "us",
     value: "united-states",
-    label: "United States",
+    label: t("examples.input.unitedStates"),
     continent: "North America",
   },
 ]

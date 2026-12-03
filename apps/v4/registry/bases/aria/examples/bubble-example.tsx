@@ -368,7 +368,7 @@ function BubbleReactionsButtons() {
               variant="outline"
               size="xs"
               onClick={() =>
-                toast("You clicked the button in the bubble reaction")
+                toast(t("examples.toast.bubbleReaction"))
               }
             >
               {t("examples.button")}

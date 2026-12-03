@@ -208,29 +208,29 @@ function TextareaFields() {
 function SelectFields() {
   const { t } = useTranslations()
   const basicItems = [
-    { label: "Option 1", value: "option1" },
-    { label: "Option 2", value: "option2" },
-    { label: "Option 3", value: "option3" },
+    { label: t("examples.item.option1"), value: "option1" },
+    { label: t("visitor.option2"), value: "option2" },
+    { label: t("visitor.option3"), value: "option3" },
   ]
   const countryItems = [
-    { label: "United States", value: "us" },
-    { label: "United Kingdom", value: "uk" },
-    { label: "Canada", value: "ca" },
+    { label: t("examples.input.unitedStates"), value: "us" },
+    { label: t("examples.input.unitedKingdom"), value: "uk" },
+    { label: t("examples.input.canada"), value: "ca" },
   ]
   const timezoneItems = [
     { label: "UTC", value: "utc" },
-    { label: "Eastern Time", value: "est" },
-    { label: "Pacific Time", value: "pst" },
+    { label: t("examples.more.m009"), value: "est" },
+    { label: t("examples.more.m010"), value: "pst" },
   ]
   const invalidItems = [
-    { label: "Option 1", value: "option1" },
-    { label: "Option 2", value: "option2" },
-    { label: "Option 3", value: "option3" },
+    { label: t("examples.item.option1"), value: "option1" },
+    { label: t("visitor.option2"), value: "option2" },
+    { label: t("visitor.option3"), value: "option3" },
   ]
   const disabledItems = [
-    { label: "Option 1", value: "option1" },
-    { label: "Option 2", value: "option2" },
-    { label: "Option 3", value: "option3" },
+    { label: t("examples.item.option1"), value: "option1" },
+    { label: t("visitor.option2"), value: "option2" },
+    { label: t("visitor.option3"), value: "option3" },
   ]
 
   return (
@@ -927,8 +927,8 @@ function InputOTPFields() {
 function HorizontalFields() {
   const { t } = useTranslations()
   const basicItems = [
-    { label: "Apple", value: "apple" },
-    { label: "Banana", value: "banana" },
+    { label: t("homeCards.apple"), value: "apple" },
+    { label: t("homeCards.banana"), value: "banana" },
     { label: "Orange", value: "orange" },
   ]
 

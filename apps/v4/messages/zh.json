@@ -4055,5 +4055,20 @@
   "examples.messageScroller.statusStreaming": "输出中",
   "examples.messageScroller.statusError": "出错",
   "examples.section.withRadioGroup": "带单选组",
-  "examples.field.iAmA": "我是…"
+  "examples.field.iAmA": "我是…",
+  "examples.plan.starter": "入门版",
+  "examples.plan.starterDescription": "适合刚开始使用的个人。",
+  "examples.plan.professional": "专业版",
+  "examples.plan.professionalDescription": "适合成长中的团队和企业。",
+  "examples.plan.enterprise": "企业版",
+  "examples.plan.enterpriseDescription": "面向大型组织的高级功能。",
+  "examples.select.strawberry": "草莓",
+  "examples.select.watermelon": "西瓜",
+  "examples.field.invalidFruit": "请选择一种有效的水果。",
+  "examples.toast.bubbleReaction": "你点了气泡回应里的按钮",
+  "examples.toast.clickedButton": "你点了这个按钮",
+  "examples.toast.copied": "已复制到剪贴板",
+  "examples.message.foundError": "我在日志里找到这个错误：",
+  "examples.message.checkUsers": "能确认一下用户是否正在被创建吗？",
+  "examples.message.canYouCheck": "能看一下吗？"
 }

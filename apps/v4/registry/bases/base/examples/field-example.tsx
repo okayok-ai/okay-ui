@@ -208,34 +208,34 @@ function TextareaFields() {
 function SelectFields() {
   const { t } = useTranslations()
   const basicItems = [
-    { label: "Choose an option", value: null },
-    { label: "Option 1", value: "option1" },
-    { label: "Option 2", value: "option2" },
-    { label: "Option 3", value: "option3" },
+    { label: t("examples.more.m105"), value: null },
+    { label: t("examples.item.option1"), value: "option1" },
+    { label: t("visitor.option2"), value: "option2" },
+    { label: t("visitor.option3"), value: "option3" },
   ]
   const countryItems = [
     { label: t("examples.phrase.p065"), value: null },
-    { label: "United States", value: "us" },
-    { label: "United Kingdom", value: "uk" },
-    { label: "Canada", value: "ca" },
+    { label: t("examples.input.unitedStates"), value: "us" },
+    { label: t("examples.input.unitedKingdom"), value: "uk" },
+    { label: t("examples.input.canada"), value: "ca" },
   ]
   const timezoneItems = [
-    { label: "Select timezone", value: null },
+    { label: t("examples.more.m106"), value: null },
     { label: "UTC", value: "utc" },
-    { label: "Eastern Time", value: "est" },
-    { label: "Pacific Time", value: "pst" },
+    { label: t("examples.more.m009"), value: "est" },
+    { label: t("examples.more.m010"), value: "pst" },
   ]
   const invalidItems = [
     { label: t("examples.phrase.p069"), value: null },
-    { label: "Option 1", value: "option1" },
-    { label: "Option 2", value: "option2" },
-    { label: "Option 3", value: "option3" },
+    { label: t("examples.item.option1"), value: "option1" },
+    { label: t("visitor.option2"), value: "option2" },
+    { label: t("visitor.option3"), value: "option3" },
   ]
   const disabledItems = [
     { label: "Cannot select", value: null },
-    { label: "Option 1", value: "option1" },
-    { label: "Option 2", value: "option2" },
-    { label: "Option 3", value: "option3" },
+    { label: t("examples.item.option1"), value: "option1" },
+    { label: t("visitor.option2"), value: "option2" },
+    { label: t("visitor.option3"), value: "option3" },
   ]
 
   return (
@@ -948,9 +948,9 @@ function InputOTPFields() {
 function HorizontalFields() {
   const { t } = useTranslations()
   const basicItems = [
-    { label: "Select a fruit", value: null },
-    { label: "Apple", value: "apple" },
-    { label: "Banana", value: "banana" },
+    { label: t("examples.select.aFruit"), value: null },
+    { label: t("homeCards.apple"), value: "apple" },
+    { label: t("homeCards.banana"), value: "banana" },
     { label: "Orange", value: "orange" },
   ]
 

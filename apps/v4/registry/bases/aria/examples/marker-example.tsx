@@ -96,7 +96,7 @@ function MarkerExample() {
       <Marker
         className="transition-colors hover:text-foreground"
         render={(props) => (
-          <button {...props} onClick={() => toast("You clicked the button")} />
+          <button {...props} onClick={() => toast(t("examples.toast.clickedButton"))} />
         )}
       >
         <MarkerIcon>

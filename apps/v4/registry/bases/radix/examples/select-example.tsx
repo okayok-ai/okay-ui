@@ -419,7 +419,7 @@ function SelectInvalid() {
               </SelectGroup>
             </SelectContent>
           </Select>
-          <FieldError errors={[{ message: "Please select a valid fruit." }]} />
+          <FieldError errors={[{ message: t("examples.field.invalidFruit") }]} />
         </Field>
       </div>
     </Example>
@@ -482,15 +482,18 @@ function SelectDisabled() {
 const plans = [
   {
     name: "Starter",
-    description: "Perfect for individuals getting started.",
+    nameKey: "examples.plan.starter",
+    descriptionKey: "examples.plan.starterDescription",
   },
   {
     name: "Professional",
-    description: "Ideal for growing teams and businesses.",
+    nameKey: "examples.plan.professional",
+    descriptionKey: "examples.plan.professionalDescription",
   },
   {
     name: "Enterprise",
-    description: "Advanced features for large organizations.",
+    nameKey: "examples.plan.enterprise",
+    descriptionKey: "examples.plan.enterpriseDescription",
   },
 ]
 
@@ -523,12 +526,13 @@ function SelectPlan() {
 }
 
 function SelectPlanItem({ plan }: { plan: (typeof plans)[number] }) {
+  const { t } = useTranslations()
   return (
     <Item size="xs" className="w-full p-0">
       <ItemContent className="gap-0 normal-case">
-        <ItemTitle className="font-sans">{plan.name}</ItemTitle>
+        <ItemTitle className="font-sans">{t(plan.nameKey)}</ItemTitle>
         <ItemDescription className="text-xs font-normal tracking-normal">
-          {plan.description}
+          {t(plan.descriptionKey)}
         </ItemDescription>
       </ItemContent>
     </Item>

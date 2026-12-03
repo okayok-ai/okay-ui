@@ -457,7 +457,7 @@ function MessageGroupChat() {
           <MessageContent>
             <Bubble variant="tinted">
               <BubbleContent>
-                <span className="font-medium">@eve</span> can you check?
+                <span className="font-medium">@eve</span> {t("examples.message.canYouCheck")}
               </BubbleContent>
             </Bubble>
           </MessageContent>
@@ -476,14 +476,14 @@ function MessageGroupChat() {
             <Bubble variant="ghost">
               <BubbleContent>
                 <span className="whitespace-pre-wrap">
-                  {`I found the following error in the logs:
+                  {`${t("examples.message.foundError")}
 
 - Error: No users found
 - Stack trace:
   - at src/users/services/user-service.ts:123
   - at src/users/services/get-user.ts:230
 
-Can you check if the users are being created?`}
+${t("examples.message.checkUsers")}`}
                 </span>
               </BubbleContent>
             </Bubble>
