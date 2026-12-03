@@ -3868,5 +3868,19 @@
   "examples.menubar.findReplace": "Find & Replace",
   "examples.menubar.spellCheck": "Spell Check",
   "examples.menubar.deleteFile": "Delete File",
-  "examples.menubar.bookmarks": "Bookmarks"
+  "examples.menubar.bookmarks": "Bookmarks",
+  "examples.navigationMenu.alertDialog": "Alert Dialog",
+  "examples.navigationMenu.alertDialogDescription": "A modal dialog that interrupts the user with important content and expects a response.",
+  "examples.navigationMenu.hoverCard": "Hover Card",
+  "examples.navigationMenu.hoverCardDescription": "For sighted users to preview content available behind a link.",
+  "examples.navigationMenu.progress": "Progress",
+  "examples.navigationMenu.progressDescription": "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+  "examples.navigationMenu.scrollArea": "Scroll-area",
+  "examples.navigationMenu.scrollAreaDescription": "Visually or semantically separates content.",
+  "examples.navigationMenu.tabs": "Tabs",
+  "examples.navigationMenu.tabsDescription": "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+  "examples.navigationMenu.tooltip": "Tooltip",
+  "examples.navigationMenu.tooltipDescription": "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+  "examples.navigationMenu.simpleList": "Simple List",
+  "examples.dropdownMenu.checkboxes": "Checkboxes"
 }

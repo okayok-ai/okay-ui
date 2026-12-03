@@ -642,7 +642,7 @@ function ContextMenuWithInset() {
           >
             <ContextMenuLabel inset>{t("create.appearance")}</ContextMenuLabel>
             <ContextMenuItem inset id="bookmarks">
-              Bookmarks
+              {t("examples.menubar.bookmarks")}
             </ContextMenuItem>
             <ContextMenuItem inset id="urls">
               {t("examples.menubar.fullUrLs")}

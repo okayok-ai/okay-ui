@@ -256,7 +256,7 @@ function DropdownMenuWithCheckboxes() {
         <DropdownMenuTrigger
           render={<Button variant="outline" className="w-fit" />}
         >
-          Checkboxes
+          {t("examples.dropdownMenu.checkboxes")}
         </DropdownMenuTrigger>
         <DropdownMenuContent className="min-w-40">
           <DropdownMenuGroup>
@@ -680,7 +680,7 @@ function DropdownMenuWithInset() {
               checked={showBookmarks}
               onCheckedChange={setShowBookmarks}
             >
-              Bookmarks
+              {t("examples.menubar.bookmarks")}
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
               inset

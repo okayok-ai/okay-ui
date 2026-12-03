@@ -3868,5 +3868,19 @@
   "examples.menubar.findReplace": "查找和替换",
   "examples.menubar.spellCheck": "拼写检查",
   "examples.menubar.deleteFile": "删除文件",
-  "examples.menubar.bookmarks": "书签"
+  "examples.menubar.bookmarks": "书签",
+  "examples.navigationMenu.alertDialog": "警告对话框",
+  "examples.navigationMenu.alertDialogDescription": "会打断用户、展示重要内容并等待回应的模态对话框。",
+  "examples.navigationMenu.hoverCard": "悬停卡片",
+  "examples.navigationMenu.hoverCardDescription": "让能看见屏幕的用户预览链接后面的内容。",
+  "examples.navigationMenu.progress": "进度",
+  "examples.navigationMenu.progressDescription": "显示任务完成进度的指示器，通常是进度条。",
+  "examples.navigationMenu.scrollArea": "滚动区域",
+  "examples.navigationMenu.scrollAreaDescription": "在视觉上或语义上分隔内容。",
+  "examples.navigationMenu.tabs": "标签页",
+  "examples.navigationMenu.tabsDescription": "一组分层内容（标签面板），一次只显示一个。",
+  "examples.navigationMenu.tooltip": "工具提示",
+  "examples.navigationMenu.tooltipDescription": "元素获得键盘焦点或鼠标悬停时，显示相关信息的弹出层。",
+  "examples.navigationMenu.simpleList": "简单列表",
+  "examples.dropdownMenu.checkboxes": "复选框"
 }

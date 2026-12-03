@@ -606,7 +606,7 @@ function ContextMenuWithInset() {
               checked={showBookmarks}
               onCheckedChange={setShowBookmarks}
             >
-              Bookmarks
+              {t("examples.menubar.bookmarks")}
             </ContextMenuCheckboxItem>
             <ContextMenuCheckboxItem
               inset

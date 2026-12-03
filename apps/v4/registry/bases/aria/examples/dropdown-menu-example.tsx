@@ -252,7 +252,7 @@ function DropdownMenuWithCheckboxes() {
     <Example title={t("examples.section.s018")}>
       <DropdownMenuTrigger>
         <Button variant="outline" className="w-fit">
-          Checkboxes
+          {t("examples.dropdownMenu.checkboxes")}
         </Button>
         <DropdownMenu className="min-w-40">
           <DropdownMenuGroup
@@ -750,7 +750,7 @@ function DropdownMenuWithInset() {
           >
             <DropdownMenuLabel inset>{t("create.appearance")}</DropdownMenuLabel>
             <DropdownMenuItem inset id="bookmarks">
-              Bookmarks
+              {t("examples.menubar.bookmarks")}
             </DropdownMenuItem>
             <DropdownMenuItem inset id="urls">
               {t("examples.menubar.fullUrLs")}

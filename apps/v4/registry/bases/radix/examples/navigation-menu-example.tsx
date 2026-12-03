@@ -20,41 +20,36 @@ import {
 } from "@/registry/bases/radix/ui/navigation-menu"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
-const components: { title: string; href: string; description: string }[] = [
+const components: { titleKey: string; href: string; descriptionKey: string }[] = [
   {
-    title: "Alert Dialog",
+    titleKey: "examples.navigationMenu.alertDialog",
     href: "/docs/primitives/alert-dialog",
-    description:
-      "A modal dialog that interrupts the user with important content and expects a response.",
+    descriptionKey: "examples.navigationMenu.alertDialogDescription",
   },
   {
-    title: "Hover Card",
+    titleKey: "examples.navigationMenu.hoverCard",
     href: "/docs/primitives/hover-card",
-    description:
-      "For sighted users to preview content available behind a link.",
+    descriptionKey: "examples.navigationMenu.hoverCardDescription",
   },
   {
-    title: "Progress",
+    titleKey: "examples.navigationMenu.progress",
     href: "/docs/primitives/progress",
-    description:
-      "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+    descriptionKey: "examples.navigationMenu.progressDescription",
   },
   {
-    title: "Scroll-area",
+    titleKey: "examples.navigationMenu.scrollArea",
     href: "/docs/primitives/scroll-area",
-    description: "Visually or semantically separates content.",
+    descriptionKey: "examples.navigationMenu.scrollAreaDescription",
   },
   {
-    title: "Tabs",
+    titleKey: "examples.navigationMenu.tabs",
     href: "/docs/primitives/tabs",
-    description:
-      "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+    descriptionKey: "examples.navigationMenu.tabsDescription",
   },
   {
-    title: "Tooltip",
+    titleKey: "examples.navigationMenu.tooltip",
     href: "/docs/primitives/tooltip",
-    description:
-      "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+    descriptionKey: "examples.navigationMenu.tooltipDescription",
   },
 ]
 
@@ -95,11 +90,11 @@ function NavigationMenuWithViewport() {
               <ul className="grid w-[400px] gap-1 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
                 {components.map((component) => (
                   <ListItem
-                    key={component.title}
-                    title={component.title}
+                    key={component.href}
+                    title={t(component.titleKey)}
                     href={component.href}
                   >
-                    {component.description}
+                    {t(component.descriptionKey)}
                   </ListItem>
                 ))}
               </ul>
@@ -179,7 +174,7 @@ function NavigationMenuWithoutViewport() {
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Simple List</NavigationMenuTrigger>
+            <NavigationMenuTrigger>{t("examples.navigationMenu.simpleList")}</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul>
                 <li>
