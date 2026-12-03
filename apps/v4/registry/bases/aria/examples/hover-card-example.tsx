@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { fillMessage } from "@/lib/i18n/messages"
 
 import {
   Example,
@@ -45,14 +46,13 @@ function HoverCardSides() {
         {HOVER_CARD_PLACEMENTS.map((placement) => (
           <HoverCardTrigger key={placement} delay={100} closeDelay={100}>
             <Button variant="outline" className="capitalize">
-              {placement}
+              {hoverSideLabel(placement, t)}
             </Button>
             <HoverCard placement={placement}>
               <div className="flex flex-col style-vega:gap-2 style-nova:gap-1.5 style-lyra:gap-1 style-maia:gap-2 style-mira:gap-1 style-luma:gap-2">
                 <h4 className="font-medium">{t("examples.hoverCard.hoverCard")}</h4>
                 <p>
-                  This hover card appears on the {placement} side of the
-                  trigger.
+                  {fillMessage(t("examples.hoverCard.appearsOnSide"), { side: hoverSideLabel(placement, t) })}
                 </p>
               </div>
             </HoverCard>
@@ -93,4 +93,17 @@ function HoverCardInDialog() {
       </DialogTrigger>
     </Example>
   )
+}
+
+/** 把悬停方向显示成当前语言。传给组件的方向值保持不变。 */
+function hoverSideLabel(side: string, t: (key: string) => string) {
+  if (side === "top") return t("examples.side.top")
+  if (side === "bottom") return t("examples.side.bottom")
+  if (side === "left") return t("examples.side.left")
+  if (side === "right") return t("examples.side.right")
+  if (side === "inline-start") return t("examples.side.inlineStart")
+  if (side === "inline-end") return t("examples.side.inlineEnd")
+  if (side === "start") return t("examples.side.start")
+  if (side === "end") return t("examples.side.end")
+  return side
 }

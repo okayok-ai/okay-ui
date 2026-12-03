@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { fillMessage } from "@/lib/i18n/messages"
 
 import {
   Example,
@@ -44,7 +45,7 @@ function HoverCardSides() {
                 variant="outline"
                 className="capitalize style-sera:uppercase"
               >
-                {side}
+                {hoverSideLabel(side, t)}
               </Button>
             </HoverCardTrigger>
             <HoverCardContent side={side} className="w-64">
@@ -53,7 +54,7 @@ function HoverCardSides() {
                   {t("examples.hoverCard.hoverCard")}
                 </h4>
                 <p className="style-sera:leading-relaxed">
-                  This hover card appears on the {side} side of the trigger.
+                  {fillMessage(t("examples.hoverCard.appearsOnSide"), { side: hoverSideLabel(side, t) })}
                 </p>
               </div>
             </HoverCardContent>
@@ -100,4 +101,17 @@ function HoverCardInDialog() {
       </Dialog>
     </Example>
   )
+}
+
+/** 把悬停方向显示成当前语言。传给组件的方向值保持不变。 */
+function hoverSideLabel(side: string, t: (key: string) => string) {
+  if (side === "top") return t("examples.side.top")
+  if (side === "bottom") return t("examples.side.bottom")
+  if (side === "left") return t("examples.side.left")
+  if (side === "right") return t("examples.side.right")
+  if (side === "inline-start") return t("examples.side.inlineStart")
+  if (side === "inline-end") return t("examples.side.inlineEnd")
+  if (side === "start") return t("examples.side.start")
+  if (side === "end") return t("examples.side.end")
+  return side
 }

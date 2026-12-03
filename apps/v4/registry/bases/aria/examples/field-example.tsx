@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { fillMessage } from "@/lib/i18n/messages"
 
 import { useState } from "react"
 import { REGEXP_ONLY_DIGITS } from "input-otp"
@@ -742,7 +743,7 @@ function SliderFields() {
             step={0.1}
           />
           <FieldDescription>
-            Range: {temperature[0].toFixed(1)} - {temperature[1].toFixed(1)}
+            {fillMessage(t("examples.field.temperatureRange"), { min: temperature[0].toFixed(1), max: temperature[1].toFixed(1) })}
           </FieldDescription>
         </Field>
         <Field>
@@ -768,8 +769,7 @@ function SliderFields() {
             step={10}
           />
           <FieldDescription>
-            Red: {colorBalance[0]}%, Green: {colorBalance[1]}%, Blue:{" "}
-            {colorBalance[2]}%
+            {fillMessage(t("examples.field.colorBalance"), { red: colorBalance[0], green: colorBalance[1], blue: colorBalance[2] })}
           </FieldDescription>
         </Field>
         <Field data-invalid>

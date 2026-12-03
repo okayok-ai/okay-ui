@@ -460,24 +460,23 @@ function BubbleAlignment() {
   )
 }
 
-const quickReplies = [
-  {
-    label: "I need help with my account.",
-    message: "I need help with my account.",
-  },
-  {
-    label: "I forgot my password.",
-    message: "I forgot my password.",
-  },
-  {
-    label:
-      "I have another question. I'd like to talk to a human. Can you help me?",
-    message: "I have another question.",
-  },
-]
-
 function BubbleButtonLinks() {
   const { t } = useTranslations()
+
+  const quickReplies = [
+    {
+      label: t("examples.bubble.needHelp"),
+      message: t("examples.bubble.needHelp"),
+    },
+    {
+      label: t("examples.bubble.forgotPassword"),
+      message: t("examples.bubble.forgotPassword"),
+    },
+    {
+      label: t("examples.bubble.anotherQuestion"),
+      message: t("examples.bubble.anotherQuestionShort"),
+    },
+  ]
   return (
     <Example title={t("examples.heading.h028")}>
       <div className="flex w-full max-w-md flex-col gap-8">
