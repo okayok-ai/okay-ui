@@ -111,7 +111,7 @@ Migrate components/ai-elements/file-tree.tsx from AI SDK Elements to the shadcn/
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx shadcn@latest add collapsible button
-2. Read https://ui.shadcn.com/docs/ai-elements/aria/file-tree.md and build File Tree the same way.
+2. Read /docs/ai-elements/aria/file-tree.md and build File Tree the same way.
 3. Rebuild each part:
    - FileTreeFolder renders a Collapsible. Its trigger is a Button with slot="trigger", variant="ghost", size="sm" and className="w-full justify-start", and its children go in a CollapsibleContent.
    - FileTreeFile renders a Button with variant="ghost" and size="sm" that calls onSelect with its path. If a file has FileTreeActions, render them next to the Button, not inside it.

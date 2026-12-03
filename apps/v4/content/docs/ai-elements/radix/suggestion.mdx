@@ -101,7 +101,7 @@ Migrate components/ai-elements/suggestion.tsx from AI SDK Elements to the shadcn
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Button: npx shadcn@latest add button
-2. Read https://ui.shadcn.com/docs/ai-elements/radix/suggestion.md and build Suggestion the same way.
+2. Read /docs/ai-elements/radix/suggestion.md and build Suggestion the same way.
 3. Rebuild each part:
    - Suggestions renders a div with className="flex scroll-fade-x scrollbar-none gap-2 overflow-x-auto overscroll-x-contain", instead of a ScrollArea. Change SuggestionsProps to ComponentProps<"div">.
    - Suggestion renders a Button with variant="outline", size="sm" and className="shrink-0". Keep onClick, called with the suggestion.

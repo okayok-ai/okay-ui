@@ -174,7 +174,7 @@ Migrate components/ai-elements/chain-of-thought.tsx from AI SDK Elements to the 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx shadcn@latest add trace badge
-2. Read https://ui.shadcn.com/docs/ai-elements/aria/chain-of-thought.md and build Chain of Thought the same way.
+2. Read /docs/ai-elements/aria/chain-of-thought.md and build Chain of Thought the same way.
 3. Rebuild each part:
    - ChainOfThought renders a Trace with a TraceCollapsible. Pass open, defaultOpen and onOpenChange to the TraceCollapsible as isExpanded, defaultExpanded and onExpandedChange.
    - ChainOfThoughtHeader renders a TraceCollapsibleTrigger with a TraceLine, a TraceIcon and a TraceTitle, like "Researched in 3 steps".

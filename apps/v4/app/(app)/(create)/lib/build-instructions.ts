@@ -282,7 +282,7 @@ function buildAvailableComponentsSection(config: DesignSystemConfig) {
     \`https://ui.shadcn.com/r/styles/${style}/<component>.json\`
 
     For documentation and examples, visit:
-    \`https://ui.shadcn.com/docs/components/${config.base}/<component>\`
+    \`/docs/components/${config.base}/<component>\`
   `
 }
 
@@ -299,6 +299,6 @@ function buildRtlSection(config: DesignSystemConfig) {
     <html dir="rtl">
     \`\`\`
 
-    For full RTL setup including the \`DirectionProvider\`, see the [RTL documentation](https://ui.shadcn.com/docs/rtl/${template}).
+    For full RTL setup including the \`DirectionProvider\`, see the [RTL documentation](/docs/rtl/${template}).
   `
 }

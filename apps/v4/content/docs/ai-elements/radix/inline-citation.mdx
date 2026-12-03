@@ -107,7 +107,7 @@ Migrate components/ai-elements/inline-citation.tsx from AI SDK Elements to the s
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx shadcn@latest add hover-card button
-2. Read https://ui.shadcn.com/docs/ai-elements/radix/inline-citation.md and build Inline Citation the same way.
+2. Read /docs/ai-elements/radix/inline-citation.md and build Inline Citation the same way.
 3. Rebuild each part:
    - InlineCitationCard renders a HoverCard with openDelay and closeDelay.
    - InlineCitationCardTrigger renders a HoverCardTrigger with asChild and a Button with variant="secondary" and size="xs" instead of a Badge, so it can take keyboard focus.

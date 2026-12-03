@@ -174,7 +174,7 @@ Migrate components/ai-elements/model-selector.tsx from AI SDK Elements to the sh
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Dropdown Menu: npx shadcn@latest add dropdown-menu
-2. Read https://ui.shadcn.com/docs/ai-elements/radix/model-selector.md and build Model Selector the same way.
+2. Read /docs/ai-elements/radix/model-selector.md and build Model Selector the same way.
 3. Rebuild each part:
    - ModelSelector renders a DropdownMenu, instead of a Dialog. ModelSelectorTrigger renders a DropdownMenuTrigger with asChild.
    - ModelSelectorContent renders a DropdownMenuContent, and ModelSelectorList a DropdownMenuRadioGroup with the selected model as its value.

@@ -320,7 +320,7 @@ function AttachmentContentOnly() {
             <AttachmentTrigger
               render={
                 <a
-                  href="https://ui.shadcn.com"
+                  href="https://github.com/okayok-ai/okay-ui"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Open shadcn/ui"
@@ -374,12 +374,12 @@ function AttachmentContentOnly() {
           <Attachment size="sm" className="w-full max-w-80">
             <AttachmentContent>
               <AttachmentTitle>Compound components in React</AttachmentTitle>
-              <AttachmentDescription>ui.shadcn.com/docs</AttachmentDescription>
+              <AttachmentDescription>/docs</AttachmentDescription>
             </AttachmentContent>
             <AttachmentTrigger
               render={
                 <a
-                  href="https://ui.shadcn.com/docs"
+                  href="/docs"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Open Compound components in React"

@@ -118,7 +118,7 @@ Migrate components/ai-elements/conversation.tsx from AI SDK Elements to the shad
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Message Scroller: npx shadcn@latest add message-scroller
-2. Read https://ui.shadcn.com/docs/ai-elements/base/chat.md and build Chat the same way.
+2. Read /docs/ai-elements/base/chat.md and build Chat the same way.
 3. Rebuild each part:
    - Conversation renders a MessageScrollerProvider with autoScroll and a MessageScroller, instead of StickToBottom.
    - ConversationContent renders a MessageScrollerViewport and a MessageScrollerContent.

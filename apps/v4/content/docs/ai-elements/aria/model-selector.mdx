@@ -172,7 +172,7 @@ Migrate components/ai-elements/model-selector.tsx from AI SDK Elements to the sh
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Dropdown Menu: npx shadcn@latest add dropdown-menu
-2. Read https://ui.shadcn.com/docs/ai-elements/aria/model-selector.md and build Model Selector the same way.
+2. Read /docs/ai-elements/aria/model-selector.md and build Model Selector the same way.
 3. Rebuild each part:
    - ModelSelector renders a DropdownMenuTrigger, instead of a Dialog. ModelSelectorTrigger renders the Button inside it.
    - ModelSelectorContent and ModelSelectorList render a DropdownMenu with selectionMode="single", disallowEmptySelection and the selected model in selectedKeys.
