@@ -472,7 +472,7 @@ function InputGroupWithTooltip({
             <InputGroupAddon align="inline-end">
               <InputGroupButton
                 size="icon-xs"
-                onClick={() => toast("Added to favorites")}
+                onClick={() => toast(t("examples.toast.favorites"))}
               >
                 <IconPlaceholder
                   lucide="StarIcon"

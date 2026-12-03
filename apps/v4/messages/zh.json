@@ -4070,5 +4070,13 @@
   "examples.toast.copied": "已复制到剪贴板",
   "examples.message.foundError": "我在日志里找到这个错误：",
   "examples.message.checkUsers": "能确认一下用户是否正在被创建吗？",
-  "examples.message.canYouCheck": "能看一下吗？"
+  "examples.message.canYouCheck": "能看一下吗？",
+  "examples.filter.active": "活跃",
+  "examples.filter.archived": "已归档",
+  "examples.toast.confetti": "彩带！",
+  "examples.toast.agree": "你同意了！",
+  "examples.toast.disagree": "你不同意！",
+  "examples.toast.favorites": "已加入收藏",
+  "examples.toast.framework": "已选择框架。",
+  "examples.toast.eventCreated": "活动已创建"
 }

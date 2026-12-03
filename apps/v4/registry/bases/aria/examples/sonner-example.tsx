@@ -24,7 +24,7 @@ function SonnerBasic() {
   return (
     <Example title={t("visitor.basic")} className="items-center justify-center">
       <Button
-        onPress={() => toast("Event has been created")}
+        onPress={() => toast(t("examples.toast.eventCreated"))}
         variant="outline"
         className="w-fit"
       >
@@ -40,7 +40,7 @@ function SonnerWithDescription() {
     <Example title={t("examples.section.s006")} className="items-center justify-center">
       <Button
         onPress={() =>
-          toast("Event has been created", {
+          toast(t("examples.toast.eventCreated"), {
             description: "Monday, January 3rd at 6:00pm",
           })
         }

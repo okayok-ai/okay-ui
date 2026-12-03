@@ -262,9 +262,9 @@ function SelectWithGroups() {
     { label: t("examples.shared.blueberry"), value: "blueberry" },
   ]
   const vegetables = [
-    { label: "Carrot", value: "carrot" },
-    { label: "Broccoli", value: "broccoli" },
-    { label: "Spinach", value: "spinach" },
+    { label: t("examples.select.carrot"), value: "carrot" },
+    { label: t("examples.select.broccoli"), value: "broccoli" },
+    { label: t("examples.select.spinach"), value: "spinach" },
   ]
   return (
     <Example title={t("examples.section.s046")}>
@@ -536,9 +536,9 @@ function SelectInvalid() {
 function SelectInline() {
   const { t } = useTranslations()
   const items = [
-    { label: "All", value: "all" },
-    { label: "Active", value: "active" },
-    { label: "Inactive", value: "inactive" },
+    { label: t("visitor.all"), value: "all" },
+    { label: t("examples.filter.active"), value: "active" },
+    { label: t("examples.option.inactive"), value: "inactive" },
   ]
   return (
     <Example title={t("examples.heading.h157")}>

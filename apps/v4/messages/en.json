@@ -4070,5 +4070,13 @@
   "examples.toast.copied": "Copied to clipboard",
   "examples.message.foundError": "I found the following error in the logs:",
   "examples.message.checkUsers": "Can you check if the users are being created?",
-  "examples.message.canYouCheck": "can you check?"
+  "examples.message.canYouCheck": "can you check?",
+  "examples.filter.active": "Active",
+  "examples.filter.archived": "Archived",
+  "examples.toast.confetti": "Confetti!",
+  "examples.toast.agree": "You agree!",
+  "examples.toast.disagree": "You disagree!",
+  "examples.toast.favorites": "Added to favorites",
+  "examples.toast.framework": "Framework selected.",
+  "examples.toast.eventCreated": "Event has been created"
 }

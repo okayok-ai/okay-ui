@@ -381,7 +381,7 @@ function BubbleReactionsButtons() {
             <Button
               variant="ghost"
               size="icon-xs"
-              onClick={() => toast("Confetti!")}
+              onClick={() => toast(t("examples.toast.confetti"))}
             >
               🎉
             </Button>
@@ -396,7 +396,7 @@ function BubbleReactionsButtons() {
               variant="secondary"
               size="icon-xs"
               aria-label={t("examples.aria.a032")}
-              onClick={() => toast("You agree!")}
+              onClick={() => toast(t("examples.toast.agree"))}
             >
               <IconPlaceholder
                 lucide="ThumbsUpIcon"
@@ -410,7 +410,7 @@ function BubbleReactionsButtons() {
               variant="secondary"
               size="icon-xs"
               aria-label={t("examples.aria.a031")}
-              onClick={() => toast("You disagree!")}
+              onClick={() => toast(t("examples.toast.disagree"))}
             >
               <IconPlaceholder
                 lucide="ThumbsDownIcon"

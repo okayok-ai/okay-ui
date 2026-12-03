@@ -345,9 +345,9 @@ function ToggleGroupSort() {
 function ToggleGroupWithInputAndSelect() {
   const { t } = useTranslations()
   const items = [
-    { label: "All", value: "all" },
-    { label: "Active", value: "active" },
-    { label: "Archived", value: "archived" },
+    { label: t("visitor.all"), value: "all" },
+    { label: t("examples.filter.active"), value: "active" },
+    { label: t("examples.filter.archived"), value: "archived" },
   ]
   return (
     <Example title={t("examples.heading.h015")}>

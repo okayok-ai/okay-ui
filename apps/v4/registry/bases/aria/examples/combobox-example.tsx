@@ -1207,7 +1207,7 @@ function ComboboxInDialog() {
             <Button
               type="button"
               onPress={() => {
-                toast("Framework selected.")
+                toast(t("examples.toast.framework"))
                 setOpen(false)
               }}
             >

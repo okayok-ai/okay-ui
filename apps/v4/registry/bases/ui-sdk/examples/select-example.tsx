@@ -193,9 +193,9 @@ function SelectWithGroups() {
     { label: t("examples.shared.blueberry"), value: "blueberry" },
   ]
   const vegetables = [
-    { label: "Carrot", value: "carrot" },
-    { label: "Broccoli", value: "broccoli" },
-    { label: "Spinach", value: "spinach" },
+    { label: t("examples.select.carrot"), value: "carrot" },
+    { label: t("examples.select.broccoli"), value: "broccoli" },
+    { label: t("examples.select.spinach"), value: "spinach" },
   ]
   const allItems = [
     { label: t("examples.select.aFruit"), value: null },
