@@ -1,5 +1,7 @@
 "use client"
 import { useCopy } from "@/lib/i18n/use-copy"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 
 import { cn } from "cn"
 import { ChevronLeftIcon, ChevronRightIcon, SearchIcon } from "lucide-react"
@@ -35,25 +37,25 @@ import {
 const ARTICLE_ROWS = [
   {
     title: "The Future of Sustainable Architecture",
-    wordProgress: "1.4k / 2.6k words",
+    wordProgress: "1.4k / 2.6k",
     author: "Elena Rostova",
     issue: "Summer 2024",
     status: "in-revision",
-    statusLabel: "In revision",
+    statusLabel: "In Revision",
     progress: 45,
   },
   {
     title: "Brutalism's Second Act",
-    wordProgress: "2.1k / 2.5k words",
+    wordProgress: "2.1k / 2.5k",
     author: "Marcus Chen",
     issue: "Summer 2024",
     status: "final-edit",
-    statusLabel: "Final edit",
+    statusLabel: "Final Edit",
     progress: 90,
   },
   {
     title: "The Typography of Public Spaces",
-    wordProgress: "0.5k / 1.5k words",
+    wordProgress: "0.5k / 1.5k",
     author: "Sarah Jenkins",
     issue: "Autumn 2024",
     status: "drafting",
@@ -62,7 +64,7 @@ const ARTICLE_ROWS = [
   },
   {
     title: "Rethinking Urban Canopies",
-    wordProgress: "1.8k / 1.8k words",
+    wordProgress: "1.8k / 1.8k",
     author: "David O'Connor",
     issue: "Summer 2024",
     status: "published",
@@ -71,16 +73,16 @@ const ARTICLE_ROWS = [
   },
   {
     title: "Light, Glass, and the Modern Museum",
-    wordProgress: "1.2k / 2.0k words",
+    wordProgress: "1.2k / 2.0k",
     author: "Amara Osei",
     issue: "Autumn 2024",
     status: "in-revision",
-    statusLabel: "In revision",
+    statusLabel: "In Revision",
     progress: 55,
   },
   {
     title: "Concrete Utopias: Housing in the 21st Century",
-    wordProgress: "3.0k / 3.0k words",
+    wordProgress: "3.0k / 3.0k",
     author: "Tomás Herrera",
     issue: "Summer 2024",
     status: "published",
@@ -89,7 +91,7 @@ const ARTICLE_ROWS = [
   },
   {
     title: "Designing for Silence",
-    wordProgress: "0.8k / 2.2k words",
+    wordProgress: "0.8k / 2.2k",
     author: "Ingrid Solberg",
     issue: "Winter 2024",
     status: "drafting",
@@ -98,11 +100,11 @@ const ARTICLE_ROWS = [
   },
   {
     title: "The Invisible Infrastructure of Cities",
-    wordProgress: "2.4k / 2.8k words",
+    wordProgress: "2.4k / 2.8k",
     author: "James Whitfield",
     issue: "Autumn 2024",
     status: "final-edit",
-    statusLabel: "Final edit",
+    statusLabel: "Final Edit",
     progress: 85,
   },
 ] as const
@@ -123,6 +125,7 @@ const STATUS_DOT_CLASSNAME = {
 
 export function ArticleDirectory() {
   const copyText = useCopy()
+  const { t } = useTranslations()
 
   return (
     <Card>
@@ -154,7 +157,9 @@ export function ArticleDirectory() {
                       {copyText(row.title)}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {row.wordProgress}
+                      {fillMessage(t("sera.wordCount"), {
+                        count: row.wordProgress,
+                      })}
                     </p>
                   </div>
                 </TableCell>
@@ -168,13 +173,15 @@ export function ArticleDirectory() {
                         STATUS_DOT_CLASSNAME[row.status]
                       )}
                     />
-                    {row.statusLabel}
+                    {copyText(row.statusLabel)}
                   </Badge>
                 </TableCell>
                 <TableCell>
                   <Progress
                     value={row.progress}
-                    aria-label={`${row.progress}% complete`}
+                    aria-label={fillMessage(t("sera.progressComplete"), {
+                      progress: row.progress,
+                    })}
                     className="flex flex-row-reverse items-center **:data-[slot=progress-track]:w-16"
                   >
                     <ProgressValue>

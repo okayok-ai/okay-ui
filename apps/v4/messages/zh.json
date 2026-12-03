@@ -1873,8 +1873,7 @@
   "ui.sidebar.iveBeenBrainstormingCame": "我在构思，想到一个有意思的项目。\n这周你有空聊聊它的影响和可行性吗？",
   "ui.sidebar.headsUpIllTaking": "先说一声，我下个月要休两周假。\n走之前我会把手上的项目都交代清楚。",
   "ui.sidebar.iveCompletedRegistrationUpcoming": "即将到来的技术大会，我已经报名了。\n如果还需要我这边的资料，告诉我就行。",
-  "ui.sidebar.celebrateRecentProjectSuccess": "为了庆祝最近这个项目做成了，我想组织一次团队晚餐。\n下周五晚上你有空吗？告诉我你的偏好。"
-,
+  "ui.sidebar.celebrateRecentProjectSuccess": "为了庆祝最近这个项目做成了，我想组织一次团队晚餐。\n下周五晚上你有空吗？告诉我你的偏好。",
   "ui.signup.alreadyHaveAnAccount": "已经有账户了？",
   "ui.accordionCard.commonQuestionsAboutAccount": "关于账户、套餐、付款和取消的常见问题。",
   "ui.signup.confirmPassword": "确认密码",
@@ -2995,5 +2994,15 @@
   "visitor.yourMessage2": "你的消息",
   "visitor.yourMessageWillBeCopiedTo": "你的消息会抄送给支持团队。",
   "visitor.star": "星标",
-  "visitor.heart": "爱心"
+  "visitor.heart": "爱心",
+  "sera.vsLastPeriod": "较上一周期",
+  "sera.metric.views": "浏览",
+  "sera.metric.time": "时长",
+  "sera.metric.shares": "分享",
+  "sera.wordCount": "{count} 字",
+  "sera.progressComplete": "已完成 {progress}%",
+  "sera.openActionsFor": "打开「{title}」的操作",
+  "sera.byAuthor": "作者 {author}",
+  "typeset.description": "为你无法控制的 Markdown 排版。",
+  "sera.metric.unique": "独立访客"
 }

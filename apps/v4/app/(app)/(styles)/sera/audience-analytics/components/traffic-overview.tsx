@@ -1,5 +1,6 @@
 "use client"
 import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 
 import { TrendingUpIcon } from "lucide-react"
 import {
@@ -41,22 +42,16 @@ const TRAFFIC_OVERVIEW_DATA = [
   { date: "2025-10-29", views: 9800, unique: 8400 },
 ]
 
-const TRAFFIC_CHART_CONFIG = {
+const TRAFFIC_CHART_THEME = {
   views: {
-    label: "Views",
-    theme: {
-      light: "var(--chart-5)",
-      dark: "var(--chart-1)",
-    },
+    light: "var(--chart-5)",
+    dark: "var(--chart-1)",
   },
   unique: {
-    label: "Unique",
-    theme: {
-      light: "var(--chart-1)",
-      dark: "var(--chart-2)",
-    },
+    light: "var(--chart-1)",
+    dark: "var(--chart-2)",
   },
-} satisfies ChartConfig
+}
 
 const X_AXIS_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
   month: "short",
@@ -90,6 +85,17 @@ export function TrafficOverview({
   ...props
 }: React.ComponentProps<typeof Card>) {
   const copyText = useCopy()
+  const { t } = useTranslations()
+  const trafficChartConfig = {
+    views: {
+      label: t("sera.metric.views"),
+      theme: TRAFFIC_CHART_THEME.views,
+    },
+    unique: {
+      label: t("sera.metric.unique"),
+      theme: TRAFFIC_CHART_THEME.unique,
+    },
+  } satisfies ChartConfig
 
   return (
     <Card {...props}>
@@ -99,7 +105,7 @@ export function TrafficOverview({
           {copyText("Traffic for the last 30 days has increased by 12.4% compared to the previous period.")}</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={TRAFFIC_CHART_CONFIG} className="h-82 w-full">
+        <ChartContainer config={trafficChartConfig} className="h-82 w-full">
           <LineChart data={TRAFFIC_OVERVIEW_DATA}>
             <CartesianGrid
               vertical={false}

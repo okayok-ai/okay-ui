@@ -1873,8 +1873,7 @@
   "ui.sidebar.iveBeenBrainstormingCame": "I've been brainstorming and came up with an interesting project concept.\nDo you have time this week to discuss its potential impact and feasibility?",
   "ui.sidebar.headsUpIllTaking": "Just a heads up that I'll be taking a two-week vacation next month.\nI'll make sure all my projects are up to date before I leave.",
   "ui.sidebar.iveCompletedRegistrationUpcoming": "I've completed the registration for the upcoming tech conference.\nLet me know if you need any additional information from my end.",
-  "ui.sidebar.celebrateRecentProjectSuccess": "To celebrate our recent project success, I'd like to organize a team dinner.\nAre you available next Friday evening? Please let me know your preferences."
-,
+  "ui.sidebar.celebrateRecentProjectSuccess": "To celebrate our recent project success, I'd like to organize a team dinner.\nAre you available next Friday evening? Please let me know your preferences.",
   "ui.signup.alreadyHaveAnAccount": "Already have an account?",
   "ui.accordionCard.commonQuestionsAboutAccount": "Common questions about your account, plans, payments and cancellations.",
   "ui.signup.confirmPassword": "Confirm Password",
@@ -2995,5 +2994,15 @@
   "visitor.yourMessage2": "Your Message",
   "visitor.yourMessageWillBeCopiedTo": "Your message will be copied to the support team.",
   "visitor.star": "Star",
-  "visitor.heart": "Heart"
+  "visitor.heart": "Heart",
+  "sera.vsLastPeriod": "vs last period",
+  "sera.metric.views": "Views",
+  "sera.metric.time": "Time",
+  "sera.metric.shares": "Shares",
+  "sera.wordCount": "{count} words",
+  "sera.progressComplete": "{progress}% complete",
+  "sera.openActionsFor": "Open actions for {title}",
+  "sera.byAuthor": "By {author}",
+  "typeset.description": "Typography for markdown you don't control.",
+  "sera.metric.unique": "Unique"
 }

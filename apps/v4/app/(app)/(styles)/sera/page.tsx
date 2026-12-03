@@ -20,25 +20,31 @@ import { ArrowRightIcon } from "lucide-react"
 
 import { ImagePreview } from "./components/image-preview"
 
-const title = "Introducing Sera"
-const description =
-  "Minimal. Editorial. Typographic. Underline Controls and Uppercase Headings. Shaped by Print Design Principles."
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getTranslator()
+  const title = t("sera.title")
+  const description = t("sera.description")
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: {
+  return {
     title,
     description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-  },
+    openGraph: {
+      title,
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  }
 }
 
-export default function SeraPage() {
+export default async function SeraPage() {
+  const { t } = await getTranslator()
+  const title = t("sera.title")
+  const description = t("sera.description")
+
   return (
     <>
       <PageHeader>
@@ -51,13 +57,12 @@ export default function SeraPage() {
         <PageActions className="**:[.container]:justify-start">
           <Button asChild size="sm">
             <Link href="/create?preset=b4xFeBLg4O">
-              Open in shadcn/create
+              {t("command.openInCreate")}
               <ArrowRightIcon data-icon="inline-end" />
             </Link>
           </Button>
         </PageActions>
       </PageHeader>
-              {t("command.openInCreate")}
       <div className="container-wrapper hidden flex-1 flex-col section-soft px-0 md:flex md:px-2 md:py-12">
         <div className="container flex flex-1 flex-col gap-10 px-0 3xl:max-w-[2000px] md:px-6">
           <AudienceAnalytics />

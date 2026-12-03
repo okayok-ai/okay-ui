@@ -1,6 +1,7 @@
-import { useTranslations } from "@/lib/i18n/use-translations"
-/* eslint-disable react/no-children-prop */
 "use client"
+
+/* eslint-disable react/no-children-prop */
+import { useTranslations } from "@/lib/i18n/use-translations"
 
 import { useForm } from "@tanstack/react-form"
 import { toast } from "sonner"

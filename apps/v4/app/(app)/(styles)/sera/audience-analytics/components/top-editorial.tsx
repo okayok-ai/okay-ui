@@ -1,5 +1,7 @@
 "use client"
 import { useCopy } from "@/lib/i18n/use-copy"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
 import { ArrowDownIcon, MoreHorizontalIcon } from "lucide-react"
@@ -44,10 +46,10 @@ type EditorialRow = {
   avgTime: string
 }
 
-const METRIC_LABEL: Record<EditorialMetric, string> = {
-  views: "VIEWS",
-  time: "TIME",
-  shares: "SHARES",
+const METRIC_KEY: Record<EditorialMetric, string> = {
+  views: "sera.metric.views",
+  time: "sera.metric.time",
+  shares: "sera.metric.shares",
 }
 
 const EDITORIAL_ROWS: EditorialRow[] = [
@@ -142,6 +144,7 @@ export function TopEditorial({
   ...props
 }: TopEditorialProps) {
   const copyText = useCopy()
+  const { t } = useTranslations()
 
   const [visibleCount, setVisibleCount] = React.useState(5)
   const [isLoadingMore, setIsLoadingMore] = React.useState(false)
@@ -178,7 +181,7 @@ export function TopEditorial({
             {(["views", "time", "shares"] as const).map((metric) => {
               return (
                 <ToggleGroupItem key={metric} value={metric} className="flex-1">
-                  {METRIC_LABEL[metric]}
+                  {t(METRIC_KEY[metric])}
                 </ToggleGroupItem>
               )
             })}
@@ -209,7 +212,7 @@ export function TopEditorial({
                       {copyText(row.title)}
                     </p>
                     <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                      {copyText("By")}{row.author}
+                      {fillMessage(t("sera.byAuthor"), { author: row.author })}
                     </p>
                   </div>
                 </TableCell>
@@ -220,7 +223,9 @@ export function TopEditorial({
                   <DropdownMenu>
                     <DropdownMenuTrigger
                       render={<Button variant="ghost" size="icon-xs" />}
-                      aria-label={`Open actions for ${copyText(row.title)}`}
+                      aria-label={fillMessage(t("sera.openActionsFor"), {
+                        title: copyText(row.title),
+                      })}
                     >
                       <MoreHorizontalIcon />
                     </DropdownMenuTrigger>

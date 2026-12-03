@@ -1,5 +1,6 @@
 "use client"
 import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 
 import {
   AlignCenterIcon,
@@ -103,6 +104,7 @@ const ISSUES = [
 
 export function EditorWorkspace() {
   const copyText = useCopy()
+  const { t } = useTranslations()
 
   return (
     <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
@@ -159,7 +161,7 @@ export function EditorWorkspace() {
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label="Code"
+              aria-label={t("common.code")}
               className="hidden md:flex"
             >
               <Code2Icon />

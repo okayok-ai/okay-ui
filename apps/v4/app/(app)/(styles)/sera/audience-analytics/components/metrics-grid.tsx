@@ -1,6 +1,7 @@
 "use client"
 
 import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { cn } from "cn"
 import { TrendingDownIcon, TrendingUpIcon } from "lucide-react"
 
@@ -16,7 +17,6 @@ type Metric = {
   label: string
   value: string
   comparison: string
-  change: string
   trend: "up" | "down"
 }
 
@@ -25,28 +25,24 @@ const METRIC_CARDS: Metric[] = [
     label: "Total visitors",
     value: "248.5k",
     comparison: "12.4%",
-    change: "vs last period",
     trend: "up",
   },
   {
     label: "Unique readers",
     value: "182.1k",
     comparison: "8.7%",
-    change: "vs last period",
     trend: "up",
   },
   {
     label: "Avg. time on page",
     value: "3m 42s",
     comparison: "1.2%",
-    change: "vs last period",
     trend: "down",
   },
   {
     label: "Bounce rate",
     value: "42.8%",
     comparison: "3.5%",
-    change: "vs last period",
     trend: "down",
   },
 ]
@@ -73,6 +69,7 @@ function MetricCard({
   className: string
 }) {
   const copyText = useCopy()
+  const { t } = useTranslations()
 
   return (
     <Card className={cn("gap-0", className)}>
@@ -90,7 +87,7 @@ function MetricCard({
             <TrendingDownIcon className="inline-block size-2.5 text-muted-foreground" />
           )}{" "}
           <span className="text-foreground">{metric.comparison}</span>{" "}
-          <span>{metric.change}</span>
+          <span>{t("sera.vsLastPeriod")}</span>
         </CardDescription>
       </CardContent>
     </Card>

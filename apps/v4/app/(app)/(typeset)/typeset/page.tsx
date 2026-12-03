@@ -1,15 +1,20 @@
 import { type Metadata } from "next"
 import { cn } from "cn"
 
+import { getTranslator } from "@/lib/i18n/get-translator"
 import { TypesetCustomizer } from "@/app/(app)/(typeset)/components/customizer"
 import { TypesetDocsPanel } from "@/app/(app)/(typeset)/components/docs-panel"
 import { TypesetPreview } from "@/app/(app)/(typeset)/components/preview"
 import { TypesetPreviewOverrideProvider } from "@/app/(app)/(typeset)/components/preview-override"
 import { previewFontVariables } from "@/app/(view)/preview/fonts"
 
-export const metadata: Metadata = {
-  title: "Typeset",
-  description: "Typography for markdown you don't control.",
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getTranslator()
+
+  return {
+    title: "Typeset",
+    description: t("typeset.description"),
+  }
 }
 
 export default function TypesetPage() {
