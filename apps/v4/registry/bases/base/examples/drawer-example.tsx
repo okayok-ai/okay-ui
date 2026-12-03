@@ -373,8 +373,7 @@ function DrawerSnapPoints() {
           <DrawerHeader>
             <DrawerTitle>{t("examples.drawer.snapPoints")}</DrawerTitle>
             <DrawerDescription>
-              Drag the drawer to snap between a compact peek and a near
-              full-height view.
+              {t("examples.paragraph.i002")}
             </DrawerDescription>
           </DrawerHeader>
           <div className="grid flex-1 scroll-fade gap-3 overflow-y-auto p-4">

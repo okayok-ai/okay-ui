@@ -644,7 +644,7 @@ function MenubarInDialog() {
           <DialogHeader>
             <DialogTitle>Menubar Example</DialogTitle>
             <DialogDescription>
-              Use the menubar below to see the menu options.
+              {t("examples.paragraph.i003")}
             </DialogDescription>
           </DialogHeader>
           <Menubar>

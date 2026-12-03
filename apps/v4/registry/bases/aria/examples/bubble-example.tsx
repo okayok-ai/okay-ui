@@ -483,7 +483,7 @@ function BubbleButtonLinks() {
           <BubbleContent
             render={(props) => <button type="button" {...props} />}
           >
-            This one is a button you can click.
+            {t("examples.paragraph.i001")}
           </BubbleContent>
         </Bubble>
         <Bubble variant="muted">

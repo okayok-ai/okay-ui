@@ -3747,5 +3747,13 @@
   "examples.paragraph.h032": "启用多重验证来保护账户。如果没有双重验证设备，可以使用发到邮箱的一次性验证码。",
   "examples.paragraph.h033": "这将让你从所有设备退出，包括当前会话。更改最多可能需要 30 分钟生效。",
   "examples.paragraph.h034": "专注模式会在设备间同步，离开应用后关闭。",
-  "examples.paragraph.h035": "以及不同屏幕和视口宽度下的可读性。这样无论内容多长，体验都保持一致。"
+  "examples.paragraph.h035": "以及不同屏幕和视口宽度下的可读性。这样无论内容多长，体验都保持一致。",
+  "examples.paragraph.i001": "这个是可以点击的按钮。",
+  "examples.paragraph.i002": "拖动抽屉，在紧凑预览和接近全高的视图之间吸附。",
+  "examples.paragraph.i003": "使用下面的菜单栏查看菜单选项。",
+  "examples.paragraph.i004": "查看为这个回答检索过的文件。",
+  "examples.paragraph.i005": "生成回答时打开过的文件。",
+  "examples.paragraph.i006": "填写下面的表单来创建新项目。",
+  "examples.paragraph.i007": "你已达到 3 个免费项目的上限。",
+  "examples.paragraph.i008": "升级到 Pro 即可创建不限数量的项目。"
 }

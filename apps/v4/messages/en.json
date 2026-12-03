@@ -3747,5 +3747,13 @@
   "examples.paragraph.h032": "Enable multi-factor authentication to secure your account. If you do not have a two-factor authentication device, you can use a one-time code sent to your email.",
   "examples.paragraph.h033": "This will log you out of all devices, including the current session. It may take up to 30 minutes for the changes to take effect.",
   "examples.paragraph.h034": "Focus is shared across devices, and turns off when you leave the app.",
-  "examples.paragraph.h035": "alignment, and readability across different screen sizes and viewport widths. This helps ensure the user experience remains consistent regardless of the content length."
+  "examples.paragraph.h035": "alignment, and readability across different screen sizes and viewport widths. This helps ensure the user experience remains consistent regardless of the content length.",
+  "examples.paragraph.i001": "This one is a button you can click.",
+  "examples.paragraph.i002": "Drag the drawer to snap between a compact peek and a near full-height view.",
+  "examples.paragraph.i003": "Use the menubar below to see the menu options.",
+  "examples.paragraph.i004": "Review the files that were searched for this answer.",
+  "examples.paragraph.i005": "Files opened while generating the response.",
+  "examples.paragraph.i006": "Fill in the form below to create a new project.",
+  "examples.paragraph.i007": "You have reached the limit of 3 free projects.",
+  "examples.paragraph.i008": "Upgrade to Pro to create unlimited projects."
 }

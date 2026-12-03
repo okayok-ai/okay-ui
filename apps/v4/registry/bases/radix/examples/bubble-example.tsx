@@ -485,7 +485,7 @@ function BubbleButtonLinks() {
         </Bubble>
         <Bubble variant="secondary">
           <BubbleContent asChild>
-            <button type="button">This one is a button you can click.</button>
+            <button type="button">{t("examples.paragraph.i001")}</button>
           </BubbleContent>
         </Bubble>
         <Bubble variant="muted">

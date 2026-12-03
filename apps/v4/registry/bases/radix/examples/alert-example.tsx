@@ -265,7 +265,7 @@ function AlertExample5() {
         <CardHeader>
           <CardTitle>{t("examples.empty.createProject2")}</CardTitle>
           <CardDescription>
-            Fill in the form below to create a new project.
+            {t("examples.paragraph.i006")}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4 style-sera:gap-8">
@@ -278,10 +278,10 @@ function AlertExample5() {
               remixicon="RiErrorWarningLine"
             />
             <AlertTitle>
-              You have reached the limit of 3 free projects.
+              {t("examples.paragraph.i007")}
             </AlertTitle>
             <AlertDescription>
-              Upgrade to Pro to create unlimited projects.
+              {t("examples.paragraph.i008")}
             </AlertDescription>
           </Alert>
           <FieldGroup>

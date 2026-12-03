@@ -1732,7 +1732,7 @@ function ItemWithDrawer() {
             <ItemContent>
               <ItemTitle>{t("examples.exploredFiles")}</ItemTitle>
               <ItemDescription>
-                Review the files that were searched for this answer.
+                {t("examples.paragraph.i004")}
               </ItemDescription>
             </ItemContent>
           </DrawerTrigger>
@@ -1741,7 +1741,7 @@ function ItemWithDrawer() {
           <DrawerHeader>
             <DrawerTitle>Explored files</DrawerTitle>
             <DrawerDescription>
-              Files opened while generating the response.
+              {t("examples.paragraph.i005")}
             </DrawerDescription>
           </DrawerHeader>
           <div className="grid gap-3 p-4">
