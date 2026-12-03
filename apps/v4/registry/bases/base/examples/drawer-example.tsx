@@ -140,7 +140,7 @@ function DrawerSwipeHandleExample() {
             <DrawerTrigger
               render={<Button variant="outline" className="capitalize" />}
             >
-              {side}
+              {drawerSideLabel(side, t)}
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
@@ -167,11 +167,11 @@ function DrawerCustomWidthAndHeight() {
       <div className="flex flex-wrap gap-2">
         <Drawer swipeDirection="down">
           <DrawerTrigger render={<Button variant="outline" />}>
-            Down
+            {t("examples.drawer.down")}
           </DrawerTrigger>
           <DrawerContent className="data-[swipe-direction=down]:h-64">
             <DrawerHeader>
-              <DrawerTitle>Down drawer</DrawerTitle>
+              <DrawerTitle>{t("examples.drawer.down")}{t("examples.drawer.suffix")}</DrawerTitle>
               <DrawerDescription>
                 {t("examples.phrase.p007")}
               </DrawerDescription>
@@ -195,11 +195,11 @@ function DrawerCustomWidthAndHeight() {
         </Drawer>
         <Drawer swipeDirection="up">
           <DrawerTrigger render={<Button variant="outline" />}>
-            Up
+            {t("examples.drawer.up")}
           </DrawerTrigger>
           <DrawerContent className="data-[swipe-direction=up]:h-[50vh]">
             <DrawerHeader>
-              <DrawerTitle>Up drawer</DrawerTitle>
+              <DrawerTitle>{t("examples.drawer.up")}{t("examples.drawer.suffix")}</DrawerTitle>
               <DrawerDescription>
                 {t("examples.phrase.p007")}
               </DrawerDescription>
@@ -227,7 +227,7 @@ function DrawerCustomWidthAndHeight() {
           </DrawerTrigger>
           <DrawerContent className="data-[swipe-direction=left]:w-xl">
             <DrawerHeader>
-              <DrawerTitle>Left drawer</DrawerTitle>
+              <DrawerTitle>{t("examples.drawer.left")}{t("examples.drawer.suffix")}</DrawerTitle>
               <DrawerDescription>{t("examples.more.m011")}</DrawerDescription>
             </DrawerHeader>
             <div className="flex-1 scroll-fade overflow-y-auto p-4">
@@ -253,7 +253,7 @@ function DrawerCustomWidthAndHeight() {
           </DrawerTrigger>
           <DrawerContent className="data-[swipe-direction=right]:w-xs">
             <DrawerHeader>
-              <DrawerTitle>Right drawer</DrawerTitle>
+              <DrawerTitle>{t("examples.drawer.right")}{t("examples.drawer.suffix")}</DrawerTitle>
               <DrawerDescription>{t("examples.more.m011")}</DrawerDescription>
             </DrawerHeader>
             <div className="flex-1 scroll-fade overflow-y-auto p-4">
@@ -290,7 +290,7 @@ function DrawerPosition() {
             <DrawerTrigger
               render={<Button variant="outline" className="capitalize" />}
             >
-              {side}
+              {drawerSideLabel(side, t)}
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
@@ -326,7 +326,7 @@ function DrawerScrollable() {
             <DrawerTrigger
               render={<Button variant="outline" className="capitalize" />}
             >
-              {side}
+              {drawerSideLabel(side, t)}
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
@@ -397,11 +397,11 @@ function DrawerNested() {
             <DrawerTrigger
               render={<Button variant="outline" className="capitalize" />}
             >
-              {side}
+              {drawerSideLabel(side, t)}
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
-                <DrawerTitle className="capitalize">{side} drawer</DrawerTitle>
+                <DrawerTitle className="capitalize">{drawerSideLabel(side, t)}{t("examples.drawer.suffix")}</DrawerTitle>
                 <DrawerDescription>
                   {t("visitor.openAnotherDrawerFromTheSame")}
                 </DrawerDescription>
@@ -431,7 +431,7 @@ function DrawerNested() {
                         </DrawerTrigger>
                         <DrawerContent>
                           <DrawerHeader>
-                            <DrawerTitle>Third drawer</DrawerTitle>
+                            <DrawerTitle>{t("examples.drawer.thirdDrawer")}</DrawerTitle>
                             <DrawerDescription>
                               {t("visitor.thisIsTheFrontmostDrawerIn")}
                             </DrawerDescription>
@@ -488,4 +488,13 @@ function DrawerNonModal() {
       </Drawer>
     </Example>
   )
+}
+
+/** 把抽屉方向值显示成当前语言。方向参数本身仍传给组件。 */
+function drawerSideLabel(side: string, t: (key: string) => string) {
+  if (side === "up" || side === "top") return t("examples.drawer.up")
+  if (side === "right") return t("examples.drawer.right")
+  if (side === "down" || side === "bottom") return t("examples.drawer.down")
+  if (side === "left") return t("examples.drawer.left")
+  return side
 }

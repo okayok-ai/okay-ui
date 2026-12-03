@@ -112,7 +112,7 @@ function ButtonGroupWithText() {
         </ButtonGroup>
         <ButtonGroup>
           <ButtonGroupText asChild>
-            <Label htmlFor="input-text">GPU Size</Label>
+            <Label htmlFor="input-text">{t("examples.buttonGroup.gpuSize")}</Label>
           </ButtonGroupText>
           <Input
             id="input-text"

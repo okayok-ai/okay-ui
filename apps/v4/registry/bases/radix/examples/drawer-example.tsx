@@ -46,7 +46,7 @@ function DrawerWithSides() {
                 variant="outline"
                 className="capitalize style-sera:uppercase"
               >
-                {side}
+                {drawerSideLabel(side, t)}
               </Button>
             </DrawerTrigger>
             <DrawerContent className="data-[vaul-drawer-direction=bottom]:max-h-[50vh] data-[vaul-drawer-direction=top]:max-h-[50vh]">
@@ -114,4 +114,13 @@ function DrawerScrollableContent() {
       </Drawer>
     </Example>
   )
+}
+
+/** 把抽屉方向值显示成当前语言。方向参数本身仍传给组件。 */
+function drawerSideLabel(side: string, t: (key: string) => string) {
+  if (side === "up" || side === "top") return t("examples.drawer.up")
+  if (side === "right") return t("examples.drawer.right")
+  if (side === "down" || side === "bottom") return t("examples.drawer.down")
+  if (side === "left") return t("examples.drawer.left")
+  return side
 }

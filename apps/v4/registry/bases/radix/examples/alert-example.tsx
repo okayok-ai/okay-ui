@@ -203,8 +203,7 @@ function AlertExample3() {
           <AlertTitle>{t("visitor.unableToProcessYourPayment")}</AlertTitle>
           <AlertDescription>
             <p>
-              Please verify your <a href="#">billing information</a> and try
-              again.
+              {t("examples.alert.verifyBillingBefore")} <a href="#">{t("examples.alert.billingInformation")}</a> {t("examples.alert.verifyBillingAfter")}
             </p>
             <ul className="list-inside list-disc">
               <li>{t("visitor.checkYourCardDetails")}</li>

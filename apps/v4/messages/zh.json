@@ -3898,5 +3898,22 @@
   "examples.sort.popular": "热门",
   "examples.message.thanks": "谢谢",
   "examples.message.regenerate": "重新生成",
-  "examples.message.exportExpires": "旧的导出链接将在 10 分钟后失效。对外发送这份记录前，请先重新生成。"
+  "examples.message.exportExpires": "旧的导出链接将在 10 分钟后失效。对外发送这份记录前，请先重新生成。",
+  "examples.drawer.up": "向上",
+  "examples.drawer.down": "向下",
+  "examples.drawer.left": "向左",
+  "examples.drawer.right": "向右",
+  "examples.drawer.suffix": "抽屉",
+  "examples.drawer.openNested": "打开嵌套抽屉",
+  "examples.drawer.openThird": "打开第三层抽屉",
+  "examples.item.comments12": "12 条评论",
+  "examples.marker.withA": "附带一个",
+  "examples.marker.learnMoreLink": "了解更多的链接",
+  "examples.empty.noPostsYet": "还没有文章。可以从",
+  "examples.empty.createFirstPost": "创建第一篇文章开始。",
+  "examples.empty.newPost": "新建文章",
+  "examples.alert.verifyBillingBefore": "请核对你的",
+  "examples.alert.billingInformation": "账单信息",
+  "examples.alert.verifyBillingAfter": "后再试一次。",
+  "examples.code.viewRoute": "查看路由"
 }

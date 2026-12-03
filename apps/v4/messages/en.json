@@ -3898,5 +3898,22 @@
   "examples.sort.popular": "Popular",
   "examples.message.thanks": "Thanks",
   "examples.message.regenerate": "Regenerate",
-  "examples.message.exportExpires": "The old export link expires in 10 minutes. Regenerate before sending this transcript externally."
+  "examples.message.exportExpires": "The old export link expires in 10 minutes. Regenerate before sending this transcript externally.",
+  "examples.drawer.up": "Up",
+  "examples.drawer.down": "Down",
+  "examples.drawer.left": "Left",
+  "examples.drawer.right": "Right",
+  "examples.drawer.suffix": " drawer",
+  "examples.drawer.openNested": "Open nested drawer",
+  "examples.drawer.openThird": "Open third drawer",
+  "examples.item.comments12": "12 comments",
+  "examples.marker.withA": "With a",
+  "examples.marker.learnMoreLink": "link to learn more",
+  "examples.empty.noPostsYet": "No posts have been created yet. Get started by",
+  "examples.empty.createFirstPost": "creating your first post.",
+  "examples.empty.newPost": "New Post",
+  "examples.alert.verifyBillingBefore": "Please verify your",
+  "examples.alert.billingInformation": "billing information",
+  "examples.alert.verifyBillingAfter": "and try again.",
+  "examples.code.viewRoute": "View route"
 }

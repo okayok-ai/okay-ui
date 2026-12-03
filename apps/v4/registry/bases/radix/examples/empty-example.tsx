@@ -157,8 +157,8 @@ function EmptyWithIcon() {
           </EmptyMedia>
           <EmptyTitle>{t("examples.more.m141")}</EmptyTitle>
           <EmptyDescription>
-            No posts have been created yet. Get started by{" "}
-            <a href="#">creating your first post</a>.
+            {t("examples.empty.noPostsYet")}{" "}
+            <a href="#">{t("examples.empty.createFirstPost")}</a>
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
@@ -171,7 +171,7 @@ function EmptyWithIcon() {
               remixicon="RiAddLine"
               data-icon="inline-start"
             />
-            New Post
+            {t("examples.empty.newPost")}
           </Button>
         </EmptyContent>
       </Empty>

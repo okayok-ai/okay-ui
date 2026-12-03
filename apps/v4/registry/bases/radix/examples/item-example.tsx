@@ -1650,7 +1650,7 @@ function ItemFooterExamples() {
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
-          <span className="text-sm text-muted-foreground">12 comments</span>
+          <span className="text-sm text-muted-foreground">{t("examples.item.comments12")}</span>
         </ItemFooter>
       </Item>
     </Example>

@@ -1256,7 +1256,7 @@ function CodeBlockInCard() {
         </Card>
         <Dialog>
           <DialogTrigger asChild>
-            <Button variant="outline">View route</Button>
+            <Button variant="outline">{t("examples.code.viewRoute")}</Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-xl">
             <DialogHeader>

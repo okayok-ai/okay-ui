@@ -228,7 +228,7 @@ function MarkerSeparator() {
       </Marker>
       <Marker variant="separator">
         <MarkerContent>
-          With a <a href="#">link to learn more</a>
+          {t("examples.marker.withA")} <a href="#">{t("examples.marker.learnMoreLink")}</a>
         </MarkerContent>
       </Marker>
       <Marker variant="separator">
