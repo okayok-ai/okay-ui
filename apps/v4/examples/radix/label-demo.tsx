@@ -1,3 +1,5 @@
+"use client"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Checkbox } from "@/styles/radix-nova/ui/checkbox"
 import { Label } from "@/styles/radix-nova/ui/label"

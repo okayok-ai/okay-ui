@@ -1,3 +1,5 @@
+"use client"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/aria-nova/ui/button"
 import { Textarea } from "@/styles/aria-nova/ui/textarea"

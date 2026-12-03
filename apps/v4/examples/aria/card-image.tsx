@@ -1,3 +1,5 @@
+"use client"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Badge } from "@/styles/aria-nova/ui/badge"
 import { Button } from "@/styles/aria-nova/ui/button"

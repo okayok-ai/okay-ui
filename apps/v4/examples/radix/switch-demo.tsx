@@ -1,3 +1,5 @@
+"use client"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Label } from "@/styles/radix-nova/ui/label"
 import { Switch } from "@/styles/radix-nova/ui/switch"

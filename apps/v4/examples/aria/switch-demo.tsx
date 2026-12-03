@@ -1,3 +1,5 @@
+"use client"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Label } from "@/styles/aria-nova/ui/label"
 import { Switch } from "@/styles/aria-nova/ui/switch"

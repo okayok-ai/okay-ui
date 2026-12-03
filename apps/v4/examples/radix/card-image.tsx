@@ -1,3 +1,5 @@
+"use client"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Badge } from "@/styles/radix-nova/ui/badge"
 import { Button } from "@/styles/radix-nova/ui/button"

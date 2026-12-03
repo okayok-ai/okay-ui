@@ -1,3 +1,5 @@
+"use client"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { BoldIcon, ItalicIcon, UnderlineIcon } from "lucide-react"
 

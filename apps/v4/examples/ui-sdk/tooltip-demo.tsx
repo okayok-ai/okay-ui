@@ -1,3 +1,5 @@
+"use client"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/ui-sdk-nova/ui/button"
 import {
