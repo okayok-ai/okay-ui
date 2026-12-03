@@ -9,25 +9,7 @@ export async function SiteFooter() {
       <div className="container-wrapper px-4 xl:px-6">
         <div className="flex h-(--footer-height) items-center justify-between">
           <div className="w-full px-1 text-center text-xs leading-loose text-muted-foreground sm:text-sm">
-            {t("footer.builtBy")}{" "}
-            <a
-              href={siteConfig.links.twitter}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium underline underline-offset-4"
-            >
-              {t("footer.shadcn")}
-            </a>{" "}
-            {t("footer.at")}{" "}
-            <a
-              href="https://vercel.com/new?utm_source=shadcn_site&utm_medium=web&utm_campaign=docs_cta_deploy_now_callout"
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium underline underline-offset-4"
-            >
-              {t("footer.vercel")}
-            </a>
-            . {t("footer.sourceAvailable")}{" "}
+            {t("footer.sourceAvailable")}{" "}
             <a
               href={siteConfig.links.github}
               target="_blank"

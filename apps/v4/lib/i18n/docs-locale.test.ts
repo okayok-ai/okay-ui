@@ -216,8 +216,6 @@ describe("interface copy", () => {
       "home.description",
       "home.dashboardAlt",
       "docs.deployTitle",
-      "docs.deployTrusted",
-      "docs.deployBody",
       "docs.changelogDescription",
       "docs.moreUpdates",
       "common.previous",

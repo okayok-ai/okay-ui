@@ -1,8 +1,10 @@
 import { cn } from "cn"
 
+import { siteConfig } from "@/lib/config"
 import { getTranslator } from "@/lib/i18n/get-translator"
 import { Button } from "@/styles/base-nova/ui/button"
 
+/** Docs sidebar card. Links to this repo, not an upstream deploy flow. */
 export async function OpenInV0Cta({ className }: React.ComponentProps<"div">) {
   const { t } = await getTranslator()
 
@@ -16,13 +18,11 @@ export async function OpenInV0Cta({ className }: React.ComponentProps<"div">) {
       <div className="text-base leading-tight font-semibold text-balance group-hover:underline">
         {t("docs.deployTitle")}
       </div>
-      <div className="text-muted-foreground">{t("docs.deployTrusted")}</div>
-      <div className="text-muted-foreground">{t("docs.deployBody")}</div>
       <Button variant="outline" size="sm" className="mt-2 w-fit">
         {t("common.deployNow")}
       </Button>
       <a
-        href="https://vercel.com/new?utm_source=shadcn_site&utm_medium=web&utm_campaign=docs_cta_deploy_now_callout"
+        href={siteConfig.links.github}
         target="_blank"
         rel="noreferrer"
         className="absolute inset-0"
