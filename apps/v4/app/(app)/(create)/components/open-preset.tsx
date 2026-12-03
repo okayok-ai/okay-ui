@@ -127,7 +127,7 @@ export function OpenPreset({
               <Button type="submit" className="h-10" disabled={!nextPreset}>
                 {t("create.open")}
               </Button>
-              <DrawerClose>
+              <DrawerClose
                 render={
                   <Button variant="outline" type="button" className="h-10" />
                 }

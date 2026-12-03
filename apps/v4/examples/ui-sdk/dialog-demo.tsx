@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/ui-sdk-nova/ui/button"
 import {
   Dialog,
@@ -11,6 +12,7 @@ import {
 } from "@/styles/ui-sdk-nova/ui/dialog"
 
 export function DialogDemo() {
+  const { t } = useTranslations()
   return (
     <Dialog>
       <form>
@@ -19,7 +21,7 @@ export function DialogDemo() {
         </DialogTrigger>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Edit profile</DialogTitle>
+            <DialogTitle>{t("examples.editProfile")}</DialogTitle>
             <DialogDescription>
               Make changes to your profile here. Click save when you&apos;re
               done.
@@ -47,7 +49,7 @@ export function DialogDemo() {
             <DialogClose render={<Button variant="outline" />}>
               Cancel
             </DialogClose>
-            <Button type="submit">Save changes</Button>
+            <Button type="submit">{t("examples.saveChanges")}</Button>
           </DialogFooter>
         </DialogContent>
       </form>

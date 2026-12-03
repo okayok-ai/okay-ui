@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   BellIcon,
@@ -41,40 +42,41 @@ import {
 } from "@/styles/aria-nova/ui/command"
 
 export function CommandManyItems() {
+  const { t } = useTranslations()
+
   const [open, setOpen] = React.useState(false)
 
   return (
     <div className="flex flex-col gap-4">
       <Button onClick={() => setOpen(true)} variant="outline" className="w-fit">
-        Open Menu
-      </Button>
+        {t("examples.openMenuCapital")}</Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command>
-          <CommandInput placeholder="Type a command or search..." />
+          <CommandInput placeholder={t("examples.paf381432")} />
           <CommandList
             renderEmptyState={() => (
-              <CommandEmpty>No results found.</CommandEmpty>
+              <CommandEmpty>{t("examples.noResults")}</CommandEmpty>
             )}
           >
             <CommandGroup heading="Navigation">
               <CommandItem textValue="Home">
                 <HomeIcon />
-                <span>Home</span>
+                <span>{t("examples.home")}</span>
                 <CommandShortcut>⌘H</CommandShortcut>
               </CommandItem>
               <CommandItem textValue="Inbox">
                 <InboxIcon />
-                <span>Inbox</span>
+                <span>{t("examples.p44caf746")}</span>
                 <CommandShortcut>⌘I</CommandShortcut>
               </CommandItem>
               <CommandItem textValue="Documents">
                 <FileTextIcon />
-                <span>Documents</span>
+                <span>{t("examples.p687c8286")}</span>
                 <CommandShortcut>⌘D</CommandShortcut>
               </CommandItem>
               <CommandItem textValue="Folders">
                 <FolderIcon />
-                <span>Folders</span>
+                <span>{t("examples.p19adc47b")}</span>
                 <CommandShortcut>⌘F</CommandShortcut>
               </CommandItem>
             </CommandGroup>
@@ -82,32 +84,32 @@ export function CommandManyItems() {
             <CommandGroup heading="Actions">
               <CommandItem textValue="New File">
                 <PlusIcon />
-                <span>New File</span>
+                <span>{t("examples.pccaf85ee")}</span>
                 <CommandShortcut>⌘N</CommandShortcut>
               </CommandItem>
               <CommandItem textValue="New Folder">
                 <FolderPlusIcon />
-                <span>New Folder</span>
+                <span>{t("examples.pd8eddd70")}</span>
                 <CommandShortcut>⇧⌘N</CommandShortcut>
               </CommandItem>
               <CommandItem textValue="Copy">
                 <CopyIcon />
-                <span>Copy</span>
+                <span>{t("examples.copy")}</span>
                 <CommandShortcut>⌘C</CommandShortcut>
               </CommandItem>
               <CommandItem textValue="Cut">
                 <ScissorsIcon />
-                <span>Cut</span>
+                <span>{t("examples.p38d13bda")}</span>
                 <CommandShortcut>⌘X</CommandShortcut>
               </CommandItem>
               <CommandItem textValue="Paste">
                 <ClipboardPasteIcon />
-                <span>Paste</span>
+                <span>{t("examples.pdb248300")}</span>
                 <CommandShortcut>⌘V</CommandShortcut>
               </CommandItem>
               <CommandItem textValue="Delete">
                 <TrashIcon />
-                <span>Delete</span>
+                <span>{t("examples.delete")}</span>
                 <CommandShortcut>⌫</CommandShortcut>
               </CommandItem>
             </CommandGroup>
@@ -115,20 +117,20 @@ export function CommandManyItems() {
             <CommandGroup heading="View">
               <CommandItem textValue="Grid View">
                 <LayoutGridIcon />
-                <span>Grid View</span>
+                <span>{t("examples.p602bf129")}</span>
               </CommandItem>
               <CommandItem textValue="List View">
                 <ListIcon />
-                <span>List View</span>
+                <span>{t("examples.pfb1bde1b")}</span>
               </CommandItem>
               <CommandItem textValue="Zoom In">
                 <ZoomInIcon />
-                <span>Zoom In</span>
+                <span>{t("examples.pe59ac86a")}</span>
                 <CommandShortcut>⌘+</CommandShortcut>
               </CommandItem>
               <CommandItem textValue="Zoom Out">
                 <ZoomOutIcon />
-                <span>Zoom Out</span>
+                <span>{t("examples.p87af1da3")}</span>
                 <CommandShortcut>⌘-</CommandShortcut>
               </CommandItem>
             </CommandGroup>
@@ -136,45 +138,45 @@ export function CommandManyItems() {
             <CommandGroup heading="Account">
               <CommandItem textValue="Profile">
                 <UserIcon />
-                <span>Profile</span>
+                <span>{t("examples.profile")}</span>
                 <CommandShortcut>⌘P</CommandShortcut>
               </CommandItem>
               <CommandItem textValue="Billing">
                 <CreditCardIcon />
-                <span>Billing</span>
+                <span>{t("examples.billing")}</span>
                 <CommandShortcut>⌘B</CommandShortcut>
               </CommandItem>
               <CommandItem textValue="Settings">
                 <SettingsIcon />
-                <span>Settings</span>
+                <span>{t("examples.settings")}</span>
                 <CommandShortcut>⌘S</CommandShortcut>
               </CommandItem>
               <CommandItem textValue="Notifications">
                 <BellIcon />
-                <span>Notifications</span>
+                <span>{t("examples.notifications")}</span>
               </CommandItem>
               <CommandItem textValue="Help & Support">
                 <HelpCircleIcon />
-                <span>Help & Support</span>
+                <span>{t("examples.p2746ea55")}</span>
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
             <CommandGroup heading="Tools">
               <CommandItem textValue="Calculator">
                 <CalculatorIcon />
-                <span>Calculator</span>
+                <span>{t("examples.calculator")}</span>
               </CommandItem>
               <CommandItem textValue="Calendar">
                 <CalendarIcon />
-                <span>Calendar</span>
+                <span>{t("examples.calendar")}</span>
               </CommandItem>
               <CommandItem textValue="Image Editor">
                 <ImageIcon />
-                <span>Image Editor</span>
+                <span>{t("examples.p3cd4999d")}</span>
               </CommandItem>
               <CommandItem textValue="Code Editor">
                 <CodeIcon />
-                <span>Code Editor</span>
+                <span>{t("examples.p926f4277")}</span>
               </CommandItem>
             </CommandGroup>
           </CommandList>

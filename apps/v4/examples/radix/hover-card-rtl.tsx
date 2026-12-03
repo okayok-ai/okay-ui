@@ -24,6 +24,18 @@ const translations: Translations = {
       right: "Right",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      trigger: "Wireless Headphones",
+      name: "Wireless Headphones",
+      price: "$99.99",
+      left: "Left",
+      top: "顶部",
+      bottom: "底部",
+      right: "右侧",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

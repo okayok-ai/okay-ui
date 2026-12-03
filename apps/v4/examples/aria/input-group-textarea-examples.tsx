@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   ArrowUpIcon,
   CodeIcon,
@@ -23,6 +26,8 @@ import {
 import { Textarea } from "@/styles/aria-nova/ui/textarea"
 
 export function InputGroupTextareaExamples() {
+  const { t } = useTranslations()
+
   return (
     <FieldGroup>
       <Field>
@@ -31,15 +36,15 @@ export function InputGroupTextareaExamples() {
         </FieldLabel>
         <Textarea
           id="textarea-header-footer-12"
-          placeholder="Enter your text here..."
+          placeholder={t("examples.p8b4539a5")}
         />
       </Field>
       <Field>
-        <FieldLabel htmlFor="textarea-header-footer-13">Input Group</FieldLabel>
+        <FieldLabel htmlFor="textarea-header-footer-13">{t("examples.p96038a1d")}</FieldLabel>
         <InputGroup>
           <InputGroupTextarea
             id="textarea-header-footer-13"
-            placeholder="Enter your text here..."
+            placeholder={t("examples.p8b4539a5")}
           />
         </InputGroup>
         <FieldDescription>
@@ -47,11 +52,11 @@ export function InputGroupTextareaExamples() {
         </FieldDescription>
       </Field>
       <Field data-invalid="true">
-        <FieldLabel htmlFor="textarea-header-footer-14">Invalid</FieldLabel>
+        <FieldLabel htmlFor="textarea-header-footer-14">{t("examples.p54e07aad")}</FieldLabel>
         <InputGroup>
           <InputGroupTextarea
             id="textarea-header-footer-14"
-            placeholder="Enter your text here..."
+            placeholder={t("examples.p8b4539a5")}
             aria-invalid="true"
           />
         </InputGroup>
@@ -60,11 +65,11 @@ export function InputGroupTextareaExamples() {
         </FieldDescription>
       </Field>
       <Field data-disabled="true">
-        <FieldLabel htmlFor="textarea-header-footer-15">Disabled</FieldLabel>
+        <FieldLabel htmlFor="textarea-header-footer-15">{t("examples.disabled")}</FieldLabel>
         <InputGroup>
           <InputGroupTextarea
             id="textarea-header-footer-15"
-            placeholder="Enter your text here..."
+            placeholder={t("examples.p8b4539a5")}
             disabled
           />
         </InputGroup>
@@ -73,11 +78,11 @@ export function InputGroupTextareaExamples() {
         </FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="prompt-31">Addon (block-start)</FieldLabel>
+        <FieldLabel htmlFor="prompt-31">{t("examples.p1558e012")}</FieldLabel>
         <InputGroup>
           <InputGroupTextarea id="prompt-31" />
           <InputGroupAddon align="block-start">
-            <InputGroupText>Ask, Search or Chat...</InputGroupText>
+            <InputGroupText>{t("examples.pecc9dbb3")}</InputGroupText>
             <InfoIcon className="ml-auto text-muted-foreground" />
           </InputGroupAddon>
         </InputGroup>
@@ -92,7 +97,7 @@ export function InputGroupTextareaExamples() {
         <InputGroup>
           <InputGroupTextarea
             id="textarea-header-footer-30"
-            placeholder="Enter your text here..."
+            placeholder={t("examples.p8b4539a5")}
           />
           <InputGroupAddon align="block-end">
             <InputGroupText>0/280 characters</InputGroupText>
@@ -102,23 +107,22 @@ export function InputGroupTextareaExamples() {
               className="ml-auto rounded-full"
             >
               <ArrowUpIcon />
-              <span className="sr-only">Send</span>
+              <span className="sr-only">{t("examples.send")}</span>
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="textarea-comment-31">Addon (Buttons)</FieldLabel>
+        <FieldLabel htmlFor="textarea-comment-31">{t("examples.pb43a5f98")}</FieldLabel>
         <InputGroup>
           <InputGroupTextarea
             id="textarea-comment-31"
-            placeholder="Share your thoughts..."
+            placeholder={t("examples.p10302743")}
             className="min-h-[120px]"
           />
           <InputGroupAddon align="block-end">
             <InputGroupButton variant="ghost" className="ml-auto" size="sm">
-              Cancel
-            </InputGroupButton>
+              {t("examples.cancel")}</InputGroupButton>
             <InputGroupButton variant="default" size="sm">
               Post Comment
             </InputGroupButton>
@@ -126,7 +130,7 @@ export function InputGroupTextareaExamples() {
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="textarea-code-32">Code Editor</FieldLabel>
+        <FieldLabel htmlFor="textarea-code-32">{t("examples.p926f4277")}</FieldLabel>
         <InputGroup>
           <InputGroupTextarea
             id="textarea-code-32"
@@ -146,8 +150,8 @@ export function InputGroupTextareaExamples() {
             </InputGroupButton>
           </InputGroupAddon>
           <InputGroupAddon align="block-end" className="border-t">
-            <InputGroupText>Line 1, Column 1</InputGroupText>
-            <InputGroupText className="ml-auto">JavaScript</InputGroupText>
+            <InputGroupText>{t("examples.p9143eb5b")}</InputGroupText>
+            <InputGroupText className="ml-auto">{t("examples.pee620923")}</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
       </Field>

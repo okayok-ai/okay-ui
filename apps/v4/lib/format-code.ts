@@ -9,7 +9,37 @@ import {
 } from "shadcn/utils"
 import { Project, ScriptKind, type SourceFile } from "ts-morph"
 
+import { type Locale } from "@/lib/i18n/locales"
+import { getMessages, translate } from "@/lib/i18n/messages"
 import { BASES } from "@/registry/bases"
+
+/** 代码块里的示例句子跟当前语言走，并去掉翻译调用。 */
+function restoreExampleCopy(code: string, locale: Locale) {
+  const messages = getMessages(locale)
+  code = code.replace(
+    /(=)?\{t\("(examples\.[^"]+)"\)\}/g,
+    (match, equals: string | undefined, key: string) => {
+      const text = translate(messages, key)
+      if (text === key) {
+        return match
+      }
+      if (equals) {
+        const escaped = text.replaceAll("\\", "\\\\").replaceAll('"', '\\"')
+        return `="${escaped}"`
+      }
+      return text
+    }
+  )
+  code = code.replace(
+    /^import \{ useTranslations \} from "@\/lib\/i18n\/use-translations"\n+/,
+    ""
+  )
+  code = code.replace(/^[ \t]*const \{ t \} = useTranslations\(\)\n/gm, "")
+  if (!/\buse[A-Z]\w*\s*\(/.test(code) && !/\bReact\.use[A-Z]/.test(code)) {
+    code = code.replace(/^"use client"\n+/, "")
+  }
+  return code
+}
 
 function getStyleFromStyleName(styleName: string) {
   const base = BASES.find((base) => styleName.startsWith(`${base.name}-`))
@@ -80,7 +110,12 @@ async function getStyleMap(styleName: string) {
   }
 }
 
-export async function formatCode(code: string, styleName: string) {
+export async function formatCode(
+  code: string,
+  styleName: string,
+  locale: Locale = "en"
+) {
+  code = restoreExampleCopy(code, locale)
   code = code.replaceAll(`@/registry/${styleName}/`, "@/components/")
 
   // Always rewrite the legacy tree so src-based sources render clean imports

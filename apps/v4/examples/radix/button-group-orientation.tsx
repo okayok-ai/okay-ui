@@ -1,13 +1,15 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { MinusIcon, PlusIcon } from "lucide-react"
 
 import { Button } from "@/styles/radix-nova/ui/button"
 import { ButtonGroup } from "@/styles/radix-nova/ui/button-group"
 
 export default function ButtonGroupOrientation() {
+  const { t } = useTranslations()
   return (
     <ButtonGroup
       orientation="vertical"
-      aria-label="Media controls"
+      aria-label={t("examples.pf6f98cdf")}
       className="h-fit"
     >
       <Button variant="outline" size="icon">

@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { InboxIcon } from "lucide-react"
 
 import {
@@ -9,6 +10,7 @@ import {
 } from "@/styles/base-nova/ui/item"
 
 export function ItemVariant() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-md flex-col gap-6">
       <Item>
@@ -16,7 +18,7 @@ export function ItemVariant() {
           <InboxIcon />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Default Variant</ItemTitle>
+          <ItemTitle>{t("examples.p3697bae8")}</ItemTitle>
           <ItemDescription>
             Transparent background with no border.
           </ItemDescription>
@@ -27,7 +29,7 @@ export function ItemVariant() {
           <InboxIcon />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Outline Variant</ItemTitle>
+          <ItemTitle>{t("examples.p764097c5")}</ItemTitle>
           <ItemDescription>
             Outlined style with a visible border.
           </ItemDescription>
@@ -38,7 +40,7 @@ export function ItemVariant() {
           <InboxIcon />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Muted Variant</ItemTitle>
+          <ItemTitle>{t("examples.p0719820e")}</ItemTitle>
           <ItemDescription>
             Muted background for secondary content.
           </ItemDescription>

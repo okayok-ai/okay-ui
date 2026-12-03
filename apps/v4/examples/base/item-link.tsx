@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ChevronRightIcon, ExternalLinkIcon } from "lucide-react"
 
 import {
@@ -9,11 +10,12 @@ import {
 } from "@/styles/base-nova/ui/item"
 
 export function ItemLink() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
       <Item render={<a href="#" />}>
         <ItemContent>
-          <ItemTitle>Visit our documentation</ItemTitle>
+          <ItemTitle>{t("examples.p51a26b48")}</ItemTitle>
           <ItemDescription>
             Learn how to get started with our components.
           </ItemDescription>
@@ -27,7 +29,7 @@ export function ItemLink() {
         render={<a href="#" target="_blank" rel="noopener noreferrer" />}
       >
         <ItemContent>
-          <ItemTitle>External resource</ItemTitle>
+          <ItemTitle>{t("examples.pb0c1dad4")}</ItemTitle>
           <ItemDescription>
             Opens in a new tab with security attributes.
           </ItemDescription>

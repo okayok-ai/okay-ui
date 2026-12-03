@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Pressable } from "react-aria-components"
 
 import {
@@ -10,6 +11,8 @@ import {
 } from "@/styles/aria-nova/ui/context-menu"
 
 export function ContextMenuBasic() {
+  const { t } = useTranslations()
+
   return (
     <ContextMenuTrigger>
       <Pressable>
@@ -27,9 +30,9 @@ export function ContextMenuBasic() {
       </Pressable>
       <ContextMenu>
         <ContextMenuGroup>
-          <ContextMenuItem>Back</ContextMenuItem>
-          <ContextMenuItem isDisabled>Forward</ContextMenuItem>
-          <ContextMenuItem>Reload</ContextMenuItem>
+          <ContextMenuItem>{t("examples.back")}</ContextMenuItem>
+          <ContextMenuItem isDisabled>{t("examples.forward")}</ContextMenuItem>
+          <ContextMenuItem>{t("examples.reload")}</ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenu>
     </ContextMenuTrigger>

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -31,6 +33,7 @@ const itemLabels: Record<string, string> = {
 }
 
 export function QuestionnaireControlled() {
+  const { t } = useTranslations()
   const [item, setItem] = React.useState("scope")
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -62,7 +65,7 @@ export function QuestionnaireControlled() {
         <QuestionnaireProgress />
 
         <QuestionnaireItem name="scope" required>
-          <QuestionnaireTitle>What may the agent change?</QuestionnaireTitle>
+          <QuestionnaireTitle>{t("examples.p38036213")}</QuestionnaireTitle>
           <QuestionnaireDescription>
             The host stores the active checkpoint while Questionnaire navigates.
           </QuestionnaireDescription>
@@ -118,8 +121,8 @@ export function QuestionnaireControlled() {
 
         <QuestionnaireActions>
           <QuestionnairePrevious />
-          <QuestionnaireNext>Next</QuestionnaireNext>
-          <QuestionnaireSubmit>Save workflow</QuestionnaireSubmit>
+          <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
+          <QuestionnaireSubmit>{t("examples.p3426751c")}</QuestionnaireSubmit>
         </QuestionnaireActions>
       </Questionnaire>
     </div>

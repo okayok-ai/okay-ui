@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ChevronDownIcon } from "@/registry/icons/__lucide__"
 import { Button } from "@/styles/base-nova/ui/button"
 import { Card, CardContent } from "@/styles/base-nova/ui/card"
@@ -8,6 +9,7 @@ import {
 } from "@/styles/base-nova/ui/collapsible"
 
 export function CollapsibleBasic() {
+  const { t } = useTranslations()
   return (
     <Card className="mx-auto w-full max-w-sm">
       <CardContent>
@@ -23,7 +25,7 @@ export function CollapsibleBasic() {
               This panel can be expanded or collapsed to reveal additional
               content.
             </div>
-            <Button size="xs">Learn More</Button>
+            <Button size="xs">{t("examples.p378cbbf5")}</Button>
           </CollapsibleContent>
         </Collapsible>
       </CardContent>

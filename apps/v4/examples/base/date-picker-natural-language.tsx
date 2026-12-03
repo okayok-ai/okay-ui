@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { parseDate } from "chrono-node"
 import { CalendarIcon } from "lucide-react"
@@ -31,6 +33,7 @@ function formatDate(date: Date | undefined) {
 }
 
 export function DatePickerNaturalLanguage() {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState(false)
   const [value, setValue] = React.useState("In 2 days")
   const [date, setDate] = React.useState<Date | undefined>(
@@ -39,12 +42,12 @@ export function DatePickerNaturalLanguage() {
 
   return (
     <Field className="mx-auto max-w-xs">
-      <FieldLabel htmlFor="date-optional">Schedule Date</FieldLabel>
+      <FieldLabel htmlFor="date-optional">{t("examples.p7a417593")}</FieldLabel>
       <InputGroup>
         <InputGroupInput
           id="date-optional"
           value={value}
-          placeholder="Tomorrow or next week"
+          placeholder={t("examples.p1947d638")}
           onChange={(e) => {
             setValue(e.target.value)
             const date = parseDate(e.target.value)
@@ -67,12 +70,12 @@ export function DatePickerNaturalLanguage() {
                   id="date-picker"
                   variant="ghost"
                   size="icon-xs"
-                  aria-label="Select date"
+                  aria-label={t("examples.pb84a6ecb")}
                 />
               }
             >
               <CalendarIcon />
-              <span className="sr-only">Select date</span>
+              <span className="sr-only">{t("examples.pb84a6ecb")}</span>
             </PopoverTrigger>
             <PopoverContent
               className="w-auto overflow-hidden p-0"

@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { TerminalIcon } from "lucide-react"
 
 import { CodeBlock, CodeBlockContent } from "@/styles/aria-rhea/ui/code-block"
@@ -12,6 +13,7 @@ import {
 } from "@/styles/aria-rhea/ui/trace"
 
 export function ToolBasic() {
+  const { t } = useTranslations()
   return (
     <Trace className="max-w-sm">
       <TraceCollapsible>
@@ -20,7 +22,7 @@ export function ToolBasic() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>Ran git status --short</TraceTitle>
+            <TraceTitle>{t("examples.pbbd9372e")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>

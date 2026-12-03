@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { SearchIcon } from "lucide-react"
 
 import {
@@ -8,10 +9,11 @@ import {
 import { Kbd } from "@/styles/radix-nova/ui/kbd"
 
 export default function KbdInputGroup() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-xs flex-col gap-6">
       <InputGroup>
-        <InputGroupInput placeholder="Search..." />
+        <InputGroupInput placeholder={t("command.search")} />
         <InputGroupAddon>
           <SearchIcon />
         </InputGroupAddon>

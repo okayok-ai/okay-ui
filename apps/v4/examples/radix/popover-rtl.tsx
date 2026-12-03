@@ -26,6 +26,17 @@ const translations: Translations = {
       right: "Right",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      title: "尺寸",
+      description: "Set the dimensions for the layer.",
+      left: "Left",
+      top: "顶部",
+      bottom: "底部",
+      right: "右侧",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

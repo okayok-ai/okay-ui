@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { GlobeIcon } from "lucide-react"
 
 import {
@@ -52,15 +54,16 @@ const timezones = [
 ] as const
 
 export function ComboxboxInputGroup() {
+  const { t } = useTranslations()
   return (
     <Combobox items={timezones}>
-      <ComboboxInput placeholder="Select a timezone">
+      <ComboboxInput placeholder={t("examples.p74506255")}>
         <InputGroupAddon>
           <GlobeIcon />
         </InputGroupAddon>
       </ComboboxInput>
       <ComboboxContent alignOffset={-28} className="w-60">
-        <ComboboxEmpty>No timezones found.</ComboboxEmpty>
+        <ComboboxEmpty>{t("examples.pad997224")}</ComboboxEmpty>
         <ComboboxList>
           {(group) => (
             <ComboboxGroup key={group.value} items={group.items}>

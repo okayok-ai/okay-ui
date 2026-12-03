@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   ContextMenu,
   ContextMenuContent,
@@ -7,6 +10,8 @@ import {
 } from "@/styles/radix-nova/ui/context-menu"
 
 export function ContextMenuBasic() {
+  const { t } = useTranslations()
+
   return (
     <ContextMenu>
       <ContextMenuTrigger className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm">
@@ -19,9 +24,9 @@ export function ContextMenuBasic() {
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuGroup>
-          <ContextMenuItem>Back</ContextMenuItem>
-          <ContextMenuItem disabled>Forward</ContextMenuItem>
-          <ContextMenuItem>Reload</ContextMenuItem>
+          <ContextMenuItem>{t("examples.back")}</ContextMenuItem>
+          <ContextMenuItem disabled>{t("examples.forward")}</ContextMenuItem>
+          <ContextMenuItem>{t("examples.reload")}</ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>

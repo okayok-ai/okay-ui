@@ -34,6 +34,20 @@ const translations: Translations = {
       loginWithGoogle: "Login with Google",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      title: "登录你的账户",
+      description: "Enter your email below to login to your account",
+      signUp: "注册",
+      email: "邮箱",
+      emailPlaceholder: "m@example.com",
+      password: "密码",
+      forgotPassword: "Forgot your password?",
+      login: "登录",
+      loginWithGoogle: "Login with Google",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

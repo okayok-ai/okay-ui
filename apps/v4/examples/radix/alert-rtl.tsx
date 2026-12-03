@@ -25,6 +25,17 @@ const translations: Translations = {
         "We've added dark mode support. You can enable it in your account settings.",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      paymentTitle: "付款成功",
+      paymentDescription:
+        "Your payment of $29.99 has been processed. A receipt has been sent to your email address.",
+      featureTitle: "有新功能可用",
+      featureDescription:
+        "We've added dark mode support. You can enable it in your account settings.",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

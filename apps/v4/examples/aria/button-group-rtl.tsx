@@ -47,6 +47,22 @@ const translations: Translations = {
       trash: "Trash",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      archive: "归档",
+      report: "举报",
+      snooze: "稍后提醒",
+      markAsRead: "Mark as Read",
+      addToCalendar: "Add to Calendar",
+      addToList: "Add to List",
+      labelAs: "Label As...",
+      personal: "个人",
+      work: "工作",
+      other: "其他",
+      trash: "Trash",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

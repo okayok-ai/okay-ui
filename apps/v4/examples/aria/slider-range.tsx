@@ -1,9 +1,11 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Slider } from "@/styles/aria-nova/ui/slider"
 
 export function SliderRange() {
+  const { t } = useTranslations()
   return (
     <Slider
-      aria-label="Range"
+      aria-label={t("examples.pa16c5bbe")}
       defaultValue={[25, 50]}
       maxValue={100}
       step={5}

@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Card,
   CardContent,
@@ -13,18 +16,20 @@ import {
 } from "@/styles/radix-nova/ui/tabs"
 
 export function TabsDemo() {
+  const { t } = useTranslations()
+
   return (
     <Tabs defaultValue="overview" className="w-[400px]">
       <TabsList>
-        <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="analytics">Analytics</TabsTrigger>
-        <TabsTrigger value="reports">Reports</TabsTrigger>
-        <TabsTrigger value="settings">Settings</TabsTrigger>
+        <TabsTrigger value="overview">{t("examples.overview")}</TabsTrigger>
+        <TabsTrigger value="analytics">{t("examples.analytics")}</TabsTrigger>
+        <TabsTrigger value="reports">{t("examples.reports")}</TabsTrigger>
+        <TabsTrigger value="settings">{t("examples.settings")}</TabsTrigger>
       </TabsList>
       <TabsContent value="overview">
         <Card>
           <CardHeader>
-            <CardTitle>Overview</CardTitle>
+            <CardTitle>{t("examples.overview")}</CardTitle>
             <CardDescription>
               View your key metrics and recent project activity. Track progress
               across all your active projects.
@@ -38,7 +43,7 @@ export function TabsDemo() {
       <TabsContent value="analytics">
         <Card>
           <CardHeader>
-            <CardTitle>Analytics</CardTitle>
+            <CardTitle>{t("examples.analytics")}</CardTitle>
             <CardDescription>
               Track performance and user engagement metrics. Monitor trends and
               identify growth opportunities.
@@ -52,7 +57,7 @@ export function TabsDemo() {
       <TabsContent value="reports">
         <Card>
           <CardHeader>
-            <CardTitle>Reports</CardTitle>
+            <CardTitle>{t("examples.reports")}</CardTitle>
             <CardDescription>
               Generate and download your detailed reports. Export data in
               multiple formats for analysis.
@@ -66,7 +71,7 @@ export function TabsDemo() {
       <TabsContent value="settings">
         <Card>
           <CardHeader>
-            <CardTitle>Settings</CardTitle>
+            <CardTitle>{t("examples.settings")}</CardTitle>
             <CardDescription>
               Manage your account preferences and options. Customize your
               experience to fit your needs.

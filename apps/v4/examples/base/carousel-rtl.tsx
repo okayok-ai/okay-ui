@@ -20,6 +20,10 @@ const translations: Translations = {
     dir: "ltr",
     values: {},
   },
+  zh: {
+    dir: "ltr",
+    values: {},
+  },
   ar: {
     dir: "rtl",
     values: {},

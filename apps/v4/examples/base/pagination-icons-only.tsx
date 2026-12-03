@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Field, FieldLabel } from "@/styles/base-nova/ui/field"
 import {
   Pagination,
@@ -16,10 +17,11 @@ import {
 } from "@/styles/base-nova/ui/select"
 
 export function PaginationIconsOnly() {
+  const { t } = useTranslations()
   return (
     <div className="flex items-center justify-between gap-4">
       <Field orientation="horizontal" className="w-fit">
-        <FieldLabel htmlFor="select-rows-per-page">Rows per page</FieldLabel>
+        <FieldLabel htmlFor="select-rows-per-page">{t("examples.paf2f9c1b")}</FieldLabel>
         <Select defaultValue="25">
           <SelectTrigger className="w-20" id="select-rows-per-page">
             <SelectValue />

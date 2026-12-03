@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   ArchiveIcon,
@@ -30,24 +31,26 @@ import {
 } from "@/styles/radix-nova/ui/dropdown-menu"
 
 export default function ButtonGroupDemo() {
+  const { t } = useTranslations()
+
   const [label, setLabel] = React.useState("personal")
 
   return (
     <ButtonGroup>
       <ButtonGroup className="hidden sm:flex">
-        <Button variant="outline" size="icon" aria-label="Go Back">
+        <Button variant="outline" size="icon" aria-label={t("examples.pf03e2d07")}>
           <ArrowLeftIcon />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">Archive</Button>
-        <Button variant="outline">Report</Button>
+        <Button variant="outline">{t("examples.archive")}</Button>
+        <Button variant="outline">{t("examples.pee45c303")}</Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">Snooze</Button>
+        <Button variant="outline">{t("examples.pe2b51688")}</Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="icon" aria-label="More Options">
+            <Button variant="outline" size="icon" aria-label={t("examples.pe36f592d")}>
               <MoreHorizontalIcon />
             </Button>
           </DropdownMenuTrigger>
@@ -59,8 +62,7 @@ export default function ButtonGroupDemo() {
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <ArchiveIcon />
-                Archive
-              </DropdownMenuItem>
+                {t("examples.archive")}</DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>

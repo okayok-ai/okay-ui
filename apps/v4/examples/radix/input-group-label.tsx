@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { InfoIcon } from "lucide-react"
 
 import {
@@ -14,10 +17,12 @@ import {
 } from "@/styles/radix-nova/ui/tooltip"
 
 export default function InputGroupLabel() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid w-full max-w-sm gap-4">
       <InputGroup>
-        <InputGroupInput id="email" placeholder="shadcn" />
+        <InputGroupInput id="email" placeholder={t("footer.shadcn")} />
         <InputGroupAddon>
           <Label htmlFor="email">@</Label>
         </InputGroupAddon>
@@ -26,13 +31,12 @@ export default function InputGroupLabel() {
         <InputGroupInput id="email-2" placeholder="shadcn@vercel.com" />
         <InputGroupAddon align="block-start">
           <Label htmlFor="email-2" className="text-foreground">
-            Email
-          </Label>
+            {t("examples.email")}</Label>
           <Tooltip>
             <TooltipTrigger asChild>
               <InputGroupButton
                 variant="ghost"
-                aria-label="Help"
+                aria-label={t("examples.pc47ae153")}
                 className="ml-auto rounded-full"
                 size="icon-xs"
               >
@@ -40,7 +44,7 @@ export default function InputGroupLabel() {
               </InputGroupButton>
             </TooltipTrigger>
             <TooltipContent>
-              <p>We&apos;ll use this to send you notifications</p>
+              <p>{t("examples.pccb2c917")}</p>
             </TooltipContent>
           </Tooltip>
         </InputGroupAddon>

@@ -1,17 +1,22 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Marker, MarkerContent, MarkerIcon } from "@/styles/aria-rhea/ui/marker"
 import { Spinner } from "@/styles/aria-rhea/ui/spinner"
 
 export function ShimmerMarker() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
       <Marker role="status">
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent className="shimmer">Thinking...</MarkerContent>
+        <MarkerContent className="shimmer">{t("examples.thinking")}</MarkerContent>
       </Marker>
       <Marker variant="separator" role="status">
-        <MarkerContent className="shimmer">Reading 4 files</MarkerContent>
+        <MarkerContent className="shimmer">{t("examples.p23f538a2")}</MarkerContent>
       </Marker>
     </div>
   )

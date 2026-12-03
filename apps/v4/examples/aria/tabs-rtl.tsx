@@ -46,6 +46,31 @@ const translations: Translations = {
       settingsContent: "Configure notifications, security, and themes.",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      overview: "概览",
+      analytics: "分析",
+      reports: "报告",
+      settings: "设置",
+      overviewTitle: "概览",
+      overviewDesc:
+        "View your key metrics and recent project activity. Track progress across all your active projects.",
+      overviewContent: "You have 12 active projects and 3 pending tasks.",
+      analyticsTitle: "分析",
+      analyticsDesc:
+        "Track performance and user engagement metrics. Monitor trends and identify growth opportunities.",
+      analyticsContent: "Page views are up 25% compared to last month.",
+      reportsTitle: "报告",
+      reportsDesc:
+        "Generate and download your detailed reports. Export data in multiple formats for analysis.",
+      reportsContent: "You have 5 reports ready and available to export.",
+      settingsTitle: "设置",
+      settingsDesc:
+        "Manage your account preferences and options. Customize your experience to fit your needs.",
+      settingsContent: "Configure notifications, security, and themes.",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

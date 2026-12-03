@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { cn } from "cn"
 
@@ -27,6 +28,8 @@ import { Input } from "@/styles/base-rhea/ui/input"
 import { Label } from "@/styles/base-rhea/ui/label"
 
 export function DrawerDialogDemo() {
+  const { t } = useTranslations()
+
   const [open, setOpen] = React.useState(false)
   const isDesktop = useMediaQuery("(min-width: 768px)")
 
@@ -38,11 +41,9 @@ export function DrawerDialogDemo() {
         </DialogTrigger>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>Edit profile</DialogTitle>
+            <DialogTitle>{t("examples.editProfile")}</DialogTitle>
             <DialogDescription>
-              Make changes to your profile here. Click save when you&apos;re
-              done.
-            </DialogDescription>
+              {t("examples.profileDescription")}</DialogDescription>
           </DialogHeader>
           <ProfileForm />
         </DialogContent>
@@ -57,10 +58,9 @@ export function DrawerDialogDemo() {
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader className="text-left">
-          <DrawerTitle>Edit profile</DrawerTitle>
+          <DrawerTitle>{t("examples.editProfile")}</DrawerTitle>
           <DrawerDescription>
-            Make changes to your profile here. Click save when you&apos;re done.
-          </DrawerDescription>
+            {t("examples.profileDescription")}</DrawerDescription>
         </DrawerHeader>
         <ProfileForm className="p-4" />
       </DrawerContent>
@@ -69,17 +69,19 @@ export function DrawerDialogDemo() {
 }
 
 function ProfileForm({ className }: React.ComponentProps<"form">) {
+  const { t } = useTranslations()
+
   return (
     <form className={cn("grid items-start gap-6", className)}>
       <div className="grid gap-3">
-        <Label htmlFor="email">Email</Label>
+        <Label htmlFor="email">{t("examples.email")}</Label>
         <Input type="email" id="email" defaultValue="shadcn@example.com" />
       </div>
       <div className="grid gap-3">
-        <Label htmlFor="username">Username</Label>
+        <Label htmlFor="username">{t("examples.username")}</Label>
         <Input id="username" defaultValue="@shadcn" />
       </div>
-      <Button type="submit">Save changes</Button>
+      <Button type="submit">{t("examples.saveChanges")}</Button>
     </form>
   )
 }

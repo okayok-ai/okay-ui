@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
   Popover,
@@ -9,6 +12,8 @@ import {
 } from "@/styles/base-nova/ui/popover"
 
 export function PopoverBasic() {
+  const { t } = useTranslations()
+
   return (
     <>
       <Popover>
@@ -17,7 +22,7 @@ export function PopoverBasic() {
         </PopoverTrigger>
         <PopoverContent align="start">
           <PopoverHeader>
-            <PopoverTitle>Dimensions</PopoverTitle>
+            <PopoverTitle>{t("examples.dimensions")}</PopoverTitle>
             <PopoverDescription>
               Set the dimensions for the layer.
             </PopoverDescription>

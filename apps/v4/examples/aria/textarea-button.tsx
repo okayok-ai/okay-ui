@@ -1,11 +1,13 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/aria-nova/ui/button"
 import { Textarea } from "@/styles/aria-nova/ui/textarea"
 
 export function TextareaButton() {
+  const { t } = useTranslations()
   return (
     <div className="grid w-full gap-2">
-      <Textarea placeholder="Type your message here." />
-      <Button>Send message</Button>
+      <Textarea placeholder={t("examples.p70bccb10")} />
+      <Button>{t("examples.pc70a890d")}</Button>
     </div>
   )
 }

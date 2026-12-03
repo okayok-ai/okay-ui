@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import { Bubble, BubbleContent } from "@/styles/aria-rhea/ui/bubble"
@@ -61,6 +63,7 @@ const positions = [
 }>
 
 export function MessageScrollerOpeningPosition() {
+  const { t } = useTranslations()
   const [positionKey, setPositionKey] = React.useState(0)
   const [position, setPosition] = React.useState<
     "start" | "end" | "last-anchor"
@@ -70,7 +73,7 @@ export function MessageScrollerOpeningPosition() {
     <div className="relative flex flex-col gap-4">
       <Card className="mx-auto h-140 w-full max-w-sm gap-0">
         <CardHeader className="gap-1 border-b">
-          <CardTitle>Opening Position</CardTitle>
+          <CardTitle>{t("examples.p929d0dcd")}</CardTitle>
           <CardDescription>
             Choose where a saved transcript opens.
           </CardDescription>

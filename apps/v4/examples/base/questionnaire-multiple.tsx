@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -29,6 +31,7 @@ const items = [
 ] as const
 
 export function QuestionnaireMultiple() {
+  const { t } = useTranslations()
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
@@ -71,7 +74,7 @@ export function QuestionnaireMultiple() {
       </QuestionnaireItem>
 
       <QuestionnaireActions>
-        <QuestionnaireSubmit>Share context</QuestionnaireSubmit>
+        <QuestionnaireSubmit>{t("examples.pce3c870c")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

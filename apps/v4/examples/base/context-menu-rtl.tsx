@@ -47,6 +47,28 @@ const translations: Translations = {
       colm: "Colm Tuite",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      rightClick: "Right click here",
+      longPress: "Long press here",
+      navigation: "Navigation",
+      back: "返回",
+      forward: "前进",
+      reload: "重新加载",
+      moreTools: "更多工具",
+      savePage: "保存页面…",
+      createShortcut: "创建快捷方式…",
+      nameWindow: "命名窗口…",
+      developerTools: "开发者工具",
+      delete: "删除",
+      showBookmarks: "显示书签",
+      showFullUrls: "显示完整网址",
+      people: "人员",
+      pedro: "Pedro Duarte",
+      colm: "Colm Tuite",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

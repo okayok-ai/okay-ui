@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Drawer,
@@ -13,6 +16,8 @@ import {
 const DRAWER_SIDES = ["top", "right", "bottom", "left"] as const
 
 export function DrawerWithSides() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex flex-wrap gap-2">
       {DRAWER_SIDES.map((side) => (
@@ -29,7 +34,7 @@ export function DrawerWithSides() {
           </DrawerTrigger>
           <DrawerContent className="data-[vaul-drawer-direction=bottom]:max-h-[50vh] data-[vaul-drawer-direction=top]:max-h-[50vh]">
             <DrawerHeader>
-              <DrawerTitle>Move Goal</DrawerTitle>
+              <DrawerTitle>{t("examples.pcd430bc0")}</DrawerTitle>
               <DrawerDescription>
                 Set your daily activity goal.
               </DrawerDescription>
@@ -52,9 +57,9 @@ export function DrawerWithSides() {
               ))}
             </div>
             <DrawerFooter>
-              <Button>Submit</Button>
+              <Button>{t("examples.submit")}</Button>
               <DrawerClose asChild>
-                <Button variant="outline">Cancel</Button>
+                <Button variant="outline">{t("examples.cancel")}</Button>
               </DrawerClose>
             </DrawerFooter>
           </DrawerContent>

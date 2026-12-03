@@ -1,15 +1,20 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   NativeSelect,
   NativeSelectOption,
 } from "@/styles/radix-nova/ui/native-select"
 
 export function NativeSelectDisabled() {
+  const { t } = useTranslations()
+
   return (
     <NativeSelect disabled>
-      <NativeSelectOption value="">Disabled</NativeSelectOption>
-      <NativeSelectOption value="apple">Apple</NativeSelectOption>
-      <NativeSelectOption value="banana">Banana</NativeSelectOption>
-      <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
+      <NativeSelectOption value="">{t("examples.disabled")}</NativeSelectOption>
+      <NativeSelectOption value="apple">{t("examples.p476432a3")}</NativeSelectOption>
+      <NativeSelectOption value="banana">{t("examples.pfc6fae10")}</NativeSelectOption>
+      <NativeSelectOption value="blueberry">{t("examples.pcf4c8275")}</NativeSelectOption>
     </NativeSelect>
   )
 }

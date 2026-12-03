@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { ChevronDownIcon } from "lucide-react"
 
 import {
@@ -19,6 +21,7 @@ import {
 } from "@/styles/aria-nova/ui/sidebar"
 
 export default function AppSidebar() {
+  const { t } = useTranslations()
   return (
     <SidebarProvider>
       <Sidebar>
@@ -32,10 +35,10 @@ export default function AppSidebar() {
                 </SidebarMenuButton>
                 <DropdownMenu className="w-(--radix-popper-anchor-width)">
                   <DropdownMenuItem>
-                    <span>Acme Inc</span>
+                    <span>{t("examples.pb5592a40")}</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <span>Acme Corp.</span>
+                    <span>{t("examples.pf8dee9f8")}</span>
                   </DropdownMenuItem>
                 </DropdownMenu>
               </DropdownMenuTrigger>

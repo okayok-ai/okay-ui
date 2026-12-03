@@ -53,6 +53,41 @@ const translations: Translations = {
       docs: "Docs",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      gettingStarted: "开始使用",
+      introduction: "介绍",
+      introductionDesc: "Re-usable components built with Tailwind CSS.",
+      installation: "安装",
+      installationDesc: "How to install dependencies and structure your app.",
+      typography: "排版",
+      typographyDesc: "Styles for headings, paragraphs, lists...etc",
+      components: "组件",
+      alertDialog: "Alert Dialog",
+      alertDialogDesc:
+        "A modal dialog that interrupts the user with important content and expects a response.",
+      hoverCard: "悬停卡片",
+      hoverCardDesc:
+        "For sighted users to preview content available behind a link.",
+      progress: "进度",
+      progressDesc:
+        "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+      scrollArea: "Scroll-area",
+      scrollAreaDesc: "Visually or semantically separates content.",
+      tabs: "Tabs",
+      tabsDesc:
+        "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+      tooltip: "文字提示",
+      tooltipDesc:
+        "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+      withIcon: "带图标",
+      backlog: "Backlog",
+      toDo: "To Do",
+      done: "完成",
+      docs: "文档",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

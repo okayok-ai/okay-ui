@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { format } from "date-fns"
 import { ChevronDownIcon } from "lucide-react"
@@ -15,13 +17,14 @@ import {
 } from "@/styles/base-nova/ui/popover"
 
 export function DatePickerTime() {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState(false)
   const [date, setDate] = React.useState<Date | undefined>(undefined)
 
   return (
     <FieldGroup className="mx-auto max-w-xs flex-row">
       <Field>
-        <FieldLabel htmlFor="date-picker-optional">Date</FieldLabel>
+        <FieldLabel htmlFor="date-picker-optional">{t("examples.peb9a4bc1")}</FieldLabel>
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger
             render={
@@ -50,7 +53,7 @@ export function DatePickerTime() {
         </Popover>
       </Field>
       <Field className="w-32">
-        <FieldLabel htmlFor="time-picker-optional">Time</FieldLabel>
+        <FieldLabel htmlFor="time-picker-optional">{t("examples.p6c82e6dd")}</FieldLabel>
         <Input
           type="time"
           id="time-picker-optional"

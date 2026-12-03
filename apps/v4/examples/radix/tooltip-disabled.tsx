@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Tooltip,
@@ -6,17 +9,18 @@ import {
 } from "@/styles/radix-nova/ui/tooltip"
 
 export function TooltipDisabled() {
+  const { t } = useTranslations()
+
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <span className="inline-block w-fit">
           <Button variant="outline" disabled>
-            Disabled
-          </Button>
+            {t("examples.disabled")}</Button>
         </span>
       </TooltipTrigger>
       <TooltipContent>
-        <p>This feature is currently unavailable</p>
+        <p>{t("examples.p00cb5607")}</p>
       </TooltipContent>
     </Tooltip>
   )

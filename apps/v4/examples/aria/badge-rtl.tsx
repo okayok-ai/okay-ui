@@ -21,6 +21,17 @@ const translations: Translations = {
       bookmark: "Bookmark",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      badge: "徽章",
+      secondary: "次要",
+      destructive: "危险",
+      outline: "描边",
+      verified: "Verified",
+      bookmark: "Bookmark",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

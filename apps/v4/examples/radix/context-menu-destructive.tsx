@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { PencilIcon, ShareIcon, TrashIcon } from "lucide-react"
 
 import {
@@ -10,6 +13,8 @@ import {
 } from "@/styles/radix-nova/ui/context-menu"
 
 export function ContextMenuDestructive() {
+  const { t } = useTranslations()
+
   return (
     <ContextMenu>
       <ContextMenuTrigger className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm">
@@ -24,19 +29,16 @@ export function ContextMenuDestructive() {
         <ContextMenuGroup>
           <ContextMenuItem>
             <PencilIcon />
-            Edit
-          </ContextMenuItem>
+            {t("examples.edit")}</ContextMenuItem>
           <ContextMenuItem>
             <ShareIcon />
-            Share
-          </ContextMenuItem>
+            {t("examples.share")}</ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuItem variant="destructive">
             <TrashIcon />
-            Delete
-          </ContextMenuItem>
+            {t("examples.delete")}</ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>

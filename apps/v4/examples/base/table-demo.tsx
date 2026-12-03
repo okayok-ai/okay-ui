@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Table,
   TableBody,
@@ -55,15 +58,17 @@ const invoices = [
 ]
 
 export function TableDemo() {
+  const { t } = useTranslations()
+
   return (
     <Table>
-      <TableCaption>A list of your recent invoices.</TableCaption>
+      <TableCaption>{t("examples.ped0e0e12")}</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-[100px]">Invoice</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead>Method</TableHead>
-          <TableHead className="text-right">Amount</TableHead>
+          <TableHead className="w-[100px]">{t("examples.pf9f38818")}</TableHead>
+          <TableHead>{t("examples.status")}</TableHead>
+          <TableHead>{t("examples.p88306943")}</TableHead>
+          <TableHead className="text-right">{t("examples.amount")}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -78,7 +83,7 @@ export function TableDemo() {
       </TableBody>
       <TableFooter>
         <TableRow>
-          <TableCell colSpan={3}>Total</TableCell>
+          <TableCell colSpan={3}>{t("examples.pb25928c6")}</TableCell>
           <TableCell className="text-right">$2,500.00</TableCell>
         </TableRow>
       </TableFooter>

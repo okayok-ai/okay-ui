@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldDescription,
@@ -8,9 +11,11 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/styles/radix-nova/ui/radio-group"
 
 export function FieldRadio() {
+  const { t } = useTranslations()
+
   return (
     <FieldSet className="w-full max-w-xs">
-      <FieldLegend variant="label">Subscription Plan</FieldLegend>
+      <FieldLegend variant="label">{t("examples.subscriptionPlan")}</FieldLegend>
       <FieldDescription>
         Yearly and lifetime plans offer significant savings.
       </FieldDescription>

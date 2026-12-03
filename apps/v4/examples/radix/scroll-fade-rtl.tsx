@@ -21,6 +21,21 @@ const translations: Translations = {
       legal: "Legal",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      design: "设计",
+      engineering: "工程",
+      marketing: "市场",
+      product: "产品",
+      research: "Research",
+      sales: "销售",
+      support: "支持",
+      operations: "运营",
+      finance: "财务",
+      legal: "Legal",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

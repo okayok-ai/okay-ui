@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Avatar,
   AvatarFallback,
@@ -11,6 +12,7 @@ import {
 } from "@/styles/base-nova/ui/hover-card"
 
 export default function HoverCardDemo() {
+  const { t } = useTranslations()
   return (
     <HoverCard>
       <HoverCardTrigger
@@ -22,7 +24,7 @@ export default function HoverCardDemo() {
       </HoverCardTrigger>
       <HoverCardContent className="flex w-64 flex-col gap-0.5">
         <div className="font-semibold">@nextjs</div>
-        <div>The React Framework – created and maintained by @vercel.</div>
+        <div>{t("examples.p23bf8ad9")}</div>
         <div className="mt-1 text-xs text-muted-foreground">
           Joined December 2021
         </div>

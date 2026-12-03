@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { RefreshCwIcon } from "lucide-react"
 
 import { Button } from "@/styles/aria-nova/ui/button"
@@ -22,10 +23,11 @@ import {
 } from "@/styles/aria-nova/ui/input-otp"
 
 export function InputOTPForm() {
+  const { t } = useTranslations()
   return (
     <Card className="mx-auto max-w-md">
       <CardHeader>
-        <CardTitle>Verify your login</CardTitle>
+        <CardTitle>{t("examples.p061afb8b")}</CardTitle>
         <CardDescription>
           Enter the verification code we sent to your email address:{" "}
           <span className="font-medium">m@example.com</span>.
@@ -56,7 +58,7 @@ export function InputOTPForm() {
             </InputOTPGroup>
           </InputOTP>
           <FieldDescription>
-            <a href="#">I no longer have access to this email address.</a>
+            <a href="#">{t("examples.p323a5149")}</a>
           </FieldDescription>
         </Field>
       </CardContent>

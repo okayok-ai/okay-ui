@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Badge } from "@/styles/base-nova/ui/badge"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
@@ -10,6 +11,7 @@ import {
 } from "@/styles/base-nova/ui/card"
 
 export function CardImage() {
+  const { t } = useTranslations()
   return (
     <Card className="relative mx-auto w-full max-w-sm pt-0">
       <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
@@ -20,16 +22,16 @@ export function CardImage() {
       />
       <CardHeader>
         <CardAction>
-          <Badge variant="secondary">Featured</Badge>
+          <Badge variant="secondary">{t("examples.pae31ad5d")}</Badge>
         </CardAction>
-        <CardTitle>Design systems meetup</CardTitle>
+        <CardTitle>{t("examples.p97867bbf")}</CardTitle>
         <CardDescription>
           A practical talk on component APIs, accessibility, and shipping
           faster.
         </CardDescription>
       </CardHeader>
       <CardFooter>
-        <Button className="w-full">View Event</Button>
+        <Button className="w-full">{t("examples.p9ea3a72c")}</Button>
       </CardFooter>
     </Card>
   )

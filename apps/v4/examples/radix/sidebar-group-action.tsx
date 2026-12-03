@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { FrameIcon, MapIcon, PieChartIcon, PlusIcon } from "lucide-react"
 import { toast, Toaster } from "sonner"
 
@@ -17,6 +18,8 @@ import {
 } from "@/styles/radix-nova/ui/sidebar"
 
 export default function AppSidebar() {
+  const { t } = useTranslations()
+
   return (
     <SidebarProvider>
       <Toaster
@@ -28,12 +31,12 @@ export default function AppSidebar() {
       <Sidebar>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Projects</SidebarGroupLabel>
+            <SidebarGroupLabel>{t("examples.projects")}</SidebarGroupLabel>
             <SidebarGroupAction
-              title="Add Project"
+              title={t("examples.p1cb94141")}
               onClick={() => toast("You clicked the group action!")}
             >
-              <PlusIcon /> <span className="sr-only">Add Project</span>
+              <PlusIcon /> <span className="sr-only">{t("examples.p1cb94141")}</span>
             </SidebarGroupAction>
             <SidebarGroupContent>
               <SidebarMenu>
@@ -41,7 +44,7 @@ export default function AppSidebar() {
                   <SidebarMenuButton asChild>
                     <a href="#">
                       <FrameIcon />
-                      <span>Design Engineering</span>
+                      <span>{t("examples.pc09fa5a4")}</span>
                     </a>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -49,7 +52,7 @@ export default function AppSidebar() {
                   <SidebarMenuButton asChild>
                     <a href="#">
                       <PieChartIcon />
-                      <span>Sales & Marketing</span>
+                      <span>{t("examples.p9539b2d0")}</span>
                     </a>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -57,7 +60,7 @@ export default function AppSidebar() {
                   <SidebarMenuButton asChild>
                     <a href="#">
                       <MapIcon />
-                      <span>Travel</span>
+                      <span>{t("examples.p22fb76e4")}</span>
                     </a>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

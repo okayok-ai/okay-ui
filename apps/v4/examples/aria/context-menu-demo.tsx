@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Pressable } from "react-aria-components"
 
 import {
@@ -16,6 +17,8 @@ import {
 } from "@/styles/aria-nova/ui/context-menu"
 
 export function ContextMenuDemo() {
+  const { t } = useTranslations()
+
   return (
     <ContextMenuTrigger>
       <Pressable>
@@ -34,32 +37,29 @@ export function ContextMenuDemo() {
       <ContextMenu className="w-48">
         <ContextMenuGroup>
           <ContextMenuItem>
-            Back
-            <ContextMenuShortcut>⌘[</ContextMenuShortcut>
+            {t("examples.back")}<ContextMenuShortcut>⌘[</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem isDisabled>
-            Forward
-            <ContextMenuShortcut>⌘]</ContextMenuShortcut>
+            {t("examples.forward")}<ContextMenuShortcut>⌘]</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
-            Reload
-            <ContextMenuShortcut>⌘R</ContextMenuShortcut>
+            {t("examples.reload")}<ContextMenuShortcut>⌘R</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuSub>
-            <ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>
+            <ContextMenuSubTrigger>{t("examples.p44580e12")}</ContextMenuSubTrigger>
             <ContextMenuSubContent className="w-44">
               <ContextMenuGroup>
-                <ContextMenuItem>Save Page...</ContextMenuItem>
-                <ContextMenuItem>Create Shortcut...</ContextMenuItem>
-                <ContextMenuItem>Name Window...</ContextMenuItem>
+                <ContextMenuItem>{t("examples.p1e5b6965")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.p3d05d79c")}</ContextMenuItem>
+                <ContextMenuItem>{t("examples.pd4a4929e")}</ContextMenuItem>
               </ContextMenuGroup>
               <ContextMenuSeparator />
               <ContextMenuGroup>
-                <ContextMenuItem>Developer Tools</ContextMenuItem>
+                <ContextMenuItem>{t("examples.pb0608ab1")}</ContextMenuItem>
               </ContextMenuGroup>
               <ContextMenuSeparator />
               <ContextMenuGroup>
-                <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
+                <ContextMenuItem variant="destructive">{t("examples.delete")}</ContextMenuItem>
               </ContextMenuGroup>
             </ContextMenuSubContent>
           </ContextMenuSub>
@@ -69,15 +69,15 @@ export function ContextMenuDemo() {
           selectionMode="multiple"
           defaultSelectedKeys={["bookmarks"]}
         >
-          <ContextMenuItem id="bookmarks">Show Bookmarks</ContextMenuItem>
-          <ContextMenuItem id="urls">Show Full URLs</ContextMenuItem>
+          <ContextMenuItem id="bookmarks">{t("examples.pc2462bda")}</ContextMenuItem>
+          <ContextMenuItem id="urls">{t("examples.pd56b08b5")}</ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup
           selectionMode="single"
           defaultSelectedKeys={["pedro"]}
         >
-          <ContextMenuLabel>People</ContextMenuLabel>
+          <ContextMenuLabel>{t("examples.pb37554f6")}</ContextMenuLabel>
           <ContextMenuItem id="pedro">Pedro Duarte</ContextMenuItem>
           <ContextMenuItem id="colm">Colm Tuite</ContextMenuItem>
         </ContextMenuGroup>

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -35,6 +37,7 @@ const items = [
 ] as const
 
 export function QuestionnaireDialog() {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState(false)
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -51,7 +54,7 @@ export function QuestionnaireDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline">Open clarification</Button>
+        <Button variant="outline">{t("examples.p11af052d")}</Button>
       </DialogTrigger>
       <DialogContent>
         <Questionnaire
@@ -115,8 +118,8 @@ export function QuestionnaireDialog() {
             </DialogClose>
             <QuestionnaireActions>
               <QuestionnairePrevious />
-              <QuestionnaireNext>Next</QuestionnaireNext>
-              <QuestionnaireSubmit>Send answer</QuestionnaireSubmit>
+              <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
+              <QuestionnaireSubmit>{t("examples.p291a8569")}</QuestionnaireSubmit>
             </QuestionnaireActions>
           </DialogFooter>
         </Questionnaire>

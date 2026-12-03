@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -29,6 +31,7 @@ const items = [
 ] as const
 
 export function QuestionnaireFreeform() {
+  const { t } = useTranslations()
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
@@ -64,15 +67,15 @@ export function QuestionnaireFreeform() {
             Replace the implementation completely
           </QuestionnaireChoice>
           <QuestionnaireInput
-            aria-label="Another refactoring approach"
-            placeholder="Describe another approach…"
+            aria-label={t("examples.pda1eb505")}
+            placeholder={t("examples.p6b0292d9")}
           />
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
 
       <QuestionnaireActions>
-        <QuestionnaireSubmit>Use this approach</QuestionnaireSubmit>
+        <QuestionnaireSubmit>{t("examples.pe5853541")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

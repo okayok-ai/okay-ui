@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -25,6 +27,7 @@ const items = [
 ] as const
 
 export function QuestionnaireProgressExample() {
+  const { t } = useTranslations()
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
@@ -66,9 +69,9 @@ export function QuestionnaireProgressExample() {
       />
 
       <QuestionnaireItem name="scope" required>
-        <QuestionnaireTitle>How large is the change?</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.p598de5aa")}</QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="small">Small patch</QuestionnaireChoice>
+          <QuestionnaireChoice value="small">{t("examples.pb6139046")}</QuestionnaireChoice>
           <QuestionnaireChoice value="medium">
             Feature-sized change
           </QuestionnaireChoice>
@@ -98,7 +101,7 @@ export function QuestionnaireProgressExample() {
       </QuestionnaireItem>
 
       <QuestionnaireItem name="tests" required>
-        <QuestionnaireTitle>Which tests should run?</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.p3aad12cf")}</QuestionnaireTitle>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="targeted">
             Targeted tests
@@ -118,7 +121,7 @@ export function QuestionnaireProgressExample() {
           How should the work be delivered?
         </QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="patch">Patch only</QuestionnaireChoice>
+          <QuestionnaireChoice value="patch">{t("examples.p08317355")}</QuestionnaireChoice>
           <QuestionnaireChoice value="commit">
             Committed locally
           </QuestionnaireChoice>
@@ -131,8 +134,8 @@ export function QuestionnaireProgressExample() {
 
       <QuestionnaireActions>
         <QuestionnairePrevious />
-        <QuestionnaireNext>Next</QuestionnaireNext>
-        <QuestionnaireSubmit>Finish plan</QuestionnaireSubmit>
+        <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
+        <QuestionnaireSubmit>{t("examples.p54e34ac2")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

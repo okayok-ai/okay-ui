@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Progress,
   ProgressLabel,
@@ -5,9 +6,10 @@ import {
 } from "@/styles/aria-nova/ui/progress"
 
 export function ProgressWithLabel() {
+  const { t } = useTranslations()
   return (
     <Progress value={56} className="w-full max-w-sm">
-      <ProgressLabel>Upload progress</ProgressLabel>
+      <ProgressLabel>{t("examples.p927d75fe")}</ProgressLabel>
       <ProgressValue />
     </Progress>
   )

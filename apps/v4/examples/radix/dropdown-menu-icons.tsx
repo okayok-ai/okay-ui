@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   CreditCardIcon,
   LogOutIcon,
@@ -15,29 +18,27 @@ import {
 } from "@/styles/radix-nova/ui/dropdown-menu"
 
 export function DropdownMenuIcons() {
+  const { t } = useTranslations()
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">Open</Button>
+        <Button variant="outline">{t("examples.open")}</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem>
           <UserIcon />
-          Profile
-        </DropdownMenuItem>
+          {t("examples.profile")}</DropdownMenuItem>
         <DropdownMenuItem>
           <CreditCardIcon />
-          Billing
-        </DropdownMenuItem>
+          {t("examples.billing")}</DropdownMenuItem>
         <DropdownMenuItem>
           <SettingsIcon />
-          Settings
-        </DropdownMenuItem>
+          {t("examples.settings")}</DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive">
           <LogOutIcon />
-          Log out
-        </DropdownMenuItem>
+          {t("examples.logOut")}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

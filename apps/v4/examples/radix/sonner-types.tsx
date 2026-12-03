@@ -1,15 +1,17 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { toast } from "sonner"
 
 import { Button } from "@/styles/radix-nova/ui/button"
 
 export function SonnerTypes() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex flex-wrap gap-2">
       <Button variant="outline" onClick={() => toast("Event has been created")}>
-        Default
-      </Button>
+        {t("examples.defaultLabel")}</Button>
       <Button
         variant="outline"
         onClick={() => toast.success("Event has been created")}

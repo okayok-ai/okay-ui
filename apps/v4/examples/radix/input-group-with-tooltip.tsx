@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { ChevronDownIcon, InfoIcon, StarIcon } from "lucide-react"
 import { toast } from "sonner"
 
@@ -48,10 +50,12 @@ export function InputGroupWithTooltip({
   country: string
   setCountry: (value: string) => void
 }) {
+  const { t } = useTranslations()
+
   return (
     <FieldGroup>
       <Field>
-        <FieldLabel htmlFor="input-tooltip-20">Tooltip</FieldLabel>
+        <FieldLabel htmlFor="input-tooltip-20">{t("examples.pb8407e25")}</FieldLabel>
         <InputGroup>
           <InputGroupInput id="input-tooltip-20" />
           <InputGroupAddon align="inline-end">
@@ -61,7 +65,7 @@ export function InputGroupWithTooltip({
                   <InfoIcon />
                 </InputGroupButton>
               </TooltipTrigger>
-              <TooltipContent>This is content in a tooltip.</TooltipContent>
+              <TooltipContent>{t("examples.pc6989ad7")}</TooltipContent>
             </Tooltip>
           </InputGroupAddon>
         </InputGroup>
@@ -70,7 +74,7 @@ export function InputGroupWithTooltip({
         </FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-dropdown-21">Dropdown</FieldLabel>
+        <FieldLabel htmlFor="input-dropdown-21">{t("examples.pfc2d12b9")}</FieldLabel>
         <InputGroup>
           <InputGroupInput id="input-dropdown-21" />
           <InputGroupAddon>
@@ -104,7 +108,7 @@ export function InputGroupWithTooltip({
         </FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-secure-19">Popover</FieldLabel>
+        <FieldLabel htmlFor="input-secure-19">{t("examples.p6c858e4a")}</FieldLabel>
         <InputGroup>
           <Popover>
             <PopoverTrigger asChild>
@@ -116,7 +120,7 @@ export function InputGroupWithTooltip({
             </PopoverTrigger>
             <PopoverContent align="start">
               <PopoverHeader>
-                <PopoverTitle>Your connection is not secure.</PopoverTitle>
+                <PopoverTitle>{t("examples.pf252d3ce")}</PopoverTitle>
                 <PopoverDescription>
                   You should not enter any sensitive information on this site.
                 </PopoverDescription>
@@ -141,7 +145,7 @@ export function InputGroupWithTooltip({
         </FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="url">Button Group</FieldLabel>
+        <FieldLabel htmlFor="url">{t("examples.pc2c71e8f")}</FieldLabel>
         <ButtonGroup>
           <ButtonGroupText>https://</ButtonGroupText>
           <InputGroup>

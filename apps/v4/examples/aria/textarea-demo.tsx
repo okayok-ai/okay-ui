@@ -1,5 +1,7 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Textarea } from "@/styles/aria-nova/ui/textarea"
 
 export default function TextareaDemo() {
-  return <Textarea placeholder="Type your message here." />
+  const { t } = useTranslations()
+  return <Textarea placeholder={t("examples.p70bccb10")} />
 }

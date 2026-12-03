@@ -1,12 +1,17 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Badge } from "@/styles/aria-nova/ui/badge"
 
 export default function BadgeDemo() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex w-full flex-wrap justify-center gap-2">
-      <Badge>Badge</Badge>
-      <Badge variant="secondary">Secondary</Badge>
-      <Badge variant="destructive">Destructive</Badge>
-      <Badge variant="outline">Outline</Badge>
+      <Badge>{t("examples.p6d12c8ad")}</Badge>
+      <Badge variant="secondary">{t("examples.secondary")}</Badge>
+      <Badge variant="destructive">{t("examples.destructive")}</Badge>
+      <Badge variant="outline">{t("examples.outline")}</Badge>
     </div>
   )
 }

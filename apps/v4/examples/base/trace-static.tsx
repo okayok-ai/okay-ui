@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { GitBranchIcon } from "lucide-react"
 
 import {
@@ -8,13 +9,14 @@ import {
 } from "@/styles/base-rhea/ui/trace"
 
 export function TraceStatic() {
+  const { t } = useTranslations()
   return (
     <Trace className="max-w-sm">
       <TraceLine>
         <TraceIcon>
           <GitBranchIcon />
         </TraceIcon>
-        <TraceTitle>Created branch fix/frozen-lockfile</TraceTitle>
+        <TraceTitle>{t("examples.pd569fd1e")}</TraceTitle>
       </TraceLine>
     </Trace>
   )

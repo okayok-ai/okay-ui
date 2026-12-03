@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   FileIcon,
   FolderIcon,
@@ -19,10 +22,12 @@ import {
 } from "@/styles/radix-nova/ui/menubar"
 
 export function MenubarIcons() {
+  const { t } = useTranslations()
+
   return (
     <Menubar className="w-72">
       <MenubarMenu>
-        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarTrigger>{t("examples.file")}</MenubarTrigger>
         <MenubarContent>
           <MenubarItem>
             <FileIcon />
@@ -35,18 +40,17 @@ export function MenubarIcons() {
           <MenubarSeparator />
           <MenubarItem>
             <SaveIcon />
-            Save <MenubarShortcut>⌘S</MenubarShortcut>
+            {t("examples.save")}<MenubarShortcut>⌘S</MenubarShortcut>
           </MenubarItem>
         </MenubarContent>
       </MenubarMenu>
       <MenubarMenu>
-        <MenubarTrigger>More</MenubarTrigger>
+        <MenubarTrigger>{t("examples.more")}</MenubarTrigger>
         <MenubarContent>
           <MenubarGroup>
             <MenubarItem>
               <SettingsIcon />
-              Settings
-            </MenubarItem>
+              {t("examples.settings")}</MenubarItem>
             <MenubarItem>
               <HelpCircleIcon />
               Help
@@ -54,8 +58,7 @@ export function MenubarIcons() {
             <MenubarSeparator />
             <MenubarItem variant="destructive">
               <TrashIcon />
-              Delete
-            </MenubarItem>
+              {t("examples.delete")}</MenubarItem>
           </MenubarGroup>
         </MenubarContent>
       </MenubarMenu>

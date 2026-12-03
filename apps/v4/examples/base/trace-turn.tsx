@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   BrainIcon,
   ChevronRightIcon,
@@ -18,12 +21,14 @@ import {
 } from "@/styles/base-rhea/ui/trace"
 
 export function TraceTurn() {
+  const { t } = useTranslations()
+
   return (
     <div className="w-full max-w-sm">
       <TraceCollapsible defaultOpen>
         <TraceCollapsibleTrigger>
           <TraceLine status="error">
-            <TraceTitle>Worked for 2m 4s, 1 command failed</TraceTitle>
+            <TraceTitle>{t("examples.pc48aeee9")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent keepMounted className="flex flex-col gap-2">
@@ -34,7 +39,7 @@ export function TraceTurn() {
                   <TraceIcon>
                     <BrainIcon />
                   </TraceIcon>
-                  <TraceTitle>Thought</TraceTitle>
+                  <TraceTitle>{t("examples.pbfac9631")}</TraceTitle>
                   <TraceDescription>12s</TraceDescription>
                 </TraceLine>
               </TraceCollapsibleTrigger>
@@ -49,7 +54,7 @@ export function TraceTurn() {
                   <TraceIcon>
                     <TerminalIcon />
                   </TraceIcon>
-                  <TraceTitle>Ran 2 commands, 1 failed</TraceTitle>
+                  <TraceTitle>{t("examples.p95129882")}</TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent keepMounted>
@@ -58,7 +63,7 @@ export function TraceTurn() {
                     <TraceIcon>
                       <TerminalIcon />
                     </TraceIcon>
-                    <TraceTitle>Ran node --version</TraceTitle>
+                    <TraceTitle>{t("examples.ranNode")}</TraceTitle>
                   </TraceLine>
                   <TraceCollapsible>
                     <TraceCollapsibleTrigger>
@@ -66,7 +71,7 @@ export function TraceTurn() {
                         <TraceIcon>
                           <TerminalIcon />
                         </TraceIcon>
-                        <TraceTitle>Failed to run pnpm --version</TraceTitle>
+                        <TraceTitle>{t("examples.pa7ab42c5")}</TraceTitle>
                       </TraceLine>
                     </TraceCollapsibleTrigger>
                     <TraceCollapsibleContent>
@@ -81,14 +86,14 @@ export function TraceTurn() {
               </TraceCollapsibleContent>
             </TraceCollapsible>
           </Trace>
-          <p>Node is installed and pnpm is not. Reading the docs config.</p>
+          <p>{t("examples.p274ccd68")}</p>
           <Trace>
             <a href="#turn">
               <TraceLine>
                 <TraceIcon>
                   <FileTextIcon />
                 </TraceIcon>
-                <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>
+                <TraceTitle>{t("examples.p3e6d7c76")}</TraceTitle>
                 <TraceIcon>
                   <ChevronRightIcon />
                 </TraceIcon>

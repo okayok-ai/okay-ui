@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/aria-nova/ui/button"
 import { Field, FieldGroup, FieldLabel } from "@/styles/aria-nova/ui/field"
 import { Input } from "@/styles/aria-nova/ui/input"
@@ -10,13 +13,15 @@ import {
 } from "@/styles/aria-nova/ui/popover"
 
 export function PopoverForm() {
+  const { t } = useTranslations()
+
   return (
     <>
       <PopoverTrigger>
-        <Button variant="outline">Open Popover</Button>
+        <Button variant="outline">{t("examples.p3979cd24")}</Button>
         <Popover className="w-64" placement="bottom start">
           <PopoverHeader>
-            <PopoverTitle>Dimensions</PopoverTitle>
+            <PopoverTitle>{t("examples.dimensions")}</PopoverTitle>
             <PopoverDescription>
               Set the dimensions for the layer.
             </PopoverDescription>

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import { Button } from "@/styles/radix-nova/ui/button"
@@ -12,12 +14,13 @@ import {
 } from "@/styles/radix-nova/ui/popover"
 
 export function DatePickerSimple() {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState(false)
   const [date, setDate] = React.useState<Date | undefined>(undefined)
 
   return (
     <Field className="mx-auto w-44">
-      <FieldLabel htmlFor="date">Date of birth</FieldLabel>
+      <FieldLabel htmlFor="date">{t("examples.p9518425f")}</FieldLabel>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button

@@ -32,6 +32,18 @@ const translations: Translations = {
       close: "Close",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      open: "打开",
+      editProfile: "编辑资料",
+      description: "在这里修改你的资料。完成后点击保存。",
+      name: "姓名",
+      username: "用户名",
+      save: "保存更改",
+      close: "关闭",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

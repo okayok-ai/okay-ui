@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   InputGroup,
   InputGroupAddon,
@@ -7,6 +8,7 @@ import {
 } from "@/styles/base-nova/ui/input-group"
 
 export default function InputGroupTextExample() {
+  const { t } = useTranslations()
   return (
     <div className="grid w-full max-w-sm gap-6">
       <InputGroup>
@@ -28,13 +30,13 @@ export default function InputGroupTextExample() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Enter your username" />
+        <InputGroupInput placeholder={t("examples.pc2c1706d")} />
         <InputGroupAddon align="inline-end">
           <InputGroupText>@company.com</InputGroupText>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupTextarea placeholder="Enter your message" />
+        <InputGroupTextarea placeholder={t("examples.pdf2539bc")} />
         <InputGroupAddon align="block-end">
           <InputGroupText className="text-xs text-muted-foreground">
             120 characters left

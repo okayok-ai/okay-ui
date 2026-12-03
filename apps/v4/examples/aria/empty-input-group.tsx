@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { SearchIcon } from "lucide-react"
 
 import {
@@ -15,6 +16,7 @@ import {
 import { Kbd } from "@/styles/aria-nova/ui/kbd"
 
 export default function EmptyInputGroup() {
+  const { t } = useTranslations()
   return (
     <Empty>
       <EmptyHeader>
@@ -26,7 +28,7 @@ export default function EmptyInputGroup() {
       </EmptyHeader>
       <EmptyContent>
         <InputGroup className="sm:w-3/4">
-          <InputGroupInput placeholder="Try searching for pages..." />
+          <InputGroupInput placeholder={t("examples.p4b5c8897")} />
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
@@ -35,7 +37,7 @@ export default function EmptyInputGroup() {
           </InputGroupAddon>
         </InputGroup>
         <EmptyDescription>
-          Need help? <a href="#">Contact support</a>
+          Need help? <a href="#">{t("examples.p2b658ffd")}</a>
         </EmptyDescription>
       </EmptyContent>
     </Empty>

@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Card,
   CardContent,
@@ -13,18 +16,20 @@ import {
 } from "@/styles/aria-nova/ui/tabs"
 
 export function TabsDemo() {
+  const { t } = useTranslations()
+
   return (
     <Tabs defaultSelectedKey="overview" className="w-[400px]">
       <TabsList>
-        <TabsTrigger id="overview">Overview</TabsTrigger>
-        <TabsTrigger id="analytics">Analytics</TabsTrigger>
-        <TabsTrigger id="reports">Reports</TabsTrigger>
-        <TabsTrigger id="settings">Settings</TabsTrigger>
+        <TabsTrigger id="overview">{t("examples.overview")}</TabsTrigger>
+        <TabsTrigger id="analytics">{t("examples.analytics")}</TabsTrigger>
+        <TabsTrigger id="reports">{t("examples.reports")}</TabsTrigger>
+        <TabsTrigger id="settings">{t("examples.settings")}</TabsTrigger>
       </TabsList>
       <TabsContent id="overview">
         <Card>
           <CardHeader>
-            <CardTitle>Overview</CardTitle>
+            <CardTitle>{t("examples.overview")}</CardTitle>
             <CardDescription>
               View your key metrics and recent project activity. Track progress
               across all your active projects.
@@ -38,7 +43,7 @@ export function TabsDemo() {
       <TabsContent id="analytics">
         <Card>
           <CardHeader>
-            <CardTitle>Analytics</CardTitle>
+            <CardTitle>{t("examples.analytics")}</CardTitle>
             <CardDescription>
               Track performance and user engagement metrics. Monitor trends and
               identify growth opportunities.
@@ -52,7 +57,7 @@ export function TabsDemo() {
       <TabsContent id="reports">
         <Card>
           <CardHeader>
-            <CardTitle>Reports</CardTitle>
+            <CardTitle>{t("examples.reports")}</CardTitle>
             <CardDescription>
               Generate and download your detailed reports. Export data in
               multiple formats for analysis.
@@ -66,7 +71,7 @@ export function TabsDemo() {
       <TabsContent id="settings">
         <Card>
           <CardHeader>
-            <CardTitle>Settings</CardTitle>
+            <CardTitle>{t("examples.settings")}</CardTitle>
             <CardDescription>
               Manage your account preferences and options. Customize your
               experience to fit your needs.

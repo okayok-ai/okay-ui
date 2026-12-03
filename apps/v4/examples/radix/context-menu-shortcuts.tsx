@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   ContextMenu,
   ContextMenuContent,
@@ -9,6 +12,8 @@ import {
 } from "@/styles/radix-nova/ui/context-menu"
 
 export function ContextMenuShortcuts() {
+  const { t } = useTranslations()
+
   return (
     <ContextMenu>
       <ContextMenuTrigger className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm">
@@ -22,23 +27,19 @@ export function ContextMenuShortcuts() {
       <ContextMenuContent>
         <ContextMenuGroup>
           <ContextMenuItem>
-            Back
-            <ContextMenuShortcut>⌘[</ContextMenuShortcut>
+            {t("examples.back")}<ContextMenuShortcut>⌘[</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem disabled>
-            Forward
-            <ContextMenuShortcut>⌘]</ContextMenuShortcut>
+            {t("examples.forward")}<ContextMenuShortcut>⌘]</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
-            Reload
-            <ContextMenuShortcut>⌘R</ContextMenuShortcut>
+            {t("examples.reload")}<ContextMenuShortcut>⌘R</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuItem>
-            Save
-            <ContextMenuShortcut>⌘S</ContextMenuShortcut>
+            {t("examples.save")}<ContextMenuShortcut>⌘S</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
             Save As...

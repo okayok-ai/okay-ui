@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Dialog,
@@ -13,23 +16,23 @@ import { Input } from "@/styles/radix-nova/ui/input"
 import { Label } from "@/styles/radix-nova/ui/label"
 
 export function DialogCloseButton() {
+  const { t } = useTranslations()
+
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">Share</Button>
+        <Button variant="outline">{t("examples.share")}</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Share link</DialogTitle>
+          <DialogTitle>{t("examples.shareLink")}</DialogTitle>
           <DialogDescription>
-            Anyone who has this link will be able to view this.
-          </DialogDescription>
+            {t("examples.shareDescription")}</DialogDescription>
         </DialogHeader>
         <div className="flex items-center gap-2">
           <div className="grid flex-1 gap-2">
             <Label htmlFor="link" className="sr-only">
-              Link
-            </Label>
+              {t("examples.link")}</Label>
             <Input
               id="link"
               defaultValue="/docs/installation"
@@ -39,7 +42,7 @@ export function DialogCloseButton() {
         </div>
         <DialogFooter className="sm:justify-start">
           <DialogClose asChild>
-            <Button type="button">Close</Button>
+            <Button type="button">{t("examples.close")}</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

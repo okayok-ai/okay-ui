@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { Minus, Plus } from "lucide-react"
 import { Bar, BarChart, ResponsiveContainer } from "recharts"
@@ -59,6 +61,7 @@ const data = [
 ]
 
 export function DrawerDemo() {
+  const { t } = useTranslations()
   const [goal, setGoal] = React.useState(350)
 
   function onClick(adjustment: number) {
@@ -68,13 +71,13 @@ export function DrawerDemo() {
   return (
     <Drawer>
       <DrawerTrigger asChild>
-        <Button variant="outline">Open Drawer</Button>
+        <Button variant="outline">{t("examples.pd2a893c1")}</Button>
       </DrawerTrigger>
       <DrawerContent>
         <div className="mx-auto w-full max-w-sm">
           <DrawerHeader>
-            <DrawerTitle>Move Goal</DrawerTitle>
-            <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+            <DrawerTitle>{t("examples.pcd430bc0")}</DrawerTitle>
+            <DrawerDescription>{t("examples.p936bfd96")}</DrawerDescription>
           </DrawerHeader>
           <div className="p-4 pb-0">
             <div className="flex items-center justify-center space-x-2">
@@ -86,7 +89,7 @@ export function DrawerDemo() {
                 disabled={goal <= 200}
               >
                 <Minus />
-                <span className="sr-only">Decrease</span>
+                <span className="sr-only">{t("examples.p67e19d8b")}</span>
               </Button>
               <div className="flex-1 text-center">
                 <div className="text-7xl font-bold tracking-tighter">
@@ -104,7 +107,7 @@ export function DrawerDemo() {
                 disabled={goal >= 400}
               >
                 <Plus />
-                <span className="sr-only">Increase</span>
+                <span className="sr-only">{t("examples.p5a7fecfd")}</span>
               </Button>
             </div>
             <div className="mt-3 h-[120px]">
@@ -123,9 +126,9 @@ export function DrawerDemo() {
             </div>
           </div>
           <DrawerFooter>
-            <Button>Submit</Button>
+            <Button>{t("examples.submit")}</Button>
             <DrawerClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">{t("common.cancel")}</Button>
             </DrawerClose>
           </DrawerFooter>
         </div>

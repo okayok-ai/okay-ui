@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldDescription,
@@ -6,16 +9,18 @@ import {
 import { Input } from "@/styles/radix-nova/ui/input"
 
 export function InputDisabled() {
+  const { t } = useTranslations()
+
   return (
     <Field data-disabled>
-      <FieldLabel htmlFor="input-demo-disabled">Email</FieldLabel>
+      <FieldLabel htmlFor="input-demo-disabled">{t("examples.email")}</FieldLabel>
       <Input
         id="input-demo-disabled"
         type="email"
-        placeholder="Email"
+        placeholder={t("examples.email")}
         disabled
       />
-      <FieldDescription>This field is currently disabled.</FieldDescription>
+      <FieldDescription>{t("examples.p5479cd48")}</FieldDescription>
     </Field>
   )
 }

@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
   HoverCard,
@@ -8,6 +9,7 @@ import {
 const HOVER_CARD_SIDES = ["left", "top", "bottom", "right"] as const
 
 export function HoverCardSides() {
+  const { t } = useTranslations()
   return (
     <div className="flex flex-wrap justify-center gap-2">
       {HOVER_CARD_SIDES.map((side) => (
@@ -21,7 +23,7 @@ export function HoverCardSides() {
           </HoverCardTrigger>
           <HoverCardContent side={side}>
             <div className="flex flex-col gap-1">
-              <h4 className="font-medium">Hover Card</h4>
+              <h4 className="font-medium">{t("examples.pf72a4b97")}</h4>
               <p>This hover card appears on the {side} side of the trigger.</p>
             </div>
           </HoverCardContent>

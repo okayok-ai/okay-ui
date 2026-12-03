@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 
 import {
@@ -13,10 +14,12 @@ import {
 } from "@/styles/aria-nova/ui/toggle-group"
 
 export function ToggleGroupFontWeightSelector() {
+  const { t } = useTranslations()
+
   const [fontWeight, setFontWeight] = React.useState("normal")
   return (
     <Field>
-      <FieldLabel>Font Weight</FieldLabel>
+      <FieldLabel>{t("examples.pcafd7569")}</FieldLabel>
       <ToggleGroup
         selectedKeys={[fontWeight]}
         onSelectionChange={(value) => setFontWeight([...value][0] as string)}
@@ -26,35 +29,35 @@ export function ToggleGroupFontWeightSelector() {
       >
         <ToggleGroupItem
           id="light"
-          aria-label="Light"
+          aria-label={t("examples.light")}
           className="flex size-16 flex-col items-center justify-center rounded-xl"
         >
           <span className="text-2xl leading-none font-light">Aa</span>
-          <span className="text-xs text-muted-foreground">Light</span>
+          <span className="text-xs text-muted-foreground">{t("examples.light")}</span>
         </ToggleGroupItem>
         <ToggleGroupItem
           id="normal"
-          aria-label="Normal"
+          aria-label={t("examples.p45e118d0")}
           className="flex size-16 flex-col items-center justify-center rounded-xl"
         >
           <span className="text-2xl leading-none font-normal">Aa</span>
-          <span className="text-xs text-muted-foreground">Normal</span>
+          <span className="text-xs text-muted-foreground">{t("examples.p45e118d0")}</span>
         </ToggleGroupItem>
         <ToggleGroupItem
           id="medium"
-          aria-label="Medium"
+          aria-label={t("examples.pd404968e")}
           className="flex size-16 flex-col items-center justify-center rounded-xl"
         >
           <span className="text-2xl leading-none font-medium">Aa</span>
-          <span className="text-xs text-muted-foreground">Medium</span>
+          <span className="text-xs text-muted-foreground">{t("examples.pd404968e")}</span>
         </ToggleGroupItem>
         <ToggleGroupItem
           id="bold"
-          aria-label="Bold"
+          aria-label={t("examples.p19e07430")}
           className="flex size-16 flex-col items-center justify-center rounded-xl"
         >
           <span className="text-2xl leading-none font-bold">Aa</span>
-          <span className="text-xs text-muted-foreground">Bold</span>
+          <span className="text-xs text-muted-foreground">{t("examples.p19e07430")}</span>
         </ToggleGroupItem>
       </ToggleGroup>
       <FieldDescription>

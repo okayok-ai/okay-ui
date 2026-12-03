@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/aria-nova/ui/button"
 import {
   Dialog,
@@ -10,16 +13,16 @@ import {
 } from "@/styles/aria-nova/ui/dialog"
 
 export function DialogNoCloseButton() {
+  const { t } = useTranslations()
+
   return (
     <DialogTrigger>
-      <Button variant="outline">No Close Button</Button>
+      <Button variant="outline">{t("examples.noCloseButton")}</Button>
       <Dialog showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>No Close Button</DialogTitle>
+          <DialogTitle>{t("examples.noCloseButton")}</DialogTitle>
           <DialogDescription>
-            This dialog doesn&apos;t have a close button in the top-right
-            corner.
-          </DialogDescription>
+            {t("examples.noCloseDescription")}</DialogDescription>
         </DialogHeader>
       </Dialog>
     </DialogTrigger>

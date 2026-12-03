@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -7,6 +8,7 @@ import {
 } from "@/styles/base-nova/ui/context-menu"
 
 export function ContextMenuCheckboxes() {
+  const { t } = useTranslations()
   return (
     <ContextMenu>
       <ContextMenuTrigger className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm">
@@ -22,7 +24,7 @@ export function ContextMenuCheckboxes() {
           <ContextMenuCheckboxItem defaultChecked>
             Show Bookmarks Bar
           </ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
+          <ContextMenuCheckboxItem>{t("examples.pd56b08b5")}</ContextMenuCheckboxItem>
           <ContextMenuCheckboxItem defaultChecked>
             Show Developer Tools
           </ContextMenuCheckboxItem>

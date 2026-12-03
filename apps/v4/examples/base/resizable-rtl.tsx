@@ -21,6 +21,14 @@ const translations: Translations = {
       three: "Three",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      one: "一",
+      two: "二",
+      three: "三",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

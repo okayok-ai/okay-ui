@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { CalendarDate } from "@internationalized/date"
 import { Clock2Icon } from "lucide-react"
@@ -14,6 +16,7 @@ import {
 } from "@/styles/aria-nova/ui/input-group"
 
 export function CalendarWithTime() {
+  const { t } = useTranslations()
   const [date, setDate] = React.useState<CalendarDate | undefined>(
     new CalendarDate(new Date().getFullYear(), new Date().getMonth() + 1, 12)
   )
@@ -26,7 +29,7 @@ export function CalendarWithTime() {
       <CardFooter className="border-t bg-card">
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="time-from">Start Time</FieldLabel>
+            <FieldLabel htmlFor="time-from">{t("examples.p41c1074d")}</FieldLabel>
             <InputGroup>
               <InputGroupInput
                 id="time-from"
@@ -41,7 +44,7 @@ export function CalendarWithTime() {
             </InputGroup>
           </Field>
           <Field>
-            <FieldLabel htmlFor="time-to">End Time</FieldLabel>
+            <FieldLabel htmlFor="time-to">{t("examples.p4c640e92")}</FieldLabel>
             <InputGroup>
               <InputGroupInput
                 id="time-to"

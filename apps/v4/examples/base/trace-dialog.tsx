@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ArrowUpRightIcon, ChevronRightIcon, GlobeIcon } from "lucide-react"
 
 import {
@@ -31,6 +34,8 @@ const results = [
 ]
 
 export function TraceDialog() {
+  const { t } = useTranslations()
+
   return (
     <Trace className="max-w-sm">
       <Dialog>
@@ -39,7 +44,7 @@ export function TraceDialog() {
             <TraceIcon>
               <GlobeIcon />
             </TraceIcon>
-            <TraceTitle>Searched the web for cache keys</TraceTitle>
+            <TraceTitle>{t("examples.p9a8850bd")}</TraceTitle>
             <TraceIcon>
               <ChevronRightIcon />
             </TraceIcon>
@@ -47,7 +52,7 @@ export function TraceDialog() {
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Searched the web for cache keys</DialogTitle>
+            <DialogTitle>{t("examples.p9a8850bd")}</DialogTitle>
             <DialogDescription>
               Three results were used in the response.
             </DialogDescription>
@@ -66,7 +71,7 @@ export function TraceDialog() {
                   </TraceIcon>
                   <TraceTitle>
                     {result.title}
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    <span className="sr-only"> {t("examples.opensInNewTab")}</span>
                   </TraceTitle>
                   <TraceIcon>
                     <ArrowUpRightIcon />

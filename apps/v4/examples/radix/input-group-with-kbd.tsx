@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { CheckIcon, InfoIcon, SearchIcon, SparklesIcon } from "lucide-react"
 
 import {
@@ -16,10 +19,12 @@ import { Kbd, KbdGroup } from "@/styles/radix-nova/ui/kbd"
 import { Spinner } from "@/styles/radix-nova/ui/spinner"
 
 export function InputGroupWithKbd() {
+  const { t } = useTranslations()
+
   return (
     <FieldGroup>
       <Field>
-        <FieldLabel htmlFor="input-kbd-22">Input Group with Kbd</FieldLabel>
+        <FieldLabel htmlFor="input-kbd-22">{t("examples.p9262425c")}</FieldLabel>
         <InputGroup>
           <InputGroupInput id="input-kbd-22" />
           <InputGroupAddon>
@@ -35,31 +40,31 @@ export function InputGroupWithKbd() {
         <InputGroup>
           <InputGroupInput
             id="input-search-apps-24"
-            placeholder="Search for Apps..."
+            placeholder={t("examples.peb955e60")}
           />
-          <InputGroupAddon align="inline-end">Ask AI</InputGroupAddon>
+          <InputGroupAddon align="inline-end">{t("examples.p8dbaeb8e")}</InputGroupAddon>
           <InputGroupAddon align="inline-end">
-            <Kbd>Tab</Kbd>
+            <Kbd>{t("examples.pfe06eb64")}</Kbd>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
           <InputGroupInput
             id="input-search-type-25"
-            placeholder="Type to search..."
+            placeholder={t("examples.p6d902248")}
           />
           <InputGroupAddon align="inline-start">
             <SparklesIcon />
           </InputGroupAddon>
           <InputGroupAddon align="inline-end">
             <KbdGroup>
-              <Kbd>Ctrl</Kbd>
+              <Kbd>{t("examples.pdd6a02a5")}</Kbd>
               <Kbd>C</Kbd>
             </KbdGroup>
           </InputGroupAddon>
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-username-26">Username</FieldLabel>
+        <FieldLabel htmlFor="input-username-26">{t("examples.username")}</FieldLabel>
         <InputGroup>
           <InputGroupInput id="input-username-26" defaultValue="shadcn" />
           <InputGroupAddon align="inline-end">
@@ -75,7 +80,7 @@ export function InputGroupWithKbd() {
       <InputGroup>
         <InputGroupInput
           id="input-search-docs-27"
-          placeholder="Search documentation..."
+          placeholder={t("command.searchDocumentation")}
         />
         <InputGroupAddon>
           <SearchIcon />
@@ -85,28 +90,28 @@ export function InputGroupWithKbd() {
       <InputGroup data-disabled="true">
         <InputGroupInput
           id="input-search-disabled-28"
-          placeholder="Search documentation..."
+          placeholder={t("command.searchDocumentation")}
           disabled
         />
         <InputGroupAddon>
           <SearchIcon />
         </InputGroupAddon>
-        <InputGroupAddon align="inline-end">Disabled</InputGroupAddon>
+        <InputGroupAddon align="inline-end">{t("examples.disabled")}</InputGroupAddon>
       </InputGroup>
       <FieldGroup className="grid grid-cols-2 gap-4">
         <Field>
-          <FieldLabel htmlFor="input-group-11">First Name</FieldLabel>
+          <FieldLabel htmlFor="input-group-11">{t("examples.firstName")}</FieldLabel>
           <InputGroup>
-            <InputGroupInput id="input-group-11" placeholder="First Name" />
+            <InputGroupInput id="input-group-11" placeholder={t("examples.firstName")} />
             <InputGroupAddon align="inline-end">
               <InfoIcon />
             </InputGroupAddon>
           </InputGroup>
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-group-12">Last Name</FieldLabel>
+          <FieldLabel htmlFor="input-group-12">{t("examples.lastName")}</FieldLabel>
           <InputGroup>
-            <InputGroupInput id="input-group-12" placeholder="Last Name" />
+            <InputGroupInput id="input-group-12" placeholder={t("examples.lastName")} />
             <InputGroupAddon align="inline-end">
               <InfoIcon />
             </InputGroupAddon>

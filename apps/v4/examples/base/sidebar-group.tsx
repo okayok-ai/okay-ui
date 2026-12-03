@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { LifeBuoyIcon, SendIcon } from "lucide-react"
 
 import {
@@ -15,12 +17,13 @@ import {
 } from "@/styles/base-nova/ui/sidebar"
 
 export default function AppSidebar() {
+  const { t } = useTranslations()
   return (
     <SidebarProvider>
       <Sidebar>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Help</SidebarGroupLabel>
+            <SidebarGroupLabel>{t("examples.pc47ae153")}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>

@@ -52,7 +52,8 @@ export function getPagesFromFolder(
     folderId === "components" ||
     folder.name === "Components" ||
     folderId === "ai-elements" ||
-    folder.name === "AI Elements"
+    folder.name === "AI Elements" ||
+    folder.name === "AI 元素"
   ) {
     for (const child of folder.children) {
       if (child.type === "folder") {
@@ -98,7 +99,8 @@ function withAiElementsIntroduction(
 ): PageTreePage[] {
   if (
     pageTreeId(folder.$id) !== "ai-elements" &&
-    folder.name !== "AI Elements"
+    folder.name !== "AI Elements" &&
+    folder.name !== "AI 元素"
   ) {
     return pages
   }

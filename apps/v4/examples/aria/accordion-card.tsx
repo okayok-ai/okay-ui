@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Accordion,
   AccordionContent,
@@ -34,10 +35,11 @@ const items = [
 ]
 
 export default function AccordionCard() {
+  const { t } = useTranslations()
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle>Subscription & Billing</CardTitle>
+        <CardTitle>{t("examples.p65963a7f")}</CardTitle>
         <CardDescription>
           Common questions about your account, plans, payments and
           cancellations.

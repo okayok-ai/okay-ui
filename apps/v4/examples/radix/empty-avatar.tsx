@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Avatar,
   AvatarFallback,
@@ -14,6 +15,7 @@ import {
 } from "@/styles/radix-nova/ui/empty"
 
 export default function EmptyAvatar() {
+  const { t } = useTranslations()
   return (
     <Empty>
       <EmptyHeader>
@@ -26,14 +28,14 @@ export default function EmptyAvatar() {
             <AvatarFallback>LR</AvatarFallback>
           </Avatar>
         </EmptyMedia>
-        <EmptyTitle>User Offline</EmptyTitle>
+        <EmptyTitle>{t("examples.pefec68e6")}</EmptyTitle>
         <EmptyDescription>
           This user is currently offline. You can leave a message to notify them
           or try again later.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button size="sm">Leave Message</Button>
+        <Button size="sm">{t("examples.pdcb03867")}</Button>
       </EmptyContent>
     </Empty>
   )

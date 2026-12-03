@@ -27,6 +27,18 @@ const translations: Translations = {
       itemsDescription: "2x Studio Headphones",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      orderNumber: "订单 #4189",
+      status: "状态",
+      shipped: "已发货",
+      shippingAddress: "收货地址",
+      address: "100 Market St, San Francisco",
+      items: "条目",
+      itemsDescription: "2x Studio Headphones",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

@@ -44,6 +44,20 @@ const translations: Translations = {
       health: "Health",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      label: "Categories",
+      placeholder: "Add categories",
+      empty: "No categories found.",
+      technology: "Technology",
+      design: "设计",
+      business: "Business",
+      marketing: "市场",
+      education: "Education",
+      health: "Health",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

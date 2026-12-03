@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Combobox,
   ComboboxCollection,
@@ -50,11 +52,12 @@ const timezones = [
 ] as const
 
 export function ComboboxWithGroupsAndSeparator() {
+  const { t } = useTranslations()
   return (
     <Combobox items={timezones}>
-      <ComboboxInput placeholder="Select a timezone" />
+      <ComboboxInput placeholder={t("examples.p74506255")} />
       <ComboboxContent>
-        <ComboboxEmpty>No timezones found.</ComboboxEmpty>
+        <ComboboxEmpty>{t("examples.pad997224")}</ComboboxEmpty>
         <ComboboxList>
           {(group, index) => (
             <ComboboxGroup key={group.value} items={group.items}>

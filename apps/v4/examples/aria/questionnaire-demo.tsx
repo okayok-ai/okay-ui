@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -47,6 +49,7 @@ const items = [
 ] as const
 
 export function QuestionnaireDemo() {
+  const { t } = useTranslations()
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
@@ -81,26 +84,26 @@ export function QuestionnaireDemo() {
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="tool-calls">
-            <span className="font-medium">Tool call timeline</span>
+            <span className="font-medium">{t("examples.pb43fb7c9")}</span>
             <span className="text-muted-foreground">
               Show what the agent ran and what came back.
             </span>
           </QuestionnaireChoice>
           <QuestionnaireChoice value="approvals">
-            <span className="font-medium">Approval checkpoints</span>
+            <span className="font-medium">{t("examples.pc45ad83e")}</span>
             <span className="text-muted-foreground">
               Ask before sensitive or destructive actions.
             </span>
           </QuestionnaireChoice>
           <QuestionnaireChoice value="handoffs">
-            <span className="font-medium">Sub-agent handoffs</span>
+            <span className="font-medium">{t("examples.pc3843fab")}</span>
             <span className="text-muted-foreground">
               Make delegated work and results easier to follow.
             </span>
           </QuestionnaireChoice>
           <QuestionnaireInput
-            aria-label="Another agent feature"
-            placeholder="Describe another feature…"
+            aria-label={t("examples.paf685249")}
+            placeholder={t("examples.p07a6d753")}
           />
         </QuestionnaireChoices>
         <QuestionnaireError />
@@ -114,21 +117,21 @@ export function QuestionnaireDemo() {
           Select all that apply, or skip this question.
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="progress">Progress</QuestionnaireChoice>
-          <QuestionnaireChoice value="decisions">Decisions</QuestionnaireChoice>
-          <QuestionnaireChoice value="risks">Risks</QuestionnaireChoice>
-          <QuestionnaireChoice value="next-step">Next step</QuestionnaireChoice>
+          <QuestionnaireChoice value="progress">{t("examples.p1b90271d")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="decisions">{t("examples.paf2f32cc")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="risks">{t("examples.p92ddd0d2")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="next-step">{t("examples.p5500eef9")}</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
 
       <QuestionnaireItem name="timing" required>
-        <QuestionnaireTitle>When should work begin?</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.p708777a7")}</QuestionnaireTitle>
         <QuestionnaireDescription>
           Choose when the agent should begin the work.
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="now">Start now</QuestionnaireChoice>
+          <QuestionnaireChoice value="now">{t("examples.p67a04c79")}</QuestionnaireChoice>
           <QuestionnaireChoice value="next-cycle">
             Next development cycle
           </QuestionnaireChoice>
@@ -142,8 +145,8 @@ export function QuestionnaireDemo() {
       <QuestionnaireActions>
         <QuestionnairePrevious />
         <QuestionnaireSkip />
-        <QuestionnaireNext>Next</QuestionnaireNext>
-        <QuestionnaireSubmit>Save plan</QuestionnaireSubmit>
+        <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
+        <QuestionnaireSubmit>{t("examples.p842dc280")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

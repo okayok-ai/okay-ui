@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { RotateCwIcon } from "lucide-react"
 
@@ -93,6 +94,8 @@ type GroupChatItem =
     }
 
 export function MessageScrollerGroupChat() {
+  const { t } = useTranslations()
+
   const [demoKey, setDemoKey] = React.useState(0)
   const [rockyTurn, setRockyTurn] = React.useState<
     "idle" | "marker" | "message"
@@ -112,7 +115,7 @@ export function MessageScrollerGroupChat() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>Group Chat</CardTitle>
+            <CardTitle>{t("examples.p62c5c009")}</CardTitle>
             <CardDescription>
               A group chat with several participants and an assistant. The
               Marker is marked as a turn.
@@ -124,7 +127,7 @@ export function MessageScrollerGroupChat() {
                     type="button"
                     variant="outline"
                     size="icon"
-                    aria-label="Reset conversation"
+                    aria-label={t("examples.p5f110bbc")}
                     disabled={rockyTurn === "idle"}
                     onClick={() => {
                       setRockyTurn("idle")
@@ -135,7 +138,7 @@ export function MessageScrollerGroupChat() {
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>Reset</p>
+                  <p>{t("examples.reset")}</p>
                 </TooltipContent>
               </Tooltip>
             </CardAction>

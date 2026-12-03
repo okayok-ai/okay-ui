@@ -40,6 +40,20 @@ const translations: Translations = {
       billing: "Billing",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      placeholder: "输入命令或搜索…",
+      empty: "没有找到结果。",
+      suggestions: "Suggestions",
+      calendar: "日历",
+      searchEmoji: "搜索表情",
+      calculator: "计算器",
+      settings: "设置",
+      profile: "个人资料",
+      billing: "账单",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

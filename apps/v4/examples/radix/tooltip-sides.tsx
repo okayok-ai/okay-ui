@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Tooltip,
@@ -6,6 +7,7 @@ import {
 } from "@/styles/radix-nova/ui/tooltip"
 
 export function TooltipSides() {
+  const { t } = useTranslations()
   return (
     <div className="flex flex-wrap gap-2">
       {(["left", "top", "bottom", "right"] as const).map((side) => (
@@ -16,7 +18,7 @@ export function TooltipSides() {
             </Button>
           </TooltipTrigger>
           <TooltipContent side={side}>
-            <p>Add to library</p>
+            <p>{t("examples.p5a2dd6eb")}</p>
           </TooltipContent>
         </Tooltip>
       ))}

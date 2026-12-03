@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { HelpCircle, InfoIcon } from "lucide-react"
 
 import {
@@ -9,44 +10,45 @@ import {
 import { Tooltip, TooltipTrigger } from "@/styles/aria-nova/ui/tooltip"
 
 export default function InputGroupTooltip() {
+  const { t } = useTranslations()
   return (
     <div className="grid w-full max-w-sm gap-4">
       <InputGroup>
-        <InputGroupInput placeholder="Enter password" type="password" />
+        <InputGroupInput placeholder={t("examples.p570591c0")} type="password" />
         <InputGroupAddon align="inline-end">
           <TooltipTrigger>
-            <InputGroupButton variant="ghost" aria-label="Info" size="icon-xs">
+            <InputGroupButton variant="ghost" aria-label={t("examples.p4b631f69")} size="icon-xs">
               <InfoIcon />
             </InputGroupButton>
             <Tooltip>
-              <p>Password must be at least 8 characters</p>
+              <p>{t("examples.p3e7d56a9")}</p>
             </Tooltip>
           </TooltipTrigger>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Your email address" />
+        <InputGroupInput placeholder={t("examples.pe1b1790d")} />
         <InputGroupAddon align="inline-end">
           <TooltipTrigger>
-            <InputGroupButton variant="ghost" aria-label="Help" size="icon-xs">
+            <InputGroupButton variant="ghost" aria-label={t("examples.pc47ae153")} size="icon-xs">
               <HelpCircle />
             </InputGroupButton>
             <Tooltip>
-              <p>We&apos;ll use this to send you notifications</p>
+              <p>{t("examples.pccb2c917")}</p>
             </Tooltip>
           </TooltipTrigger>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Enter API key" />
+        <InputGroupInput placeholder={t("examples.p4c6bf5d5")} />
         <TooltipTrigger>
           <InputGroupAddon>
-            <InputGroupButton variant="ghost" aria-label="Help" size="icon-xs">
+            <InputGroupButton variant="ghost" aria-label={t("examples.pc47ae153")} size="icon-xs">
               <HelpCircle />
             </InputGroupButton>
           </InputGroupAddon>
           <Tooltip placement="left">
-            <p>Click for help with API keys</p>
+            <p>{t("examples.pa8590b88")}</p>
           </Tooltip>
         </TooltipTrigger>
       </InputGroup>

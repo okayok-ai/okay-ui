@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { Button } from "@/styles/ui-sdk-nova/ui/button"
 import {
   DropdownMenu,
@@ -16,6 +18,7 @@ import {
 } from "@/styles/ui-sdk-nova/ui/dropdown-menu"
 
 export function DropdownMenuDemo() {
+  const { t } = useTranslations()
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" />}>
@@ -23,7 +26,7 @@ export function DropdownMenuDemo() {
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-40" align="start">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("examples.myAccount")}</DropdownMenuLabel>
           <DropdownMenuItem>
             Profile
             <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
@@ -39,14 +42,14 @@ export function DropdownMenuDemo() {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem>Team</DropdownMenuItem>
+          <DropdownMenuItem>{t("examples.team")}</DropdownMenuItem>
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger>{t("examples.p416bba0c")}</DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
-              <DropdownMenuItem>Email</DropdownMenuItem>
-              <DropdownMenuItem>Message</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.email")}</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.message")}</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>More...</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.p3c25ce15")}</DropdownMenuItem>
             </DropdownMenuSubContent>
           </DropdownMenuSub>
           <DropdownMenuItem>
@@ -56,9 +59,9 @@ export function DropdownMenuDemo() {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem>GitHub</DropdownMenuItem>
-          <DropdownMenuItem>Support</DropdownMenuItem>
-          <DropdownMenuItem disabled>API</DropdownMenuItem>
+          <DropdownMenuItem>{t("footer.github")}</DropdownMenuItem>
+          <DropdownMenuItem>{t("examples.pf32d5a3b")}</DropdownMenuItem>
+          <DropdownMenuItem disabled>{t("examples.pd93d10ff")}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>

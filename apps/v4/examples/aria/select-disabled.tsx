@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Select,
   SelectContent,
@@ -8,6 +9,7 @@ import {
 } from "@/styles/aria-nova/ui/select"
 
 export function SelectDisabled() {
+  const { t } = useTranslations()
   const items = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -16,7 +18,7 @@ export function SelectDisabled() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Select isDisabled placeholder="Select a fruit" className="w-full max-w-48">
+    <Select isDisabled placeholder={t("examples.p5fc7c535")} className="w-full max-w-48">
       <SelectTrigger>
         <SelectValue />
       </SelectTrigger>

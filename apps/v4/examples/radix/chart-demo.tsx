@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
@@ -67,6 +69,7 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartDemo() {
+  const { t } = useTranslations()
   const [activeChart, setActiveChart] =
     React.useState<keyof typeof chartConfig>("desktop")
 
@@ -82,7 +85,7 @@ export function ChartDemo() {
     <Card className="py-0 pb-4">
       <CardHeader className="flex flex-col items-stretch border-b p-0! sm:flex-row">
         <div className="flex flex-1 flex-col justify-center gap-1 px-6 pt-4 pb-3 sm:py-0!">
-          <CardTitle>Bar Chart - Interactive</CardTitle>
+          <CardTitle>{t("examples.p329e5925")}</CardTitle>
           <CardDescription>
             Showing total visitors for the last 3 months
           </CardDescription>

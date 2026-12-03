@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   ClipboardPasteIcon,
   CopyIcon,
@@ -15,6 +18,8 @@ import {
 } from "@/styles/radix-nova/ui/context-menu"
 
 export function ContextMenuIcons() {
+  const { t } = useTranslations()
+
   return (
     <ContextMenu>
       <ContextMenuTrigger className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm">
@@ -29,8 +34,7 @@ export function ContextMenuIcons() {
         <ContextMenuGroup>
           <ContextMenuItem>
             <CopyIcon />
-            Copy
-          </ContextMenuItem>
+            {t("examples.copy")}</ContextMenuItem>
           <ContextMenuItem>
             <ScissorsIcon />
             Cut
@@ -44,8 +48,7 @@ export function ContextMenuIcons() {
         <ContextMenuGroup>
           <ContextMenuItem variant="destructive">
             <TrashIcon />
-            Delete
-          </ContextMenuItem>
+            {t("examples.delete")}</ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>

@@ -24,6 +24,18 @@ const translations: Translations = {
       "inline-end": "Inline End",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      content: "加入资料库",
+      "inline-start": "Inline Start",
+      left: "Left",
+      top: "顶部",
+      bottom: "底部",
+      right: "右侧",
+      "inline-end": "Inline End",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

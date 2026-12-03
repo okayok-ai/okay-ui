@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { CheckIcon } from "lucide-react"
 
 import {
@@ -9,19 +10,20 @@ import { Button } from "@/styles/aria-rhea/ui/button"
 import { Tooltip, TooltipTrigger } from "@/styles/aria-rhea/ui/tooltip"
 
 export function BubbleTooltipDemo() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-sm flex-col gap-4 py-12">
       <Bubble variant="secondary">
-        <BubbleContent>Did you remove the stale route?</BubbleContent>
+        <BubbleContent>{t("examples.p9476b71c")}</BubbleContent>
       </Bubble>
       <Bubble align="end">
-        <BubbleContent>Yes, removed it from the registry.</BubbleContent>
+        <BubbleContent>{t("examples.pacc32f63")}</BubbleContent>
         <BubbleReactions>
           <TooltipTrigger>
             <Button variant="ghost" size="icon-xs">
               <CheckIcon />
             </Button>
-            <Tooltip>Read on Jan 5, 2026 at 4:32 PM</Tooltip>
+            <Tooltip>{t("examples.p4bfc6e52")}</Tooltip>
           </TooltipTrigger>
         </BubbleReactions>
       </Bubble>

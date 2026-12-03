@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Select,
   SelectContent,
@@ -10,6 +11,7 @@ import {
 } from "@/styles/base-nova/ui/select"
 
 export function SelectGroups() {
+  const { t } = useTranslations()
   const fruits = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -32,7 +34,7 @@ export function SelectGroups() {
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>Fruits</SelectLabel>
+          <SelectLabel>{t("examples.pcb05f92a")}</SelectLabel>
           {fruits.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}
@@ -41,7 +43,7 @@ export function SelectGroups() {
         </SelectGroup>
         <SelectSeparator />
         <SelectGroup>
-          <SelectLabel>Vegetables</SelectLabel>
+          <SelectLabel>{t("examples.p2a4dba76")}</SelectLabel>
           {vegetables.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}

@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ShieldAlertIcon } from "lucide-react"
 
 import { Button } from "@/styles/aria-nova/ui/button"
@@ -11,6 +12,7 @@ import {
 } from "@/styles/aria-nova/ui/item"
 
 export function ItemIcon() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-lg flex-col gap-6">
       <Item variant="outline">
@@ -18,7 +20,7 @@ export function ItemIcon() {
           <ShieldAlertIcon />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Security Alert</ItemTitle>
+          <ItemTitle>{t("examples.p12500565")}</ItemTitle>
           <ItemDescription>
             New login detected from unknown device.
           </ItemDescription>

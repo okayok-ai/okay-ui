@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { BadgeCheckIcon, ChevronRightIcon } from "lucide-react"
 
 import { Button } from "@/styles/aria-nova/ui/button"
@@ -11,11 +12,12 @@ import {
 } from "@/styles/aria-nova/ui/item"
 
 export function ItemDemo() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-md flex-col gap-6">
       <Item variant="outline">
         <ItemContent>
-          <ItemTitle>Basic Item</ItemTitle>
+          <ItemTitle>{t("examples.p7371da45")}</ItemTitle>
           <ItemDescription>
             A simple item with title and description.
           </ItemDescription>
@@ -31,7 +33,7 @@ export function ItemDemo() {
           <BadgeCheckIcon className="size-5" />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Your profile has been verified.</ItemTitle>
+          <ItemTitle>{t("examples.pdaa5c1ee")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <ChevronRightIcon className="size-4" />

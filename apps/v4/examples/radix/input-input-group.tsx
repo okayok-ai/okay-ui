@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { InfoIcon } from "lucide-react"
 
 import { Field, FieldLabel } from "@/styles/radix-nova/ui/field"
@@ -9,9 +10,10 @@ import {
 } from "@/styles/radix-nova/ui/input-group"
 
 export function InputInputGroup() {
+  const { t } = useTranslations()
   return (
     <Field>
-      <FieldLabel htmlFor="input-group-url">Website URL</FieldLabel>
+      <FieldLabel htmlFor="input-group-url">{t("examples.pb32233ad")}</FieldLabel>
       <InputGroup>
         <InputGroupInput id="input-group-url" placeholder="example.com" />
         <InputGroupAddon>

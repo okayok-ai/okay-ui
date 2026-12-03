@@ -1,5 +1,10 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/aria-nova/ui/button"
 
 export default function ButtonOutline() {
-  return <Button variant="outline">Outline</Button>
+  const { t } = useTranslations()
+
+  return <Button variant="outline">{t("examples.outline")}</Button>
 }

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -20,13 +22,14 @@ import {
 import { Switch } from "@/styles/radix-nova/ui/switch"
 
 export function SelectAlignItem() {
+  const { t } = useTranslations()
   const [alignItemWithTrigger, setAlignItemWithTrigger] = React.useState(true)
 
   return (
     <FieldGroup className="w-full max-w-xs">
       <Field orientation="horizontal">
         <FieldContent>
-          <FieldLabel htmlFor="align-item">Align Item</FieldLabel>
+          <FieldLabel htmlFor="align-item">{t("examples.p510bd426")}</FieldLabel>
           <FieldDescription>
             Toggle to align the item with the trigger.
           </FieldDescription>
@@ -46,11 +49,11 @@ export function SelectAlignItem() {
             position={alignItemWithTrigger ? "item-aligned" : "popper"}
           >
             <SelectGroup>
-              <SelectItem value="apple">Apple</SelectItem>
-              <SelectItem value="banana">Banana</SelectItem>
-              <SelectItem value="blueberry">Blueberry</SelectItem>
-              <SelectItem value="grapes">Grapes</SelectItem>
-              <SelectItem value="pineapple">Pineapple</SelectItem>
+              <SelectItem value="apple">{t("examples.p476432a3")}</SelectItem>
+              <SelectItem value="banana">{t("examples.pfc6fae10")}</SelectItem>
+              <SelectItem value="blueberry">{t("examples.pcf4c8275")}</SelectItem>
+              <SelectItem value="grapes">{t("examples.p0de47448")}</SelectItem>
+              <SelectItem value="pineapple">{t("examples.p347aecd5")}</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>

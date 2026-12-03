@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Field, FieldError, FieldLabel } from "@/styles/aria-nova/ui/field"
 import {
   Select,
@@ -15,10 +16,11 @@ const items = [
 ]
 
 export function SelectInvalid() {
+  const { t } = useTranslations()
   return (
     <Field data-invalid className="w-full max-w-48">
-      <FieldLabel>Fruit</FieldLabel>
-      <Select placeholder="Select a fruit" isInvalid>
+      <FieldLabel>{t("examples.p62ee7744")}</FieldLabel>
+      <Select placeholder={t("examples.p5fc7c535")} isInvalid>
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
@@ -32,7 +34,7 @@ export function SelectInvalid() {
           </SelectGroup>
         </SelectContent>
       </Select>
-      <FieldError>Please select a fruit.</FieldError>
+      <FieldError>{t("examples.p640ad85c")}</FieldError>
     </Field>
   )
 }

@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { CopyIcon, TrashIcon } from "lucide-react"
 
 import { Button } from "@/styles/base-nova/ui/button"
@@ -11,32 +14,34 @@ import {
 } from "@/styles/base-nova/ui/input-group"
 
 export function InputGroupWithButtons() {
+  const { t } = useTranslations()
+
   return (
     <FieldGroup>
       <Field>
-        <FieldLabel htmlFor="input-button-13">Button</FieldLabel>
+        <FieldLabel htmlFor="input-button-13">{t("examples.button")}</FieldLabel>
         <InputGroup>
           <InputGroupInput id="input-button-13" />
           <InputGroupAddon>
-            <InputGroupButton>Default</InputGroupButton>
+            <InputGroupButton>{t("examples.defaultLabel")}</InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
           <InputGroupInput id="input-button-14" />
           <InputGroupAddon>
-            <InputGroupButton variant="outline">Outline</InputGroupButton>
+            <InputGroupButton variant="outline">{t("examples.outline")}</InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
           <InputGroupInput id="input-button-15" />
           <InputGroupAddon>
-            <InputGroupButton variant="secondary">Secondary</InputGroupButton>
+            <InputGroupButton variant="secondary">{t("examples.secondary")}</InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
           <InputGroupInput id="input-button-16" />
           <InputGroupAddon align="inline-end">
-            <InputGroupButton variant="secondary">Button</InputGroupButton>
+            <InputGroupButton variant="secondary">{t("examples.button")}</InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>

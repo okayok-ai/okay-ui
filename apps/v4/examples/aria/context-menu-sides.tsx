@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Pressable } from "react-aria-components"
 
 import {
@@ -10,6 +11,8 @@ import {
 } from "@/styles/aria-nova/ui/context-menu"
 
 export function ContextMenuSides() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid w-full max-w-sm grid-cols-2 gap-4">
       <ContextMenuTrigger>
@@ -28,9 +31,9 @@ export function ContextMenuSides() {
         </Pressable>
         <ContextMenu placement="top start">
           <ContextMenuGroup>
-            <ContextMenuItem>Back</ContextMenuItem>
-            <ContextMenuItem>Forward</ContextMenuItem>
-            <ContextMenuItem>Reload</ContextMenuItem>
+            <ContextMenuItem>{t("examples.back")}</ContextMenuItem>
+            <ContextMenuItem>{t("examples.forward")}</ContextMenuItem>
+            <ContextMenuItem>{t("examples.reload")}</ContextMenuItem>
           </ContextMenuGroup>
         </ContextMenu>
       </ContextMenuTrigger>
@@ -50,9 +53,9 @@ export function ContextMenuSides() {
         </Pressable>
         <ContextMenu placement="right top">
           <ContextMenuGroup>
-            <ContextMenuItem>Back</ContextMenuItem>
-            <ContextMenuItem>Forward</ContextMenuItem>
-            <ContextMenuItem>Reload</ContextMenuItem>
+            <ContextMenuItem>{t("examples.back")}</ContextMenuItem>
+            <ContextMenuItem>{t("examples.forward")}</ContextMenuItem>
+            <ContextMenuItem>{t("examples.reload")}</ContextMenuItem>
           </ContextMenuGroup>
         </ContextMenu>
       </ContextMenuTrigger>
@@ -72,9 +75,9 @@ export function ContextMenuSides() {
         </Pressable>
         <ContextMenu placement="bottom start">
           <ContextMenuGroup>
-            <ContextMenuItem>Back</ContextMenuItem>
-            <ContextMenuItem>Forward</ContextMenuItem>
-            <ContextMenuItem>Reload</ContextMenuItem>
+            <ContextMenuItem>{t("examples.back")}</ContextMenuItem>
+            <ContextMenuItem>{t("examples.forward")}</ContextMenuItem>
+            <ContextMenuItem>{t("examples.reload")}</ContextMenuItem>
           </ContextMenuGroup>
         </ContextMenu>
       </ContextMenuTrigger>
@@ -94,9 +97,9 @@ export function ContextMenuSides() {
         </Pressable>
         <ContextMenu placement="left top">
           <ContextMenuGroup>
-            <ContextMenuItem>Back</ContextMenuItem>
-            <ContextMenuItem>Forward</ContextMenuItem>
-            <ContextMenuItem>Reload</ContextMenuItem>
+            <ContextMenuItem>{t("examples.back")}</ContextMenuItem>
+            <ContextMenuItem>{t("examples.forward")}</ContextMenuItem>
+            <ContextMenuItem>{t("examples.reload")}</ContextMenuItem>
           </ContextMenuGroup>
         </ContextMenu>
       </ContextMenuTrigger>

@@ -19,6 +19,12 @@ const translations: Translations = {
       label: "Upload progress",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      label: "上传进度",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

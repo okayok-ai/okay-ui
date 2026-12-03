@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ChevronRightIcon, FileIcon, FolderIcon } from "lucide-react"
 
 import { Button } from "@/styles/aria-nova/ui/button"
@@ -12,6 +15,8 @@ import { Tabs, TabsList, TabsTrigger } from "@/styles/aria-nova/ui/tabs"
 type FileTreeItem = { name: string } | { name: string; items: FileTreeItem[] }
 
 export function CollapsibleFileTree() {
+  const { t } = useTranslations()
+
   const fileTree: FileTreeItem[] = [
     {
       name: "components",
@@ -104,8 +109,8 @@ export function CollapsibleFileTree() {
       <CardHeader>
         <Tabs defaultSelectedKey="explorer">
           <TabsList className="w-full">
-            <TabsTrigger id="explorer">Explorer</TabsTrigger>
-            <TabsTrigger id="settings">Outline</TabsTrigger>
+            <TabsTrigger id="explorer">{t("examples.p8b3ee457")}</TabsTrigger>
+            <TabsTrigger id="settings">{t("examples.outline")}</TabsTrigger>
           </TabsList>
         </Tabs>
       </CardHeader>

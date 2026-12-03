@@ -185,6 +185,10 @@ const directionTranslations: Translations<Record<string, never>> = {
     dir: "ltr",
     values: {},
   },
+  zh: {
+    dir: "ltr",
+    values: {},
+  },
   ar: {
     dir: "rtl",
     values: {},

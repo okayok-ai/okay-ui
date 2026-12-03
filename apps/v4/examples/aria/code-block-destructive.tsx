@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   CodeBlock,
   CodeBlockActions,
@@ -12,11 +13,12 @@ const error = `TypeError: Cannot read properties of undefined (reading 'map')
     at renderWithHooks (react-dom.development.js:16305:18)`
 
 export function CodeBlockDestructive() {
+  const { t } = useTranslations()
   return (
     <div className="w-full max-w-md">
       <CodeBlock variant="destructive">
         <CodeBlockHeader>
-          <CodeBlockTitle>Error</CodeBlockTitle>
+          <CodeBlockTitle>{t("examples.p7f2f6a15")}</CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={error} />
           </CodeBlockActions>

@@ -19,6 +19,15 @@ const translations: Translations = {
       loading: "Loading",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      button: "按钮",
+      submit: "提交",
+      delete: "删除",
+      loading: "加载中",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

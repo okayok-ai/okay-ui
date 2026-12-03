@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   CopyIcon,
   EyeOffIcon,
@@ -26,6 +27,8 @@ import {
 } from "@/styles/radix-nova/ui/input-group"
 
 export function InputGroupWithAddons() {
+  const { t } = useTranslations()
+
   return (
     <FieldGroup>
       <Field>
@@ -65,17 +68,17 @@ export function InputGroupWithAddons() {
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-addon-20">Addon (block-start)</FieldLabel>
+        <FieldLabel htmlFor="input-addon-20">{t("examples.p1558e012")}</FieldLabel>
         <InputGroup className="h-auto">
           <InputGroupInput id="input-addon-20" />
           <InputGroupAddon align="block-start">
-            <InputGroupText>First Name</InputGroupText>
+            <InputGroupText>{t("examples.firstName")}</InputGroupText>
             <InfoIcon className="ml-auto text-muted-foreground" />
           </InputGroupAddon>
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-addon-21">Addon (block-end)</FieldLabel>
+        <FieldLabel htmlFor="input-addon-21">{t("examples.pad70c116")}</FieldLabel>
         <InputGroup className="h-auto">
           <InputGroupInput id="input-addon-21" />
           <InputGroupAddon align="block-end">
@@ -85,7 +88,7 @@ export function InputGroupWithAddons() {
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-icon-both-10">Multiple Icons</FieldLabel>
+        <FieldLabel htmlFor="input-icon-both-10">{t("examples.pf5fa1e3b")}</FieldLabel>
         <InputGroup>
           <InputGroupInput id="input-icon-both-10" />
           <InputGroupAddon align="inline-end">
@@ -103,7 +106,7 @@ export function InputGroupWithAddons() {
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-description-10">Description</FieldLabel>
+        <FieldLabel htmlFor="input-description-10">{t("examples.description")}</FieldLabel>
         <InputGroup>
           <InputGroupInput id="input-description-10" />
           <InputGroupAddon align="inline-end">
@@ -115,15 +118,15 @@ export function InputGroupWithAddons() {
         </FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="input-label-10">Label</FieldLabel>
+        <FieldLabel htmlFor="input-label-10">{t("examples.p74341e3c")}</FieldLabel>
         <InputGroup>
           <InputGroupAddon>
-            <FieldLabel htmlFor="input-label-10">Label</FieldLabel>
+            <FieldLabel htmlFor="input-label-10">{t("examples.p74341e3c")}</FieldLabel>
           </InputGroupAddon>
           <InputGroupInput id="input-label-10" />
         </InputGroup>
         <InputGroup>
-          <InputGroupInput id="input-optional-12" aria-label="Optional" />
+          <InputGroupInput id="input-optional-12" aria-label={t("examples.optional")} />
           <InputGroupAddon align="inline-end">
             <InputGroupText>(optional)</InputGroupText>
           </InputGroupAddon>

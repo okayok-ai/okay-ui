@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/aria-rhea/ui/bubble"
 import {
   Message,
@@ -7,13 +8,14 @@ import {
 } from "@/styles/aria-rhea/ui/message"
 
 export function MessageHeaderFooterDemo() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-sm flex-col gap-8 py-12">
       <Message>
         <MessageContent>
           <MessageHeader>Olivia</MessageHeader>
           <Bubble variant="muted">
-            <BubbleContent>I already checked the logs.</BubbleContent>
+            <BubbleContent>{t("examples.p2bc7f4b0")}</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -26,7 +28,7 @@ export function MessageHeaderFooterDemo() {
           </Bubble>
           <MessageFooter>
             <div>
-              Read <span className="font-normal">Yesterday</span>
+              Read <span className="font-normal">{t("examples.pda24830f")}</span>
             </div>
           </MessageFooter>
         </MessageContent>

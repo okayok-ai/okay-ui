@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldDescription,
@@ -6,15 +9,17 @@ import {
 import { Textarea } from "@/styles/base-nova/ui/textarea"
 
 export function TextareaInvalid() {
+  const { t } = useTranslations()
+
   return (
     <Field data-invalid>
-      <FieldLabel htmlFor="textarea-invalid">Message</FieldLabel>
+      <FieldLabel htmlFor="textarea-invalid">{t("examples.message")}</FieldLabel>
       <Textarea
         id="textarea-invalid"
-        placeholder="Type your message here."
+        placeholder={t("examples.p70bccb10")}
         aria-invalid
       />
-      <FieldDescription>Please enter a valid message.</FieldDescription>
+      <FieldDescription>{t("examples.p1dd7f2b0")}</FieldDescription>
     </Field>
   )
 }

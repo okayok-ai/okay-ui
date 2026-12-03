@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldDescription,
@@ -6,11 +7,12 @@ import {
 import { Input } from "@/styles/aria-nova/ui/input"
 
 export function InputFile() {
+  const { t } = useTranslations()
   return (
     <Field>
-      <FieldLabel htmlFor="picture">Picture</FieldLabel>
+      <FieldLabel htmlFor="picture">{t("examples.p61852524")}</FieldLabel>
       <Input id="picture" type="file" />
-      <FieldDescription>Select a picture to upload.</FieldDescription>
+      <FieldDescription>{t("examples.p7ad452cf")}</FieldDescription>
     </Field>
   )
 }

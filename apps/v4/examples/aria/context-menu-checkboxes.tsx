@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { useState } from "react"
 import { Pressable, type Selection } from "react-aria-components"
 
@@ -11,6 +13,7 @@ import {
 } from "@/styles/aria-nova/ui/context-menu"
 
 export function ContextMenuCheckboxes() {
+  const { t } = useTranslations()
   const [selectedKeys, setSelectedKeys] = useState<Selection>(
     new Set(["bookmarks-bar", "developer-tools"])
   )
@@ -39,7 +42,7 @@ export function ContextMenuCheckboxes() {
           <ContextMenuItem id="bookmarks-bar">
             Show Bookmarks Bar
           </ContextMenuItem>
-          <ContextMenuItem>Show Full URLs</ContextMenuItem>
+          <ContextMenuItem>{t("examples.pd56b08b5")}</ContextMenuItem>
           <ContextMenuItem id="developer-tools">
             Show Developer Tools
           </ContextMenuItem>

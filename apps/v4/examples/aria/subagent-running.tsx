@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { CircleCheckIcon, LoaderCircleIcon } from "lucide-react"
 
 import {
@@ -11,6 +12,7 @@ import {
 } from "@/styles/aria-rhea/ui/trace"
 
 export function SubagentRunning() {
+  const { t } = useTranslations()
   return (
     <Trace className="max-w-sm">
       <TraceCollapsible defaultExpanded>
@@ -19,7 +21,7 @@ export function SubagentRunning() {
             <TraceIcon>
               <LoaderCircleIcon className="animate-spin" />
             </TraceIcon>
-            <TraceTitle>Running the research agent</TraceTitle>
+            <TraceTitle>{t("examples.pa801dce0")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -28,7 +30,7 @@ export function SubagentRunning() {
               <TraceIcon>
                 <CircleCheckIcon />
               </TraceIcon>
-              <TraceTitle>Ran grep -rn cacheKey scripts</TraceTitle>
+              <TraceTitle>{t("examples.pe2ef05d9")}</TraceTitle>
             </TraceLine>
             <TraceLine status="running">
               <TraceIcon>

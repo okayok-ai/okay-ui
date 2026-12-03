@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { SearchIcon } from "lucide-react"
 
 import {
@@ -8,9 +9,10 @@ import {
 import { Kbd } from "@/styles/aria-nova/ui/kbd"
 
 export function InputGroupKbd() {
+  const { t } = useTranslations()
   return (
     <InputGroup className="max-w-sm">
-      <InputGroupInput placeholder="Search..." />
+      <InputGroupInput placeholder={t("command.search")} />
       <InputGroupAddon>
         <SearchIcon className="text-muted-foreground" />
       </InputGroupAddon>

@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-nova/ui/button"
 import {
   DropdownMenu,
@@ -10,22 +13,24 @@ import {
 } from "@/styles/radix-nova/ui/dropdown-menu"
 
 export function DropdownMenuBasic() {
+  const { t } = useTranslations()
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">Open</Button>
+        <Button variant="outline">{t("examples.open")}</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
-          <DropdownMenuItem>Profile</DropdownMenuItem>
-          <DropdownMenuItem>Billing</DropdownMenuItem>
-          <DropdownMenuItem>Settings</DropdownMenuItem>
+          <DropdownMenuLabel>{t("examples.myAccount")}</DropdownMenuLabel>
+          <DropdownMenuItem>{t("examples.profile")}</DropdownMenuItem>
+          <DropdownMenuItem>{t("examples.billing")}</DropdownMenuItem>
+          <DropdownMenuItem>{t("examples.settings")}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>GitHub</DropdownMenuItem>
-        <DropdownMenuItem>Support</DropdownMenuItem>
-        <DropdownMenuItem disabled>API</DropdownMenuItem>
+        <DropdownMenuItem>{t("footer.github")}</DropdownMenuItem>
+        <DropdownMenuItem>{t("examples.pf32d5a3b")}</DropdownMenuItem>
+        <DropdownMenuItem disabled>{t("examples.pd93d10ff")}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
   Field,
@@ -11,16 +14,18 @@ import {
 import { Input } from "@/styles/base-nova/ui/input"
 
 export function FieldResponsive() {
+  const { t } = useTranslations()
+
   return (
     <div className="w-full max-w-lg">
       <form>
         <FieldSet>
-          <FieldLegend>Profile</FieldLegend>
-          <FieldDescription>Fill in your profile information.</FieldDescription>
+          <FieldLegend>{t("examples.profile")}</FieldLegend>
+          <FieldDescription>{t("examples.p75f05e7f")}</FieldDescription>
           <FieldGroup>
             <Field orientation="responsive">
               <FieldContent>
-                <FieldLabel htmlFor="name">Name</FieldLabel>
+                <FieldLabel htmlFor="name">{t("examples.name")}</FieldLabel>
                 <FieldDescription>
                   Provide your full name for identification
                 </FieldDescription>
@@ -28,10 +33,9 @@ export function FieldResponsive() {
               <Input id="name" placeholder="Evil Rabbit" required />
             </Field>
             <Field orientation="responsive">
-              <Button type="submit">Submit</Button>
+              <Button type="submit">{t("examples.submit")}</Button>
               <Button type="button" variant="outline">
-                Cancel
-              </Button>
+                {t("examples.cancel")}</Button>
             </Field>
           </FieldGroup>
         </FieldSet>

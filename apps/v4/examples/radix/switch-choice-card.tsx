@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldContent,
@@ -9,12 +12,14 @@ import {
 import { Switch } from "@/styles/radix-nova/ui/switch"
 
 export function SwitchChoiceCard() {
+  const { t } = useTranslations()
+
   return (
     <FieldGroup className="w-full max-w-sm">
       <FieldLabel htmlFor="switch-share">
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldTitle>Share across devices</FieldTitle>
+            <FieldTitle>{t("examples.p706c5aa4")}</FieldTitle>
             <FieldDescription>
               Focus is shared across devices, and turns off when you leave the
               app.
@@ -26,7 +31,7 @@ export function SwitchChoiceCard() {
       <FieldLabel htmlFor="switch-notifications">
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldTitle>Enable notifications</FieldTitle>
+            <FieldTitle>{t("examples.enableNotifications")}</FieldTitle>
             <FieldDescription>
               Receive notifications when focus mode is enabled or disabled.
             </FieldDescription>

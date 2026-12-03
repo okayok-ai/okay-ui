@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   BellIcon,
@@ -49,6 +50,8 @@ import {
 } from "@/styles/radix-nova/ui/dropdown-menu"
 
 export function DropdownMenuComplex() {
+  const { t } = useTranslations()
+
   const [notifications, setNotifications] = React.useState({
     email: true,
     sms: false,
@@ -59,11 +62,11 @@ export function DropdownMenuComplex() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">Complex Menu</Button>
+        <Button variant="outline">{t("examples.pdd8e68ad")}</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>File</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("examples.file")}</DropdownMenuLabel>
           <DropdownMenuItem>
             <FileIcon />
             New File
@@ -82,7 +85,7 @@ export function DropdownMenuComplex() {
             <DropdownMenuPortal>
               <DropdownMenuSubContent>
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>Recent Projects</DropdownMenuLabel>
+                  <DropdownMenuLabel>{t("examples.p901c6d74")}</DropdownMenuLabel>
                   <DropdownMenuItem>
                     <FileCodeIcon />
                     Project Alpha
@@ -123,8 +126,7 @@ export function DropdownMenuComplex() {
           <DropdownMenuSeparator />
           <DropdownMenuItem>
             <SaveIcon />
-            Save
-            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
+            {t("examples.save")}<DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem>
             <DownloadIcon />
@@ -134,7 +136,7 @@ export function DropdownMenuComplex() {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuLabel>View</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("examples.view")}</DropdownMenuLabel>
           <DropdownMenuCheckboxItem
             checked={notifications.email}
             onCheckedChange={(checked) =>
@@ -161,23 +163,20 @@ export function DropdownMenuComplex() {
             <DropdownMenuPortal>
               <DropdownMenuSubContent>
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+                  <DropdownMenuLabel>{t("create.appearance")}</DropdownMenuLabel>
                   <DropdownMenuRadioGroup
                     value={theme}
                     onValueChange={setTheme}
                   >
                     <DropdownMenuRadioItem value="light">
                       <SunIcon />
-                      Light
-                    </DropdownMenuRadioItem>
+                      {t("examples.light")}</DropdownMenuRadioItem>
                     <DropdownMenuRadioItem value="dark">
                       <MoonIcon />
-                      Dark
-                    </DropdownMenuRadioItem>
+                      {t("examples.dark")}</DropdownMenuRadioItem>
                     <DropdownMenuRadioItem value="system">
                       <MonitorIcon />
-                      System
-                    </DropdownMenuRadioItem>
+                      {t("examples.system")}</DropdownMenuRadioItem>
                   </DropdownMenuRadioGroup>
                 </DropdownMenuGroup>
               </DropdownMenuSubContent>
@@ -186,25 +185,22 @@ export function DropdownMenuComplex() {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Account</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("examples.account")}</DropdownMenuLabel>
           <DropdownMenuItem>
             <UserIcon />
-            Profile
-            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
+            {t("examples.profile")}<DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem>
             <CreditCardIcon />
-            Billing
-          </DropdownMenuItem>
+            {t("examples.billing")}</DropdownMenuItem>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
               <SettingsIcon />
-              Settings
-            </DropdownMenuSubTrigger>
+              {t("examples.settings")}</DropdownMenuSubTrigger>
             <DropdownMenuPortal>
               <DropdownMenuSubContent>
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>Preferences</DropdownMenuLabel>
+                  <DropdownMenuLabel>{t("examples.p9dfd349e")}</DropdownMenuLabel>
                   <DropdownMenuItem>
                     <KeyboardIcon />
                     Keyboard Shortcuts
@@ -216,8 +212,7 @@ export function DropdownMenuComplex() {
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
                       <BellIcon />
-                      Notifications
-                    </DropdownMenuSubTrigger>
+                      {t("examples.notifications")}</DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
                       <DropdownMenuSubContent>
                         <DropdownMenuGroup>
@@ -272,8 +267,7 @@ export function DropdownMenuComplex() {
           </DropdownMenuItem>
           <DropdownMenuItem>
             <FileTextIcon />
-            Documentation
-          </DropdownMenuItem>
+            {t("examples.documentation")}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>

@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Avatar,
   AvatarFallback,
@@ -12,6 +13,7 @@ import {
 } from "@/styles/radix-rhea/ui/message"
 
 export function MessageGroupDemo() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-sm flex-col gap-6 py-12">
       <MessageGroup>
@@ -19,7 +21,7 @@ export function MessageGroupDemo() {
           <MessageAvatar />
           <MessageContent>
             <Bubble variant="muted">
-              <BubbleContent>I checked the registry addresses.</BubbleContent>
+              <BubbleContent>{t("examples.p39e14028")}</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>

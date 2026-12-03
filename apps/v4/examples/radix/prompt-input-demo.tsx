@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import {
   ArrowUpIcon,
@@ -65,6 +67,7 @@ const efforts = [
 ]
 
 export function PromptInputDemo() {
+  const { t } = useTranslations()
   const [text, setText] = React.useState("")
   const [files, setFiles] = React.useState<AttachmentFile[]>([])
   const [model, setModel] = React.useState(models[0].id)
@@ -142,7 +145,7 @@ export function PromptInputDemo() {
           <InputGroupTextarea
             value={text}
             onChange={(event) => setText(event.target.value)}
-            placeholder="Ask the agent to change your code..."
+            placeholder={t("examples.pcb7da6d6")}
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault()
@@ -156,7 +159,7 @@ export function PromptInputDemo() {
               size="icon-sm"
               variant="outline"
               className="rounded-full"
-              aria-label="Attach files"
+              aria-label={t("examples.p137135db")}
               onClick={() => inputRef.current?.click()}
             >
               <PlusIcon />
@@ -198,14 +201,14 @@ export function PromptInputDemo() {
                   variant="outline"
                   aria-label={`Effort: ${currentEffort.name}`}
                 >
-                  <span className="text-muted-foreground">Effort</span>
+                  <span className="text-muted-foreground">{t("examples.effort")}</span>
                   {currentEffort.name}
                   <ChevronDownIcon />
                 </InputGroupButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-36">
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>Effort</DropdownMenuLabel>
+                  <DropdownMenuLabel>{t("examples.effort")}</DropdownMenuLabel>
                   <DropdownMenuRadioGroup
                     value={effort}
                     onValueChange={setEffort}
@@ -225,7 +228,7 @@ export function PromptInputDemo() {
               variant="default"
               className="rounded-full"
               disabled={!canSend}
-              aria-label="Send"
+              aria-label={t("examples.send")}
             >
               <ArrowUpIcon />
             </InputGroupButton>

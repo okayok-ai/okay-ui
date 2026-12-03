@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -41,6 +43,7 @@ const items = [
 ] as const
 
 export function QuestionnaireCard() {
+  const { t } = useTranslations()
   const taskTitleId = React.useId()
   const outputTitleId = React.useId()
 
@@ -126,8 +129,8 @@ export function QuestionnaireCard() {
         <CardFooter>
           <QuestionnaireActions className="w-full">
             <QuestionnairePrevious />
-            <QuestionnaireNext>Next</QuestionnaireNext>
-            <QuestionnaireSubmit>Create task</QuestionnaireSubmit>
+            <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
+            <QuestionnaireSubmit>{t("examples.pf1f1450f")}</QuestionnaireSubmit>
           </QuestionnaireActions>
         </CardFooter>
       </Card>

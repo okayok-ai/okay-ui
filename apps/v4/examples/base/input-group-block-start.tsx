@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { CopyIcon, FileCodeIcon } from "lucide-react"
 
 import {
@@ -16,23 +19,25 @@ import {
 } from "@/styles/base-nova/ui/input-group"
 
 export function InputGroupBlockStart() {
+  const { t } = useTranslations()
+
   return (
     <FieldGroup className="max-w-sm">
       <Field>
-        <FieldLabel htmlFor="block-start-input">Input</FieldLabel>
+        <FieldLabel htmlFor="block-start-input">{t("examples.input")}</FieldLabel>
         <InputGroup className="h-auto">
           <InputGroupInput
             id="block-start-input"
-            placeholder="Enter your name"
+            placeholder={t("examples.p54f2dd99")}
           />
           <InputGroupAddon align="block-start">
-            <InputGroupText>Full Name</InputGroupText>
+            <InputGroupText>{t("examples.p64346b48")}</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
-        <FieldDescription>Header positioned above the input.</FieldDescription>
+        <FieldDescription>{t("examples.p6b14da25")}</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="block-start-textarea">Textarea</FieldLabel>
+        <FieldLabel htmlFor="block-start-textarea">{t("examples.p181339fc")}</FieldLabel>
         <InputGroup>
           <InputGroupTextarea
             id="block-start-textarea"
@@ -44,7 +49,7 @@ export function InputGroupBlockStart() {
             <InputGroupText className="font-mono">script.js</InputGroupText>
             <InputGroupButton size="icon-xs" className="ml-auto">
               <CopyIcon />
-              <span className="sr-only">Copy</span>
+              <span className="sr-only">{t("examples.copy")}</span>
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>

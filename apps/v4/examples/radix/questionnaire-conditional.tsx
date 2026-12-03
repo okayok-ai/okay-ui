@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -19,6 +21,7 @@ import {
 } from "@/styles/radix-nova/ui/questionnaire"
 
 export function QuestionnaireConditional() {
+  const { t } = useTranslations()
   const [runtime, setRuntime] = React.useState("local")
   const items = React.useMemo(
     () => [
@@ -53,7 +56,7 @@ export function QuestionnaireConditional() {
       <QuestionnaireProgress />
 
       <QuestionnaireItem name="runtime" required>
-        <QuestionnaireTitle>Where should the agent run?</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.pd56f8fd2")}</QuestionnaireTitle>
         <QuestionnaireDescription>
           Cloud runs add an environment question to this flow.
         </QuestionnaireDescription>
@@ -85,8 +88,8 @@ export function QuestionnaireConditional() {
           Which cloud environment should it use?
         </QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="preview">Preview</QuestionnaireChoice>
-          <QuestionnaireChoice value="staging">Staging</QuestionnaireChoice>
+          <QuestionnaireChoice value="preview">{t("common.preview")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="staging">{t("examples.pc9fb656c")}</QuestionnaireChoice>
           <QuestionnaireChoice value="isolated">
             Isolated sandbox
           </QuestionnaireChoice>
@@ -114,8 +117,8 @@ export function QuestionnaireConditional() {
 
       <QuestionnaireActions>
         <QuestionnairePrevious />
-        <QuestionnaireNext>Next</QuestionnaireNext>
-        <QuestionnaireSubmit>Save execution plan</QuestionnaireSubmit>
+        <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
+        <QuestionnaireSubmit>{t("examples.pb1adb661")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

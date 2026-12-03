@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { CalendarDate, getLocalTimeZone } from "@internationalized/date"
 import { CalendarIcon } from "lucide-react"
@@ -11,6 +12,8 @@ import { Field, FieldLabel } from "@/styles/aria-nova/ui/field"
 import { Popover, PopoverTrigger } from "@/styles/aria-nova/ui/popover"
 
 export function DatePickerWithRange() {
+  const { t } = useTranslations()
+
   const [date, setDate] = React.useState<DateRange | undefined>({
     start: new CalendarDate(new Date().getFullYear(), 1, 20),
     end: new CalendarDate(new Date().getFullYear(), 1, 20).add({ days: 20 }),
@@ -18,7 +21,7 @@ export function DatePickerWithRange() {
 
   return (
     <Field className="mx-auto w-60">
-      <FieldLabel htmlFor="date-picker-range">Date Picker Range</FieldLabel>
+      <FieldLabel htmlFor="date-picker-range">{t("examples.pfe667de2")}</FieldLabel>
       <PopoverTrigger>
         <Button
           variant="outline"
@@ -34,7 +37,7 @@ export function DatePickerWithRange() {
               date.end.toDate(getLocalTimeZone())
             )
           ) : (
-            <span>Pick a date</span>
+            <span>{t("examples.pickDate")}</span>
           )}
         </Button>
         <Popover className="w-auto p-0" placement="bottom start">

@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Combobox,
   ComboboxContent,
@@ -18,17 +19,19 @@ const frameworks = [
 ] as const
 
 export function ComboboxWithClear() {
+  const { t } = useTranslations()
+
   return (
     <Combobox
       defaultValue={frameworks[0]}
       allowsEmptyCollection
-      aria-label="Framework"
+      aria-label={t("examples.pfb001b2c")}
     >
-      <ComboboxInput placeholder="Select a framework" showClear />
+      <ComboboxInput placeholder={t("examples.p65ffe534")} showClear />
       <ComboboxContent>
         <ComboboxList
           renderEmptyState={() => (
-            <ComboboxEmpty>No items found.</ComboboxEmpty>
+            <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
           )}
         >
           {frameworks.map((item) => (

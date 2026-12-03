@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { CircleCheckIcon } from "lucide-react"
 
 import { Badge } from "@/styles/base-rhea/ui/badge"
@@ -13,6 +14,7 @@ import {
 } from "@/styles/base-rhea/ui/trace"
 
 export function SubagentDetails() {
+  const { t } = useTranslations()
   return (
     <Trace className="max-w-sm">
       <TraceCollapsible defaultOpen>
@@ -21,7 +23,7 @@ export function SubagentDetails() {
             <TraceIcon>
               <CircleCheckIcon />
             </TraceIcon>
-            <TraceTitle>Ran the research agent</TraceTitle>
+            <TraceTitle>{t("examples.p8b09d644")}</TraceTitle>
             <TraceDescription>48s</TraceDescription>
           </TraceLine>
         </TraceCollapsibleTrigger>
@@ -32,13 +34,13 @@ export function SubagentDetails() {
               runCommand
             </Badge>
           </div>
-          <p>Find out why image optimization reruns on every deploy.</p>
+          <p>{t("examples.pec047c0c")}</p>
           <Trace>
             <TraceLine>
               <TraceIcon>
                 <CircleCheckIcon />
               </TraceIcon>
-              <TraceTitle>Ran grep -rn cacheKey scripts</TraceTitle>
+              <TraceTitle>{t("examples.pe2ef05d9")}</TraceTitle>
             </TraceLine>
             <TraceLine>
               <TraceIcon>
@@ -49,7 +51,7 @@ export function SubagentDetails() {
               </TraceTitle>
             </TraceLine>
           </Trace>
-          <p>The cache is keyed on the commit SHA.</p>
+          <p>{t("examples.p049ec995")}</p>
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Trace>

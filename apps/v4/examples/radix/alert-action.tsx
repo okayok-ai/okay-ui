@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Alert,
   AlertAction,
@@ -7,9 +8,10 @@ import {
 import { Button } from "@/styles/radix-nova/ui/button"
 
 export default function AlertActionExample() {
+  const { t } = useTranslations()
   return (
     <Alert className="max-w-md">
-      <AlertTitle>Dark mode is now available</AlertTitle>
+      <AlertTitle>{t("examples.pa2fe42f2")}</AlertTitle>
       <AlertDescription>
         Enable it under your profile settings to get started.
       </AlertDescription>

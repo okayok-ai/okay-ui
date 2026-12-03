@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Combobox,
   ComboboxContent,
@@ -68,13 +70,14 @@ const countries = [
 ]
 
 export function ComboboxWithCustomItems() {
+  const { t } = useTranslations()
   return (
-    <Combobox allowsEmptyCollection aria-label="Country">
-      <ComboboxInput placeholder="Search countries..." />
+    <Combobox allowsEmptyCollection aria-label={t("examples.pd523ebbd")}>
+      <ComboboxInput placeholder={t("examples.p6ee0a6b9")} />
       <ComboboxContent>
         <ComboboxList
           renderEmptyState={() => (
-            <ComboboxEmpty>No countries found.</ComboboxEmpty>
+            <ComboboxEmpty>{t("examples.pc9bbf964")}</ComboboxEmpty>
           )}
         >
           {countries

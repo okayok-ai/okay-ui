@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 
 import {
@@ -14,6 +15,8 @@ import {
 } from "@/styles/radix-nova/ui/context-menu"
 
 export function ContextMenuRadio() {
+  const { t } = useTranslations()
+
   const [user, setUser] = React.useState("pedro")
   const [theme, setTheme] = React.useState("light")
 
@@ -29,7 +32,7 @@ export function ContextMenuRadio() {
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuGroup>
-          <ContextMenuLabel>People</ContextMenuLabel>
+          <ContextMenuLabel>{t("examples.pb37554f6")}</ContextMenuLabel>
           <ContextMenuRadioGroup value={user} onValueChange={setUser}>
             <ContextMenuRadioItem value="pedro">
               Pedro Duarte
@@ -39,11 +42,11 @@ export function ContextMenuRadio() {
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
-          <ContextMenuLabel>Theme</ContextMenuLabel>
+          <ContextMenuLabel>{t("create.theme")}</ContextMenuLabel>
           <ContextMenuRadioGroup value={theme} onValueChange={setTheme}>
-            <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>
-            <ContextMenuRadioItem value="dark">Dark</ContextMenuRadioItem>
-            <ContextMenuRadioItem value="system">System</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="light">{t("examples.light")}</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="dark">{t("examples.dark")}</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="system">{t("examples.system")}</ContextMenuRadioItem>
           </ContextMenuRadioGroup>
         </ContextMenuGroup>
       </ContextMenuContent>

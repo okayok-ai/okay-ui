@@ -35,6 +35,22 @@ const translations: Translations = {
       spinach: "Spinach",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      selectFruit: "选择一种水果",
+      fruits: "水果",
+      apple: "苹果",
+      banana: "香蕉",
+      blueberry: "蓝莓",
+      grapes: "葡萄",
+      pineapple: "菠萝",
+      vegetables: "蔬菜",
+      carrot: "胡萝卜",
+      broccoli: "西兰花",
+      spinach: "菠菜",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

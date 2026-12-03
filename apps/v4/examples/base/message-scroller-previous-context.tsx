@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import {
@@ -83,6 +84,8 @@ const initialMessages = chat.get(2)
 const transport = chat.transport({ delayMs: 35 })
 
 export function MessageScrollerPreviousContext() {
+  const { t } = useTranslations()
+
   const [demoKey, setDemoKey] = React.useState(0)
   const [peek, setPeek] = React.useState(DEFAULT_PEEK)
   const { messages, sendMessage, setMessages, status } = useChat({
@@ -101,7 +104,7 @@ export function MessageScrollerPreviousContext() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>Keeping Context Visible</CardTitle>
+            <CardTitle>{t("examples.pb308bd43")}</CardTitle>
             <CardDescription>
               New turns keep part of the previous reply in view.
             </CardDescription>
@@ -112,7 +115,7 @@ export function MessageScrollerPreviousContext() {
                     <Button
                       variant="outline"
                       size="icon"
-                      aria-label="Reset context example"
+                      aria-label={t("examples.p79e0d6be")}
                       disabled={isBusy}
                       onClick={() => {
                         setMessages(initialMessages)
@@ -125,7 +128,7 @@ export function MessageScrollerPreviousContext() {
                   <RotateCwIcon />
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>Reset</p>
+                  <p>{t("examples.reset")}</p>
                 </TooltipContent>
               </Tooltip>
             </CardAction>
@@ -180,7 +183,7 @@ export function MessageScrollerPreviousContext() {
                     <DropdownMenuTrigger
                       render={
                         <InputGroupButton
-                          aria-label="Add files"
+                          aria-label={t("examples.pc06342c8")}
                           type="button"
                           size="icon-sm"
                           variant="outline"
@@ -218,7 +221,7 @@ export function MessageScrollerPreviousContext() {
                       {peek}px
                     </span>
                     <Slider
-                      aria-label="Previous context peek"
+                      aria-label={t("examples.p44021322")}
                       value={[peek]}
                       min={64}
                       max={128}
@@ -241,7 +244,7 @@ export function MessageScrollerPreviousContext() {
                     className="ml-auto"
                   >
                     <ArrowUpIcon />
-                    <span className="sr-only">Send</span>
+                    <span className="sr-only">{t("examples.send")}</span>
                   </InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>

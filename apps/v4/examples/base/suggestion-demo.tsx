@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { ArrowUpIcon, PlusIcon } from "lucide-react"
 
@@ -38,6 +40,7 @@ const replies: Record<string, string> = {
 }
 
 export function SuggestionDemo() {
+  const { t } = useTranslations()
   const [text, setText] = React.useState("")
   const [turn, setTurn] = React.useState<{
     prompt: string
@@ -101,7 +104,7 @@ export function SuggestionDemo() {
             <InputGroupTextarea
               value={text}
               onChange={(event) => setText(event.target.value)}
-              placeholder="Ask the agent to change your code..."
+              placeholder={t("examples.pcb7da6d6")}
               onKeyDown={(event) => {
                 if (event.key === "Enter" && !event.shiftKey) {
                   event.preventDefault()
@@ -115,7 +118,7 @@ export function SuggestionDemo() {
                 size="icon-sm"
                 variant="outline"
                 className="rounded-full"
-                aria-label="Attach files"
+                aria-label={t("examples.p137135db")}
               >
                 <PlusIcon />
               </InputGroupButton>
@@ -125,7 +128,7 @@ export function SuggestionDemo() {
                 variant="default"
                 className="ml-auto rounded-full"
                 disabled={!canSend}
-                aria-label="Send"
+                aria-label={t("examples.send")}
               >
                 <ArrowUpIcon />
               </InputGroupButton>

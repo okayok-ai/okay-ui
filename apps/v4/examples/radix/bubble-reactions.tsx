@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { toast } from "sonner"
 
 import {
@@ -10,6 +12,7 @@ import {
 import { Button } from "@/styles/radix-rhea/ui/button"
 
 export function BubbleReactionsDemo() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-sm flex-col gap-12 py-12">
       <Bubble variant="muted" align="end">
@@ -19,7 +22,7 @@ export function BubbleReactionsDemo() {
         <BubbleReactions
           align="start"
           role="img"
-          aria-label="Reactions: thumbs up, surprised"
+          aria-label={t("examples.pef3a7017")}
         >
           <span>👍</span>
           <span>😮</span>
@@ -32,7 +35,7 @@ export function BubbleReactionsDemo() {
         </BubbleContent>
         <BubbleReactions
           role="img"
-          aria-label="Reactions: eyes, rocket, and 2 more"
+          aria-label={t("examples.p6dfc4462")}
         >
           <span>👀</span>
           <span>🚀</span>
@@ -47,14 +50,14 @@ export function BubbleReactionsDemo() {
           side="top"
           align="start"
           role="img"
-          aria-label="Reactions: party popper, clapping hands"
+          aria-label={t("examples.p1ac5ebce")}
         >
           <span>🎉</span>
           <span>👏</span>
         </BubbleReactions>
       </Bubble>
       <Bubble variant="destructive">
-        <BubbleContent>Are you sure I can run this command?</BubbleContent>
+        <BubbleContent>{t("examples.pd6bc3426")}</BubbleContent>
         <BubbleReactions>
           <Button
             variant="ghost"

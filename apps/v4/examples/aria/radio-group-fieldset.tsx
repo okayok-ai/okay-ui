@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldDescription,
@@ -8,13 +11,15 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/styles/aria-nova/ui/radio-group"
 
 export function RadioGroupFieldset() {
+  const { t } = useTranslations()
+
   return (
     <FieldSet className="w-full max-w-xs">
-      <FieldLegend variant="label">Subscription Plan</FieldLegend>
+      <FieldLegend variant="label">{t("examples.subscriptionPlan")}</FieldLegend>
       <FieldDescription>
         Yearly and lifetime plans offer significant savings.
       </FieldDescription>
-      <RadioGroup aria-label="Subscription Plan" defaultValue="monthly">
+      <RadioGroup aria-label={t("examples.subscriptionPlan")} defaultValue="monthly">
         <Field orientation="horizontal">
           <RadioGroupItem value="monthly" id="plan-monthly" />
           <FieldLabel htmlFor="plan-monthly" className="font-normal">

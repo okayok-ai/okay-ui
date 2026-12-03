@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/aria-nova/ui/button"
 import {
   ButtonGroup,
@@ -5,11 +8,12 @@ import {
 } from "@/styles/aria-nova/ui/button-group"
 
 export default function ButtonGroupSeparatorDemo() {
+  const { t } = useTranslations()
+
   return (
     <ButtonGroup>
       <Button variant="secondary" size="sm">
-        Copy
-      </Button>
+        {t("examples.copy")}</Button>
       <ButtonGroupSeparator />
       <Button variant="secondary" size="sm">
         Paste

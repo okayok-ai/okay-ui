@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -10,11 +12,12 @@ import {
 import { Slider } from "@/styles/base-nova/ui/slider"
 
 export default function FieldSlider() {
+  const { t } = useTranslations()
   const [value, setValue] = React.useState([200, 800])
 
   return (
     <Field className="w-full max-w-xs">
-      <FieldTitle>Price Range</FieldTitle>
+      <FieldTitle>{t("examples.p42363d0b")}</FieldTitle>
       <FieldDescription>
         Set your budget range ($
         <span className="font-medium tabular-nums">{value[0]}</span> -{" "}
@@ -27,7 +30,7 @@ export default function FieldSlider() {
         min={0}
         step={10}
         className="mt-2 w-full"
-        aria-label="Price Range"
+        aria-label={t("examples.p42363d0b")}
       />
     </Field>
   )

@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   IconCheck,
@@ -18,6 +19,8 @@ import {
 import { Popover, PopoverTrigger } from "@/styles/aria-nova/ui/popover"
 
 export default function InputGroupButtonExample() {
+  const { t } = useTranslations()
+
   const { copyToClipboard, isCopied } = useCopyToClipboard()
   const [isFavorite, setIsFavorite] = React.useState(false)
 
@@ -27,7 +30,7 @@ export default function InputGroupButtonExample() {
         <InputGroupInput placeholder="https://x.com/shadcn" readOnly />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
-            aria-label="Copy"
+            aria-label={t("common.copy")}
             size="icon-xs"
             onClick={() => {
               copyToClipboard("https://x.com/shadcn")
@@ -48,8 +51,8 @@ export default function InputGroupButtonExample() {
             placement="bottom start"
             className="flex flex-col gap-1 rounded-xl text-sm"
           >
-            <p className="font-medium">Your connection is not secure.</p>
-            <p>You should not enter any sensitive information on this site.</p>
+            <p className="font-medium">{t("examples.pf252d3ce")}</p>
+            <p>{t("examples.p7c8ed758")}</p>
           </Popover>
         </PopoverTrigger>
         <InputGroupAddon className="pl-1.5 text-muted-foreground">
@@ -69,9 +72,9 @@ export default function InputGroupButtonExample() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Type to search..." />
+        <InputGroupInput placeholder={t("examples.p6d902248")} />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton variant="secondary">Search</InputGroupButton>
+          <InputGroupButton variant="secondary">{t("examples.search")}</InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
     </div>

@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 
 import { Checkbox } from "@/styles/aria-nova/ui/checkbox"
@@ -40,8 +41,10 @@ const tableData = [
 ]
 
 export function CheckboxInTable() {
+  const { t } = useTranslations()
+
   return (
-    <Table aria-label="Users" selectionMode="multiple">
+    <Table aria-label={t("examples.p57f2b181")} selectionMode="multiple">
       <TableHeader>
         <TableHead className="w-8">
           <Checkbox
@@ -50,9 +53,9 @@ export function CheckboxInTable() {
             slot="selection"
           />
         </TableHead>
-        <TableHead isRowHeader>Name</TableHead>
-        <TableHead>Email</TableHead>
-        <TableHead>Role</TableHead>
+        <TableHead isRowHeader>{t("examples.name")}</TableHead>
+        <TableHead>{t("examples.email")}</TableHead>
+        <TableHead>{t("examples.pc3f104d1")}</TableHead>
       </TableHeader>
       <TableBody>
         {tableData.map((row) => (

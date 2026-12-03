@@ -20,6 +20,12 @@ const translations: Translations = {
       placeholder: "Pick a date",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      placeholder: "选择日期",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import type { QuestionnaireItemStatus } from "@shadcn/react/questionnaire"
 import { toast } from "sonner"
@@ -28,6 +30,7 @@ const items = [
 ] as const
 
 export function QuestionnaireSkipExample() {
+  const { t } = useTranslations()
   const [constraintStatus, setConstraintStatus] =
     React.useState<QuestionnaireItemStatus>("unanswered")
 
@@ -61,14 +64,14 @@ export function QuestionnaireSkipExample() {
       <QuestionnaireProgress />
 
       <QuestionnaireItem name="task" required>
-        <QuestionnaireTitle>What kind of change is this?</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.pf1482ecb")}</QuestionnaireTitle>
         <QuestionnaireDescription>
           Choose the category that best describes the work.
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="feature">New feature</QuestionnaireChoice>
-          <QuestionnaireChoice value="fix">Bug fix</QuestionnaireChoice>
-          <QuestionnaireChoice value="refactor">Refactor</QuestionnaireChoice>
+          <QuestionnaireChoice value="feature">{t("examples.p003f23ad")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="fix">{t("examples.p51096579")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="refactor">{t("examples.pfa1e7a89")}</QuestionnaireChoice>
         </QuestionnaireChoices>
         <QuestionnaireError />
       </QuestionnaireItem>
@@ -94,8 +97,8 @@ export function QuestionnaireSkipExample() {
             Preserve the public API
           </QuestionnaireChoice>
           <QuestionnaireInput
-            aria-label="Another implementation constraint"
-            placeholder="Describe another constraint…"
+            aria-label={t("examples.pc2f86677")}
+            placeholder={t("examples.pbeb595f0")}
           />
         </QuestionnaireChoices>
       </QuestionnaireItem>
@@ -124,8 +127,8 @@ export function QuestionnaireSkipExample() {
       <QuestionnaireActions>
         <QuestionnairePrevious />
         <QuestionnaireSkip />
-        <QuestionnaireNext>Next</QuestionnaireNext>
-        <QuestionnaireSubmit>Submit brief</QuestionnaireSubmit>
+        <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
+        <QuestionnaireSubmit>{t("examples.pa57e89e5")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { MoreHorizontalIcon } from "lucide-react"
 
 import { Button } from "@/styles/radix-nova/ui/button"
@@ -18,78 +21,77 @@ import {
 } from "@/styles/radix-nova/ui/table"
 
 export function TableActions() {
+  const { t } = useTranslations()
+
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Product</TableHead>
-          <TableHead>Price</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
+          <TableHead>{t("examples.pdd3b86d1")}</TableHead>
+          <TableHead>{t("examples.p3e8248e3")}</TableHead>
+          <TableHead className="text-right">{t("examples.actions")}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell className="font-medium">Wireless Mouse</TableCell>
+          <TableCell className="font-medium">{t("examples.p7493f3aa")}</TableCell>
           <TableCell>$29.99</TableCell>
           <TableCell className="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="size-8">
                   <MoreHorizontalIcon />
-                  <span className="sr-only">Open menu</span>
+                  <span className="sr-only">{t("examples.openMenu")}</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem>Edit</DropdownMenuItem>
-                <DropdownMenuItem>Duplicate</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.edit")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.duplicate")}</DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive">
-                  Delete
-                </DropdownMenuItem>
+                  {t("examples.delete")}</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </TableCell>
         </TableRow>
         <TableRow>
-          <TableCell className="font-medium">Mechanical Keyboard</TableCell>
+          <TableCell className="font-medium">{t("examples.pc9611f06")}</TableCell>
           <TableCell>$129.99</TableCell>
           <TableCell className="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="size-8">
                   <MoreHorizontalIcon />
-                  <span className="sr-only">Open menu</span>
+                  <span className="sr-only">{t("examples.openMenu")}</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem>Edit</DropdownMenuItem>
-                <DropdownMenuItem>Duplicate</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.edit")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.duplicate")}</DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive">
-                  Delete
-                </DropdownMenuItem>
+                  {t("examples.delete")}</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </TableCell>
         </TableRow>
         <TableRow>
-          <TableCell className="font-medium">USB-C Hub</TableCell>
+          <TableCell className="font-medium">{t("examples.p7f015d7e")}</TableCell>
           <TableCell>$49.99</TableCell>
           <TableCell className="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="size-8">
                   <MoreHorizontalIcon />
-                  <span className="sr-only">Open menu</span>
+                  <span className="sr-only">{t("examples.openMenu")}</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem>Edit</DropdownMenuItem>
-                <DropdownMenuItem>Duplicate</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.edit")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.duplicate")}</DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive">
-                  Delete
-                </DropdownMenuItem>
+                  {t("examples.delete")}</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </TableCell>

@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { IconFolderCode } from "@tabler/icons-react"
 import { ArrowUpRightIcon } from "lucide-react"
 
@@ -12,21 +13,22 @@ import {
 } from "@/styles/aria-nova/ui/empty"
 
 export default function EmptyDemo() {
+  const { t } = useTranslations()
   return (
     <Empty>
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <IconFolderCode />
         </EmptyMedia>
-        <EmptyTitle>No Projects Yet</EmptyTitle>
+        <EmptyTitle>{t("examples.pe2186287")}</EmptyTitle>
         <EmptyDescription>
           You haven&apos;t created any projects yet. Get started by creating
           your first project.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent className="flex-row justify-center gap-2">
-        <Button>Create Project</Button>
-        <Button variant="outline">Import Project</Button>
+        <Button>{t("examples.p1cab4431")}</Button>
+        <Button variant="outline">{t("examples.p62d55664")}</Button>
       </EmptyContent>
       <LinkButton
         href="#"

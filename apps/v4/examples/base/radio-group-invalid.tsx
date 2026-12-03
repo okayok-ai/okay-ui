@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldDescription,
@@ -8,9 +9,10 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/styles/base-nova/ui/radio-group"
 
 export function RadioGroupInvalid() {
+  const { t } = useTranslations()
   return (
     <FieldSet className="w-full max-w-xs">
-      <FieldLegend variant="label">Notification Preferences</FieldLegend>
+      <FieldLegend variant="label">{t("examples.pa92e15bc")}</FieldLegend>
       <FieldDescription>
         Choose how you want to receive notifications.
       </FieldDescription>

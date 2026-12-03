@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { TerminalIcon } from "lucide-react"
 
 import { CodeBlock, CodeBlockContent } from "@/styles/radix-rhea/ui/code-block"
@@ -12,6 +13,7 @@ import {
 } from "@/styles/radix-rhea/ui/trace"
 
 export function ToolStates() {
+  const { t } = useTranslations()
   return (
     <Trace className="max-w-sm">
       <TraceCollapsible>
@@ -20,7 +22,7 @@ export function ToolStates() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>Ran git status --short</TraceTitle>
+            <TraceTitle>{t("examples.pbbd9372e")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -38,7 +40,7 @@ export function ToolStates() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>Failed to run pnpm dev</TraceTitle>
+            <TraceTitle>{t("examples.p09996948")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -53,13 +55,13 @@ export function ToolStates() {
         <TraceIcon>
           <TerminalIcon />
         </TraceIcon>
-        <TraceTitle>Denied rm -rf dist</TraceTitle>
+        <TraceTitle>{t("examples.p63d0a156")}</TraceTitle>
       </TraceLine>
       <TraceLine status="running">
         <TraceIcon>
           <TerminalIcon />
         </TraceIcon>
-        <TraceTitle>Running pnpm test</TraceTitle>
+        <TraceTitle>{t("examples.pa85d54d9")}</TraceTitle>
       </TraceLine>
     </Trace>
   )

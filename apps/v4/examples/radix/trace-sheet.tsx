@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ChevronRightIcon, FolderSearchIcon } from "lucide-react"
 
 import {
@@ -16,6 +19,8 @@ import {
 } from "@/styles/radix-rhea/ui/trace"
 
 export function TraceSheet() {
+  const { t } = useTranslations()
+
   return (
     <Trace className="max-w-sm">
       <Sheet>
@@ -24,7 +29,7 @@ export function TraceSheet() {
             <TraceIcon>
               <FolderSearchIcon />
             </TraceIcon>
-            <TraceTitle>Explored 4 files</TraceTitle>
+            <TraceTitle>{t("examples.exploredFiles")}</TraceTitle>
             <TraceIcon>
               <ChevronRightIcon />
             </TraceIcon>
@@ -32,7 +37,7 @@ export function TraceSheet() {
         </SheetTrigger>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>Explored 4 files</SheetTitle>
+            <SheetTitle>{t("examples.exploredFiles")}</SheetTitle>
             <SheetDescription>
               Files read while preparing the response.
             </SheetDescription>

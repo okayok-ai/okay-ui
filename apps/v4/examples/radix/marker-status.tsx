@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Marker,
   MarkerContent,
@@ -6,19 +7,20 @@ import {
 import { Spinner } from "@/styles/radix-rhea/ui/spinner"
 
 export function MarkerStatusDemo() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-sm flex-col gap-8 py-12">
       <Marker role="status">
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent>Compacting conversation</MarkerContent>
+        <MarkerContent>{t("examples.pbb984c5f")}</MarkerContent>
       </Marker>
       <Marker variant="separator" role="status">
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent>Running tests</MarkerContent>
+        <MarkerContent>{t("examples.pbe64280a")}</MarkerContent>
       </Marker>
     </div>
   )

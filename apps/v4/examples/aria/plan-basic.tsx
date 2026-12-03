@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   CircleCheckIcon,
   CircleDotIcon,
@@ -25,6 +26,7 @@ const steps: { title: string; status: "done" | "running" | "pending" }[] = [
 ]
 
 export function PlanBasic() {
+  const { t } = useTranslations()
   const done = steps.filter((step) => step.status === "done").length
 
   return (
@@ -35,7 +37,7 @@ export function PlanBasic() {
             <TraceIcon>
               <RouteIcon />
             </TraceIcon>
-            <TraceTitle>Plan: migrate to Base UI</TraceTitle>
+            <TraceTitle>{t("examples.p9abcb46f")}</TraceTitle>
             <TraceDescription>
               {done} of {steps.length} done
             </TraceDescription>

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import type { UIDataTypes, UIMessage } from "ai"
@@ -161,6 +163,7 @@ const transport = chat.transport({
 const MotionMessageScrollerItem = motion.create(MessageScrollerItem)
 
 export function ChatDemo() {
+  const { t } = useTranslations()
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: initialMessages,
     transport,
@@ -193,7 +196,7 @@ export function ChatDemo() {
         <div className="flex h-200 w-full flex-col gap-4">
           <div className="flex items-start justify-between gap-4 p-8 pb-4">
             <div className="flex flex-col gap-1">
-              <div className="font-medium">New Thread</div>
+              <div className="font-medium">{t("examples.p66826f91")}</div>
               <div className="text-sm text-muted-foreground">
                 Ask the agent to change your code.
               </div>
@@ -204,7 +207,7 @@ export function ChatDemo() {
                   <Button
                     variant="outline"
                     size="icon"
-                    aria-label="Reset conversation"
+                    aria-label={t("examples.p5f110bbc")}
                     onClick={() => {
                       setMessages(initialMessages)
                       setDraft(null)
@@ -216,7 +219,7 @@ export function ChatDemo() {
                 <RotateCwIcon />
               </TooltipTrigger>
               <TooltipContent>
-                <p>Reset</p>
+                <p>{t("create.reset")}</p>
               </TooltipContent>
             </Tooltip>
           </div>
@@ -227,7 +230,7 @@ export function ChatDemo() {
                   <EmptyMedia variant="icon">
                     <MessageCircleDashedIcon />
                   </EmptyMedia>
-                  <EmptyTitle>What should we build?</EmptyTitle>
+                  <EmptyTitle>{t("examples.pbb9ef2a8")}</EmptyTitle>
                   <EmptyDescription>
                     The agent can read your code, run commands and make changes.
                     Press send to start.
@@ -309,8 +312,8 @@ export function ChatDemo() {
                 <InputGroupTextarea
                   value={text}
                   onChange={(event) => setDraft(event.target.value)}
-                  placeholder="Ask the agent..."
-                  aria-label="Message"
+                  placeholder={t("examples.p9c6025f8")}
+                  aria-label={t("examples.message")}
                   className="min-h-14"
                   onKeyDown={(event) => {
                     if (event.key === "Enter" && !event.shiftKey) {
@@ -324,7 +327,7 @@ export function ChatDemo() {
                     <DropdownMenuTrigger
                       render={
                         <InputGroupButton
-                          aria-label="Add context"
+                          aria-label={t("examples.p08dae0bb")}
                           type="button"
                           size="icon-sm"
                           variant="outline"
@@ -361,7 +364,7 @@ export function ChatDemo() {
                     className="ml-auto"
                   >
                     <ArrowUpIcon />
-                    <span className="sr-only">Send</span>
+                    <span className="sr-only">{t("examples.send")}</span>
                   </InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>

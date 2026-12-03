@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Drawer,
@@ -11,15 +14,17 @@ import {
 } from "@/styles/radix-nova/ui/drawer"
 
 export function DrawerScrollableContent() {
+  const { t } = useTranslations()
+
   return (
     <Drawer direction="right">
       <DrawerTrigger asChild>
-        <Button variant="outline">Scrollable Content</Button>
+        <Button variant="outline">{t("examples.scrollableContent")}</Button>
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>Move Goal</DrawerTitle>
-          <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+          <DrawerTitle>{t("examples.pcd430bc0")}</DrawerTitle>
+          <DrawerDescription>{t("examples.p936bfd96")}</DrawerDescription>
         </DrawerHeader>
         <div className="no-scrollbar overflow-y-auto px-4">
           {Array.from({ length: 10 }).map((_, index) => (
@@ -38,9 +43,9 @@ export function DrawerScrollableContent() {
           ))}
         </div>
         <DrawerFooter>
-          <Button>Submit</Button>
+          <Button>{t("examples.submit")}</Button>
           <DrawerClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">{t("examples.cancel")}</Button>
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>

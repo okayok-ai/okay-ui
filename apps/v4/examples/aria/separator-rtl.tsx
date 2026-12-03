@@ -18,6 +18,15 @@ const translations: Translations = {
         "A set of beautifully designed components that you can customize, extend, and build on.",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      title: "shadcn/ui",
+      subtitle: "你的设计系统的基础",
+      description:
+        "A set of beautifully designed components that you can customize, extend, and build on.",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

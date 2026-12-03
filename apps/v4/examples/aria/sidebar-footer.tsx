@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ChevronUpIcon } from "lucide-react"
 
 import {
@@ -21,6 +22,8 @@ import {
 } from "@/styles/aria-nova/ui/sidebar"
 
 export default function AppSidebar() {
+  const { t } = useTranslations()
+
   return (
     <SidebarProvider>
       <Sidebar>
@@ -31,21 +34,20 @@ export default function AppSidebar() {
             <SidebarMenuItem>
               <DropdownMenuTrigger>
                 <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
-                  Username
-                  <ChevronUpIcon className="ml-auto" />
+                  {t("examples.username")}<ChevronUpIcon className="ml-auto" />
                 </SidebarMenuButton>
                 <DropdownMenu
                   placement="top start"
                   className="w-(--radix-popper-anchor-width)"
                 >
                   <DropdownMenuItem>
-                    <span>Account</span>
+                    <span>{t("examples.account")}</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <span>Billing</span>
+                    <span>{t("examples.billing")}</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
-                    <span>Sign out</span>
+                    <span>{t("examples.signOut")}</span>
                   </DropdownMenuItem>
                 </DropdownMenu>
               </DropdownMenuTrigger>

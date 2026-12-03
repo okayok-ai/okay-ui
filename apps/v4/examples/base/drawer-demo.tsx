@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -60,6 +62,7 @@ const deliveryTimes = [
 ]
 
 export function DrawerDemo() {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState(false)
   const [deliveryTime, setDeliveryTime] = React.useState("asap")
   const isMobile = useIsMobile()
@@ -89,7 +92,7 @@ export function DrawerDemo() {
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>Pick a delivery time</DrawerTitle>
+          <DrawerTitle>{t("examples.pa685fc5d")}</DrawerTitle>
           <DrawerDescription>
             We&apos;ll prepare your order as soon as possible.
           </DrawerDescription>

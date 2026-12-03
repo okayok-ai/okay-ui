@@ -1,13 +1,15 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Separator } from "@/styles/radix-nova/ui/separator"
 
 export function SeparatorVertical() {
+  const { t } = useTranslations()
   return (
     <div className="flex h-5 items-center gap-4 text-sm">
-      <div>Blog</div>
+      <div>{t("examples.p0b9d2b23")}</div>
       <Separator orientation="vertical" />
-      <div>Docs</div>
+      <div>{t("nav.docs")}</div>
       <Separator orientation="vertical" />
-      <div>Source</div>
+      <div>{t("examples.p6da13add")}</div>
     </div>
   )
 }

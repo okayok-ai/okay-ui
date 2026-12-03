@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Avatar,
   AvatarFallback,
@@ -15,6 +16,7 @@ import {
 } from "@/styles/base-rhea/ui/message"
 
 export function MessageAvatarDemo() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-sm flex-col gap-6 py-12">
       <Message>
@@ -41,7 +43,7 @@ export function MessageAvatarDemo() {
         </MessageAvatar>
         <MessageContent>
           <Bubble>
-            <BubbleContent>Can you share the exact error?</BubbleContent>
+            <BubbleContent>{t("examples.p94fb4f54")}</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -55,7 +57,7 @@ export function MessageAvatarDemo() {
         <MessageContent>
           <BubbleGroup>
             <Bubble variant="muted">
-              <BubbleContent>Here&apos;s the error from the logs</BubbleContent>
+              <BubbleContent>{t("examples.pcf21d323")}</BubbleContent>
             </Bubble>
             <Bubble variant="muted">
               <BubbleContent>

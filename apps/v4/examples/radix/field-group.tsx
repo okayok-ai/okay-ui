@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Checkbox } from "@/styles/radix-nova/ui/checkbox"
 import {
   Field,
@@ -9,10 +10,11 @@ import {
 } from "@/styles/radix-nova/ui/field"
 
 export default function FieldGroupExample() {
+  const { t } = useTranslations()
   return (
     <FieldGroup className="w-full max-w-xs">
       <FieldSet>
-        <FieldLabel>Responses</FieldLabel>
+        <FieldLabel>{t("examples.p633f6e8b")}</FieldLabel>
         <FieldDescription>
           Get notified when ChatGPT responds to requests that take time, like
           research or image generation.
@@ -28,10 +30,10 @@ export default function FieldGroupExample() {
       </FieldSet>
       <FieldSeparator />
       <FieldSet>
-        <FieldLabel>Tasks</FieldLabel>
+        <FieldLabel>{t("examples.p090ec5f5")}</FieldLabel>
         <FieldDescription>
           Get notified when tasks you&apos;ve created have updates.{" "}
-          <a href="#">Manage tasks</a>
+          <a href="#">{t("examples.pf2c2a807")}</a>
         </FieldDescription>
         <FieldGroup data-slot="checkbox-group">
           <Field orientation="horizontal">

@@ -22,6 +22,16 @@ const translations: Translations = {
       cancelled: "Cancelled",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      placeholder: "选择状态",
+      todo: "待办",
+      inProgress: "进行中",
+      done: "完成",
+      cancelled: "已取消",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

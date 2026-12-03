@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { RotateCwIcon } from "lucide-react"
 import { toast } from "sonner"
@@ -58,6 +59,8 @@ const history = chat.get()
 const INITIAL_VISIBLE_COUNT = 5
 
 export function MessageScrollerLoadHistory() {
+  const { t } = useTranslations()
+
   const [demoKey, setDemoKey] = React.useState(0)
   const [visibleCount, setVisibleCount] = React.useState(INITIAL_VISIBLE_COUNT)
   const visibleMessages = history.slice(-visibleCount)
@@ -68,7 +71,7 @@ export function MessageScrollerLoadHistory() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>Load History</CardTitle>
+            <CardTitle>{t("examples.p8bbdb831")}</CardTitle>
             <CardDescription>
               Prepended messages keep your place.
             </CardDescription>
@@ -80,7 +83,7 @@ export function MessageScrollerLoadHistory() {
                       type="button"
                       variant="outline"
                       size="icon"
-                      aria-label="Reset loaded messages"
+                      aria-label={t("examples.p6d2f7ebd")}
                       disabled={visibleCount === INITIAL_VISIBLE_COUNT}
                       onClick={() => {
                         setVisibleCount(INITIAL_VISIBLE_COUNT)
@@ -92,7 +95,7 @@ export function MessageScrollerLoadHistory() {
                   <RotateCwIcon />
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>Reset</p>
+                  <p>{t("examples.reset")}</p>
                 </TooltipContent>
               </Tooltip>
             </CardAction>
@@ -134,7 +137,7 @@ export function MessageScrollerLoadHistory() {
                   })}
                   <MessageScrollerItem scrollAnchor={false}>
                     <Marker variant="separator">
-                      <MarkerContent>End of Conversation</MarkerContent>
+                      <MarkerContent>{t("examples.p62cfad77")}</MarkerContent>
                     </Marker>
                   </MessageScrollerItem>
                 </MessageScrollerContent>

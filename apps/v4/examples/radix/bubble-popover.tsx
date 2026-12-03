@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { InfoIcon } from "lucide-react"
 
 import {
@@ -16,20 +17,21 @@ import {
 } from "@/styles/radix-rhea/ui/popover"
 
 export function BubblePopoverDemo() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-sm flex-col gap-4 py-12">
       <Bubble align="end">
-        <BubbleContent>Run the build script.</BubbleContent>
+        <BubbleContent>{t("examples.p22f50700")}</BubbleContent>
       </Bubble>
       <Bubble variant="destructive">
-        <BubbleContent>Failed to run the command.</BubbleContent>
+        <BubbleContent>{t("examples.p74d1a002")}</BubbleContent>
         <BubbleReactions>
           <Popover>
             <PopoverTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon-xs"
-                aria-label="Show error details"
+                aria-label={t("examples.p72366265")}
                 className="aria-expanded:text-destructive"
               >
                 <InfoIcon />

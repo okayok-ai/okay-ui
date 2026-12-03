@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Menubar,
   MenubarContent,
@@ -12,17 +15,19 @@ import {
 } from "@/styles/base-nova/ui/menubar"
 
 export function MenubarSubmenu() {
+  const { t } = useTranslations()
+
   return (
     <Menubar className="w-72">
       <MenubarMenu>
-        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarTrigger>{t("examples.file")}</MenubarTrigger>
         <MenubarContent>
           <MenubarSub>
-            <MenubarSubTrigger>Share</MenubarSubTrigger>
+            <MenubarSubTrigger>{t("examples.share")}</MenubarSubTrigger>
             <MenubarSubContent>
-              <MenubarItem>Email link</MenubarItem>
-              <MenubarItem>Messages</MenubarItem>
-              <MenubarItem>Notes</MenubarItem>
+              <MenubarItem>{t("examples.p09406ac2")}</MenubarItem>
+              <MenubarItem>{t("examples.pf1702b46")}</MenubarItem>
+              <MenubarItem>{t("examples.p70440046")}</MenubarItem>
             </MenubarSubContent>
           </MenubarSub>
           <MenubarSeparator />
@@ -32,7 +37,7 @@ export function MenubarSubmenu() {
         </MenubarContent>
       </MenubarMenu>
       <MenubarMenu>
-        <MenubarTrigger>Edit</MenubarTrigger>
+        <MenubarTrigger>{t("examples.edit")}</MenubarTrigger>
         <MenubarContent>
           <MenubarItem>
             Undo <MenubarShortcut>⌘Z</MenubarShortcut>
@@ -42,17 +47,17 @@ export function MenubarSubmenu() {
           </MenubarItem>
           <MenubarSeparator />
           <MenubarSub>
-            <MenubarSubTrigger>Find</MenubarSubTrigger>
+            <MenubarSubTrigger>{t("examples.pdf251b06")}</MenubarSubTrigger>
             <MenubarSubContent>
-              <MenubarItem>Find...</MenubarItem>
-              <MenubarItem>Find Next</MenubarItem>
-              <MenubarItem>Find Previous</MenubarItem>
+              <MenubarItem>{t("examples.p15943f58")}</MenubarItem>
+              <MenubarItem>{t("examples.pdeadc9fe")}</MenubarItem>
+              <MenubarItem>{t("examples.pc334d66b")}</MenubarItem>
             </MenubarSubContent>
           </MenubarSub>
           <MenubarSeparator />
-          <MenubarItem>Cut</MenubarItem>
-          <MenubarItem>Copy</MenubarItem>
-          <MenubarItem>Paste</MenubarItem>
+          <MenubarItem>{t("examples.p38d13bda")}</MenubarItem>
+          <MenubarItem>{t("examples.copy")}</MenubarItem>
+          <MenubarItem>{t("examples.pdb248300")}</MenubarItem>
         </MenubarContent>
       </MenubarMenu>
     </Menubar>

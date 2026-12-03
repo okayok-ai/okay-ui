@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import type { UIDataTypes, UIMessage } from "ai"
@@ -185,6 +186,8 @@ function SourcesRow({
   sources: Extract<Part, { type: "source-url" }>[]
   running: boolean
 }) {
+  const { t } = useTranslations()
+
   return (
     <TraceCollapsible>
       <TraceCollapsibleTrigger>
@@ -216,7 +219,7 @@ function SourcesRow({
                 </TraceIcon>
                 <TraceTitle>
                   {source.title ?? new URL(source.url).hostname}
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  <span className="sr-only"> {t("examples.opensInNewTab")}</span>
                 </TraceTitle>
                 <TraceIcon>
                   <ArrowUpRightIcon />

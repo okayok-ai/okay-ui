@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-rhea/ui/button"
 import {
   Drawer,
@@ -15,6 +16,8 @@ import {
 const SNAP_POINTS = ["31rem", 1]
 
 export function DrawerSnapPoints() {
+  const { t } = useTranslations()
+
   return (
     <Drawer snapPoints={SNAP_POINTS} showSwipeHandle>
       <DrawerTrigger render={<Button variant="outline" />}>
@@ -22,7 +25,7 @@ export function DrawerSnapPoints() {
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>Snap points</DrawerTitle>
+          <DrawerTitle>{t("examples.p5a71ab3f")}</DrawerTitle>
           <DrawerDescription>
             Drag the drawer to snap between a compact peek and a near
             full-height view.
@@ -32,7 +35,7 @@ export function DrawerSnapPoints() {
           <div className="rounded-2xl bg-muted group-data-[swipe-axis=x]/drawer-popup:size-full group-data-[swipe-axis=y]/drawer-popup:h-80 group-data-[swipe-axis=y]/drawer-popup:w-full" />
         </div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Close</DrawerClose>
+          <DrawerClose render={<Button />}>{t("examples.close")}</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

@@ -35,6 +35,17 @@ const translations: Translations = {
       breadcrumb: "Breadcrumb",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      home: "首页",
+      components: "组件",
+      documentation: "文档",
+      themes: "主题",
+      github: "GitHub",
+      breadcrumb: "面包屑",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

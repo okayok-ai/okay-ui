@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { useHighlightedCode } from "@/registry/bases/radix/hooks/use-highlighted-code"
 import { Bubble, BubbleContent } from "@/styles/radix-rhea/ui/bubble"
 import {
@@ -27,6 +29,7 @@ export async function POST(request: Request) {
 }`
 
 export function CodeBlockChat() {
+  const { t } = useTranslations()
   const lines = useHighlightedCode(code, "ts")
 
   return (
@@ -34,13 +37,13 @@ export function CodeBlockChat() {
       <Message align="end">
         <MessageContent>
           <Bubble variant="muted">
-            <BubbleContent>How do I stream a response?</BubbleContent>
+            <BubbleContent>{t("examples.pb2d44bd6")}</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
       <Message>
         <MessageContent className="gap-3">
-          <p>Create a route handler that returns the stream:</p>
+          <p>{t("examples.p0196c2d1")}</p>
           <CodeBlock>
             <CodeBlockHeader>
               <CodeBlockTitle>app/api/chat/route.ts</CodeBlockTitle>
@@ -54,7 +57,7 @@ export function CodeBlockChat() {
               ))}
             </CodeBlockContent>
           </CodeBlock>
-          <p>The client reads it with useChat.</p>
+          <p>{t("examples.p9346f94a")}</p>
         </MessageContent>
       </Message>
     </div>

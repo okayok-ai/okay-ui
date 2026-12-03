@@ -1,10 +1,12 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Field, FieldLabel } from "@/styles/aria-nova/ui/field"
 import { Switch } from "@/styles/aria-nova/ui/switch"
 
 export default function FieldSwitch() {
+  const { t } = useTranslations()
   return (
     <Field orientation="horizontal" className="w-fit">
-      <FieldLabel htmlFor="2fa">Multi-factor authentication</FieldLabel>
+      <FieldLabel htmlFor="2fa">{t("examples.p2ee1f6c6")}</FieldLabel>
       <Switch id="2fa" />
     </Field>
   )

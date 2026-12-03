@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import type { QuestionnaireItemStatus } from "@shadcn/react/questionnaire"
 import { toast } from "sonner"
@@ -27,6 +29,7 @@ const items = [
 type ItemName = "permission" | "verification"
 
 export function QuestionnaireNavigationState() {
+  const { t } = useTranslations()
   const [item, setItem] = React.useState<ItemName>("permission")
   const [statuses, setStatuses] = React.useState<
     Record<ItemName, QuestionnaireItemStatus>
@@ -65,12 +68,12 @@ export function QuestionnaireNavigationState() {
         required
         onStatusChange={(status) => setStatus("permission", status)}
       >
-        <QuestionnaireTitle>What may the agent modify?</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.p57368488")}</QuestionnaireTitle>
         <QuestionnaireDescription>
           Next is intentionally disabled until an answer is selected.
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="files">Project files</QuestionnaireChoice>
+          <QuestionnaireChoice value="files">{t("examples.p3d590cb2")}</QuestionnaireChoice>
           <QuestionnaireChoice value="tests">
             Project files and tests
           </QuestionnaireChoice>
@@ -90,7 +93,7 @@ export function QuestionnaireNavigationState() {
           What must pass before completion?
         </QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="tests">Tests</QuestionnaireChoice>
+          <QuestionnaireChoice value="tests">{t("examples.p39fdec11")}</QuestionnaireChoice>
           <QuestionnaireChoice value="types">
             Tests and types
           </QuestionnaireChoice>

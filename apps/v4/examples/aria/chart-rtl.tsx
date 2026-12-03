@@ -29,6 +29,19 @@ const translations: Translations = {
       mobile: "Mobile",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      january: "一月",
+      february: "二月",
+      march: "三月",
+      april: "四月",
+      may: "五月",
+      june: "六月",
+      desktop: "桌面",
+      mobile: "手机",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

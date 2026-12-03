@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { FileCodeIcon } from "lucide-react"
 
 import { useHighlightedCode } from "@/registry/bases/radix/hooks/use-highlighted-code"
@@ -23,11 +25,12 @@ export async function POST(request: Request) {
 }`
 
 export function CodeBlockTypeset() {
+  const { t } = useTranslations()
   const lines = useHighlightedCode(code, "ts")
 
   return (
     <div className="typeset w-full max-w-md">
-      <h3>Stream a response</h3>
+      <h3>{t("examples.pb371e41c")}</h3>
       <p>
         Create a route handler that calls <code>streamText</code> and returns
         the stream to the client.

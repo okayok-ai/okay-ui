@@ -22,6 +22,12 @@ const translations: Translations = {
       moreUsers: "+3",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      moreUsers: "+3",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

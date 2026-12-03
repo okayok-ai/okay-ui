@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { EyeOffIcon } from "lucide-react"
 
 import {
@@ -12,20 +15,22 @@ import {
 } from "@/styles/aria-nova/ui/input-group"
 
 export function InputGroupInlineEnd() {
+  const { t } = useTranslations()
+
   return (
     <Field className="max-w-sm">
-      <FieldLabel htmlFor="inline-end-input">Input</FieldLabel>
+      <FieldLabel htmlFor="inline-end-input">{t("examples.input")}</FieldLabel>
       <InputGroup>
         <InputGroupInput
           id="inline-end-input"
           type="password"
-          placeholder="Enter password"
+          placeholder={t("examples.p570591c0")}
         />
         <InputGroupAddon align="inline-end">
           <EyeOffIcon />
         </InputGroupAddon>
       </InputGroup>
-      <FieldDescription>Icon positioned at the end.</FieldDescription>
+      <FieldDescription>{t("examples.pfa1e4000")}</FieldDescription>
     </Field>
   )
 }

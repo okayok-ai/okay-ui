@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Select,
   SelectContent,
@@ -60,6 +61,7 @@ const items = [
 ]
 
 export function SelectScrollable() {
+  const { t } = useTranslations()
   return (
     <Select items={items}>
       <SelectTrigger className="w-full max-w-64">
@@ -67,7 +69,7 @@ export function SelectScrollable() {
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>North America</SelectLabel>
+          <SelectLabel>{t("examples.p247ce5d5")}</SelectLabel>
           {northAmerica.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}
@@ -75,7 +77,7 @@ export function SelectScrollable() {
           ))}
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>Europe & Africa</SelectLabel>
+          <SelectLabel>{t("examples.pa1236490")}</SelectLabel>
           {europeAfrica.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}
@@ -83,7 +85,7 @@ export function SelectScrollable() {
           ))}
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>Asia</SelectLabel>
+          <SelectLabel>{t("examples.pa173e725")}</SelectLabel>
           {asia.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}
@@ -91,7 +93,7 @@ export function SelectScrollable() {
           ))}
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>Australia & Pacific</SelectLabel>
+          <SelectLabel>{t("examples.pf34cf024")}</SelectLabel>
           {australiaPacific.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}
@@ -99,7 +101,7 @@ export function SelectScrollable() {
           ))}
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>South America</SelectLabel>
+          <SelectLabel>{t("examples.pb1ffb4c0")}</SelectLabel>
           {southAmerica.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}

@@ -1,5 +1,7 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Input } from "@/styles/base-nova/ui/input"
 
 export function InputBasic() {
-  return <Input placeholder="Enter text" />
+  const { t } = useTranslations()
+  return <Input placeholder={t("examples.p9c05f58f")} />
 }

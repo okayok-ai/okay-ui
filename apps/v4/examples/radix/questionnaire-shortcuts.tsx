@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -30,6 +32,7 @@ const items = [
 type ShortcutMode = React.ComponentProps<typeof Questionnaire>["shortcuts"]
 
 export function QuestionnaireShortcuts() {
+  const { t } = useTranslations()
   const [shortcuts, setShortcuts] = React.useState<ShortcutMode>("letters")
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -45,7 +48,7 @@ export function QuestionnaireShortcuts() {
   return (
     <div className="relative mx-auto flex h-full w-full max-w-md flex-col">
       <NativeSelect
-        aria-label="Shortcut style"
+        aria-label={t("examples.pe4df8140")}
         className="absolute end-0 top-0"
         value={shortcuts ?? "none"}
         onChange={(event) => {
@@ -55,9 +58,9 @@ export function QuestionnaireShortcuts() {
           )
         }}
       >
-        <NativeSelectOption value="none">No shortcuts</NativeSelectOption>
-        <NativeSelectOption value="letters">Letters</NativeSelectOption>
-        <NativeSelectOption value="numbers">Numbers</NativeSelectOption>
+        <NativeSelectOption value="none">{t("examples.pe9c5dfdb")}</NativeSelectOption>
+        <NativeSelectOption value="letters">{t("examples.p6a37a681")}</NativeSelectOption>
+        <NativeSelectOption value="numbers">{t("examples.p7e53821f")}</NativeSelectOption>
       </NativeSelect>
 
       <Questionnaire
@@ -88,7 +91,7 @@ export function QuestionnaireShortcuts() {
         </QuestionnaireItem>
 
         <QuestionnaireActions>
-          <QuestionnaireSubmit>Confirm action</QuestionnaireSubmit>
+          <QuestionnaireSubmit>{t("examples.p50649c5c")}</QuestionnaireSubmit>
         </QuestionnaireActions>
       </Questionnaire>
     </div>

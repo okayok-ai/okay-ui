@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { Bubble, BubbleContent } from "@/styles/aria-rhea/ui/bubble"
 import {
   Card,
@@ -33,10 +35,11 @@ const messages = Array.from({ length: 12 }, (_, index) => ({
 }>
 
 export function MessageScrollerState() {
+  const { t } = useTranslations()
   return (
     <Card className="mx-auto h-112 w-full max-w-md gap-0">
       <CardHeader className="border-b">
-        <CardTitle>Scroll State</CardTitle>
+        <CardTitle>{t("examples.pe1c710df")}</CardTitle>
         <CardDescription>
           Read scroll state in JavaScript with the state hook.
         </CardDescription>

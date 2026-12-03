@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Autocomplete, useFilter } from "react-aria-components"
 
 import { Button } from "@/styles/aria-nova/ui/button"
@@ -68,9 +69,11 @@ const countries = [
 ]
 
 export function SelectAutocomplete() {
+  const { t } = useTranslations()
+
   const { contains } = useFilter({ sensitivity: "base" })
   return (
-    <Select placeholder="Select country" className="w-full max-w-48">
+    <Select placeholder={t("examples.p59ee76ba")} className="w-full max-w-48">
       <SelectTrigger>
         <SelectValue />
       </SelectTrigger>
@@ -78,7 +81,7 @@ export function SelectAutocomplete() {
         <SelectPopover>
           <SelectInput />
           <SelectList
-            renderEmptyState={() => <SelectEmpty>No items found.</SelectEmpty>}
+            renderEmptyState={() => <SelectEmpty>{t("examples.noItems")}</SelectEmpty>}
           >
             <SelectGroup items={countries}>
               {(item) => <SelectItem id={item.value}>{item.label}</SelectItem>}

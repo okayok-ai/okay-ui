@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 import { z } from "zod"
@@ -64,6 +66,7 @@ function ValidationProgress() {
 }
 
 export function QuestionnaireValidation() {
+  const { t } = useTranslations()
   const [item, setItem] = React.useState("detail")
   const [errors, setErrors] = React.useState<QuestionnaireErrors>({})
 
@@ -163,7 +166,7 @@ export function QuestionnaireValidation() {
           required
         >
           <CardHeader>
-            <QuestionnaireTitle>Who will read the answer?</QuestionnaireTitle>
+            <QuestionnaireTitle>{t("examples.pd78e1875")}</QuestionnaireTitle>
             <QuestionnaireDescription>
               Public answers require complete context.
             </QuestionnaireDescription>
@@ -193,8 +196,8 @@ export function QuestionnaireValidation() {
         <CardFooter>
           <QuestionnaireActions>
             <QuestionnairePrevious />
-            <QuestionnaireNext>Next</QuestionnaireNext>
-            <QuestionnaireSubmit>Validate answers</QuestionnaireSubmit>
+            <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
+            <QuestionnaireSubmit>{t("examples.p3653802b")}</QuestionnaireSubmit>
           </QuestionnaireActions>
         </CardFooter>
       </Card>

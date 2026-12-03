@@ -1,11 +1,14 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { Button } from "@/styles/aria-nova/ui/button"
 import { HoverCard, HoverCardTrigger } from "@/styles/aria-nova/ui/hover-card"
 
 const HOVER_CARD_PLACEMENTS = ["left", "top", "bottom", "right"] as const
 
 export function HoverCardSides() {
+  const { t } = useTranslations()
   return (
     <div className="flex flex-wrap justify-center gap-2">
       {HOVER_CARD_PLACEMENTS.map((placement) => (
@@ -15,7 +18,7 @@ export function HoverCardSides() {
           </Button>
           <HoverCard placement={placement}>
             <div className="flex flex-col gap-1">
-              <h4 className="font-medium">Hover Card</h4>
+              <h4 className="font-medium">{t("examples.pf72a4b97")}</h4>
               <p>
                 This hover card appears on the {placement} side of the trigger.
               </p>

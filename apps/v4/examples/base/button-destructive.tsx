@@ -1,5 +1,10 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 
 export default function ButtonDestructive() {
-  return <Button variant="destructive">Destructive</Button>
+  const { t } = useTranslations()
+
+  return <Button variant="destructive">{t("examples.destructive")}</Button>
 }

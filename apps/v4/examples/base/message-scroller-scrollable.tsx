@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { MessageAnimated } from "@/components/message-animated"
 import {
   Card,
@@ -32,11 +34,12 @@ const messages = Array.from({ length: 12 }, (_, index) => ({
 }>
 
 export function MessageScrollerScrollable() {
+  const { t } = useTranslations()
   return (
     <div className="mx-auto flex w-full max-w-sm flex-col gap-4">
       <Card className="h-140 w-full gap-0 overflow-hidden">
         <CardHeader className="gap-1 border-b">
-          <CardTitle>Scroll Status</CardTitle>
+          <CardTitle>{t("examples.p5f69b9e4")}</CardTitle>
           <CardDescription>
             Where the reader can go scroll to based on current scroll position.
           </CardDescription>

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { DownloadIcon, TerminalIcon, WrapTextIcon } from "lucide-react"
 
@@ -30,6 +32,7 @@ function download(value: string, filename: string) {
 }
 
 export function CodeBlockActionsExample() {
+  const { t } = useTranslations()
   const [wrap, setWrap] = React.useState(true)
 
   return (
@@ -44,7 +47,7 @@ export function CodeBlockActionsExample() {
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label="Wrap lines"
+              aria-label={t("examples.pa7392043")}
               aria-pressed={wrap}
               className="aria-pressed:text-foreground"
               onClick={() => setWrap(!wrap)}
@@ -54,7 +57,7 @@ export function CodeBlockActionsExample() {
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label="Download"
+              aria-label={t("examples.download")}
               onClick={() => download(output, "lint.log")}
             >
               <DownloadIcon />

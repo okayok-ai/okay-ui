@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ExternalLinkIcon, MailIcon } from "lucide-react"
 
 import { Button } from "@/styles/aria-nova/ui/button"
@@ -20,16 +23,18 @@ import {
 } from "@/styles/aria-nova/ui/input-group"
 
 export function InputGroupInCard() {
+  const { t } = useTranslations()
+
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle>Card with Input Group</CardTitle>
-        <CardDescription>This is a card with an input group.</CardDescription>
+        <CardTitle>{t("examples.p2f0f644b")}</CardTitle>
+        <CardDescription>{t("examples.p44914a07")}</CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="email-input">Email Address</FieldLabel>
+            <FieldLabel htmlFor="email-input">{t("examples.p09ba557f")}</FieldLabel>
             <InputGroup>
               <InputGroupInput
                 id="email-input"
@@ -42,7 +47,7 @@ export function InputGroupInCard() {
             </InputGroup>
           </Field>
           <Field>
-            <FieldLabel htmlFor="website-input">Website URL</FieldLabel>
+            <FieldLabel htmlFor="website-input">{t("examples.pb32233ad")}</FieldLabel>
             <InputGroup>
               <InputGroupAddon>
                 <InputGroupText>https://</InputGroupText>
@@ -60,7 +65,7 @@ export function InputGroupInCard() {
             <InputGroup>
               <InputGroupTextarea
                 id="feedback-textarea"
-                placeholder="Share your thoughts..."
+                placeholder={t("examples.p10302743")}
                 className="min-h-[100px]"
               />
               <InputGroupAddon align="block-end">
@@ -71,8 +76,8 @@ export function InputGroupInCard() {
         </FieldGroup>
       </CardContent>
       <CardFooter className="justify-end gap-2">
-        <Button variant="outline">Cancel</Button>
-        <Button>Submit</Button>
+        <Button variant="outline">{t("examples.cancel")}</Button>
+        <Button>{t("examples.submit")}</Button>
       </CardFooter>
     </Card>
   )

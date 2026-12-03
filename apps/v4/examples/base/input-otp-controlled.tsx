@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -9,6 +11,7 @@ import {
 } from "@/styles/base-nova/ui/input-otp"
 
 export default function InputOTPControlled() {
+  const { t } = useTranslations()
   const [value, setValue] = React.useState("")
 
   return (
@@ -29,7 +32,7 @@ export default function InputOTPControlled() {
       </InputOTP>
       <div className="text-center text-sm">
         {value === "" ? (
-          <>Enter your one-time password.</>
+          <>{t("examples.p2d3c9edc")}</>
         ) : (
           <>You entered: {value}</>
         )}

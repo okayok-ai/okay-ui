@@ -32,6 +32,18 @@ const translations: Translations = {
       saveChanges: "Save changes",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      openDialog: "打开对话框",
+      editProfile: "编辑资料",
+      description: "在这里修改你的资料。完成后点击保存。",
+      name: "姓名",
+      username: "用户名",
+      cancel: "取消",
+      saveChanges: "保存更改",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

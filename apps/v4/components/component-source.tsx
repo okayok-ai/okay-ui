@@ -2,6 +2,7 @@ import * as React from "react"
 import { cn } from "cn"
 
 import { formatCode } from "@/lib/format-code"
+import { getLocale } from "@/lib/i18n/get-locale"
 import { highlightCode } from "@/lib/highlight-code"
 import { readFileFromRoot } from "@/lib/read-file"
 import { getDemoItem, getRegistryItem } from "@/lib/registry"
@@ -48,7 +49,7 @@ export async function ComponentSource({
     return null
   }
 
-  code = await formatCode(code, styleName)
+  code = await formatCode(code, styleName, await getLocale())
   code = code.replaceAll("/* eslint-disable react/no-children-prop */\n", "")
 
   // Truncate code if maxLines is set.

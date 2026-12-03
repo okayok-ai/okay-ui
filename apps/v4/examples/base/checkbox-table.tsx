@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 
 import { Checkbox } from "@/styles/base-nova/ui/checkbox"
@@ -40,6 +41,8 @@ const tableData = [
 ]
 
 export function CheckboxInTable() {
+  const { t } = useTranslations()
+
   const [selectedRows, setSelectedRows] = React.useState<Set<string>>(
     new Set(["1"])
   )
@@ -76,9 +79,9 @@ export function CheckboxInTable() {
               onCheckedChange={handleSelectAll}
             />
           </TableHead>
-          <TableHead>Name</TableHead>
-          <TableHead>Email</TableHead>
-          <TableHead>Role</TableHead>
+          <TableHead>{t("examples.name")}</TableHead>
+          <TableHead>{t("examples.email")}</TableHead>
+          <TableHead>{t("examples.pc3f104d1")}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

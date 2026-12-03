@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Markdown } from "@/components/markdown"
 import {
   Bubble,
@@ -6,19 +7,20 @@ import {
 } from "@/styles/aria-rhea/ui/bubble"
 
 export function BubbleVariantsDemo() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-sm flex-col gap-12 py-12">
       <Bubble>
-        <BubbleContent>This is the default primary bubble.</BubbleContent>
+        <BubbleContent>{t("examples.p79e570b5")}</BubbleContent>
       </Bubble>
       <Bubble variant="secondary" align="end">
-        <BubbleContent>This is the secondary variant.</BubbleContent>
+        <BubbleContent>{t("examples.p00421427")}</BubbleContent>
       </Bubble>
       <Bubble variant="muted">
         <BubbleContent>
           This one is muted. It uses a lower emphasis color for the chat bubble.
         </BubbleContent>
-        <BubbleReactions role="img" aria-label="Reaction: thumbs up">
+        <BubbleReactions role="img" aria-label={t("examples.pe18abc8a")}>
           <span>👍</span>
         </BubbleReactions>
       </Bubble>
@@ -29,11 +31,11 @@ export function BubbleVariantsDemo() {
         </BubbleContent>
       </Bubble>
       <Bubble variant="outline">
-        <BubbleContent>We can also use an outlined variant.</BubbleContent>
+        <BubbleContent>{t("examples.p181a2b4e")}</BubbleContent>
       </Bubble>
       <Bubble variant="destructive" align="end">
-        <BubbleContent>Or a destructive variant with a reaction.</BubbleContent>
-        <BubbleReactions role="img" aria-label="Reaction: fire">
+        <BubbleContent>{t("examples.p7221a410")}</BubbleContent>
+        <BubbleReactions role="img" aria-label={t("examples.pe85c17d0")}>
           <span>🔥</span>
         </BubbleReactions>
       </Bubble>

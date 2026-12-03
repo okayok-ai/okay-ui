@@ -25,6 +25,13 @@ const translations: Translations = {
       title: "Terminal",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      description: "Install the packages, then start the dev server.",
+      title: "Terminal",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

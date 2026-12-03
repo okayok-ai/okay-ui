@@ -20,6 +20,18 @@ const translations: Translations = {
       end: "End",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      content: "加入资料库",
+      start: "Start",
+      left: "Left",
+      top: "顶部",
+      bottom: "底部",
+      right: "右侧",
+      end: "End",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

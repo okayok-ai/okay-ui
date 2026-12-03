@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { REGEXP_ONLY_DIGITS } from "input-otp"
 
 import { Field, FieldLabel } from "@/styles/radix-nova/ui/field"
@@ -10,9 +12,10 @@ import {
 } from "@/styles/radix-nova/ui/input-otp"
 
 export function InputOTPPattern() {
+  const { t } = useTranslations()
   return (
     <Field className="w-fit">
-      <FieldLabel htmlFor="digits-only">Digits Only</FieldLabel>
+      <FieldLabel htmlFor="digits-only">{t("examples.p9328596b")}</FieldLabel>
       <InputOTP id="digits-only" maxLength={6} pattern={REGEXP_ONLY_DIGITS}>
         <InputOTPGroup>
           <InputOTPSlot index={0} />

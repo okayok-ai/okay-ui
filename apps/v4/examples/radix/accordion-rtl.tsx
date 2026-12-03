@@ -26,6 +26,20 @@ const translations: Translations = {
         "We accept all major credit cards, PayPal, and bank transfers. All payments are processed securely through our payment partners.",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      question1: "How do I reset my password?",
+      answer1:
+        "Click on 'Forgot Password' on the login page, enter your email address, and we'll send you a link to reset your password. ",
+      question2: "Can I change my subscription plan?",
+      answer2:
+        "Yes, you can upgrade or downgrade your plan at any time from your account settings. Changes will be reflected in your next billing cycle.",
+      question3: "What payment methods do you accept?",
+      answer3:
+        "We accept all major credit cards, PayPal, and bank transfers. All payments are processed securely through our payment partners.",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

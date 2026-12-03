@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { addDays, format } from "date-fns"
 import { CalendarIcon } from "lucide-react"
@@ -15,6 +16,8 @@ import {
 } from "@/styles/base-nova/ui/popover"
 
 export function DatePickerWithRange() {
+  const { t } = useTranslations()
+
   const [date, setDate] = React.useState<DateRange | undefined>({
     from: new Date(new Date().getFullYear(), 0, 20),
     to: addDays(new Date(new Date().getFullYear(), 0, 20), 20),
@@ -22,7 +25,7 @@ export function DatePickerWithRange() {
 
   return (
     <Field className="mx-auto w-60">
-      <FieldLabel htmlFor="date-picker-range">Date Picker Range</FieldLabel>
+      <FieldLabel htmlFor="date-picker-range">{t("examples.pfe667de2")}</FieldLabel>
       <Popover>
         <PopoverTrigger
           render={
@@ -44,7 +47,7 @@ export function DatePickerWithRange() {
               format(date.from, "LLL dd, y")
             )
           ) : (
-            <span>Pick a date</span>
+            <span>{t("examples.pickDate")}</span>
           )}
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">

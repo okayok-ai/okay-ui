@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { Building2Icon, CreditCardIcon, WalletIcon } from "lucide-react"
 
@@ -15,6 +17,7 @@ import {
 } from "@/styles/base-nova/ui/dropdown-menu"
 
 export function DropdownMenuRadioIcons() {
+  const { t } = useTranslations()
   const [paymentMethod, setPaymentMethod] = React.useState("card")
 
   return (
@@ -24,7 +27,7 @@ export function DropdownMenuRadioIcons() {
       </DropdownMenuTrigger>
       <DropdownMenuContent className="min-w-56">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Select Payment Method</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("examples.pfcda1cae")}</DropdownMenuLabel>
           <DropdownMenuRadioGroup
             value={paymentMethod}
             onValueChange={setPaymentMethod}

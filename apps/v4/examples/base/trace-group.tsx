@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { FileTextIcon, SearchIcon, TerminalIcon } from "lucide-react"
 
 import {
@@ -8,25 +11,27 @@ import {
 } from "@/styles/base-rhea/ui/trace"
 
 export function TraceGroupDemo() {
+  const { t } = useTranslations()
+
   return (
     <Trace className="max-w-sm">
       <TraceLine>
         <TraceIcon>
           <SearchIcon />
         </TraceIcon>
-        <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
+        <TraceTitle>{t("examples.p6b9b8b75")}</TraceTitle>
       </TraceLine>
       <TraceLine>
         <TraceIcon>
           <FileTextIcon />
         </TraceIcon>
-        <TraceTitle>Read pnpm-workspace.yaml</TraceTitle>
+        <TraceTitle>{t("examples.pbdf3e107")}</TraceTitle>
       </TraceLine>
       <TraceLine>
         <TraceIcon>
           <TerminalIcon />
         </TraceIcon>
-        <TraceTitle>Ran pnpm install</TraceTitle>
+        <TraceTitle>{t("examples.ranPnpm")}</TraceTitle>
       </TraceLine>
     </Trace>
   )

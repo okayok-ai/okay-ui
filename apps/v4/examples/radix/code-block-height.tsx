@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   CodeBlock,
   CodeBlockActions,
@@ -14,11 +15,12 @@ const logs = Array.from(
 ).join("\n")
 
 export function CodeBlockHeight() {
+  const { t } = useTranslations()
   return (
     <div className="w-full max-w-md">
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle>Logs</CodeBlockTitle>
+          <CodeBlockTitle>{t("examples.p126dd3b7")}</CodeBlockTitle>
           <CodeBlockActions>
             <CodeBlockCopyButton value={logs} />
           </CodeBlockActions>

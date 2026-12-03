@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -12,21 +15,23 @@ import {
 import { Button } from "@/styles/base-nova/ui/button"
 
 export function AlertDialogSmall() {
+  const { t } = useTranslations()
+
   return (
     <AlertDialog>
       <AlertDialogTrigger
-        render={<Button variant="outline">Show Dialog</Button>}
+        render={<Button variant="outline">{t("examples.showDialog")}</Button>}
       />
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
-          <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
+          <AlertDialogTitle>{t("examples.p19cc001a")}</AlertDialogTitle>
           <AlertDialogDescription>
             Do you want to allow the USB accessory to connect to this device?
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Don&apos;t allow</AlertDialogCancel>
-          <AlertDialogAction>Allow</AlertDialogAction>
+          <AlertDialogCancel>{t("examples.p63da9603")}</AlertDialogCancel>
+          <AlertDialogAction>{t("examples.p3ad0e369")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

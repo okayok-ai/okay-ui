@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { FilePenIcon, SearchIcon, TerminalIcon } from "lucide-react"
 
 import {
@@ -9,6 +10,7 @@ import {
 } from "@/styles/base-rhea/ui/trace"
 
 export function TraceDescriptionDemo() {
+  const { t } = useTranslations()
   return (
     <Trace className="max-w-sm">
       <TraceLine>
@@ -24,14 +26,14 @@ export function TraceDescriptionDemo() {
         <TraceIcon>
           <TerminalIcon />
         </TraceIcon>
-        <TraceTitle>Ran pnpm test</TraceTitle>
+        <TraceTitle>{t("examples.p77828103")}</TraceTitle>
         <TraceDescription>14s</TraceDescription>
       </TraceLine>
       <TraceLine>
         <TraceIcon>
           <SearchIcon />
         </TraceIcon>
-        <TraceTitle>Searched for useChat</TraceTitle>
+        <TraceTitle>{t("examples.pe7dc165f")}</TraceTitle>
         <TraceDescription>8 results</TraceDescription>
       </TraceLine>
     </Trace>

@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Trash2Icon } from "lucide-react"
 
 import {
@@ -14,23 +17,25 @@ import {
 import { Button } from "@/styles/aria-nova/ui/button"
 
 export function AlertDialogDestructive() {
+  const { t } = useTranslations()
+
   return (
     <AlertDialogTrigger>
-      <Button variant="destructive">Delete Chat</Button>
+      <Button variant="destructive">{t("examples.p618be197")}</Button>
       <AlertDialog size="sm">
         <AlertDialogHeader>
           <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
             <Trash2Icon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Delete chat?</AlertDialogTitle>
+          <AlertDialogTitle>{t("examples.p91a43efb")}</AlertDialogTitle>
           <AlertDialogDescription>
             This will permanently delete this chat conversation. View{" "}
-            <a href="#">Settings</a> delete any memories saved during this chat.
+            <a href="#">{t("examples.settings")}</a> delete any memories saved during this chat.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
+          <AlertDialogCancel variant="outline">{t("examples.cancel")}</AlertDialogCancel>
+          <AlertDialogAction variant="destructive">{t("examples.delete")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialog>
     </AlertDialogTrigger>

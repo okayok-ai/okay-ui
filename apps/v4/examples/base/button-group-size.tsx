@@ -1,18 +1,21 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { PlusIcon } from "lucide-react"
 
 import { Button } from "@/styles/base-nova/ui/button"
 import { ButtonGroup } from "@/styles/base-nova/ui/button-group"
 
 export default function ButtonGroupSize() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex flex-col items-start gap-8">
       <ButtonGroup>
         <Button variant="outline" size="sm">
-          Small
-        </Button>
+          {t("examples.small")}</Button>
         <Button variant="outline" size="sm">
-          Button
-        </Button>
+          {t("examples.button")}</Button>
         <Button variant="outline" size="sm">
           Group
         </Button>
@@ -21,20 +24,18 @@ export default function ButtonGroupSize() {
         </Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">Default</Button>
-        <Button variant="outline">Button</Button>
-        <Button variant="outline">Group</Button>
+        <Button variant="outline">{t("examples.defaultLabel")}</Button>
+        <Button variant="outline">{t("examples.button")}</Button>
+        <Button variant="outline">{t("examples.p171a0606")}</Button>
         <Button variant="outline" size="icon">
           <PlusIcon />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
         <Button variant="outline" size="lg">
-          Large
-        </Button>
+          {t("examples.large")}</Button>
         <Button variant="outline" size="lg">
-          Button
-        </Button>
+          {t("examples.button")}</Button>
         <Button variant="outline" size="lg">
           Group
         </Button>

@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldDescription,
@@ -6,6 +7,7 @@ import {
 import { Input } from "@/styles/base-nova/ui/input"
 
 export function InputRequired() {
+  const { t } = useTranslations()
   return (
     <Field>
       <FieldLabel htmlFor="input-required">
@@ -13,10 +15,10 @@ export function InputRequired() {
       </FieldLabel>
       <Input
         id="input-required"
-        placeholder="This field is required"
+        placeholder={t("examples.pdedbaded")}
         required
       />
-      <FieldDescription>This field must be filled out.</FieldDescription>
+      <FieldDescription>{t("examples.p15921756")}</FieldDescription>
     </Field>
   )
 }

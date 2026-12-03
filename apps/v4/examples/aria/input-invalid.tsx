@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldDescription,
@@ -6,10 +7,11 @@ import {
 import { Input } from "@/styles/aria-nova/ui/input"
 
 export function InputInvalid() {
+  const { t } = useTranslations()
   return (
     <Field data-invalid>
-      <FieldLabel htmlFor="input-invalid">Invalid Input</FieldLabel>
-      <Input id="input-invalid" placeholder="Error" aria-invalid />
+      <FieldLabel htmlFor="input-invalid">{t("examples.paf240ce4")}</FieldLabel>
+      <Input id="input-invalid" placeholder={t("examples.p7f2f6a15")} aria-invalid />
       <FieldDescription>
         This field contains validation errors.
       </FieldDescription>

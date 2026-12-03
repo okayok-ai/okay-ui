@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { Button } from "react-aria-components"
 
 import { createChat, getMessageText } from "@/lib/ai"
@@ -54,13 +56,14 @@ const messages = chat.get()
 const userMessages = messages.filter((message) => message.role === "user")
 
 export function MessageScrollerVisibility() {
+  const { t } = useTranslations()
   return (
     <MessageScrollerProvider scrollMargin={12}>
       <div className="relative flex flex-col gap-4">
         <div className="relative mx-auto w-full max-w-sm">
           <Card className="h-140 w-full gap-0">
             <CardHeader className="gap-1 border-b">
-              <CardTitle>Transcript Outline</CardTitle>
+              <CardTitle>{t("examples.p0fc36ae1")}</CardTitle>
               <CardDescription>
                 Track the current anchored turn.
               </CardDescription>
@@ -123,13 +126,14 @@ export function MessageScrollerVisibility() {
 }
 
 function TranscriptOutline() {
+  const { t } = useTranslations()
   const { scrollToMessage } = useMessageScroller()
   const { currentAnchorId } = useMessageScrollerVisibility()
 
   return (
     <HoverCardTrigger>
       <Button
-        aria-label="Open transcript outline"
+        aria-label={t("examples.p94c694c8")}
         className="flex h-9 w-9 flex-col items-center justify-center gap-1 rounded-md transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         {userMessages.map((message) => (

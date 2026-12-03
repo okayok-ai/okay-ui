@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { Button } from "@/styles/aria-rhea/ui/button"
 import { HoverCard, HoverCardTrigger } from "@/styles/aria-rhea/ui/hover-card"
 import { Progress } from "@/styles/aria-rhea/ui/progress"
@@ -29,6 +31,7 @@ const rows = [
 ]
 
 export function ContextDemo() {
+  const { t } = useTranslations()
   return (
     <div className="flex justify-center py-12">
       <HoverCardTrigger delay={10} closeDelay={100}>
@@ -37,12 +40,12 @@ export function ContextDemo() {
         </Button>
         <HoverCard className="flex w-64 flex-col gap-3">
           <div className="flex items-center justify-between gap-3 text-sm">
-            <span className="font-medium">Context</span>
+            <span className="font-medium">{t("examples.pcc11b3a2")}</span>
             <span className="text-muted-foreground">
               {formatTokens(used)} / {formatTokens(usage.limit)}
             </span>
           </div>
-          <Progress value={percent} aria-label="Context used" />
+          <Progress value={percent} aria-label={t("examples.p2086c133")} />
           <div className="flex flex-col gap-1 text-sm">
             {rows.map((row) => (
               <div key={row.label} className="flex justify-between gap-3">

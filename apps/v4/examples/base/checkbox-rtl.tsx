@@ -29,6 +29,17 @@ const translations: Translations = {
         "You can enable or disable notifications at any time.",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      acceptTerms: "接受条款和条件",
+      acceptTermsDescription:
+        "By clicking this checkbox, you agree to the terms.",
+      enableNotifications: "启用通知",
+      enableNotificationsDescription:
+        "You can enable or disable notifications at any time.",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

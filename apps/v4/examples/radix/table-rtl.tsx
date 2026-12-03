@@ -35,6 +35,23 @@ const translations: Translations = {
       total: "Total",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      caption: "你最近的发票列表。",
+      invoice: "发票",
+      status: "状态",
+      method: "方式",
+      amount: "金额",
+      paid: "已付款",
+      pending: "Pending",
+      unpaid: "Unpaid",
+      creditCard: "信用卡",
+      paypal: "PayPal",
+      bankTransfer: "Bank Transfer",
+      total: "合计",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

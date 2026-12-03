@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/aria-nova/ui/button"
 import {
   DropdownMenu,
@@ -11,20 +12,22 @@ import {
 } from "@/styles/aria-nova/ui/dropdown-menu"
 
 export function DropdownMenuBasic() {
+  const { t } = useTranslations()
+
   return (
     <DropdownMenuTrigger>
-      <Button variant="outline">Open</Button>
+      <Button variant="outline">{t("examples.open")}</Button>
       <DropdownMenu>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
-          <DropdownMenuItem>Profile</DropdownMenuItem>
-          <DropdownMenuItem>Billing</DropdownMenuItem>
-          <DropdownMenuItem>Settings</DropdownMenuItem>
+          <DropdownMenuLabel>{t("examples.myAccount")}</DropdownMenuLabel>
+          <DropdownMenuItem>{t("examples.profile")}</DropdownMenuItem>
+          <DropdownMenuItem>{t("examples.billing")}</DropdownMenuItem>
+          <DropdownMenuItem>{t("examples.settings")}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>GitHub</DropdownMenuItem>
-        <DropdownMenuItem>Support</DropdownMenuItem>
-        <DropdownMenuItem isDisabled>API</DropdownMenuItem>
+        <DropdownMenuItem>{t("footer.github")}</DropdownMenuItem>
+        <DropdownMenuItem>{t("examples.pf32d5a3b")}</DropdownMenuItem>
+        <DropdownMenuItem isDisabled>{t("examples.pd93d10ff")}</DropdownMenuItem>
       </DropdownMenu>
     </DropdownMenuTrigger>
   )

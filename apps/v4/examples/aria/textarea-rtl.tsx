@@ -22,6 +22,14 @@ const translations: Translations = {
       description: "Share your thoughts about our service.",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      label: "反馈",
+      placeholder: "你的反馈帮助我们改进…",
+      description: "Share your thoughts about our service.",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

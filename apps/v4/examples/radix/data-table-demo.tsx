@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   columnFilteringFeature,
@@ -103,23 +104,31 @@ export type Payment = {
 export const columns = columnHelper.columns([
   columnHelper.display({
     id: "select",
-    header: ({ table }) => (
+    header: ({ table }) => {
+      const { t } = useTranslations()
+
+      return (
       <Checkbox
         checked={
           table.getIsAllPageRowsSelected() ||
           (table.getIsSomePageRowsSelected() && "indeterminate")
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
+        aria-label={t("examples.p913afff1")}
       />
-    ),
-    cell: ({ row }) => (
+      )
+    },
+    cell: ({ row }) => {
+      const { t } = useTranslations()
+
+      return (
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
+        aria-label={t("examples.p80eff361")}
       />
-    ),
+      )
+    },
     enableSorting: false,
     enableHiding: false,
   }),
@@ -131,20 +140,25 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("email", {
     header: ({ column }) => {
+  const { t } = useTranslations()
+
       return (
         <Button
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Email
-          <ArrowUpDown />
+          {t("examples.email")}<ArrowUpDown />
         </Button>
       )
     },
     cell: ({ row }) => <div className="lowercase">{row.getValue("email")}</div>,
   }),
   columnHelper.accessor("amount", {
-    header: () => <div className="text-right">Amount</div>,
+    header: () => {
+      const { t } = useTranslations()
+
+      return <div className="text-right">{t("examples.amount")}</div>
+    },
     cell: ({ row }) => {
       const amount = parseFloat(row.getValue("amount"))
 
@@ -161,19 +175,21 @@ export const columns = columnHelper.columns([
     id: "actions",
     enableHiding: false,
     cell: ({ row }) => {
+  const { t } = useTranslations()
+
       const payment = row.original
 
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon-xs">
-              <span className="sr-only">Open menu</span>
+              <span className="sr-only">{t("examples.openMenu")}</span>
               <MoreHorizontal />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-40">
             <DropdownMenuGroup>
-              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+              <DropdownMenuLabel>{t("examples.actions")}</DropdownMenuLabel>
               <DropdownMenuItem
                 onClick={() => navigator.clipboard.writeText(payment.id)}
               >
@@ -181,8 +197,8 @@ export const columns = columnHelper.columns([
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuGroup>
-              <DropdownMenuItem>View customer</DropdownMenuItem>
-              <DropdownMenuItem>View payment details</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.pf1e77a2e")}</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.p56d74d12")}</DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -192,6 +208,8 @@ export const columns = columnHelper.columns([
 ])
 
 export function DataTableDemo() {
+  const { t } = useTranslations()
+
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
@@ -220,7 +238,7 @@ export function DataTableDemo() {
     <div className="w-full">
       <div className="flex items-center py-4">
         <Input
-          placeholder="Filter emails..."
+          placeholder={t("examples.p4524ec27")}
           value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
             table.getColumn("email")?.setFilterValue(event.target.value)
@@ -312,16 +330,14 @@ export function DataTableDemo() {
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            Previous
-          </Button>
+            {t("examples.previous")}</Button>
           <Button
             variant="outline"
             size="sm"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            Next
-          </Button>
+            {t("examples.next")}</Button>
         </div>
       </div>
     </div>

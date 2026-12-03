@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { AudioLinesIcon, PlusIcon } from "lucide-react"
 
 import { Button } from "@/styles/aria-nova/ui/button"
@@ -11,6 +12,7 @@ import {
 import { Tooltip, TooltipTrigger } from "@/styles/aria-nova/ui/tooltip"
 
 export function ButtonGroupNested() {
+  const { t } = useTranslations()
   return (
     <ButtonGroup>
       <ButtonGroup>
@@ -20,12 +22,12 @@ export function ButtonGroupNested() {
       </ButtonGroup>
       <ButtonGroup>
         <InputGroup>
-          <InputGroupInput placeholder="Send a message..." />
+          <InputGroupInput placeholder={t("examples.p446ef051")} />
           <TooltipTrigger>
             <InputGroupAddon align="inline-end">
               <AudioLinesIcon />
             </InputGroupAddon>
-            <Tooltip>Voice Mode</Tooltip>
+            <Tooltip>{t("examples.p38396af4")}</Tooltip>
           </TooltipTrigger>
         </InputGroup>
       </ButtonGroup>

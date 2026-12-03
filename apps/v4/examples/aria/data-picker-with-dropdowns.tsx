@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { getLocalTimeZone, type CalendarDate } from "@internationalized/date"
 import { ChevronDownIcon } from "lucide-react"
@@ -10,12 +11,14 @@ import { Field, FieldLabel } from "@/styles/aria-nova/ui/field"
 import { Popover, PopoverTrigger } from "@/styles/aria-nova/ui/popover"
 
 export function DataPickerWithDropdowns() {
+  const { t } = useTranslations()
+
   const [date, setDate] = React.useState<CalendarDate>()
   const [open, setOpen] = React.useState(false)
 
   return (
     <Field className="mx-auto w-72">
-      <FieldLabel htmlFor="date-picker-with-dropdowns-desktop">Date</FieldLabel>
+      <FieldLabel htmlFor="date-picker-with-dropdowns-desktop">{t("examples.peb9a4bc1")}</FieldLabel>
       <PopoverTrigger isOpen={open} onOpenChange={setOpen}>
         <Button
           variant="outline"
@@ -28,7 +31,7 @@ export function DataPickerWithDropdowns() {
               .toDate(getLocalTimeZone())
               .toLocaleDateString(undefined, { dateStyle: "long" })
           ) : (
-            <span>Pick a date</span>
+            <span>{t("examples.pickDate")}</span>
           )}
         </Button>
         <Popover className="w-auto p-0" placement="bottom start">
@@ -40,8 +43,7 @@ export function DataPickerWithDropdowns() {
               className="w-full"
               onPress={() => setOpen(false)}
             >
-              Done
-            </Button>
+              {t("examples.done")}</Button>
           </div>
         </Popover>
       </PopoverTrigger>

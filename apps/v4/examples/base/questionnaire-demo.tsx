@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -75,6 +77,7 @@ const questionnaireItems = [
 ] as const
 
 export function QuestionnaireDemo() {
+  const { t } = useTranslations()
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
@@ -134,8 +137,8 @@ export function QuestionnaireDemo() {
       <QuestionnaireActions>
         <QuestionnairePrevious />
         <QuestionnaireSkip />
-        <QuestionnaireNext>Next</QuestionnaireNext>
-        <QuestionnaireSubmit>Save plan</QuestionnaireSubmit>
+        <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
+        <QuestionnaireSubmit>{t("examples.p842dc280")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

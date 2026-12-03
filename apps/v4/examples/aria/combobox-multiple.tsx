@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 
 import {
@@ -23,9 +24,11 @@ const frameworks = [
 ] as const
 
 export function ComboboxMultiple() {
+  const { t } = useTranslations()
+
   return (
     <Combobox
-      aria-label="Frameworks"
+      aria-label={t("examples.paf39dd05")}
       selectionMode="multiple"
       defaultValue={[frameworks[0]]}
       allowsEmptyCollection
@@ -40,7 +43,7 @@ export function ComboboxMultiple() {
       <ComboboxContent>
         <ComboboxList
           renderEmptyState={() => (
-            <ComboboxEmpty>No items found.</ComboboxEmpty>
+            <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
           )}
         >
           {frameworks.map((item) => (

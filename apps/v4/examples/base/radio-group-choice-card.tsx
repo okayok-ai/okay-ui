@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldContent,
@@ -8,12 +9,13 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/styles/base-nova/ui/radio-group"
 
 export function RadioGroupChoiceCard() {
+  const { t } = useTranslations()
   return (
     <RadioGroup defaultValue="plus" className="max-w-sm">
       <FieldLabel htmlFor="plus-plan">
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldTitle>Plus</FieldTitle>
+            <FieldTitle>{t("examples.p2d05d0f1")}</FieldTitle>
             <FieldDescription>
               For individuals and small teams.
             </FieldDescription>
@@ -24,8 +26,8 @@ export function RadioGroupChoiceCard() {
       <FieldLabel htmlFor="pro-plan">
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldTitle>Pro</FieldTitle>
-            <FieldDescription>For growing businesses.</FieldDescription>
+            <FieldTitle>{t("examples.p66d0c5e6")}</FieldTitle>
+            <FieldDescription>{t("examples.p9a8f1ab5")}</FieldDescription>
           </FieldContent>
           <RadioGroupItem value="pro" id="pro-plan" />
         </Field>
@@ -33,7 +35,7 @@ export function RadioGroupChoiceCard() {
       <FieldLabel htmlFor="enterprise-plan">
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldTitle>Enterprise</FieldTitle>
+            <FieldTitle>{t("examples.pb4afff31")}</FieldTitle>
             <FieldDescription>
               For large teams and enterprises.
             </FieldDescription>

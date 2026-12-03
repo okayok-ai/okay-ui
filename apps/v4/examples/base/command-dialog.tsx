@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   Calculator,
@@ -22,6 +23,8 @@ import {
 } from "@/styles/base-nova/ui/command"
 
 export function CommandDialogDemo() {
+  const { t } = useTranslations()
+
   const [open, setOpen] = React.useState(false)
 
   React.useEffect(() => {
@@ -45,38 +48,38 @@ export function CommandDialogDemo() {
         </kbd>
       </p>
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput placeholder="Type a command or search..." />
+        <CommandInput placeholder={t("examples.paf381432")} />
         <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandEmpty>{t("examples.noResults")}</CommandEmpty>
           <CommandGroup heading="Suggestions">
             <CommandItem>
               <Calendar />
-              <span>Calendar</span>
+              <span>{t("examples.calendar")}</span>
             </CommandItem>
             <CommandItem>
               <Smile />
-              <span>Search Emoji</span>
+              <span>{t("examples.searchEmoji")}</span>
             </CommandItem>
             <CommandItem>
               <Calculator />
-              <span>Calculator</span>
+              <span>{t("examples.calculator")}</span>
             </CommandItem>
           </CommandGroup>
           <CommandSeparator />
           <CommandGroup heading="Settings">
             <CommandItem>
               <User />
-              <span>Profile</span>
+              <span>{t("examples.profile")}</span>
               <CommandShortcut>⌘P</CommandShortcut>
             </CommandItem>
             <CommandItem>
               <CreditCard />
-              <span>Billing</span>
+              <span>{t("examples.billing")}</span>
               <CommandShortcut>⌘B</CommandShortcut>
             </CommandItem>
             <CommandItem>
               <Settings />
-              <span>Settings</span>
+              <span>{t("examples.settings")}</span>
               <CommandShortcut>⌘S</CommandShortcut>
             </CommandItem>
           </CommandGroup>

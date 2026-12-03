@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { MaximizeIcon, MinimizeIcon } from "lucide-react"
 
@@ -20,13 +22,14 @@ import { Field, FieldGroup, FieldLabel } from "@/styles/aria-nova/ui/field"
 import { Input } from "@/styles/aria-nova/ui/input"
 
 export function CollapsibleSettings() {
+  const { t } = useTranslations()
   const [isOpen, setIsOpen] = React.useState(false)
 
   return (
     <Card className="mx-auto w-full max-w-xs" size="sm">
       <CardHeader>
-        <CardTitle>Radius</CardTitle>
-        <CardDescription>Set the corner radius of the element.</CardDescription>
+        <CardTitle>{t("create.radius")}</CardTitle>
+        <CardDescription>{t("examples.p4dc45987")}</CardDescription>
       </CardHeader>
       <CardContent>
         <Collapsible

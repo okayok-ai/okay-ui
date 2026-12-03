@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Pressable } from "react-aria-components"
 
@@ -13,6 +14,8 @@ import {
 } from "@/styles/aria-nova/ui/context-menu"
 
 export function ContextMenuRadio() {
+  const { t } = useTranslations()
+
   const [user, setUser] = React.useState("pedro")
   const [theme, setTheme] = React.useState("light")
 
@@ -41,7 +44,7 @@ export function ContextMenuRadio() {
             )
           }
         >
-          <ContextMenuLabel>People</ContextMenuLabel>
+          <ContextMenuLabel>{t("examples.pb37554f6")}</ContextMenuLabel>
           <ContextMenuItem id="pedro">Pedro Duarte</ContextMenuItem>
           <ContextMenuItem id="colm">Colm Tuite</ContextMenuItem>
         </ContextMenuGroup>
@@ -55,10 +58,10 @@ export function ContextMenuRadio() {
             )
           }
         >
-          <ContextMenuLabel>Theme</ContextMenuLabel>
-          <ContextMenuItem id="light">Light</ContextMenuItem>
-          <ContextMenuItem id="dark">Dark</ContextMenuItem>
-          <ContextMenuItem id="system">System</ContextMenuItem>
+          <ContextMenuLabel>{t("create.theme")}</ContextMenuLabel>
+          <ContextMenuItem id="light">{t("examples.light")}</ContextMenuItem>
+          <ContextMenuItem id="dark">{t("examples.dark")}</ContextMenuItem>
+          <ContextMenuItem id="system">{t("examples.system")}</ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenu>
     </ContextMenuTrigger>

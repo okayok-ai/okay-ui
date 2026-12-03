@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { createChat } from "@shadcn/helpers/tanstack-ai"
 import type { UIMessage } from "@tanstack/ai-client"
 import { useChat } from "@tanstack/ai-react"
@@ -102,6 +103,8 @@ function getMessageText(message: UIMessage) {
 }
 
 export function TanStackAiHelperDemo() {
+  const { t } = useTranslations()
+
   const { messages, append, status, setMessages } = useChat({
     initialMessages,
     connection,
@@ -115,8 +118,8 @@ export function TanStackAiHelperDemo() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>New Chat</CardTitle>
-            <CardDescription>How can I help you today?</CardDescription>
+            <CardTitle>{t("examples.p364e701f")}</CardTitle>
+            <CardDescription>{t("examples.helpToday")}</CardDescription>
             <CardAction>
               <Tooltip>
                 <TooltipTrigger
@@ -124,7 +127,7 @@ export function TanStackAiHelperDemo() {
                     <Button
                       variant="outline"
                       size="icon"
-                      aria-label="Reset conversation"
+                      aria-label={t("examples.p5f110bbc")}
                       onClick={() => setMessages(initialMessages)}
                       disabled={isBusy}
                     />
@@ -133,7 +136,7 @@ export function TanStackAiHelperDemo() {
                   <RotateCwIcon />
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>Reset</p>
+                  <p>{t("examples.reset")}</p>
                 </TooltipContent>
               </Tooltip>
             </CardAction>
@@ -145,7 +148,7 @@ export function TanStackAiHelperDemo() {
                   <EmptyMedia variant="icon">
                     <MessageCircleDashedIcon />
                   </EmptyMedia>
-                  <EmptyTitle>Morning, shadcn!</EmptyTitle>
+                  <EmptyTitle>{t("examples.p9e28701f")}</EmptyTitle>
                   <EmptyDescription>
                     What are we working on today? Press send to start a new
                     conversation
@@ -185,10 +188,10 @@ export function TanStackAiHelperDemo() {
             >
               <InputGroup>
                 <InputGroupTextarea
-                  aria-label="Next predefined message"
+                  aria-label={t("examples.pd2a6cb2b")}
                   className="h-14 min-h-14 overflow-hidden px-3 py-2.5 opacity-60 data-[status=ready]:opacity-100"
                   data-status={status}
-                  placeholder="No messages queued. Reset the conversation."
+                  placeholder={t("examples.p041faf0c")}
                   value={nextMessageText ?? ""}
                   readOnly
                 />
@@ -197,7 +200,7 @@ export function TanStackAiHelperDemo() {
                     <DropdownMenuTrigger
                       render={
                         <InputGroupButton
-                          aria-label="Add files"
+                          aria-label={t("examples.pc06342c8")}
                           type="button"
                           size="icon-sm"
                           variant="outline"
@@ -238,7 +241,7 @@ export function TanStackAiHelperDemo() {
                     className="ml-auto"
                   >
                     <ArrowUpIcon />
-                    <span className="sr-only">Send</span>
+                    <span className="sr-only">{t("examples.send")}</span>
                   </InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>

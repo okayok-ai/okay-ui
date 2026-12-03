@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import Link from "next/link"
 
 import {
@@ -10,23 +13,23 @@ import {
 } from "@/styles/base-nova/ui/breadcrumb"
 
 export function BreadcrumbLinkDemo() {
+  const { t } = useTranslations()
+
   return (
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink render={<Link href="#link-component" />}>
-            Home
-          </BreadcrumbLink>
+            {t("examples.home")}</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
           <BreadcrumbLink render={<Link href="#link-component" />}>
-            Components
-          </BreadcrumbLink>
+            {t("examples.components")}</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+          <BreadcrumbPage>{t("examples.breadcrumb")}</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

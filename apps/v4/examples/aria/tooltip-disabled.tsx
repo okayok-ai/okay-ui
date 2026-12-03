@@ -1,17 +1,21 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/aria-nova/ui/button"
 import { Tooltip, TooltipTrigger } from "@/styles/aria-nova/ui/tooltip"
 
 export function TooltipDisabled() {
+  const { t } = useTranslations()
+
   return (
     <>
       <TooltipTrigger>
         <span className="inline-block w-fit">
           <Button variant="outline" isDisabled>
-            Disabled
-          </Button>
+            {t("examples.disabled")}</Button>
         </span>
         <Tooltip>
-          <p>This feature is currently unavailable</p>
+          <p>{t("examples.p00cb5607")}</p>
         </Tooltip>
       </TooltipTrigger>
     </>

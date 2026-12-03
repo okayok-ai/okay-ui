@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { CircleCheckIcon } from "lucide-react"
 
 import {
@@ -11,6 +12,7 @@ import {
 } from "@/styles/base-rhea/ui/trace"
 
 export function ReasoningBasic() {
+  const { t } = useTranslations()
   return (
     <Trace className="max-w-sm">
       <TraceCollapsible>
@@ -19,7 +21,7 @@ export function ReasoningBasic() {
             <TraceIcon>
               <CircleCheckIcon />
             </TraceIcon>
-            <TraceTitle>Thought</TraceTitle>
+            <TraceTitle>{t("examples.pbfac9631")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent className="whitespace-pre-wrap">

@@ -1,17 +1,19 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import { toast } from "@/styles/base-nova/ui/toast"
 
 export function ToastTypes() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex flex-wrap gap-2">
       <Button
         variant="outline"
         onClick={() => toast.add({ description: "Event has been created." })}
       >
-        Default
-      </Button>
+        {t("examples.defaultLabel")}</Button>
       <Button
         variant="outline"
         onClick={() =>

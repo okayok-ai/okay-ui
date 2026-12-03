@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { DownloadIcon, FileTextIcon } from "lucide-react"
 
 import {
@@ -15,6 +17,7 @@ import { Bubble, BubbleContent } from "@/styles/base-rhea/ui/bubble"
 import { Message, MessageContent } from "@/styles/base-rhea/ui/message"
 
 export function MessageAttachmentDemo() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-sm flex-col gap-8 py-12">
       <Message align="end">
@@ -48,13 +51,13 @@ export function MessageAttachmentDemo() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
-              <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+              <AttachmentDescription>{t("examples.p8d4b66e9")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction
                 type="button"
-                title="Download"
-                aria-label="Download"
+                title={t("examples.download")}
+                aria-label={t("examples.download")}
                 size="icon-sm"
                 variant="secondary"
               >
@@ -67,7 +70,7 @@ export function MessageAttachmentDemo() {
       <Message align="end">
         <MessageContent>
           <Bubble>
-            <BubbleContent>Thanks. Looks good.</BubbleContent>
+            <BubbleContent>{t("examples.pc671c980")}</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>

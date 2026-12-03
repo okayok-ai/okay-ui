@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   FrameIcon,
@@ -54,6 +55,8 @@ const projects = [
 ]
 
 export default function AppSidebar() {
+  const { t } = useTranslations()
+
   const [open, setOpen] = React.useState(true)
 
   return (
@@ -61,7 +64,7 @@ export default function AppSidebar() {
       <Sidebar>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Projects</SidebarGroupLabel>
+            <SidebarGroupLabel>{t("examples.projects")}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {projects.map((project) => (

@@ -27,6 +27,15 @@ const translations: Translations = {
       verifiedTitle: "Your profile has been verified.",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      basicItem: "基础项目",
+      basicItemDesc: "A simple item with title and description.",
+      action: "Action",
+      verifiedTitle: "你的资料已通过验证。",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

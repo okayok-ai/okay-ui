@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ChevronRightIcon, FileTextIcon, SearchIcon } from "lucide-react"
 
 import { Badge } from "@/styles/radix-rhea/ui/badge"
@@ -13,12 +14,13 @@ import {
 } from "@/styles/radix-rhea/ui/trace"
 
 export function TraceSteps() {
+  const { t } = useTranslations()
   return (
     <div className="w-full max-w-sm">
       <TraceCollapsible defaultOpen>
         <TraceCollapsibleTrigger>
           <TraceLine status="running">
-            <TraceTitle>Looking into the slow deploy</TraceTitle>
+            <TraceTitle>{t("examples.pc2ff0956")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -29,7 +31,7 @@ export function TraceSteps() {
                   <TraceIcon>
                     <SearchIcon />
                   </TraceIcon>
-                  <TraceTitle>Searched for the checkout build log</TraceTitle>
+                  <TraceTitle>{t("examples.p5aeb25f1")}</TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent className="flex flex-wrap gap-1.5">
@@ -42,7 +44,7 @@ export function TraceSteps() {
                 <TraceIcon>
                   <FileTextIcon />
                 </TraceIcon>
-                <TraceTitle>Read the last twelve deploys</TraceTitle>
+                <TraceTitle>{t("examples.p5b712ffd")}</TraceTitle>
                 <TraceIcon>
                   <ChevronRightIcon />
                 </TraceIcon>
@@ -54,7 +56,7 @@ export function TraceSteps() {
                   <TraceIcon>
                     <SearchIcon />
                   </TraceIcon>
-                  <TraceTitle>Searching for the cache key</TraceTitle>
+                  <TraceTitle>{t("examples.pe82fb911")}</TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent>

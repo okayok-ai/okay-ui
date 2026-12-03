@@ -20,6 +20,12 @@ const translations: Translations = {
       verificationCode: "Verification code",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      verificationCode: "Verification code",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Checkbox } from "@/styles/base-nova/ui/checkbox"
 import {
   Field,
@@ -12,11 +13,13 @@ import {
 import { Label } from "@/styles/base-nova/ui/label"
 
 export default function CheckboxDemo() {
+  const { t } = useTranslations()
+
   return (
     <FieldGroup className="max-w-sm">
       <Field orientation="horizontal">
         <Checkbox id="terms-checkbox" name="terms-checkbox" />
-        <Label htmlFor="terms-checkbox">Accept terms and conditions</Label>
+        <Label htmlFor="terms-checkbox">{t("examples.p300b07e8")}</Label>
       </Field>
       <Field orientation="horizontal">
         <Checkbox
@@ -35,13 +38,13 @@ export default function CheckboxDemo() {
       </Field>
       <Field orientation="horizontal" data-disabled>
         <Checkbox id="toggle-checkbox" name="toggle-checkbox" disabled />
-        <FieldLabel htmlFor="toggle-checkbox">Enable notifications</FieldLabel>
+        <FieldLabel htmlFor="toggle-checkbox">{t("examples.enableNotifications")}</FieldLabel>
       </Field>
       <FieldLabel>
         <Field orientation="horizontal">
           <Checkbox id="toggle-checkbox-2" name="toggle-checkbox-2" />
           <FieldContent>
-            <FieldTitle>Enable notifications</FieldTitle>
+            <FieldTitle>{t("examples.enableNotifications")}</FieldTitle>
             <FieldDescription>
               You can enable or disable notifications at any time.
             </FieldDescription>

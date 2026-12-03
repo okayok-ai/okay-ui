@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { AudioLinesIcon, PlusIcon } from "lucide-react"
 
 import { Button } from "@/styles/radix-nova/ui/button"
@@ -15,6 +16,7 @@ import {
 } from "@/styles/radix-nova/ui/tooltip"
 
 export function ButtonGroupNested() {
+  const { t } = useTranslations()
   return (
     <ButtonGroup>
       <ButtonGroup>
@@ -24,14 +26,14 @@ export function ButtonGroupNested() {
       </ButtonGroup>
       <ButtonGroup>
         <InputGroup>
-          <InputGroupInput placeholder="Send a message..." />
+          <InputGroupInput placeholder={t("examples.p446ef051")} />
           <Tooltip>
             <TooltipTrigger asChild>
               <InputGroupAddon align="inline-end">
                 <AudioLinesIcon />
               </InputGroupAddon>
             </TooltipTrigger>
-            <TooltipContent>Voice Mode</TooltipContent>
+            <TooltipContent>{t("examples.p38396af4")}</TooltipContent>
           </Tooltip>
         </InputGroup>
       </ButtonGroup>

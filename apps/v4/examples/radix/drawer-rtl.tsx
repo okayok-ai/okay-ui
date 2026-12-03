@@ -77,6 +77,20 @@ const translations: Translations = {
       cancel: "Cancel",
     },
   },
+  zh: {
+    dir: "ltr",
+    locale: "zh-CN",
+    values: {
+      trigger: "打开抽屉",
+      title: "移动目标",
+      description: "设置你的每日活动目标。",
+      caloriesPerDay: "Calories/day",
+      decrease: "减少",
+      increase: "增加",
+      submit: "提交",
+      cancel: "取消",
+    },
+  },
   ar: {
     dir: "rtl",
     locale: "ar-EG",

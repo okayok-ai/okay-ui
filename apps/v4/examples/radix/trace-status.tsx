@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   CircleAlertIcon,
   CircleCheckIcon,
@@ -13,31 +16,33 @@ import {
 } from "@/styles/radix-rhea/ui/trace"
 
 export function TraceStatus() {
+  const { t } = useTranslations()
+
   return (
     <Trace className="max-w-sm">
       <TraceLine>
         <TraceIcon>
           <CircleCheckIcon />
         </TraceIcon>
-        <TraceTitle>Ran pnpm install</TraceTitle>
+        <TraceTitle>{t("examples.ranPnpm")}</TraceTitle>
       </TraceLine>
       <TraceLine status="error">
         <TraceIcon>
           <CircleAlertIcon />
         </TraceIcon>
-        <TraceTitle>Failed to run pnpm lint</TraceTitle>
+        <TraceTitle>{t("examples.p576c89df")}</TraceTitle>
       </TraceLine>
       <TraceLine status="running">
         <TraceIcon>
           <LoaderCircleIcon className="animate-spin" />
         </TraceIcon>
-        <TraceTitle>Running pnpm build</TraceTitle>
+        <TraceTitle>{t("examples.pfb17ee4f")}</TraceTitle>
       </TraceLine>
       <TraceLine status="pending">
         <TraceIcon>
           <CircleIcon />
         </TraceIcon>
-        <TraceTitle>Run pnpm test</TraceTitle>
+        <TraceTitle>{t("examples.p466934ec")}</TraceTitle>
       </TraceLine>
     </Trace>
   )

@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { ChevronDownIcon } from "lucide-react"
 
@@ -18,6 +19,8 @@ I also recommend keeping the change in the style file instead of the primitive s
 const previewLength = 180
 
 export function BubbleCollapsible() {
+  const { t } = useTranslations()
+
   const [open, setOpen] = React.useState(false)
   const isLong = text.length > previewLength
   const preview = `${text.slice(0, previewLength)}...`
@@ -25,7 +28,7 @@ export function BubbleCollapsible() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-8 py-12">
       <Bubble variant="muted">
-        <BubbleContent>How can I help you today?</BubbleContent>
+        <BubbleContent>{t("examples.helpToday")}</BubbleContent>
       </Bubble>
 
       <Bubble variant="muted" align="end">

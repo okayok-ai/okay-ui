@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import { createChat, getMessageText } from "@/lib/ai"
@@ -63,12 +65,13 @@ const messages = chat.get()
 const userMessages = messages.filter((message) => message.role === "user")
 
 export function MessageScrollerCommands() {
+  const { t } = useTranslations()
   return (
     <MessageScrollerProvider defaultScrollPosition="end">
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>Commands</CardTitle>
+            <CardTitle>{t("examples.p45e5f3f7")}</CardTitle>
             <CardDescription>
               Drive the transcript from outside.
             </CardDescription>
@@ -128,6 +131,7 @@ export function MessageScrollerCommands() {
 }
 
 function CommandMenu() {
+  const { t } = useTranslations()
   const { scrollToMessage } = useMessageScroller()
 
   return (
@@ -139,7 +143,7 @@ function CommandMenu() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" side="bottom" className="w-64">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Conversations</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("examples.p07c59b44")}</DropdownMenuLabel>
           {userMessages.map((message) => (
             <DropdownMenuItem
               key={message.id}

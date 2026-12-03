@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { CircleCheckIcon } from "lucide-react"
 
 import {
@@ -11,6 +12,7 @@ import {
 } from "@/styles/base-rhea/ui/trace"
 
 export function ChainOfThoughtBasic() {
+  const { t } = useTranslations()
   return (
     <Trace className="max-w-sm">
       <TraceCollapsible defaultOpen>
@@ -19,7 +21,7 @@ export function ChainOfThoughtBasic() {
             <TraceIcon>
               <CircleCheckIcon />
             </TraceIcon>
-            <TraceTitle>Researched in 3 steps</TraceTitle>
+            <TraceTitle>{t("examples.pc8b80656")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent keepMounted>
@@ -28,7 +30,7 @@ export function ChainOfThoughtBasic() {
               <TraceIcon>
                 <CircleCheckIcon />
               </TraceIcon>
-              <TraceTitle>Read the build log for dpl_8Kx2</TraceTitle>
+              <TraceTitle>{t("examples.pc2424428")}</TraceTitle>
             </TraceLine>
             <TraceLine>
               <TraceIcon>
@@ -42,7 +44,7 @@ export function ChainOfThoughtBasic() {
               <TraceIcon>
                 <CircleCheckIcon />
               </TraceIcon>
-              <TraceTitle>Searched the code for cacheKey</TraceTitle>
+              <TraceTitle>{t("examples.p9dfbbda3")}</TraceTitle>
             </TraceLine>
           </Trace>
         </TraceCollapsibleContent>

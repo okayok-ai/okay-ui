@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { ChevronDownIcon } from "lucide-react"
 
@@ -25,6 +27,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 export function Chat() {
+  const { t } = useTranslations()
   const [input, setInput] = React.useState("")
   const { messages, sendMessage, status } = useChat()
 
@@ -45,7 +48,7 @@ export function Chat() {
         }}
       >
         <Input value={input} onChange={(event) => setInput(event.target.value)} />
-        <Button disabled={status !== "ready"}>Send</Button>
+        <Button disabled={status !== "ready"}>{t("examples.send")}</Button>
       </form>
     </div>
   )

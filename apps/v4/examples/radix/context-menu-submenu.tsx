@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   ContextMenu,
   ContextMenuContent,
@@ -12,6 +15,8 @@ import {
 } from "@/styles/radix-nova/ui/context-menu"
 
 export function ContextMenuSubmenu() {
+  const { t } = useTranslations()
+
   return (
     <ContextMenu>
       <ContextMenuTrigger className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm">
@@ -25,8 +30,7 @@ export function ContextMenuSubmenu() {
       <ContextMenuContent>
         <ContextMenuGroup>
           <ContextMenuItem>
-            Copy
-            <ContextMenuShortcut>⌘C</ContextMenuShortcut>
+            {t("examples.copy")}<ContextMenuShortcut>⌘C</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
             Cut
@@ -34,20 +38,20 @@ export function ContextMenuSubmenu() {
           </ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSub>
-          <ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>
+          <ContextMenuSubTrigger>{t("examples.p44580e12")}</ContextMenuSubTrigger>
           <ContextMenuSubContent>
             <ContextMenuGroup>
-              <ContextMenuItem>Save Page...</ContextMenuItem>
-              <ContextMenuItem>Create Shortcut...</ContextMenuItem>
-              <ContextMenuItem>Name Window...</ContextMenuItem>
+              <ContextMenuItem>{t("examples.p1e5b6965")}</ContextMenuItem>
+              <ContextMenuItem>{t("examples.p3d05d79c")}</ContextMenuItem>
+              <ContextMenuItem>{t("examples.pd4a4929e")}</ContextMenuItem>
             </ContextMenuGroup>
             <ContextMenuSeparator />
             <ContextMenuGroup>
-              <ContextMenuItem>Developer Tools</ContextMenuItem>
+              <ContextMenuItem>{t("examples.pb0608ab1")}</ContextMenuItem>
             </ContextMenuGroup>
             <ContextMenuSeparator />
             <ContextMenuGroup>
-              <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
+              <ContextMenuItem variant="destructive">{t("examples.delete")}</ContextMenuItem>
             </ContextMenuGroup>
           </ContextMenuSubContent>
         </ContextMenuSub>

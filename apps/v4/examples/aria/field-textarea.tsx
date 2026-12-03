@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldDescription,
@@ -8,14 +9,15 @@ import {
 import { Textarea } from "@/styles/aria-nova/ui/textarea"
 
 export default function FieldTextarea() {
+  const { t } = useTranslations()
   return (
     <FieldSet className="w-full max-w-xs">
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="feedback">Feedback</FieldLabel>
+          <FieldLabel htmlFor="feedback">{t("examples.pc8d7677e")}</FieldLabel>
           <Textarea
             id="feedback"
-            placeholder="Your feedback helps us improve..."
+            placeholder={t("examples.p9575106b")}
             rows={4}
           />
           <FieldDescription>

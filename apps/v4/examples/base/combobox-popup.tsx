@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
   Combobox,
@@ -66,6 +67,8 @@ const countries = [
 ]
 
 export function ComboboxPopup() {
+  const { t } = useTranslations()
+
   return (
     <>
       <Combobox items={countries} defaultValue={countries[0]}>
@@ -80,8 +83,8 @@ export function ComboboxPopup() {
           <ComboboxValue />
         </ComboboxTrigger>
         <ComboboxContent>
-          <ComboboxInput showTrigger={false} placeholder="Search" />
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
+          <ComboboxInput showTrigger={false} placeholder={t("create.search")} />
+          <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
           <ComboboxList>
             {(item) => (
               <ComboboxItem key={item.code} value={item}>

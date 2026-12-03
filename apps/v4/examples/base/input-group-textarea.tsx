@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   IconBrandJavascript,
   IconCopy,
@@ -14,6 +15,7 @@ import {
 } from "@/styles/base-nova/ui/input-group"
 
 export default function InputGroupTextareaExample() {
+  const { t } = useTranslations()
   return (
     <div className="grid w-full max-w-md gap-4">
       <InputGroup>
@@ -23,7 +25,7 @@ export default function InputGroupTextareaExample() {
           className="min-h-[200px]"
         />
         <InputGroupAddon align="block-end" className="border-t">
-          <InputGroupText>Line 1, Column 1</InputGroupText>
+          <InputGroupText>{t("examples.p9143eb5b")}</InputGroupText>
           <InputGroupButton size="sm" className="ml-auto" variant="default">
             Run <IconCornerDownLeft />
           </InputGroupButton>

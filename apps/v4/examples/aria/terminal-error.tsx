@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { TerminalIcon } from "lucide-react"
 
 import { CodeBlock, CodeBlockContent } from "@/styles/aria-rhea/ui/code-block"
@@ -25,13 +28,15 @@ components/chat.tsx
  ELIFECYCLE  Command failed with exit code 1.`
 
 export function TerminalError() {
+  const { t } = useTranslations()
+
   return (
     <Trace className="max-w-sm">
       <TraceLine>
         <TraceIcon>
           <TerminalIcon />
         </TraceIcon>
-        <TraceTitle>Ran pnpm install</TraceTitle>
+        <TraceTitle>{t("examples.ranPnpm")}</TraceTitle>
       </TraceLine>
       <TraceCollapsible defaultExpanded>
         <TraceCollapsibleTrigger>

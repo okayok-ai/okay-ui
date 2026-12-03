@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -17,35 +18,37 @@ import {
 } from "@/styles/aria-nova/ui/dropdown-menu"
 
 export function BreadcrumbDemo() {
+  const { t } = useTranslations()
+
   return (
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="#">Home</BreadcrumbLink>
+          <BreadcrumbLink href="#">{t("examples.home")}</BreadcrumbLink>
         </BreadcrumbItem>
 
         <BreadcrumbItem>
           <DropdownMenuTrigger>
             <Button size="icon-sm" variant="ghost">
               <BreadcrumbEllipsis />
-              <span className="sr-only">Toggle menu</span>
+              <span className="sr-only">{t("examples.p52092247")}</span>
             </Button>
             <DropdownMenu placement="bottom start">
               <DropdownMenuGroup>
-                <DropdownMenuItem>Documentation</DropdownMenuItem>
-                <DropdownMenuItem>Themes</DropdownMenuItem>
-                <DropdownMenuItem>GitHub</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.documentation")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.p94d5186b")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("footer.github")}</DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenu>
           </DropdownMenuTrigger>
         </BreadcrumbItem>
 
         <BreadcrumbItem>
-          <BreadcrumbLink href="#">Components</BreadcrumbLink>
+          <BreadcrumbLink href="#">{t("examples.components")}</BreadcrumbLink>
         </BreadcrumbItem>
 
         <BreadcrumbItem>
-          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+          <BreadcrumbPage>{t("examples.breadcrumb")}</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

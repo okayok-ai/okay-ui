@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -12,22 +15,21 @@ import {
 import { Button } from "@/styles/base-nova/ui/button"
 
 export default function AlertDialogDemo() {
+  const { t } = useTranslations()
+
   return (
     <AlertDialog>
       <AlertDialogTrigger render={<Button variant="outline" />}>
-        Show Dialog
-      </AlertDialogTrigger>
+        {t("examples.showDialog")}</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+          <AlertDialogTitle>{t("examples.sure")}</AlertDialogTitle>
           <AlertDialogDescription>
-            This action cannot be undone. This will permanently delete your
-            account from our servers.
-          </AlertDialogDescription>
+            {t("examples.deleteAccount")}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction>Continue</AlertDialogAction>
+          <AlertDialogCancel>{t("examples.cancel")}</AlertDialogCancel>
+          <AlertDialogAction>{t("examples.continue")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { TerminalIcon } from "lucide-react"
 
 import { CodeBlock, CodeBlockContent } from "@/styles/base-rhea/ui/code-block"
@@ -11,6 +14,8 @@ import {
 } from "@/styles/base-rhea/ui/trace"
 
 export function TraceCollapsibleDemo() {
+  const { t } = useTranslations()
+
   return (
     <div className="w-full max-w-sm">
       <TraceCollapsible>
@@ -19,7 +24,7 @@ export function TraceCollapsibleDemo() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>Ran node --version</TraceTitle>
+            <TraceTitle>{t("examples.ranNode")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>

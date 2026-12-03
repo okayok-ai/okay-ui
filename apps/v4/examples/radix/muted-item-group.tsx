@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Item,
@@ -9,12 +10,13 @@ import {
 } from "@/styles/radix-nova/ui/item"
 
 export function MutedItemGroup() {
+  const { t } = useTranslations()
   return (
     <ItemGroup>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>Item 1</ItemTitle>
-          <ItemDescription>First item in muted group.</ItemDescription>
+          <ItemTitle>{t("examples.p14d5c9fd")}</ItemTitle>
+          <ItemDescription>{t("examples.p64a87f7d")}</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -24,8 +26,8 @@ export function MutedItemGroup() {
       </Item>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>Item 2</ItemTitle>
-          <ItemDescription>Second item in muted group.</ItemDescription>
+          <ItemTitle>{t("examples.p18ced5c7")}</ItemTitle>
+          <ItemDescription>{t("examples.p3c351344")}</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -35,8 +37,8 @@ export function MutedItemGroup() {
       </Item>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>Item 3</ItemTitle>
-          <ItemDescription>Third item in muted group.</ItemDescription>
+          <ItemTitle>{t("examples.pe44739c3")}</ItemTitle>
+          <ItemDescription>{t("examples.pb545d5fb")}</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">

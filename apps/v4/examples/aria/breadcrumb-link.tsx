@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import Link from "next/link"
 
 import {
@@ -11,6 +12,8 @@ import {
 } from "@/styles/aria-nova/ui/breadcrumb"
 
 export function BreadcrumbLinkDemo() {
+  const { t } = useTranslations()
+
   return (
     <Breadcrumb>
       <BreadcrumbList>
@@ -21,8 +24,7 @@ export function BreadcrumbLinkDemo() {
               "href" in props ? <Link {...props} /> : <span {...props} />
             }
           >
-            Home
-          </BreadcrumbLink>
+            {t("examples.home")}</BreadcrumbLink>
         </BreadcrumbItem>
 
         <BreadcrumbItem>
@@ -32,12 +34,11 @@ export function BreadcrumbLinkDemo() {
               "href" in props ? <Link {...props} /> : <span {...props} />
             }
           >
-            Components
-          </BreadcrumbLink>
+            {t("examples.components")}</BreadcrumbLink>
         </BreadcrumbItem>
 
         <BreadcrumbItem>
-          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+          <BreadcrumbPage>{t("examples.breadcrumb")}</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

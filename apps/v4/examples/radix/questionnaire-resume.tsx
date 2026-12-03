@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -27,6 +29,7 @@ const items = [
 ] as const
 
 export function QuestionnaireResume() {
+  const { t } = useTranslations()
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
@@ -53,7 +56,7 @@ export function QuestionnaireResume() {
       <QuestionnaireProgress />
 
       <QuestionnaireItem name="change" required>
-        <QuestionnaireTitle>What kind of migration is this?</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.p455fddf7")}</QuestionnaireTitle>
         <QuestionnaireDescription>
           This answer was saved during the previous session.
         </QuestionnaireDescription>
@@ -97,7 +100,7 @@ export function QuestionnaireResume() {
           This note was saved with the draft.
         </QuestionnaireDescription>
         <QuestionnaireInput
-          aria-label="Saved migration note"
+          aria-label={t("examples.p56236efc")}
           defaultValue="Keep the existing public API stable."
         />
       </QuestionnaireItem>
@@ -107,8 +110,8 @@ export function QuestionnaireResume() {
           Reset changes
         </Button>
         <QuestionnairePrevious />
-        <QuestionnaireNext>Next</QuestionnaireNext>
-        <QuestionnaireSubmit>Update draft</QuestionnaireSubmit>
+        <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
+        <QuestionnaireSubmit>{t("examples.p34244b33")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { toast } from "sonner"
 
@@ -28,6 +30,7 @@ const itemClassName =
   "data-active:animate-in data-active:fade-in-0 data-active:slide-in-from-bottom-2 data-active:duration-300 motion-reduce:animate-none"
 
 export function QuestionnaireAnimated() {
+  const { t } = useTranslations()
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
@@ -48,7 +51,7 @@ export function QuestionnaireAnimated() {
       <QuestionnaireProgress />
 
       <QuestionnaireItem className={itemClassName} name="task" required>
-        <QuestionnaireTitle>What should the agent do?</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.pb9526063")}</QuestionnaireTitle>
         <QuestionnaireDescription>
           Choose the task for this run.
         </QuestionnaireDescription>
@@ -110,8 +113,8 @@ export function QuestionnaireAnimated() {
 
       <QuestionnaireActions>
         <QuestionnairePrevious />
-        <QuestionnaireNext>Next</QuestionnaireNext>
-        <QuestionnaireSubmit>Save workflow</QuestionnaireSubmit>
+        <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
+        <QuestionnaireSubmit>{t("examples.p3426751c")}</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   )

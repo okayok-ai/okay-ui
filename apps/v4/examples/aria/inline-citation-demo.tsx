@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/aria-rhea/ui/button"
 import { HoverCard, HoverCardTrigger } from "@/styles/aria-rhea/ui/hover-card"
 
@@ -42,6 +43,8 @@ function hostname(url: string) {
 }
 
 function Citation({ source }: { source: Source }) {
+  const { t } = useTranslations()
+
   const host = hostname(source.url)
 
   return (
@@ -59,7 +62,7 @@ function Citation({ source }: { source: Source }) {
           className="text-xs text-muted-foreground underline-offset-4 hover:underline"
         >
           {host}
-          <span className="sr-only"> (opens in a new tab)</span>
+          <span className="sr-only"> {t("examples.opensInNewTab")}</span>
         </a>
       </HoverCard>
     </HoverCardTrigger>

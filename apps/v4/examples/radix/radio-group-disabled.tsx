@@ -1,14 +1,18 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Field, FieldLabel } from "@/styles/radix-nova/ui/field"
 import { RadioGroup, RadioGroupItem } from "@/styles/radix-nova/ui/radio-group"
 
 export function RadioGroupDisabled() {
+  const { t } = useTranslations()
+
   return (
     <RadioGroup defaultValue="option2" className="w-fit">
       <Field orientation="horizontal" data-disabled>
         <RadioGroupItem value="option1" id="disabled-1" disabled />
         <FieldLabel htmlFor="disabled-1" className="font-normal">
-          Disabled
-        </FieldLabel>
+          {t("examples.disabled")}</FieldLabel>
       </Field>
       <Field orientation="horizontal">
         <RadioGroupItem value="option2" id="disabled-2" />

@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { TerminalIcon } from "lucide-react"
 
@@ -15,6 +16,8 @@ import {
 } from "@/styles/base-rhea/ui/trace"
 
 export function TraceOpen() {
+  const { t } = useTranslations()
+
   const [open, setOpen] = React.useState(false)
 
   return (
@@ -25,7 +28,7 @@ export function TraceOpen() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>Ran node --version</TraceTitle>
+            <TraceTitle>{t("examples.ranNode")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -42,7 +45,7 @@ export function TraceOpen() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>Ran pnpm --version</TraceTitle>
+            <TraceTitle>{t("examples.p54a73b2d")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>

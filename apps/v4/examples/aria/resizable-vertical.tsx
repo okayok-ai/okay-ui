@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   ResizableHandle,
   ResizablePanel,
@@ -5,6 +6,7 @@ import {
 } from "@/styles/aria-nova/ui/resizable"
 
 export function ResizableVertical() {
+  const { t } = useTranslations()
   return (
     <ResizablePanelGroup
       orientation="vertical"
@@ -12,13 +14,13 @@ export function ResizableVertical() {
     >
       <ResizablePanel defaultSize="25%">
         <div className="flex h-full items-center justify-center p-6">
-          <span className="font-semibold">Header</span>
+          <span className="font-semibold">{t("examples.p31341c6f")}</span>
         </div>
       </ResizablePanel>
       <ResizableHandle />
       <ResizablePanel defaultSize="75%">
         <div className="flex h-full items-center justify-center p-6">
-          <span className="font-semibold">Content</span>
+          <span className="font-semibold">{t("examples.p4f9be057")}</span>
         </div>
       </ResizablePanel>
     </ResizablePanelGroup>

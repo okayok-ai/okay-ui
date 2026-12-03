@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Card,
@@ -9,10 +10,11 @@ import {
 } from "@/styles/radix-nova/ui/card"
 
 export function CardSmall() {
+  const { t } = useTranslations()
   return (
     <Card size="sm" className="mx-auto w-full max-w-sm">
       <CardHeader>
-        <CardTitle>Small Card</CardTitle>
+        <CardTitle>{t("examples.pf76bd2fa")}</CardTitle>
         <CardDescription>
           This card uses the small size variant.
         </CardDescription>

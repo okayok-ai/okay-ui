@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 
 import { Button } from "@/styles/radix-nova/ui/button"
@@ -14,22 +15,23 @@ import {
 } from "@/styles/radix-nova/ui/command"
 
 export function CommandBasic() {
+  const { t } = useTranslations()
+
   const [open, setOpen] = React.useState(false)
 
   return (
     <div className="flex flex-col gap-4">
       <Button onClick={() => setOpen(true)} variant="outline" className="w-fit">
-        Open Menu
-      </Button>
+        {t("examples.openMenuCapital")}</Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <Command>
-          <CommandInput placeholder="Type a command or search..." />
+          <CommandInput placeholder={t("examples.paf381432")} />
           <CommandList>
-            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandEmpty>{t("examples.noResults")}</CommandEmpty>
             <CommandGroup heading="Suggestions">
-              <CommandItem>Calendar</CommandItem>
-              <CommandItem>Search Emoji</CommandItem>
-              <CommandItem>Calculator</CommandItem>
+              <CommandItem>{t("examples.calendar")}</CommandItem>
+              <CommandItem>{t("examples.searchEmoji")}</CommandItem>
+              <CommandItem>{t("examples.calculator")}</CommandItem>
             </CommandGroup>
           </CommandList>
         </Command>

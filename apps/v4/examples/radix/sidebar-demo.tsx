@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   AudioWaveform,
@@ -288,9 +289,11 @@ function NavMain({
     }[]
   }[]
 }) {
+  const { t } = useTranslations()
+
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Platform</SidebarGroupLabel>
+      <SidebarGroupLabel>{t("examples.p123a7f2f")}</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <Collapsible
@@ -337,11 +340,13 @@ function NavProjects({
     icon: React.ElementType
   }[]
 }) {
+  const { t } = useTranslations()
+
   const { isMobile } = useSidebar()
 
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <SidebarGroupLabel>Projects</SidebarGroupLabel>
+      <SidebarGroupLabel>{t("examples.projects")}</SidebarGroupLabel>
       <SidebarMenu>
         {projects.map((item) => (
           <SidebarMenuItem key={item.name}>
@@ -355,7 +360,7 @@ function NavProjects({
               <DropdownMenuTrigger asChild>
                 <SidebarMenuAction showOnHover>
                   <MoreHorizontal />
-                  <span className="sr-only">More</span>
+                  <span className="sr-only">{t("examples.more")}</span>
                 </SidebarMenuAction>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -366,18 +371,18 @@ function NavProjects({
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
                     <Folder className="text-muted-foreground" />
-                    <span>View Project</span>
+                    <span>{t("examples.pdfef77c8")}</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem>
                     <Forward className="text-muted-foreground" />
-                    <span>Share Project</span>
+                    <span>{t("examples.pc0e759ee")}</span>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
                     <Trash2 className="text-muted-foreground" />
-                    <span>Delete Project</span>
+                    <span>{t("examples.p420e6c85")}</span>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
               </DropdownMenuContent>
@@ -387,7 +392,7 @@ function NavProjects({
         <SidebarMenuItem>
           <SidebarMenuButton className="text-sidebar-foreground/70">
             <MoreHorizontal className="text-sidebar-foreground/70" />
-            <span>More</span>
+            <span>{t("examples.more")}</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>
@@ -404,6 +409,8 @@ function NavUser({
     avatar: string
   }
 }) {
+  const { t } = useTranslations()
+
   const { isMobile } = useSidebar()
 
   return (
@@ -457,23 +464,19 @@ function NavUser({
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <BadgeCheck />
-                Account
-              </DropdownMenuItem>
+                {t("examples.account")}</DropdownMenuItem>
               <DropdownMenuItem>
                 <CreditCard />
-                Billing
-              </DropdownMenuItem>
+                {t("examples.billing")}</DropdownMenuItem>
               <DropdownMenuItem>
                 <Bell />
-                Notifications
-              </DropdownMenuItem>
+                {t("examples.notifications")}</DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <LogOut />
-                Log out
-              </DropdownMenuItem>
+                {t("examples.logOut")}</DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>

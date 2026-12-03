@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
   Dialog,
@@ -11,18 +14,17 @@ import {
 } from "@/styles/base-nova/ui/dialog"
 
 export function DialogNoCloseButton() {
+  const { t } = useTranslations()
+
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="outline" />}>
-        No Close Button
-      </DialogTrigger>
+        {t("examples.noCloseButton")}</DialogTrigger>
       <DialogContent showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>No Close Button</DialogTitle>
+          <DialogTitle>{t("examples.noCloseButton")}</DialogTitle>
           <DialogDescription>
-            This dialog doesn&apos;t have a close button in the top-right
-            corner.
-          </DialogDescription>
+            {t("examples.noCloseDescription")}</DialogDescription>
         </DialogHeader>
       </DialogContent>
     </Dialog>

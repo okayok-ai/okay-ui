@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ArrowUpRightIcon, GlobeIcon } from "lucide-react"
 
 import {
@@ -26,6 +29,8 @@ const sources = [
 ]
 
 export function TraceSources() {
+  const { t } = useTranslations()
+
   return (
     <div className="w-full max-w-sm">
       <TraceCollapsible defaultExpanded>
@@ -52,7 +57,7 @@ export function TraceSources() {
                   </TraceIcon>
                   <TraceTitle>
                     {source.title}
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    <span className="sr-only"> {t("examples.opensInNewTab")}</span>
                   </TraceTitle>
                   <TraceIcon>
                     <ArrowUpRightIcon />

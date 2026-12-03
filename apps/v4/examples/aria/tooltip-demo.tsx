@@ -1,12 +1,14 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/aria-nova/ui/button"
 import { Tooltip, TooltipTrigger } from "@/styles/aria-nova/ui/tooltip"
 
 export function TooltipDemo() {
+  const { t } = useTranslations()
   return (
     <TooltipTrigger>
-      <Button variant="outline">Hover</Button>
+      <Button variant="outline">{t("examples.p270d13d8")}</Button>
       <Tooltip>
-        <p>Add to library</p>
+        <p>{t("examples.p5a2dd6eb")}</p>
       </Tooltip>
     </TooltipTrigger>
   )

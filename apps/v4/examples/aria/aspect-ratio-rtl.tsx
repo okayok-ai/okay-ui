@@ -16,6 +16,12 @@ const translations: Translations = {
       caption: "Beautiful landscape",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      caption: "Beautiful landscape",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

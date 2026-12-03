@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { CircleFadingPlusIcon } from "lucide-react"
 
 import {
@@ -14,22 +17,24 @@ import {
 import { Button } from "@/styles/aria-nova/ui/button"
 
 export function AlertDialogWithMedia() {
+  const { t } = useTranslations()
+
   return (
     <AlertDialogTrigger>
-      <Button variant="outline">Share Project</Button>
+      <Button variant="outline">{t("examples.pc0e759ee")}</Button>
       <AlertDialog>
         <AlertDialogHeader>
           <AlertDialogMedia>
             <CircleFadingPlusIcon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Share this project?</AlertDialogTitle>
+          <AlertDialogTitle>{t("examples.p59dc7554")}</AlertDialogTitle>
           <AlertDialogDescription>
             Anyone with the link will be able to view and edit this project.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction>Share</AlertDialogAction>
+          <AlertDialogCancel>{t("examples.cancel")}</AlertDialogCancel>
+          <AlertDialogAction>{t("examples.share")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialog>
     </AlertDialogTrigger>

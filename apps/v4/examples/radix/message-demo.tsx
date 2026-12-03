@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Avatar,
   AvatarFallback,
@@ -18,6 +19,7 @@ import {
 } from "@/styles/radix-rhea/ui/message"
 
 export function MessageDemo() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-sm flex-col gap-6 py-12">
       <Message align="end">
@@ -29,7 +31,7 @@ export function MessageDemo() {
         </MessageAvatar>
         <MessageContent>
           <Bubble>
-            <BubbleContent>Deploying to prod real quick.</BubbleContent>
+            <BubbleContent>{t("examples.p7b5a448f")}</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -42,7 +44,7 @@ export function MessageDemo() {
         </MessageAvatar>
         <MessageContent>
           <Bubble variant="muted">
-            <BubbleContent>It&apos;s 4:55 PM. On a Friday.</BubbleContent>
+            <BubbleContent>{t("examples.pf6f3e079")}</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -55,9 +57,9 @@ export function MessageDemo() {
         </MessageAvatar>
         <MessageContent>
           <Bubble>
-            <BubbleContent>It&apos;s a one-line change.</BubbleContent>
+            <BubbleContent>{t("examples.pb7b733ff")}</BubbleContent>
           </Bubble>
-          <MessageFooter>Delivered</MessageFooter>
+          <MessageFooter>{t("examples.peea956cd")}</MessageFooter>
         </MessageContent>
       </Message>
       <Message>
@@ -75,8 +77,8 @@ export function MessageDemo() {
               </BubbleContent>
             </Bubble>
             <Bubble variant="muted">
-              <BubbleContent>Alright, let me take a look.</BubbleContent>
-              <BubbleReactions aria-label="Reactions: thumbs up">
+              <BubbleContent>{t("examples.p9220d578")}</BubbleContent>
+              <BubbleReactions aria-label={t("examples.p0c69c43f")}>
                 <span>👍</span>
               </BubbleReactions>
             </Bubble>

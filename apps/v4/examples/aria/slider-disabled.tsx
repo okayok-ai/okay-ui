@@ -1,9 +1,11 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Slider } from "@/styles/aria-nova/ui/slider"
 
 export function SliderDisabled() {
+  const { t } = useTranslations()
   return (
     <Slider
-      aria-label="Disabled slider"
+      aria-label={t("examples.p78c1f130")}
       defaultValue={[50]}
       maxValue={100}
       step={1}

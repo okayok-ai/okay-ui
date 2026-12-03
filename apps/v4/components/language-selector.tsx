@@ -3,6 +3,8 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { useLocale } from "@/components/locale-provider"
+
 import {
   Select,
   SelectContent,
@@ -12,7 +14,7 @@ import {
   SelectValue,
 } from "@/styles/base-nova/ui/select"
 
-export type Language = "en" | "ar" | "he"
+export type Language = "en" | "zh" | "ar" | "he"
 
 export type Direction = "ltr" | "rtl"
 
@@ -29,6 +31,7 @@ export type Translations<
 
 export const languageOptions = [
   { value: "en", label: "English" },
+  { value: "zh", label: "中文" },
   { value: "ar", label: "Arabic (العربية)" },
   { value: "he", label: "Hebrew (עברית)" },
 ] as const
@@ -68,11 +71,18 @@ export function useTranslation<T extends Record<string, string>>(
   defaultLanguage: Language = "ar"
 ) {
   const context = useLanguageContext()
+  const siteLocale = useLocale()
+  const initialLanguage: Language =
+    siteLocale === "zh" ? "zh" : defaultLanguage
   const [localLanguage, setLocalLanguage] =
-    React.useState<Language>(defaultLanguage)
+    React.useState<Language>(initialLanguage)
 
   const language = context?.language ?? localLanguage
   const setLanguage = context?.setLanguage ?? setLocalLanguage
+
+  React.useEffect(() => {
+    setLanguage(siteLocale === "zh" ? "zh" : defaultLanguage)
+  }, [defaultLanguage, setLanguage, siteLocale])
 
   const { dir, locale, values: t } = translations[language]
   return { language, setLanguage, dir, locale, t }
@@ -87,7 +97,7 @@ export function LanguageSelector({
   value,
   onValueChange,
   className,
-  languages = ["en", "ar", "he"],
+  languages = ["en", "zh", "ar", "he"],
 }: LanguageSelectorProps & {
   className?: string
   languages?: Language[]

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import {
   ArrowUpIcon,
@@ -79,6 +81,7 @@ const scriptedMessages: ChatMessage[] = [
 ]
 
 export function MessageScrollerAnchoring() {
+  const { t } = useTranslations()
   const [anchorRole, setAnchorRole] = React.useState<AnchorRole>("user")
   const [messages, setMessages] = React.useState<ChatMessage[]>([])
   const [messageIndex, setMessageIndex] = React.useState(0)
@@ -88,7 +91,7 @@ export function MessageScrollerAnchoring() {
     <div className="relative flex flex-col gap-4">
       <Card className="mx-auto h-140 w-full max-w-sm gap-0">
         <CardHeader className="border-b">
-          <CardTitle>Anchoring Turns</CardTitle>
+          <CardTitle>{t("examples.p9b240096")}</CardTitle>
           <CardDescription>
             Choose which role settles near the top edge.
           </CardDescription>
@@ -97,7 +100,7 @@ export function MessageScrollerAnchoring() {
               type="button"
               variant="outline"
               size="icon"
-              aria-label="Reset anchored turns"
+              aria-label={t("examples.p23c9eec2")}
               disabled={messages.length === 0}
               onClick={() => {
                 setMessages([])
@@ -115,7 +118,7 @@ export function MessageScrollerAnchoring() {
                 <EmptyMedia variant="icon">
                   <MessageCircleDashedIcon />
                 </EmptyMedia>
-                <EmptyTitle>No anchored messages yet</EmptyTitle>
+                <EmptyTitle>{t("examples.p94c69c5d")}</EmptyTitle>
                 <EmptyDescription>
                   Send the first message to see the selected role anchor.
                 </EmptyDescription>
@@ -145,7 +148,7 @@ export function MessageScrollerAnchoring() {
         <CardFooter>
           <ToggleGroup
             type="single"
-            aria-label="Select scroll anchor role"
+            aria-label={t("examples.p5e1c8346")}
             value={anchorRole}
             onValueChange={(value) => {
               if (value === "user" || value === "assistant") {
@@ -155,12 +158,12 @@ export function MessageScrollerAnchoring() {
               }
             }}
           >
-            <ToggleGroupItem value="user" aria-label="Anchor user messages">
+            <ToggleGroupItem value="user" aria-label={t("examples.p1ae9cefe")}>
               User
             </ToggleGroupItem>
             <ToggleGroupItem
               value="assistant"
-              aria-label="Anchor assistant messages"
+              aria-label={t("examples.p00e8f588")}
             >
               Assistant
             </ToggleGroupItem>
@@ -180,7 +183,7 @@ export function MessageScrollerAnchoring() {
             }}
           >
             <ArrowUpIcon />
-            <span className="sr-only">Send Message</span>
+            <span className="sr-only">{t("examples.p6dcd1512")}</span>
           </Button>
         </CardFooter>
       </Card>

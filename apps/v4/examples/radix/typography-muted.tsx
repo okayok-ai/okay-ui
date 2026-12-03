@@ -1,5 +1,7 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 export function TypographyMuted() {
+  const { t } = useTranslations()
   return (
-    <p className="text-sm text-muted-foreground">Enter your email address.</p>
+    <p className="text-sm text-muted-foreground">{t("examples.p14864a38")}</p>
   )
 }

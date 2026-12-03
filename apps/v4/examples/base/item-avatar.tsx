@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Plus } from "lucide-react"
 
 import {
@@ -16,6 +19,8 @@ import {
 } from "@/styles/base-nova/ui/item"
 
 export function ItemAvatar() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex w-full max-w-lg flex-col gap-6">
       <Item variant="outline">
@@ -27,14 +32,14 @@ export function ItemAvatar() {
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Evil Rabbit</ItemTitle>
-          <ItemDescription>Last seen 5 months ago</ItemDescription>
+          <ItemDescription>{t("examples.p35517072")}</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button
             size="icon-sm"
             variant="outline"
             className="rounded-full"
-            aria-label="Invite"
+            aria-label={t("examples.invite")}
           >
             <Plus />
           </Button>
@@ -64,15 +69,14 @@ export function ItemAvatar() {
           </div>
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>No Team Members</ItemTitle>
+          <ItemTitle>{t("examples.p5f86355c")}</ItemTitle>
           <ItemDescription>
             Invite your team to collaborate on this project.
           </ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button size="sm" variant="outline">
-            Invite
-          </Button>
+            {t("examples.invite")}</Button>
         </ItemActions>
       </Item>
     </div>

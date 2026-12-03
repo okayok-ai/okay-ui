@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { PencilIcon, ShareIcon, TrashIcon } from "lucide-react"
 
 import { Button } from "@/styles/base-nova/ui/button"
@@ -13,28 +14,26 @@ import {
 } from "@/styles/base-nova/ui/dropdown-menu"
 
 export function DropdownMenuDestructive() {
+  const { t } = useTranslations()
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" />}>
-        Actions
-      </DropdownMenuTrigger>
+        {t("examples.actions")}</DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
           <DropdownMenuItem>
             <PencilIcon />
-            Edit
-          </DropdownMenuItem>
+            {t("examples.edit")}</DropdownMenuItem>
           <DropdownMenuItem>
             <ShareIcon />
-            Share
-          </DropdownMenuItem>
+            {t("examples.share")}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem variant="destructive">
             <TrashIcon />
-            Delete
-          </DropdownMenuItem>
+            {t("examples.delete")}</DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>

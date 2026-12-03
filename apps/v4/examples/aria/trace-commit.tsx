@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   ChevronRightIcon,
   FilePenIcon,
@@ -92,6 +94,7 @@ function DiffLines({ diff }: { diff: string }) {
 }
 
 export function TraceCommit() {
+  const { t } = useTranslations()
   return (
     <Trace className="max-w-sm">
       <TraceCollapsible defaultExpanded>
@@ -100,7 +103,7 @@ export function TraceCommit() {
             <TraceIcon>
               <GitCommitHorizontalIcon />
             </TraceIcon>
-            <TraceTitle>Committed a1b2c3: Fix the login redirect</TraceTitle>
+            <TraceTitle>{t("examples.p07d3e59a")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>

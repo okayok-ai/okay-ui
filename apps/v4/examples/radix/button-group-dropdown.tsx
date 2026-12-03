@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   AlertTriangleIcon,
   CheckIcon,
@@ -23,9 +25,10 @@ import {
 } from "@/styles/radix-nova/ui/dropdown-menu"
 
 export default function ButtonGroupDropdown() {
+  const { t } = useTranslations()
   return (
     <ButtonGroup>
-      <Button variant="outline">Follow</Button>
+      <Button variant="outline">{t("examples.p66587a7a")}</Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="pl-2!">

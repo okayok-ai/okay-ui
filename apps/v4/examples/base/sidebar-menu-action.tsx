@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   FrameIcon,
   LifeBuoyIcon,
@@ -57,12 +58,14 @@ const projects = [
 ]
 
 export default function AppSidebar() {
+  const { t } = useTranslations()
+
   return (
     <SidebarProvider>
       <Sidebar>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Projects</SidebarGroupLabel>
+            <SidebarGroupLabel>{t("examples.projects")}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {projects.map((project) => (
@@ -77,14 +80,14 @@ export default function AppSidebar() {
                     <DropdownMenu>
                       <DropdownMenuTrigger render={<SidebarMenuAction />}>
                         <MoreHorizontalIcon />
-                        <span className="sr-only">More</span>
+                        <span className="sr-only">{t("examples.more")}</span>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent side="right" align="start">
                         <DropdownMenuItem>
-                          <span>Edit Project</span>
+                          <span>{t("examples.pf2266ad8")}</span>
                         </DropdownMenuItem>
                         <DropdownMenuItem>
-                          <span>Delete Project</span>
+                          <span>{t("examples.p420e6c85")}</span>
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>

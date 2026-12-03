@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   CheckIcon,
   ClockIcon,
@@ -19,6 +20,7 @@ import {
 import { Spinner } from "@/styles/base-rhea/ui/spinner"
 
 export function AttachmentStates() {
+  const { t } = useTranslations()
   return (
     <div className="mx-auto flex w-full max-w-sm flex-col gap-2 py-12">
       <Attachment state="idle" className="w-full">
@@ -27,10 +29,10 @@ export function AttachmentStates() {
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>selected-file.pdf</AttachmentTitle>
-          <AttachmentDescription>Ready to upload</AttachmentDescription>
+          <AttachmentDescription>{t("examples.p98dc2619")}</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label="Remove selected-file.pdf">
+          <AttachmentAction aria-label={t("examples.pea0ad20d")}>
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>
@@ -41,10 +43,10 @@ export function AttachmentStates() {
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>design-system.zip</AttachmentTitle>
-          <AttachmentDescription>Uploading · 64%</AttachmentDescription>
+          <AttachmentDescription>{t("examples.p8ecfb436")}</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label="Cancel upload">
+          <AttachmentAction aria-label={t("examples.p4f8b84ac")}>
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>
@@ -55,10 +57,10 @@ export function AttachmentStates() {
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>market-research.pdf</AttachmentTitle>
-          <AttachmentDescription>Processing document</AttachmentDescription>
+          <AttachmentDescription>{t("examples.p35ac7f09")}</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label="Remove market-research.pdf">
+          <AttachmentAction aria-label={t("examples.p20dfb6ea")}>
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>
@@ -74,10 +76,10 @@ export function AttachmentStates() {
           </AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label="Retry upload">
+          <AttachmentAction aria-label={t("examples.p5a288cc9")}>
             <RefreshCwIcon />
           </AttachmentAction>
-          <AttachmentAction aria-label="Remove financial-model.xlsx">
+          <AttachmentAction aria-label={t("examples.p60543723")}>
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>
@@ -88,10 +90,10 @@ export function AttachmentStates() {
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>uploaded-report.pdf</AttachmentTitle>
-          <AttachmentDescription>Uploaded · 1.8 MB</AttachmentDescription>
+          <AttachmentDescription>{t("examples.p037189a3")}</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label="Remove uploaded-report.pdf">
+          <AttachmentAction aria-label={t("examples.pe8b9e4c3")}>
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>

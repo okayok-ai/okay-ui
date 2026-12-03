@@ -39,6 +39,21 @@ const translations: Translations = {
       textareaDescription: "Footer positioned below the textarea.",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      placeholder: "搜索…",
+      results: "12 results",
+      searching: "正在搜索…",
+      saving: "保存中…",
+      savingChanges: "正在保存更改…",
+      textareaLabel: "文本框",
+      textareaPlaceholder: "写一条评论…",
+      characterCount: "0/280",
+      post: "Post",
+      textareaDescription: "Footer positioned below the textarea.",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

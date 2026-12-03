@@ -130,16 +130,33 @@ describe("docs locale loader", () => {
     expect(intro?.url).toBe("/docs")
     expect(installation?.data.title).toBe("安装")
     expect(installation?.url).toBe("/docs/installation")
-    expect(button?.data.title).toBe("Button")
+    expect(button?.data.title).toBe("按钮")
     expect(button?.url).toBe("/docs/components/base/button")
     expect(button?.url.startsWith("/zh")).toBe(false)
+    expect(
+      docs.getPage(["components", "base", "dialog"], "zh")?.data.title
+    ).toBe("对话框")
+    expect(
+      docs.getPage(["components", "base", "accordion"], "zh")?.data.title
+    ).toBe("手风琴")
+    expect(
+      docs.getPage(["components", "radix", "dialog"], "zh")?.data.title
+    ).toBe("对话框")
+    expect(
+      docs.getPage(["components", "aria", "button"], "zh")?.data.title
+    ).toBe("按钮")
+    expect(docs.getPage(["ai-elements", "base", "chat"], "zh")?.data.title).toBe(
+      "对话"
+    )
   })
 
   it("keeps the English tree on the same URLs", () => {
     const intro = docs.getPage([], "en")
+    const button = docs.getPage(["components", "base", "button"], "en")
     expect(intro?.locale).toBe("en")
     expect(intro?.data.title).toBe("Introduction")
     expect(intro?.url).toBe("/docs")
+    expect(button?.data.title).toBe("Button")
   })
 
   it("selects the Chinese components folder after the locale id prefix", () => {
@@ -157,6 +174,21 @@ describe("docs locale loader", () => {
       pages.some((page) => page.url === "/docs/components/base/button")
     ).toBe(true)
     expect(pageTreeId(components.$id)).toBe("components")
+    expect(pages.find((page) => page.url.endsWith("/button"))?.name).toBe(
+      "按钮"
+    )
+
+    const aiElements = tree.children.find(
+      (node) => pageTreeId(node.$id) === "ai-elements"
+    )
+    expect(aiElements?.type).toBe("folder")
+    if (aiElements?.type === "folder") {
+      expect(aiElements.name).toBe("AI 元素")
+      const aiPages = getPagesFromFolder(aiElements, "base")
+      expect(
+        aiPages.some((page) => page.url === "/docs/ai-elements/base/chat")
+      ).toBe(true)
+    }
   })
 
   it("collapses locale copies into one static path", () => {
@@ -197,6 +229,15 @@ describe("interface copy", () => {
       expect(chinese).not.toBe(key)
       expect(chinese).not.toBe(translate(en, key))
     }
+
+    expect(translate(zh, "examples.editProfile")).toBe("编辑资料")
+    expect(translate(en, "examples.editProfile")).toBe("Edit profile")
+    expect(translate(zh, "examples.cancel")).toBe("取消")
+    expect(translate(en, "examples.cancel")).toBe("Cancel")
+    expect(translate(zh, "examples.saveChanges")).toBe("保存更改")
+    expect(translate(en, "examples.saveChanges")).toBe("Save changes")
+    expect(translate(zh, "examples.name")).toBe("姓名")
+    expect(translate(en, "examples.username")).toBe("Username")
 
     expect(translate(zh, "home.title")).toBe("你的设计系统的基础")
     expect(translate(zh, "docs.moreUpdates")).toBe("更多更新")

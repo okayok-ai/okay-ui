@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { CircleCheckIcon, CircleIcon, RouteIcon } from "lucide-react"
 
 import {
@@ -19,6 +20,7 @@ const steps = [
 ]
 
 export function PlanDescription() {
+  const { t } = useTranslations()
   return (
     <Trace className="max-w-sm">
       <TraceCollapsible defaultExpanded>
@@ -27,7 +29,7 @@ export function PlanDescription() {
             <TraceIcon>
               <RouteIcon />
             </TraceIcon>
-            <TraceTitle>Plan: add dark mode</TraceTitle>
+            <TraceTitle>{t("examples.p63ec3ba7")}</TraceTitle>
             <TraceDescription>1 of {steps.length} done</TraceDescription>
           </TraceLine>
         </TraceCollapsibleTrigger>

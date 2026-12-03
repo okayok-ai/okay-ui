@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
   Dialog,
@@ -11,18 +14,17 @@ import {
 } from "@/styles/base-nova/ui/dialog"
 
 export function DialogStickyFooter() {
+  const { t } = useTranslations()
+
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="outline" />}>
-        Sticky Footer
-      </DialogTrigger>
+        {t("examples.stickyFooter")}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Sticky Footer</DialogTitle>
+          <DialogTitle>{t("examples.stickyFooter")}</DialogTitle>
           <DialogDescription>
-            This dialog has a sticky footer that stays visible while the content
-            scrolls.
-          </DialogDescription>
+            {t("examples.stickyDescription")}</DialogDescription>
         </DialogHeader>
         <div className="-mx-4 no-scrollbar max-h-[50vh] overflow-y-auto px-4">
           {Array.from({ length: 10 }).map((_, index) => (
@@ -38,7 +40,7 @@ export function DialogStickyFooter() {
           ))}
         </div>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Close</DialogClose>
+          <DialogClose render={<Button variant="outline" />}>{t("examples.close")}</DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>

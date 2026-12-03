@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { Button } from "@/styles/aria-nova/ui/button"
 import {
@@ -14,6 +15,8 @@ import {
 } from "@/styles/aria-nova/ui/drawer"
 
 export function DrawerNested() {
+  const { t } = useTranslations()
+
   const isMobile = useIsMobile()
 
   const swipeDirection = isMobile ? "down" : "right"
@@ -25,7 +28,7 @@ export function DrawerNested() {
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>Drawer</DrawerTitle>
+          <DrawerTitle>{t("examples.p3bc984e5")}</DrawerTitle>
           <DrawerDescription>
             Open another drawer from the same direction.
           </DrawerDescription>
@@ -40,7 +43,7 @@ export function DrawerNested() {
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
-                <DrawerTitle>Nested Drawer</DrawerTitle>
+                <DrawerTitle>{t("examples.p43e8ef3e")}</DrawerTitle>
                 <DrawerDescription>
                   The parent drawer stays mounted behind this one.
                 </DrawerDescription>
@@ -58,7 +61,7 @@ export function DrawerNested() {
                   </DrawerTrigger>
                   <DrawerContent>
                     <DrawerHeader>
-                      <DrawerTitle>Third Drawer</DrawerTitle>
+                      <DrawerTitle>{t("examples.p7876dd81")}</DrawerTitle>
                       <DrawerDescription>
                         Two drawers are stacked behind this one.
                       </DrawerDescription>
@@ -76,7 +79,7 @@ export function DrawerNested() {
                         </DrawerTrigger>
                         <DrawerContent>
                           <DrawerHeader>
-                            <DrawerTitle>Fourth Drawer</DrawerTitle>
+                            <DrawerTitle>{t("examples.pa3cba3e5")}</DrawerTitle>
                             <DrawerDescription>
                               This is the frontmost drawer in the stack.
                             </DrawerDescription>
@@ -86,24 +89,21 @@ export function DrawerNested() {
                           </div>
                           <DrawerFooter>
                             <DrawerClose render={<Button variant="outline" />}>
-                              Close
-                            </DrawerClose>
+                              {t("examples.close")}</DrawerClose>
                           </DrawerFooter>
                         </DrawerContent>
                       </Drawer>
                       <DrawerClose render={<Button variant="outline" />}>
-                        Close
-                      </DrawerClose>
+                        {t("examples.close")}</DrawerClose>
                     </DrawerFooter>
                   </DrawerContent>
                 </Drawer>
                 <DrawerClose render={<Button variant="outline" />}>
-                  Close
-                </DrawerClose>
+                  {t("examples.close")}</DrawerClose>
               </DrawerFooter>
             </DrawerContent>
           </Drawer>
-          <DrawerClose render={<Button variant="outline" />}>Close</DrawerClose>
+          <DrawerClose render={<Button variant="outline" />}>{t("examples.close")}</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

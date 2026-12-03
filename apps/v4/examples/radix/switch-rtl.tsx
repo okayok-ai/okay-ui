@@ -23,6 +23,14 @@ const translations: Translations = {
         "Focus is shared across devices, and turns off when you leave the app.",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      label: "跨设备分享",
+      description:
+        "Focus is shared across devices, and turns off when you leave the app.",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

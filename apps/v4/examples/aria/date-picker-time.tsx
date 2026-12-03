@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { getLocalTimeZone, type CalendarDate } from "@internationalized/date"
 import { ChevronDownIcon } from "lucide-react"
@@ -11,13 +13,14 @@ import { Input } from "@/styles/aria-nova/ui/input"
 import { Popover, PopoverTrigger } from "@/styles/aria-nova/ui/popover"
 
 export function DatePickerTime() {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState(false)
   const [date, setDate] = React.useState<CalendarDate | undefined>(undefined)
 
   return (
     <FieldGroup className="mx-auto max-w-xs flex-row">
       <Field>
-        <FieldLabel htmlFor="date-picker-optional">Date</FieldLabel>
+        <FieldLabel htmlFor="date-picker-optional">{t("examples.peb9a4bc1")}</FieldLabel>
         <PopoverTrigger isOpen={open} onOpenChange={setOpen}>
           <Button
             variant="outline"
@@ -45,7 +48,7 @@ export function DatePickerTime() {
         </PopoverTrigger>
       </Field>
       <Field className="w-32">
-        <FieldLabel htmlFor="time-picker-optional">Time</FieldLabel>
+        <FieldLabel htmlFor="time-picker-optional">{t("examples.p6c82e6dd")}</FieldLabel>
         <Input
           type="time"
           id="time-picker-optional"

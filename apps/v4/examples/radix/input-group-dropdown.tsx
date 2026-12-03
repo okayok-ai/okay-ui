@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ChevronDownIcon, MoreHorizontal } from "lucide-react"
 
 import {
@@ -15,16 +18,18 @@ import {
 } from "@/styles/radix-nova/ui/input-group"
 
 export default function InputGroupDropdown() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid w-full max-w-sm gap-4">
       <InputGroup>
-        <InputGroupInput placeholder="Enter file name" />
+        <InputGroupInput placeholder={t("examples.pf2637be0")} />
         <InputGroupAddon align="inline-end">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <InputGroupButton
                 variant="ghost"
-                aria-label="More"
+                aria-label={t("examples.more")}
                 size="icon-xs"
               >
                 <MoreHorizontal />
@@ -32,16 +37,16 @@ export default function InputGroupDropdown() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuGroup>
-                <DropdownMenuItem>Settings</DropdownMenuItem>
-                <DropdownMenuItem>Copy path</DropdownMenuItem>
-                <DropdownMenuItem>Open location</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.settings")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.p9804556f")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.pdbcca6bc")}</DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup className="[--radius:1rem]">
-        <InputGroupInput placeholder="Enter search query" />
+        <InputGroupInput placeholder={t("examples.pf4acde80")} />
         <InputGroupAddon align="inline-end">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -51,9 +56,9 @@ export default function InputGroupDropdown() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="[--radius:0.95rem]">
               <DropdownMenuGroup>
-                <DropdownMenuItem>Documentation</DropdownMenuItem>
-                <DropdownMenuItem>Blog Posts</DropdownMenuItem>
-                <DropdownMenuItem>Changelog</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.documentation")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.p9a088442")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("nav.changelog")}</DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>

@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldContent,
@@ -11,11 +14,13 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/styles/aria-nova/ui/radio-group"
 
 export function RadioFields() {
+  const { t } = useTranslations()
+
   return (
     <FieldGroup>
       <FieldSet>
-        <FieldLegend variant="label">Subscription Plan</FieldLegend>
-        <RadioGroup aria-label="Subscription Plan" defaultValue="free">
+        <FieldLegend variant="label">{t("examples.subscriptionPlan")}</FieldLegend>
+        <RadioGroup aria-label={t("examples.subscriptionPlan")} defaultValue="free">
           <Field orientation="horizontal">
             <RadioGroupItem value="free" id="radio-free" />
             <FieldLabel htmlFor="radio-free" className="font-normal">
@@ -37,30 +42,30 @@ export function RadioFields() {
         </RadioGroup>
       </FieldSet>
       <FieldSet>
-        <FieldLegend variant="label">Battery Level</FieldLegend>
+        <FieldLegend variant="label">{t("examples.p186a5bef")}</FieldLegend>
         <FieldDescription>
           Choose your preferred battery level.
         </FieldDescription>
-        <RadioGroup aria-label="Battery Level">
+        <RadioGroup aria-label={t("examples.p186a5bef")}>
           <Field orientation="horizontal">
             <RadioGroupItem value="high" id="battery-high" />
-            <FieldLabel htmlFor="battery-high">High</FieldLabel>
+            <FieldLabel htmlFor="battery-high">{t("examples.pb1a5954a")}</FieldLabel>
           </Field>
           <Field orientation="horizontal">
             <RadioGroupItem value="medium" id="battery-medium" />
-            <FieldLabel htmlFor="battery-medium">Medium</FieldLabel>
+            <FieldLabel htmlFor="battery-medium">{t("examples.pd404968e")}</FieldLabel>
           </Field>
           <Field orientation="horizontal">
             <RadioGroupItem value="low" id="battery-low" />
-            <FieldLabel htmlFor="battery-low">Low</FieldLabel>
+            <FieldLabel htmlFor="battery-low">{t("examples.pa124947c")}</FieldLabel>
           </Field>
         </RadioGroup>
       </FieldSet>
-      <RadioGroup aria-label="Security" className="gap-6">
+      <RadioGroup aria-label={t("examples.pf25ce1b8")} className="gap-6">
         <Field orientation="horizontal">
           <RadioGroupItem value="option1" id="radio-content-1" />
           <FieldContent>
-            <FieldLabel htmlFor="radio-content-1">Enable Touch ID</FieldLabel>
+            <FieldLabel htmlFor="radio-content-1">{t("examples.p83c7572b")}</FieldLabel>
             <FieldDescription>
               Enable Touch ID to quickly unlock your device.
             </FieldDescription>
@@ -79,12 +84,12 @@ export function RadioFields() {
           </FieldContent>
         </Field>
       </RadioGroup>
-      <RadioGroup aria-label="Security" className="gap-3">
+      <RadioGroup aria-label={t("examples.pf25ce1b8")} className="gap-3">
         <FieldLabel htmlFor="radio-title-1">
           <Field orientation="horizontal">
             <RadioGroupItem value="title1" id="radio-title-1" />
             <FieldContent>
-              <FieldTitle>Enable Touch ID</FieldTitle>
+              <FieldTitle>{t("examples.p83c7572b")}</FieldTitle>
               <FieldDescription>
                 Enable Touch ID to quickly unlock your device.
               </FieldDescription>
@@ -107,21 +112,21 @@ export function RadioFields() {
         </FieldLabel>
       </RadioGroup>
       <FieldSet>
-        <FieldLegend variant="label">Invalid Radio Group</FieldLegend>
-        <RadioGroup aria-label="Invalid Radio Group" isInvalid>
+        <FieldLegend variant="label">{t("examples.p5803fd4a")}</FieldLegend>
+        <RadioGroup aria-label={t("examples.p5803fd4a")} isInvalid>
           <Field data-invalid orientation="horizontal">
             <RadioGroupItem value="invalid1" id="radio-invalid-1" />
-            <FieldLabel htmlFor="radio-invalid-1">Invalid Option 1</FieldLabel>
+            <FieldLabel htmlFor="radio-invalid-1">{t("examples.p23496d2a")}</FieldLabel>
           </Field>
           <Field data-invalid orientation="horizontal">
             <RadioGroupItem value="invalid2" id="radio-invalid-2" />
-            <FieldLabel htmlFor="radio-invalid-2">Invalid Option 2</FieldLabel>
+            <FieldLabel htmlFor="radio-invalid-2">{t("examples.pb00f69d6")}</FieldLabel>
           </Field>
         </RadioGroup>
       </FieldSet>
       <FieldSet>
-        <FieldLegend variant="label">Disabled Radio Group</FieldLegend>
-        <RadioGroup aria-label="Disabled Radio Group" isDisabled>
+        <FieldLegend variant="label">{t("examples.pb2c4ae87")}</FieldLegend>
+        <RadioGroup aria-label={t("examples.pb2c4ae87")} isDisabled>
           <Field data-disabled orientation="horizontal">
             <RadioGroupItem
               value="disabled1"

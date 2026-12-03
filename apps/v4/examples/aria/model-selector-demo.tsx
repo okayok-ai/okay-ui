@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { ArrowUpIcon, ChevronDownIcon, PlusIcon } from "lucide-react"
 
@@ -44,6 +46,7 @@ const efforts = [
 ]
 
 export function ModelSelectorDemo() {
+  const { t } = useTranslations()
   const [text, setText] = React.useState("")
   const [model, setModel] = React.useState(models[0].id)
   const [effort, setEffort] = React.useState(efforts[1].id)
@@ -72,7 +75,7 @@ export function ModelSelectorDemo() {
                 typeof event === "string" ? event : event.currentTarget.value
               )
             }}
-            placeholder="Ask the agent to change your code..."
+            placeholder={t("examples.pcb7da6d6")}
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault()
@@ -88,7 +91,7 @@ export function ModelSelectorDemo() {
               variant="outline"
               className="rounded-full"
               isDisabled={canSend}
-              aria-label="Attach"
+              aria-label={t("examples.p1afff015")}
             >
               <PlusIcon />
             </InputGroupButton>
@@ -130,7 +133,7 @@ export function ModelSelectorDemo() {
                 variant="outline"
                 aria-label={`Effort: ${currentEffort.name}`}
               >
-                <span className="text-muted-foreground">Effort</span>
+                <span className="text-muted-foreground">{t("examples.effort")}</span>
                 {currentEffort.name}
                 <ChevronDownIcon />
               </InputGroupButton>
@@ -142,7 +145,7 @@ export function ModelSelectorDemo() {
                 onSelectionChange={(keys) => setEffort([...keys][0] as string)}
               >
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>Effort</DropdownMenuLabel>
+                  <DropdownMenuLabel>{t("examples.effort")}</DropdownMenuLabel>
                   {efforts.map((item) => (
                     <DropdownMenuItem key={item.id} id={item.id}>
                       {item.name}
@@ -157,7 +160,7 @@ export function ModelSelectorDemo() {
               variant="default"
               className="rounded-full"
               isDisabled={!canSend}
-              aria-label="Send"
+              aria-label={t("examples.send")}
             >
               <ArrowUpIcon />
             </InputGroupButton>

@@ -1,4 +1,9 @@
 {
-  "title": "RTL",
-  "pages": ["index", "next", "vite", "start"]
+  "title": "从右到左",
+  "pages": [
+    "index",
+    "next",
+    "vite",
+    "start"
+  ]
 }

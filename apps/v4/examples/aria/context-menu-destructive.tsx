@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ArchiveIcon, PencilIcon, ShareIcon, TrashIcon } from "lucide-react"
 import { Pressable } from "react-aria-components"
 
@@ -12,6 +13,8 @@ import {
 } from "@/styles/aria-nova/ui/context-menu"
 
 export function ContextMenuDestructive() {
+  const { t } = useTranslations()
+
   return (
     <ContextMenuTrigger>
       <Pressable>
@@ -31,19 +34,16 @@ export function ContextMenuDestructive() {
         <ContextMenuGroup>
           <ContextMenuItem>
             <PencilIcon />
-            Edit
-          </ContextMenuItem>
+            {t("examples.edit")}</ContextMenuItem>
           <ContextMenuItem>
             <ShareIcon />
-            Share
-          </ContextMenuItem>
+            {t("examples.share")}</ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuItem variant="destructive">
             <TrashIcon />
-            Delete
-          </ContextMenuItem>
+            {t("examples.delete")}</ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenu>
     </ContextMenuTrigger>

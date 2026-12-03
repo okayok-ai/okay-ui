@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { FileCodeIcon, XIcon } from "lucide-react"
 
 import {
@@ -34,6 +35,7 @@ const images = [
 ]
 
 export function AttachmentDemo() {
+  const { t } = useTranslations()
   return (
     <div className="mx-auto flex w-full max-w-sm flex-col gap-3 py-12">
       <AttachmentGroup>
@@ -55,10 +57,10 @@ export function AttachmentDemo() {
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
-          <AttachmentDescription>Uploading · 64%</AttachmentDescription>
+          <AttachmentDescription>{t("examples.p8ecfb436")}</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label="Cancel upload">
+          <AttachmentAction aria-label={t("examples.p4f8b84ac")}>
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>
@@ -69,10 +71,10 @@ export function AttachmentDemo() {
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>message-renderer.tsx</AttachmentTitle>
-          <AttachmentDescription>TypeScript · 12 KB</AttachmentDescription>
+          <AttachmentDescription>{t("examples.p76c1c872")}</AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label="Remove message-renderer.tsx">
+          <AttachmentAction aria-label={t("examples.pcb963c25")}>
             <XIcon />
           </AttachmentAction>
         </AttachmentActions>

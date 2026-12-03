@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { PlusIcon } from "lucide-react"
 
 import {
@@ -16,6 +17,7 @@ import {
 } from "@/styles/aria-nova/ui/empty"
 
 export default function EmptyAvatarGroup() {
+  const { t } = useTranslations()
   return (
     <Empty>
       <EmptyHeader>
@@ -41,7 +43,7 @@ export default function EmptyAvatarGroup() {
             </Avatar>
           </div>
         </EmptyMedia>
-        <EmptyTitle>No Team Members</EmptyTitle>
+        <EmptyTitle>{t("examples.p5f86355c")}</EmptyTitle>
         <EmptyDescription>
           Invite your team to collaborate on this project.
         </EmptyDescription>

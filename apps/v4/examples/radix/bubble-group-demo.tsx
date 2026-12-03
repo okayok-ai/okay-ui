@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Bubble,
   BubbleContent,
@@ -6,21 +7,22 @@ import {
 } from "@/styles/radix-rhea/ui/bubble"
 
 export function BubbleGroupDemo() {
+  const { t } = useTranslations()
   return (
     <div className="flex w-full max-w-sm flex-col gap-8 py-12">
       <Bubble variant="muted">
-        <BubbleContent>Can you tell me what&apos;s the issue?</BubbleContent>
+        <BubbleContent>{t("examples.p40cfa677")}</BubbleContent>
       </Bubble>
       <BubbleGroup>
         <Bubble align="end">
-          <BubbleContent>You tell me!</BubbleContent>
+          <BubbleContent>{t("examples.pa10db717")}</BubbleContent>
         </Bubble>
         <Bubble align="end">
-          <BubbleContent>It worked yesterday. You broke it!</BubbleContent>
+          <BubbleContent>{t("examples.p0391f09b")}</BubbleContent>
         </Bubble>
         <Bubble align="end">
-          <BubbleContent>Find the bug and fix it.</BubbleContent>
-          <BubbleReactions aria-label="Reactions: eyes" align="start">
+          <BubbleContent>{t("examples.p46309ef7")}</BubbleContent>
+          <BubbleReactions aria-label={t("examples.p7f8b1ad5")} align="start">
             <span>👀</span>
           </BubbleReactions>
         </Bubble>

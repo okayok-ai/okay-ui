@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { CalendarIcon } from "lucide-react"
 
@@ -37,6 +39,7 @@ function isValidDate(date: Date | undefined) {
 }
 
 export function DatePickerInput() {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState(false)
   const [date, setDate] = React.useState<Date | undefined>(
     new Date("2025-06-01")
@@ -46,12 +49,12 @@ export function DatePickerInput() {
 
   return (
     <Field className="mx-auto w-48">
-      <FieldLabel htmlFor="date-required">Subscription Date</FieldLabel>
+      <FieldLabel htmlFor="date-required">{t("examples.p4d81098c")}</FieldLabel>
       <InputGroup>
         <InputGroupInput
           id="date-required"
           value={value}
-          placeholder="June 01, 2025"
+          placeholder={t("examples.pe1e44428")}
           onChange={(e) => {
             const date = new Date(e.target.value)
             setValue(e.target.value)
@@ -75,12 +78,12 @@ export function DatePickerInput() {
                   id="date-picker"
                   variant="ghost"
                   size="icon-xs"
-                  aria-label="Select date"
+                  aria-label={t("examples.pb84a6ecb")}
                 />
               }
             >
               <CalendarIcon />
-              <span className="sr-only">Select date</span>
+              <span className="sr-only">{t("examples.pb84a6ecb")}</span>
             </PopoverTrigger>
             <PopoverContent
               className="w-auto overflow-hidden p-0"

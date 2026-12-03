@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/aria-nova/ui/button"
 import {
   Card,
@@ -9,10 +10,11 @@ import {
 } from "@/styles/aria-nova/ui/card"
 
 export function CardEdgeToEdge() {
+  const { t } = useTranslations()
   return (
     <Card className="mx-auto w-full max-w-sm">
       <CardHeader>
-        <CardTitle>Terms of Service</CardTitle>
+        <CardTitle>{t("examples.p0c8a9a95")}</CardTitle>
         <CardDescription>
           Review the terms before accepting the agreement.
         </CardDescription>
@@ -39,8 +41,8 @@ export function CardEdgeToEdge() {
         </div>
       </CardContent>
       <CardFooter className="justify-end gap-2">
-        <Button variant="outline">Decline</Button>
-        <Button>Accept</Button>
+        <Button variant="outline">{t("examples.pb59cf9ed")}</Button>
+        <Button>{t("examples.pbb54db51")}</Button>
       </CardFooter>
     </Card>
   )

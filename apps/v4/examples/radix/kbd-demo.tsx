@@ -1,6 +1,8 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Kbd, KbdGroup } from "@/styles/radix-nova/ui/kbd"
 
 export default function KbdDemo() {
+  const { t } = useTranslations()
   return (
     <div className="flex flex-col items-center gap-4">
       <KbdGroup>
@@ -10,7 +12,7 @@ export default function KbdDemo() {
         <Kbd>⌃</Kbd>
       </KbdGroup>
       <KbdGroup>
-        <Kbd>Ctrl</Kbd>
+        <Kbd>{t("examples.pdd6a02a5")}</Kbd>
         <span>+</span>
         <Kbd>B</Kbd>
       </KbdGroup>

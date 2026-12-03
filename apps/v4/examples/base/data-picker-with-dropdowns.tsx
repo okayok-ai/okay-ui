@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { format } from "date-fns"
 import { ChevronDownIcon } from "lucide-react"
@@ -14,6 +15,8 @@ import {
 } from "@/styles/base-nova/ui/popover"
 
 export function DataPickerWithDropdowns() {
+  const { t } = useTranslations()
+
   const [date, setDate] = React.useState<Date>()
   const [open, setOpen] = React.useState(false)
 
@@ -33,7 +36,7 @@ export function DataPickerWithDropdowns() {
           }
         >
           <ChevronDownIcon className="ml-auto" />
-          {date ? format(date, "PPP") : <span>Pick a date</span>}
+          {date ? format(date, "PPP") : <span>{t("examples.pickDate")}</span>}
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">
           <Calendar
@@ -49,8 +52,7 @@ export function DataPickerWithDropdowns() {
               className="w-full"
               onClick={() => setOpen(false)}
             >
-              Done
-            </Button>
+              {t("examples.done")}</Button>
           </div>
         </PopoverContent>
       </Popover>

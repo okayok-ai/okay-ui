@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { TerminalIcon } from "lucide-react"
 
 import { CodeBlock, CodeBlockContent } from "@/styles/base-rhea/ui/code-block"
@@ -19,6 +20,7 @@ const BUILD_OUTPUT = `> acme-chat@0.1.0 build
  ✓ Generating static pages (12/12)`
 
 export function TerminalBasic() {
+  const { t } = useTranslations()
   return (
     <Trace className="max-w-sm">
       <TraceCollapsible>
@@ -27,7 +29,7 @@ export function TerminalBasic() {
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>Ran pnpm build</TraceTitle>
+            <TraceTitle>{t("examples.pd3923200")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>

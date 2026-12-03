@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { ArrowUpIcon, ChevronDownIcon, PlusIcon } from "lucide-react"
 
@@ -46,6 +48,7 @@ const efforts = [
 ]
 
 export function ModelSelectorDemo() {
+  const { t } = useTranslations()
   const [text, setText] = React.useState("")
   const [model, setModel] = React.useState(models[0].id)
   const [effort, setEffort] = React.useState(efforts[1].id)
@@ -70,7 +73,7 @@ export function ModelSelectorDemo() {
           <InputGroupTextarea
             value={text}
             onChange={(event) => setText(event.target.value)}
-            placeholder="Ask the agent to change your code..."
+            placeholder={t("examples.pcb7da6d6")}
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault()
@@ -86,7 +89,7 @@ export function ModelSelectorDemo() {
               variant="outline"
               className="rounded-full"
               disabled={canSend}
-              aria-label="Attach"
+              aria-label={t("examples.p1afff015")}
             >
               <PlusIcon />
             </InputGroupButton>
@@ -127,14 +130,14 @@ export function ModelSelectorDemo() {
                   variant="outline"
                   aria-label={`Effort: ${currentEffort.name}`}
                 >
-                  <span className="text-muted-foreground">Effort</span>
+                  <span className="text-muted-foreground">{t("examples.effort")}</span>
                   {currentEffort.name}
                   <ChevronDownIcon />
                 </InputGroupButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-36">
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>Effort</DropdownMenuLabel>
+                  <DropdownMenuLabel>{t("examples.effort")}</DropdownMenuLabel>
                   <DropdownMenuRadioGroup
                     value={effort}
                     onValueChange={setEffort}
@@ -154,7 +157,7 @@ export function ModelSelectorDemo() {
               variant="default"
               className="rounded-full"
               disabled={!canSend}
-              aria-label="Send"
+              aria-label={t("examples.send")}
             >
               <ArrowUpIcon />
             </InputGroupButton>

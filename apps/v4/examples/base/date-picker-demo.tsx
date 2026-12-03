@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { format } from "date-fns"
 import { ChevronDownIcon } from "lucide-react"
@@ -13,6 +14,8 @@ import {
 } from "@/styles/base-nova/ui/popover"
 
 export function DatePickerDemo() {
+  const { t } = useTranslations()
+
   const [date, setDate] = React.useState<Date>()
 
   return (
@@ -26,7 +29,7 @@ export function DatePickerDemo() {
           />
         }
       >
-        {date ? format(date, "PPP") : <span>Pick a date</span>}
+        {date ? format(date, "PPP") : <span>{t("examples.pickDate")}</span>}
         <ChevronDownIcon data-icon="inline-end" />
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0" align="start">

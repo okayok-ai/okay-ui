@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Select,
   SelectContent,
@@ -18,6 +19,7 @@ const items = [
 ]
 
 export function SelectDemo() {
+  const { t } = useTranslations()
   return (
     <Select items={items}>
       <SelectTrigger className="w-full max-w-48">
@@ -25,7 +27,7 @@ export function SelectDemo() {
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>Fruits</SelectLabel>
+          <SelectLabel>{t("examples.pcb05f92a")}</SelectLabel>
           {items.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}

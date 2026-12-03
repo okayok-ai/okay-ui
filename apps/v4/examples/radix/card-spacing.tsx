@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 
 import { Button } from "@/styles/radix-nova/ui/button"
@@ -43,6 +44,8 @@ const spacingOptions = [
 ]
 
 export function CardSpacing() {
+  const { t } = useTranslations()
+
   const [spacing, setSpacing] = React.useState("4")
   const selectedSpacing = spacingOptions.find(
     (option) => option.value === spacing
@@ -70,19 +73,19 @@ export function CardSpacing() {
       </ToggleGroup>
       <Card className={selectedSpacing?.className}>
         <CardHeader>
-          <CardTitle>Login to your account</CardTitle>
+          <CardTitle>{t("examples.p2c79cba0")}</CardTitle>
           <CardDescription>
             Enter your email below to login to your account
           </CardDescription>
           <CardAction>
-            <Button variant="link">Sign Up</Button>
+            <Button variant="link">{t("examples.p2ba4023d")}</Button>
           </CardAction>
         </CardHeader>
         <CardContent>
           <form>
             <div className="flex flex-col gap-6">
               <div className="grid gap-2">
-                <Label htmlFor="email-spacing">Email</Label>
+                <Label htmlFor="email-spacing">{t("examples.email")}</Label>
                 <Input
                   id="email-spacing"
                   type="email"
@@ -92,7 +95,7 @@ export function CardSpacing() {
               </div>
               <div className="grid gap-2">
                 <div className="flex items-center">
-                  <Label htmlFor="password-spacing">Password</Label>
+                  <Label htmlFor="password-spacing">{t("examples.password")}</Label>
                   <a
                     href="#"
                     className="ml-auto inline-block text-sm underline-offset-4 hover:underline"

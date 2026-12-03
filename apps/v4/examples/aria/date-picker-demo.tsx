@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { getLocalTimeZone, type CalendarDate } from "@internationalized/date"
 import { ChevronDownIcon } from "lucide-react"
@@ -9,6 +10,8 @@ import { Calendar } from "@/styles/aria-nova/ui/calendar"
 import { Popover, PopoverTrigger } from "@/styles/aria-nova/ui/popover"
 
 export function DatePickerDemo() {
+  const { t } = useTranslations()
+
   const [date, setDate] = React.useState<CalendarDate | null>(null)
 
   return (
@@ -23,7 +26,7 @@ export function DatePickerDemo() {
             .toDate(getLocalTimeZone())
             .toLocaleDateString(undefined, { dateStyle: "long" })
         ) : (
-          <span>Pick a date</span>
+          <span>{t("examples.pickDate")}</span>
         )}
         <ChevronDownIcon data-icon="inline-end" />
       </Button>

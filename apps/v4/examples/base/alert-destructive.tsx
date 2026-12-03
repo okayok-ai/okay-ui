@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { AlertCircleIcon } from "lucide-react"
 
 import {
@@ -7,10 +8,11 @@ import {
 } from "@/styles/base-nova/ui/alert"
 
 export default function AlertDestructive() {
+  const { t } = useTranslations()
   return (
     <Alert variant="destructive" className="max-w-md">
       <AlertCircleIcon />
-      <AlertTitle>Payment failed</AlertTitle>
+      <AlertTitle>{t("examples.pb1e8e75f")}</AlertTitle>
       <AlertDescription>
         Your payment could not be processed. Please check your payment method
         and try again.

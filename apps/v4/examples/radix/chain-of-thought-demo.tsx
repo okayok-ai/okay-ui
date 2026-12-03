@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import type { UIDataTypes, UIMessage } from "ai"
@@ -129,6 +130,8 @@ function Step({
 }
 
 function StepRow({ part, streaming }: { part: StepPart; streaming: boolean }) {
+  const { t } = useTranslations()
+
   const status =
     part.state === "output-available"
       ? undefined
@@ -167,7 +170,7 @@ function StepRow({ part, streaming }: { part: StepPart; streaming: boolean }) {
                     </TraceIcon>
                     <TraceTitle>
                       {result.title}
-                      <span className="sr-only"> (opens in a new tab)</span>
+                      <span className="sr-only"> {t("examples.opensInNewTab")}</span>
                     </TraceTitle>
                     <TraceIcon>
                       <ArrowUpRightIcon />

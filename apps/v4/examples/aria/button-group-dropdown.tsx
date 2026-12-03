@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   AlertTriangleIcon,
   CheckIcon,
@@ -22,9 +24,10 @@ import {
 } from "@/styles/aria-nova/ui/dropdown-menu"
 
 export default function ButtonGroupDropdown() {
+  const { t } = useTranslations()
   return (
     <ButtonGroup>
-      <Button variant="outline">Follow</Button>
+      <Button variant="outline">{t("examples.p66587a7a")}</Button>
       <DropdownMenuTrigger>
         <Button variant="outline" className="pl-2!">
           <ChevronDownIcon />

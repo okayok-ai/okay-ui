@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Combobox,
   ComboboxContent,
@@ -18,11 +19,13 @@ const frameworks = [
 ] as const
 
 export function ComboboxInvalid() {
+  const { t } = useTranslations()
+
   return (
     <Combobox items={frameworks}>
-      <ComboboxInput placeholder="Select a framework" aria-invalid="true" />
+      <ComboboxInput placeholder={t("examples.p65ffe534")} aria-invalid="true" />
       <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
         <ComboboxList>
           {(item) => (
             <ComboboxItem key={item} value={item}>

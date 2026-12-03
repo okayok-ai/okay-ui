@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { getLocalTimeZone, type CalendarDate } from "@internationalized/date"
 
@@ -9,11 +10,13 @@ import { Field, FieldLabel } from "@/styles/aria-nova/ui/field"
 import { Popover, PopoverTrigger } from "@/styles/aria-nova/ui/popover"
 
 export function DatePickerSimple() {
+  const { t } = useTranslations()
+
   const [date, setDate] = React.useState<CalendarDate | null>(null)
 
   return (
     <Field className="mx-auto w-44">
-      <FieldLabel htmlFor="date-picker-simple">Date</FieldLabel>
+      <FieldLabel htmlFor="date-picker-simple">{t("examples.peb9a4bc1")}</FieldLabel>
       <PopoverTrigger>
         <Button
           variant="outline"
@@ -25,7 +28,7 @@ export function DatePickerSimple() {
               .toDate(getLocalTimeZone())
               .toLocaleDateString(undefined, { dateStyle: "long" })
           ) : (
-            <span>Pick a date</span>
+            <span>{t("examples.pickDate")}</span>
           )}
         </Button>
         <Popover className="w-auto p-0" placement="bottom start">

@@ -1,27 +1,32 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { BookOpenCheck, GitBranchIcon, SearchIcon } from "lucide-react"
 
 import { Marker, MarkerContent, MarkerIcon } from "@/styles/aria-rhea/ui/marker"
 
 export function MarkerIconDemo() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex w-full max-w-sm flex-col gap-12 py-12">
       <Marker>
         <MarkerIcon>
           <GitBranchIcon />
         </MarkerIcon>
-        <MarkerContent>Switched to a new branch</MarkerContent>
+        <MarkerContent>{t("examples.p61b781a8")}</MarkerContent>
       </Marker>
       <Marker variant="separator">
         <MarkerIcon>
           <SearchIcon />
         </MarkerIcon>
-        <MarkerContent>Explored 4 files</MarkerContent>
+        <MarkerContent>{t("examples.exploredFiles")}</MarkerContent>
       </Marker>
       <Marker className="flex-col">
         <MarkerIcon>
           <BookOpenCheck />
         </MarkerIcon>
-        <MarkerContent>Syncing completed</MarkerContent>
+        <MarkerContent>{t("examples.p971a1c5d")}</MarkerContent>
       </Marker>
     </div>
   )

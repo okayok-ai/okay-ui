@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { DownloadIcon, FileCodeIcon, WrapTextIcon } from "lucide-react"
 
@@ -39,6 +41,7 @@ function download(value: string, filename: string) {
 }
 
 export function CodeBlockDemo() {
+  const { t } = useTranslations()
   const [wrap, setWrap] = React.useState(false)
   const lines = useHighlightedCode(code, "ts")
 
@@ -54,7 +57,7 @@ export function CodeBlockDemo() {
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label="Wrap lines"
+              aria-label={t("examples.pa7392043")}
               aria-pressed={wrap}
               className="aria-pressed:text-foreground"
               onClick={() => setWrap(!wrap)}
@@ -64,7 +67,7 @@ export function CodeBlockDemo() {
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label="Download"
+              aria-label={t("examples.download")}
               onClick={() => download(code, "route.ts")}
             >
               <DownloadIcon />

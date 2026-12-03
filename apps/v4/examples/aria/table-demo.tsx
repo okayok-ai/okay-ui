@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Table,
   TableBody,
@@ -55,16 +58,18 @@ const invoices = [
 ]
 
 export function TableDemo() {
+  const { t } = useTranslations()
+
   return (
     <figure className="w-full">
-      <Table aria-label="Invoices">
+      <Table aria-label={t("examples.p35f8f37b")}>
         <TableHeader>
           <TableHead isRowHeader className="w-[100px]">
             Invoice
           </TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead>Method</TableHead>
-          <TableHead className="text-right">Amount</TableHead>
+          <TableHead>{t("examples.status")}</TableHead>
+          <TableHead>{t("examples.p88306943")}</TableHead>
+          <TableHead className="text-right">{t("examples.amount")}</TableHead>
         </TableHeader>
         <TableBody>
           {invoices.map((invoice) => (
@@ -80,12 +85,12 @@ export function TableDemo() {
         </TableBody>
         <TableFooter>
           <TableRow>
-            <TableCell colSpan={3}>Total</TableCell>
+            <TableCell colSpan={3}>{t("examples.pb25928c6")}</TableCell>
             <TableCell className="text-right">$2,500.00</TableCell>
           </TableRow>
         </TableFooter>
       </Table>
-      <TableCaption>A list of your recent invoices.</TableCaption>
+      <TableCaption>{t("examples.ped0e0e12")}</TableCaption>
     </figure>
   )
 }

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { ArrowRightIcon } from "lucide-react"
 
@@ -30,6 +32,7 @@ const CURRENCIES = [
 ]
 
 export default function ButtonGroupSelect() {
+  const { t } = useTranslations()
   const [currency, setCurrency] = React.useState("$")
 
   return (
@@ -53,7 +56,7 @@ export default function ButtonGroupSelect() {
         <Input placeholder="10.00" pattern="[0-9]*" />
       </ButtonGroup>
       <ButtonGroup>
-        <Button aria-label="Send" size="icon" variant="outline">
+        <Button aria-label={t("examples.send")} size="icon" variant="outline">
           <ArrowRightIcon />
         </Button>
       </ButtonGroup>

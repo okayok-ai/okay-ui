@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { BoldIcon, ItalicIcon, UnderlineIcon } from "lucide-react"
 
 import {
@@ -6,6 +7,7 @@ import {
 } from "@/styles/aria-nova/ui/toggle-group"
 
 export function ToggleGroupVertical() {
+  const { t } = useTranslations()
   return (
     <ToggleGroup
       selectionMode="multiple"
@@ -13,13 +15,13 @@ export function ToggleGroupVertical() {
       spacing={1}
       defaultSelectedKeys={["bold", "italic"]}
     >
-      <ToggleGroupItem id="bold" aria-label="Toggle bold">
+      <ToggleGroupItem id="bold" aria-label={t("examples.p89c9b295")}>
         <BoldIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem id="italic" aria-label="Toggle italic">
+      <ToggleGroupItem id="italic" aria-label={t("examples.p4b92b97e")}>
         <ItalicIcon />
       </ToggleGroupItem>
-      <ToggleGroupItem id="underline" aria-label="Toggle underline">
+      <ToggleGroupItem id="underline" aria-label={t("examples.p7d514f17")}>
         <UnderlineIcon />
       </ToggleGroupItem>
     </ToggleGroup>

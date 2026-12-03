@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-nova/ui/button"
 import { Checkbox } from "@/styles/radix-nova/ui/checkbox"
 import {
@@ -21,12 +24,14 @@ import {
 import { Textarea } from "@/styles/radix-nova/ui/textarea"
 
 export default function FieldDemo() {
+  const { t } = useTranslations()
+
   return (
     <div className="w-full max-w-md">
       <form>
         <FieldGroup>
           <FieldSet>
-            <FieldLegend>Payment Method</FieldLegend>
+            <FieldLegend>{t("examples.pf383f6a2")}</FieldLegend>
             <FieldDescription>
               All transactions are secure and encrypted
             </FieldDescription>
@@ -110,7 +115,7 @@ export default function FieldDemo() {
           </FieldSet>
           <FieldSeparator />
           <FieldSet>
-            <FieldLegend>Billing Address</FieldLegend>
+            <FieldLegend>{t("examples.p48af96f6")}</FieldLegend>
             <FieldDescription>
               The billing address associated with your payment method
             </FieldDescription>
@@ -137,17 +142,16 @@ export default function FieldDemo() {
                 </FieldLabel>
                 <Textarea
                   id="checkout-7j9-optional-comments"
-                  placeholder="Add any additional comments"
+                  placeholder={t("examples.p395a498a")}
                   className="resize-none"
                 />
               </Field>
             </FieldGroup>
           </FieldSet>
           <Field orientation="horizontal">
-            <Button type="submit">Submit</Button>
+            <Button type="submit">{t("examples.submit")}</Button>
             <Button variant="outline" type="button">
-              Cancel
-            </Button>
+              {t("examples.cancel")}</Button>
           </Field>
         </FieldGroup>
       </form>

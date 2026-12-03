@@ -16,6 +16,12 @@ const translations: Translations = {
       label: "Bookmark",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      label: "Bookmark",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

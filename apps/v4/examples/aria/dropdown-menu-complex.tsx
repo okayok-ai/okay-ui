@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   BellIcon,
@@ -45,6 +46,8 @@ import {
 } from "@/styles/aria-nova/ui/dropdown-menu"
 
 export function DropdownMenuComplex() {
+  const { t } = useTranslations()
+
   const [notifications, setNotifications] = React.useState<Selection>(
     new Set(["email", "push"])
   )
@@ -52,10 +55,10 @@ export function DropdownMenuComplex() {
 
   return (
     <DropdownMenuTrigger>
-      <Button variant="outline">Complex Menu</Button>
+      <Button variant="outline">{t("examples.pdd8e68ad")}</Button>
       <DropdownMenu className="w-44">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>File</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("examples.file")}</DropdownMenuLabel>
           <DropdownMenuItem>
             <FileIcon />
             New File
@@ -73,7 +76,7 @@ export function DropdownMenuComplex() {
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               <DropdownMenuGroup>
-                <DropdownMenuLabel>Recent Projects</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("examples.p901c6d74")}</DropdownMenuLabel>
                 <DropdownMenuItem>
                   <FileCodeIcon />
                   Project Alpha
@@ -111,8 +114,7 @@ export function DropdownMenuComplex() {
           <DropdownMenuSeparator />
           <DropdownMenuItem>
             <SaveIcon />
-            Save
-            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
+            {t("examples.save")}<DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem>
             <DownloadIcon />
@@ -126,7 +128,7 @@ export function DropdownMenuComplex() {
           selectedKeys={notifications}
           onSelectionChange={setNotifications}
         >
-          <DropdownMenuLabel>View</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("examples.view")}</DropdownMenuLabel>
           <DropdownMenuItem id="email">
             <EyeIcon />
             Show Sidebar
@@ -146,43 +148,37 @@ export function DropdownMenuComplex() {
                 selectedKeys={[theme]}
                 onSelectionChange={(keys) => setTheme([...keys][0] as string)}
               >
-                <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("create.appearance")}</DropdownMenuLabel>
                 <DropdownMenuItem id="light">
                   <SunIcon />
-                  Light
-                </DropdownMenuItem>
+                  {t("examples.light")}</DropdownMenuItem>
                 <DropdownMenuItem id="dark">
                   <MoonIcon />
-                  Dark
-                </DropdownMenuItem>
+                  {t("examples.dark")}</DropdownMenuItem>
                 <DropdownMenuItem id="system">
                   <MonitorIcon />
-                  System
-                </DropdownMenuItem>
+                  {t("examples.system")}</DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuSubContent>
           </DropdownMenuSub>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Account</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("examples.account")}</DropdownMenuLabel>
           <DropdownMenuItem>
             <UserIcon />
-            Profile
-            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
+            {t("examples.profile")}<DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem>
             <CreditCardIcon />
-            Billing
-          </DropdownMenuItem>
+            {t("examples.billing")}</DropdownMenuItem>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
               <SettingsIcon />
-              Settings
-            </DropdownMenuSubTrigger>
+              {t("examples.settings")}</DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               <DropdownMenuGroup>
-                <DropdownMenuLabel>Preferences</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("examples.p9dfd349e")}</DropdownMenuLabel>
                 <DropdownMenuItem>
                   <KeyboardIcon />
                   Keyboard Shortcuts
@@ -194,15 +190,14 @@ export function DropdownMenuComplex() {
                 <DropdownMenuSub>
                   <DropdownMenuSubTrigger>
                     <BellIcon />
-                    Notifications
-                  </DropdownMenuSubTrigger>
+                    {t("examples.notifications")}</DropdownMenuSubTrigger>
                   <DropdownMenuSubContent>
                     <DropdownMenuGroup
                       selectionMode="multiple"
                       selectedKeys={notifications}
                       onSelectionChange={setNotifications}
                     >
-                      <DropdownMenuLabel>Notification Types</DropdownMenuLabel>
+                      <DropdownMenuLabel>{t("examples.p7491c406")}</DropdownMenuLabel>
                       <DropdownMenuItem id="push">
                         <BellIcon />
                         Push Notifications
@@ -233,8 +228,7 @@ export function DropdownMenuComplex() {
           </DropdownMenuItem>
           <DropdownMenuItem>
             <FileTextIcon />
-            Documentation
-          </DropdownMenuItem>
+            {t("examples.documentation")}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>

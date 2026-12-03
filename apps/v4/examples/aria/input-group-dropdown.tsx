@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ChevronDownIcon, MoreHorizontal } from "lucide-react"
 
 import {
@@ -16,27 +17,29 @@ import {
 } from "@/styles/aria-nova/ui/input-group"
 
 export function InputGroupDropdown() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid w-full max-w-sm gap-4">
       <InputGroup>
-        <InputGroupInput placeholder="Enter file name" />
+        <InputGroupInput placeholder={t("examples.pf2637be0")} />
         <InputGroupAddon align="inline-end">
           <DropdownMenuTrigger>
-            <InputGroupButton variant="ghost" aria-label="More" size="icon-xs">
+            <InputGroupButton variant="ghost" aria-label={t("examples.more")} size="icon-xs">
               <MoreHorizontal />
             </InputGroupButton>
             <DropdownMenu placement="bottom end" offset={8} crossOffset={-4}>
               <DropdownMenuGroup>
-                <DropdownMenuItem>Settings</DropdownMenuItem>
-                <DropdownMenuItem>Copy path</DropdownMenuItem>
-                <DropdownMenuItem>Open location</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.settings")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.p9804556f")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.pdbcca6bc")}</DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenu>
           </DropdownMenuTrigger>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Enter search query" />
+        <InputGroupInput placeholder={t("examples.pf4acde80")} />
         <InputGroupAddon align="inline-end">
           <DropdownMenuTrigger>
             <InputGroupButton variant="ghost" className="pr-1.5! text-xs">
@@ -44,9 +47,9 @@ export function InputGroupDropdown() {
             </InputGroupButton>
             <DropdownMenu placement="bottom end" offset={8} crossOffset={-4}>
               <DropdownMenuGroup>
-                <DropdownMenuItem>Documentation</DropdownMenuItem>
-                <DropdownMenuItem>Blog Posts</DropdownMenuItem>
-                <DropdownMenuItem>Changelog</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.documentation")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("examples.p9a088442")}</DropdownMenuItem>
+                <DropdownMenuItem>{t("nav.changelog")}</DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenu>
           </DropdownMenuTrigger>

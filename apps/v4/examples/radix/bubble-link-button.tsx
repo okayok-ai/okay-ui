@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { toast } from "sonner"
 
 import {
@@ -9,10 +10,12 @@ import {
 } from "@/styles/radix-rhea/ui/bubble"
 
 export function BubbleLinkButtonDemo() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex w-full max-w-sm flex-col gap-8 py-12">
       <Bubble variant="muted">
-        <BubbleContent>How can I help you today?</BubbleContent>
+        <BubbleContent>{t("examples.helpToday")}</BubbleContent>
       </Bubble>
       <BubbleGroup>
         <Bubble variant="tinted" align="end">

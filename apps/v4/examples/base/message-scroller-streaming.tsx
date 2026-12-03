@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useChat } from "@ai-sdk/react"
 import {
   ArrowUpIcon,
@@ -87,6 +88,8 @@ const initialMessages = chat.get(0)
 const transport = chat.transport({ delayMs: 20 })
 
 export function MessageScrollerStreaming() {
+  const { t } = useTranslations()
+
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: initialMessages,
     transport,
@@ -99,7 +102,7 @@ export function MessageScrollerStreaming() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>Streaming Messages</CardTitle>
+            <CardTitle>{t("examples.p1aeb866d")}</CardTitle>
             <CardDescription>
               Auto-scroll follows the live edge of the conversation.
             </CardDescription>
@@ -110,7 +113,7 @@ export function MessageScrollerStreaming() {
                     <Button
                       variant="outline"
                       size="icon"
-                      aria-label="Reset stream"
+                      aria-label={t("examples.p68f137c8")}
                       onClick={() => setMessages(initialMessages)}
                       disabled={messages.length === 0 || isBusy}
                     />
@@ -119,7 +122,7 @@ export function MessageScrollerStreaming() {
                   <RotateCwIcon />
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>Reset</p>
+                  <p>{t("examples.reset")}</p>
                 </TooltipContent>
               </Tooltip>
             </CardAction>
@@ -131,7 +134,7 @@ export function MessageScrollerStreaming() {
                   <EmptyMedia variant="icon">
                     <MessageCircleDashedIcon />
                   </EmptyMedia>
-                  <EmptyTitle>Ready to Stream</EmptyTitle>
+                  <EmptyTitle>{t("examples.p7e89fae7")}</EmptyTitle>
                   <EmptyDescription>
                     Press send to stream a scripted launch summary.
                   </EmptyDescription>
@@ -188,7 +191,7 @@ export function MessageScrollerStreaming() {
                     <DropdownMenuTrigger
                       render={
                         <InputGroupButton
-                          aria-label="Add files"
+                          aria-label={t("examples.pc06342c8")}
                           type="button"
                           size="icon-sm"
                           variant="outline"
@@ -229,7 +232,7 @@ export function MessageScrollerStreaming() {
                     className="ml-auto"
                   >
                     <ArrowUpIcon />
-                    <span className="sr-only">Send</span>
+                    <span className="sr-only">{t("examples.send")}</span>
                   </InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>

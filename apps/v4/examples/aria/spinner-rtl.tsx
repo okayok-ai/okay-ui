@@ -22,6 +22,13 @@ const translations: Translations = {
       amount: "$100.00",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      title: "正在处理付款…",
+      amount: "$100.00",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

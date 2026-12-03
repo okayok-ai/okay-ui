@@ -22,6 +22,16 @@ const translations: Translations = {
       right: "Right",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      content: "加入资料库",
+      left: "Left",
+      top: "顶部",
+      bottom: "底部",
+      right: "右侧",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

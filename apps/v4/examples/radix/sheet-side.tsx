@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Sheet,
@@ -13,6 +16,8 @@ import {
 const SHEET_SIDES = ["top", "right", "bottom", "left"] as const
 
 export default function SheetSide() {
+  const { t } = useTranslations()
+
   return (
     <div className="flex flex-wrap gap-2">
       {SHEET_SIDES.map((side) => (
@@ -27,11 +32,9 @@ export default function SheetSide() {
             className="data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh]"
           >
             <SheetHeader>
-              <SheetTitle>Edit profile</SheetTitle>
+              <SheetTitle>{t("examples.editProfile")}</SheetTitle>
               <SheetDescription>
-                Make changes to your profile here. Click save when you&apos;re
-                done.
-              </SheetDescription>
+                {t("examples.profileDescription")}</SheetDescription>
             </SheetHeader>
             <div className="no-scrollbar overflow-y-auto px-4">
               {Array.from({ length: 10 }).map((_, index) => (
@@ -48,9 +51,9 @@ export default function SheetSide() {
               ))}
             </div>
             <SheetFooter>
-              <Button type="submit">Save changes</Button>
+              <Button type="submit">{t("examples.saveChanges")}</Button>
               <SheetClose asChild>
-                <Button variant="outline">Cancel</Button>
+                <Button variant="outline">{t("examples.cancel")}</Button>
               </SheetClose>
             </SheetFooter>
           </SheetContent>

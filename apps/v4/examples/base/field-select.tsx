@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldDescription,
@@ -25,9 +26,10 @@ const items = [
 ]
 
 export default function FieldSelect() {
+  const { t } = useTranslations()
   return (
     <Field className="w-full max-w-xs">
-      <FieldLabel>Department</FieldLabel>
+      <FieldLabel>{t("examples.pdb40106a")}</FieldLabel>
       <Select items={items}>
         <SelectTrigger>
           <SelectValue />

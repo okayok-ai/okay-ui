@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Pressable } from "react-aria-components"
 
 import {
@@ -13,6 +14,8 @@ import {
 } from "@/styles/aria-nova/ui/context-menu"
 
 export function ContextMenuGroups() {
+  const { t } = useTranslations()
+
   return (
     <ContextMenuTrigger>
       <Pressable>
@@ -30,7 +33,7 @@ export function ContextMenuGroups() {
       </Pressable>
       <ContextMenu>
         <ContextMenuGroup>
-          <ContextMenuLabel>File</ContextMenuLabel>
+          <ContextMenuLabel>{t("examples.file")}</ContextMenuLabel>
           <ContextMenuItem>
             New File
             <ContextMenuShortcut>⌘N</ContextMenuShortcut>
@@ -40,13 +43,12 @@ export function ContextMenuGroups() {
             <ContextMenuShortcut>⌘O</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
-            Save
-            <ContextMenuShortcut>⌘S</ContextMenuShortcut>
+            {t("examples.save")}<ContextMenuShortcut>⌘S</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuGroup>
         <ContextMenuSeparator />
         <ContextMenuGroup>
-          <ContextMenuLabel>Edit</ContextMenuLabel>
+          <ContextMenuLabel>{t("examples.edit")}</ContextMenuLabel>
           <ContextMenuItem>
             Undo
             <ContextMenuShortcut>⌘Z</ContextMenuShortcut>
@@ -63,8 +65,7 @@ export function ContextMenuGroups() {
             <ContextMenuShortcut>⌘X</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
-            Copy
-            <ContextMenuShortcut>⌘C</ContextMenuShortcut>
+            {t("examples.copy")}<ContextMenuShortcut>⌘C</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem>
             Paste
@@ -74,8 +75,7 @@ export function ContextMenuGroups() {
         <ContextMenuSeparator />
         <ContextMenuGroup>
           <ContextMenuItem variant="destructive">
-            Delete
-            <ContextMenuShortcut>⌫</ContextMenuShortcut>
+            {t("examples.delete")}<ContextMenuShortcut>⌫</ContextMenuShortcut>
           </ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenu>

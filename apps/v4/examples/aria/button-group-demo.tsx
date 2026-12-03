@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   ArchiveIcon,
@@ -27,23 +28,25 @@ import {
 } from "@/styles/aria-nova/ui/dropdown-menu"
 
 export default function ButtonGroupDemo() {
+  const { t } = useTranslations()
+
   const [label, setLabel] = React.useState("personal")
 
   return (
     <ButtonGroup>
       <ButtonGroup className="hidden sm:flex">
-        <Button variant="outline" size="icon" aria-label="Go Back">
+        <Button variant="outline" size="icon" aria-label={t("examples.pf03e2d07")}>
           <ArrowLeftIcon />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">Archive</Button>
-        <Button variant="outline">Report</Button>
+        <Button variant="outline">{t("examples.archive")}</Button>
+        <Button variant="outline">{t("examples.pee45c303")}</Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">Snooze</Button>
+        <Button variant="outline">{t("examples.pe2b51688")}</Button>
         <DropdownMenuTrigger>
-          <Button variant="outline" size="icon" aria-label="More Options">
+          <Button variant="outline" size="icon" aria-label={t("examples.pe36f592d")}>
             <MoreHorizontalIcon />
           </Button>
           <DropdownMenu placement="bottom end" className="w-40">
@@ -54,8 +57,7 @@ export default function ButtonGroupDemo() {
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <ArchiveIcon />
-                Archive
-              </DropdownMenuItem>
+                {t("examples.archive")}</DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
@@ -81,9 +83,9 @@ export default function ButtonGroupDemo() {
                   selectedKeys={[label]}
                   onSelectionChange={(keys) => setLabel([...keys][0] as string)}
                 >
-                  <DropdownMenuItem id="personal">Personal</DropdownMenuItem>
-                  <DropdownMenuItem id="work">Work</DropdownMenuItem>
-                  <DropdownMenuItem id="other">Other</DropdownMenuItem>
+                  <DropdownMenuItem id="personal">{t("examples.p40f07323")}</DropdownMenuItem>
+                  <DropdownMenuItem id="work">{t("examples.p00040bab")}</DropdownMenuItem>
+                  <DropdownMenuItem id="other">{t("examples.p6e6a6f20")}</DropdownMenuItem>
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
             </DropdownMenuGroup>

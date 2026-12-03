@@ -22,6 +22,14 @@ const translations: Translations = {
       description: "Your API key is encrypted and stored securely.",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      apiKey: "API 密钥",
+      placeholder: "sk-...",
+      description: "Your API key is encrypted and stored securely.",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

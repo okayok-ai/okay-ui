@@ -30,6 +30,17 @@ const translations: Translations = {
       learnMore: "Learn More",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      title: "还没有项目",
+      description:
+        "You haven't created any projects yet. Get started by creating your first project.",
+      createProject: "创建项目",
+      importProject: "导入项目",
+      learnMore: "了解更多",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

@@ -1,9 +1,12 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { cn } from "cn"
 
 export function ChartTooltipDemo() {
+  const { t } = useTranslations()
+
   return (
     <div className="grid aspect-video w-full max-w-md justify-center text-foreground md:grid-cols-2 [&>div]:relative [&>div]:flex [&>div]:h-[137px] [&>div]:w-[224px] [&>div]:items-center [&>div]:justify-center [&>div]:p-4">
       <div>
@@ -41,8 +44,7 @@ export function ChartTooltipDemo() {
       </div>
       <div className="items-end">
         <div className="absolute top-[0px] left-[122px] z-10 text-sm font-medium">
-          Name
-        </div>
+          {t("examples.name")}</div>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="35"

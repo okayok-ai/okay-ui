@@ -16,6 +16,12 @@ const translations: Translations = {
       label: "Accept terms and conditions",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      label: "接受条款和条件",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

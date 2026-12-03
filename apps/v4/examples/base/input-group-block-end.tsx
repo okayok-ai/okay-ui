@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Field,
   FieldDescription,
@@ -14,24 +17,26 @@ import {
 } from "@/styles/base-nova/ui/input-group"
 
 export function InputGroupBlockEnd() {
+  const { t } = useTranslations()
+
   return (
     <FieldGroup className="max-w-sm">
       <Field>
-        <FieldLabel htmlFor="block-end-input">Input</FieldLabel>
+        <FieldLabel htmlFor="block-end-input">{t("examples.input")}</FieldLabel>
         <InputGroup className="h-auto">
-          <InputGroupInput id="block-end-input" placeholder="Enter amount" />
+          <InputGroupInput id="block-end-input" placeholder={t("examples.p01f20462")} />
           <InputGroupAddon align="block-end">
             <InputGroupText>USD</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
-        <FieldDescription>Footer positioned below the input.</FieldDescription>
+        <FieldDescription>{t("examples.p324ba305")}</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="block-end-textarea">Textarea</FieldLabel>
+        <FieldLabel htmlFor="block-end-textarea">{t("examples.p181339fc")}</FieldLabel>
         <InputGroup>
           <InputGroupTextarea
             id="block-end-textarea"
-            placeholder="Write a comment..."
+            placeholder={t("examples.p7b01f9dc")}
           />
           <InputGroupAddon align="block-end">
             <InputGroupText>0/280</InputGroupText>

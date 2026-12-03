@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   ClipboardPasteIcon,
   CopyIcon,
@@ -17,6 +18,8 @@ import {
 } from "@/styles/aria-nova/ui/context-menu"
 
 export function ContextMenuIcons() {
+  const { t } = useTranslations()
+
   return (
     <ContextMenuTrigger>
       <Pressable>
@@ -36,8 +39,7 @@ export function ContextMenuIcons() {
         <ContextMenuGroup>
           <ContextMenuItem>
             <CopyIcon />
-            Copy
-          </ContextMenuItem>
+            {t("examples.copy")}</ContextMenuItem>
           <ContextMenuItem>
             <ScissorsIcon />
             Cut
@@ -51,8 +53,7 @@ export function ContextMenuIcons() {
         <ContextMenuGroup>
           <ContextMenuItem variant="destructive">
             <TrashIcon />
-            Delete
-          </ContextMenuItem>
+            {t("examples.delete")}</ContextMenuItem>
         </ContextMenuGroup>
       </ContextMenu>
     </ContextMenuTrigger>

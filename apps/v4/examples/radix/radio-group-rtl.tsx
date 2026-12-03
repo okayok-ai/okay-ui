@@ -29,6 +29,17 @@ const translations: Translations = {
       compactDescription: "Minimal spacing for dense layouts.",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      default: "默认",
+      defaultDescription: "Standard spacing for most use cases.",
+      comfortable: "舒适",
+      comfortableDescription: "元素之间留出更多空间。",
+      compact: "紧凑",
+      compactDescription: "Minimal spacing for dense layouts.",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

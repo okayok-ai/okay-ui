@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 
 import {
@@ -24,6 +25,8 @@ const frameworks = [
 ] as const
 
 export function ComboboxMultiple() {
+  const { t } = useTranslations()
+
   const anchor = useComboboxAnchor()
 
   return (
@@ -46,7 +49,7 @@ export function ComboboxMultiple() {
         </ComboboxValue>
       </ComboboxChips>
       <ComboboxContent anchor={anchor}>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxEmpty>{t("examples.noItems")}</ComboboxEmpty>
         <ComboboxList>
           {(item) => (
             <ComboboxItem key={item} value={item}>

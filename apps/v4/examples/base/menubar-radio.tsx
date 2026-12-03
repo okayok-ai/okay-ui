@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 
 import {
@@ -14,13 +15,15 @@ import {
 } from "@/styles/base-nova/ui/menubar"
 
 export function MenubarRadio() {
+  const { t } = useTranslations()
+
   const [user, setUser] = React.useState("benoit")
   const [theme, setTheme] = React.useState("system")
 
   return (
     <Menubar className="w-72">
       <MenubarMenu>
-        <MenubarTrigger>Profiles</MenubarTrigger>
+        <MenubarTrigger>{t("examples.p0c2a9300")}</MenubarTrigger>
         <MenubarContent>
           <MenubarRadioGroup value={user} onValueChange={setUser}>
             <MenubarRadioItem value="andy">Andy</MenubarRadioItem>
@@ -28,17 +31,17 @@ export function MenubarRadio() {
             <MenubarRadioItem value="luis">Luis</MenubarRadioItem>
           </MenubarRadioGroup>
           <MenubarSeparator />
-          <MenubarItem inset>Edit...</MenubarItem>
-          <MenubarItem inset>Add Profile...</MenubarItem>
+          <MenubarItem inset>{t("examples.p59c4425f")}</MenubarItem>
+          <MenubarItem inset>{t("examples.pee9895f4")}</MenubarItem>
         </MenubarContent>
       </MenubarMenu>
       <MenubarMenu>
-        <MenubarTrigger>Theme</MenubarTrigger>
+        <MenubarTrigger>{t("create.theme")}</MenubarTrigger>
         <MenubarContent>
           <MenubarRadioGroup value={theme} onValueChange={setTheme}>
-            <MenubarRadioItem value="light">Light</MenubarRadioItem>
-            <MenubarRadioItem value="dark">Dark</MenubarRadioItem>
-            <MenubarRadioItem value="system">System</MenubarRadioItem>
+            <MenubarRadioItem value="light">{t("examples.light")}</MenubarRadioItem>
+            <MenubarRadioItem value="dark">{t("examples.dark")}</MenubarRadioItem>
+            <MenubarRadioItem value="system">{t("examples.system")}</MenubarRadioItem>
           </MenubarRadioGroup>
         </MenubarContent>
       </MenubarMenu>

@@ -20,6 +20,12 @@ const translations: Translations = {
       tags: "Tags",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      tags: "标签",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

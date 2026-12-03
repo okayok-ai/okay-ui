@@ -18,6 +18,14 @@ const translations: Translations = {
       cards: "Cards",
     },
   },
+  zh: {
+    dir: "ltr",
+    values: {
+      list: "List",
+      grid: "Grid",
+      cards: "Cards",
+    },
+  },
   ar: {
     dir: "rtl",
     values: {

@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   CheckIcon,
   CreditCardIcon,
@@ -14,22 +15,23 @@ import {
 } from "@/styles/aria-nova/ui/input-group"
 
 export default function InputGroupIcon() {
+  const { t } = useTranslations()
   return (
     <div className="grid w-full max-w-sm gap-6">
       <InputGroup>
-        <InputGroupInput placeholder="Search..." />
+        <InputGroupInput placeholder={t("command.search")} />
         <InputGroupAddon>
           <SearchIcon />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput type="email" placeholder="Enter your email" />
+        <InputGroupInput type="email" placeholder={t("examples.p8cdbba43")} />
         <InputGroupAddon>
           <MailIcon />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Card number" />
+        <InputGroupInput placeholder={t("examples.p6747e707")} />
         <InputGroupAddon>
           <CreditCardIcon />
         </InputGroupAddon>
@@ -38,7 +40,7 @@ export default function InputGroupIcon() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Card number" />
+        <InputGroupInput placeholder={t("examples.p6747e707")} />
         <InputGroupAddon align="inline-end">
           <StarIcon />
           <InfoIcon />

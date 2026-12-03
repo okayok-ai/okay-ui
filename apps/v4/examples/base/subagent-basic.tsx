@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { CircleCheckIcon } from "lucide-react"
 
 import {
@@ -11,6 +12,7 @@ import {
 } from "@/styles/base-rhea/ui/trace"
 
 export function SubagentBasic() {
+  const { t } = useTranslations()
   return (
     <Trace className="max-w-sm">
       <TraceCollapsible defaultOpen>
@@ -19,7 +21,7 @@ export function SubagentBasic() {
             <TraceIcon>
               <CircleCheckIcon />
             </TraceIcon>
-            <TraceTitle>Ran the research agent</TraceTitle>
+            <TraceTitle>{t("examples.p8b09d644")}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent keepMounted className="flex flex-col gap-3">
@@ -28,7 +30,7 @@ export function SubagentBasic() {
               <TraceIcon>
                 <CircleCheckIcon />
               </TraceIcon>
-              <TraceTitle>Ran grep -rn cacheKey scripts</TraceTitle>
+              <TraceTitle>{t("examples.pe2ef05d9")}</TraceTitle>
             </TraceLine>
             <TraceLine>
               <TraceIcon>
@@ -39,7 +41,7 @@ export function SubagentBasic() {
               </TraceTitle>
             </TraceLine>
           </Trace>
-          <p>The cache is keyed on the commit SHA.</p>
+          <p>{t("examples.p049ec995")}</p>
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Trace>

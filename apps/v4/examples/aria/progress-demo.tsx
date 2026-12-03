@@ -1,10 +1,13 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import { Progress } from "@/styles/aria-nova/ui/progress"
 
 export default function ProgressDemo() {
+  const { t } = useTranslations()
   const [progress, setProgress] = React.useState(13)
 
   React.useEffect(() => {
@@ -12,5 +15,5 @@ export default function ProgressDemo() {
     return () => clearTimeout(timer)
   }, [])
 
-  return <Progress aria-label="Loading" value={progress} className="w-[60%]" />
+  return <Progress aria-label={t("examples.loading")} value={progress} className="w-[60%]" />
 }

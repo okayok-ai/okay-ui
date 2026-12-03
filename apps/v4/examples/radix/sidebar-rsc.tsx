@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   FrameIcon,
@@ -60,12 +63,14 @@ async function fetchProjects() {
 }
 
 export default function AppSidebar() {
+  const { t } = useTranslations()
+
   return (
     <SidebarProvider>
       <Sidebar>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Projects</SidebarGroupLabel>
+            <SidebarGroupLabel>{t("examples.projects")}</SidebarGroupLabel>
             <SidebarGroupContent>
               <React.Suspense fallback={<NavProjectsSkeleton />}>
                 <NavProjects />

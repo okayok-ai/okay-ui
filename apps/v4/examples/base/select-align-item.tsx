@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -30,13 +32,14 @@ const items = [
 ]
 
 export function SelectAlignItem() {
+  const { t } = useTranslations()
   const [alignItemWithTrigger, setAlignItemWithTrigger] = React.useState(true)
 
   return (
     <FieldGroup className="w-full max-w-xs">
       <Field orientation="horizontal">
         <FieldContent>
-          <FieldLabel htmlFor="align-item">Align Item</FieldLabel>
+          <FieldLabel htmlFor="align-item">{t("examples.p510bd426")}</FieldLabel>
           <FieldDescription>
             Toggle to align the item with the trigger.
           </FieldDescription>

@@ -1,3 +1,4 @@
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bold, Italic, Underline } from "lucide-react"
 
 import {
@@ -6,15 +7,16 @@ import {
 } from "@/styles/aria-nova/ui/toggle-group"
 
 export function ToggleGroupDisabled() {
+  const { t } = useTranslations()
   return (
     <ToggleGroup isDisabled>
-      <ToggleGroupItem id="bold" aria-label="Toggle bold">
+      <ToggleGroupItem id="bold" aria-label={t("examples.p89c9b295")}>
         <Bold />
       </ToggleGroupItem>
-      <ToggleGroupItem id="italic" aria-label="Toggle italic">
+      <ToggleGroupItem id="italic" aria-label={t("examples.p4b92b97e")}>
         <Italic />
       </ToggleGroupItem>
-      <ToggleGroupItem id="strikethrough" aria-label="Toggle strikethrough">
+      <ToggleGroupItem id="strikethrough" aria-label={t("examples.pd42925c9")}>
         <Underline />
       </ToggleGroupItem>
     </ToggleGroup>

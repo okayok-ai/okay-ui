@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   ArrowUpRightIcon,
   ChevronRightIcon,
@@ -13,6 +16,8 @@ import {
 } from "@/styles/radix-rhea/ui/trace"
 
 export function TraceLink() {
+  const { t } = useTranslations()
+
   return (
     <Trace className="max-w-sm">
       <a href="#link">
@@ -20,7 +25,7 @@ export function TraceLink() {
           <TraceIcon>
             <FileTextIcon />
           </TraceIcon>
-          <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>
+          <TraceTitle>{t("examples.p3e6d7c76")}</TraceTitle>
           <TraceIcon>
             <ChevronRightIcon />
           </TraceIcon>
@@ -37,7 +42,7 @@ export function TraceLink() {
           </TraceIcon>
           <TraceTitle>
             Install Astro | docs.astro.build
-            <span className="sr-only"> (opens in a new tab)</span>
+            <span className="sr-only"> {t("examples.opensInNewTab")}</span>
           </TraceTitle>
           <TraceIcon>
             <ArrowUpRightIcon />

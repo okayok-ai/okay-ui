@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { TerminalIcon } from "lucide-react"
 
 import { CodeBlock, CodeBlockContent } from "@/styles/radix-rhea/ui/code-block"
@@ -19,6 +22,8 @@ Error: listen EADDRINUSE: address already in use :::3000
     at Server.setupListenHandle [as _listen2] (node:net:1908:16)`
 
 export function CodeBlockTrace() {
+  const { t } = useTranslations()
+
   return (
     <div className="w-full max-w-md">
       <Trace>
@@ -28,7 +33,7 @@ export function CodeBlockTrace() {
               <TraceIcon>
                 <TerminalIcon />
               </TraceIcon>
-              <TraceTitle>Ran node --version</TraceTitle>
+              <TraceTitle>{t("examples.ranNode")}</TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
@@ -45,7 +50,7 @@ export function CodeBlockTrace() {
               <TraceIcon>
                 <TerminalIcon />
               </TraceIcon>
-              <TraceTitle>Failed to run pnpm dev</TraceTitle>
+              <TraceTitle>{t("examples.p09996948")}</TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
