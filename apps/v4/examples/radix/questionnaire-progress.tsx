@@ -1,12 +1,10 @@
 "use client"
 
-
-import { useCopy } from "@/lib/i18n/use-copy"
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
 import { toast } from "sonner"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Questionnaire,
   QuestionnaireActions,
@@ -28,6 +26,34 @@ const items = [
   { name: "delivery", required: true },
 ] as const
 
+const choiceKeyByValue: Record<string, string> = {
+  small: "examples.pb6139046",
+  medium: "examples.p2500f446",
+  large: "examples.p415498e7",
+  single: "examples.p3a648e63",
+  logical: "examples.pb5fa625b",
+  squash: "examples.p9e39434b",
+  targeted: "examples.p53efaf24",
+  package: "examples.p5ba37066",
+  workspace: "examples.pe6b378d3",
+  patch: "examples.p08317355",
+  commit: "examples.p4bdc3c9f",
+  branch: "examples.p7e5de4b8",
+}
+
+/** 提交结果里的选项值换成当前语言；空值用「无」。 */
+function submittedChoice(
+  translate: (key: string, fallback?: string) => string,
+  value: FormDataEntryValue | null
+) {
+  if (typeof value !== "string") {
+    return translate("examples.p6eef6648")
+  }
+
+  const choiceKey = choiceKeyByValue[value]
+  return choiceKey ? translate(choiceKey) : value
+}
+
 export function QuestionnaireProgressExample() {
   const copyText = useCopy()
 
@@ -37,8 +63,12 @@ export function QuestionnaireProgressExample() {
 
     const formData = new FormData(event.currentTarget)
 
-    toast("Pull request plan ready", {
-      description: `Scope: ${formData.get("scope") ?? "None"} · Commits: ${formData.get("strategy") ?? "None"} · Tests: ${formData.get("tests") ?? "None"} · Delivery: ${formData.get("delivery") ?? "None"}`,
+    toast(t("examples.p993f0299"), {
+      description: t("examples.ped8cebc9")
+        .replace("{scope}", submittedChoice(t, formData.get("scope")))
+        .replace("{commits}", submittedChoice(t, formData.get("strategy")))
+        .replace("{tests}", submittedChoice(t, formData.get("tests")))
+        .replace("{delivery}", submittedChoice(t, formData.get("delivery"))),
     })
   }
 
@@ -51,95 +81,97 @@ export function QuestionnaireProgressExample() {
     >
       <QuestionnaireProgress
         className="w-full"
-        render={(props, state) => (
-          <div {...props}>
-            <div className="mb-2 flex gap-1.5" aria-hidden="true">
-              {Array.from({ length: state.total }, (_, index) => (
-                <span
-                  key={index}
-                  className={
-                    index < state.current
-                      ? "h-1.5 flex-1 rounded-full bg-primary"
-                      : "h-1.5 flex-1 rounded-full bg-muted"
-                  }
-                />
-              ))}
+        render={(props, state) => {
+          const label = copyText("Checkpoint {current} of {total}")
+            .replace("{current}", String(state.current))
+            .replace("{total}", String(state.total))
+
+          return (
+            <div {...props} aria-valuetext={label}>
+              <div className="mb-2 flex gap-1.5" aria-hidden="true">
+                {Array.from({ length: state.total }, (_, index) => (
+                  <span
+                    key={index}
+                    className={
+                      index < state.current
+                        ? "h-1.5 flex-1 rounded-full bg-primary"
+                        : "h-1.5 flex-1 rounded-full bg-muted"
+                    }
+                  />
+                ))}
+              </div>
+              <span>{label}</span>
             </div>
-            <span>
-              {copyText("Checkpoint {current} of {total}")
-                .replace("{current}", String(state.current))
-                .replace("{total}", String(state.total))}
-            </span>
-          </div>
-        )}
+          )
+        }}
       />
 
       <QuestionnaireItem name="scope" required>
         <QuestionnaireTitle>{t("examples.p598de5aa")}</QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="small">{t("examples.pb6139046")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="small">
+            {t("examples.pb6139046")}
+          </QuestionnaireChoice>
           <QuestionnaireChoice value="medium">
-            Feature-sized change
+            {t("examples.p2500f446")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="large">
-            Cross-package change
+            {t("examples.p415498e7")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
-        <QuestionnaireError />
+        <QuestionnaireError>{t("examples.p4f41b389")}</QuestionnaireError>
       </QuestionnaireItem>
 
       <QuestionnaireItem name="strategy" required>
-        <QuestionnaireTitle>
-          How should commits be organized?
-        </QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.pf680bc83")}</QuestionnaireTitle>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="single">
-            Single commit
+            {t("examples.p3a648e63")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="logical">
-            Logical commits
+            {t("examples.pb5fa625b")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="squash">
-            Squash before review
+            {t("examples.p9e39434b")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
-        <QuestionnaireError />
+        <QuestionnaireError>{t("examples.p4f41b389")}</QuestionnaireError>
       </QuestionnaireItem>
 
       <QuestionnaireItem name="tests" required>
         <QuestionnaireTitle>{t("examples.p3aad12cf")}</QuestionnaireTitle>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="targeted">
-            Targeted tests
+            {t("examples.p53efaf24")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="package">
-            Package suite
+            {t("examples.p5ba37066")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="workspace">
-            Full workspace
+            {t("examples.pe6b378d3")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
-        <QuestionnaireError />
+        <QuestionnaireError>{t("examples.p4f41b389")}</QuestionnaireError>
       </QuestionnaireItem>
 
       <QuestionnaireItem name="delivery" required>
-        <QuestionnaireTitle>
-          How should the work be delivered?
-        </QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.p81323599")}</QuestionnaireTitle>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="patch">{t("examples.p08317355")}</QuestionnaireChoice>
+          <QuestionnaireChoice value="patch">
+            {t("examples.p08317355")}
+          </QuestionnaireChoice>
           <QuestionnaireChoice value="commit">
-            Committed locally
+            {t("examples.p4bdc3c9f")}
           </QuestionnaireChoice>
           <QuestionnaireChoice value="branch">
-            Push a review branch
+            {t("examples.p7e5de4b8")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
-        <QuestionnaireError />
+        <QuestionnaireError>{t("examples.p4f41b389")}</QuestionnaireError>
       </QuestionnaireItem>
 
       <QuestionnaireActions>
-        <QuestionnairePrevious />
+        <QuestionnairePrevious>{t("examples.previous")}</QuestionnairePrevious>
         <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
         <QuestionnaireSubmit>{t("examples.p54e34ac2")}</QuestionnaireSubmit>
       </QuestionnaireActions>

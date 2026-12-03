@@ -1,10 +1,10 @@
 "use client"
 
-
-import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { toast } from "sonner"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Example,
   ExampleWrapper,
@@ -94,6 +94,61 @@ const planItems = [
   },
 ] as const
 
+const answerKeyByValue: Record<string, string> = {
+  delegation: "examples.p556f20cb",
+  questions: "examples.p4c144fe0",
+  both: "examples.p1f60d73f",
+  progress: "examples.p1b90271d",
+  decisions: "examples.paf2f32cc",
+  risks: "examples.p92ddd0d2",
+  week: "examples.p7b72883e",
+  cycle: "examples.p18c1c3d5",
+  later: "examples.pbdc966c2",
+  inspect: "examples.p9a5803cc",
+  implement: "examples.p3a27e9bb",
+  review: "examples.pffbe01c8",
+}
+
+/** 选项值换成当前语言。空值用「无」，不认识的值保持原文。 */
+function answerLabel(
+  translate: (messageKey: string, fallback?: string) => string,
+  value: FormDataEntryValue | null
+) {
+  if (typeof value !== "string") {
+    return translate("examples.p6eef6648")
+  }
+
+  const answerKey = answerKeyByValue[value]
+  return answerKey ? translate(answerKey) : value
+}
+
+/** 问卷示例的题目文案，以及提交后的提示。 */
+function useQuestionnaireForm() {
+  const { locale, t } = useTranslations()
+
+  function submitQuestionnaire(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+
+    const formData = new FormData(event.currentTarget)
+    const signals = formData
+      .getAll("signals")
+      .map((value) => answerLabel(t, value))
+    const separator = locale === "zh" ? "、" : ", "
+
+    toast(t("examples.pa0ec0606"), {
+      description: t("examples.pa1497e67")
+        .replace("{direction}", answerLabel(t, formData.get("direction")))
+        .replace(
+          "{signals}",
+          signals.length > 0 ? signals.join(separator) : t("examples.p6eef6648")
+        )
+        .replace("{timing}", answerLabel(t, formData.get("timing"))),
+    })
+  }
+
+  return { submitQuestionnaire, t }
+}
+
 export default function QuestionnaireExample() {
   return (
     <ExampleWrapper>
@@ -107,40 +162,42 @@ export default function QuestionnaireExample() {
 }
 
 function QuestionnaireDisabled() {
+  const { t, submitQuestionnaire } = useQuestionnaireForm()
+
   return (
-    <Example title="Disabled" containerClassName="md:col-span-2">
+    <Example title={t("examples.disabled")} containerClassName="md:col-span-2">
       <Questionnaire
         className="mx-auto max-w-lg"
         defaultItem="plan"
         items={planItems}
-        onSubmit={handleSubmit}
+        onSubmit={submitQuestionnaire}
       >
         <QuestionnaireItem name="plan" required>
-          <QuestionnaireTitle>Choose a plan</QuestionnaireTitle>
+          <QuestionnaireTitle>{t("examples.p4550f684")}</QuestionnaireTitle>
           <QuestionnaireDescription>
-            Enterprise is not available on your account.
+            {t("examples.pd320eb71")}
           </QuestionnaireDescription>
           <QuestionnaireChoices>
             <QuestionnaireChoice value="plus">
               <span className="font-medium">Plus</span>
               <QuestionnaireChoiceDescription>
-                For individuals and small teams
+                {t("examples.pa646239c")}
               </QuestionnaireChoiceDescription>
             </QuestionnaireChoice>
             <QuestionnaireChoice value="pro">
               <span className="font-medium">Pro</span>
               <QuestionnaireChoiceDescription>
-                For growing businesses
+                {t("examples.ped1a507c")}
               </QuestionnaireChoiceDescription>
             </QuestionnaireChoice>
             <QuestionnaireChoice value="enterprise" disabled>
               <span className="font-medium">Enterprise</span>
               <QuestionnaireChoiceDescription>
-                For large teams and enterprises
+                {t("examples.p6d9b5ccb")}
               </QuestionnaireChoiceDescription>
             </QuestionnaireChoice>
           </QuestionnaireChoices>
-          <QuestionnaireError />
+          <QuestionnaireError>{t("examples.p4f41b389")}</QuestionnaireError>
         </QuestionnaireItem>
         <QuestionnaireNavigation />
       </Questionnaire>
@@ -149,32 +206,32 @@ function QuestionnaireDisabled() {
 }
 
 function QuestionnaireNoDescription() {
+  const { t, submitQuestionnaire } = useQuestionnaireForm()
+
   return (
-    <Example title="No description" containerClassName="md:col-span-2">
+    <Example title={t("examples.pf354c94f")} containerClassName="md:col-span-2">
       <Questionnaire
         className="mx-auto max-w-lg"
         defaultItem="task"
         items={taskItems}
         shortcuts="letters"
-        onSubmit={handleSubmit}
+        onSubmit={submitQuestionnaire}
       >
         <QuestionnaireProgress />
         <QuestionnaireItem name="task" required>
-          <QuestionnaireTitle>
-            What should the agent do next?
-          </QuestionnaireTitle>
+          <QuestionnaireTitle>{t("examples.pf7c4e8d2")}</QuestionnaireTitle>
           <QuestionnaireChoices>
             <QuestionnaireChoice value="inspect">
-              Inspect the codebase
+              {t("examples.p9a5803cc")}
             </QuestionnaireChoice>
             <QuestionnaireChoice value="implement">
-              Implement the change
+              {t("examples.p3a27e9bb")}
             </QuestionnaireChoice>
             <QuestionnaireChoice value="review">
-              Review the result
+              {t("examples.pffbe01c8")}
             </QuestionnaireChoice>
           </QuestionnaireChoices>
-          <QuestionnaireError />
+          <QuestionnaireError>{t("examples.p4f41b389")}</QuestionnaireError>
         </QuestionnaireItem>
         <QuestionnaireNavigation />
       </Questionnaire>
@@ -183,14 +240,16 @@ function QuestionnaireNoDescription() {
 }
 
 function QuestionnaireStandalone() {
+  const { t, submitQuestionnaire } = useQuestionnaireForm()
+
   return (
-    <Example title="Standalone" containerClassName="md:col-span-2">
+    <Example title={t("examples.p1d10323c")} containerClassName="md:col-span-2">
       <Questionnaire
         className="mx-auto max-w-lg"
         defaultItem="direction"
         items={questionnaireItems}
         shortcuts="letters"
-        onSubmit={handleSubmit}
+        onSubmit={submitQuestionnaire}
       >
         <QuestionnaireProgress />
         <QuestionnaireQuestions />
@@ -201,13 +260,15 @@ function QuestionnaireStandalone() {
 }
 
 function QuestionnaireCard() {
+  const { t, submitQuestionnaire } = useQuestionnaireForm()
+
   return (
-    <Example title="Card" containerClassName="md:col-span-2">
+    <Example title={t("examples.p4d4ce73b")} containerClassName="md:col-span-2">
       <Questionnaire
         defaultItem="direction"
         items={questionnaireItems}
         shortcuts="numbers"
-        onSubmit={handleSubmit}
+        onSubmit={submitQuestionnaire}
       >
         <QuestionnaireCardQuestions />
       </Questionnaire>
@@ -217,37 +278,42 @@ function QuestionnaireCard() {
 
 function QuestionnaireDialog() {
   const copyText = useCopy()
+  const { t, submitQuestionnaire } = useQuestionnaireForm()
 
   return (
     <Example
-      title="Dialog"
+      title={t("ui.pa31bda55")}
       className="items-center justify-center"
       containerClassName="md:col-span-2"
     >
       <DialogTrigger>
-        <Button variant="outline">Open questionnaire</Button>
+        <Button variant="outline">{t("examples.pb0f132cb")}</Button>
         <Dialog>
           <Questionnaire
             defaultItem="direction"
             items={questionnaireItems}
-            onSubmit={handleSubmit}
+            onSubmit={submitQuestionnaire}
           >
             <DialogHeader>
               <DialogTitle className="sr-only">
-                Plan an agent interface
+                {t("examples.p3e7e8787")}
               </DialogTitle>
               <DialogDescription className="sr-only">
-                Answer three questions to shape the next prototype.
+                {t("examples.p9f19ade4")}
               </DialogDescription>
               <QuestionnaireProgress
                 className="font-semibold tracking-widest text-foreground uppercase"
-                render={(props, state) => (
-                  <span {...props}>
-                    {copyText("Question {current} of {total}")
-                      .replace("{current}", String(state.current))
-                      .replace("{total}", String(state.total))}
-                  </span>
-                )}
+                render={(props, state) => {
+                  const label = copyText("Question {current} of {total}")
+                    .replace("{current}", String(state.current))
+                    .replace("{total}", String(state.total))
+
+                  return (
+                    <span {...props} aria-valuetext={label}>
+                      {label}
+                    </span>
+                  )
+                }}
               />
             </DialogHeader>
             <QuestionnaireQuestions />
@@ -262,6 +328,7 @@ function QuestionnaireDialog() {
 }
 
 function QuestionnaireCardQuestions() {
+  const { t } = useTranslations()
   const directionTitleId = React.useId()
   const signalsTitleId = React.useId()
   const timingTitleId = React.useId()
@@ -276,10 +343,10 @@ function QuestionnaireCardQuestions() {
         <Card className="mx-auto w-full max-w-lg">
           <CardHeader>
             <QuestionnaireTitle id={directionTitleId} render={<CardTitle />}>
-              What should we prototype next?
+              {t("examples.pebfc0a32")}
             </QuestionnaireTitle>
             <QuestionnaireDescription render={<CardDescription />}>
-              Choose one direction or write another answer.
+              {t("examples.pf2e4af45")}
             </QuestionnaireDescription>
             <CardAction>
               <QuestionnaireProgress />
@@ -288,29 +355,29 @@ function QuestionnaireCardQuestions() {
           <CardContent>
             <QuestionnaireChoices>
               <QuestionnaireChoice value="delegation">
-                <span className="font-medium">Sub-agent delegation</span>
+                <span className="font-medium">{t("examples.p556f20cb")}</span>
                 <QuestionnaireChoiceDescription>
-                  Show when work is delegated and what comes back.
+                  {t("examples.p3cfc663d")}
                 </QuestionnaireChoiceDescription>
               </QuestionnaireChoice>
               <QuestionnaireChoice value="questions">
-                <span className="font-medium">Question prompts</span>
+                <span className="font-medium">{t("examples.p4c144fe0")}</span>
                 <QuestionnaireChoiceDescription>
-                  Show choices while the agent waits for input.
+                  {t("examples.p923e1fa7")}
                 </QuestionnaireChoiceDescription>
               </QuestionnaireChoice>
               <QuestionnaireChoice value="both">
-                <span className="font-medium">Both together</span>
+                <span className="font-medium">{t("examples.p1f60d73f")}</span>
                 <QuestionnaireChoiceDescription>
-                  Explore one unified interaction pattern.
+                  {t("examples.p4e3e07af")}
                 </QuestionnaireChoiceDescription>
               </QuestionnaireChoice>
               <QuestionnaireInput
-                aria-label="Another direction"
-                placeholder="Type another direction…"
+                aria-label={t("examples.pddc6257e")}
+                placeholder={t("examples.p4743f180")}
               />
             </QuestionnaireChoices>
-            <QuestionnaireError />
+            <QuestionnaireError>{t("examples.p4f41b389")}</QuestionnaireError>
           </CardContent>
           <CardFooter>
             <QuestionnaireNavigation />
@@ -325,10 +392,10 @@ function QuestionnaireCardQuestions() {
         <Card className="mx-auto w-full max-w-lg">
           <CardHeader>
             <QuestionnaireTitle id={signalsTitleId} render={<CardTitle />}>
-              What should every progress update include?
+              {t("examples.pe554c177")}
             </QuestionnaireTitle>
             <QuestionnaireDescription render={<CardDescription />}>
-              Select all that apply, or skip this question.
+              {t("examples.p6128b221")}
             </QuestionnaireDescription>
             <CardAction>
               <QuestionnaireProgress />
@@ -337,14 +404,16 @@ function QuestionnaireCardQuestions() {
           <CardContent>
             <QuestionnaireChoices>
               <QuestionnaireChoice value="progress">
-                Progress
+                {t("examples.p1b90271d")}
               </QuestionnaireChoice>
               <QuestionnaireChoice value="decisions">
-                Decisions
+                {t("examples.paf2f32cc")}
               </QuestionnaireChoice>
-              <QuestionnaireChoice value="risks">Risks</QuestionnaireChoice>
+              <QuestionnaireChoice value="risks">
+                {t("examples.p92ddd0d2")}
+              </QuestionnaireChoice>
             </QuestionnaireChoices>
-            <QuestionnaireError />
+            <QuestionnaireError>{t("examples.p8d57f289")}</QuestionnaireError>
           </CardContent>
           <CardFooter>
             <QuestionnaireNavigation />
@@ -355,10 +424,10 @@ function QuestionnaireCardQuestions() {
         <Card className="mx-auto w-full max-w-lg">
           <CardHeader>
             <QuestionnaireTitle id={timingTitleId} render={<CardTitle />}>
-              When should this be revisited?
+              {t("examples.pafcd1140")}
             </QuestionnaireTitle>
             <QuestionnaireDescription render={<CardDescription />}>
-              Choose when this should be revisited.
+              {t("examples.p4709c75e")}
             </QuestionnaireDescription>
             <CardAction>
               <QuestionnaireProgress />
@@ -366,15 +435,17 @@ function QuestionnaireCardQuestions() {
           </CardHeader>
           <CardContent>
             <QuestionnaireChoices>
-              <QuestionnaireChoice value="week">This week</QuestionnaireChoice>
+              <QuestionnaireChoice value="week">
+                {t("examples.p7b72883e")}
+              </QuestionnaireChoice>
               <QuestionnaireChoice value="cycle">
-                Next cycle
+                {t("examples.p18c1c3d5")}
               </QuestionnaireChoice>
               <QuestionnaireChoice value="later">
-                Revisit later
+                {t("examples.pbdc966c2")}
               </QuestionnaireChoice>
             </QuestionnaireChoices>
-            <QuestionnaireError />
+            <QuestionnaireError>{t("examples.p4f41b389")}</QuestionnaireError>
           </CardContent>
           <CardFooter>
             <QuestionnaireNavigation />
@@ -386,91 +457,88 @@ function QuestionnaireCardQuestions() {
 }
 
 function QuestionnaireQuestions() {
+  const { t } = useTranslations()
   return (
     <>
       <QuestionnaireItem name="direction" required>
-        <QuestionnaireTitle>What should we prototype next?</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.pebfc0a32")}</QuestionnaireTitle>
         <QuestionnaireDescription>
-          Choose one direction or write another answer.
+          {t("examples.pf2e4af45")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="delegation">
-            <span className="font-medium">Sub-agent delegation</span>
+            <span className="font-medium">{t("examples.p556f20cb")}</span>
             <QuestionnaireChoiceDescription>
-              Show when work is delegated and what comes back.
+              {t("examples.p3cfc663d")}
             </QuestionnaireChoiceDescription>
           </QuestionnaireChoice>
           <QuestionnaireChoice value="questions">
-            <span className="font-medium">Question prompts</span>
+            <span className="font-medium">{t("examples.p4c144fe0")}</span>
             <QuestionnaireChoiceDescription>
-              Show choices while the agent waits for input.
+              {t("examples.p923e1fa7")}
             </QuestionnaireChoiceDescription>
           </QuestionnaireChoice>
           <QuestionnaireChoice value="both">
-            <span className="font-medium">Both together</span>
+            <span className="font-medium">{t("examples.p1f60d73f")}</span>
             <QuestionnaireChoiceDescription>
-              Explore one unified interaction pattern.
+              {t("examples.p4e3e07af")}
             </QuestionnaireChoiceDescription>
           </QuestionnaireChoice>
           <QuestionnaireInput
-            aria-label="Another direction"
-            placeholder="Type another direction…"
+            aria-label={t("examples.pddc6257e")}
+            placeholder={t("examples.p4743f180")}
           />
         </QuestionnaireChoices>
-        <QuestionnaireError />
+        <QuestionnaireError>{t("examples.p4f41b389")}</QuestionnaireError>
       </QuestionnaireItem>
       <QuestionnaireItem name="signals" multiple>
-        <QuestionnaireTitle>
-          What should every progress update include?
-        </QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.pe554c177")}</QuestionnaireTitle>
         <QuestionnaireDescription>
-          Select all that apply, or skip this question.
+          {t("examples.p6128b221")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="progress">Progress</QuestionnaireChoice>
-          <QuestionnaireChoice value="decisions">Decisions</QuestionnaireChoice>
-          <QuestionnaireChoice value="risks">Risks</QuestionnaireChoice>
+          <QuestionnaireChoice value="progress">
+            {t("examples.p1b90271d")}
+          </QuestionnaireChoice>
+          <QuestionnaireChoice value="decisions">
+            {t("examples.paf2f32cc")}
+          </QuestionnaireChoice>
+          <QuestionnaireChoice value="risks">
+            {t("examples.p92ddd0d2")}
+          </QuestionnaireChoice>
         </QuestionnaireChoices>
-        <QuestionnaireError />
+        <QuestionnaireError>{t("examples.p8d57f289")}</QuestionnaireError>
       </QuestionnaireItem>
       <QuestionnaireItem name="timing" required>
-        <QuestionnaireTitle>When should this be revisited?</QuestionnaireTitle>
+        <QuestionnaireTitle>{t("examples.pafcd1140")}</QuestionnaireTitle>
         <QuestionnaireDescription>
-          Choose when this should be revisited.
+          {t("examples.p4709c75e")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
-          <QuestionnaireChoice value="week">This week</QuestionnaireChoice>
-          <QuestionnaireChoice value="cycle">Next cycle</QuestionnaireChoice>
-          <QuestionnaireChoice value="later">Revisit later</QuestionnaireChoice>
+          <QuestionnaireChoice value="week">
+            {t("examples.p7b72883e")}
+          </QuestionnaireChoice>
+          <QuestionnaireChoice value="cycle">
+            {t("examples.p18c1c3d5")}
+          </QuestionnaireChoice>
+          <QuestionnaireChoice value="later">
+            {t("examples.pbdc966c2")}
+          </QuestionnaireChoice>
         </QuestionnaireChoices>
-        <QuestionnaireError />
+        <QuestionnaireError>{t("examples.p4f41b389")}</QuestionnaireError>
       </QuestionnaireItem>
     </>
   )
 }
 
 function QuestionnaireNavigation() {
+  const { t } = useTranslations()
   return (
     <QuestionnaireActions className="w-full">
-      <QuestionnairePrevious />
-      <QuestionnaireSkip />
-      <QuestionnaireNext>Next</QuestionnaireNext>
-      <QuestionnaireSubmit>Save answers</QuestionnaireSubmit>
+      <QuestionnairePrevious>{t("examples.previous")}</QuestionnairePrevious>
+      <QuestionnaireSkip>{t("examples.p3da47453")}</QuestionnaireSkip>
+      <QuestionnaireNext>{t("examples.next")}</QuestionnaireNext>
+      <QuestionnaireSubmit>{t("examples.p49ff4717")}</QuestionnaireSubmit>
     </QuestionnaireActions>
   )
-}
-
-function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-  event.preventDefault()
-
-  const formData = new FormData(event.currentTarget)
-  const values = {
-    direction: formData.get("direction"),
-    signals: formData.getAll("signals"),
-    timing: formData.get("timing"),
-  }
-
-  toast("Questionnaire submitted", {
-    description: `Direction: ${values.direction ?? "None"} · Progress signals: ${values.signals.join(", ") || "None"} · Timing: ${values.timing ?? "None"}`,
-  })
 }

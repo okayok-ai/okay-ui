@@ -1,8 +1,8 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { CircleCheckIcon, CircleIcon, RouteIcon } from "lucide-react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Trace,
   TraceCollapsible,
@@ -32,7 +32,11 @@ export function PlanDescription() {
               <RouteIcon />
             </TraceIcon>
             <TraceTitle>{t("examples.p63ec3ba7")}</TraceTitle>
-            <TraceDescription>1 of {steps.length} done</TraceDescription>
+            <TraceDescription>
+              {t("examples.pe65ef281")
+                .replace("{done}", "1")
+                .replace("{total}", String(steps.length))}
+            </TraceDescription>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent className="flex flex-col gap-3">

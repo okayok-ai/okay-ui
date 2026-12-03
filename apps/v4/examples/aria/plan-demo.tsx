@@ -10,6 +10,7 @@ import {
 } from "lucide-react"
 
 import { createChat, getMessageText } from "@/lib/ai"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/aria-rhea/ui/bubble"
 import { Button } from "@/styles/aria-rhea/ui/button"
 import { Message, MessageContent } from "@/styles/aria-rhea/ui/message"
@@ -77,6 +78,7 @@ function PlanRow({
   plan: PlanPart["data"]
   streaming: boolean
 }) {
+  const { t } = useTranslations()
   const done = plan.steps.filter((step) => step.status === "done").length
   const running = streaming && done < plan.steps.length
 
@@ -89,7 +91,9 @@ function PlanRow({
           </TraceIcon>
           <TraceTitle>{plan.title}</TraceTitle>
           <TraceDescription>
-            {done} of {plan.steps.length} done
+            {t("examples.pe65ef281")
+              .replace("{done}", String(done))
+              .replace("{total}", String(plan.steps.length))}
           </TraceDescription>
         </TraceLine>
       </TraceCollapsibleTrigger>
