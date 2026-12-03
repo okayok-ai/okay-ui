@@ -3004,5 +3004,14 @@
   "sera.openActionsFor": "Open actions for {title}",
   "sera.byAuthor": "By {author}",
   "typeset.description": "Typography for markdown you don't control.",
-  "sera.metric.unique": "Unique"
+  "sera.metric.unique": "Unique",
+  "typeset.item.docs": "Docs",
+  "typeset.item.changelog": "Changelog",
+  "typeset.measure": "Measure",
+  "typeset.heading": "Heading",
+  "typeset.body": "Body",
+  "typeset.size": "Size",
+  "typeset.leading": "Leading",
+  "typeset.flow": "Flow",
+  "typeset.previewTitle": "typeset preview"
 }

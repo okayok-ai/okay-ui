@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   TYPESET_COMMAND_MESSAGE,
   type TypesetCommand,
@@ -29,6 +31,7 @@ function isSameParams(a: TypesetSearchParams | null, b: TypesetSearchParams) {
 }
 
 export function TypesetPreview() {
+  const { t } = useTranslations()
   const [params] = useTypesetSearchParams()
   const override = usePreviewOverrideValue()
   const { shuffle, reset } = useShuffle()
@@ -130,7 +133,7 @@ export function TypesetPreview() {
       <iframe
         ref={iframeRef}
         src={previewUrl}
-        title="typeset preview"
+        title={t("typeset.previewTitle")}
         className="size-full"
       />
       <TypesetToolbar />

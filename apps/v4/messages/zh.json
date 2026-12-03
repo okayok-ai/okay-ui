@@ -3004,5 +3004,14 @@
   "sera.openActionsFor": "打开「{title}」的操作",
   "sera.byAuthor": "作者 {author}",
   "typeset.description": "为你无法控制的 Markdown 排版。",
-  "sera.metric.unique": "独立访客"
+  "sera.metric.unique": "独立访客",
+  "typeset.item.docs": "文档",
+  "typeset.item.changelog": "更新日志",
+  "typeset.measure": "行宽",
+  "typeset.heading": "标题",
+  "typeset.body": "正文",
+  "typeset.size": "字号",
+  "typeset.leading": "行距",
+  "typeset.flow": "段距",
+  "typeset.previewTitle": "排版预览"
 }

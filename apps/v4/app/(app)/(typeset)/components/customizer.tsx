@@ -99,7 +99,7 @@ export function TypesetCustomizer() {
           {/* Below ~60ch the viewport already constrains width, so measure
               does nothing: hide it. */}
           <OptionPicker
-            label="Measure"
+            label={t("typeset.measure")}
             className="max-[28rem]:hidden"
             isMobile={isMobile}
             anchorRef={anchorRef}
@@ -111,13 +111,13 @@ export function TypesetCustomizer() {
           />
           <FieldSeparator className="hidden md:block" />
           <FontPicker
-            label="Heading"
+            label={t("typeset.heading")}
             param="heading"
             isMobile={isMobile}
             anchorRef={anchorRef}
           />
           <FontPicker
-            label="Body"
+            label={t("typeset.body")}
             param="body"
             isMobile={isMobile}
             anchorRef={anchorRef}
@@ -130,7 +130,7 @@ export function TypesetCustomizer() {
           />
           <FieldSeparator className="hidden md:block" />
           <OptionPicker
-            label="Size"
+            label={t("typeset.size")}
             isMobile={isMobile}
             anchorRef={anchorRef}
             param="scale"
@@ -140,7 +140,7 @@ export function TypesetCustomizer() {
             onChange={(scale) => setParams({ scale })}
           />
           <OptionPicker
-            label="Leading"
+            label={t("typeset.leading")}
             isMobile={isMobile}
             anchorRef={anchorRef}
             param="leading"
@@ -150,7 +150,7 @@ export function TypesetCustomizer() {
             onChange={(leading) => setParams({ leading })}
           />
           <OptionPicker
-            label="Flow"
+            label={t("typeset.flow")}
             isMobile={isMobile}
             anchorRef={anchorRef}
             param="flow"
