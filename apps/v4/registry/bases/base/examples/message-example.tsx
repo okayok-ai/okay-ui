@@ -253,8 +253,7 @@ function MessageWithAvatar() {
           <MessageContent>
             <Bubble variant="muted">
               <BubbleContent>
-                I checked the latest deployment and found the build failed
-                during dependency installation.
+                {t("examples.paragraph.g003")}
               </BubbleContent>
             </Bubble>
           </MessageContent>
@@ -289,8 +288,7 @@ function MessageWithAvatar() {
             <Bubble variant="muted">
               <BubbleContent className="space-y-2">
                 <div>
-                  I checked the latest deployment and found the build failed
-                  during dependency installation.
+                  {t("examples.paragraph.g003")}
                 </div>
                 <div>{t("examples.more.m058")}</div>
               </BubbleContent>
@@ -566,8 +564,7 @@ function MessageHeaderFooter() {
             <MessageHeader>{t("examples.more.m064")}</MessageHeader>
             <Bubble variant="ghost">
               <BubbleContent>
-                Ghost messages keep long-form assistant notes aligned with the
-                surrounding text instead of adding a frame.
+                {t("examples.paragraph.g031")}
               </BubbleContent>
             </Bubble>
             <MessageFooter className="gap-2">

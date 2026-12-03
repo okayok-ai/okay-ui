@@ -91,8 +91,7 @@ function HoverCardInDialog() {
                   {t("examples.hoverCard.hoverCard")}
                 </h4>
                 <p className="style-sera:leading-relaxed">
-                  This hover card appears inside a dialog. Hover over the button
-                  to see it.
+                  {t("examples.paragraph.g030")}
                 </p>
               </div>
             </HoverCardContent>

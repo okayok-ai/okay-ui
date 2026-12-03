@@ -275,7 +275,7 @@ function AccordionInCard() {
         <CardHeader>
           <CardTitle>{t("examples.accordion.subscriptionAndBilling")}</CardTitle>
           <CardDescription>
-            Common questions about your account, plans, and payments
+            {t("examples.paragraph.g037")}
           </CardDescription>
         </CardHeader>
         <CardContent>

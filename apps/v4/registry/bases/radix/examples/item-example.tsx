@@ -1581,8 +1581,7 @@ function ItemHeaderExamples() {
         <ItemContent>
           <ItemTitle>{t("examples.more.m035")}</ItemTitle>
           <ItemDescription>
-            A comprehensive collection of reusable UI components for building
-            consistent interfaces.
+            {t("examples.paragraph.g018")}
           </ItemDescription>
         </ItemContent>
       </Item>
@@ -1593,8 +1592,7 @@ function ItemHeaderExamples() {
         <ItemContent>
           <ItemTitle>{t("examples.more.m036")}</ItemTitle>
           <ItemDescription>
-            Track performance metrics and engagement rates across all marketing
-            channels.
+            {t("examples.paragraph.g019")}
           </ItemDescription>
         </ItemContent>
       </Item>
@@ -1605,8 +1603,7 @@ function ItemHeaderExamples() {
         <ItemContent>
           <ItemTitle>{t("ui.apiDocumentation")}</ItemTitle>
           <ItemDescription>
-            Complete reference guide for all available endpoints and
-            authentication methods.
+            {t("examples.paragraph.g020")}
           </ItemDescription>
         </ItemContent>
       </Item>
@@ -1623,8 +1620,7 @@ function ItemFooterExamples() {
         <ItemContent>
           <ItemTitle>{t("examples.more.m037")}</ItemTitle>
           <ItemDescription>
-            Financial overview including revenue, expenses, and growth metrics
-            for the fourth quarter.
+            {t("examples.paragraph.g021")}
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
@@ -1637,8 +1633,7 @@ function ItemFooterExamples() {
         <ItemContent>
           <ItemTitle>{t("examples.more.m038")}</ItemTitle>
           <ItemDescription>
-            Insights from interviews and surveys conducted with 50+ users across
-            different demographics.
+            {t("examples.paragraph.g022")}
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
@@ -1651,8 +1646,7 @@ function ItemFooterExamples() {
         <ItemContent>
           <ItemTitle>{t("examples.more.m039")}</ItemTitle>
           <ItemDescription>
-            Planned features and improvements scheduled for the next three
-            months.
+            {t("examples.paragraph.g023")}
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
@@ -1674,8 +1668,7 @@ function ItemHeaderAndFooterExamples() {
         <ItemContent>
           <ItemTitle>{t("examples.more.m041")}</ItemTitle>
           <ItemDescription>
-            Complete overhaul of the company website with modern design
-            principles and improved user experience.
+            {t("examples.paragraph.g024")}
           </ItemDescription>
         </ItemContent>
         <ItemFooter>
@@ -1691,8 +1684,7 @@ function ItemHeaderAndFooterExamples() {
         <ItemContent>
           <ItemTitle>{t("examples.more.m043")}</ItemTitle>
           <ItemDescription>
-            Building a cross-platform mobile application for iOS and Android
-            with React Native.
+            {t("examples.paragraph.g025")}
           </ItemDescription>
         </ItemContent>
         <ItemFooter>

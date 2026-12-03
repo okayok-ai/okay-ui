@@ -110,8 +110,7 @@ function TooltipLongContent() {
           {t("examples.item.showTooltip")}
         </TooltipTrigger>
         <TooltipContent>
-          To learn more about how this works, check out the docs. If you have
-          any questions, please reach out to us.
+          {t("examples.paragraph.g007")}
         </TooltipContent>
       </Tooltip>
     </Example>

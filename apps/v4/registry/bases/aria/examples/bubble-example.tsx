@@ -43,32 +43,27 @@ function BubbleVariants() {
       <div className="flex w-full max-w-md flex-col gap-8">
         <Bubble>
           <BubbleContent>
-            Default bubbles use the primary color for the active user side of a
-            chat.
+            {t("examples.paragraph.g010")}
           </BubbleContent>
         </Bubble>
         <Bubble variant="secondary">
           <BubbleContent>
-            Secondary bubbles are the standard neutral surface for assistant and
-            conversation content.
+            {t("examples.paragraph.g011")}
           </BubbleContent>
         </Bubble>
         <Bubble variant="muted">
           <BubbleContent>
-            Muted bubbles lower the emphasis for quiet system notes or for
-            displaying supporting content.
+            {t("examples.paragraph.g012")}
           </BubbleContent>
         </Bubble>
         <Bubble variant="tinted" align="end">
           <BubbleContent>
-            Tinted bubbles use a softer primary tint when primary fill is too
-            strong.
+            {t("examples.paragraph.g013")}
           </BubbleContent>
         </Bubble>
         <Bubble variant="outline">
           <BubbleContent>
-            Outline bubbles can be used to frame message content and give it a
-            border.
+            {t("examples.paragraph.g014")}
           </BubbleContent>
         </Bubble>
         <Bubble variant="destructive">
@@ -104,8 +99,7 @@ function BubbleSizes() {
         </Bubble>
         <Bubble>
           <BubbleContent>
-            This bubble has multiple lines. It should wrap to the next line and
-            you should see a different radius on the corners.
+            {t("examples.paragraph.g015")}
           </BubbleContent>
         </Bubble>
         <Bubble>
@@ -447,15 +441,12 @@ function BubbleAlignment() {
         </Bubble>
         <Bubble variant="muted">
           <BubbleContent>
-            This multiline bubble is aligned to the start. The corners should
-            adjust when the text wraps to show the grouped side of the
-            conversation.
+            {t("examples.paragraph.g016")}
           </BubbleContent>
         </Bubble>
         <Bubble align="end">
           <BubbleContent>
-            This multiline bubble is aligned to the end. It should sit on the
-            opposite side with the matching corner radius for wrapped text.
+            {t("examples.paragraph.g017")}
           </BubbleContent>
         </Bubble>
       </div>

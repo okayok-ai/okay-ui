@@ -89,12 +89,10 @@ function CardContentEdgeToEdge() {
         <CardContent className="-mb-(--card-spacing) px-0">
           <div className="max-h-48 space-y-4 overflow-y-scroll border-t bg-muted/50 px-(--card-spacing) py-4 text-sm leading-relaxed">
             <p>
-              These terms govern your use of the workspace, including access to
-              shared documents, project files, and collaboration tools.
+              {t("examples.paragraph.g032")}
             </p>
             <p>
-              You are responsible for the content you upload and for ensuring
-              that your team has the appropriate permissions to view or edit it.
+              {t("examples.paragraph.g033")}
             </p>
             <p>
               We may update features or limits as the service evolves. When
@@ -102,8 +100,7 @@ function CardContentEdgeToEdge() {
               workspace administrators.
             </p>
             <p>
-              By continuing, you agree to keep your account credentials secure
-              and to follow your organization&apos;s acceptable use policies.
+              {t("examples.paragraph.g034")}
             </p>
           </div>
         </CardContent>
@@ -379,8 +376,7 @@ function CardHeaderWithBorder() {
         </CardHeader>
         <CardContent>
           <p>
-            The header has a border-b class applied, creating a visual
-            separation between the header and content sections.
+            {t("examples.paragraph.g004")}
           </p>
         </CardContent>
       </Card>
@@ -396,8 +392,7 @@ function CardFooterWithBorder() {
       <Card className="mx-auto w-full max-w-sm">
         <CardContent>
           <p>
-            The footer has a border-t class applied, creating a visual
-            separation between the content and footer sections.
+            {t("examples.paragraph.g005")}
           </p>
         </CardContent>
         <CardFooter className="border-t">
@@ -478,8 +473,7 @@ function CardHeaderWithBorderSmall() {
         </CardHeader>
         <CardContent>
           <p>
-            The header has a border-b class applied, creating a visual
-            separation between the header and content sections.
+            {t("examples.paragraph.g004")}
           </p>
         </CardContent>
       </Card>
@@ -495,8 +489,7 @@ function CardFooterWithBorderSmall() {
       <Card size="sm" className="mx-auto w-full max-w-sm">
         <CardContent>
           <p>
-            The footer has a border-t class applied, creating a visual
-            separation between the content and footer sections.
+            {t("examples.paragraph.g005")}
           </p>
         </CardContent>
         <CardFooter className="border-t">

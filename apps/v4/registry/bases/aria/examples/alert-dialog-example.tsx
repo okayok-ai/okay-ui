@@ -51,8 +51,7 @@ function AlertDialogBasic() {
           <AlertDialogHeader>
             <AlertDialogTitle>{t("examples.sure")}</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete your
-              account and remove your data from our servers.
+              {t("examples.paragraph.g002")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -107,8 +106,7 @@ function AlertDialogWithMedia() {
             </AlertDialogMedia>
             <AlertDialogTitle>{t("examples.sure")}</AlertDialogTitle>
             <AlertDialogDescription>
-              This will permanently delete your account and remove your data
-              from our servers.
+              {t("examples.paragraph.g028")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -208,8 +206,7 @@ function AlertDialogInDialog() {
                 <AlertDialogHeader>
                   <AlertDialogTitle>{t("examples.sure")}</AlertDialogTitle>
                   <AlertDialogDescription>
-                    This action cannot be undone. This will permanently delete
-                    your account and remove your data from our servers.
+                    {t("examples.paragraph.g002")}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>

@@ -355,8 +355,7 @@ export function Demo() {
                         {t("homeCards.allowAccessory")}
                       </AlertDialogTitle>
                       <AlertDialogDescription>
-                        Do you want to allow the USB accessory to connect to
-                        this device and your data?
+                        {t("examples.paragraph.g026")}
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>

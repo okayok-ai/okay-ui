@@ -126,8 +126,7 @@ function SpinnerInEmpty() {
           </EmptyMedia>
           <EmptyTitle>{t("examples.empty.noProjectsYet")}</EmptyTitle>
           <EmptyDescription>
-            You haven&apos;t created any projects yet. Get started by creating
-            your first project.
+            {t("examples.paragraph.g001")}
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>

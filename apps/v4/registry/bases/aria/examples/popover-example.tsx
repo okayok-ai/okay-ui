@@ -184,8 +184,7 @@ function PopoverInDialog() {
               <PopoverHeader>
                 <PopoverTitle>{t("examples.more.m069")}</PopoverTitle>
                 <PopoverDescription>
-                  This popover appears inside a dialog. Click the button to open
-                  it.
+                  {t("examples.paragraph.g029")}
                 </PopoverDescription>
               </PopoverHeader>
             </Popover>

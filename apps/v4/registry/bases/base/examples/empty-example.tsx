@@ -44,8 +44,7 @@ function EmptyBasic() {
         <EmptyHeader>
           <EmptyTitle>{t("examples.empty.noProjectsYet")}</EmptyTitle>
           <EmptyDescription>
-            You haven&apos;t created any projects yet. Get started by creating
-            your first project.
+            {t("examples.paragraph.g001")}
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
@@ -119,8 +118,7 @@ function EmptyWithBorder() {
         <EmptyHeader>
           <EmptyTitle>{t("ui.notFound.notFound404")}</EmptyTitle>
           <EmptyDescription>
-            The page you&apos;re looking for doesn&apos;t exist. Try searching
-            for what you need below.
+            {t("examples.paragraph.g006")}
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
@@ -195,8 +193,7 @@ function EmptyWithMutedBackgroundAlt() {
         <EmptyHeader>
           <EmptyTitle>{t("ui.notFound.notFound404")}</EmptyTitle>
           <EmptyDescription>
-            The page you&apos;re looking for doesn&apos;t exist. Try searching
-            for what you need below.
+            {t("examples.paragraph.g006")}
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
@@ -241,8 +238,7 @@ function EmptyInCard() {
           </EmptyMedia>
           <EmptyTitle>{t("examples.empty.noProjectsYet")}</EmptyTitle>
           <EmptyDescription>
-            You haven&apos;t created any projects yet. Get started by creating
-            your first project.
+            {t("examples.paragraph.g001")}
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>

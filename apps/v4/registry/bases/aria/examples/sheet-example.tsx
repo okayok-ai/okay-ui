@@ -74,8 +74,7 @@ function SheetNoCloseButton() {
           <SheetHeader>
             <SheetTitle>{t("examples.noCloseButton")}</SheetTitle>
             <SheetDescription>
-              This sheet doesn&apos;t have a close button in the top-right
-              corner. You can only close it using the button below.
+              {t("examples.paragraph.g009")}
             </SheetDescription>
           </SheetHeader>
         </Sheet>

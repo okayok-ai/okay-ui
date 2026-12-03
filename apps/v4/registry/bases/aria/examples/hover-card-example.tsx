@@ -84,8 +84,7 @@ function HoverCardInDialog() {
               <div className="flex flex-col style-vega:gap-2 style-nova:gap-1.5 style-lyra:gap-1 style-maia:gap-2 style-mira:gap-1 style-luma:gap-2">
                 <h4 className="font-medium">{t("examples.hoverCard.hoverCard")}</h4>
                 <p>
-                  This hover card appears inside a dialog. Hover over the button
-                  to see it.
+                  {t("examples.paragraph.g030")}
                 </p>
               </div>
             </HoverCard>

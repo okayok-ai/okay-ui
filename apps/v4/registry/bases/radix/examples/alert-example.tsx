@@ -248,8 +248,7 @@ function AlertExample4() {
           />
           <AlertTitle>{t("examples.item.markedSpam")}</AlertTitle>
           <AlertDescription>
-            This is a very long alert title that demonstrates how the component
-            handles extended text content.
+            {t("examples.paragraph.g038")}
           </AlertDescription>
           <AlertAction>
             <Badge variant="secondary">{t("examples.shared.badge")}</Badge>

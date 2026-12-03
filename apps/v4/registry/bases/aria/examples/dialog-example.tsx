@@ -185,8 +185,7 @@ function DialogNoCloseButton() {
           <DialogHeader>
             <DialogTitle>{t("examples.noCloseButton")}</DialogTitle>
             <DialogDescription>
-              This dialog doesn&apos;t have a close button in the top-right
-              corner.
+              {t("examples.paragraph.g008")}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

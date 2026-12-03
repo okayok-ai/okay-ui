@@ -126,8 +126,7 @@ function CardExample() {
                 </AlertDialogMedia>
                 <AlertDialogTitle>{t("homeCards.allowAccessory")}</AlertDialogTitle>
                 <AlertDialogDescription>
-                  Do you want to allow the USB accessory to connect to this
-                  device?
+                  {t("examples.paragraph.g027")}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
