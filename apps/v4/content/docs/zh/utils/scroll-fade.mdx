@@ -1,0 +1,176 @@
+---
+title: scroll-fade
+description: 给滚动容器边缘加上淡出效果的工具。
+---
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="scroll-fade-demo"
+  previewClassName="h-auto"
+/>
+
+## 安装
+
+如果项目是用 `npx shadcn@latest init` 初始化的，就已经有 `scroll-fade`。它随 `shadcn` 包提供，CLI 会在全局 CSS 里引入。
+
+否则，安装 `shadcn` 包：
+
+```bash
+npm install shadcn
+```
+
+然后在全局 CSS 里引入这些工具：
+
+```css
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+```
+
+## 用法
+
+| 类名                             | 样式                                                                                                              |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `scroll-fade`                     | `mask-image: var(--scroll-fade-mask, var(--scroll-fade-block));` <br /> `animation-timeline: scroll(self y);`       |
+| `scroll-fade-y`                   | `mask-image: var(--scroll-fade-mask, var(--scroll-fade-block));` <br /> `animation-timeline: scroll(self y);`       |
+| `scroll-fade-x`                   | `mask-image: var(--scroll-fade-mask, var(--scroll-fade-inline));` <br /> `animation-timeline: scroll(self inline);` |
+| `scroll-fade-t`                   | 顶部边缘的淡出遮罩。<br /> `animation-timeline: scroll(self y);`                                             |
+| `scroll-fade-b`                   | 底部边缘的淡出遮罩。<br /> `animation-timeline: scroll(self y);`                                          |
+| `scroll-fade-l`                   | 左侧边缘的淡出遮罩。<br /> `animation-timeline: scroll(self x);`                                            |
+| `scroll-fade-r`                   | 右侧边缘的淡出遮罩。<br /> `animation-timeline: scroll(self x);`                                           |
+| `scroll-fade-s`                   | 起始边的淡出遮罩，在 RTL 下会镜像。<br /> `animation-timeline: scroll(self inline);`                      |
+| `scroll-fade-e`                   | 结束边的淡出遮罩，在 RTL 下会镜像。<br /> `animation-timeline: scroll(self inline);`                        |
+| `scroll-fade-<number>`            | `--scroll-fade-size: calc(var(--spacing) * <number>);`                                                              |
+| `scroll-fade-[<value>]`           | `--scroll-fade-size: <value>;`                                                                                      |
+| `scroll-fade-{t,b,s,e}-<number>`  | `--scroll-fade-{t,b,s,e}-size: calc(var(--spacing) * <number>);`                                                    |
+| `scroll-fade-{t,b,s,e}-[<value>]` | `--scroll-fade-{t,b,s,e}-size: <value>;`                                                                            |
+| `scroll-fade-none`                | `--scroll-fade-mask: none;`                                                                                         |
+
+把 `scroll-fade` 或 `scroll-fade-y` 加到滚动容器上，也就是带 `overflow-y-auto` 的那个元素。
+
+```tsx
+<div className="scroll-fade overflow-y-auto">{/* ... */}</div>
+```
+
+淡出会跟着滚动位置变化：
+
+- 停在顶部时，上沿清晰，下沿淡出，提示下面还有内容。
+- 滚动过程中，上沿也会淡出，中间两边都保持淡出。
+- 滚到底时，下沿变清晰，表示已经到最后一项。
+
+淡出用 `mask-image` 实现，溶解的是内容本身，而不是盖一层颜色。遮罩从透明线性过渡到黑色，所以不用配置就能适配任何背景。滚动区域如果在卡片里，把背景和边框放在外层，`scroll-fade` 放在内层滚动容器上，这样淡出的是内容，不是卡片。
+
+[`ScrollArea`](/docs/components/scroll-area) 和 [`MessageScroller`](/docs/components/message-scroller) 可以在可滚动的 viewport 上使用 `scroll-fade`。
+
+## 没有溢出就没有淡出
+
+内容没有溢出时不会显示淡出。任何列表都可以直接加 `scroll-fade`，不用先判断它会不会滚动。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="scroll-fade-overflow"
+  previewClassName="h-auto"
+/>
+
+## 横向滚动
+
+横向滚动的容器使用 `scroll-fade-x`，也就是带 `overflow-x-auto` 的那个元素。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="scroll-fade-horizontal"
+  previewClassName="h-64"
+/>
+
+```tsx
+<div className="flex scroll-fade-x overflow-x-auto">{/* ... */}</div>
+```
+
+横向淡出会跟着方向走。RTL 布局里，清晰边和淡出边会跟着阅读方向，不用额外 class。`scroll-fade-<number>` 和 `scroll-fade-none` 在两个轴上用法相同。
+
+## 单边淡出
+
+只想让一条边跟着滚动位置变化时，用单边工具类。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="scroll-fade-edge"
+  previewClassName="h-auto"
+/>
+
+```tsx
+<div className="scroll-fade-b overflow-y-auto">{/* ... */}</div>
+```
+
+单边工具类会跟着滚动变化。离开起点后，起始边淡入；到达终点时，结束边淡出。物理边用 `scroll-fade-t`、`scroll-fade-b`、`scroll-fade-l`、`scroll-fade-r`。会在 RTL 下镜像的逻辑行内边用 `scroll-fade-s` 和 `scroll-fade-e`。
+
+## 淡出尺寸
+
+淡出深度默认是容器的 `12%`，上限 `40px`，避免很高的滚动区域太显眼。要用间距刻度设成固定尺寸，用 `scroll-fade-<number>`，和 `scroll-mt-<number>` 一样。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="scroll-fade-size"
+  previewClassName="h-auto"
+/>
+
+```tsx
+<div className="scroll-fade overflow-y-auto scroll-fade-24">{/* ... */}</div>
+```
+
+一次性的值可以用任意长度或百分比：
+
+```tsx
+<div className="scroll-fade overflow-y-auto scroll-fade-[15%]">{/* ... */}</div>
+```
+
+两边淡出深度不一样时，用单边修饰：`scroll-fade-t-<number>`、`scroll-fade-b-<number>`、`scroll-fade-s-<number>`、`scroll-fade-e-<number>`。它们会覆盖对应边上的 `scroll-fade-<number>`，也接受任意值。
+
+```tsx
+<div className="scroll-fade overflow-y-auto scroll-fade-b-8 scroll-fade-t-2">
+  {/* ... */}
+</div>
+```
+
+横向滚动用逻辑的 `s` / `e` 修饰，尺寸才会在 RTL 下镜像。
+
+淡出是在一段固定滚动距离里缓入缓出，而不是立刻出现。这段距离是 `--scroll-fade-reveal`，默认 `96px`，和淡出深度无关。调小更利落，调大更平缓：
+
+```tsx
+<div className="scroll-fade overflow-y-auto [--scroll-fade-reveal:64px]">
+  {/* ... */}
+</div>
+```
+
+## 关闭淡出
+
+用 `scroll-fade-none` 去掉淡出。class 顺序不影响，常见用法是响应式或按状态切换：
+
+```tsx
+<div className="scroll-fade overflow-y-auto md:scroll-fade-none">
+  {/* ... */}
+</div>
+```
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="scroll-fade-none"
+  previewClassName="h-auto"
+/>
+
+## 回退
+
+跟随滚动的行为用 [CSS 滚动驱动动画](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations) 实现，没有 JavaScript，也没有滚动监听。不支持滚动驱动动画的浏览器里，`scroll-fade` 会退回成两边都是静态淡出，单边工具类则退回成所选边的静态淡出。
+
+遮罩加在滚动容器本身上，可见的滚动条也会在边缘一起淡出。如果想完全隐藏滚动条，加上同包里的 `no-scrollbar`。
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+`scroll-fade-x` 跟着阅读方向。静止时起始边清晰，结束边淡出。RTL 里就是右侧清晰、左侧淡出，和 LTR 镜像。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="scroll-fade-rtl"
+  direction="rtl"
+/>

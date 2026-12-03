@@ -1,0 +1,402 @@
+---
+title: Calendar
+description: 让用户选择一个日期或一段日期的日历组件。
+base: base
+component: true
+links:
+  doc: https://react-day-picker.js.org
+---
+
+<ComponentPreview
+  styleName="base-nova"
+  name="calendar-demo"
+  previewClassName="h-96"
+/>
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add calendar
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-day-picker date-fns
+```
+
+<Step>把 `Button` 组件加到项目里。</Step>
+
+`Calendar` 使用 `Button`。请确认项目里已经安装。
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="calendar"
+  title="components/ui/calendar.tsx"
+  styleName="base-nova"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import { Calendar } from "@/components/ui/calendar"
+```
+
+```tsx showLineNumbers
+const [date, setDate] = React.useState<Date | undefined>(new Date())
+
+return (
+  <Calendar
+    mode="single"
+    selected={date}
+    onSelect={setDate}
+    className="rounded-lg border"
+  />
+)
+```
+
+更多信息请参阅 [React DayPicker](https://react-day-picker.js.org) 文档。
+
+## 关于
+
+`Calendar` 基于 [React DayPicker](https://react-day-picker.js.org)。
+
+## Date Picker
+
+可以用 `<Calendar>` 搭建日期选择器。详见 [Date Picker](/docs/components/base/date-picker)。
+
+<h2 id="persian--hijri--jalali-calendar">波斯历 / Hijri / Jalali</h2>
+
+要用波斯历，编辑 `components/ui/calendar.tsx`，把 `react-day-picker` 换成 `react-day-picker/persian`。
+
+```diff
+- import { DayPicker } from "react-day-picker"
++ import { DayPicker } from "react-day-picker/persian"
+```
+
+<ComponentPreview
+  styleName="base-nova"
+  name="calendar-hijri"
+  title="Persian / Hijri / Jalali Calendar"
+  description="A Persian calendar."
+  previewClassName="h-[400px]"
+/>
+
+## 选中日期（含时区）
+
+Calendar 接受 `timeZone`，让日期按用户本地时区显示和选择。
+
+```tsx showLineNumbers
+export function CalendarWithTimezone() {
+  const [date, setDate] = React.useState<Date | undefined>(undefined)
+  const [timeZone, setTimeZone] = React.useState<string | undefined>(undefined)
+
+  React.useEffect(() => {
+    setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone)
+  }, [])
+
+  return (
+    <Calendar
+      mode="single"
+      selected={date}
+      onSelect={setDate}
+      timeZone={timeZone}
+    />
+  )
+}
+```
+
+**注意：** 如果选中日期有偏移（例如选了 20 号却高亮 19 号），请确认 `timeZone` 设成了用户的本地时区。
+
+**为什么在客户端？** 时区用 `useEffect` 里的 `Intl.DateTimeFormat().resolvedOptions().timeZone` 检测，以兼容服务端渲染。在渲染期间检测时区会造成 hydration 不匹配，因为服务器和客户端可能不在同一时区。
+
+## 基础
+
+基础日历。这里用 `className="rounded-lg border"` 给日历加样式。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="calendar-basic"
+  previewClassName="h-96"
+/>
+
+## 范围日历
+
+用 `mode="range"` 开启范围选择。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="calendar-range"
+  previewClassName="h-[36rem] md:h-96"
+/>
+
+## 月份和年份选择
+
+用 `captionLayout="dropdown"` 显示月份和年份下拉框。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="calendar-caption"
+  previewClassName="h-96"
+/>
+
+## 预设
+
+<ComponentPreview
+  styleName="base-nova"
+  name="calendar-presets"
+  previewClassName="h-[650px]"
+/>
+
+## 日期和时间选择
+
+<ComponentPreview
+  styleName="base-nova"
+  name="calendar-time"
+  previewClassName="h-[600px]"
+/>
+
+## 已预订日期
+
+<ComponentPreview
+  styleName="base-nova"
+  name="calendar-booked-dates"
+  previewClassName="h-96"
+/>
+
+## 自定义单元格尺寸
+
+<ComponentPreview
+  styleName="base-nova"
+  name="calendar-custom-days"
+  title="Custom Cell Size"
+  description="A calendar with custom cell size that's responsive."
+  className="**:[.preview]:h-[560px]"
+/>
+
+可以用 CSS 变量 `--cell-size` 自定义日历单元格尺寸。也可以用断点值做成响应式：
+
+```tsx showLineNumbers
+<Calendar
+  mode="single"
+  selected={date}
+  onSelect={setDate}
+  className="rounded-lg border [--cell-size:--spacing(11)] md:[--cell-size:--spacing(12)]"
+/>
+```
+
+也可以用固定值：
+
+```tsx showLineNumbers
+<Calendar
+  mode="single"
+  selected={date}
+  onSelect={setDate}
+  className="rounded-lg border [--cell-size:2.75rem] md:[--cell-size:3rem]"
+/>
+```
+
+## 周数
+
+用 `showWeekNumber` 显示周数。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="calendar-week-numbers"
+  previewClassName="h-96"
+/>
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+启用波斯历 / Hijri / Jalali 见 [Hijri 指南](#persian--hijri--jalali-calendar)。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="calendar-rtl"
+  direction="rtl"
+  previewClassName="h-96"
+/>
+
+使用 RTL 时，从 `react-day-picker/locale` 导入 locale，并把 `locale` 和 `dir` 传给 Calendar：
+
+```tsx showLineNumbers
+import { arSA } from "react-day-picker/locale"
+
+;<Calendar
+  mode="single"
+  selected={date}
+  onSelect={setDate}
+  locale={arSA}
+  dir="rtl"
+/>
+```
+
+## API 参考
+
+`Calendar` 的更多信息请参阅 [React DayPicker](https://react-day-picker.js.org) 文档。
+
+## 更新日志
+
+<h3 id="rtl-support">RTL 支持</h3>
+
+如果是从旧版 `Calendar` 升级，需要做下面的修改才能支持 locale：
+
+<Steps>
+
+<Step>导入 `Locale` 类型。</Step>
+
+在从 `react-day-picker` 的导入里加上 `Locale`：
+
+```diff
+  import {
+    DayPicker,
+    getDefaultClassNames,
+    type DayButton,
++   type Locale,
+  } from "react-day-picker"
+```
+
+<Step>给 Calendar 组件加上 `locale`。</Step>
+
+把 `locale` 加到组件 props 里：
+
+```diff
+  function Calendar({
+    className,
+    classNames,
+    showOutsideDays = true,
+    captionLayout = "label",
+    buttonVariant = "ghost",
++   locale,
+    formatters,
+    components,
+    ...props
+  }: React.ComponentProps<typeof DayPicker> & {
+    buttonVariant?: React.ComponentProps<typeof Button>["variant"]
+  }) {
+```
+
+<Step>把 `locale` 传给 DayPicker。</Step>
+
+把 `locale` 传给 `DayPicker`：
+
+```diff
+    <DayPicker
+      showOutsideDays={showOutsideDays}
+      className={cn(...)}
+      captionLayout={captionLayout}
++     locale={locale}
+      formatters={{
+        formatMonthDropdown: (date) =>
+-         date.toLocaleString("default", { month: "short" }),
++         date.toLocaleString(locale?.code, { month: "short" }),
+        ...formatters,
+      }}
+```
+
+<Step>让 CalendarDayButton 接受 locale。</Step>
+
+更新 `CalendarDayButton` 的签名并传入 `locale`：
+
+```diff
+  function CalendarDayButton({
+    className,
+    day,
+    modifiers,
++   locale,
+    ...props
+- }: React.ComponentProps<typeof DayButton>) {
++ }: React.ComponentProps<typeof DayButton> & { locale?: Partial<Locale> }) {
+```
+
+<Step>更新 CalendarDayButton 里的日期格式化。</Step>
+
+在日期格式化里使用 `locale?.code`：
+
+```diff
+    <Button
+      variant="ghost"
+      size="icon"
+-     data-day={day.date.toLocaleDateString()}
++     data-day={day.date.toLocaleDateString(locale?.code)}
+      ...
+    />
+```
+
+<Step>把 locale 传给 DayButton。</Step>
+
+更新 `DayButton` 的用法，传入 `locale`：
+
+```diff
+      components={{
+        ...
+-       DayButton: CalendarDayButton,
++       DayButton: ({ ...props }) => (
++         <CalendarDayButton locale={locale} {...props} />
++       ),
+        ...
+      }}
+```
+
+<Step>更新支持 RTL 的 CSS class。</Step>
+
+把方向性 class 换成逻辑属性，以更好地支持 RTL：
+
+```diff
+  // In the day classNames:
+- [&:last-child[data-selected=true]_button]:rounded-r-(--cell-radius)
++ [&:last-child[data-selected=true]_button]:rounded-e-(--cell-radius)
+- [&:nth-child(2)[data-selected=true]_button]:rounded-l-(--cell-radius)
++ [&:nth-child(2)[data-selected=true]_button]:rounded-s-(--cell-radius)
+- [&:first-child[data-selected=true]_button]:rounded-l-(--cell-radius)
++ [&:first-child[data-selected=true]_button]:rounded-s-(--cell-radius)
+
+  // In range_start classNames:
+- rounded-l-(--cell-radius) ... after:right-0
++ rounded-s-(--cell-radius) ... after:end-0
+
+  // In range_end classNames:
+- rounded-r-(--cell-radius) ... after:left-0
++ rounded-e-(--cell-radius) ... after:start-0
+
+  // In CalendarDayButton className:
+- data-[range-end=true]:rounded-r-(--cell-radius)
++ data-[range-end=true]:rounded-e-(--cell-radius)
+- data-[range-start=true]:rounded-l-(--cell-radius)
++ data-[range-start=true]:rounded-s-(--cell-radius)
+```
+
+</Steps>
+
+改完之后，可以用 `locale` 提供特定语言的格式：
+
+```tsx
+import { enUS } from "react-day-picker/locale"
+
+;<Calendar mode="single" selected={date} onSelect={setDate} locale={enUS} />
+```

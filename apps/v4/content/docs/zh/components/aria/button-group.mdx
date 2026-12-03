@@ -1,0 +1,247 @@
+---
+title: Button Group
+description: 把相关按钮放在一起、并保持一致样式的容器。
+base: aria
+component: true
+---
+
+<ComponentPreview styleName="aria-nova" name="button-group-demo" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add button-group
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>把下面的代码复制到项目中。</Step>
+
+<ComponentSource
+  name="button-group"
+  title="components/ui/button-group.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>按你的项目设置更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+} from "@/components/ui/button-group"
+```
+
+```tsx
+<ButtonGroup>
+  <Button>Button 1</Button>
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+## 组合
+
+用下面的结构搭建 `ButtonGroup`：
+
+```text
+ButtonGroup
+├── Button or Input
+├── ButtonGroupSeparator
+└── ButtonGroupText
+```
+
+## 无障碍
+
+- `ButtonGroup` 的 `role` 为 `group`。
+- 用 <Kbd>Tab</Kbd> 在组内按钮之间移动。
+- 用 `aria-label` 或 `aria-labelledby` 为按钮组加标签。
+
+```tsx showLineNumbers
+<ButtonGroup aria-label="Button group">
+  <Button>Button 1</Button>
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+## ButtonGroup 与 ToggleGroup
+
+- 按钮用来执行操作时，用 `ButtonGroup`。
+- 按钮用来切换状态时，用 `ToggleGroup`。
+
+## 方向
+
+用 `orientation` 改变按钮组布局。
+
+<ComponentPreview styleName="aria-nova" name="button-group-orientation" />
+
+## 尺寸
+
+用各个按钮上的 `size` 控制按钮尺寸。
+
+<ComponentPreview styleName="aria-nova" name="button-group-size" />
+
+## <span id="nested">嵌套</span>
+
+嵌套 `<ButtonGroup>`，做出带间距的按钮组。
+
+<ComponentPreview styleName="aria-nova" name="button-group-nested" />
+
+## 分隔线
+
+`ButtonGroupSeparator` 在组内从视觉上分开按钮。
+
+`outline` 变体的按钮自带边框，不需要分隔线。其他变体建议加分隔线，层次更清楚。
+
+<ComponentPreview styleName="aria-nova" name="button-group-separator" />
+
+## 分割
+
+用 `ButtonGroupSeparator` 分开两个按钮，做成分割按钮组。
+
+<ComponentPreview styleName="aria-nova" name="button-group-split" />
+
+## Input
+
+用按钮包住 `Input`。
+
+<ComponentPreview styleName="aria-nova" name="button-group-input" />
+
+## Input Group
+
+包住 `InputGroup`，做出复杂的输入布局。
+
+<ComponentPreview styleName="aria-nova" name="button-group-input-group" />
+
+## Dropdown Menu
+
+用 `DropdownMenu` 做分割按钮组。
+
+<ComponentPreview styleName="aria-nova" name="button-group-dropdown" />
+
+## Select
+
+和 `Select` 搭配。
+
+<ComponentPreview styleName="aria-nova" name="button-group-select" />
+
+## Popover
+
+和 `Popover` 一起用。
+
+<ComponentPreview styleName="aria-nova" name="button-group-popover" />
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="button-group-rtl"
+  direction="rtl"
+/>
+
+## API 参考
+
+### ButtonGroup
+
+`ButtonGroup` 把相关按钮放在一起，并保持一致样式。
+
+| 属性          | 类型                         | 默认值         |
+| ------------- | ---------------------------- | -------------- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+
+```tsx
+<ButtonGroup>
+  <Button>Button 1</Button>
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+嵌套多个按钮组，可以做出带间距的复杂布局。详见 [嵌套](#nested) 示例。
+
+```tsx
+<ButtonGroup>
+  <ButtonGroup />
+  <ButtonGroup />
+</ButtonGroup>
+```
+
+### ButtonGroupSeparator
+
+`ButtonGroupSeparator` 在组内从视觉上分开按钮。
+
+| 属性          | 类型                         | 默认值       |
+| ------------- | ---------------------------- | ------------ |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` |
+
+```tsx
+<ButtonGroup>
+  <Button>Button 1</Button>
+  <ButtonGroupSeparator />
+  <Button>Button 2</Button>
+</ButtonGroup>
+```
+
+### ButtonGroupText
+
+用这个组件在按钮组里显示文字。
+
+| 属性     | 类型      | 默认值  |
+| -------- | --------- | ------- |
+| `render` | `boolean` | `false` |
+
+```tsx
+<ButtonGroup>
+  <ButtonGroupText>Text</ButtonGroupText>
+  <Button>Button</Button>
+</ButtonGroup>
+```
+
+用 `render` 把自定义组件渲染成这段文字，例如 label。
+
+```tsx showLineNumbers
+import { ButtonGroupText } from "@/components/ui/button-group"
+import { Label } from "@/components/ui/label"
+
+export function ButtonGroupTextDemo() {
+  return (
+    <ButtonGroup>
+      <ButtonGroupText
+        render={(props) => (
+          <Label {...props} htmlFor="name">
+            Text
+          </Label>
+        )}
+      />
+      <Input placeholder="Type something here..." id="name" />
+    </ButtonGroup>
+  )
+}
+```

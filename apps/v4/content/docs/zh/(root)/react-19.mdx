@@ -1,0 +1,163 @@
+---
+title: Next.js 15 + React 19
+description: 在 Next.js 15 和 React 19 中使用 shadcn/ui。
+---
+
+<Callout className="">
+  **更新：** 我们已在 `latest` 版本中完整支持 React 19 和 Tailwind v4。**本指南可能已过时，请谨慎参考。**
+</Callout>
+
+## 简要说明
+
+如果使用 `npm`，可以用一个标志安装 shadcn/ui 的依赖。运行 `shadcn` CLI 时，它会提示你选择标志。pnpm、bun 和 yarn 不需要标志。
+
+各包对 React 19 的支持情况见 [升级状态](#upgrade-status)。
+
+## 发生了什么？
+
+React 19 现已进入 [rc](https://www.npmjs.com/package/react?activeTab=versions)，并[在最新的 Next.js 15 版本中经过测试和支持](https://nextjs.org/blog/next-15#react-19)。
+
+要支持 React 19，包的维护者需要测试并更新自己的包，把 React 19 加为 peer dependency。这项工作[已经](https://github.com/radix-ui/primitives/pull/2952)[在](https://github.com/pacocoursey/cmdk/pull/318)[进行中](https://github.com/emilkowalski/vaul/pull/498)。
+
+```diff /^19.0/
+"peerDependencies": {
+-  "react": "^16.8 || ^17.0 || ^18.0",
++  "react": "^16.8 || ^17.0 || ^18.0 || ^19.0",
+-  "react-dom": "^16.8 || ^17.0 || ^18.0"
++  "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0"
+},
+```
+
+<Callout>
+  可以运行 `npm info <package> peerDependencies`，检查某个包是否把 React 19 列为 peer dependency。
+</Callout>
+
+在此期间，如果安装的包**没有**把 React 19 列为 peer dependency，你会看到类似这样的错误：
+
+```bash
+npm error code ERESOLVE
+npm error ERESOLVE unable to resolve dependency tree
+npm error
+npm error While resolving: my-app@0.1.0
+npm error Found: react@19.0.0-rc-69d4b800-20241021
+npm error node_modules/react
+npm error   react@"19.0.0-rc-69d4b800-20241021" from the root project
+```
+
+<Callout>
+  **注意：** 这只出现在 npm。PNPM 和 Bun 只会给出静默警告。
+</Callout>
+
+## 如何修复
+
+### 方案 1：`--force` 或 `--legacy-peer-deps`
+
+可以用 `--force` 或 `--legacy-peer-deps` 标志强制安装。
+
+```bash
+npm i <package> --force
+
+npm i <package> --legacy-peer-deps
+```
+
+这会安装该包，并忽略 peer dependency 警告。
+
+<Accordion type="multiple">
+  <AccordionItem value="flags">
+    <AccordionTrigger className="font-medium">
+      `--force` 和 `--legacy-peer-deps` 标志做什么？
+    </AccordionTrigger>
+    <AccordionContent className="[&_ul]:mt-0">
+
+      - `--force`：忽略并覆盖任何依赖冲突，强制安装包。
+      - `--legacy-peer-deps`：跳过严格的 peer dependency 检查，允许安装 peer dependency 未满足的包，以避免报错。
+
+    </AccordionContent>
+
+  </AccordionItem>
+</Accordion>
+
+### 方案 2：使用 React 18
+
+可以把 `react` 和 `react-dom` 降到版本 18。它与你正在安装的包兼容，等依赖更新后再升级。
+
+```bash
+npm i react@18 react-dom@18
+```
+
+无论选哪种方案，都请充分测试应用，确认没有回归。
+
+## 在 Next.js 15 上使用 shadcn/ui
+
+### 使用 pnpm、bun 或 yarn
+
+按[安装指南](/docs/installation/next)安装 shadcn/ui。不需要标志。
+
+### 使用 npm
+
+运行 `npx shadcn@latest init -d` 时，会提示你选择一种方式来解决 peer dependency 问题。
+
+```bash
+It looks like you are using React 19.
+Some packages may fail to install due to peer dependency issues (see https://ui.shadcn.com/react-19).
+
+? How would you like to proceed? › - Use arrow-keys. Return to submit.
+❯   Use --force
+    Use --legacy-peer-deps
+```
+
+然后带上你选择的标志运行命令。
+
+## 添加组件
+
+添加组件的流程与上面相同。选择一个标志来解决 peer dependency 问题。
+
+**安装新依赖后，务必测试你的应用。**
+
+<a id="upgrade-status"></a>
+
+## 升级状态
+
+为了方便跟踪升级进度，下面是 shadcn/ui 依赖对 React 19 的支持情况。
+
+- ✅ - 使用 npm、pnpm 和 bun 均可在 React 19 上工作。
+- 🚧 - 使用 pnpm 和 bun 可在 React 19 上工作。npm 需要标志。PR 进行中。
+
+| 包                                                                                 | 状态   | 说明                                                        |
+| ---------------------------------------------------------------------------------- | ------ | ----------------------------------------------------------- |
+| [radix-ui](https://www.npmjs.com/package/@radix-ui/react-icons)                    | ✅     |                                                             |
+| [lucide-react](https://www.npmjs.com/package/lucide-react)                         | ✅     |                                                             |
+| [class-variance-authority](https://www.npmjs.com/package/class-variance-authority) | ✅     | 未将 React 19 列为 peer dependency。                        |
+| [tailwindcss-animate](https://www.npmjs.com/package/tailwindcss-animate)           | ✅     | 未将 React 19 列为 peer dependency。                        |
+| [embla-carousel-react](https://www.npmjs.com/package/embla-carousel-react)         | ✅     |                                                             |
+| [recharts](https://www.npmjs.com/package/recharts)                                 | ✅     | 见[下方](#recharts)说明                                     |
+| [react-hook-form](https://www.npmjs.com/package/react-hook-form)                   | ✅     |                                                             |
+| [react-resizable-panels](https://www.npmjs.com/package/react-resizable-panels)     | ✅     |                                                             |
+| [sonner](https://www.npmjs.com/package/sonner)                                     | ✅     |                                                             |
+| [react-day-picker](https://www.npmjs.com/package/react-day-picker)                 | ✅     | npm 需要标志。升级到 v9 的工作进行中。                      |
+| [input-otp](https://www.npmjs.com/package/input-otp)                               | ✅     |                                                             |
+| [vaul](https://www.npmjs.com/package/vaul)                                         | ✅     |                                                             |
+| [@radix-ui/react-icons](https://www.npmjs.com/package/@radix-ui/react-icons)       | ✅     | 见 [PR #194](https://github.com/radix-ui/icons/pull/194)    |
+| [cmdk](https://www.npmjs.com/package/cmdk)                                         | ✅     |                                                             |
+
+如有问题，请在 GitHub 上[提交 issue](https://github.com/shadcn/ui/issues)。
+
+## Recharts
+
+要在 React 19 中使用 recharts，需要覆盖 `react-is` 依赖。
+
+<Steps>
+
+<Step>把下面的内容加到 `package.json`</Step>
+
+```json title="package.json"
+"overrides": {
+  "react-is": "^19.0.0-rc-69d4b800-20241021"
+}
+```
+
+注意：`react-is` 的版本需要与你使用的 React 19 版本一致。上面只是示例。
+
+<Step>运行 `npm install --legacy-peer-deps`</Step>
+
+</Steps>

@@ -1,0 +1,156 @@
+---
+title: Prompt Input
+description: 带附件和发送按钮的消息输入框。
+base: aria
+component: true
+---
+
+<ComponentPreview
+  styleName="aria-rhea"
+  name="prompt-input-demo"
+  previewClassName="h-auto"
+/>
+
+Prompt Input 是用户给智能体发消息的输入框。它是一个 [Input Group](/docs/components/aria/input-group)，里面有文本域、附件按钮、[Model Selector](/docs/ai-elements/aria/model-selector) 菜单和发送按钮。附带的文件以 [Attachment](/docs/components/aria/attachment) 的形式显示在文本上方。
+
+## <span id="installation">安装</span>
+
+Prompt Input 用 [Input Group](/docs/components/aria/input-group)、[Attachment](/docs/components/aria/attachment) 和 [Dropdown Menu](/docs/components/aria/dropdown-menu) 组件搭建。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add input-group attachment dropdown-menu
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add input-group attachment dropdown-menu
+```
+
+<Step>把下面的代码复制到项目里。</Step>
+
+<ComponentSource
+  name="input-group"
+  title="components/ui/input-group.tsx"
+  styleName="aria-rhea"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## <span id="usage">用法</span>
+
+```tsx showLineNumbers
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupTextarea,
+} from "@/components/ui/input-group"
+```
+
+```tsx showLineNumbers
+<form ref={formRef} onSubmit={onSubmit}>
+  <InputGroup>
+    <InputGroupTextarea
+      value={text}
+      onChange={(value) => setText(value)}
+      placeholder="Ask the agent to change your code..."
+      className="p-3"
+    />
+    <InputGroupAddon align="block-end">
+      <InputGroupButton
+        size="icon-sm"
+        variant="outline"
+        className="rounded-full"
+        aria-label="Attach files"
+        onPress={() => inputRef.current?.click()}
+      >
+        <PlusIcon />
+      </InputGroupButton>
+      <InputGroupButton
+        type="submit"
+        size="icon-sm"
+        variant="default"
+        className="ml-auto rounded-full"
+        isDisabled={!canSend}
+        aria-label="Send"
+      >
+        <ArrowUpIcon />
+      </InputGroupButton>
+    </InputGroupAddon>
+  </InputGroup>
+</form>
+```
+
+## <span id="attachments">附件</span>
+
+附件按钮会打开一个隐藏的文件输入。每个文件作为一个 [Attachment](/docs/components/aria/attachment)，放在 `align="block-start"` 的 addon 里，并带一个移除按钮。
+
+## <span id="model-and-effort">模型和思考强度</span>
+
+把两个 [Model Selector](/docs/ai-elements/aria/model-selector) 菜单放进 `block-end` addon，位于附件按钮和发送按钮之间。把 `ml-auto` 从发送按钮移到第一个菜单的触发器上，这样两个菜单都会挨着发送按钮。
+
+## <span id="keyboard">键盘</span>
+
+Enter 发送消息。Shift+Enter 换行。
+
+```tsx showLineNumbers
+onKeyDown={(event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault()
+    formRef.current?.requestSubmit()
+  }
+}}
+```
+
+## AI SDK
+
+发送文本，以及文件输入框里的 `FileList`。
+
+```tsx showLineNumbers
+sendMessage({ text, files })
+```
+
+路由用 `result.toUIMessageStreamResponse()` 流式输出回复。
+
+## <span id="migrating-from-ai-sdk-elements">从 AI SDK Elements 迁移</span>
+
+如果你从 [AI SDK Elements](https://elements.ai-sdk.dev) 添加过 Prompt Input，项目里会有 `components/ai-elements/prompt-input.tsx` 包装层。把这段提示词贴进编码代理，用 Input Group 和 Attachment 重建它。每个导出都保留原来的名字和 props，使用它们的代码不用改。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/prompt-input.tsx from AI SDK Elements to the shadcn/ui Input Group and Attachment components.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install the components: npx shadcn@latest add input-group attachment
+2. Read /docs/ai-elements/aria/prompt-input.md and build Prompt Input the same way.
+3. Rebuild each part:
+   - PromptInput already renders an Input Group. Keep the form, the provider, the attachment state and the command parts as they are.
+   - PromptInputTextarea renders an InputGroupTextarea with className="p-3".
+   - PromptInputActionMenuTrigger renders an InputGroupButton with size="icon-sm", variant="outline" and rounded-full, with a PlusIcon.
+   - PromptInputSubmit renders an InputGroupButton with size="icon-sm", variant="default" and rounded-full, with an ArrowUpIcon while idle. Keep the spinner and stop icons for the other statuses.
+   - PromptInputHeader shows each attachment as an Attachment with size="sm" and a button to remove it.
+   - Keep PromptInputSelect, PromptInputHoverCard and the tab parts as they are.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```

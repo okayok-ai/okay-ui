@@ -1,0 +1,80 @@
+---
+title: 2026 年 7 月 - 介绍 @shadcn/helpers
+description: 一组小而聚焦的应用开发辅助工具，先从 AI SDK 和 TanStack AI 开始。
+date: 2026-07-14
+---
+
+我们开源了 **@shadcn/helpers**，一个新包，提供小而聚焦的辅助工具，让开发应用更省事。
+
+先从 AI SDK 和 TanStack AI 的辅助工具开始。你可以在代码里写一段对话，再让它走真实的 `useChat` 生命周期，不需要模型、API 路由、网络请求或 API key。
+
+界面收到的是框架原生的消息和流式事件，所以推理、工具调用、加载状态和消息组件的表现与生产环境相同。
+
+下面是用 AI SDK 辅助工具写的一段对话：
+
+```ts showLineNumbers
+import { createChat } from "@shadcn/helpers/ai-sdk"
+
+const chat = createChat()
+  .user("What changed in this release?")
+  .assistant("The release adds keyboard shortcuts and faster search.")
+  .user("Can you check the full release notes?")
+  .sleep(500)
+  .assistant(({ writer }) => {
+    writer.stepStart()
+
+    // Reasoning.
+    writer.reasoning("I should read the release notes first.")
+
+    // Tool call.
+    writer
+      .tool("getReleaseNotes", {
+        title: "Reading release notes",
+        input: { version: "latest" },
+      })
+      .sleep(500)
+      .output({
+        highlights: ["Keyboard shortcuts", "Faster search"],
+      })
+
+    // Source.
+    writer.sourceUrl({
+      title: "Release notes",
+      url: "https://example.com/releases",
+    })
+
+    // Response.
+    writer.text("The release adds keyboard shortcuts and faster search.")
+  })
+```
+
+把它的 messages 和 transport 传给 `useChat`：
+
+```tsx showLineNumbers
+import { useChat } from "@ai-sdk/react"
+
+const initialMessages = chat.get(0)
+const transport = chat.transport()
+
+export function Chat() {
+  const { messages } = useChat({
+    messages: initialMessages,
+    transport,
+  })
+}
+```
+
+这个包包含两个适配器：
+
+- [`@shadcn/helpers/ai-sdk`](/docs/helpers/ai-sdk) 作为 transport 接入 AI SDK 的 `useChat`。
+- [`@shadcn/helpers/tanstack-ai`](/docs/helpers/tanstack-ai) 作为 connection 接入 TanStack AI 的 `useChat`，并流式输出真实的 AG-UI 事件。
+
+用它来做组件、预览和演示、写文档，或在没有后端依赖的情况下，用确定的输出测试流式界面。
+
+<div className="flex flex-wrap gap-2">
+  <Button asChild size="sm">
+    <Link href="/docs/helpers/ai-sdk" className="mt-6 no-underline!">
+      阅读文档
+    </Link>
+  </Button>
+</div>

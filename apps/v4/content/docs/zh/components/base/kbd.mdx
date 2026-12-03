@@ -1,0 +1,124 @@
+---
+title: Kbd
+description: 用来显示键盘输入的文字。
+base: base
+component: true
+---
+
+<ComponentPreview styleName="base-nova" name="kbd-demo" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add kbd
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="kbd"
+  title="components/ui/kbd.tsx"
+  styleName="base-nova"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { Kbd } from "@/components/ui/kbd"
+```
+
+```tsx
+<Kbd>Ctrl</Kbd>
+```
+
+## 组合
+
+用下面的结构组合 `Kbd` 和 `KbdGroup`：
+
+```text
+Kbd
+KbdGroup
+├── Kbd
+└── Kbd
+```
+
+## 分组
+
+用 `KbdGroup` 把多个按键组合在一起。
+
+<ComponentPreview styleName="base-nova" name="kbd-group" />
+
+## Button
+
+在 `Button` 里使用 `Kbd`，在按钮中显示按键。
+
+<ComponentPreview styleName="base-nova" name="kbd-button" />
+
+## Tooltip
+
+在 `Tooltip` 里使用 `Kbd`，显示带按键的提示。
+
+<ComponentPreview styleName="base-nova" name="kbd-tooltip" />
+
+## Input Group
+
+在 `InputGroupAddon` 里使用 `Kbd`，在输入组中显示按键。
+
+<ComponentPreview styleName="base-nova" name="kbd-input-group" />
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="base-nova" name="kbd-rtl" direction="rtl" />
+
+## API 参考
+
+### Kbd
+
+用 `Kbd` 显示一个按键。
+
+| 属性        | 类型     | 默认值  |
+| ----------- | -------- | ------- |
+| `className` | `string` | ``      |
+
+```tsx
+<Kbd>Ctrl</Kbd>
+```
+
+### KbdGroup
+
+用 `KbdGroup` 把多个 `Kbd` 组合在一起。
+
+| 属性        | 类型     | 默认值  |
+| ----------- | -------- | ------- |
+| `className` | `string` | ``      |
+
+```tsx
+<KbdGroup>
+  <Kbd>Ctrl</Kbd>
+  <Kbd>B</Kbd>
+</KbdGroup>
+```

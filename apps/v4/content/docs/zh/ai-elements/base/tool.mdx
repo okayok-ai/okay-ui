@@ -1,0 +1,272 @@
+---
+title: Tool
+description: 展示智能体发起的工具调用，从输入到输出。
+base: base
+component: true
+---
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="tool-demo"
+  previewClassName="h-auto"
+/>
+
+Tool 是智能体发起的一次工具调用，例如运行命令或读取文件。这一行跟着调用从输入走到输出，包括错误和等待审批的调用。
+
+Tool 用 `Trace` 搭建，每个有输出的调用是一个 `TraceCollapsible`。
+
+## <span id="installation">安装</span>
+
+Tool 用 [Trace](/docs/components/base/trace) 和 [Code Block](/docs/components/base/code-block) 组件搭建。
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add trace code-block
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装所需的 shadcn/ui 依赖：</Step>
+
+```bash
+npx shadcn@latest add collapsible code-block
+```
+
+<Step>把下面的代码复制到项目里。</Step>
+
+<ComponentSource
+  name="trace"
+  title="components/ui/trace.tsx"
+  styleName="base-rhea"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## <span id="usage">用法</span>
+
+```tsx showLineNumbers
+import { CodeBlock, CodeBlockContent } from "@/components/ui/code-block"
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/components/ui/trace"
+```
+
+```tsx showLineNumbers
+<Trace>
+  <TraceCollapsible>
+    <TraceCollapsibleTrigger>
+      <TraceLine>
+        <TraceIcon>
+          <TerminalIcon />
+        </TraceIcon>
+        <TraceTitle>Ran git status --short</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent>
+      <CodeBlock size="sm">
+        <CodeBlockContent wrap className="max-h-64">
+          {output}
+        </CodeBlockContent>
+      </CodeBlock>
+    </TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>
+```
+
+## <span id="states">状态</span>
+
+Trace 不会读取工具 part。把每个 part 的 `state` 映射成 `status` 和标题。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="tool-states"
+  previewClassName="h-auto"
+/>
+
+| 工具 part 状态 | `status`                             | 标题 |
+| --------------------------------------------------------- | ------------------------------------ | -------------------------------------------------------------------- |
+| `input-streaming`、`input-available` | 对话流式输出时为 `"running"` | 正在运行… |
+| 对话停止后的 `input-streaming`、`input-available` | `"error"`                            | 运行失败… |
+| `approval-requested`                                      | -                                    | 不是一行。在 `Trace` 外用 `Item`，带 Approve 和 Deny 按钮。 |
+| `approval-responded`                                      | 批准时为 `"running"`，否则无 | 批准则为正在运行…，否则为已拒绝… |
+| `output-available`                                        | 无 | 已运行… |
+| `output-error`                                            | `"error"`                            | 运行失败… |
+| `output-denied`                                           | 无 | 已拒绝… |
+
+工具运行时是普通的 `TraceLine`，输出到达后变成 `TraceCollapsible`。
+
+```tsx showLineNumbers
+function ToolLine({ part, streaming }: { part: ToolPart; streaming: boolean }) {
+  const command = part.input?.command
+
+  if (
+    part.state === "output-denied" ||
+    (part.state === "approval-responded" && !part.approval.approved)
+  ) {
+    return (
+      <TraceLine>
+        <TraceIcon>
+          <TerminalIcon />
+        </TraceIcon>
+        <TraceTitle>Denied {command}</TraceTitle>
+      </TraceLine>
+    )
+  }
+
+  if (part.state === "output-available" || part.state === "output-error") {
+    const failed = part.state === "output-error"
+
+    return (
+      <TraceCollapsible>
+        <TraceCollapsibleTrigger>
+          <TraceLine status={failed ? "error" : undefined}>
+            <TraceIcon>
+              <TerminalIcon />
+            </TraceIcon>
+            <TraceTitle>
+              {failed ? "Failed to run" : "Ran"} {command}
+            </TraceTitle>
+          </TraceLine>
+        </TraceCollapsibleTrigger>
+        <TraceCollapsibleContent>
+          <CodeBlock size="sm">
+            <CodeBlockContent wrap className="max-h-64">
+              {failed ? part.errorText : part.output.stdout}
+            </CodeBlockContent>
+          </CodeBlock>
+        </TraceCollapsibleContent>
+      </TraceCollapsible>
+    )
+  }
+
+  return (
+    <TraceLine status={streaming ? "running" : "error"}>
+      <TraceIcon>
+        <TerminalIcon />
+      </TraceIcon>
+      <TraceTitle>
+        {streaming ? "Running" : "Failed to run"} {command}
+      </TraceTitle>
+    </TraceLine>
+  )
+}
+```
+
+```tsx showLineNumbers
+<Trace>
+  {message.parts
+    .filter((part) => part.type === "tool-runCommand")
+    .map((part) => (
+      <ToolLine key={part.toolCallId} part={part} streaming={streaming} />
+    ))}
+</Trace>
+```
+
+在客户端运行的工具，对话停止后会一直停在 `input-available`，直到你调用 `addToolOutput`。把它当成等待，而不是失败。
+
+## <span id="output-in-a-sheet">在 Sheet 中显示输出</span>
+
+输出很长时，把 `TraceLine` 包进 `SheetTrigger`，并在 sheet 里显示输出。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="tool-sheet"
+  previewClassName="h-auto"
+/>
+
+见 [Trace](/docs/components/base/trace#dialog)。
+
+## <span id="approval">审批</span>
+
+待处理的审批是问用户的问题，不是智能体已经走过的步骤，所以它放在 `Trace` 外面，作为一个 `Item`。用户作答后，工具回到一行的形式。见 [Confirmation](/docs/ai-elements/base/confirmation)。
+
+<ComponentPreview
+  styleName="base-rhea"
+  name="tool-approval"
+  previewClassName="h-auto"
+/>
+
+```tsx showLineNumbers
+if (part.state === "approval-requested") {
+  return (
+    <Item variant="outline" size="sm">
+      <ItemMedia variant="icon">
+        <TerminalIcon />
+      </ItemMedia>
+      <ItemContent>
+        <ItemTitle>Run {part.input.command}?</ItemTitle>
+      </ItemContent>
+      <ItemActions>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() =>
+            addToolApprovalResponse({ id: part.approval.id, approved: false })
+          }
+        >
+          Deny
+        </Button>
+        <Button
+          size="sm"
+          onClick={() =>
+            addToolApprovalResponse({ id: part.approval.id, approved: true })
+          }
+        >
+          Approve
+        </Button>
+      </ItemActions>
+    </Item>
+  )
+}
+```
+
+把 `sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses` 传给 `useChat`，这样每个审批都有答复后对话会继续。
+
+## <span id="migrating-from-ai-sdk-elements">从 AI SDK Elements 迁移</span>
+
+如果你从 [AI SDK Elements](https://elements.ai-sdk.dev) 添加过 Tool，项目里会有 `components/ai-elements/tool.tsx` 包装层。把这段提示词贴进编码代理，用 Trace 和 Code Block 重建它。每个导出都保留原来的名字和 props，使用它们的代码不用改。
+
+```txt title="Prompt" prompt
+Migrate components/ai-elements/tool.tsx from AI SDK Elements to the shadcn/ui Trace and Code Block components.
+
+Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
+
+1. Install the components: npx shadcn@latest add trace code-block
+2. Read /docs/ai-elements/base/tool.md and build Tool the same way.
+3. Rebuild each part:
+   - Import CodeBlock and CodeBlockContent from @/components/ui/code-block, not from ./code-block.
+   - Tool renders a Trace with a TraceCollapsible.
+   - ToolHeader renders a TraceCollapsibleTrigger with a TraceLine, a TraceIcon and a TraceTitle, instead of a status Badge. Map state to the status and title: "running" and "Running …" while the input streams or is available, no status and "Ran …" for output-available, "error" and "Failed to run …" for output-error, and "Denied …" for output-denied.
+   - ToolContent renders a TraceCollapsibleContent.
+   - ToolInput and ToolOutput render a CodeBlock with size="sm" and a CodeBlockContent. ToolOutput shows errorText when the tool failed.
+   - Keep getStatusBadge and ToolPart exported, even if nothing renders the badge.
+4. Remove the imports the file no longer uses.
+5. Run the type checker and fix any errors.
+```
+
+## <span id="api-reference">API 参考</span>
+
+见 [Trace](/docs/components/base/trace#api-reference)。

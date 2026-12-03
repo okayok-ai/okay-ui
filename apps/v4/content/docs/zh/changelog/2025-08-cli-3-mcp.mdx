@@ -1,0 +1,220 @@
+---
+title: 2025 年 8 月 - shadcn CLI 3.0 与 MCP Server
+description: 带命名空间的 Registry、高级认证、新命令，以及完全重写的 Registry 引擎。
+date: 2025-08-27
+---
+
+我们刚刚发布 shadcn CLI 3.0，支持带命名空间的 Registry、高级认证、新命令，以及完全重写的 Registry 引擎。
+
+### 新内容
+
+- [带命名空间的 Registry](#namespaced-registries) - 用 `@registry/name` 格式安装组件。
+- [私有 Registry](#private-registries) - 用高级认证保护你的 Registry。
+- [搜索与发现](#search--discovery) - 安装前查找和查看代码的新命令。
+- [MCP Server](#mcp-server) - 面向全部 Registry 的 MCP server。
+- [处处更快](#faster-everything) - 完全重写的 Registry 解析。
+- [更好的错误处理](#improved-error-handling) - 给用户和 LLM 更好的错误信息。
+- [升级指南](#upgrade-guide) - 给现有用户的迁移说明。
+
+<div id="namespaced-registries" className="scroll-mt-24" />
+
+### 带命名空间的 Registry
+
+3.0 最大的变化是带命名空间的 Registry。现在可以从 Registry 安装组件：社区 Registry、公司的私有 Registry 或内部 Registry，使用 `@registry/name` 格式。
+
+这让跨团队、跨项目分发代码更容易。
+
+在 `components.json` 里配置 Registry：
+
+```json title="components.json"
+{
+  "registries": {
+    "@acme": "https://acme.com/r/{name}.json",
+    "@internal": {
+      "url": "https://registry.company.com/{name}",
+      "headers": {
+        "Authorization": "Bearer ${REGISTRY_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+然后用 `@registry/name` 格式安装组件：
+
+```bash
+npx shadcn add @acme/button @internal/auth-system
+```
+
+它完全去中心化。没有中央登记处。创建任何你想要的命名空间，按对团队有意义的方式组织组件。
+
+```json title="components.json" showLineNumbers
+{
+  "registries": {
+    "@design": "https://registry.company.com/create/{name}.json",
+    "@engineering": "https://registry.company.com/eng/{name}.json",
+    "@marketing": "https://registry.company.com/marketing/{name}.json"
+  }
+}
+```
+
+组件甚至可以依赖不同 Registry 里的资源。一切都会从正确的来源自动解析并安装。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "name": "dashboard",
+  "type": "registry:block",
+  "registryDependencies": [
+    "@shadcn/card", // From default registry
+    "@v0/chart", // From v0 registry
+    "@acme/data-table", // From acme registry
+    "@lib/data-fetcher", // Utility library
+    "@ai/analytics-prompt" // AI prompt resource
+  ]
+}
+```
+
+<div id="private-registries" className="scroll-mt-24" />
+
+### 私有 Registry
+
+需要让组件保持私有？可以。用 token、API key 或自定义请求头配置认证：
+
+```json title="components.json"
+{
+  "registries": {
+    "@private": {
+      "url": "https://registry.company.com/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${REGISTRY_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+私有组件保持私有。适合拥有专有 UI 库的企业团队。
+
+我们支持全部主要认证方式：basic auth、bearer token、API key 查询参数和自定义请求头。
+
+更多说明见[认证文档](/docs/registry/authentication)。
+
+<div id="search--discovery" className="scroll-mt-24" />
+
+### 搜索与发现
+
+三条新命令让你容易找到正好需要的东西：
+
+1. 安装前查看 Registry 里的条目
+
+```bash
+npx shadcn view @acme/auth-system
+```
+
+2. 从 Registry 搜索条目
+
+```bash
+npx shadcn search @tweakcn -q "dark"
+```
+
+3. 列出 Registry 里的全部条目
+
+```bash
+npx shadcn list @acme
+```
+
+安装前先预览组件。跨多个 Registry 搜索。事先看到代码和全部依赖。
+
+<div id="mcp-server" className="scroll-mt-24" />
+
+### MCP Server
+
+<Image
+  src="/images/mcp.jpeg"
+  width="1432"
+  height="1050"
+  alt="MCP Server"
+  className="mt-6 w-full overflow-hidden rounded-2xl border"
+/>
+
+4 月我们[介绍](https://x.com/shadcn/status/1917597228513853603)了 MCP server 的第一版。之后我们把学到的东西都用上，做了一个更好的 MCP server。
+
+新内容：
+
+- 适用于全部 Registry。零配置
+- 一条命令即可加到你常用的 MCP 客户端
+- 我们改进了底层工具
+- 与 CLI 和 Registry 集成得更好
+- 同一项目支持多个 Registry
+
+把 MCP server 加到项目：
+
+```bash
+npx shadcn@latest mcp init
+```
+
+更多说明见[文档](/docs/mcp)。
+
+<div id="faster-everything" className="scroll-mt-24" />
+
+### 处处更快
+
+我们从头完全重写了 Registry 解析引擎。它更快、更聪明，也能处理最棘手的依赖树。
+
+- 依赖解析最快可到原来的 3 倍
+- 更聪明的文件去重和合并
+- 开箱更好的 monorepo 支持
+- 为 Registry 作者更新了 `build` 命令
+
+<div id="improved-error-handling" className="scroll-mt-24" />
+
+### 更好的错误处理
+
+Registry 开发者现在可以提供自定义错误信息，在出错时引导用户（和 LLM）。CLI 会为常见问题显示有帮助、可执行的错误：
+
+```txt
+Unknown registry "@acme". Make sure it is defined in components.json as follows:
+{
+  "registries": {
+    "@acme": "[URL_TO_REGISTRY]"
+  }
+}
+```
+
+缺环境变量？CLI 会准确告诉你需要什么：
+
+```txt
+Registry "@private" requires the following environment variables:
+  • REGISTRY_TOKEN
+
+Set the required environment variables in your .env or .env.local file.
+```
+
+Registry 作者可以在响应里提供自定义错误信息，帮助用户和 AI 代理快速理解和修复问题。
+
+```txt
+Error:
+You are not authorized to access the item at http://example.com/r/component.
+
+Message:
+[Unauthorized] Your API key has expired. Renew it at https://example.com/api/renew-key.
+```
+
+<div id="upgrade-guide" className="scroll-mt-24" />
+
+### 升级指南
+
+最好的部分：对用户没有破坏性变更。现有的 `components.json` 完全一样能用。已安装的组件也完全一样能用。
+
+对开发者，如果直接使用编程 API，我们弃用了几个函数，换成更好的：
+
+- `fetchRegistry` → `getRegistry`
+- `resolveRegistryTree` → `resolveRegistryItems`
+- Schema 从 `shadcn/registry` 移到了 `shadcn/schema` 包
+
+```diff
+- import { registryItemSchema } from "shadcn/registry"
++ import { registryItemSchema } from "shadcn/schema"
+```
+
+就这些。真的。其他一切照常工作。

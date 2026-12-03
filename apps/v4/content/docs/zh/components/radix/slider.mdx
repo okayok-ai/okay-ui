@@ -1,0 +1,101 @@
+---
+title: Slider
+description: 让用户在给定范围内选择一个值的输入控件。
+base: radix
+component: true
+links:
+  doc: https://www.radix-ui.com/docs/primitives/components/slider
+  api: https://www.radix-ui.com/docs/primitives/components/slider#api-reference
+---
+
+<ComponentPreview styleName="radix-nova" name="slider-demo" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add slider
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install radix-ui
+```
+
+<Step>把下面的代码复制到项目中。</Step>
+
+<ComponentSource
+  name="slider"
+  title="components/ui/slider.tsx"
+  styleName="radix-nova"
+/>
+
+<Step>按项目配置更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { Slider } from "@/components/ui/slider"
+```
+
+```tsx
+<Slider defaultValue={[33]} max={100} step={1} />
+```
+
+## 范围
+
+用包含两个值的数组做范围滑块。
+
+<ComponentPreview styleName="radix-nova" name="slider-range" />
+
+## 多个滑块
+
+用包含多个值的数组做多个滑块。
+
+<ComponentPreview styleName="radix-nova" name="slider-multiple" />
+
+## 垂直
+
+用 `orientation="vertical"` 做垂直滑块。
+
+<ComponentPreview styleName="radix-nova" name="slider-vertical" />
+
+## 受控
+
+<ComponentPreview styleName="radix-nova" name="slider-controlled" />
+
+## 禁用
+
+用 `disabled` 禁用滑块。
+
+<ComponentPreview styleName="radix-nova" name="slider-disabled" />
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="radix-nova" name="slider-rtl" direction="rtl" />
+
+## API 参考
+
+见 [Radix UI Slider](https://www.radix-ui.com/docs/primitives/components/slider#api-reference) 文档。

@@ -1,0 +1,134 @@
+---
+title: Dialog
+description: 覆盖在主窗口或其他对话框之上的窗口，下层内容不可交互。
+featured: true
+base: radix
+component: true
+links:
+  doc: https://www.radix-ui.com/docs/primitives/components/dialog
+  api: https://www.radix-ui.com/docs/primitives/components/dialog#api-reference
+---
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="dialog-demo"
+  description="A dialog for editing profile details."
+/>
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add dialog
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install radix-ui
+```
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="dialog"
+  title="components/ui/dialog.tsx"
+  styleName="radix-nova"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+```
+
+```tsx showLineNumbers
+<Dialog>
+  <DialogTrigger>Open</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Are you absolutely sure?</DialogTitle>
+      <DialogDescription>
+        This action cannot be undone. This will permanently delete your account
+        and remove your data from our servers.
+      </DialogDescription>
+    </DialogHeader>
+  </DialogContent>
+</Dialog>
+```
+
+## 组合
+
+用下面的结构组合 `Dialog`：
+
+```text
+Dialog
+├── DialogTrigger
+└── DialogContent
+    ├── DialogHeader
+    │   ├── DialogTitle
+    │   └── DialogDescription
+    └── DialogFooter
+```
+
+## 自定义关闭按钮
+
+用你自己的按钮替换默认关闭控件。
+
+<ComponentPreview styleName="radix-nova" name="dialog-close-button" />
+
+## 无关闭按钮
+
+用 `showCloseButton={false}` 隐藏关闭按钮。
+
+<ComponentPreview styleName="radix-nova" name="dialog-no-close-button" />
+
+## 固定页脚
+
+内容滚动时，操作按钮保持可见。
+
+<ComponentPreview styleName="radix-nova" name="dialog-sticky-footer" />
+
+## 可滚动内容
+
+长内容可以滚动，标题保持在视野内。
+
+<ComponentPreview styleName="radix-nova" name="dialog-scrollable-content" />
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="radix-nova" name="dialog-rtl" direction="rtl" />
+
+## API 参考
+
+更多信息请参阅 [Radix UI](https://www.radix-ui.com/docs/primitives/components/dialog#api-reference) 文档。

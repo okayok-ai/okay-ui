@@ -1,0 +1,197 @@
+---
+title: Breadcrumb
+description: 用层级链接显示当前资源的路径。
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/Breadcrumbs
+  api: https://react-aria.adobe.com/Breadcrumbs#api
+---
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="breadcrumb-demo"
+  previewClassName="p-2"
+/>
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add breadcrumb
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Steps className="mb-0 pt-2">
+
+<Step>把下面的代码复制到项目中。</Step>
+
+<ComponentSource
+  name="breadcrumb"
+  title="components/ui/breadcrumb.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>按你的项目设置更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from "@/components/ui/breadcrumb"
+```
+
+```tsx showLineNumbers
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/components">Components</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbItem>
+      <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+## 组合
+
+用下面的结构搭建 `Breadcrumb`：
+
+```text
+Breadcrumb
+└── BreadcrumbList
+    ├── BreadcrumbItem
+    │   └── BreadcrumbLink
+    ├── BreadcrumbItem
+    │   └── BreadcrumbLink
+    └── BreadcrumbItem
+        └── BreadcrumbPage
+```
+
+## 基本
+
+带首页链接和组件链接的基础面包屑。
+
+<ComponentPreview styleName="aria-nova" name="breadcrumb-basic" />
+
+## 自定义分隔符
+
+把自定义组件作为 `<BreadcrumbSeparator />` 的 `children`，做出自定义分隔符。
+
+<ComponentPreview styleName="aria-nova" name="breadcrumb-separator" />
+
+## 下拉菜单
+
+把 `<BreadcrumbItem />` 和 `<DropdownMenu />` 组合，在面包屑里做下拉菜单。
+
+<ComponentPreview styleName="aria-nova" name="breadcrumb-dropdown" />
+
+## 折叠
+
+提供 `<BreadcrumbEllipsis />`，在面包屑过长时显示折叠状态。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="breadcrumb-ellipsis"
+  previewClassName="p-2"
+/>
+
+## 链接组件
+
+要用路由库的自定义链接组件，在 `<BreadcrumbLink />` 上使用 `render`。
+
+<ComponentPreview styleName="aria-nova" name="breadcrumb-link" />
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="breadcrumb-rtl"
+  direction="rtl"
+  previewClassName="p-2"
+/>
+
+## API 参考
+
+### Breadcrumb
+
+`Breadcrumb` 是根导航元素，包住所有面包屑组件。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` | -      |
+
+### BreadcrumbList
+
+`BreadcrumbList` 显示有序的面包屑项列表。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` | -      |
+
+### BreadcrumbItem
+
+`BreadcrumbItem` 包住单个面包屑项。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` | -      |
+
+### BreadcrumbLink
+
+`BreadcrumbLink` 显示面包屑中可点击的链接。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` | -      |
+
+### BreadcrumbPage
+
+`BreadcrumbPage` 显示面包屑中的当前页（不可点击）。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` | -      |
+
+### BreadcrumbEllipsis
+
+`BreadcrumbEllipsis` 为折叠的面包屑项显示省略号。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` | -      |
+
+更多信息见 [React Aria 文档](https://react-aria.adobe.com/Breadcrumbs#api)。

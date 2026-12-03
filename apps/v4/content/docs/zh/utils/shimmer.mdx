@@ -1,0 +1,167 @@
+---
+title: shimmer
+description: 给文本元素加上 shimmer 光泽效果的工具。
+---
+
+<ComponentPreview styleName="base-rhea" name="shimmer-demo" />
+
+## 安装
+
+如果项目是用 `npx shadcn@latest init` 初始化的，就已经有 `shimmer`。它随 `shadcn` 包提供，CLI 会在全局 CSS 里引入。
+
+否则，安装 `shadcn` 包：
+
+```bash
+npm install shadcn
+```
+
+然后在全局 CSS 里引入这些工具：
+
+```css
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+```
+
+## 用法
+
+| 类名                         | 样式                                                                                               |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `shimmer`                     | `background-clip: text;` <br /> `animation: tw-shimmer var(--shimmer-duration, 2s) linear infinite;` |
+| `shimmer-once`                | `animation-iteration-count: 1;`                                                                      |
+| `shimmer-reverse`             | `animation-direction: reverse;`                                                                      |
+| `shimmer-none`                | `--shimmer-image: none;` <br /> `--shimmer-text-fill: currentColor;`                                 |
+| `shimmer-color-<color>`       | `--shimmer-color: <color>;`                                                                          |
+| `shimmer-color-[<value>]`     | `--shimmer-color: <value>;`                                                                          |
+| `shimmer-color-<color>/<pct>` | `--shimmer-color: color-mix(in oklch, <color> <pct>, transparent);`                                  |
+| `shimmer-duration-<number>`   | `--shimmer-duration: calc(<number> * 1ms);`                                                          |
+| `shimmer-spread-<number>`     | `--shimmer-spread: calc(var(--spacing) * <number>);`                                                 |
+| `shimmer-spread-[<value>]`    | `--shimmer-spread: <value>;`                                                                         |
+| `shimmer-angle-<number>`      | `--shimmer-angle: calc(<number> * 1deg);`                                                            |
+
+把 `shimmer` 加到文本元素上。
+
+```tsx
+<p className="shimmer text-muted-foreground">Generating response&hellip;</p>
+```
+
+shimmer 基于 `currentColor`，会跟着元素走：
+
+- 高光取自文字颜色，不用额外配置。
+- 任何颜色都可以，从 `text-muted-foreground` 到品牌色都行。
+- 深色模式下，高光会自动变亮，保证看得见。
+
+效果是纯 CSS。文字用 `background-clip: text` 绘制，高光在上面无缝扫过。
+
+## 和 Marker 一起用
+
+shimmer 可以套在任何渲染文字的组件上。常见做法是用 [Marker](/docs/components/marker) 在助手工作时显示实时状态：
+
+<ComponentPreview styleName="base-rhea" name="shimmer-marker" />
+
+```tsx
+<Marker role="status">
+  <MarkerIcon>
+    <Spinner />
+  </MarkerIcon>
+  <MarkerContent className="shimmer">Thinking&hellip;</MarkerContent>
+</Marker>
+```
+
+## 颜色
+
+用 `shimmer-color-<color>` 明确指定高光颜色。可以用主题色，也可以带透明度，或任意颜色值。
+
+<ComponentPreview styleName="base-rhea" name="shimmer-color" />
+
+```tsx
+<p className="shimmer shimmer-color-blue-500/60">Generating response&hellip;</p>
+<p className="shimmer shimmer-color-[#378ADD]">Generating response&hellip;</p>
+```
+
+## 时长
+
+用 `shimmer-duration-<number>` 设置扫过一次的毫秒数。默认是 `2000`，也就是 `2s`。
+
+<ComponentPreview styleName="base-rhea" name="shimmer-duration" />
+
+```tsx
+<p className="shimmer shimmer-duration-1000">Generating response&hellip;</p>
+```
+
+## 宽度
+
+用 `shimmer-spread-<number>` 按间距刻度设置高光带的宽度。默认是 `calc(3ch + 40px)`：固定底数，再加上会随字号缩放的 `3ch`。
+
+<ComponentPreview styleName="base-rhea" name="shimmer-spread" />
+
+```tsx
+<p className="shimmer shimmer-spread-24">Generating response&hellip;</p>
+```
+
+一次性的值可以用任意长度或百分比：
+
+```tsx
+<p className="shimmer shimmer-spread-[5rem]">Generating response&hellip;</p>
+```
+
+## 角度
+
+用 `shimmer-angle-<number>` 设置高光带的倾斜角度，单位是度。默认是 `20`。
+
+<ComponentPreview styleName="base-rhea" name="shimmer-angle" />
+
+```tsx
+<p className="shimmer shimmer-angle-45">Generating response&hellip;</p>
+```
+
+## 反向
+
+用 `shimmer-reverse` 让高光朝相反方向扫过。RTL 布局里，扫过方向本来就会跟着阅读方向。见 [RTL](#rtl)。
+
+```tsx
+<p className="shimmer shimmer-reverse">Generating response&hellip;</p>
+```
+
+## 只播放一次
+
+用 `shimmer-once` 只扫一次，而不是循环。流式输出结束时适合当作揭晓效果。配合 `shimmer-duration-<number>` 控制扫过时长。
+
+<ComponentPreview styleName="base-rhea" name="shimmer-once" />
+
+```tsx
+<p className="shimmer shimmer-duration-1100 shimmer-once">
+  Response generated.
+</p>
+```
+
+## 关闭 shimmer
+
+用 `shimmer-none` 关掉效果，按普通文字渲染。class 顺序不影响，常见用法是响应式或按状态切换：
+
+<ComponentPreview styleName="base-rhea" name="shimmer-none" />
+
+```tsx
+<p className="shimmer md:shimmer-none">Generating response&hellip;</p>
+```
+
+## 回退
+
+shimmer 用到较新的颜色特性：[相对颜色语法](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors) 和 `color-mix()`，当前浏览器都支持。更老的浏览器会丢掉高光渐变，文字可能变成透明。如果要兼容旧浏览器，用 `supports-*` 变体有条件地加上 `shimmer`：
+
+```tsx
+<p className="supports-[color:oklch(from_white_l_c_h)]:shimmer">
+  Generating response&hellip;
+</p>
+```
+
+## 减少动效
+
+用户偏好减少动效时，动画会自动关掉，文字按普通方式渲染。不用额外配置。
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+扫过方向跟着阅读方向：LTR 从左到右，RTL 从右到左，不用额外 class。要用 `shimmer-reverse` 手动反过来。
+
+<ComponentPreview styleName="base-rhea" name="shimmer-rtl" />

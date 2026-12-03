@@ -1,0 +1,236 @@
+---
+title: Avatar
+description: 带后备内容的图片元素，用来表示用户。
+base: radix
+component: true
+links:
+  doc: https://www.radix-ui.com/primitives/docs/components/avatar
+  api: https://www.radix-ui.com/primitives/docs/components/avatar#api-reference
+---
+
+<ComponentPreview styleName="radix-nova" name="avatar-demo" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add avatar
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install radix-ui
+```
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource styleName="radix-nova"
+  name="avatar"
+  title="components/ui/avatar.tsx"
+
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+```
+
+```tsx showLineNumbers
+<Avatar>
+  <AvatarImage src="https://github.com/shadcn.png" />
+  <AvatarFallback>CN</AvatarFallback>
+</Avatar>
+```
+
+## 组合
+
+用下面的结构组合 `Avatar`：
+
+```text
+Avatar
+├── AvatarImage
+├── AvatarFallback
+└── AvatarBadge
+```
+
+用下面的结构组合 `AvatarGroup`：
+
+```text
+AvatarGroup
+├── Avatar
+│   ├── AvatarImage
+│   ├── AvatarFallback
+│   └── AvatarBadge
+├── Avatar
+│   ├── AvatarImage
+│   ├── AvatarFallback
+│   └── AvatarBadge
+└── AvatarGroupCount
+```
+
+## 基础
+
+带图片和后备内容的基础头像。
+
+<ComponentPreview styleName="radix-nova" name="avatar-basic" />
+
+## Badge
+
+用 `AvatarBadge` 给头像加徽章。徽章位于头像右下角。
+
+<ComponentPreview styleName="radix-nova" name="avatar-badge" />
+
+用 `className` 给徽章加自定义样式，例如颜色、尺寸等。
+
+```tsx showLineNumbers
+<Avatar>
+  <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+  <AvatarFallback>CN</AvatarFallback>
+  <AvatarBadge className="bg-green-600 dark:bg-green-800" />
+</Avatar>
+```
+
+## 带图标的 Badge
+
+也可以在 `<AvatarBadge>` 里放图标。
+
+<ComponentPreview
+  name="avatar-badge-icon"
+  styleName="radix-nova"
+
+/>
+
+## Avatar Group
+
+用 `AvatarGroup` 显示一组头像。
+
+<ComponentPreview
+  name="avatar-group"
+  styleName="radix-nova"
+
+/>
+
+## Avatar Group Count
+
+用 `<AvatarGroupCount>` 在组里显示数量。
+
+<ComponentPreview
+  name="avatar-group-count"
+  styleName="radix-nova"
+
+/>
+
+## 带图标的 Avatar Group Count
+
+也可以在 `<AvatarGroupCount>` 里放图标。
+
+<ComponentPreview
+  name="avatar-group-count-icon"
+  styleName="radix-nova"
+
+/>
+
+## 尺寸
+
+用 `size` 改变头像尺寸。
+
+<ComponentPreview
+  name="avatar-size"
+  styleName="radix-nova"
+
+/>
+
+## 下拉菜单
+
+可以把 `Avatar` 当作下拉菜单的触发器。
+
+<ComponentPreview styleName="radix-nova" name="avatar-dropdown" />
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="avatar-rtl"
+  direction="rtl"
+  previewClassName="h-72"
+/>
+
+## API 参考
+
+### Avatar
+
+`Avatar` 是包裹头像图片和后备内容的根组件。
+
+| 属性        | 类型                        | 默认值      |
+| ----------- | --------------------------- | ----------- |
+| `size`      | `"default" \| "sm" \| "lg"` | `"default"` |
+| `className` | `string`                    | -           |
+
+### AvatarImage
+
+`AvatarImage` 显示头像图片。接受 Radix UI Avatar Image 的全部 props。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `src`       | `string` | -      |
+| `alt`       | `string` | -      |
+| `className` | `string` | -      |
+
+### AvatarFallback
+
+`AvatarFallback` 在图片加载失败时显示后备内容。接受 Radix UI Avatar Fallback 的全部 props。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` | -      |
+
+### AvatarBadge
+
+`AvatarBadge` 在头像上显示徽章指示，通常位于右下角。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` | -      |
+
+### AvatarGroup
+
+`AvatarGroup` 以重叠样式显示一组头像。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` | -      |
+
+### AvatarGroupCount
+
+`AvatarGroupCount` 在头像组里显示数量，通常表示还有多少个头像。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` | -      |
+
+Radix UI Avatar 的更多 props 见 [Radix UI 文档](https://www.radix-ui.com/primitives/docs/components/avatar#api-reference)。

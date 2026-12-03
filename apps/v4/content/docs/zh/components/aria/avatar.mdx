@@ -1,0 +1,209 @@
+---
+title: Avatar
+description: 带后备内容的图片，用来代表用户。
+base: aria
+component: true
+---
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="avatar-demo"
+  previewClassName="h-72"
+/>
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add avatar
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>把下面的代码复制到项目中。</Step>
+
+<ComponentSource
+  name="avatar"
+  title="components/ui/avatar.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>按你的项目设置更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+```
+
+```tsx showLineNumbers
+<Avatar>
+  <AvatarImage src="https://github.com/shadcn.png" />
+  <AvatarFallback>CN</AvatarFallback>
+</Avatar>
+```
+
+## 组合
+
+用下面的结构搭建 `Avatar`：
+
+```text
+Avatar
+├── AvatarImage
+├── AvatarFallback
+└── AvatarBadge
+```
+
+用下面的结构搭建 `AvatarGroup`：
+
+```text
+AvatarGroup
+├── Avatar
+│   ├── AvatarImage
+│   ├── AvatarFallback
+│   └── AvatarBadge
+├── Avatar
+│   ├── AvatarImage
+│   ├── AvatarFallback
+│   └── AvatarBadge
+└── AvatarGroupCount
+```
+
+## 基本
+
+带图片和后备内容的基础头像。
+
+<ComponentPreview styleName="aria-nova" name="avatar-basic" />
+
+## Badge
+
+用 `AvatarBadge` 给头像加徽章。徽章位于头像右下角。
+
+<ComponentPreview styleName="aria-nova" name="avatar-badge" />
+
+用 `className` 给徽章加自定义样式，例如颜色、尺寸等。
+
+```tsx showLineNumbers
+<Avatar>
+  <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+  <AvatarFallback>CN</AvatarFallback>
+  <AvatarBadge className="bg-green-600 dark:bg-green-800" />
+</Avatar>
+```
+
+## 带图标的 Badge
+
+也可以在 `<AvatarBadge>` 里放图标。
+
+<ComponentPreview styleName="aria-nova" name="avatar-badge-icon" />
+
+## Avatar Group
+
+用 `AvatarGroup` 放一组头像。
+
+<ComponentPreview styleName="aria-nova" name="avatar-group" />
+
+## Avatar Group Count
+
+用 `<AvatarGroupCount>` 给分组加上计数。
+
+<ComponentPreview styleName="aria-nova" name="avatar-group-count" />
+
+## 带图标的 Avatar Group
+
+也可以在 `<AvatarGroupCount>` 里放图标。
+
+<ComponentPreview styleName="aria-nova" name="avatar-group-count-icon" />
+
+## 尺寸
+
+用 `size` 改变头像尺寸。
+
+<ComponentPreview styleName="aria-nova" name="avatar-size" />
+
+## 下拉菜单
+
+可以把 `Avatar` 当作下拉菜单的触发器。
+
+<ComponentPreview styleName="aria-nova" name="avatar-dropdown" />
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="avatar-rtl"
+  direction="rtl"
+  previewClassName="h-72"
+/>
+
+## API 参考
+
+### Avatar
+
+`Avatar` 是根组件，包住头像图片和后备内容。
+
+| 属性        | 类型                        | 默认值      |
+| ----------- | --------------------------- | ----------- |
+| `size`      | `"default" \| "sm" \| "lg"` | `"default"` |
+| `className` | `string`                    | -           |
+
+### AvatarImage
+
+`AvatarImage` 显示头像图片。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `src`       | `string` | -      |
+| `alt`       | `string` | -      |
+| `className` | `string` | -      |
+
+### AvatarFallback
+
+`AvatarFallback` 在图片加载失败时显示后备内容。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` | -      |
+
+### AvatarBadge
+
+`AvatarBadge` 在头像上显示徽章，通常位于右下角。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` | -      |
+
+### AvatarGroup
+
+`AvatarGroup` 显示一组重叠的头像。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` | -      |
+
+### AvatarGroupCount
+
+`AvatarGroupCount` 在头像组里显示计数，通常表示还有多少头像。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` | -      |

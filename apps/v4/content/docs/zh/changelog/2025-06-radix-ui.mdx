@@ -1,0 +1,22 @@
+---
+title: 2025 年 6 月 - radix-ui 迁移
+description: 一条迁移到新 radix-ui 包的新命令。
+date: 2025-06-11
+---
+
+我们加了一条新命令，用来迁移到新的 `radix-ui` 包。这条命令会把所有 `@radix-ui/react-*` 导入替换为 `radix-ui`。
+
+```bash
+npx shadcn@latest migrate radix
+```
+
+它会自动更新 `ui` 组件里的全部导入，并把 `radix-ui` 安装为依赖。
+
+```diff showLineNumbers title="components/ui/alert-dialog.tsx"
+- import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog"
++ import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
+```
+
+运行命令后，请测试你的组件和项目。
+
+**注意：** 要更新新添加组件的导入，请再运行一次迁移命令。

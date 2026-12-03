@@ -1,0 +1,512 @@
+---
+title: Message Scroller
+description: 聊天滚动容器。锚定回合、打开已保存的记录、跟随流式回复、加载历史时不跳动，并能跳到任意消息。
+base: radix
+component: true
+---
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="message-scroller-demo"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16"
+/>
+
+## 怎样才算好的流式聊天体验
+
+以前做聊天界面很简单。做一个倒置列表，加上输入框。输入一条消息，它追加到底部。回复到来时，列表变长并滚动。完成。
+
+流式输出打破了这个模型。消息一块一块到达，而你可能还在阅读、滚动，或在看别的地方。
+
+现在的难点是：对话一直在变，还要保住读者的位置。做错了，体验就会乱跳：人被拉到底部，丢失上下文，再自己找回去。
+
+实际就落在滚动上：何时跟随、何时停住、何时交给读者决定。好的流式聊天应该：
+
+1. **只在读者要求移动时才移动。** 有人在读，就不要把他拉走。自动滚动绝不该是默认行为。
+2. **只在他们正在跟随时才跟随。** 人在实时边缘，就把流保持在视野里。一旦滚走，就留在那里。
+3. **每次交互都是信号。** 滚动不是唯一的信号。选择文字、使用键盘、打开链接或搜索，都应该让界面停止移动。
+4. **新回合从视口靠近顶部的位置开始。** 这样新回合可以从头读起。
+5. **然后把回答流进来。** 回答应该长进屏幕，而不是立刻把一切推走。
+6. **让上一轮对话的一部分留在上下文里。** 提问和回复在视觉上保持相连，并留下足够的上一回合，让读者知道自己在哪。
+7. **让新内容在屏幕外到达。** 对话可以继续流式输出，而不改变读者正在看的内容。
+8. **显示视野外正在发生什么。** 说清楚回复是否仍在流式输出，或是否有新消息到达。
+9. **让人容易回到最新回复。** “跳到最新”应把读者带回去，并恢复跟随。
+10. **让人可以跳到对话中的任意位置。** 长线程需要消息链接、搜索、未读标记和直接导航。
+11. **在读者离开的地方重新打开。** 已保存的对话应打开在最后一个有意义的回合。通常是最后一条用户消息，而不是绝对底部。
+12. **布局变化时保住读者的位置。** 图片加载、Markdown 展开、代码块渲染、更早的消息出现在上方，都不该让读者丢失位置。
+13. **处理中断时不要抢走位置。** 停止、重试、重新生成、分支或错误，不应意外移动对话。
+14. **长线程里保持响应。** 流式文字、markdown、代码、图片和很长的历史，仍然应该感觉流畅。
+15. **无障碍，但不要吵。** 记录可导航，保住键盘焦点，并以合适的节奏播报重要事件。
+
+**绝不要违背读者的意图去移动他们。**
+
+## MessageScroller
+
+MessageScroller 是为这些行为做的聊天记录滚动器。`MessageScrollerProvider` 持有滚动状态和记录行行为：打开位置、流式输出、新回合锚定、前置历史、可见性和滚动控制。`MessageScroller` 是渲染在它里面的带样式框架。
+
+MessageScroller 只管滚动视口。它不负责消息、AI 状态、传输、持久化、分支或模型状态。产品代码继续组合消息、标记、工具、附件和提示输入。
+
+它提供聊天需要的滚动行为，而不接管聊天 UI 的其余部分。即使是带丰富 markdown 的长对话，它也保持很快。
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add message-scroller
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install @shadcn/react
+```
+
+<Step>把下面的代码复制到项目中。</Step>
+
+<ComponentSource
+  name="message-scroller"
+  title="components/ui/message-scroller.tsx"
+  styleName="radix-rhea"
+/>
+
+<Step>按项目配置更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { Message } from "@/components/ui/message"
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/message-scroller"
+```
+
+```tsx
+<MessageScrollerProvider>
+  <MessageScroller>
+    <MessageScrollerViewport>
+      <MessageScrollerContent>
+        {messages.map((message) => (
+          <MessageScrollerItem
+            key={message.id}
+            messageId={message.id}
+            scrollAnchor={message.role === "user"}
+          >
+            <Message />
+          </MessageScrollerItem>
+        ))}
+      </MessageScrollerContent>
+    </MessageScrollerViewport>
+    <MessageScrollerButton />
+  </MessageScroller>
+</MessageScrollerProvider>
+```
+
+`MessageScroller` 会填满父级，所以把它放进高度受限的容器里。
+
+```tsx
+<div className="flex h-screen flex-col">
+  <MessageScrollerProvider>
+    <MessageScroller className="flex-1">{/* transcript */}</MessageScroller>
+  </MessageScrollerProvider>
+</div>
+```
+
+## 组合
+
+```tsx
+<MessageScrollerProvider>
+  <MessageScroller>
+    <MessageScrollerViewport>
+      <MessageScrollerContent>
+        <MessageScrollerItem>
+          {/* a message, marker, or row */}
+        </MessageScrollerItem>
+        <MessageScrollerItem />
+        <MessageScrollerItem />
+      </MessageScrollerContent>
+    </MessageScrollerViewport>
+    <MessageScrollerButton />
+  </MessageScroller>
+</MessageScrollerProvider>
+```
+
+- **`MessageScrollerProvider`** — 无头根节点。持有滚动状态，以及打开位置、自动滚动、锚定、滚动命令和可见性跟踪的行为属性。
+- **`MessageScroller`** — 带样式的框架。在 provider 里排布视口、内容和控件。
+- **`MessageScrollerViewport`** — 可滚动元素。接收原生滚动事件，并在更早的消息前置时保住可见行。
+- **`MessageScrollerContent`** — 记录容器。容纳各行，并为新消息提供 live region 默认值。
+- **`MessageScrollerItem`** — 记录行的边界。包住内容的每个直接子节点，滚动器才能测量、锚定、保住位置、跟踪可见性并跳到它。一项可以是消息、标记、正在输入指示、分隔、加入/离开事件，或“加载更早”行。
+- **`MessageScrollerButton`** — 滚动控件。滚到记录的开头或结尾，在其方向上没有内容之前处于惰性状态。
+
+## 核心概念
+
+### 锚定回合
+
+回合是对话中开启一次新交流的部分。在简单的 AI 聊天里，通常是用户消息和随后的助手回复。
+
+锚点是视口应视为该回合起点的那一行。用 `scrollAnchor` 标记该行。新锚点被追加时，视口把它移到靠近顶部，并在上方留出上一项的一瞥，这样新回合不会感觉脱离上下文。
+
+```tsx
+// This tells the scroller to anchor the user's message for the next turn.
+<MessageScrollerItem
+  messageId={message.id}
+  scrollAnchor={message.role === "user"}
+/>
+```
+
+滚动锚点不绑定消息角色。任何一行都可以成为锚点：用户消息、系统标记、交接事件，或任何开启有意义回合的东西。`MessageScroller` 只需要知道哪一行应该锚定视口。
+
+下面的例子锚定用户消息。发送新消息时，视口把它锚定在靠近顶部的位置，并把助手回复追加在下面。把锚点切到助手消息，可以看到差别。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="message-scroller-anchoring"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16"
+/>
+
+### 群聊
+
+在群聊里，回合边界比“用户消息”更具体。它常常是要求模型回复的那条消息，或像 “Marcus joined the chat” 这样的标记。正在输入指示和历史控件通常不该锚定。
+
+因为锚定与角色无关，标记可以和消息一样成为锚点。
+
+```tsx
+<MessageScrollerItem messageId="marcus-joined" scrollAnchor>
+  <Marker variant="separator">
+    <MarkerContent>Marcus joined the chat</MarkerContent>
+  </Marker>
+</MessageScrollerItem>
+```
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="message-scroller-group-chat"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16"
+/>
+
+### 保持上下文可见
+
+新回合开始时，它仍应感觉是同一条连续线程的一部分。`scrollPreviousItemPeek` 在锚点上方保留上一项的一段，读者因此保住上下文，而不是感觉对话在空白页上重新开始。
+
+```tsx
+// Keep 64px of the previous turn visible above the newly anchored row.
+<MessageScrollerProvider scrollPreviousItemPeek={64}>
+  <MessageScroller>{/* anchored turns */}</MessageScroller>
+</MessageScrollerProvider>
+```
+
+在下面的例子里调整 peek 的量，看它如何影响对话。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="message-scroller-previous-context"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16"
+/>
+
+### 跟随实时边缘
+
+读者在实时边缘时，无论是一直待在那里还是回到那里，`autoScroll` 都会在流式回复增长时把它们保持在视野里。滚离实时边缘会放开视图，无论是滚轮、触摸、键盘滚动键，还是拖动滚动条。显式的消息跳转也会放开它。之后新的块可以到达，而不移动读者。
+
+`autoScroll` 与回合锚定一起工作。新回合锚定在靠近顶部时，回复流入下方空间，视图保持不动。回复填满视口后，读者回到实时边缘，跟随输出从锚点接管。
+
+```tsx
+<MessageScrollerProvider autoScroll>
+  <MessageScroller>{/* streamed turns */}</MessageScroller>
+</MessageScrollerProvider>
+```
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="message-scroller-streaming"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16"
+/>
+
+调用 `scrollToEnd`，或按下 `MessageScrollerButton`，在启用 `autoScroll` 时会重新进入跟随输出，这样滚走的读者可以回到实时边缘并继续跟随。程序化滚动到最新消息期间，根节点和视口会暴露 `data-autoscrolling`，可以在过渡期间按条件加样式。
+
+### 打开已保存的线程
+
+在记录的绝对末尾重新打开已保存线程看起来合理，但常常把读者丢进对话，却没有足够上下文。更好的默认是 `"last-anchor"`：显示最后一个有意义的回合，例如用户最新的消息，回复在它下面。
+
+这给读者一个立即的位置。他们能看到自己问了什么、回答从哪开始，并从那里继续，而不必从底边重建对话。
+
+```tsx
+<MessageScrollerProvider defaultScrollPosition="last-anchor">
+  <MessageScroller>{/* transcript */}</MessageScroller>
+</MessageScrollerProvider>
+```
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="message-scroller-opening-position"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16"
+  hideCode
+/>
+
+`"last-anchor"` 依据 `scrollAnchor`，而不是消息角色。如果没有锚点，或最后一个锚定回合已经放得进视口，它会回退到 `"end"`。
+
+想从对话开头继续时用 `"start"`，绝对最新的消息才是落点时用 `"end"`。
+
+### 避免重新加载时闪一下
+
+滚动容器总是从顶部打开。HTML 无法设置 `scrollTop`，所以服务端渲染的记录会先显示最旧的消息。JavaScript 运行后，`defaultScrollPosition` 移动视图，你会看到一次跳动。
+
+当 `defaultScrollPosition` 是 `"end"` 或 `"last-anchor"` 时，视口在该位置应用之前带有 `data-pending-scroll`。该属性存在时，带样式的视口保持隐藏，所以你看到的是框架而不是跳动。`"start"` 不需要这个。
+
+如果希望 `"end"` 在首次绘制时就可见，在视口后面紧接着加一段内联脚本。给视口一个 `id`，把它滚到底部，并移除 `data-pending-scroll`。
+
+```tsx
+const scrollToEndScript = `(function () {
+  var viewport = document.getElementById("messages")
+  if (!viewport) {
+    return
+  }
+  viewport.scrollTop = viewport.scrollHeight
+  viewport.removeAttribute("data-pending-scroll")
+})()`
+
+<MessageScroller>
+  <MessageScrollerViewport id="messages" suppressHydrationWarning>
+    <MessageScrollerContent>{/* transcript */}</MessageScrollerContent>
+  </MessageScrollerViewport>
+  <script dangerouslySetInnerHTML={{ __html: scrollToEndScript }} />
+  <MessageScrollerButton />
+</MessageScroller>
+```
+
+把脚本放在页面里，而不是滚动器里。它只对 `"end"` 有效，并且只在消息已经在 HTML 里时有效。在视口上加 `suppressHydrationWarning`。如果使用内容安全策略，传入 `nonce`。
+
+不要把这段脚本和 `"last-anchor"` 一起用。消息在客户端加载时跳过它。
+
+### 加载更早的消息
+
+加载更早的消息不应移动读者已经在看的对话。更早的行被前置到当前记录上方时，`MessageScrollerViewport` 保住可见行，历史在上方加载时读者留在原地。
+
+这通过 `preserveScrollOnPrepend` 默认开启。
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="message-scroller-load-history"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16"
+/>
+
+给消息行使用稳定的 `messageId`。这样滚动器有具体的一行可以保住，而不是凭刚好落在视口边缘的像素去猜。
+
+### 为新消息加动画
+
+可以直接给 `MessageScrollerItem` 加动画。做该项的 motion 版本，保留 `messageId` 和 `scrollAnchor`，用 transform 和 opacity 做入场。
+
+常见的聊天模式是：用户消息发出时给它加动画，然后让助手回复流进下面的普通行。让用户行从最终位置下方开始，感觉像从视口的实时边缘升起。
+
+```tsx
+const MotionMessageScrollerItem = motion.create(MessageScrollerItem)
+```
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="message-scroller-animation"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16"
+/>
+
+避免用 height、margin 或 padding 做行入场动画；这些变化会和滚动器的定位打架。如果读者偏好减少动态效果，跳过入场动画，滚动行为保持不变。
+
+### 跳到消息
+
+搜索结果、永久链接、大纲项和工具栏按钮，常常需要从消息列表外部驱动记录。这些控件用 `useMessageScroller`。这些 hook 从 `MessageScrollerProvider` 读取，所以在 provider 内的任何组件里都能用，包括渲染在 `MessageScroller` 框架之外的控件。
+
+```tsx
+import { useMessageScroller } from "@/components/ui/message-scroller"
+```
+
+```tsx
+const { scrollToMessage, scrollToEnd, scrollToStart } = useMessageScroller()
+```
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="message-scroller-commands"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16"
+  hideCode
+/>
+
+`scrollToMessage` 以 `MessageScrollerItem` 上的 `messageId` 为目标，所以需要被定位的行应有稳定 id。目标未挂载且无法排队时，`scrollToMessage` 返回 `false`。
+
+`scrollToMessage` 可以在项存在之前排队目标，这覆盖记录挂载期间由客户端解析的永久链接。行挂载之后，缺失的 id 返回 `false`，而不是开始猜测式重试循环。`true` 表示滚动已执行或已排队，而不是该行已经在视野里。
+
+### 跟踪读者位置
+
+用 `useMessageScrollerVisibility` 跟踪读者在对话中的位置。常见例子是目录或跳转菜单，高亮当前锚定的回合。
+
+```tsx
+import { useMessageScrollerVisibility } from "@/components/ui/message-scroller"
+```
+
+```tsx
+const { currentAnchorId, visibleMessageIds } = useMessageScrollerVisibility()
+```
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="message-scroller-visibility"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16"
+  hideCode
+/>
+
+`currentAnchorId` 用当前锚定回合回答“我在哪”，该锚点滚到视口上方后它仍然保持。`visibleMessageIds` 按文档顺序回答“屏幕上有什么”。
+
+可见性按需启用。只有有东西订阅 `useMessageScrollerVisibility` 时才跟踪，行需要 `messageId` 才能参与。
+
+### 读取滚动状态
+
+需要在 JavaScript 里读取滚动状态时，用 `useMessageScrollerScrollable`，例如状态指示或自定义的“跳到最新”控件。它报告视口还能朝哪些边缘滚动；“在开头/结尾”是其否定（`!start` / `!end`），“是否可滚动”是 `start || end`。给滚动器本身加样式时，优先用 `data-scrollable` 属性。
+
+```tsx
+import { useMessageScrollerScrollable } from "@/components/ui/message-scroller"
+```
+
+```tsx
+const { start, end } = useMessageScrollerScrollable()
+```
+
+<ComponentPreview
+  styleName="radix-rhea"
+  name="message-scroller-scrollable"
+  className="rounded-[34px] sm:rounded-4xl"
+  previewClassName="h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16"
+/>
+
+## <span id="performance">性能</span>
+
+`MessageScroller` 针对带 markdown 和组合消息行的大记录做了基准测试。
+
+`MessageScroller` 的性能目标是把滚动热路径放在 React 状态之外：记录行没有 React 重渲染，每次滚动没有强制布局，并尽量减少浏览器对屏幕外绘制的工作。
+
+滚动位置、锚定和跟随输出以命令式跟踪，并通过 `data-*` 属性镜像到根节点和视口，因此滚动和流式输出不会重渲染记录行。
+
+带样式的 `MessageScrollerItem` 还带有 `content-visibility: auto` 和 `contain-intrinsic-size`。行仍留在 DOM 里，以便选择、复制、页内查找、SSR 和辅助技术，但浏览器可以跳过远离视口的行的渲染工作。
+
+可见性按需启用。在有东西订阅 `useMessageScrollerVisibility` 之前，跳转菜单或当前回合指示不产生开销。
+
+这对聊天记录的预期范围足够：几百到几千个回合，包括带 markdown 和组合组件的消息。
+
+## 虚拟化
+
+虚拟化有意留在原语之外。`MessageScroller` 渲染真实 DOM 行，直到几千个回合仍然很快（见 [性能](#performance)），所以大多数记录不需要它。
+
+记录大到需要虚拟化时，用 `MessageScrollerViewport` 作为滚动元素，让虚拟化器拥有各行。
+
+```tsx showLineNumbers
+import * as React from "react"
+import { useVirtualizer } from "@tanstack/react-virtual"
+
+function VirtualizedTranscript({
+  messages,
+}: {
+  messages: Array<{ id: string; content: React.ReactNode }>
+}) {
+  const viewportRef = React.useRef<HTMLDivElement>(null)
+
+  const virtualizer = useVirtualizer({
+    count: messages.length,
+    getScrollElement: () => viewportRef.current,
+    estimateSize: () => 86,
+    getItemKey: (index) => messages[index]?.id ?? index,
+    overscan: 8,
+  })
+
+  return (
+    <MessageScrollerProvider>
+      <MessageScroller>
+        <MessageScrollerViewport ref={viewportRef}>
+          <MessageScrollerContent className="block min-h-full">
+            <div
+              className="relative w-full"
+              style={{ height: virtualizer.getTotalSize() }}
+            >
+              {virtualizer.getVirtualItems().map((virtualItem) => {
+                const message = messages[virtualItem.index]
+
+                if (!message) {
+                  return null
+                }
+
+                return (
+                  <div
+                    key={virtualItem.key}
+                    ref={virtualizer.measureElement}
+                    data-index={virtualItem.index}
+                    className="absolute start-0 top-0 w-full"
+                    style={{
+                      transform: `translateY(${virtualItem.start}px)`,
+                    }}
+                  >
+                    <Message>{message.content}</Message>
+                  </div>
+                )
+              })}
+            </div>
+          </MessageScrollerContent>
+        </MessageScrollerViewport>
+        <MessageScrollerButton />
+      </MessageScroller>
+    </MessageScrollerProvider>
+  )
+}
+```
+
+## 无障碍
+
+`MessageScroller` 让滚动容器可被键盘到达，记录可被播报，而不强制特定的消息 UI。
+
+`MessageScrollerViewport` 默认是带标签、可键盘聚焦的滚动区域。它使用 `role="region"`、`aria-label="Messages"` 和 `tabIndex={0}`，键盘用户可以聚焦记录并直接滚动。
+
+`MessageScrollerContent` 用 `role="log"` 和 `aria-relevant="additions"` 把记录标为 live region。新行可以被播报，但流式文字的变更不必逐 token 播报。
+
+```tsx
+<MessageScrollerContent aria-busy={status === "streaming"}>
+  {/* messages */}
+</MessageScrollerContent>
+```
+
+如果播报应等到完整的消息行，在回合流式输出期间传入 `aria-busy`。
+
+`MessageScrollerButton` 渲染真正的按钮。没有可滚动的方向时，它设置 `inert`，使用 `tabIndex={-1}`，并暴露 `data-active="false"`，这样不活动的滚动控件不会制造额外的焦点停留。
+
+## 无样式
+
+`MessageScroller` 的行为来自 `@shadcn/react` 包。要用自己的标记和样式直接使用，见 @shadcn/react 下的 [Message Scroller](/docs/react/message-scroller)。
+
+## API 参考
+
+每个部分的 props、data 属性和 hook 记录在 [@shadcn/react Message Scroller](/docs/react/message-scroller#api-reference) 页面。带样式的组件和无样式部分完全相同。

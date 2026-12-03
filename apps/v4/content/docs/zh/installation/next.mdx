@@ -1,0 +1,256 @@
+---
+title: Next.js
+description: 为 Next.js 安装并配置 shadcn/ui。
+---
+
+按你的起点选择安装方式。
+
+<div className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-6">
+  <LinkedCard
+    href="#scaffold-with-create"
+    className="items-start gap-1 p-6 text-sm md:p-6"
+  >
+    <div className="font-medium">使用 shadcn/create</div>
+    <div className="leading-relaxed text-muted-foreground">
+      搭建预设，并生成 Next.js 项目命令。
+    </div>
+  </LinkedCard>
+  <LinkedCard
+    href="#scaffold-with-cli"
+    className="items-start gap-1 p-6 text-sm md:p-6"
+  >
+    <div className="font-medium">使用 CLI</div>
+    <div className="leading-relaxed text-muted-foreground">
+      在终端里直接脚手架出一个新的 Next.js 项目。
+    </div>
+  </LinkedCard>
+  <LinkedCard
+    href="#existing-next-project"
+    className="items-start gap-1 p-6 text-sm md:p-6"
+  >
+    <div className="font-medium">现有项目</div>
+    <div className="leading-relaxed text-muted-foreground">
+      在已有的 Next.js 项目里手动配置 shadcn/ui。
+    </div>
+  </LinkedCard>
+</div>
+
+<div id="scaffold-with-create" className="scroll-mt-24" />
+## 使用 shadcn/create
+
+<Steps>
+
+### 搭建预设
+
+打开 [shadcn/create](/create?template=next)，可视化搭建预设。选择风格、颜色、字体、图标等。
+
+<Button asChild size="sm">
+  <Link
+    href="/create?template=next"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="mt-6 no-underline!"
+  >
+    打开 shadcn/create
+  </Link>
+</Button>
+
+### 创建项目
+
+点击 `Create Project`，选择包管理器，并复制生成的命令。
+
+生成的命令大致如下：
+
+```bash
+npx shadcn@latest init --preset [CODE] --template next
+```
+
+实际命令会包含你选的选项，例如 `--base`、`--monorepo` 或 `--rtl`。
+
+### 添加组件
+
+把 `Card` 组件加到项目里：
+
+```bash
+npx shadcn@latest add card
+```
+
+如果是 monorepo，在 `apps/web` 里运行，或从仓库根目录指定 workspace：
+
+```bash
+npx shadcn@latest add card -c apps/web
+```
+
+上面的命令会把 `Card` 组件加到项目里。之后可以这样导入：
+
+```tsx showLineNumbers title="app/page.tsx"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+
+export default function Home() {
+  return (
+    <Card className="max-w-sm">
+      <CardHeader>
+        <CardTitle>Project Overview</CardTitle>
+        <CardDescription>
+          Track progress and recent activity for your Next.js app.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        Your design system is ready. Start building your next component.
+      </CardContent>
+    </Card>
+  )
+}
+```
+
+如果是 monorepo，请改 `apps/web/app/page.tsx`，并从 `@workspace/ui/components/card` 导入。
+
+</Steps>
+
+<div id="scaffold-with-cli" className="scroll-mt-24" />
+## 使用 CLI
+
+<Steps>
+
+### 创建项目
+
+运行 `init` 命令，脚手架出一个新的 Next.js 项目。按提示配置 base、preset、monorepo 等。
+
+```bash
+npx shadcn@latest init -t next
+```
+
+**monorepo 项目请加上 `--monorepo`：**
+
+```bash
+npx shadcn@latest init -t next --monorepo
+```
+
+### 添加组件
+
+把 `Card` 组件加到项目里：
+
+```bash
+npx shadcn@latest add card
+```
+
+如果是 monorepo，在 `apps/web` 里运行，或从仓库根目录指定 workspace：
+
+```bash
+npx shadcn@latest add card -c apps/web
+```
+
+上面的命令会把 `Card` 组件加到项目里。之后可以这样导入：
+
+```tsx showLineNumbers title="app/page.tsx"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+
+export default function Home() {
+  return (
+    <Card className="max-w-sm">
+      <CardHeader>
+        <CardTitle>Project Overview</CardTitle>
+        <CardDescription>
+          Track progress and recent activity for your Next.js app.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        Your design system is ready. Start building your next component.
+      </CardContent>
+    </Card>
+  )
+}
+```
+
+如果是 monorepo，请改 `apps/web/app/page.tsx`，并从 `@workspace/ui/components/card` 导入。
+
+</Steps>
+
+<div id="existing-next-project" className="scroll-mt-24" />
+## 现有项目
+
+<Steps>
+
+### 创建项目
+
+需要新建 Next.js 项目时，用 `create-next-app` 创建。否则跳过这一步。
+
+```bash
+npx create-next-app@latest
+```
+
+选择推荐的默认项，即可配好 Tailwind CSS、App Router 和默认的 `@/*` 导入别名。
+
+如果要用 `src/` 目录，加上 `--src-dir`，或在提示时选 `Yes`：
+
+```bash
+npx create-next-app@latest --src-dir
+```
+
+加上 `--src-dir` 后，Next.js 会把应用放在 `src/app`，并把 `@/*` 别名指向 `./src/*`。
+
+### 配置 Tailwind CSS 和导入别名
+
+如果项目是用 `create-next-app` 的推荐默认项创建的，可以跳过这一步。
+
+如果要把 shadcn/ui 加到较旧或自定义的 Next.js 应用，请先安装 Tailwind CSS。可参考官方 [Next.js 安装指南](https://nextjs.org/docs/app/getting-started)。
+
+然后确认 `tsconfig.json` 包含 `@/*` 导入别名：
+
+```json title="tsconfig.json" showLineNumbers
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./*"]
+    }
+  }
+}
+```
+
+如果用了 `--src-dir`，把别名改为指向 `./src/*`。
+
+### 运行 CLI
+
+运行 `shadcn` init 命令，在项目里配置 shadcn/ui。
+
+```bash
+npx shadcn@latest init
+```
+
+### 添加组件
+
+现在可以开始添加组件。
+
+```bash
+npx shadcn@latest add button
+```
+
+上面的命令会把 `Button` 组件加到项目里。之后可以这样导入：
+
+```tsx showLineNumbers title="app/page.tsx"
+import { Button } from "@/components/ui/button"
+
+export default function Home() {
+  return (
+    <div className="flex min-h-svh items-center justify-center">
+      <Button>Click me</Button>
+    </div>
+  )
+}
+```
+
+如果用了 `--src-dir`，把组件加到 `src/app/page.tsx`。
+
+</Steps>

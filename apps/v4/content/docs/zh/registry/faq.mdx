@@ -1,0 +1,129 @@
+---
+title: 常见问题
+description: 关于运行 Registry 的常见问题。
+---
+
+## 常见问题
+
+### 复杂组件长什么样？
+
+下面是一个复杂组件的例子。它会安装一个页面、两个组件、一个 hook、一个日期格式化工具和一个配置文件。
+
+```json showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hello-world",
+  "title": "Hello World",
+  "type": "registry:block",
+  "description": "A complex hello world component",
+  "files": [
+    {
+      "path": "registry/new-york/hello-world/page.tsx",
+      "type": "registry:page",
+      "target": "app/hello/page.tsx"
+    },
+    {
+      "path": "registry/new-york/hello-world/components/hello-world.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/new-york/hello-world/components/formatted-message.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/new-york/hello-world/hooks/use-hello.ts",
+      "type": "registry:hook"
+    },
+    {
+      "path": "registry/new-york/hello-world/lib/format-date.ts",
+      "type": "registry:lib"
+    },
+    {
+      "path": "registry/new-york/hello-world/hello.config.ts",
+      "type": "registry:file",
+      "target": "~/hello.config.ts"
+    }
+  ]
+}
+```
+
+### 如何新增一个 Tailwind 颜色？
+
+要新增颜色，把它加到 `cssVars` 的 `light` 和 `dark` 下。
+
+```json showLineNumbers {10-18}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hello-world",
+  "title": "Hello World",
+  "type": "registry:block",
+  "description": "A complex hello world component",
+  "files": [
+    // ...
+  ],
+  "cssVars": {
+    "light": {
+      "brand-background": "oklch(0.205 0.015 18)",
+      "brand-accent": "oklch(0.205 0.015 18)"
+    },
+    "dark": {
+      "brand-background": "oklch(0.205 0.015 18)",
+      "brand-accent": "oklch(0.205 0.015 18)"
+    }
+  }
+}
+```
+
+CLI 会更新项目的 CSS 文件。更新后，新颜色就可以当作工具类使用：`bg-brand` 和 `text-brand-accent`。
+
+### 为什么 `registryDependencies` 里的 `button` 不会解析到我的 GitHub 仓库？
+
+不带前缀的 Registry 依赖名沿用现有的 shadcn 行为。`button` 指的是内置的 shadcn `button` 条目。
+
+来自 GitHub 仓库的依赖，要使用完整的 GitHub 条目地址。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "registryDependencies": ["acme/ui/button"]
+}
+```
+
+### 如何固定某个 GitHub Registry 条目的版本？
+
+在 GitHub 条目地址后加上 `#ref`。ref 可以是分支、标签或完整的 commit SHA。
+
+```bash
+npx shadcn@latest add acme/ui/button#v1.2.0
+```
+
+已发布的 Registry 优先使用标签或完整的 commit SHA。
+
+### GitHub Registry 地址可以使用私有仓库吗？
+
+可以。私有的 `github.com` 仓库可以使用你的 GitHub 凭据。CLI 在本地使用 GitHub CLI（`gh auth login`），在 CI 中使用 `GH_TOKEN` / `GITHUB_TOKEN`。参见 [私有仓库](/docs/registry/github#private-repositories)。
+
+不支持 GitHub Enterprise 主机。自定义 Registry 服务器若需要请求认证，请使用 [命名空间](/docs/registry/namespace)，并配置 [认证](/docs/registry/authentication)。
+
+### 如何新增或覆盖一个 Tailwind 主题变量？
+
+把要新增或覆盖的主题变量加到 `cssVars.theme` 对应的键下。
+
+```json showLineNumbers {10-15}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hello-world",
+  "title": "Hello World",
+  "type": "registry:block",
+  "description": "A complex hello world component",
+  "files": [
+    // ...
+  ],
+  "cssVars": {
+    "theme": {
+      "text-base": "3rem",
+      "ease-in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "font-heading": "Poppins, sans-serif"
+    }
+  }
+}
+```

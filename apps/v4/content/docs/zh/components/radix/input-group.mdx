@@ -1,0 +1,320 @@
+---
+title: Input Group
+description: 给输入框加上附加内容、按钮和辅助内容。
+base: radix
+component: true
+---
+
+import { IconInfoCircle } from "@tabler/icons-react"
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="input-group-demo"
+  previewClassName="h-[26rem]"
+/>
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add input-group
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="input-group"
+  title="components/ui/input-group.tsx"
+  styleName="radix-nova"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+} from "@/components/ui/input-group"
+```
+
+```tsx showLineNumbers
+<InputGroup>
+  <InputGroupInput placeholder="Search..." />
+  <InputGroupAddon>
+    <SearchIcon />
+  </InputGroupAddon>
+</InputGroup>
+```
+
+## 组合
+
+用下面的结构组合 `InputGroup`：
+
+```text
+InputGroup
+├── InputGroupInput or InputGroupTextarea
+├── InputGroupAddon
+├── InputGroupButton
+└── InputGroupText
+```
+
+## 对齐
+
+在 `InputGroupAddon` 上用 `align`，相对输入框定位附加内容。
+
+<Callout>
+  为了正确管理焦点，`InputGroupAddon` 在 DOM 里应始终放在 `InputGroupInput` 或
+  `InputGroupTextarea` 之后。用 `align` 从视觉上定位附加内容。
+</Callout>
+
+### inline-start
+
+用 `align="inline-start"` 把附加内容放在输入框起始侧。这是默认值。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="input-group-inline-start"
+  previewClassName="h-48"
+/>
+
+### inline-end
+
+用 `align="inline-end"` 把附加内容放在输入框末尾。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="input-group-inline-end"
+  previewClassName="h-48"
+/>
+
+### block-start
+
+用 `align="block-start"` 把附加内容放在输入框上方。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="input-group-block-start"
+  previewClassName="h-96"
+/>
+
+### block-end
+
+用 `align="block-end"` 把附加内容放在输入框下方。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="input-group-block-end"
+  previewClassName="h-[26rem]"
+/>
+
+## 图标
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="input-group-icon"
+  previewClassName="h-80"
+/>
+
+## 文字
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="input-group-text"
+  previewClassName="h-80"
+/>
+
+## Button
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="input-group-button"
+  previewClassName="h-72"
+/>
+
+## Kbd
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="input-group-kbd"
+  previewClassName="h-40"
+/>
+
+## 下拉菜单
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="input-group-dropdown"
+  previewClassName="h-56"
+/>
+
+## Spinner
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="input-group-spinner"
+  previewClassName="h-80"
+/>
+
+## Textarea
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="input-group-textarea"
+  previewClassName="h-96"
+/>
+
+## 自定义输入
+
+给自定义输入加上 `data-slot="input-group-control"`，焦点状态会自动处理。
+
+下面是第三方库里一个可调整大小的自定义文本域。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="input-group-custom"
+  previewClassName="h-56"
+/>
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="radix-nova"
+  name="input-group-rtl"
+  direction="rtl"
+  previewClassName="h-[30rem]"
+/>
+
+## API 参考
+
+### InputGroup
+
+包裹输入和附加内容的主组件。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` |        |
+
+```tsx
+<InputGroup>
+  <InputGroupInput />
+  <InputGroupAddon />
+</InputGroup>
+```
+
+### InputGroupAddon
+
+在输入框旁边显示图标、文字、按钮或其他内容。
+
+<Callout icon={<IconInfoCircle />} title="Focus Navigation">
+  为了正确的焦点导航，`InputGroupAddon` 应放在输入之后。用 `align` 定位附加内容。
+</Callout>
+
+| 属性        | 类型                                                             | 默认值           |
+| ----------- | ---------------------------------------------------------------- | ---------------- |
+| `align`     | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` |
+| `className` | `string`                                                         |                  |
+
+```tsx
+<InputGroupAddon align="inline-end">
+  <SearchIcon />
+</InputGroupAddon>
+```
+
+**`<InputGroupInput />` 用 `inline-start` 或 `inline-end`。`<InputGroupTextarea />` 用 `block-start` 或 `block-end`。**
+
+`InputGroupAddon` 里可以放多个 `InputGroupButton` 和图标。
+
+```tsx
+<InputGroupAddon>
+  <InputGroupButton>Button</InputGroupButton>
+  <InputGroupButton>Button</InputGroupButton>
+</InputGroupAddon>
+```
+
+### InputGroupButton
+
+在输入组里显示按钮。
+
+| 属性        | 类型                                                                          | 默认值    |
+| ----------- | ----------------------------------------------------------------------------- | --------- |
+| `size`      | `"xs" \| "icon-xs" \| "sm" \| "icon-sm"`                                      | `"xs"`    |
+| `variant`   | `"default" \| "destructive" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"ghost"` |
+| `className` | `string`                                                                      |           |
+
+```tsx
+<InputGroupButton>Button</InputGroupButton>
+<InputGroupButton size="icon-xs" aria-label="Copy">
+  <CopyIcon />
+</InputGroupButton>
+```
+
+### InputGroupInput
+
+搭建输入组时用来替换 `<Input />`。已带上输入组样式，并用统一的 `data-slot="input-group-control"` 处理焦点状态。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` |        |
+
+其余 props 会传给底层的 `<Input />`。
+
+```tsx
+<InputGroup>
+  <InputGroupInput placeholder="Enter text..." />
+  <InputGroupAddon>
+    <SearchIcon />
+  </InputGroupAddon>
+</InputGroup>
+```
+
+### InputGroupTextarea
+
+搭建输入组时用来替换 `<Textarea />`。已带上文本域组样式，并用统一的 `data-slot="input-group-control"` 处理焦点状态。
+
+| 属性        | 类型     | 默认值 |
+| ----------- | -------- | ------ |
+| `className` | `string` |        |
+
+其余 props 会传给底层的 `<Textarea />`。
+
+```tsx
+<InputGroup>
+  <InputGroupTextarea placeholder="Enter message..." />
+  <InputGroupAddon align="block-end">
+    <InputGroupButton>Send</InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+## 更新日志
+
+### 2025-10-06 `InputGroup`
+
+给 `InputGroup` 加上 `min-w-0`。见 [diff](https://github.com/shadcn-ui/ui/pull/8341/files#diff-0e2ee95d0050ca4c5d82339df86c54e14a6739dc4638fdda0eec8f73aebc2da9)。

@@ -1,0 +1,606 @@
+---
+title: 快速开始
+description: 了解如何搭建并运行自己的组件 Registry。
+---
+
+本指南会带你搭建自己的 Registry。它假定你已经有一个项目，其中包含想要分发的组件、hooks、工具函数或其他文件。
+
+**如果你已有公开的 GitHub 仓库，可以在根目录添加 `registry.json`，把它变成 Registry。** 详见 [GitHub Registry](/docs/registry/github)。
+
+如果要从新项目开始，可以用 [registry 模板](https://github.com/shadcn-ui/registry-template) 作为起点。我们已经为你配置好了。
+
+## 要求
+
+你可以按自己的方式设计和发布自定义 Registry。唯一的要求是：Registry 清单和 Registry 条目必须符合 [registry schema 规范](/docs/registry/registry-json) 和 [registry-item schema 规范](/docs/registry/registry-item-json)。
+
+只要能通过 HTTP 提供 JSON，Registry 就可以是 Next.js、Vite、Vue、Svelte、PHP 或任何其他框架。它也可以是根目录带有 `registry.json` 的公开 GitHub 仓库。
+
+如果想看 Registry 的例子，我们提供了一个 [模板项目](https://github.com/shadcn-ui/registry-template)，可以作为起点。
+
+## registry.json
+
+`registry.json` 是 Registry 的入口。它包含 Registry 的名称、主页，并定义其中的全部条目。
+
+Registry 端点的根路径必须提供这个文件（或 JSON 载荷）。Registry 端点就是托管 Registry 的 URL。
+
+下面是一个 `registry.json` 示例：
+
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme",
+  "homepage": "https://acme.com",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A simple button component.",
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
+```
+
+## 组织 Registry 结构
+
+源 Registry 可以用两种方式组织：
+
+- 在单个根 `registry.json` 中定义全部条目。
+- 用根 `registry.json` 的 `include` 组合多个 `registry.json` 文件。
+
+### 方式 A：单个 registry.json
+
+在项目根目录创建 `registry.json`。把所有 Registry 条目加到 `items` 数组。这是定义 Registry 最简单的方式。
+
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme",
+  "homepage": "https://acme.com",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A simple button component.",
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hello-world",
+      "type": "registry:block",
+      "title": "Hello World",
+      "description": "A simple hello world component.",
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "registry/default/hello-world/hello-world.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}
+```
+
+这个 `registry.json` 必须符合 [registry schema 规范](/docs/registry/registry-json)。
+
+### 方式 B：使用 include
+
+对于较大的 Registry，可以用 `include` 把多个 `registry.json` 组合成源 Registry。
+
+```txt
+registry.json
+components
+└── ui
+    ├── button.tsx
+    ├── input.tsx
+    └── registry.json
+hooks
+├── registry.json
+├── use-media-query.ts
+└── use-toggle.ts
+```
+
+根 `registry.json` 定义 Registry 元数据，并包含嵌套的 registry 文件。
+
+{/* prettier-ignore */}
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme",
+  "homepage": "https://acme.com",
+  "include": [
+    "components/ui/registry.json",
+    "hooks/registry.json"
+  ]
+}
+```
+
+被包含的 `registry.json` 是用于组合的有效 registry 文件，可以省略 `name` 和 `homepage`。只有根 `registry.json` 必须定义 Registry 元数据。
+
+```json title="components/ui/registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
+```
+
+```json title="hooks/registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "use-toggle",
+      "type": "registry:hook",
+      "files": [
+        {
+          "path": "use-toggle.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-media-query",
+      "type": "registry:hook",
+      "files": [
+        {
+          "path": "use-media-query.ts",
+          "type": "registry:hook"
+        }
+      ]
+    }
+  ]
+}
+```
+
+使用 `include` 时，文件路径相对于声明该条目的 `registry.json`。
+
+## 添加条目
+
+### 创建 UI 组件
+
+添加第一个条目。下面是一个简单的 `<Button />` 组件：
+
+```tsx title="components/ui/button.tsx" showLineNumbers
+import * as React from "react"
+
+export function Button(props: React.ComponentProps<"button">) {
+  return (
+    <button
+      {...props}
+      className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white"
+    />
+  )
+}
+```
+
+<Callout className="mt-6">
+  **说明：** 这个例子把组件放在 `components/ui` 目录。你可以把它放在项目的任何位置，只要在 `registry.json` 中写对路径即可。
+</Callout>
+
+```txt
+components
+└── ui
+    └── button.tsx
+```
+
+### 把条目加入 Registry
+
+要把组件加入 Registry，在 `registry.json` 中添加条目定义。如果使用 `include`，把条目加到拥有该组件的那个被包含的 `registry.json` 中。例如，把 UI 组件加到 `components/ui/registry.json`。
+
+```json title="registry.json" showLineNumbers {6-17}
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme",
+  "homepage": "https://acme.com",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A simple button component.",
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
+```
+
+通过添加 `name`、`type`、`title`、`description` 和 `files` 来定义 Registry 条目。
+
+每个文件都必须指定 `path` 和 `type`。在单文件 Registry 中，`path` 相对于项目根目录。使用 `include` 时，`path` 相对于声明该条目的 `registry.json`。`type` 是文件类型。
+
+Registry 条目 schema 和文件类型的更多说明，见 [registry item schema 文档](/docs/registry/registry-item-json)。
+
+## 提供 Registry
+
+可以把 Registry 作为静态 JSON 文件提供，也可以由动态路由处理函数提供。
+
+### 方式 A：静态 JSON 文件
+
+运行构建命令，生成静态 Registry JSON 文件。
+
+```bash
+npx shadcn@latest build
+```
+
+如果源 Registry 使用了 `include`，`shadcn build` 会解析被包含的 Registry，并把扁平化后的 Registry 写到输出目录。生成的 `registry.json` 不包含 `include`。
+
+<Callout className="mt-6">
+  **说明：** 默认情况下，构建命令会把 Registry JSON 文件生成到 `public/r`，例如 `public/r/button.json`。可以通过 `--output` 选项更改输出目录。更多说明见 [shadcn build 命令](/docs/cli#build)。
+
+</Callout>
+
+如果 Registry 跑在 Next.js 上，可以运行 `next` 服务器来提供这些文件。其他框架的命令可能不同。
+
+```bash
+npm run dev
+```
+
+文件会通过 `http://localhost:3000/r/[NAME].json` 提供，例如 `http://localhost:3000/r/button.json`。
+
+### 方式 B：动态路由处理函数
+
+如果想在请求时从源 `registry.json` 提供 Registry JSON，使用 `shadcn/registry` 的生产者侧加载 API。
+
+把 `shadcn` 安装为运行时依赖：
+
+```bash
+npm install shadcn
+```
+
+用 `loadRegistry` 提供 Registry 清单。
+
+```ts title="app/r/registry.json/route.ts" showLineNumbers
+import { loadRegistry } from "shadcn/registry"
+
+export async function GET() {
+  try {
+    const registry = await loadRegistry()
+
+    return Response.json(registry)
+  } catch (error) {
+    console.error(error)
+
+    return Response.json({ error: "Failed to load registry." }, { status: 500 })
+  }
+}
+```
+
+用 `loadRegistryItem` 提供单个 Registry 条目。
+
+```ts title="app/r/[name].json/route.ts" showLineNumbers
+import { loadRegistryItem, RegistryItemNotFoundError } from "shadcn/registry"
+
+export async function GET(
+  _request: Request,
+  context: {
+    params: Promise<{
+      name: string
+    }>
+  }
+) {
+  const { name } = await context.params
+
+  try {
+    const item = await loadRegistryItem(name)
+
+    return Response.json(item)
+  } catch (error) {
+    if (error instanceof RegistryItemNotFoundError) {
+      return Response.json(
+        { error: `Registry item "${name}" was not found.` },
+        { status: 404 }
+      )
+    }
+
+    console.error(error)
+
+    return Response.json(
+      { error: "Failed to load registry item." },
+      { status: 500 }
+    )
+  }
+}
+```
+
+两个加载器都会在返回 JSON 之前解析 `include`，因此路由处理函数可以使用同一套源 `registry.json` 结构，而不必运行 `shadcn build`。
+
+<Accordion type="single" collapsible>
+  <AccordionItem value="content-negotiation">
+    <AccordionTrigger>内容协商</AccordionTrigger>
+    <AccordionContent>
+
+`shadcn` CLI 支持 **HTTP 内容协商**。这样你可以把 Registry 托管在任意端点，包括域名根路径，并根据请求方返回不同内容。
+
+同一个 URL 可以提供：
+
+<ul>
+  <li>
+    给浏览器的 <strong>HTML</strong>：落地页、文档或营销站点。
+  </li>
+  <li>
+    给 <code>shadcn</code> CLI 的 <strong>JSON</strong>：可安装的 Registry 条目。
+  </li>
+  <li>
+    给 AI agent 和 LLM 的 <strong>Markdown</strong>：机器可读的内容版本。
+  </li>
+</ul>
+
+客户端通过 `Accept` 请求头表明偏好，由服务器决定返回什么。
+
+#### 请求头
+
+CLI 请求 Registry 时会发送以下请求头：
+
+- **User-Agent**：`shadcn`
+- **Accept**：`application/vnd.shadcn.v1+json, application/json;q=0.9`
+
+#### 托管在根路径
+
+在服务器上检查这些请求头，就可以把 CLI 流量导向可安装的 Registry 条目，同时让浏览器流量继续进入文档或主页。
+
+下面的例子假定构建后的 Registry 条目由 `/r/index.json` 提供。请按你的输出路径调整。
+
+在 Next.js 中，可以在 `next.config.ts` 里写成 rewrite。这样协商留在路由层，这个静态 rewrite 就不需要 Proxy 函数：
+
+```typescript title="next.config.ts" showLineNumbers
+import type { NextConfig } from "next"
+
+const nextConfig: NextConfig = {
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [
+            {
+              type: "header",
+              key: "accept",
+              value: "(.*)application/vnd\\.shadcn\\.v1\\+json(.*)",
+            },
+          ],
+          destination: "/r/index.json",
+        },
+        {
+          source: "/",
+          has: [
+            {
+              type: "header",
+              key: "user-agent",
+              value: "shadcn",
+            },
+          ],
+          destination: "/r/index.json",
+        },
+      ],
+    }
+  },
+  async headers() {
+    return [
+      {
+        source: "/",
+        headers: [{ key: "Vary", value: "Accept, User-Agent" }],
+      },
+    ]
+  },
+}
+
+export default nextConfig
+```
+
+或者在 Express.js 服务器中：
+
+```javascript title="server.js" showLineNumbers
+app.get("/", (req, res) => {
+  res.vary("Accept")
+  res.vary("User-Agent")
+
+  // Check if the client prefers the shadcn vendor type.
+  if (req.accepts("application/vnd.shadcn.v1+json")) {
+    return res.json(registryData)
+  }
+
+  // Optional: Secondary check for the User-Agent.
+  if (req.get("User-Agent") === "shadcn") {
+    return res.json(registryData)
+  }
+
+  // Otherwise, serve your documentation or homepage.
+  res.send(htmlContent)
+})
+```
+
+这样就可以：
+
+<ul>
+  <li>
+    <strong>带品牌的 Registry URL</strong>：{" "}
+    <code>shadcn add https://ui.example.com</code>
+  </li>
+  <li>
+    <strong>更短的 URL</strong>：用户输入域名根路径，而不是{" "}
+    <code>/r/</code> 或 <code>/registry/</code> 子路径。
+  </li>
+  <li>
+    <strong>更容易记住</strong>：用户更容易记住并分享你的 Registry。
+  </li>
+</ul>
+
+      </AccordionContent>
+
+    </AccordionItem>
+
+</Accordion>
+
+## 测试 Registry
+
+Registry 开始提供服务后，用其他开发者会用的同一套 CLI 命令来测试。
+
+### 使用 URL
+
+发现条目的命令使用清单 URL，例如 `list` 和 `search`。读取或安装特定条目的命令使用条目 URL，例如 `view` 和 `add`。
+
+#### 列出条目
+
+先确认 Registry 清单可以被发现。
+
+```bash
+npx shadcn@latest list http://localhost:3000/r/registry.json
+```
+
+#### 搜索条目
+
+按查询搜索 Registry。
+
+```bash
+npx shadcn@latest search http://localhost:3000/r/registry.json --query button
+```
+
+#### 查看条目
+
+然后按名称查看一个 Registry 条目。
+
+```bash
+npx shadcn@latest view http://localhost:3000/r/button.json
+```
+
+#### 添加条目
+
+要测试安装流程，在想安装该条目的项目中运行 `add`。
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/button.json
+```
+
+### 使用命名空间
+
+#### 添加 Registry
+
+也可以用命名空间测试 Registry。在带有 `components.json` 的项目中，把 Registry URL 模板加到项目里。
+
+```bash
+npx shadcn@latest registry add @acme=http://localhost:3000/r/{name}.json
+```
+
+`{name}` 占位符必须解析到条目 JSON 文件。例如，`@acme/button` 会解析为 `http://localhost:3000/r/button.json`。清单仍然单独提供在 `http://localhost:3000/r/registry.json`。
+
+#### 列出条目
+
+然后列出 Registry 中的条目。
+
+```bash
+npx shadcn@latest list @acme
+```
+
+#### 搜索条目
+
+按查询搜索 Registry。
+
+```bash
+npx shadcn@latest search @acme --query button
+```
+
+#### 查看条目
+
+按名称查看一个 Registry 条目。
+
+```bash
+npx shadcn@latest view @acme/button
+```
+
+#### 添加条目
+
+要测试安装流程，在想安装该条目的项目中运行 `add`。
+
+```bash
+npx shadcn@latest add @acme/button
+```
+
+更多说明见 [带命名空间的 Registry](/docs/registry/namespace)。
+
+## 发布 Registry
+
+要让其他开发者使用你的 Registry，把项目发布到公开 URL。部署之后，用户可以直接从条目 URL 安装，也可以把你的 Registry 作为命名空间加到他们的项目中。
+
+### 分享命名空间的配置说明
+
+如果希望用户用 `@acme/button` 这样的命名空间安装条目，告诉他们把你的 Registry URL 模板加到项目中。CLI 解析 Registry 条目时，会用条目名替换 `{name}` 占位符。
+
+模板必须解析到条目 JSON 文件。例如，`@acme/button` 会解析为 `https://acme.com/r/button.json`。Registry 清单仍应单独提供在 `https://acme.com/r/registry.json`。
+
+他们可以用 CLI 添加命名空间。
+
+```bash
+npx shadcn@latest registry add @acme=https://acme.com/r/{name}.json
+```
+
+也可以在 `components.json` 的 `registries` 字段中手动添加。
+
+```json title="components.json" showLineNumbers
+{
+  "registries": {
+    "@acme": "https://acme.com/r/{name}.json"
+  }
+}
+```
+
+之后用户就可以通过命名空间使用你的 Registry 条目。
+
+```bash
+npx shadcn@latest add @acme/button
+```
+
+### 把命名空间加入 Registry 索引
+
+如果 Registry 开源且可公开访问，可以把命名空间提交到官方 Registry 索引。这样用户就可以按名称添加命名空间，而不必粘贴完整的 URL 模板。
+
+提交要求见 [Registry 索引](/docs/registry/registry-index)。
+
+## 指南
+
+为 Registry 构建组件时，可以参考这些做法。
+
+- 把 Registry 条目放在 `registry/[STYLE]/[NAME]` 目录。这里用 `default` 举例。只要嵌套在 `registry` 目录下，名字可以随意。
+- 对于 block，以下属性是必填的：`name`、`description`、`type` 和 `files`。
+- 建议给 Registry 条目写上合适的名称和描述。这有助于 LLM 理解组件及其用途。
+- 务必在 `registryDependencies` 中列出所有 Registry 依赖。Registry 依赖是条目地址，例如 `button`、`@acme/input-form`、`acme/ui/button` 或 `http://localhost:3000/r/editor.json`。
+- 务必在 `dependencies` 中列出所有依赖。依赖是 Registry 中的包名，例如 `zod`、`sonner` 等。要指定版本，可以使用 `name@version` 格式，例如 `zod@^3.20.0`。
+- **import 应始终使用 `@/registry` 路径。** 例如 `import { HelloWorld } from "@/registry/default/hello-world/hello-world"`
+- 理想情况下，把 Registry 条目中的文件放在 `components`、`hooks`、`lib` 目录里。

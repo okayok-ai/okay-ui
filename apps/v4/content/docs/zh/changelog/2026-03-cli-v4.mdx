@@ -1,0 +1,153 @@
+---
+title: 2026 年 3 月 - shadcn/cli v4
+description: 更能干，也更好用。为你和你的编码代理而做。Skills、预设、试运行、新模板、monorepo 等。
+date: 2026-03-06
+---
+
+我们发布 shadcn/cli 的第 4 版。更能干，也更好用。为你和你的编码代理而做。下面是全部新内容。
+
+## shadcn/skills
+
+shadcn/skills 给编码代理正确使用你的组件和 Registry 所需的上下文。它覆盖 Radix 和 Base UI 原语、更新后的 API、组件模式和 Registry 工作流。这个 skill 也知道怎么用 shadcn CLI、何时调用、该传哪些参数。代理更少出错，写出的代码也真正符合你的设计系统。
+
+你可以这样问代理：
+
+- “创建一个新的 vite monorepo”
+- “从 tailark 找一个 hero，加到首页，并用 react-bits 里的动画给文字做动画”
+- “从 @clerk 安装并配置一个登录页”
+
+```bash
+npx skills add shadcn/ui
+```
+
+## 介绍 --preset
+
+一个预设把整套设计系统配置收成一串短代码。颜色、主题、图标库、字体、圆角。一个字符串，全部包含。
+
+在 [shadcn/create](/create) 上构建预设，实时预览，准备好再拿走代码。
+
+```bash
+npx shadcn@latest init --preset a1Dg5eFl
+```
+
+用它按自定义配置搭建项目、分享给团队，或发布到你的 Registry。放进提示词，让代理知道从哪里开始。可在 Claude、Codex、v0、Replit 之间使用。预设跟着你走。
+
+## 切换预设
+
+做新应用时，往往要试几次才找到喜欢的，所以我们把切换预设做得很容易。在应用里运行 `init --preset`，CLI 会重新配置一切，包括你的组件。
+
+```bash
+npx shadcn@latest init --preset ad3qkJ7
+```
+
+## Skills + 预设
+
+代理知道怎么用预设。搭建项目、切换设计系统、试新东西。
+
+- “用 --preset adtk27v 创建一个新的 next 应用”
+- “试试 --preset adtk27v”
+
+## 新的 shadcn/create
+
+为了帮你做自定义预设，我们重建了 [shadcn/create](/create)。它现在带一组 UI 组件库，用来预览预设。开始搭建之前，先看颜色、字体和圆角落在真实组件上是什么效果。
+
+## 新的 --dry-run、--diff 和 --view 参数
+
+在任何内容写入之前，先查看 Registry 会往项目里加什么。自己看这份内容，或交给编码代理再看一眼。
+
+```bash
+npx shadcn@latest add button --dry-run
+npx shadcn@latest add button --diff
+npx shadcn@latest add button --view
+```
+
+## 更新原语
+
+可以用 `--diff` 检查 Registry 更新。也可以对代理说：“检查来自 @shadcn 的更新，并和我的本地改动合并”。
+
+```bash
+npx shadcn@latest add button --diff
+```
+
+## shadcn init --template
+
+`shadcn init` 现在可以为 Next.js、Vite、Laravel、React Router、Astro 和 TanStack Start 搭建完整项目模板。Next.js 和 Vite 包含深色模式。
+
+```bash
+npx shadcn@latest init
+
+Select a template › - Use arrow-keys. Return to submit.
+❯ Next.js
+  Vite
+  TanStack Start
+  React Router
+  Astro
+  Laravel
+```
+
+用 `--monorepo` 搭建 monorepo。
+
+```bash
+npx shadcn@latest init -t next --monorepo
+```
+
+## shadcn init --base
+
+选择原语。用 `--base` 以 Radix 或 Base UI 开始项目。
+
+```bash
+npx shadcn@latest init --base radix
+```
+
+## shadcn info
+
+`info` 命令现在展示全貌：框架、版本、CSS 变量、已安装的组件，以及每个组件的文档和示例在哪里。适合给编码代理提供处理你项目所需的上下文。
+
+```bash
+npx shadcn@latest info
+```
+
+## shadcn docs
+
+直接从 CLI 获取任意 UI 组件的文档、代码和示例。给编码代理正确使用你的原语所需的上下文。
+
+```bash
+npx shadcn@latest docs combobox
+
+combobox
+  - docs      https://ui.shadcn.com/docs/components/radix/combobox
+  - examples  https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/combobox-example.tsx
+  - api       https://base-ui.com/react/components/combobox
+```
+
+## registry:base 和 registry:font
+
+Registry 现在可以用 `registry:base` 把整套设计系统作为一份内容分发。组件、依赖、CSS 变量、字体、配置。一次安装，全部就绪。
+
+字体现在是一等的 Registry 类型。安装和配置字体的方式与安装组件相同。
+
+```json title="font-inter.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-inter",
+  "type": "registry:font",
+  "font": {
+    "family": "'Inter Variable', sans-serif",
+    "provider": "google",
+    "import": "Inter",
+    "variable": "--font-sans",
+    "subsets": ["latin"]
+  }
+}
+```
+
+```bash
+npx shadcn@latest add font-inter
+```
+
+## 链接
+
+- [shadcn/skills](/skills)
+- [shadcn/create](/create)
+- [shadcn/cli](/cli)
+- [shadcn/registry](/docs/registry)

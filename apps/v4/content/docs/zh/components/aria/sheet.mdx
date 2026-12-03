@@ -1,0 +1,115 @@
+---
+title: Sheet
+description: 扩展 Dialog，用来显示补充屏幕主内容的内容。
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/Modal
+  api: https://react-aria.adobe.com/Modal#api
+---
+
+<ComponentPreview styleName="aria-nova" name="sheet-demo" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add sheet
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>把下面的代码复制到项目中。</Step>
+
+<ComponentSource
+  name="sheet"
+  title="components/ui/sheet.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>按你的项目设置更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import {
+  Sheet,
+  SheetClose,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+```
+
+```tsx showLineNumbers
+<SheetTrigger>
+  <Button>Open</Button>
+  <Sheet>
+    <SheetHeader>
+      <SheetTitle>Are you absolutely sure?</SheetTitle>
+      <SheetDescription>This action cannot be undone.</SheetDescription>
+    </SheetHeader>
+  </Sheet>
+</SheetTrigger>
+```
+
+## 结构
+
+用下面的结构搭建 `Sheet`：
+
+```text
+SheetTrigger
+├── Button
+└── Sheet
+    ├── SheetHeader
+    │   ├── SheetTitle
+    │   └── SheetDescription
+    └── SheetFooter
+```
+
+## 侧边
+
+用 `SheetContent` 上的 `side` prop 设置面板从屏幕哪一边出现。取值为 `top`、`right`、`bottom` 或 `left`。
+
+<ComponentPreview styleName="aria-nova" name="sheet-side" />
+
+## 无关闭按钮
+
+在 `SheetContent` 上用 `showCloseButton={false}` 隐藏关闭按钮。
+
+<ComponentPreview styleName="aria-nova" name="sheet-no-close-button" />
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="aria-nova" name="sheet-rtl" direction="rtl" />
+
+## API 参考
+
+见 [React Aria Modal](https://react-aria.adobe.com/Modal#api) 文档。

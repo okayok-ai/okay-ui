@@ -1,0 +1,157 @@
+---
+title: MCP 服务器
+description: 面向 Registry 开发者的 MCP 支持
+---
+
+[shadcn MCP 服务器](/docs/mcp) 对任何兼容 shadcn 的 Registry 开箱即用。你不需要为 Registry 额外开启 MCP 支持。
+
+---
+
+## 前提条件
+
+MCP 服务器通过请求你的 Registry 索引来工作。请确保 Registry 根路径有一个名为 `registry` 的条目文件。
+
+例如，Registry 托管在 `https://acme.com/r/[name].json` 时，应存在 `https://acme.com/r/registry.json`；如果使用 JSON 文件扩展名，也可以是 `https://acme.com/r/registry`。
+
+该文件必须是符合 [registry schema](/docs/registry/registry-json) 的有效 JSON。
+
+---
+
+## 配置 MCP
+
+请让 Registry 的使用者在 `components.json` 中配置你的 Registry，并安装 shadcn MCP 服务器：
+
+<Tabs defaultValue="claude">
+  <TabsList>
+    <TabsTrigger value="claude">Claude Code</TabsTrigger>
+    <TabsTrigger value="cursor">Cursor</TabsTrigger>
+    <TabsTrigger value="vscode">VS Code</TabsTrigger>
+    <TabsTrigger value="codex">Codex</TabsTrigger>
+    <TabsTrigger value="opencode">OpenCode</TabsTrigger>
+  </TabsList>
+  <TabsContent value="claude" className="mt-4">
+    在 `components.json` 中**配置你的 Registry**：
+
+    ```json title="components.json" showLineNumbers
+    {
+      "registries": {
+        "@acme": "https://acme.com/r/{name}.json"
+      }
+    }
+    ```
+
+    在项目中**运行以下命令**：
+
+    ```bash
+    npx shadcn@latest mcp init --client claude
+    ```
+
+    **重启 Claude Code**，然后试试这些提示：
+       - 展示 acme registry 里的组件
+       - 用 acme registry 里的条目做一页落地页
+
+    **说明：** 可以在 Claude Code 里用 `/mcp` 命令调试 MCP 服务器。
+
+  </TabsContent>
+
+  <TabsContent value="cursor" className="mt-4">
+    在 `components.json` 中**配置你的 Registry**：
+
+    ```json title="components.json" showLineNumbers
+    {
+      "registries": {
+        "@acme": "https://acme.com/r/{name}.json"
+      }
+    }
+    ```
+    在项目中**运行以下命令**：
+       ```bash
+       npx shadcn@latest mcp init --client cursor
+       ```
+
+    打开 **Cursor Settings**，**启用 shadcn 的 MCP 服务器**。然后试试这些提示：
+       - 展示 acme registry 里的组件
+       - 用 acme registry 里的条目做一页落地页
+
+  </TabsContent>
+
+  <TabsContent value="vscode" className="mt-4">
+    在 `components.json` 中**配置你的 Registry**：
+
+    ```json title="components.json" showLineNumbers
+    {
+      "registries": {
+        "@acme": "https://acme.com/r/{name}.json"
+      }
+    }
+    ```
+    在项目中**运行以下命令**：
+       ```bash
+       npx shadcn@latest mcp init --client vscode
+       ```
+
+    打开 `.vscode/mcp.json`，点击 shadcn 服务器旁边的 **Start**。然后用 GitHub Copilot 试试这些提示：
+       - 展示 acme registry 里的组件
+       - 用 acme registry 里的条目做一页落地页
+
+  </TabsContent>
+
+  <TabsContent value="codex" className="mt-4">
+    在 `components.json` 中**配置你的 Registry**：
+
+    ```json title="components.json" showLineNumbers
+    {
+      "registries": {
+        "@acme": "https://acme.com/r/{name}.json"
+      }
+    }
+    ```
+
+    把**以下配置**加到 `~/.codex/config.toml`：
+       ```toml
+       [mcp_servers.shadcn]
+       command = "npx"
+       args = ["shadcn@latest", "mcp"]
+       ```
+
+    **重启 Codex**，然后试试这些提示：
+       - 展示 acme registry 里的组件
+       - 用 acme registry 里的条目做一页落地页
+
+  </TabsContent>
+
+  <TabsContent value="opencode" className="mt-4">
+    在 `components.json` 中**配置你的 Registry**：
+
+    ```json title="components.json" showLineNumbers
+    {
+      "registries": {
+        "@acme": "https://acme.com/r/{name}.json"
+      }
+    }
+    ```
+
+    在项目中**运行以下命令**：
+       ```bash
+       npx shadcn@latest mcp init --client opencode
+       ```
+
+    **重启 OpenCode**，然后试试这些提示：
+       - 展示 acme registry 里的组件
+       - 用 acme registry 里的条目做一页落地页
+
+  </TabsContent>
+</Tabs>
+
+更多内容见 [MCP 文档](/docs/mcp)。
+
+---
+
+## 最佳实践
+
+兼容 MCP 的 Registry 可以参考这些做法：
+
+1. **写清描述**：加上简短、有用的描述，帮助 AI 助手理解 Registry 条目的用途和用法。
+2. **列全依赖**：准确列出所有 `dependencies`，以便 MCP 自动安装。
+3. **Registry 依赖**：用 `registryDependencies` 标明条目之间的关系。
+4. **命名一致**：组件名使用 kebab-case，并在整个 Registry 中保持一致。

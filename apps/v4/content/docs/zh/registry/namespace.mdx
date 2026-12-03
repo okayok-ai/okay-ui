@@ -1,0 +1,933 @@
+---
+title: 命名空间
+description: 配置并使用支持命名空间的多个资源 Registry。
+---
+
+带命名空间的 Registry 让你可以在一个项目里配置多个资源来源。这样就可以从不同 Registry 安装组件、库、工具函数、AI 提示、配置文件和其他资源，无论它们是公开的、第三方的，还是你自己的私有库。
+
+## 目录
+
+- [概述](#overview)
+- [去中心化的命名空间系统](#decentralized-namespace-system)
+- [快速开始](#getting-started)
+- [Registry 命名约定](#registry-naming-convention)
+- [配置](#configuration)
+- [认证与安全](#authentication--security)
+- [版本](#versioning)
+- [依赖解析](#dependency-resolution)
+- [内置 Registry](#built-in-registries)
+- [CLI 命令](#cli-commands)
+- [错误处理](#error-handling)
+- [创建自己的 Registry](#creating-your-own-registry)
+- [示例配置](#example-configurations)
+- [技术细节](#technical-details)
+- [最佳实践](#best-practices)
+- [故障排查](#troubleshooting)
+
+---
+
+## 概述
+
+Registry 命名空间以 `@` 开头，用来组织和引用不同来源的资源。资源可以是任何类型的内容：组件、库、工具函数、hooks、AI 提示、配置文件、主题等。例如：
+
+- `@shadcn/button`：来自 shadcn Registry 的 UI 组件
+- `@v0/dashboard`：来自 v0 Registry 的仪表盘组件
+- `@ai-elements/input`：来自 AI Elements Registry 的 AI 提示输入
+- `@acme/auth-utils`：来自公司私有 Registry 的认证工具
+- `@ai/chatbot-rules`：来自 AI 资源 Registry 的 AI 提示规则
+- `@themes/dark-mode`：来自主题 Registry 的主题配置
+
+---
+
+## 去中心化的命名空间系统
+
+我们有意把命名空间系统设计成去中心化的。开源命名空间有一个[中心化的开源 Registry 索引](/docs/registry/registry-index)，但你可以自由创建和使用任何命名空间。
+
+这种去中心化方式让你可以按组织需要，灵活地组织资源。
+
+你可以为不同目的创建多个 Registry：
+
+```json title="components.json" showLineNumbers
+{
+  "registries": {
+    "@acme-ui": "https://registry.acme.com/ui/{name}.json",
+    "@acme-docs": "https://registry.acme.com/docs/{name}.json",
+    "@acme-ai": "https://registry.acme.com/ai/{name}.json",
+    "@acme-themes": "https://registry.acme.com/themes/{name}.json",
+    "@acme-internal": {
+      "url": "https://internal.acme.com/registry/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${INTERNAL_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+这样你可以：
+
+- **按类型组织**：把 UI 组件、文档、AI 资源等分开
+- **按团队组织**：不同团队可以维护自己的 Registry
+- **按可见性组织**：公开资源与私有资源
+- **按版本组织**：稳定 Registry 与实验 Registry
+- **没有命名冲突**：没有中心权威，不必担心命名空间碰撞
+
+### 多 Registry 配置示例
+
+#### 按资源类型
+
+```json title="components.json" showLineNumbers
+{
+  "@components": "https://cdn.company.com/components/{name}.json",
+  "@hooks": "https://cdn.company.com/hooks/{name}.json",
+  "@utils": "https://cdn.company.com/utils/{name}.json",
+  "@prompts": "https://cdn.company.com/ai-prompts/{name}.json"
+}
+```
+
+#### 按团队或部门
+
+```json title="components.json" showLineNumbers
+{
+  "@design": "https://create.company.com/registry/{name}.json",
+  "@engineering": "https://eng.company.com/registry/{name}.json",
+  "@marketing": "https://marketing.company.com/registry/{name}.json"
+}
+```
+
+#### 按稳定性
+
+```json title="components.json" showLineNumbers
+{
+  "@stable": "https://registry.company.com/stable/{name}.json",
+  "@latest": "https://registry.company.com/beta/{name}.json",
+  "@experimental": "https://registry.company.com/experimental/{name}.json"
+}
+```
+
+---
+
+## 快速开始
+
+### 安装资源
+
+配置完成后，可以用命名空间语法安装资源：
+
+```bash
+npx shadcn@latest add @v0/dashboard
+```
+
+也可以一次安装多个资源：
+
+```bash
+npx shadcn@latest add @acme/header @lib/auth-utils @ai/chatbot-rules
+```
+
+### 快速配置
+
+把 Registry 加到 `components.json`：
+
+```json title="components.json"
+{
+  "registries": {
+    "@v0": "https://v0.dev/chat/b/{name}",
+    "@acme": "https://registry.acme.com/resources/{name}.json"
+  }
+}
+```
+
+然后开始安装：
+
+```bash
+npx shadcn@latest add @acme/button
+```
+
+---
+
+## Registry 命名约定
+
+Registry 名称必须遵循这些规则：
+
+- 以 `@` 开头
+- 只包含字母、数字、连字符和下划线
+- 有效名称示例：`@v0`、`@acme-ui`、`@my_company`
+
+引用资源的格式是：`@namespace/resource-name`
+
+---
+
+## GitHub 与命名空间
+
+GitHub Registry 地址和命名空间解决的是不同问题。
+
+当 Registry 是公开的 GitHub 仓库，并且希望用户不必配置 `components.json` 就能安装时，使用 GitHub 地址。
+
+```bash
+npx shadcn@latest add acme/ui/button
+```
+
+当你需要稳定别名、自定义托管、认证、请求头、查询参数或私有 Registry 支持时，使用命名空间。
+
+```bash
+npx shadcn@latest add @acme/button
+```
+
+更多说明见 [GitHub Registry](/docs/registry/github)。
+
+---
+
+## 配置
+
+带命名空间的 Registry 配置在 `components.json` 的 `registries` 字段中。
+
+### 基本配置
+
+最简单的方式是用 URL 模板字符串配置 Registry：
+
+```json title="components.json"
+{
+  "registries": {
+    "@v0": "https://v0.dev/chat/b/{name}",
+    "@acme": "https://registry.acme.com/resources/{name}.json",
+    "@lib": "https://lib.company.com/utilities/{name}",
+    "@ai": "https://ai-resources.com/r/{name}.json"
+  }
+}
+```
+
+> **说明：** 运行 `npx shadcn@latest add @namespace/resource-name` 时，URL 中的 `{name}` 占位符会自动解析并替换为资源名。例如，`@acme/button` 会变成 `https://registry.acme.com/resources/button.json`。更多细节见 [URL 模式系统](#url-pattern-system)。
+
+### 高级配置
+
+需要认证或其他参数的 Registry，使用对象格式：
+
+```json title="components.json"
+{
+  "registries": {
+    "@private": {
+      "url": "https://api.company.com/registry/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${REGISTRY_TOKEN}",
+        "X-API-Key": "${API_KEY}"
+      },
+      "params": {
+        "version": "latest",
+        "format": "json"
+      }
+    }
+  }
+}
+```
+
+> **说明：** `${VAR_NAME}` 格式的环境变量会自动从你的环境（process.env）展开。这在 URL、headers 和 params 中都有效。例如，`${REGISTRY_TOKEN}` 会被替换为 `process.env.REGISTRY_TOKEN` 的值。关于环境变量的更多说明，见 [认证与安全](#authentication--security)。
+
+---
+
+### URL 模式系统
+
+Registry URL 支持以下占位符：
+
+### `{name}` 占位符（必填）
+
+`{name}` 占位符会被替换为资源名：
+
+```json title="components.json" showLineNumbers
+{
+  "@acme": "https://registry.acme.com/{name}.json"
+}
+```
+
+安装 `@acme/button` 时，URL 变成：`https://registry.acme.com/button.json`
+安装 `@acme/auth-utils` 时，URL 变成：`https://registry.acme.com/auth-utils.json`
+
+### `{style}` 占位符（可选）
+
+`{style}` 占位符会被替换为当前的 style 配置：
+
+```json
+{
+  "@themes": "https://registry.example.com/{style}/{name}.json"
+}
+```
+
+style 设为 `new-york` 时，安装 `@themes/card` 会解析为：`https://registry.example.com/new-york/card.json`
+
+style 占位符是可选的。当你想为同一资源提供不同版本时使用它。例如，可以为每种 style 提供不同版本的组件。
+
+---
+
+## 认证与安全
+
+### 环境变量
+
+用环境变量安全地存放凭据：
+
+```json title="components.json"
+{
+  "registries": {
+    "@private": {
+      "url": "https://api.company.com/registry/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${REGISTRY_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+然后设置环境变量：
+
+```bash title=".env.local"
+REGISTRY_TOKEN=your_secret_token_here
+```
+
+### 认证方式
+
+#### Bearer Token（OAuth 2.0）
+
+```json
+{
+  "@github": {
+    "url": "https://api.github.com/repos/org/registry/contents/{name}.json",
+    "headers": {
+      "Authorization": "Bearer ${GITHUB_TOKEN}"
+    }
+  }
+}
+```
+
+#### 请求头中的 API Key
+
+```json title="components.json" showLineNumbers
+{
+  "@private": {
+    "url": "https://api.company.com/registry/{name}",
+    "headers": {
+      "X-API-Key": "${API_KEY}"
+    }
+  }
+}
+```
+
+#### Basic 认证
+
+```json title="components.json" showLineNumbers
+{
+  "@internal": {
+    "url": "https://registry.company.com/{name}.json",
+    "headers": {
+      "Authorization": "Basic ${BASE64_CREDENTIALS}"
+    }
+  }
+}
+```
+
+#### 查询参数认证
+
+```json title="components.json" showLineNumbers
+{
+  "@secure": {
+    "url": "https://registry.example.com/{name}.json",
+    "params": {
+      "api_key": "${API_KEY}",
+      "client_id": "${CLIENT_ID}",
+      "signature": "${REQUEST_SIGNATURE}"
+    }
+  }
+}
+```
+
+#### 多种认证方式
+
+有些 Registry 需要多种认证方式：
+
+```json title="components.json" showLineNumbers
+{
+  "@enterprise": {
+    "url": "https://api.enterprise.com/v2/registry/{name}",
+    "headers": {
+      "Authorization": "Bearer ${ACCESS_TOKEN}",
+      "X-API-Key": "${API_KEY}",
+      "X-Workspace-Id": "${WORKSPACE_ID}"
+    },
+    "params": {
+      "version": "latest"
+    }
+  }
+}
+```
+
+### 安全注意事项
+
+使用带命名空间的 Registry 时，尤其是第三方或公开 Registry，安全非常重要。我们这样处理安全：
+
+### 资源校验
+
+从 Registry 获取的所有资源，都会在安装前对照 registry item schema 校验。这可以保证：
+
+- **结构校验**：资源必须符合预期的 JSON schema
+- **类型安全**：资源类型会经过校验（`registry:ui`、`registry:lib` 等）
+- **不会任意执行代码**：资源是数据文件，不是可执行脚本
+
+### 环境变量安全
+
+用于认证的环境变量：
+
+- **从不记录日志**：CLI 从不记录或显示环境变量的值
+- **运行时展开**：变量只在需要时展开，不会被存储
+- **按 Registry 隔离**：每个 Registry 维护自己的认证上下文
+
+安全配置示例：
+
+```json title="components.json" showLineNumbers
+{
+  "registries": {
+    "@private": {
+      "url": "https://api.company.com/registry/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${PRIVATE_REGISTRY_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+不要把真实 token 提交到版本控制。使用 `.env.local`：
+
+```bash title=".env.local"
+PRIVATE_REGISTRY_TOKEN=actual_token_here
+```
+
+### 强制 HTTPS
+
+我们强烈建议所有 Registry URL 都使用 HTTPS：
+
+- **加密传输**：防止中间人攻击
+- **证书校验**：确保你连接的是合法的 Registry
+- **保护凭据**：请求头和 token 在传输中加密
+
+```json title="components.json" showLineNumbers
+{
+  "registries": {
+    "@secure": "https://registry.example.com/{name}.json", // ✅ Good
+    "@insecure": "http://registry.example.com/{name}.json" // ❌ Avoid
+  }
+}
+```
+
+### 内容安全
+
+来自 Registry 的资源被当作数据，而不是代码：
+
+1. **只解析 JSON**：资源必须是有效的 JSON
+2. **Schema 校验**：必须匹配 registry item schema
+3. **文件路径限制**：文件只能写到已配置的路径
+4. **不执行脚本**：CLI 不会执行 Registry 资源中的任何代码
+
+### Registry 信任模型
+
+命名空间系统基于信任模型：
+
+- **你信任所安装的内容**：只把你信任的 Registry 加到配置中
+- **显式配置**：Registry 必须在 `components.json` 中显式配置
+- **不会自动发现 Registry**：CLI 从不会自动添加 Registry
+- **依赖透明**：所有依赖都清楚地列在 Registry 条目中
+
+### Registry 运营者的最佳实践
+
+如果你在运行自己的 Registry：
+
+1. **始终使用 HTTPS**：不要通过 HTTP 提供 Registry 内容
+2. **实现认证**：私有 Registry 要求 API key 或 token
+3. **速率限制**：保护 Registry 免受滥用
+4. **内容校验**：提供资源之前先校验
+
+安全的 Registry 配置示例：
+
+```json title="components.json" showLineNumbers
+{
+  "@company": {
+    "url": "https://registry.company.com/v1/{name}.json",
+    "headers": {
+      "Authorization": "Bearer ${COMPANY_TOKEN}",
+      "X-Registry-Version": "1.0"
+    }
+  }
+}
+```
+
+### 安装前检查资源
+
+CLI 会说明将要安装的内容。可以用下面的命令查看 Registry 条目的载荷：
+
+```bash
+npx shadcn@latest view @acme/button
+```
+
+这会把 Registry 条目的载荷输出到控制台。
+
+---
+
+## 依赖解析
+
+### 基本依赖解析
+
+资源可以依赖不同 Registry 中的内容：
+
+```json title="registry-item.json" showLineNumbers
+{
+  "name": "dashboard",
+  "type": "registry:block",
+  "registryDependencies": [
+    "@shadcn/card", // From default registry
+    "@v0/chart", // From v0 registry
+    "@acme/data-table", // From acme registry
+    "@lib/data-fetcher", // Utility library
+    "@ai/analytics-prompt" // AI prompt resource
+  ]
+}
+```
+
+CLI 会自动解析并从各自的 Registry 安装所有依赖。
+
+### 高级依赖解析
+
+如果你在开发 Registry，或需要定制第三方资源，了解依赖在内部如何解析很重要。
+
+### 解析如何工作
+
+运行 `npx shadcn@latest add @namespace/resource` 时，CLI 会做这些事：
+
+1. **清除 Registry 上下文**，从头开始
+2. **获取主资源**，来自指定的 Registry
+3. **递归解析依赖**，来自各自的 Registry
+4. **应用拓扑排序**，保证正确的安装顺序
+5. **按目标路径去重文件**（后出现的覆盖先出现的）
+6. **深度合并配置**（tailwind、cssVars、css、envVars）
+
+因此，如果你运行下面的命令：
+
+```bash
+npx shadcn@latest add @acme/auth @custom/login-form
+```
+
+来自 `@custom/login-form` 的 `login-form.ts` 会覆盖来自 `@acme/auth` 的 `login-form.ts`，因为它最后被解析。
+
+### 覆盖第三方资源
+
+你可以借助依赖解析过程覆盖任何第三方资源：把它们加到自定义资源的 `registryDependencies` 中，再用你自己的值覆盖。
+
+#### 示例：定制第三方按钮
+
+假设你想定制某个供应商 Registry 中的按钮：
+
+**1. 供应商原始按钮**（`@vendor/button`）：
+
+```json title="button.json" showLineNumbers
+{
+  "name": "button",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "components/ui/button.tsx",
+      "type": "registry:ui",
+      "content": "// Vendor's button implementation\nexport function Button() { ... }"
+    }
+  ],
+  "cssVars": {
+    "light": {
+      "--button-bg": "blue"
+    }
+  }
+}
+```
+
+**2. 创建你的自定义覆盖**（`@my-company/custom-button`）：
+
+```json title="custom-button.json" showLineNumbers
+{
+  "name": "custom-button",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vendor/button" // Import original first
+  ],
+  "cssVars": {
+    "light": {
+      "--button-bg": "purple" // Override the color
+    }
+  }
+}
+```
+
+**3. 安装你的自定义版本**：
+
+```bash
+npx shadcn@latest add @my-company/custom-button
+```
+
+这会先安装 `@vendor/button` 的原始按钮，再用你自己的值覆盖 `cssVars`。
+
+### 高级覆盖模式
+
+#### 扩展而不替换
+
+保留原始内容并添加扩展：
+
+```json title="extended-table.json" showLineNumbers
+{
+  "name": "extended-table",
+  "registryDependencies": ["@vendor/table"],
+  "files": [
+    {
+      "path": "components/ui/table-extended.tsx",
+      "content": "import { Table } from '@vendor/table'\n// Add your extensions\nexport function ExtendedTable() { ... }"
+    }
+  ]
+}
+```
+
+这会安装 `@vendor/table` 的原始表格，然后把你的扩展加到 `components/ui/table-extended.tsx`。
+
+#### 部分覆盖（多文件资源）
+
+只覆盖复杂组件中的特定文件：
+
+```json title="custom-auth.json" showLineNumbers
+{
+  "name": "custom-auth",
+  "registryDependencies": [
+    "@vendor/auth" // Has multiple files
+  ],
+  "files": [
+    {
+      "path": "lib/auth-server.ts",
+      "type": "registry:lib",
+      "content": "// Your custom auth server"
+    }
+  ]
+}
+```
+
+### 解析顺序示例
+
+安装依赖多个资源的 `@custom/dashboard` 时：
+
+```json title="dashboard.json" showLineNumbers
+{
+  "name": "dashboard",
+  "registryDependencies": [
+    "@shadcn/card", // 1. Resolved first
+    "@vendor/chart", // 2. Resolved second
+    "@custom/card" // 3. Resolved last (overrides @shadcn/card)
+  ]
+}
+```
+
+解析顺序：
+
+1. `@shadcn/card`：安装到 `components/ui/card.tsx`
+2. `@vendor/chart`：安装到 `components/ui/chart.tsx`
+3. `@custom/card`：覆盖 `components/ui/card.tsx`（如果目标路径相同）
+
+### 解析的关键特性
+
+1. **来源跟踪**：每个资源都知道自己来自哪个 Registry，从而避免命名冲突
+2. **防止循环依赖**：自动检测并阻止循环依赖
+3. **合理的安装顺序**：先安装依赖，再安装使用它们的资源
+
+---
+
+## 版本
+
+可以用查询参数为 Registry 资源实现版本控制。这样用户就可以固定特定版本，或使用不同的发布通道。
+
+### 基本版本参数
+
+```json title="components.json" showLineNumbers
+{
+  "@versioned": {
+    "url": "https://registry.example.com/{name}",
+    "params": {
+      "version": "v2"
+    }
+  }
+}
+```
+
+这会把 `@versioned/button` 解析为：`https://registry.example.com/button?version=v2`
+
+### 动态选择版本
+
+用环境变量在整个项目中控制版本：
+
+```json title="components.json" showLineNumbers
+{
+  "@stable": {
+    "url": "https://registry.company.com/{name}",
+    "params": {
+      "version": "${REGISTRY_VERSION}"
+    }
+  }
+}
+```
+
+这样你可以：
+
+- 在生产环境设置 `REGISTRY_VERSION=v1.2.3`
+- 按环境覆盖（dev、staging、prod）
+
+### 语义化版本
+
+实现支持范围的语义化版本：
+
+```json title="components.json" showLineNumbers
+{
+  "@npm-style": {
+    "url": "https://registry.example.com/{name}",
+    "params": {
+      "semver": "^2.0.0",
+      "prerelease": "${ALLOW_PRERELEASE}"
+    }
+  }
+}
+```
+
+### 版本解析的最佳实践
+
+1. **使用环境变量**，在不同环境中控制版本
+2. **提供合理的默认值**，使用 `${VAR:-default}` 语法
+3. **清楚记录版本方案**，方便 Registry 用户理解
+4. **支持固定版本**，以便可复现的构建
+5. **实现版本发现**端点（例如 `/versions/{name}`）
+6. **适当缓存带版本的资源**，并设置正确的缓存头
+
+---
+
+## CLI 命令
+
+shadcn CLI 提供了多条用于带命名空间 Registry 的命令：
+
+### 添加资源
+
+从任何已配置的 Registry 安装资源：
+
+```bash
+# Install from a specific registry
+npx shadcn@latest add @v0/dashboard
+
+# Install multiple resources
+npx shadcn@latest add @acme/button @lib/utils @ai/prompt
+
+# Install from URL directly
+npx shadcn@latest add https://registry.example.com/button.json
+
+# Install from local file
+npx shadcn@latest add ./local-registry/button.json
+```
+
+### 查看资源
+
+安装前检查 Registry 条目：
+
+```bash
+# View a resource from a registry
+npx shadcn@latest view @acme/button
+
+# View multiple resources
+npx shadcn@latest view @v0/dashboard @shadcn/card
+
+# View from URL
+npx shadcn@latest view https://registry.example.com/button.json
+```
+
+`view` 命令会显示：
+
+- 资源元数据（name、type、description）
+- 依赖和 Registry 依赖
+- 将要安装的文件内容
+- CSS 变量和 Tailwind 配置
+- 必需的环境变量
+
+### 搜索 Registry
+
+在 Registry 中搜索可用资源：
+
+```bash
+# Search a specific registry
+npx shadcn@latest search @v0
+
+# Search with query
+npx shadcn@latest search @acme --query "auth"
+
+# Search multiple registries
+npx shadcn@latest search @v0 @acme @lib
+
+# Limit results
+npx shadcn@latest search @v0 --limit 10 --offset 20
+
+# List all items (alias for search)
+npx shadcn@latest list @acme
+```
+
+搜索结果包含：
+
+- 资源名称和类型
+- 描述
+- Registry 来源
+
+---
+
+## 错误处理
+
+### Registry 未配置
+
+如果引用了未配置的 Registry：
+
+```bash
+npx shadcn@latest add @non-existent/component
+```
+
+错误：
+
+```txt
+Unknown registry "@non-existent". Make sure it is defined in components.json as follows:
+{
+  "registries": {
+    "@non-existent": "[URL_TO_REGISTRY]"
+  }
+}
+```
+
+### 缺少环境变量
+
+如果没有设置必需的环境变量：
+
+```txt
+Registry "@private" requires the following environment variables:
+
+  • REGISTRY_TOKEN
+
+Set the required environment variables to your .env or .env.local file.
+```
+
+### 资源未找到
+
+404 Not Found：
+
+```txt
+The item at https://registry.company.com/button.json was not found. It may not exist at the registry.
+```
+
+这通常意味着：
+
+- 资源名拼写错误
+- Registry 中不存在该资源
+- Registry URL 模式不正确
+
+### 认证失败
+
+401 Unauthorized：
+
+```txt
+You are not authorized to access the item at https://api.company.com/button.json
+Check your authentication credentials and environment variables.
+```
+
+403 Forbidden：
+
+```txt
+Access forbidden for https://api.company.com/button.json
+Verify your API key has the necessary permissions.
+```
+
+---
+
+## 创建自己的 Registry
+
+要让 Registry 兼容命名空间系统，你可以提供任何类型的资源：组件、库、工具函数、AI 提示、主题、配置，或其他可分享的代码和内容：
+
+1. **实现 registry item schema**：Registry 必须返回符合 [registry item schema](/docs/registry/registry-item-json) 的 JSON。
+
+2. **支持 URL 模式**：在 URL 模板中包含 `{name}`，资源名会插入到这里。
+
+3. **定义资源类型**：用合适的 `type` 字段标识资源（例如 `registry:ui`、`registry:lib`、`registry:ai`、`registry:theme` 等）。
+
+4. **处理认证**（如需要）：通过请求头或查询参数接受认证。
+
+5. **说明你的命名空间**：为用户提供清晰的配置说明：
+
+```json title="components.json" showLineNumbers
+{
+  "registries": {
+    "@your-registry": "https://your-domain.com/r/{name}.json"
+  }
+}
+```
+
+---
+
+## 技术细节
+
+### 解析器模式
+
+命名空间解析器使用下面的正则：
+
+```regex title="namespace-parser.js"
+/^(@[a-zA-Z0-9](?:[a-zA-Z0-9-_]*[a-zA-Z0-9])?)\/(.+)$/
+```
+
+这可以保证命名空间格式有效，并正确提取组件名。
+
+### 解析过程
+
+1. **解析**：从 `@namespace/component` 中提取命名空间和组件名
+2. **查找**：找到 `@namespace` 的 Registry 配置
+3. **构建 URL**：用实际值替换占位符
+4. **设置请求头**：如果已配置，应用认证请求头
+5. **获取**：从解析后的 URL 取回组件
+6. **校验**：确保响应匹配 registry item schema
+7. **解析依赖**：递归获取所有 Registry 依赖
+
+### 跨 Registry 依赖
+
+当组件的依赖来自不同 Registry 时，解析器会：
+
+1. 为每个 Registry 维护独立的认证上下文
+2. 从各自的来源解析每个依赖
+3. 按目标路径对文件去重
+4. 合并所有来源的配置（tailwind、cssVars 等）
+
+---
+
+## 最佳实践
+
+1. **使用环境变量**存放 API key 和 token 等敏感数据
+2. **为 Registry 使用**唯一、有描述性的命名空间
+3. **清楚说明认证要求**，方便用户配置
+4. **实现合适的错误响应**，并给出有帮助的信息
+5. **尽可能缓存 Registry 响应**，以提高性能
+6. **支持 style 变体**，如果你的组件有多套主题
+
+---
+
+## 故障排查
+
+### 找不到资源
+
+- 确认 Registry URL 正确且可访问
+- 检查 URL 中是否包含 `{name}` 占位符
+- 确认资源存在于 Registry 中
+- 确认资源类型与 Registry 提供的类型一致
+
+### 认证问题
+
+- 确认环境变量设置正确
+- 确认 API key 和 token 有效且未过期
+- 检查请求头是否以正确格式发送
+
+### 依赖冲突
+
+- 检查来自不同 Registry、名称相同的资源
+- 使用完全限定名（`@namespace/resource`）避免歧义
+- 检查 Registry 之间的循环依赖
+- 混用 Registry 时，确认资源类型兼容

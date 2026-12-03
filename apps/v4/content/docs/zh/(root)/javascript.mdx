@@ -1,0 +1,44 @@
+---
+title: JavaScript
+description: 如何在 JavaScript 中使用 shadcn/ui
+---
+
+这个项目和组件都用 TypeScript 编写。我们也建议你的项目使用 TypeScript。
+
+同时我们也提供组件的 JavaScript 版本。JavaScript 版本可以通过 [CLI](/docs/cli) 获取。
+
+要停用 TypeScript，在 `components.json` 里使用 `tsx` 标志。
+
+```json {4} title="components.json" showLineNumbers
+{
+  "style": "new-york",
+  "rsc": false,
+  "tsx": false,
+  "tailwind": {
+    "config": "",
+    "css": "src/app/globals.css",
+    "baseColor": "zinc",
+    "cssVariables": true
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  }
+}
+```
+
+要配置导入别名，可以使用下面的 `jsconfig.json`：
+
+```json {4} title="jsconfig.json" showLineNumbers
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./*"]
+    }
+  }
+}
+```

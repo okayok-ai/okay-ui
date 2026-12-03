@@ -1,0 +1,197 @@
+---
+title: Input
+description: 用于表单和用户输入的文本框，自带样式和无障碍支持。
+base: base
+component: true
+---
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-demo"
+  previewClassName="*:max-w-xs"
+/>
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add input
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="input"
+  title="components/ui/input.tsx"
+  styleName="base-nova"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx
+import { Input } from "@/components/ui/input"
+```
+
+```tsx
+<Input />
+```
+
+## 基础
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-basic"
+  previewClassName="*:max-w-xs"
+/>
+
+## Field
+
+用 `Field`、`FieldLabel` 和 `FieldDescription` 组成带标签和说明的输入框。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-field"
+  previewClassName="*:max-w-xs"
+/>
+
+## Field Group
+
+用 `FieldGroup` 展示多个 `Field`，并用来搭建表单。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-fieldgroup"
+  previewClassName="*:max-w-xs"
+/>
+
+## 禁用
+
+用 `disabled` 禁用输入框。要设置禁用样式，给 `Field` 加上 `data-disabled`。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-disabled"
+  previewClassName="*:max-w-xs"
+/>
+
+## 无效
+
+用 `aria-invalid` 把输入框标为无效。要设置无效样式，给 `Field` 加上 `data-invalid`。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-invalid"
+  previewClassName="*:max-w-xs"
+/>
+
+## 文件
+
+用 `type="file"` 创建文件输入框。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-file"
+  previewClassName="*:max-w-xs"
+/>
+
+## 行内
+
+用 `orientation="horizontal"` 的 `Field` 做行内输入。再配上 `Button`，可以做成带按钮的搜索框。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-inline"
+  previewClassName="*:max-w-xs"
+/>
+
+## 网格
+
+用网格布局把多个输入框并排放置。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-grid"
+  previewClassName="p-6"
+/>
+
+## 必填
+
+用 `required` 标出必填输入框。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-required"
+  previewClassName="*:max-w-xs"
+/>
+
+## Badge
+
+在标签里放 `Badge`，标出推荐字段。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-badge"
+  previewClassName="*:max-w-xs"
+/>
+
+## Input Group
+
+要在输入框内放图标、文字或按钮，使用 `InputGroup`。更多示例见 [Input Group](/docs/components/input-group)。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-input-group"
+  previewClassName="*:max-w-xs"
+/>
+
+## Button Group
+
+要给输入框加按钮，使用 `ButtonGroup`。更多示例见 [Button Group](/docs/components/button-group)。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-button-group"
+  previewClassName="*:max-w-xs"
+/>
+
+## 表单
+
+包含多个输入框、一个选择框和一个按钮的完整表单示例。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-form"
+  previewClassName="h-[32rem]"
+/>
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="input-rtl"
+  direction="rtl"
+  previewClassName="*:max-w-xs"
+/>

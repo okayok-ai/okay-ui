@@ -1,0 +1,469 @@
+---
+title: registry-item.json
+description: Registry 条目规范。
+---
+
+`registry-item.json` schema 用来定义自定义 Registry 条目。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hello-world",
+  "type": "registry:block",
+  "title": "Hello World",
+  "description": "A simple hello world component.",
+  "registryDependencies": [
+    "button",
+    "@acme/input-form",
+    "https://example.com/r/foo"
+  ],
+  "dependencies": ["is-even@3.0.0", "motion"],
+  "devDependencies": ["tw-animate-css"],
+  "files": [
+    {
+      "path": "registry/new-york/hello-world/hello-world.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/new-york/hello-world/use-hello-world.ts",
+      "type": "registry:hook"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "font-heading": "Poppins, sans-serif"
+    },
+    "light": {
+      "brand": "oklch(0.205 0.015 18)"
+    },
+    "dark": {
+      "brand": "oklch(0.205 0.015 18)"
+    }
+  }
+}
+```
+
+<div className="mt-6 flex items-center gap-2">
+  <Link href="/docs/registry/examples">查看更多示例</Link>
+</div>
+
+## 字段定义
+
+`registry-item.json` 的 JSON Schema 见 [这里](/schema/registry-item.json)。
+
+### $schema
+
+`$schema` 用来指定 `registry-item.json` 文件的 schema。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json"
+}
+```
+
+### name
+
+条目的名称。用来在 Registry 中标识该条目。它在你的 Registry 中应该唯一。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "name": "hello-world"
+}
+```
+
+### title
+
+Registry 条目的可读标题。保持简短并有描述性。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "title": "Hello World"
+}
+```
+
+### description
+
+Registry 条目的描述。可以比 `title` 更长、更详细。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "description": "A simple hello world component."
+}
+```
+
+### type
+
+`type` 用来指定 Registry 条目的类型。解析到项目时，它决定条目的类型和目标路径。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "type": "registry:block"
+}
+```
+
+支持以下类型：
+
+| 类型 | 说明 |
+| -------------------- | ------------------------------------------------- |
+| `registry:base`      | 用于整套设计系统。 |
+| `registry:block`     | 用于包含多个文件的复杂组件。 |
+| `registry:component` | 用于简单组件。 |
+| `registry:font`      | 用于字体。 |
+| `registry:lib`       | 用于 lib 和工具函数。 |
+| `registry:hook`      | 用于 hooks。 |
+| `registry:ui`        | 用于 UI 组件和单文件基础组件。 |
+| `registry:page`      | 用于页面或基于文件的路由。 |
+| `registry:file`      | 用于其他杂项文件。 |
+| `registry:style`     | 用于 Registry 样式，例如 `new-york`。 |
+| `registry:theme`     | 用于主题。 |
+| `registry:item`      | 用于通用 Registry 条目。 |
+
+### author
+
+`author` 用来指定 Registry 条目的作者。
+
+它可以是该条目独有的，也可以与 Registry 的作者相同。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "author": "John Doe <john@doe.com>"
+}
+```
+
+### dependencies
+
+`dependencies` 用来指定 Registry 条目的依赖。这里是 `npm` 包。
+
+用 `@version` 指定 Registry 条目的版本。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "dependencies": [
+    "@radix-ui/react-accordion",
+    "zod",
+    "lucide-react",
+    "name@1.0.2"
+  ]
+}
+```
+
+### devDependencies
+
+`devDependencies` 用来指定 Registry 条目的开发依赖。这些是只在开发时需要的 `npm` 包。
+
+用 `@version` 指定包的版本。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "devDependencies": ["tw-animate-css", "name@1.2.0"]
+}
+```
+
+### registryDependencies
+
+用于 Registry 依赖。每一项都是一个条目地址。
+
+- shadcn/ui Registry 条目，例如 `button`、`input`、`select` 等，使用名称，例如 `['button', 'input', 'select']`。
+- 带命名空间的 Registry 条目，使用 `@namespace/item-name`，例如 `['@acme/input-form']`。
+- GitHub Registry 条目，使用 `owner/repo/item-name`，例如 `['acme/ui/button']`。已发布的 Registry 优先使用标签或完整的 commit SHA，例如 `['acme/ui/button#v1.2.0']`。
+- 自定义 Registry 条目，使用该条目的 URL，例如 `['https://example.com/r/hello-world.json']`。
+- 本地 Registry 条目文件，使用文件路径，例如 `['./hello-world.json']`。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "registryDependencies": [
+    "button",
+    "@acme/input-form",
+    "acme/ui/button#v1.2.0",
+    "https://example.com/r/editor.json",
+    "./editor.json"
+  ]
+}
+```
+
+说明：不带前缀的名称保持原有行为。`button` 指的是内置的 shadcn `button` 条目，不是同一 GitHub 仓库中的条目。同一仓库的 GitHub 依赖，请使用完整的 GitHub 条目地址。
+
+ref 不会在依赖之间继承。如果某个 GitHub 依赖需要可复现，请把该依赖固定到它自己的标签或完整 commit SHA。
+
+更多说明见 [GitHub Registry](/docs/registry/github)。
+
+### files
+
+`files` 用来指定 Registry 条目的文件。每个文件都有 `path`、`type` 和可选的 `target`。
+
+**`registry:page` 和 `registry:file` 类型必须提供 `target`。**
+
+```json title="registry-item.json" showLineNumbers
+{
+  "files": [
+    {
+      "path": "registry/new-york/hello-world/page.tsx",
+      "type": "registry:page",
+      "target": "app/hello/page.tsx"
+    },
+    {
+      "path": "registry/new-york/hello-world/hello-world.tsx",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/new-york/hello-world/use-hello-world.ts",
+      "type": "registry:hook"
+    },
+    {
+      "path": "registry/new-york/hello-world/.env",
+      "type": "registry:file",
+      "target": "~/.env"
+    }
+  ]
+}
+```
+
+#### path
+
+`path` 用来指定文件在 Registry 中的路径。构建脚本用这个路径解析、转换并构建 Registry JSON 载荷。
+
+#### type
+
+`type` 用来指定文件类型。更多说明见 [type](#type)。
+
+#### target
+
+`target` 用来表明文件应放在项目中的哪个位置。它是可选的，只对 `registry:page` 和 `registry:file` 类型必填。
+
+默认情况下，`shadcn` CLI 会读取项目的 `components.json` 来决定目标路径。对于路由或配置等文件，你可以手动指定目标路径。
+
+用 `~` 表示项目根目录，例如 `~/foo.config.js`。
+
+也可以用 Registry 目标占位符，把文件放到用户 `components.json` 配置的目录下。这些占位符只在 `target` 开头生效，并且与项目的 import 前缀无关。例如，无论项目用 `@/`、`#`、包导入还是 workspace 导出来引入组件，`@ui/button.tsx` 都可以工作。
+
+| 占位符 | 解析为 |
+| -------------- | -------------------- |
+| `@components/` | `aliases.components` |
+| `@ui/`         | `aliases.ui`         |
+| `@lib/`        | `aliases.lib`        |
+| `@hooks/`      | `aliases.hooks`      |
+
+当你希望 Registry 条目安装到项目已配置的 shadcn 目录，而不想写死 `components`、`src` 或 workspace 包路径时，使用这些占位符。占位符之后的部分会保留，因此 `@ui/ai/prompt-input.tsx` 会安装到用户配置的 `ui` 目录下的 `ai/prompt-input.tsx`。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "files": [
+    {
+      "path": "registry/new-york/example/button.tsx",
+      "type": "registry:ui",
+      "target": "@ui/button.tsx"
+    },
+    {
+      "path": "registry/new-york/example/prompt-input.tsx",
+      "type": "registry:ui",
+      "target": "@ui/ai/prompt-input.tsx"
+    },
+    {
+      "path": "registry/new-york/example/card.tsx",
+      "type": "registry:component",
+      "target": "@components/card.tsx"
+    },
+    {
+      "path": "registry/new-york/example/helper.ts",
+      "type": "registry:lib",
+      "target": "@lib/helper.ts"
+    },
+    {
+      "path": "registry/new-york/example/use-demo.ts",
+      "type": "registry:hook",
+      "target": "@hooks/use-demo.ts"
+    }
+  ]
+}
+```
+
+`target` 决定文件写到哪里。它可以指向与文件 `type` 不同的 shadcn 目录。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "files": [
+    {
+      "path": "registry/new-york/example/format-date.ts",
+      "type": "registry:ui",
+      "target": "@lib/format-date.ts"
+    }
+  ]
+}
+```
+
+未知占位符会被当作普通目标路径。例如，`@foo/bar.ts` 会写成 `foo/bar.ts`。嵌入在路径中的占位符，例如 `components/@ui/button.tsx`，也会被当作普通路径。
+
+<Callout>
+  不支持 `@utils/`，因为 `utils` 指向的是文件，不是目录。
+</Callout>
+
+### tailwind
+
+**已弃用：** Tailwind v4 项目请改用 `cssVars.theme`。
+
+`tailwind` 用于 Tailwind 配置，例如 `theme`、`plugins` 和 `content`。
+
+可以用 `tailwind.config` 为 Registry 条目添加颜色、动画和插件。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "tailwind": {
+    "config": {
+      "theme": {
+        "extend": {
+          "colors": {
+            "brand": "hsl(var(--brand))"
+          },
+          "keyframes": {
+            "wiggle": {
+              "0%, 100%": { "transform": "rotate(-3deg)" },
+              "50%": { "transform": "rotate(3deg)" }
+            }
+          },
+          "animation": {
+            "wiggle": "wiggle 1s ease-in-out infinite"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### cssVars
+
+用来为 Registry 条目定义 CSS 变量。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "cssVars": {
+    "theme": {
+      "font-heading": "Poppins, sans-serif"
+    },
+    "light": {
+      "brand": "20 14.3% 4.1%",
+      "radius": "0.5rem"
+    },
+    "dark": {
+      "brand": "20 14.3% 4.1%"
+    }
+  }
+}
+```
+
+### css
+
+用 `css` 向项目的 CSS 文件添加新规则，例如 `@layer base`、`@layer components`、`@utility`、`@keyframes`、`@plugin` 等。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "css": {
+    "@plugin @tailwindcss/typography": {},
+    "@plugin foo": {},
+    "@layer base": {
+      "body": {
+        "font-size": "var(--text-base)",
+        "line-height": "1.5"
+      }
+    },
+    "@layer components": {
+      "button": {
+        "background-color": "var(--color-primary)",
+        "color": "var(--color-white)"
+      }
+    },
+    "@utility text-magic": {
+      "font-size": "var(--text-base)",
+      "line-height": "1.5"
+    },
+    "@keyframes wiggle": {
+      "0%, 100%": {
+        "transform": "rotate(-3deg)"
+      },
+      "50%": {
+        "transform": "rotate(3deg)"
+      }
+    }
+  }
+}
+```
+
+### envVars
+
+用 `envVars` 为 Registry 条目添加环境变量。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "envVars": {
+    "NEXT_PUBLIC_APP_URL": "http://localhost:4000",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "OPENAI_API_KEY": ""
+  }
+}
+```
+
+环境变量会写入 `.env.local` 或 `.env`。已有变量不会被覆盖。
+
+<Callout>
+
+**重要：** 用 `envVars` 添加开发或示例变量。不要用它添加生产变量。
+
+</Callout>
+
+### font
+
+`registry:font` 条目必须提供 `font`。它配置字体族、提供方、导入名、CSS 变量，以及非 Next.js 项目要安装的 npm 包。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "font": {
+    "family": "'Inter Variable', sans-serif",
+    "provider": "google",
+    "import": "Inter",
+    "variable": "--font-sans",
+    "subsets": ["latin"],
+    "dependency": "@fontsource-variable/inter"
+  }
+}
+```
+
+| 属性 | 类型 | 必填 | 说明 |
+| ------------ | ---------- | -------- | ----------------------------------------------------------------------------------------- |
+| `family`     | `string`   | 是 | CSS font-family 的值。 |
+| `provider`   | `string`   | 是 | 字体提供方。目前只支持 `google`。 |
+| `import`     | `string`   | 是 | 从 `next/font/google` 导入该字体时使用的名称。 |
+| `variable`   | `string`   | 是 | 字体的 CSS 变量名（例如 `--font-sans`、`--font-mono`）。 |
+| `weight`     | `string[]` | 否 | 要包含的字重数组。 |
+| `subsets`    | `string[]` | 否 | 要包含的字体子集数组。 |
+| `selector`   | `string`   | 否 | 应用该字体的 CSS 选择器。默认为 `html`。 |
+| `dependency` | `string`   | 否 | 非 Next.js 项目要安装的 npm 包（例如 `@fontsource-variable/inter`）。 |
+
+### docs
+
+用 `docs` 在通过 CLI 安装 Registry 条目时显示自定义文档或消息。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "docs": "To get an OPENAI_API_KEY, sign up for an account at https://platform.openai.com."
+}
+```
+
+### categories
+
+用 `categories` 组织 Registry 条目。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "categories": ["sidebar", "dashboard"]
+}
+```
+
+### meta
+
+用 `meta` 为 Registry 条目添加额外元数据。你可以添加任何希望提供给该条目的键值对。
+
+```json title="registry-item.json" showLineNumbers
+{
+  "meta": { "foo": "bar" }
+}
+```

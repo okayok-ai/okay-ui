@@ -1,0 +1,22 @@
+---
+title: 2025 年 7 月 - 本地文件支持
+description: 从本地 JSON 文件初始化项目并添加组件。
+date: 2025-07-07
+---
+
+shadcn CLI 现在支持本地文件。可以从本地 JSON 文件初始化项目，并添加组件、主题、hook、工具函数等。
+
+```bash
+# Initialize a project from a local file
+npx shadcn init ./template.json
+
+# Add a component from a local file
+npx shadcn add ./block.json
+```
+
+这个功能带来新的工作流：
+
+- **零配置** - 不需要远程 Registry
+- **更快的开发** - 发布前在本地测试 Registry 条目
+- **更适合代理和 MCP 的流程** - 在本地生成并运行 Registry 条目
+- **私有组件** - 把专有组件留在本地，保持私有。

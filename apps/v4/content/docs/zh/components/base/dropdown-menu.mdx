@@ -1,0 +1,205 @@
+---
+title: Dropdown Menu
+description: 由按钮触发、向用户展示的菜单，例如一组操作或功能。
+featured: true
+base: base
+component: true
+links:
+  doc: https://base-ui.com/react/components/menu
+  api: https://base-ui.com/react/components/menu#api-reference
+---
+
+<ComponentPreview
+  styleName="base-nova"
+  name="dropdown-menu-demo"
+  description="A dropdown menu with icons, shortcuts and sub menu items."
+/>
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add dropdown-menu
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install @base-ui/react
+```
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="dropdown-menu"
+  title="components/ui/dropdown-menu.tsx"
+  styleName="base-nova"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+```
+
+```tsx showLineNumbers
+<DropdownMenu>
+  <DropdownMenuTrigger render={<Button variant="outline" />}>
+    Open
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>My Account</DropdownMenuLabel>
+      <DropdownMenuItem>Profile</DropdownMenuItem>
+      <DropdownMenuItem>Billing</DropdownMenuItem>
+    </DropdownMenuGroup>
+    <DropdownMenuSeparator />
+    <DropdownMenuGroup>
+      <DropdownMenuItem>Team</DropdownMenuItem>
+      <DropdownMenuItem>Subscription</DropdownMenuItem>
+    </DropdownMenuGroup>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+## 组合
+
+用下面的结构组合 `DropdownMenu`：
+
+```text
+DropdownMenu
+├── DropdownMenuTrigger
+└── DropdownMenuContent
+    ├── DropdownMenuGroup
+    │   ├── DropdownMenuLabel
+    │   ├── DropdownMenuItem
+    │   └── DropdownMenuItem
+    ├── DropdownMenuSeparator
+    ├── DropdownMenuGroup
+    │   ├── DropdownMenuLabel
+    │   ├── DropdownMenuCheckboxItem
+    │   └── DropdownMenuCheckboxItem
+    ├── DropdownMenuSeparator
+    ├── DropdownMenuGroup
+    │   ├── DropdownMenuLabel
+    │   └── DropdownMenuRadioGroup
+    │       ├── DropdownMenuRadioItem
+    │       └── DropdownMenuRadioItem
+    └── DropdownMenuSub
+        ├── DropdownMenuSubTrigger
+        └── DropdownMenuSubContent
+            └── DropdownMenuGroup
+                ├── DropdownMenuLabel
+                ├── DropdownMenuItem
+                └── DropdownMenuItem
+```
+
+## 基础
+
+带标签和分隔符的基础下拉菜单。
+
+<ComponentPreview styleName="base-nova" name="dropdown-menu-basic" />
+
+## 子菜单
+
+用 `DropdownMenuSub` 嵌套次级操作。
+
+<ComponentPreview styleName="base-nova" name="dropdown-menu-submenu" />
+
+## 快捷键
+
+加上 `DropdownMenuShortcut` 显示键盘提示。
+
+<ComponentPreview styleName="base-nova" name="dropdown-menu-shortcuts" />
+
+## 图标
+
+图标和标签一起用，方便快速扫读。
+
+<ComponentPreview styleName="base-nova" name="dropdown-menu-icons" />
+
+## 复选框
+
+用 `DropdownMenuCheckboxItem` 做开关项。
+
+<ComponentPreview styleName="base-nova" name="dropdown-menu-checkboxes" />
+
+## 带图标的复选框
+
+给复选框项加上图标。
+
+<ComponentPreview styleName="base-nova" name="dropdown-menu-checkboxes-icons" />
+
+## Radio Group
+
+用 `DropdownMenuRadioGroup` 做互斥选项。
+
+<ComponentPreview styleName="base-nova" name="dropdown-menu-radio-group" />
+
+## 带图标的单选
+
+用图标显示单选项。
+
+<ComponentPreview styleName="base-nova" name="dropdown-menu-radio-icons" />
+
+## 破坏性
+
+用 `variant="destructive"` 表示不可撤销的操作。
+
+<ComponentPreview styleName="base-nova" name="dropdown-menu-destructive" />
+
+## Avatar
+
+由头像触发的账户切换下拉菜单。
+
+<ComponentPreview styleName="base-nova" name="dropdown-menu-avatar" />
+
+## 复杂示例
+
+组合了分组、图标和子菜单的更完整示例。
+
+<ComponentPreview styleName="base-nova" name="dropdown-menu-complex" />
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview
+  styleName="base-nova"
+  name="dropdown-menu-rtl"
+  direction="rtl"
+/>
+
+## API 参考
+
+完整 API 请参阅 [Base UI 文档](https://base-ui.com/react/components/menu)。

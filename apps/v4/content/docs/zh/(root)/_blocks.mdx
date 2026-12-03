@@ -1,0 +1,238 @@
+---
+title: 区块
+description: 向区块库贡献组件。
+---
+
+我们邀请社区向[区块库](/blocks)贡献内容。把你的组件和区块分享给其他开发者，一起做一套高质量、可复用的组件库。
+
+各种区块都欢迎：应用、营销、产品，以及其他类型。
+
+## 准备工作区
+
+<Steps>
+
+### Fork 仓库
+
+```bash
+git clone https://github.com/shadcn-ui/ui.git
+```
+
+### 新建分支
+
+```bash
+git checkout -b username/my-new-block
+```
+
+### 安装依赖
+
+```bash
+pnpm install
+```
+
+### 启动开发服务器
+
+```bash
+pnpm www:dev
+```
+
+</Steps>
+
+## 添加区块
+
+区块可以是单个组件（例如某个 UI 组件的变体），也可以是由多个组件、hooks 和 utils 组成的复杂组件（例如仪表盘）。
+
+<Steps>
+
+### 创建新区块
+
+在 `apps/www/registry/new-york/blocks` 目录下新建文件夹。文件夹名使用 kebab-case，并放在 `new-york` 下。
+
+```txt
+apps
+└── www
+    └── registry
+        └── new-york
+            └── blocks
+                └── dashboard-01
+```
+
+<Callout className="mt-6">
+
+**注意：** 构建脚本会负责为 `default` 风格构建这个区块。
+
+</Callout>
+
+### 添加区块文件
+
+把文件放进区块文件夹。下面是一个包含页面、组件、hooks 和 utils 的示例。
+
+```txt
+dashboard-01
+└── page.tsx
+└── components
+    └── hello-world.tsx
+    └── example-card.tsx
+└── hooks
+    └── use-hello-world.ts
+└── lib
+    └── format-date.ts
+```
+
+<Callout className="mt-6">
+
+**注意：** 可以先从一个文件开始，以后再加文件。
+
+</Callout>
+
+</Steps>
+
+## 把区块加入 Registry
+
+<Steps>
+
+### 把区块定义加到 `registry-blocks.tsx`
+
+要把区块加入 Registry，需要把区块定义写进 `registry-blocks.ts`。
+
+格式遵循 [/schema/registry-item.json](/schema/registry-item.json) 的 Registry schema。
+
+```tsx title="apps/www/registry/registry-blocks.tsx" showLineNumbers
+export const blocks = [
+  // ...
+  {
+    name: "dashboard-01",
+    author: "shadcn (https://github.com/okayok-ai/okay-ui)",
+    title: "Dashboard",
+    description: "A simple dashboard with a hello world component.",
+    type: "registry:block",
+    registryDependencies: ["input", "button", "card"],
+    dependencies: ["zod"],
+    files: [
+      {
+        path: "blocks/dashboard-01/page.tsx",
+        type: "registry:page",
+        target: "app/dashboard/page.tsx",
+      },
+      {
+        path: "blocks/dashboard-01/components/hello-world.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/dashboard-01/components/example-card.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/dashboard-01/hooks/use-hello-world.ts",
+        type: "registry:hook",
+      },
+      {
+        path: "blocks/dashboard-01/lib/format-date.ts",
+        type: "registry:lib",
+      },
+    ],
+    categories: ["dashboard"],
+  },
+]
+```
+
+请务必写上 name、description、type、registryDependencies、dependencies、files 和 categories。schema 文档里会逐项说明（即将推出）。
+
+### 运行构建脚本
+
+```bash
+pnpm registry:build
+```
+
+<Callout className="mt-6">
+
+**注意：** 不是每次改动都要跑这个脚本。只在更新区块定义时运行。
+
+</Callout>
+
+### 查看区块
+
+构建脚本完成后，可以在 `http://localhost:3333/blocks/[CATEGORY]` 查看区块，或在 `http://localhost:3333/view/styles/new-york/dashboard-01` 全屏预览。
+
+<Image
+  src="/images/block-preview-light.png"
+  width="1432"
+  height="960"
+  alt="Block preview"
+  className="mt-6 w-full overflow-hidden rounded-2xl border dark:hidden"
+/>
+<Image
+  src="/images/block-preview-dark.png"
+  width="1432"
+  height="960"
+  alt="Block preview"
+  className="mt-6 hidden w-full overflow-hidden rounded-2xl border shadow-sm dark:block"
+/>
+
+### 继续完善区块
+
+现在可以编辑区块文件夹里的文件，并在浏览器里查看变化。
+
+如果增加了文件，记得把它们加进区块定义的 `files` 数组。
+
+</Steps>
+
+## 发布区块
+
+准备好发布时，可以向主仓库提交 pull request。
+
+<Steps>
+
+### 运行构建脚本
+
+```bash
+pnpm registry:build
+```
+
+### 截图
+
+```bash
+pnpm registry:capture
+```
+
+<Callout className="mt-6">
+
+**注意：** 如果以前跑过截图脚本，可能需要先删掉 `apps/www/public/r/styles/new-york` 里已有的截图（浅色和深色），再重新运行脚本。
+
+</Callout>
+
+### 提交 pull request
+
+提交改动，并向主仓库发起 pull request。
+
+区块会经过审核并合并。合并后会发布到网站，并可以通过 CLI 安装。
+
+</Steps>
+
+## 分类
+
+`categories` 属性用来在 Registry 里组织区块。
+
+### 添加分类
+
+如果要新增分类，把它加到 `apps/www/registry/registry-categories.ts` 的 `registryCategories` 数组里。
+
+```tsx title="apps/www/registry/registry-categories.ts" showLineNumbers
+export const registryCategories = [
+  // ...
+  {
+    name: "Input",
+    slug: "input",
+    hidden: false,
+  },
+]
+```
+
+## 规范
+
+向区块库贡献时请遵循这些规范。
+
+- 区块定义必填这些属性：`name`、`description`、`type`、`files` 和 `categories`。
+- 在 `registryDependencies` 里列出全部 Registry 依赖。Registry 依赖是 Registry 中的组件名，例如 `input`、`button`、`card`。
+- 在 `dependencies` 里列出全部依赖。依赖是 Registry 中的包名，例如 `zod`、`sonner`。
+- 如果区块有页面（可选），它应是 `files` 数组的第一项，并带有 `target` 属性。这样 CLI 才能按基于文件的路由把页面放到正确位置。
+- **导入应始终使用 `@/registry` 路径。** 例如 `import { Input } from "@/registry/new-york/input"`

@@ -1,0 +1,118 @@
+---
+title: Popover
+description: 由按钮触发，在传送门中显示富内容。
+base: base
+component: true
+links:
+  doc: https://base-ui.com/react/components/popover
+  api: https://base-ui.com/react/components/popover#api-reference
+---
+
+<ComponentPreview styleName="base-nova" name="popover-demo" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add popover
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install @base-ui/react
+```
+
+<Step>把下面的代码复制到你的项目中。</Step>
+
+<ComponentSource
+  name="popover"
+  title="components/ui/popover.tsx"
+  styleName="base-nova"
+/>
+
+<Step>按项目结构更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+```
+
+```tsx showLineNumbers
+<Popover>
+  <PopoverTrigger render={<Button variant="outline" />}>
+    Open Popover
+  </PopoverTrigger>
+  <PopoverContent>
+    <PopoverHeader>
+      <PopoverTitle>Title</PopoverTitle>
+      <PopoverDescription>Description text here.</PopoverDescription>
+    </PopoverHeader>
+  </PopoverContent>
+</Popover>
+```
+
+## 组合
+
+用下面的结构组合 `Popover`：
+
+```text
+Popover
+├── PopoverTrigger
+└── PopoverContent
+```
+
+## 基础
+
+带页眉、标题和说明的简单弹出层。
+
+<ComponentPreview styleName="base-nova" name="popover-basic" />
+
+## 对齐
+
+用 `PopoverContent` 的 `align` 属性控制水平对齐。
+
+<ComponentPreview styleName="base-nova" name="popover-alignments" />
+
+## 带表单
+
+内部包含表单字段的弹出层。
+
+<ComponentPreview styleName="base-nova" name="popover-form" />
+
+## RTL
+
+要在 shadcn/ui 中启用 RTL，请参阅 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="base-nova" name="popover-rtl" direction="rtl" />
+
+## API 参考
+
+见 [Base UI Popover](https://base-ui.com/react/components/popover#api-reference) 文档。

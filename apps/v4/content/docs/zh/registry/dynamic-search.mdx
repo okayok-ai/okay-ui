@@ -1,0 +1,165 @@
+---
+title: 动态搜索
+description: 为大型 Registry 实现服务端搜索。
+---
+
+默认情况下，`shadcn search` 会拉取完整的 `registry.json`，并在本地过滤条目。这对大多数 Registry 已经够用，只需要一个静态文件。
+
+条目多达数千的大型 Registry，可以改为在 Registry 服务器上实现搜索。CLI 会把搜索参数转发给你的 Registry，服务器只返回匹配的条目。
+
+动态搜索是可选的，并且完全向后兼容。静态 Registry 无需任何改动即可继续工作。
+
+## 工作方式
+
+运行 `shadcn search` 时，CLI 会把搜索参数附加到清单请求上：
+
+```bash
+npx shadcn@latest search @acme --query button --limit 50
+```
+
+```txt
+GET https://acme.com/r/registry.json?q=button&limit=50&offset=0
+```
+
+接下来取决于你的 Registry：
+
+- **静态 Registry** 会忽略查询参数，返回完整的 `registry.json`。CLI 在本地过滤条目。这是默认行为，不需要改动。
+- **动态 Registry** 在服务端过滤条目，并连同 `pagination` 对象一起返回匹配结果。CLI 在响应中看到 `pagination` 后，会把结果视为已过滤，并跳过本地过滤。
+
+响应里出现 `pagination`，就是在告诉 CLI：这个 Registry 在服务端处理搜索。不需要额外配置，也不需要能力协商。
+
+## 查询参数
+
+每次搜索请求，CLI 都会发送以下查询参数：
+
+| 参数 | 说明 |
+| --------- | -------------------------------------------------------------- |
+| `q`       | 搜索查询字符串。 |
+| `type`    | 以逗号分隔的条目类型，例如 `registry:ui,registry:block`。 |
+| `limit`   | 最多返回的条目数。 |
+| `offset`  | 要跳过的条目数。 |
+
+所有参数都是可选的。没有 `q` 或 `type` 的请求应返回全部分页后的条目。
+
+## 响应格式
+
+返回常规的 `registry.json` 结构，并额外加上 `pagination` 对象：
+
+```json title="registry.json?q=button&limit=2"
+{
+  "name": "acme",
+  "homepage": "https://acme.com",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "description": "A button component."
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "description": "A button component with an icon."
+    }
+  ],
+  "pagination": {
+    "total": 12,
+    "offset": 0,
+    "limit": 2,
+    "hasMore": true
+  }
+}
+```
+
+搜索结果里每个条目只需要 `name`、`type` 和 `description`。不必包含 `files`、`dependencies` 或其他条目属性。用户运行 `shadcn add` 时，CLI 会再拉取完整的条目定义。
+
+### pagination
+
+| 属性 | 类型 | 说明 |
+| --------- | --------- | -------------------------------------------------- |
+| `total`   | `number`  | 匹配该查询的条目总数。 |
+| `offset`  | `number`  | 已跳过的条目数。 |
+| `limit`   | `number`  | 本次响应中的条目上限。 |
+| `hasMore` | `boolean` | 这一页之后是否还有更多条目。 |
+
+## 服务端实现
+
+下面是 Next.js 路由处理函数的例子：
+
+```typescript title="app/r/registry.json/route.ts"
+import { NextRequest, NextResponse } from "next/server"
+
+export async function GET(request: NextRequest) {
+  const { searchParams } = request.nextUrl
+
+  const query = searchParams.get("q")
+  const types = searchParams.get("type")?.split(",")
+  const limit = Number(searchParams.get("limit") ?? 100)
+  const offset = Number(searchParams.get("offset") ?? 0)
+
+  // Filter items using your database or search index.
+  const { items, total } = await searchItems({ query, types, limit, offset })
+
+  return NextResponse.json({
+    name: "acme",
+    homepage: "https://acme.com",
+    items,
+    pagination: {
+      total,
+      offset,
+      limit,
+      hasMore: offset + limit < total,
+    },
+  })
+}
+```
+
+`searchItems` 可以用任何方式实现：数据库查询、全文搜索索引，或外部搜索服务。
+
+## 多个 Registry
+
+搜索单个 Registry 时，CLI 会转发全部参数，并原样使用你的 `pagination` 响应。
+
+同时搜索多个 Registry 时，例如 `shadcn search @acme @lib`，一个全局 `offset` 无法拆分到各个 Registry。CLI 会把 `q` 和 `type` 发给每个 Registry，并带上足够填满所请求页面的 `limit`（`offset + limit`），然后在本地合并并分页。服务端过滤仍然生效，因此每个 Registry 只返回匹配的条目。
+
+如果你的 Registry 把单次响应的条目数限制在请求的 `limit` 以下，CLI 会把更深的页面视为已经取尽。尽可能遵守请求的 `limit`，这样分页时才能拿到全部匹配结果。
+
+## 认证
+
+动态搜索适用于所有 [认证](/docs/registry/authentication) 方式。CLI 会在搜索请求中带上已配置的 headers 和 params，因此可以把搜索结果限制在已认证用户的范围内：
+
+```typescript title="app/r/registry.json/route.ts"
+export async function GET(request: NextRequest) {
+  const token = request.headers.get("authorization")?.replace("Bearer ", "")
+  const team = await getTeamFromToken(token)
+
+  // Only search items this team can access.
+  const { items, total } = await searchItems({
+    query: request.nextUrl.searchParams.get("q"),
+    team,
+  })
+
+  // ...
+}
+```
+
+## 向后兼容
+
+- **静态 Registry** 不需要改动。静态文件上的查询参数会被文件服务器忽略，CLI 会回退到本地过滤。
+- **较旧的 CLI 版本** 拉取清单时不带查询参数，并会忽略 `pagination` 字段。对于没有参数的请求，Registry 应返回合理的默认响应，例如第一页条目。
+- **排序** 由你的服务器决定。Registry 返回已过滤的结果时，CLI 会保留你的顺序，而不会在本地重新排序。
+
+## 测试
+
+用 `curl` 测试动态 Registry：
+
+```bash
+curl "https://acme.com/r/registry.json?q=button&limit=10"
+```
+
+再用 CLI 确认：
+
+```bash
+npx shadcn@latest search @acme --query button
+```
+
+要确认服务端搜索已生效，检查响应是否包含 `pagination` 对象，并且只返回匹配的条目。

@@ -1,0 +1,52 @@
+---
+title: 2026 年 7 月 - 介绍 shadcn/typeset
+description: 一套完整的 HTML 排版系统，从博客文章到流式聊天。一个归你所有的 CSS 文件。
+date: 2026-07-10
+---
+
+今天我们发布 **shadcn/typeset**：用一个 CSS 文件，为 HTML 和渲染后的 markdown 提供样式。
+
+应用里到处都在渲染同样的 HTML 元素：标题、段落、列表、表格和代码。你为博客写过样式，又为文档写过，现在聊天也要写。Typeset 让你只写一次，再按每种场景调整节奏。
+
+```tsx
+<div className="typeset">{content}</div>
+```
+
+加上一个 class，里面的内容就有样式。Typeset 跟随容器尺寸，使用你的主题，并提供三个控制项：size、leading 和 flow。
+
+你可以按需要做多套 typeset。聊天用更紧的节奏，文档用更松的：
+
+```css
+.typeset-chat {
+  --typeset-leading: 1.6;
+  --typeset-flow: 1em;
+}
+
+.typeset-docs {
+  --typeset-size: 15px;
+  --typeset-leading: 1.75;
+  --typeset-flow: 1.5em;
+}
+```
+
+```tsx
+<div className="typeset typeset-chat">{message}</div>
+<article className="typeset typeset-docs">{page}</article>
+```
+
+它也为流式输出而设计，新块不会改掉前面块的样式。文件就在你的项目里。没有包，也没有配置层要绕开。
+
+打开 [typeset 构建器](/typeset) 创建你的一套，或阅读 [Typeset 文档](/docs/typeset) 查看完整说明。
+
+<div className="flex gap-2">
+  <Button asChild size="sm">
+    <Link href="/typeset" className="mt-6 no-underline!">
+      构建你的 typeset
+    </Link>
+  </Button>
+  <Button asChild size="sm" variant="outline">
+    <Link href="/docs/typeset" className="mt-6 no-underline!">
+      阅读文档
+    </Link>
+  </Button>
+</div>

@@ -1,0 +1,49 @@
+---
+title: 2026 年 8 月 - Questionnaire
+description: 新组件，用来搭建多步提问流程，支持固定、自由填写、多选和可跳过的回答。
+date: 2026-08-05
+---
+
+今天我们发布 [**Questionnaire**](/docs/components/base/questionnaire)，一个用于多步提问流程的新组件。可用于智能体澄清提示、新手引导、问卷、信息收集表和配置。
+
+Questionnaire 支持 Base UI、React Aria 和 Radix，八套样式都可以用。
+
+<ComponentPreview
+  align="end"
+  styleName="base-nova"
+  name="questionnaire-demo"
+  previewClassName="min-h-[560px] p-4 sm:p-8"
+/>
+
+## 功能
+
+- 单选和多选，使用原生 radio 和 checkbox。
+- 固定选项旁边可以自由填写。
+- 可选问题可以明确跳过。
+- 上一步、下一步、提交，以及自定义进度控件。
+- 必填和自定义校验。
+- 受控导航、已保存的默认值，以及条件问题。
+- 键盘导航，可选字母或数字快捷键。
+- 原生表单序列化，以及服务端渲染的收集状态。
+- 可单独使用，也可与 Card、Dialog 组合。
+
+## 安装
+
+```bash
+npx shadcn@latest add questionnaire
+```
+
+## @shadcn/react
+
+`<Questionnaire />` 也可以作为无样式的无头原语在 `@shadcn/react` 中使用。[阅读文档](/docs/react/questionnaire)了解更多。
+
+<div className="flex flex-wrap gap-2">
+  <Button asChild size="sm">
+    <Link
+      href="/docs/components/base/questionnaire"
+      className="mt-6 no-underline!"
+    >
+      查看 Questionnaire
+    </Link>
+  </Button>
+</div>

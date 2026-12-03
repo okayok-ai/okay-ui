@@ -1,0 +1,167 @@
+---
+title: registry.json
+description: 运行自己的组件 Registry 所用的 schema。
+---
+
+`registry.json` schema 用来定义自定义组件 Registry。
+
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "shadcn",
+  "homepage": "https://ui.shadcn.com",
+  "items": [
+    {
+      "name": "hello-world",
+      "type": "registry:block",
+      "title": "Hello World",
+      "description": "A simple hello world component.",
+      "registryDependencies": [
+        "button",
+        "@acme/input-form",
+        "https://example.com/r/foo"
+      ],
+      "dependencies": ["is-even@3.0.0", "motion"],
+      "files": [
+        {
+          "path": "registry/default/hello-world/hello-world.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}
+```
+
+也可以用 `include` 把大型 Registry 拆到多个 `registry.json` 文件中。
+
+{/* prettier-ignore */}
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme",
+  "homepage": "https://acme.com",
+  "include": [
+    "components/ui/registry.json",
+    "hooks/registry.json"
+  ]
+}
+```
+
+公开的 GitHub 仓库使用同一套源 Registry 格式。CLI 会读取根目录的 `registry.json`，解析 `include`，并从仓库安装文件。更多说明见 [GitHub Registry](/docs/registry/github)。
+
+## 字段定义
+
+`registry.json` 的 JSON Schema 见 [这里](/schema/registry.json)。
+
+### $schema
+
+`$schema` 用来指定 `registry.json` 文件的 schema。
+
+```json title="registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json"
+}
+```
+
+### name
+
+`name` 用来指定 Registry 的名称。它会用于 data 属性和其他元数据。
+
+```json title="registry.json" showLineNumbers
+{
+  "name": "acme"
+}
+```
+
+### homepage
+
+Registry 的主页。它会用于 data 属性和其他元数据。
+
+```json title="registry.json" showLineNumbers
+{
+  "homepage": "https://acme.com"
+}
+```
+
+### include
+
+`include` 用来把其他 `registry.json` 文件组合成一个 Registry。
+
+{/* prettier-ignore */}
+```json title="registry.json" showLineNumbers
+{
+  "include": [
+    "components/ui/registry.json",
+    "hooks/registry.json"
+  ]
+}
+```
+
+每条 include 路径都必须是指向明确 `registry.json` 文件的相对路径。不支持用目录简写。
+
+{/* prettier-ignore */}
+```json title="registry.json" showLineNumbers
+{
+  "include": [
+    "components/ui/registry.json"
+  ]
+}
+```
+
+被包含的 `registry.json` 可以省略 `name` 和 `homepage`。这两个字段只在根 `registry.json` 上必填。
+
+```json title="components/ui/registry.json" showLineNumbers
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
+```
+
+`shadcn build` 解析 include 时，条目文件路径相对于声明该条目的 `registry.json` 读取。生成的 Registry 输出是扁平的，不包含 `include`。
+
+解析后的 Registry 中，条目名必须唯一，包括所有被包含的文件。
+
+### items
+
+Registry 中的 `items`。每个条目都必须实现 [registry-item schema 规范](/schema/registry-item.json)。
+
+```json title="registry.json" showLineNumbers
+{
+  "items": [
+    {
+      "name": "hello-world",
+      "type": "registry:block",
+      "title": "Hello World",
+      "description": "A simple hello world component.",
+      "registryDependencies": [
+        "button",
+        "@acme/input-form",
+        "https://example.com/r/foo"
+      ],
+      "dependencies": ["is-even@3.0.0", "motion"],
+      "files": [
+        {
+          "path": "registry/default/hello-world/hello-world.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}
+```
+
+根 `registry.json` 必须至少定义 `items` 或 `include` 之一。如果省略 `items`，它默认为空数组。
+
+更多说明见 [registry-item schema 文档](/docs/registry/registry-item-json)。

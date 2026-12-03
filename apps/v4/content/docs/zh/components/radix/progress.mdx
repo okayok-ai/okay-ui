@@ -1,0 +1,85 @@
+---
+title: Progress
+description: 显示任务完成进度的指示器，通常是进度条。
+base: radix
+component: true
+links:
+  doc: https://www.radix-ui.com/docs/primitives/components/progress
+  api: https://www.radix-ui.com/docs/primitives/components/progress#api-reference
+---
+
+<ComponentPreview styleName="radix-nova" name="progress-demo" />
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add progress
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install radix-ui
+```
+
+<Step>把下面的代码复制到项目中。</Step>
+
+<ComponentSource
+  name="progress"
+  title="components/ui/progress.tsx"
+  styleName="radix-nova"
+/>
+
+<Step>按项目配置更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import { Progress } from "@/components/ui/progress"
+```
+
+```tsx showLineNumbers
+<Progress value={33} />
+```
+
+## 标签
+
+用 `Field` 给进度条加标签。
+
+<ComponentPreview styleName="radix-nova" name="progress-label" />
+
+## 受控
+
+可由滑块控制的进度条。
+
+<ComponentPreview styleName="radix-nova" name="progress-controlled" />
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="radix-nova" name="progress-rtl" direction="rtl" />
+
+## API 参考
+
+见 [Radix UI Progress](https://www.radix-ui.com/docs/primitives/components/progress#api-reference) 文档。

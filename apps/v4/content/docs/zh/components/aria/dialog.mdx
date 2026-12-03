@@ -1,0 +1,134 @@
+---
+title: Dialog
+description: 覆盖在主窗口或其他对话框之上的窗口，下层内容不可交互。
+featured: true
+base: aria
+component: true
+links:
+  doc: https://react-aria.adobe.com/Modal
+  api: https://react-aria.adobe.com/Modal#api
+---
+
+<ComponentPreview
+  styleName="aria-nova"
+  name="dialog-demo"
+  description="A dialog for editing profile details."
+/>
+
+## 安装
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">命令</TabsTrigger>
+  <TabsTrigger value="manual">手动</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add dialog
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>安装以下依赖：</Step>
+
+```bash
+npm install react-aria-components
+```
+
+<Step>把下面的代码复制到项目中。</Step>
+
+<ComponentSource
+  name="dialog"
+  title="components/ui/dialog.tsx"
+  styleName="aria-nova"
+/>
+
+<Step>按你的项目设置更新导入路径。</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## 用法
+
+```tsx showLineNumbers
+import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+```
+
+```tsx showLineNumbers
+<DialogTrigger>
+  <Button>Open</Button>
+  <Dialog>
+    <DialogHeader>
+      <DialogTitle>Are you absolutely sure?</DialogTitle>
+      <DialogDescription>
+        This action cannot be undone. This will permanently delete your account
+        and remove your data from our servers.
+      </DialogDescription>
+    </DialogHeader>
+  </Dialog>
+</DialogTrigger>
+```
+
+## 组合
+
+用下面的结构搭建 `Dialog`：
+
+```text
+DialogTrigger
+├── Button
+└── Dialog
+    ├── DialogHeader
+    │   ├── DialogTitle
+    │   └── DialogDescription
+    └── DialogFooter
+```
+
+## 自定义关闭按钮
+
+用自己的按钮替换默认关闭控件。
+
+<ComponentPreview styleName="aria-nova" name="dialog-close-button" />
+
+## 无关闭按钮
+
+用 `showCloseButton={false}` 隐藏关闭按钮。
+
+<ComponentPreview styleName="aria-nova" name="dialog-no-close-button" />
+
+## 固定页脚
+
+内容滚动时，操作保持可见。
+
+<ComponentPreview styleName="aria-nova" name="dialog-sticky-footer" />
+
+## 可滚动内容
+
+内容很长时可以滚动，页眉保持在视野内。
+
+<ComponentPreview styleName="aria-nova" name="dialog-scrollable-content" />
+
+## RTL
+
+要在 shadcn/ui 里启用 RTL，见 [RTL 配置指南](/docs/rtl)。
+
+<ComponentPreview styleName="aria-nova" name="dialog-rtl" direction="rtl" />
+
+## API 参考
+
+更多信息见 [React Aria](https://react-aria.adobe.com/Modal#api) 文档。

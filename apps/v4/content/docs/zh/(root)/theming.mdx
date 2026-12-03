@@ -1,0 +1,306 @@
+---
+title: 主题
+description: 使用 CSS 变量和主题 token。
+---
+
+<Callout>
+
+想可视化搭建主题？用 [shadcn/create](/create) 预览颜色、圆角、字体和图标，然后为项目生成预设。
+
+</Callout>
+
+我们使用并推荐用 CSS 变量做主题。
+
+这样你会得到 `background`、`foreground`、`primary` 这类语义化主题 token，组件默认就使用它们。在 CSS 里覆盖这些 token，即可改变应用外观，而不必重写组件的 class。
+
+```tsx /bg-background/ /text-foreground/
+<div className="bg-background text-foreground" />
+```
+
+要用 CSS 变量做主题，把 `components.json` 里的 `tailwind.cssVariables` 设为 `true`。这是默认值。
+
+```json {8} title="components.json" showLineNumbers
+{
+  "style": "base-nova",
+  "rsc": true,
+  "tailwind": {
+    "config": "",
+    "css": "app/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  }
+}
+```
+
+Tailwind 会把这些 token 映射成 `bg-background`、`text-foreground`、`border-border`、`ring-ring` 这类工具类。
+
+深色模式通过在 `.dark` 选择器里覆盖同一套 token 来实现。添加主题 provider 并切换 `.dark` class 的方法，见[深色模式文档](/docs/dark-mode/next)。
+
+## Token 约定
+
+我们使用成对的语义化背景和前景。基础 token 控制表面颜色，`-foreground` token 控制放在该表面上的文字和图标颜色。
+
+<Callout className="mt-4">
+
+表面 token 省略 background 后缀。例如，`primary` 与 `primary-foreground` 配对。
+
+</Callout>
+
+给定下面的 CSS 变量：
+
+```css
+--primary: oklch(0.205 0 0);
+--primary-foreground: oklch(0.985 0 0);
+```
+
+下面这个组件的 `background` 颜色是 `var(--primary)`，`foreground` 颜色是 `var(--primary-foreground)`。
+
+```tsx
+<div className="bg-primary text-primary-foreground">Hello</div>
+```
+
+## 主题 Token
+
+这些 token 写在 CSS 文件的 `:root` 和 `.dark` 里。
+
+| Token                                            | 控制什么                                                   | 使用者                                                                       |
+| ------------------------------------------------ | ---------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `background` / `foreground`                      | 应用的默认背景和文字颜色。                                 | 页面外壳、页面区块和默认文字。                                               |
+| `card` / `card-foreground`                       | 抬升的表面及其内部内容。                                   | `Card`、仪表盘面板、设置面板。                                               |
+| `popover` / `popover-foreground`                 | 浮动表面及其内部内容。                                     | `Popover`、`DropdownMenu`、`ContextMenu` 和其他浮层。                        |
+| `primary` / `primary-foreground`                 | 高强调操作和品牌表面。                                     | 默认 `Button`、选中状态、徽章和当前强调色。                                  |
+| `secondary` / `secondary-foreground`             | 较低强调的填充操作和辅助表面。                             | 次要按钮、次要徽章和辅助界面。                                               |
+| `muted` / `muted-foreground`                     | 弱化表面和较低强调的内容。                                 | 描述、占位符、空状态、辅助文字和低调表面。                                   |
+| `accent` / `accent-foreground`                   | 交互时的悬停、焦点和激活表面。                             | Ghost 按钮、菜单高亮、悬停行和选中项。                                      |
+| `destructive`                                    | 破坏性操作和错误强调。                                     | 破坏性按钮、无效状态和破坏性菜单项。                                         |
+| `border`                                         | 默认边框和分隔线。                                         | 卡片、菜单、表格、分隔线和布局分隔。                                         |
+| `input`                                          | 表单控件边框和输入表面处理。                               | `Input`、`Textarea`、`Select` 和描边样式的控件。                             |
+| `ring`                                           | 焦点环和轮廓。                                             | 按钮、输入框、复选框、菜单和其他可聚焦控件。                                 |
+| `chart-1` ... `chart-5`                          | 默认图表配色。                                             | 图表和由图表驱动的仪表盘区块。                                               |
+| `sidebar` / `sidebar-foreground`                 | 侧边栏的基础表面和默认文字。                               | `Sidebar` 容器及其默认内容。                                                 |
+| `sidebar-primary` / `sidebar-primary-foreground` | 侧边栏内的高强调操作。                                     | 当前项、图标块、徽章和侧边栏 CTA。                                          |
+| `sidebar-accent` / `sidebar-accent-foreground`   | 侧边栏内的悬停和选中状态。                                 | 侧边栏菜单悬停、展开项和可交互行。                                           |
+| `sidebar-border`                                 | 侧边栏专用的边框和分隔线。                                 | 侧边栏页头、分组和内部分隔。                                                 |
+| `sidebar-ring`                                   | 侧边栏专用的焦点环。                                       | 侧边栏内获得焦点的控件。                                                     |
+| `radius`                                         | 基础圆角比例。                                             | 卡片、输入框、按钮、弹出层，以及派生的 `radius-*` token。                    |
+
+<Callout className="mt-4">
+
+图表 token 的更多说明见[图表主题文档](/docs/components/chart#theming)。
+
+</Callout>
+
+## 圆角比例
+
+`--radius` 是主题的基础圆角 token。
+
+我们从它派生出一小套圆角比例，让组件可以使用一致的圆角，同时仍然共享同一个来源。
+
+```css title="app/globals.css" showLineNumbers
+@theme inline {
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+```
+
+这意味着：
+
+- `radius-lg` 是基础值。
+- 更小的圆角从 `--radius` 缩小。
+- 更大的圆角从 `--radius` 放大。
+- 修改 `--radius` 会更新整套圆角比例。
+
+## 添加新 Token
+
+要添加新 token，在 `:root` 和 `.dark` 下定义它，再用 `@theme inline` 暴露给 Tailwind。
+
+```css title="app/globals.css" showLineNumbers
+:root {
+  --warning: oklch(0.84 0.16 84);
+  --warning-foreground: oklch(0.28 0.07 46);
+}
+
+.dark {
+  --warning: oklch(0.41 0.11 46);
+  --warning-foreground: oklch(0.99 0.02 95);
+}
+
+@theme inline {
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+}
+```
+
+现在可以在组件里使用 `bg-warning` 和 `text-warning-foreground`。
+
+```tsx /bg-warning/ /text-warning-foreground/
+<div className="bg-warning text-warning-foreground" />
+```
+
+<a id="base-colors"></a>
+
+## 基础颜色
+
+运行 `init` 或使用预设时，`tailwind.baseColor` 控制为项目生成的默认 token 值。
+
+可用的基础颜色有：**Neutral**、**Stone**、**Zinc**、**Mauve**、**Olive**、**Mist** 和 **Taupe**。
+
+## 默认主题 CSS
+
+下面是完整的默认 `neutral` 主题骨架。把它复制到全局 CSS 文件里，再按需要调整 token。
+
+<CodeCollapsibleWrapper>
+
+```css showLineNumbers title="app/globals.css"
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+```
+
+</CodeCollapsibleWrapper>
+
+## 不使用 CSS 变量
+
+如果不想使用 CSS 变量，CLI 可以改为生成带内联 Tailwind 颜色工具类的组件。
+
+```bash
+npx shadcn@latest init --no-css-variables
+```
+
+这会把 `components.json` 里的 `tailwind.cssVariables` 设为 `false`。
+
+```tsx /bg-zinc-950/ /text-zinc-50/ /dark:bg-white/ /dark:text-zinc-950/
+<div className="bg-zinc-950 text-zinc-50 dark:bg-white dark:text-zinc-950" />
+```
+
+<Callout className="mt-4">
+
+这是安装时的选择。要切换已有项目，需要删除并重新安装组件。
+
+</Callout>

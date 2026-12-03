@@ -1,0 +1,57 @@
+---
+title: 2026 年 5 月 - 包导入与目标别名
+description: 用 package.json 的 imports 和可移植的 Registry 目标别名配置 shadcn/ui。
+date: 2026-05-05
+---
+
+我们在 `shadcn@4.7.0` 里为包导入和 `files.target` 中的别名加了支持。
+
+## 包导入
+
+`shadcn` CLI 现在支持用 `package.json#imports` 安装组件、改写导入，以及解析第三方 Registry。可以使用 `package.json` 里的私有 `#...` 导入别名，而不只依赖 `tsconfig.json` 的 `compilerOptions.paths`。
+
+```json title="package.json" showLineNumbers
+{
+  "imports": {
+    "#components/*": "./src/components/*.tsx",
+    "#lib/*": "./src/lib/*.ts",
+    "#hooks/*": "./src/hooks/*.ts"
+  }
+}
+```
+
+然后在 `components.json` 里使用同样的根：
+
+```json title="components.json" showLineNumbers
+{
+  "aliases": {
+    "components": "#components",
+    "ui": "#components/ui",
+    "lib": "#lib",
+    "hooks": "#hooks",
+    "utils": "#lib/utils"
+  }
+}
+```
+
+在 monorepo 里也同样适用：应用本地文件用包导入，共享 UI 文件从工作区包的导出导入。
+
+配置细节见[包导入指南](/docs/package-imports)。
+
+## 目标别名
+
+Registry 条目现在可以在 `files[].target` 里使用目标别名，把文件安装到用户配置的 shadcn 目录下。例如，下面这个条目会把 `prompt-input.tsx` 安装到 `ui/ai` 目录。
+
+```json title="example.json" showLineNumbers
+{
+  "files": [
+    {
+      "path": "registry/default/ai/prompt-input.tsx",
+      "type": "registry:ui",
+      "target": "@ui/ai/prompt-input.tsx"
+    }
+  ]
+}
+```
+
+更多说明见 [Registry 示例](/docs/registry/examples#target-placeholders)。

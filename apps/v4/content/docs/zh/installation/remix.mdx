@@ -1,0 +1,52 @@
+---
+title: Remix
+description: 为 Remix 安装并配置 shadcn/ui。
+---
+
+<Callout>
+
+**注意：** 本指南针对 Remix。React Router 请看 [React Router](/docs/installation/react-router) 指南。
+
+</Callout>
+
+<Steps>
+
+### 创建项目
+
+先用 `create-remix` 创建新的 Remix 项目：
+
+```bash
+npx create-remix@latest my-app
+```
+
+### 运行 CLI
+
+运行 `shadcn` init 命令来配置项目：
+
+```bash
+npx shadcn@latest init
+```
+
+### 完成
+
+现在可以开始添加组件。
+
+```bash
+npx shadcn@latest add button
+```
+
+上面的命令会把 `Button` 组件加到项目里。之后可以这样导入：
+
+```tsx {1,6} showLineNumbers title="app/routes/index.tsx"
+import { Button } from "~/components/ui/button"
+
+export default function Home() {
+  return (
+    <div>
+      <Button>Click me</Button>
+    </div>
+  )
+}
+```
+
+</Steps>

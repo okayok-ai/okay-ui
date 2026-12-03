@@ -1,0 +1,108 @@
+---
+title: Gatsby
+description: 为 Gatsby 安装并配置 shadcn/ui。
+---
+
+<Callout className="mb-6 border-blue-600 bg-blue-50 dark:border-blue-900 dark:bg-blue-950 [&_code]:bg-blue-100 dark:[&_code]:bg-blue-900">
+  **注意：** 本指南针对使用 Tailwind CSS v3 的 Gatsby。新项目建议改用其他支持 Tailwind CSS v4 的框架。
+</Callout>
+
+<Steps>
+
+### 创建项目
+
+先用 `create-gatsby` 创建新的 Gatsby 项目：
+
+```bash
+npm init gatsby
+```
+
+### 将 Gatsby 项目配置为使用 TypeScript 和 Tailwind CSS
+
+配置项目时会询问几个问题：
+
+```txt showLineNumbers
+✔ What would you like to call your site?
+· your-app-name
+✔ What would you like to name the folder where your site will be created?
+· your-app-name
+✔ Will you be using JavaScript or TypeScript?
+· TypeScript
+✔ Will you be using a CMS?
+· Choose whatever you want
+✔ Would you like to install a styling system?
+· Tailwind CSS
+✔ Would you like to install additional features with other plugins?
+· Choose whatever you want
+✔ Shall we do this? (Y/n) · Yes
+```
+
+### 编辑 tsconfig.json
+
+在 `tsconfig.json` 中加入以下代码以解析路径：
+
+```ts {4-9} showLineNumbers
+{
+  "compilerOptions": {
+    // ...
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+    // ...
+  }
+}
+```
+
+### 创建 gatsby-node.ts
+
+如果项目根目录还没有 `gatsby-node.ts`，请创建它，并加入下面的代码，以便应用解析路径：
+
+```ts
+import * as path from "path"
+
+export const onCreateWebpackConfig = ({ actions }) => {
+  actions.setWebpackConfig({
+    resolve: {
+      alias: {
+        "@/components": path.resolve(__dirname, "src/components"),
+        "@/lib/utils": path.resolve(__dirname, "src/lib/utils"),
+      },
+    },
+  })
+}
+```
+
+### 运行 CLI
+
+运行 `shadcn` init 命令来配置项目：
+
+```bash
+npx shadcn@latest init
+```
+
+### 完成
+
+现在可以开始添加组件。
+
+```bash
+npx shadcn@latest add button
+```
+
+上面的命令会把 `Button` 组件加到项目里。之后可以这样导入：
+
+```tsx {1,6} showLineNumbers
+import { Button } from "@/components/ui/button"
+
+export default function Home() {
+  return (
+    <div>
+      <Button>Click me</Button>
+    </div>
+  )
+}
+```
+
+</Steps>
