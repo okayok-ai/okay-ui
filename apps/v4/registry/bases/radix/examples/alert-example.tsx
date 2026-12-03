@@ -290,7 +290,7 @@ function AlertExample5() {
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor="project-name">{t("examples.name")}</FieldLabel>
-              <Input id="project-name" placeholder="My project" />
+              <Input id="project-name" placeholder={t("examples.aria.a057")} />
             </Field>
             <Field>
               <FieldLabel htmlFor="project-framework">{t("examples.combobox.framework")}</FieldLabel>

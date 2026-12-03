@@ -507,7 +507,7 @@ function DialogChatSettings() {
                       </FieldContent>
                       <Textarea
                         id="about"
-                        placeholder="I'm a software engineer..."
+                        placeholder={t("examples.aria.a013")}
                         className="min-h-[120px] @md/field-group:min-w-full @2xl/field-group:min-w-[300px]"
                       />
                     </Field>

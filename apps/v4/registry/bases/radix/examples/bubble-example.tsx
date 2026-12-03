@@ -261,7 +261,7 @@ function BubbleWithReactions() {
             side="bottom"
             align="end"
             role="img"
-            aria-label="Reactions: thumbs up, surprised, fire, eyes, and 8 more"
+            aria-label={t("examples.aria.a022")}
           >
             <span>👍</span>
             <span>😮</span>
@@ -292,7 +292,7 @@ function BubbleWithReactions() {
             side="bottom"
             align="start"
             role="img"
-            aria-label="Reactions: thumbs up, surprised, fire, eyes"
+            aria-label={t("examples.aria.a002")}
           >
             <span>👍</span>
             <span>😮</span>
@@ -322,7 +322,7 @@ function BubbleWithReactions() {
             side="top"
             align="start"
             role="img"
-            aria-label="Reactions: thumbs up, surprised, fire, eyes"
+            aria-label={t("examples.aria.a002")}
           >
             <span>👍</span>
             <span>😮</span>
@@ -352,7 +352,7 @@ function BubbleWithReactions() {
             side="top"
             align="end"
             role="img"
-            aria-label="Reactions: thumbs up, surprised, fire, eyes"
+            aria-label={t("examples.aria.a002")}
             className="px-1.5 py-0.5"
           >
             <span>👍</span>
@@ -405,7 +405,7 @@ function BubbleReactionsButtons() {
             <Button
               variant="secondary"
               size="icon-xs"
-              aria-label="Thumbs up"
+              aria-label={t("examples.aria.a032")}
               onClick={() => toast("You agree!")}
             >
               <IconPlaceholder
@@ -419,7 +419,7 @@ function BubbleReactionsButtons() {
             <Button
               variant="secondary"
               size="icon-xs"
-              aria-label="Thumbs down"
+              aria-label={t("examples.aria.a031")}
               onClick={() => toast("You disagree!")}
             >
               <IconPlaceholder

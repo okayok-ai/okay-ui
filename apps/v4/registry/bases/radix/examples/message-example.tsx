@@ -745,7 +745,7 @@ function MessageAttachmentGroup() {
                   <AttachmentAction
                     type="button"
                     title={t("examples.download")}
-                    aria-label="Download brand-deck.pdf"
+                    aria-label={t("examples.aria.a065")}
                     size="icon-sm"
                     variant="secondary"
                   >
@@ -777,7 +777,7 @@ function MessageAttachmentGroup() {
                   <AttachmentAction
                     type="button"
                     title={t("examples.download")}
-                    aria-label="Download brand-deck.key"
+                    aria-label={t("examples.aria.a064")}
                     size="icon-sm"
                     variant="secondary"
                   >
@@ -809,7 +809,7 @@ function MessageAttachmentGroup() {
                   <AttachmentAction
                     type="button"
                     title={t("examples.download")}
-                    aria-label="Download brand-assets.zip"
+                    aria-label={t("examples.aria.a063")}
                     size="icon-sm"
                     variant="secondary"
                   >
@@ -910,7 +910,7 @@ function MessageActions() {
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="Like: thumbs up"
+                aria-label={t("examples.aria.a015")}
                 title={t("examples.heading.h199")}
               >
                 <IconPlaceholder
@@ -924,7 +924,7 @@ function MessageActions() {
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="Like: thumbs down"
+                aria-label={t("examples.aria.a014")}
                 title={t("examples.heading.h200")}
               >
                 <IconPlaceholder

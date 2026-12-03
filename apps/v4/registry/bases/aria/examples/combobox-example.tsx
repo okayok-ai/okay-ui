@@ -855,7 +855,7 @@ function ComboboxLargeList() {
   return (
     <Example title={t("examples.heading.h070")}>
       <Combobox allowsEmptyCollection>
-        <ComboboxInput placeholder="Search from 100 items" />
+        <ComboboxInput placeholder={t("examples.aria.a028")} />
         <ComboboxContent>
           <ComboboxList
             renderEmptyState={() => (

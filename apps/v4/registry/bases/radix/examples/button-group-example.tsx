@@ -89,10 +89,10 @@ function ButtonGroupWithInput() {
       <div className="flex flex-col gap-4">
         <ButtonGroup>
           <Button variant="outline">{t("examples.button")}</Button>
-          <Input placeholder="Type something here..." />
+          <Input placeholder={t("examples.aria.a004")} />
         </ButtonGroup>
         <ButtonGroup>
-          <Input placeholder="Type something here..." />
+          <Input placeholder={t("examples.aria.a004")} />
           <Button variant="outline">{t("examples.button")}</Button>
         </ButtonGroup>
       </div>
@@ -116,7 +116,7 @@ function ButtonGroupWithText() {
           </ButtonGroupText>
           <Input
             id="input-text"
-            placeholder="Type something here..."
+            placeholder={t("examples.aria.a004")}
             className="style-luma:border-border"
           />
         </ButtonGroup>
@@ -271,7 +271,7 @@ function ButtonGroupWithSelect() {
               </SelectGroup>
             </SelectContent>
           </Select>
-          <Input placeholder="Enter amount to send" />
+          <Input placeholder={t("examples.aria.a009")} />
           <Button variant="outline">
             <IconPlaceholder
               lucide="ArrowRightIcon"
@@ -429,7 +429,7 @@ function ButtonGroupWithSelectAndInput() {
       <ButtonGroup>
         <Select defaultValue="hours">
           <SelectTrigger id="duration">
-            <SelectValue placeholder="Select duration" />
+            <SelectValue placeholder={t("examples.aria.a061")} />
           </SelectTrigger>
           <SelectContent align="start">
             <SelectGroup>
@@ -606,7 +606,7 @@ function ButtonGroupNavigation() {
             />
           </Button>
         </ButtonGroup>
-        <ButtonGroup aria-label="Single navigation button">
+        <ButtonGroup aria-label={t("examples.aria.a029")}>
           <Button variant="outline" size="icon">
             <IconPlaceholder
               lucide="ArrowLeftIcon"
@@ -686,7 +686,7 @@ function ButtonGroupVerticalNested() {
 
   return (
     <Example title={t("examples.heading.h100")}>
-      <ButtonGroup orientation="vertical" aria-label="Design tools palette">
+      <ButtonGroup orientation="vertical" aria-label={t("examples.aria.a007")}>
         <ButtonGroup orientation="vertical">
           <Button variant="outline" size="icon">
             <IconPlaceholder

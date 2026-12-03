@@ -212,7 +212,7 @@ function ToggleGroupWithIcons() {
       <ToggleGroup type="multiple" variant="outline" spacing={1} size="sm">
         <ToggleGroupItem
           value="star"
-          aria-label="Toggle star"
+          aria-label={t("examples.aria.a046")}
           className="aria-pressed:*:[svg]:stroke-foregfill-foreground aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground"
         >
           <IconPlaceholder
@@ -227,7 +227,7 @@ function ToggleGroupWithIcons() {
         </ToggleGroupItem>
         <ToggleGroupItem
           value="heart"
-          aria-label="Toggle heart"
+          aria-label={t("examples.aria.a039")}
           className="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
         >
           <IconPlaceholder
@@ -268,10 +268,10 @@ function ToggleGroupFilter() {
         <ToggleGroupItem value="all" aria-label={t("visitor.all")}>
           {t("visitor.all")}
         </ToggleGroupItem>
-        <ToggleGroupItem value="active" aria-label="Active">
+        <ToggleGroupItem value="active" aria-label={t("examples.aria.a005")}>
           Active
         </ToggleGroupItem>
-        <ToggleGroupItem value="completed" aria-label="Completed">
+        <ToggleGroupItem value="completed" aria-label={t("examples.aria.a006")}>
           Completed
         </ToggleGroupItem>
         <ToggleGroupItem value="archived" aria-label={t("ui.archived")}>
@@ -321,7 +321,7 @@ function ToggleGroupSort() {
         variant="outline"
         size="sm"
       >
-        <ToggleGroupItem value="newest" aria-label="Newest">
+        <ToggleGroupItem value="newest" aria-label={t("examples.aria.a017")}>
           <IconPlaceholder
             lucide="ArrowDownIcon"
             tabler="IconArrowDown"
@@ -332,7 +332,7 @@ function ToggleGroupSort() {
           />
           Newest
         </ToggleGroupItem>
-        <ToggleGroupItem value="oldest" aria-label="Oldest">
+        <ToggleGroupItem value="oldest" aria-label={t("examples.aria.a018")}>
           <IconPlaceholder
             lucide="ArrowUpIcon"
             tabler="IconArrowUp"
@@ -343,7 +343,7 @@ function ToggleGroupSort() {
           />
           Oldest
         </ToggleGroupItem>
-        <ToggleGroupItem value="popular" aria-label="Popular">
+        <ToggleGroupItem value="popular" aria-label={t("examples.aria.a021")}>
           <IconPlaceholder
             lucide="TrendingUpIcon"
             tabler="IconTrendingUp"
@@ -378,10 +378,10 @@ function ToggleGroupWithInputAndSelect() {
           </SelectContent>
         </Select>
         <ToggleGroup type="single" defaultValue="grid" variant="outline">
-          <ToggleGroupItem value="grid" aria-label="Grid view">
+          <ToggleGroupItem value="grid" aria-label={t("examples.aria.a012")}>
             Grid
           </ToggleGroupItem>
-          <ToggleGroupItem value="list" aria-label="List view">
+          <ToggleGroupItem value="list" aria-label={t("examples.aria.a016")}>
             {t("visitor.list")}
           </ToggleGroupItem>
         </ToggleGroup>
@@ -441,13 +441,13 @@ function ToggleGroupVerticalOutline() {
         <ToggleGroupItem value="all" aria-label={t("examples.toggleGroup.toggleAll")}>
           {t("visitor.all")}
         </ToggleGroupItem>
-        <ToggleGroupItem value="active" aria-label="Toggle active">
+        <ToggleGroupItem value="active" aria-label={t("examples.aria.a033")}>
           Active
         </ToggleGroupItem>
-        <ToggleGroupItem value="completed" aria-label="Toggle completed">
+        <ToggleGroupItem value="completed" aria-label={t("examples.aria.a036")}>
           Completed
         </ToggleGroupItem>
-        <ToggleGroupItem value="archived" aria-label="Toggle archived">
+        <ToggleGroupItem value="archived" aria-label={t("examples.aria.a034")}>
           {t("ui.archived")}
         </ToggleGroupItem>
       </ToggleGroup>

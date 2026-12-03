@@ -744,7 +744,7 @@ function MessageAttachmentGroup() {
                 <AttachmentActions>
                   <AttachmentAction
                     type="button"
-                    aria-label="Download brand-deck.pdf"
+                    aria-label={t("examples.aria.a065")}
                     size="icon-sm"
                     variant="secondary"
                   >
@@ -775,7 +775,7 @@ function MessageAttachmentGroup() {
                 <AttachmentActions>
                   <AttachmentAction
                     type="button"
-                    aria-label="Download brand-deck.key"
+                    aria-label={t("examples.aria.a064")}
                     size="icon-sm"
                     variant="secondary"
                   >
@@ -806,7 +806,7 @@ function MessageAttachmentGroup() {
                 <AttachmentActions>
                   <AttachmentAction
                     type="button"
-                    aria-label="Download brand-assets.zip"
+                    aria-label={t("examples.aria.a063")}
                     size="icon-sm"
                     variant="secondary"
                   >
@@ -889,7 +889,7 @@ function MessageActions() {
                   remixicon="RiFileCopyLine"
                 />
               </Button>
-              <Button variant="ghost" size="icon" aria-label="Like: thumbs up">
+              <Button variant="ghost" size="icon" aria-label={t("examples.aria.a015")}>
                 <IconPlaceholder
                   lucide="ThumbsUpIcon"
                   tabler="IconThumbUp"
@@ -901,7 +901,7 @@ function MessageActions() {
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="Like: thumbs down"
+                aria-label={t("examples.aria.a014")}
               >
                 <IconPlaceholder
                   lucide="ThumbsDownIcon"

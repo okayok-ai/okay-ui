@@ -69,7 +69,7 @@ function AttachmentFiles() {
               <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove sales-dashboard.pdf">
+              <AttachmentAction aria-label={t("examples.aria.a087")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -95,7 +95,7 @@ function AttachmentFiles() {
               <AttachmentDescription>CSV · 18 KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove customer-import.csv">
+              <AttachmentAction aria-label={t("examples.aria.a074")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -154,7 +154,7 @@ function AttachmentFiles() {
               <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove sales-dashboard.pdf">
+              <AttachmentAction aria-label={t("examples.aria.a087")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -180,7 +180,7 @@ function AttachmentFiles() {
               <AttachmentDescription>CSV · 18 KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove customer-import.csv">
+              <AttachmentAction aria-label={t("examples.aria.a074")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -232,7 +232,7 @@ function AttachmentFiles() {
               <AttachmentDescription>ZIP · 4.2 MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove source-assets.zip">
+              <AttachmentAction aria-label={t("examples.aria.a088")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -258,7 +258,7 @@ function AttachmentFiles() {
               <AttachmentDescription>Keynote · 9 MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove quarterly-review.key">
+              <AttachmentAction aria-label={t("examples.aria.a085")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -289,7 +289,7 @@ function AttachmentContentOnly() {
               <AttachmentTitle>{t("examples.more.m129")}</AttachmentTitle>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove React Documentation">
+              <AttachmentAction aria-label={t("examples.aria.a024")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -305,7 +305,7 @@ function AttachmentContentOnly() {
               <AttachmentTitle>{t("examples.more.m130")}</AttachmentTitle>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove Tailwind CSS">
+              <AttachmentAction aria-label={t("examples.aria.a025")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -327,7 +327,7 @@ function AttachmentContentOnly() {
                   href="https://github.com/okayok-ai/okay-ui"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Open shadcn/ui"
+                  aria-label={t("examples.aria.a020")}
                 />
               )}
             />
@@ -347,7 +347,7 @@ function AttachmentContentOnly() {
               </AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove Building accessible components">
+              <AttachmentAction aria-label={t("examples.aria.a023")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -364,7 +364,7 @@ function AttachmentContentOnly() {
               <AttachmentDescription>tailwindcss.com</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove Utility-first CSS framework">
+              <AttachmentAction aria-label={t("examples.aria.a026")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -387,7 +387,7 @@ function AttachmentContentOnly() {
                   href="/docs"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Open Compound components in React"
+                  aria-label={t("examples.aria.a019")}
                 />
               )}
             />
@@ -442,7 +442,7 @@ function AttachmentStates() {
               <AttachmentDescription>{t("examples.attachment.uploading64")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove design-system.zip">
+              <AttachmentAction aria-label={t("examples.aria.a076")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -505,7 +505,7 @@ function AttachmentStates() {
                   remixicon="RiRefreshLine"
                 />
               </AttachmentAction>
-              <AttachmentAction aria-label="Remove attachment">
+              <AttachmentAction aria-label={t("examples.aria.a003")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -584,7 +584,7 @@ function AttachmentStates() {
               <AttachmentDescription>Uploading</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove design-system.zip">
+              <AttachmentAction aria-label={t("examples.aria.a076")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -636,7 +636,7 @@ function AttachmentStates() {
               <AttachmentDescription>Failed</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Retry financial-model.xlsx">
+              <AttachmentAction aria-label={t("examples.aria.a090")}>
                 <IconPlaceholder
                   lucide="RefreshCwIcon"
                   tabler="IconRefresh"
@@ -710,7 +710,7 @@ function AttachmentImages() {
               <AttachmentDescription>PNG · 820 KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove workspace.png">
+              <AttachmentAction aria-label={t("examples.aria.a089")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -727,7 +727,7 @@ function AttachmentImages() {
                   href="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Open workspace.png"
+                  aria-label={t("examples.aria.a071")}
                 />
               )}
             />
@@ -744,7 +744,7 @@ function AttachmentImages() {
               <AttachmentDescription>JPG · 1.1 MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove desk-reference.jpg">
+              <AttachmentAction aria-label={t("examples.aria.a077")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -761,7 +761,7 @@ function AttachmentImages() {
                   href="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80"
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Open desk-reference.jpg"
+                  aria-label={t("examples.aria.a067")}
                 />
               )}
             />
@@ -778,7 +778,7 @@ function AttachmentImages() {
               <AttachmentDescription>JPG · 940 KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove office-reference.jpg">
+              <AttachmentAction aria-label={t("examples.aria.a082")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -795,7 +795,7 @@ function AttachmentImages() {
                   href="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80"
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Open office-reference.jpg"
+                  aria-label={t("examples.aria.a069")}
                 />
               )}
             />
@@ -819,7 +819,7 @@ function AttachmentImages() {
               <AttachmentDescription>PNG · 820 KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove workspace.png">
+              <AttachmentAction aria-label={t("examples.aria.a089")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -836,7 +836,7 @@ function AttachmentImages() {
                   href="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Open workspace.png"
+                  aria-label={t("examples.aria.a071")}
                 />
               )}
             />
@@ -853,7 +853,7 @@ function AttachmentImages() {
               <AttachmentDescription>JPG · 1.1 MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove desk-reference.jpg">
+              <AttachmentAction aria-label={t("examples.aria.a077")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -870,7 +870,7 @@ function AttachmentImages() {
                   href="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80"
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Open desk-reference.jpg"
+                  aria-label={t("examples.aria.a067")}
                 />
               )}
             />
@@ -887,7 +887,7 @@ function AttachmentImages() {
               <AttachmentDescription>JPG · 940 KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove office-reference.jpg">
+              <AttachmentAction aria-label={t("examples.aria.a082")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -904,7 +904,7 @@ function AttachmentImages() {
                   href="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80"
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Open office-reference.jpg"
+                  aria-label={t("examples.aria.a069")}
                 />
               )}
             />
@@ -921,7 +921,7 @@ function AttachmentImages() {
               <AttachmentDescription>JPG · 1.6 MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove patio-reference.jpg">
+              <AttachmentAction aria-label={t("examples.aria.a084")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -938,7 +938,7 @@ function AttachmentImages() {
                   href="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&auto=format&fit=crop&q=80"
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Open patio-reference.jpg"
+                  aria-label={t("examples.aria.a070")}
                 />
               )}
             />
@@ -955,7 +955,7 @@ function AttachmentImages() {
               <AttachmentDescription>JPG · 1.4 MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove house-exterior.jpg">
+              <AttachmentAction aria-label={t("examples.aria.a079")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -972,7 +972,7 @@ function AttachmentImages() {
                   href="https://images.unsplash.com/photo-1494526585095-c41746248156?w=900&auto=format&fit=crop&q=80"
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Open house-exterior.jpg"
+                  aria-label={t("examples.aria.a068")}
                 />
               )}
             />
@@ -1004,7 +1004,7 @@ function AttachmentImageStates() {
               <AttachmentDescription>{t("examples.attachment.readyToUpload")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove office-reference.jpg">
+              <AttachmentAction aria-label={t("examples.aria.a082")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -1027,7 +1027,7 @@ function AttachmentImageStates() {
               <AttachmentDescription>{t("examples.more.m134")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove workspace.png">
+              <AttachmentAction aria-label={t("examples.aria.a089")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -1050,7 +1050,7 @@ function AttachmentImageStates() {
               <AttachmentDescription>{t("examples.more.m135")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove desk-reference.jpg">
+              <AttachmentAction aria-label={t("examples.aria.a077")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -1073,7 +1073,7 @@ function AttachmentImageStates() {
               <AttachmentDescription>{t("examples.more.m136")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Retry image upload">
+              <AttachmentAction aria-label={t("examples.aria.a027")}>
                 <IconPlaceholder
                   lucide="RefreshCwIcon"
                   tabler="IconRefresh"
@@ -1082,7 +1082,7 @@ function AttachmentImageStates() {
                   remixicon="RiRefreshLine"
                 />
               </AttachmentAction>
-              <AttachmentAction aria-label="Remove attachment">
+              <AttachmentAction aria-label={t("examples.aria.a003")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -1105,7 +1105,7 @@ function AttachmentImageStates() {
               <AttachmentDescription>Uploaded · 1.2 MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove workspace.png">
+              <AttachmentAction aria-label={t("examples.aria.a089")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -1135,7 +1135,7 @@ function AttachmentImageStates() {
               <AttachmentDescription>Ready</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove office-reference.jpg">
+              <AttachmentAction aria-label={t("examples.aria.a082")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -1158,7 +1158,7 @@ function AttachmentImageStates() {
               <AttachmentDescription>Uploading</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove workspace.png">
+              <AttachmentAction aria-label={t("examples.aria.a089")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -1181,7 +1181,7 @@ function AttachmentImageStates() {
               <AttachmentDescription>{t("ui.liveWaveform.processing")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove desk-reference.jpg">
+              <AttachmentAction aria-label={t("examples.aria.a077")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -1204,7 +1204,7 @@ function AttachmentImageStates() {
               <AttachmentDescription>Failed</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Retry office-reference.jpg">
+              <AttachmentAction aria-label={t("examples.aria.a091")}>
                 <IconPlaceholder
                   lucide="RefreshCwIcon"
                   tabler="IconRefresh"
@@ -1213,7 +1213,7 @@ function AttachmentImageStates() {
                   remixicon="RiRefreshLine"
                 />
               </AttachmentAction>
-              <AttachmentAction aria-label="Remove office-reference.jpg">
+              <AttachmentAction aria-label={t("examples.aria.a082")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -1236,7 +1236,7 @@ function AttachmentImageStates() {
               <AttachmentDescription>{t("common.done")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="Remove workspace.png">
+              <AttachmentAction aria-label={t("examples.aria.a089")}>
                 <IconPlaceholder
                   lucide="XIcon"
                   tabler="IconX"
@@ -1326,7 +1326,7 @@ function AttachmentScrollableGroup() {
             <AttachmentDescription>PDF · 1.4 MB</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label="Remove briefing-notes.pdf">
+            <AttachmentAction aria-label={t("examples.aria.a073")}>
               <IconPlaceholder
                 lucide="XIcon"
                 tabler="IconX"
@@ -1349,7 +1349,7 @@ function AttachmentScrollableGroup() {
             <AttachmentDescription>PNG · 820 KB</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label="Remove workspace.png">
+            <AttachmentAction aria-label={t("examples.aria.a089")}>
               <IconPlaceholder
                 lucide="XIcon"
                 tabler="IconX"
@@ -1375,7 +1375,7 @@ function AttachmentScrollableGroup() {
             <AttachmentDescription>CSV · 18 KB</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label="Remove customers.csv">
+            <AttachmentAction aria-label={t("examples.aria.a075")}>
               <IconPlaceholder
                 lucide="XIcon"
                 tabler="IconX"
@@ -1401,7 +1401,7 @@ function AttachmentScrollableGroup() {
             <AttachmentDescription>TSX · 12 KB</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label="Remove renderer.tsx">
+            <AttachmentAction aria-label={t("examples.aria.a086")}>
               <IconPlaceholder
                 lucide="XIcon"
                 tabler="IconX"
@@ -1429,7 +1429,7 @@ function AttachmentScrollableGroup() {
             <AttachmentDescription>PDF</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label="Remove invoice.pdf">
+            <AttachmentAction aria-label={t("examples.aria.a080")}>
               <IconPlaceholder
                 lucide="XIcon"
                 tabler="IconX"
@@ -1452,7 +1452,7 @@ function AttachmentScrollableGroup() {
             <AttachmentDescription>JPG</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label="Remove desk.jpg">
+            <AttachmentAction aria-label={t("examples.aria.a078")}>
               <IconPlaceholder
                 lucide="XIcon"
                 tabler="IconX"
@@ -1478,7 +1478,7 @@ function AttachmentScrollableGroup() {
             <AttachmentDescription>ZIP</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label="Remove assets.zip">
+            <AttachmentAction aria-label={t("examples.aria.a072")}>
               <IconPlaceholder
                 lucide="XIcon"
                 tabler="IconX"
@@ -1501,7 +1501,7 @@ function AttachmentScrollableGroup() {
             <AttachmentDescription>JPG</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label="Remove office.jpg">
+            <AttachmentAction aria-label={t("examples.aria.a083")}>
               <IconPlaceholder
                 lucide="XIcon"
                 tabler="IconX"
@@ -1527,7 +1527,7 @@ function AttachmentScrollableGroup() {
             <AttachmentDescription>PDF</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label="Remove notes.pdf">
+            <AttachmentAction aria-label={t("examples.aria.a081")}>
               <IconPlaceholder
                 lucide="XIcon"
                 tabler="IconX"
@@ -1565,7 +1565,7 @@ function AttachmentTriggers() {
             <AttachmentDescription>PDF · 820 KB</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label="Download attachment">
+            <AttachmentAction aria-label={t("examples.aria.a008")}>
               <IconPlaceholder
                 lucide="DownloadIcon"
                 tabler="IconDownload"
@@ -1575,7 +1575,7 @@ function AttachmentTriggers() {
               />
             </AttachmentAction>
             <AttachmentAction
-              aria-label="Remove attachment"
+              aria-label={t("examples.aria.a003")}
               onClick={() => setIsVisible(false)}
             >
               <IconPlaceholder
@@ -1594,7 +1594,7 @@ function AttachmentTriggers() {
                 href="#"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Open contract-review.pdf"
+                aria-label={t("examples.aria.a066")}
               />
             )}
           />

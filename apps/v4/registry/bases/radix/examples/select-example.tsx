@@ -240,7 +240,7 @@ function SelectLargeList() {
     <Example title={t("examples.section.s047")}>
       <Select>
         <SelectTrigger>
-          <SelectValue placeholder="Select an item" />
+          <SelectValue placeholder={t("examples.aria.a060")} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
@@ -263,7 +263,7 @@ function SelectSizes() {
       <div className="flex flex-col gap-4">
         <Select>
           <SelectTrigger size="sm">
-            <SelectValue placeholder="Small size" />
+            <SelectValue placeholder={t("examples.aria.a062")} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
@@ -275,7 +275,7 @@ function SelectSizes() {
         </Select>
         <Select>
           <SelectTrigger size="default">
-            <SelectValue placeholder="Default size" />
+            <SelectValue placeholder={t("examples.aria.a053")} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>

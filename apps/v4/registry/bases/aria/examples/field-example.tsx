@@ -108,7 +108,7 @@ function InputFields() {
         </Field>
         <Field>
           <FieldLabel htmlFor="input-disabled">{t("examples.more.m099")}</FieldLabel>
-          <Input id="input-disabled" placeholder="Cannot edit" disabled />
+          <Input id="input-disabled" placeholder={t("examples.aria.a001")} disabled />
           <FieldDescription>{t("examples.input.fieldCurrentlyDisabled")}</FieldDescription>
         </Field>
         <Field>
@@ -118,7 +118,7 @@ function InputFields() {
               Recommended
             </Badge>
           </FieldLabel>
-          <Input id="input-badge" placeholder="Enter value" />
+          <Input id="input-badge" placeholder={t("examples.aria.a010")} />
         </Field>
         <Field data-invalid>
           <FieldLabel htmlFor="input-invalid">{t("examples.input.invalidInput")}</FieldLabel>
@@ -133,7 +133,7 @@ function InputFields() {
         </Field>
         <Field data-disabled>
           <FieldLabel htmlFor="input-disabled-field">{t("examples.item.disabledField")}</FieldLabel>
-          <Input id="input-disabled-field" placeholder="Cannot edit" disabled />
+          <Input id="input-disabled-field" placeholder={t("examples.aria.a001")} disabled />
           <FieldDescription>{t("examples.input.fieldCurrentlyDisabled")}</FieldDescription>
         </Field>
       </FieldGroup>
@@ -194,7 +194,7 @@ function TextareaFields() {
           </FieldLabel>
           <Textarea
             id="textarea-disabled-field"
-            placeholder="Cannot edit"
+            placeholder={t("examples.aria.a001")}
             disabled
           />
           <FieldDescription>{t("examples.input.fieldCurrentlyDisabled")}</FieldDescription>
@@ -237,7 +237,7 @@ function SelectFields() {
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="select-basic">{t("examples.more.m103")}</FieldLabel>
-          <Select placeholder="Choose an option">
+          <Select placeholder={t("examples.aria.a048")}>
             <SelectTrigger id="select-basic">
               <SelectValue />
             </SelectTrigger>
@@ -277,7 +277,7 @@ function SelectFields() {
           <FieldDescription>
             {t("examples.item.chooseTimezone")}
           </FieldDescription>
-          <Select placeholder="Select timezone">
+          <Select placeholder={t("examples.aria.a049")}>
             <SelectTrigger id="select-timezone">
               <SelectValue />
             </SelectTrigger>
@@ -316,7 +316,7 @@ function SelectFields() {
           <FieldLabel htmlFor="select-disabled-field">
             {t("examples.item.disabledField")}
           </FieldLabel>
-          <Select placeholder="Cannot select" isDisabled>
+          <Select placeholder={t("examples.aria.a047")} isDisabled>
             <SelectTrigger id="select-disabled-field">
               <SelectValue />
             </SelectTrigger>
@@ -390,7 +390,7 @@ function NativeSelectFields() {
               <NativeSelectOption value="ca">{t("examples.input.canada")}</NativeSelectOption>
               <NativeSelectOption value="mx">Mexico</NativeSelectOption>
             </NativeSelectOptGroup>
-            <NativeSelectOptGroup label="Europe">
+            <NativeSelectOptGroup label={t("examples.aria.a011")}>
               <NativeSelectOption value="uk">{t("examples.input.unitedKingdom")}</NativeSelectOption>
               <NativeSelectOption value="fr">France</NativeSelectOption>
               <NativeSelectOption value="de">Germany</NativeSelectOption>
@@ -951,7 +951,7 @@ function HorizontalFields() {
           </FieldContent>
           <Textarea
             id="horizontal-textarea"
-            placeholder="Tell us about yourself..."
+            placeholder={t("examples.aria.a030")}
           />
         </Field>
         <Field orientation="horizontal">

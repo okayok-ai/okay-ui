@@ -29,7 +29,7 @@ function SliderBasic() {
   return (
     <Example title={t("visitor.basic")}>
       <Slider
-        aria-label="Basic slider"
+        aria-label={t("examples.aria.a050")}
         defaultValue={50}
         maxValue={100}
         step={1}
@@ -43,7 +43,7 @@ function SliderRange() {
   return (
     <Example title={t("examples.slider.range")}>
       <Slider
-        aria-label="Range slider"
+        aria-label={t("examples.aria.a058")}
         defaultValue={[25, 50]}
         maxValue={100}
         step={5}
@@ -58,7 +58,7 @@ function SliderMultiple() {
   return (
     <Example title={t("examples.heading.h088")}>
       <Slider
-        aria-label="Multiple thumbs slider"
+        aria-label={t("examples.aria.a056")}
         defaultValue={[10, 20, 70]}
         maxValue={100}
         step={10}
@@ -107,7 +107,7 @@ function SliderControlled() {
           </span>
         </div>
         <Slider
-          aria-label="Controlled slider"
+          aria-label={t("examples.aria.a051")}
           id="slider-demo-temperature"
           value={value}
           onChange={setValue}

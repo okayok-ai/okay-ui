@@ -122,7 +122,7 @@ function ToggleWithButtonText() {
           <Button size="sm" variant="outline">
             {t("examples.button")}
           </Button>
-          <Toggle variant="outline" aria-label="Toggle sm" size="sm">
+          <Toggle variant="outline" aria-label={t("examples.aria.a043")} size="sm">
             {t("ui.sidebar.toggle")}
           </Toggle>
         </div>
@@ -138,7 +138,7 @@ function ToggleWithButtonText() {
           <Button size="lg" variant="outline">
             {t("examples.button")}
           </Button>
-          <Toggle variant="outline" aria-label="Toggle lg" size="lg">
+          <Toggle variant="outline" aria-label={t("examples.aria.a040")} size="lg">
             {t("ui.sidebar.toggle")}
           </Toggle>
         </div>
@@ -163,7 +163,7 @@ function ToggleWithButtonIcon() {
               remixicon="RiBold"
             />
           </Button>
-          <Toggle variant="outline" aria-label="Toggle sm icon" size="sm">
+          <Toggle variant="outline" aria-label={t("examples.aria.a044")} size="sm">
             <IconPlaceholder
               lucide="BoldIcon"
               tabler="IconBold"
@@ -185,7 +185,7 @@ function ToggleWithButtonIcon() {
           </Button>
           <Toggle
             variant="outline"
-            aria-label="Toggle default icon"
+            aria-label={t("examples.aria.a037")}
             size="default"
           >
             <IconPlaceholder
@@ -207,7 +207,7 @@ function ToggleWithButtonIcon() {
               remixicon="RiUnderline"
             />
           </Button>
-          <Toggle variant="outline" aria-label="Toggle lg icon" size="lg">
+          <Toggle variant="outline" aria-label={t("examples.aria.a041")} size="lg">
             <IconPlaceholder
               lucide="UnderlineIcon"
               tabler="IconUnderline"
@@ -239,7 +239,7 @@ function ToggleWithButtonIconText() {
             />
             {t("examples.button")}
           </Button>
-          <Toggle variant="outline" aria-label="Toggle sm icon text" size="sm">
+          <Toggle variant="outline" aria-label={t("examples.aria.a045")} size="sm">
             <IconPlaceholder
               lucide="BoldIcon"
               tabler="IconBold"
@@ -265,7 +265,7 @@ function ToggleWithButtonIconText() {
           </Button>
           <Toggle
             variant="outline"
-            aria-label="Toggle default icon text"
+            aria-label={t("examples.aria.a038")}
             size="default"
           >
             <IconPlaceholder
@@ -291,7 +291,7 @@ function ToggleWithButtonIconText() {
             />
             {t("examples.button")}
           </Button>
-          <Toggle variant="outline" aria-label="Toggle lg icon text" size="lg">
+          <Toggle variant="outline" aria-label={t("examples.aria.a042")} size="lg">
             <IconPlaceholder
               lucide="UnderlineIcon"
               tabler="IconUnderline"
@@ -339,7 +339,7 @@ function ToggleWithIcon() {
             className="group-data-[state=on]/toggle:fill-accent-foreground"
           />
         </Toggle>
-        <Toggle variant="outline" aria-label="Toggle bookmark outline">
+        <Toggle variant="outline" aria-label={t("examples.aria.a035")}>
           <IconPlaceholder
             lucide="BookmarkIcon"
             tabler="IconBookmark"

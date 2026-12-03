@@ -268,7 +268,7 @@ function SelectWithGroups() {
   ]
   return (
     <Example title={t("examples.section.s046")}>
-      <Select aria-label="Fruits and Vegetables">
+      <Select aria-label={t("examples.aria.a055")}>
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>

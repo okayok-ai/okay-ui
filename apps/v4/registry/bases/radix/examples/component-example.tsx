@@ -604,7 +604,7 @@ function FormExample() {
                   <FieldLabel htmlFor="small-form-role">{t("examples.checkbox.role")}</FieldLabel>
                   <Select defaultValue="">
                     <SelectTrigger id="small-form-role">
-                      <SelectValue placeholder="Select a role" />
+                      <SelectValue placeholder={t("examples.aria.a059")} />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectGroup>
