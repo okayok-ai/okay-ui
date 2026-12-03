@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { LockButton } from "@/app/(app)/(typeset)/components/lock-button"
 import {
   Picker,
@@ -31,6 +32,7 @@ export function FontPicker({
 }) {
   const [params, setParams] = useTypesetSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
+  const { t } = useTranslations()
   const currentValue =
     param === "body"
       ? params.body
@@ -45,9 +47,9 @@ export function FontPicker({
 
   // Every picker offers every font (no type filter); grouping is just labels.
   const groupedFonts = [
-    { label: "Sans", fonts: FONTS.filter((f) => f.type === "sans") },
-    { label: "Serif", fonts: FONTS.filter((f) => f.type === "serif") },
-    { label: "Mono", fonts: FONTS.filter((f) => f.type === "mono") },
+    { label: t("create.sans"), fonts: FONTS.filter((f) => f.type === "sans") },
+    { label: t("create.serif"), fonts: FONTS.filter((f) => f.type === "serif") },
+    { label: t("create.mono"), fonts: FONTS.filter((f) => f.type === "mono") },
   ]
 
   return (

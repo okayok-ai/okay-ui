@@ -5,6 +5,7 @@ import dynamic from "next/dynamic"
 import { type RegistryItem } from "shadcn/schema"
 
 import { useIsMobile } from "@/hooks/use-mobile"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { getThemesForBaseColor, STYLES } from "@/registry/config"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
@@ -43,13 +44,19 @@ const ProjectForm = dynamic(
     ),
   {
     ssr: false,
-    loading: () => (
-      <Button disabled aria-hidden>
-        Get Code
-      </Button>
-    ),
+    loading: ProjectFormFallback,
   }
 )
+
+function ProjectFormFallback() {
+  const { t } = useTranslations()
+
+  return (
+    <Button disabled aria-hidden>
+      {t("create.getCode")}
+    </Button>
+  )
+}
 
 export function Customizer({
   itemsByBase,
@@ -58,6 +65,7 @@ export function Customizer({
 }) {
   const [params] = useDesignSystemSearchParams()
   const isMobile = useIsMobile()
+  const { t } = useTranslations()
   const anchorRef = React.useRef<HTMLDivElement | null>(null)
 
   const availableThemes = React.useMemo(
@@ -91,14 +99,14 @@ export function Customizer({
           <ChartColorPicker isMobile={isMobile} anchorRef={anchorRef} />
           <FieldSeparator className="hidden md:block" />
           <FontPicker
-            label="Heading"
+            label={t("create.heading")}
             param="fontHeading"
             fonts={FONT_HEADING_OPTIONS}
             isMobile={isMobile}
             anchorRef={anchorRef}
           />
           <FontPicker
-            label="Font"
+            label={t("create.font")}
             param="font"
             fonts={FONTS}
             isMobile={isMobile}
@@ -117,7 +125,7 @@ export function Customizer({
         <CopyPreset className="min-w-0 flex-1 md:flex-none" />
         <OpenPreset
           className="max-w-20 min-w-0 flex-1 sm:max-w-none md:flex-none"
-          label={isMobile ? "Open" : "Open Preset"}
+          label={isMobile ? t("create.open") : t("create.openPreset")}
         />
         <RandomButton className="max-w-20 min-w-0 flex-1 sm:max-w-none md:flex-none" />
         <ActionMenu itemsByBase={itemsByBase} />

@@ -2,6 +2,7 @@
 
 import { Search, X } from "lucide-react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Field } from "@/styles/base-nova/ui/field"
 import {
   InputGroup,
@@ -19,6 +20,8 @@ export function SearchDirectory({
   registriesCount: number
   setQuery: (value: string | null) => void
 }) {
+  const { t } = useTranslations()
+
   return (
     <Field>
       <InputGroup>
@@ -27,7 +30,7 @@ export function SearchDirectory({
         </InputGroupAddon>
         <InputGroupInput
           className="h-full"
-          placeholder="Search"
+          placeholder={t("create.search")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />

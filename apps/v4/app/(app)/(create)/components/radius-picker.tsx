@@ -14,6 +14,7 @@ import {
   PickerTrigger,
 } from "@/app/(app)/(create)/components/picker"
 import { usePreviewOverride } from "@/app/(app)/(create)/components/preview-override"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 export function RadiusPicker({
@@ -25,6 +26,7 @@ export function RadiusPicker({
 }) {
   const [params, setParams] = useDesignSystemSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
+  const { t } = useTranslations()
   const isRadiusLocked = params.style === "lyra" || params.style === "sera"
   const selectedRadiusName = isRadiusLocked ? "none" : params.radius
 
@@ -45,7 +47,9 @@ export function RadiusPicker({
       >
         <PickerTrigger disabled={isRadiusLocked}>
           <div className="flex flex-col justify-start text-left">
-            <div className="text-xs text-muted-foreground">Radius</div>
+            <div className="text-xs text-muted-foreground">
+              {t("create.radius")}
+            </div>
             <div className="text-sm font-medium text-foreground">
               {currentRadius?.label}
             </div>

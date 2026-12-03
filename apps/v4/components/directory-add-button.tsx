@@ -5,6 +5,7 @@ import { IconCheck, IconCopy, IconPlus } from "@tabler/icons-react"
 
 import { useConfig } from "@/hooks/use-config"
 import { useIsMobile } from "@/hooks/use-mobile"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { copyToClipboardWithMeta } from "@/components/copy-button"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
@@ -53,6 +54,7 @@ export function DirectoryAddButton({
   registry: { name: string }
 }) {
   const { open } = useDirectoryAdd()
+  const { t } = useTranslations()
 
   return (
     <Button
@@ -61,7 +63,7 @@ export function DirectoryAddButton({
       className="relative z-10"
       onClick={() => open(registry)}
     >
-      Add <IconPlus />
+      {t("common.add")} <IconPlus />
     </Button>
   )
 }
@@ -72,6 +74,7 @@ export function DirectoryAddProvider({
   children: React.ReactNode
 }) {
   const [config, setConfig] = useConfig()
+  const { t } = useTranslations()
   const [hasCopied, setHasCopied] = React.useState(false)
   const [isOpen, setIsOpen] = React.useState(false)
   const [selectedRegistry, setSelectedRegistry] = React.useState<{
@@ -151,10 +154,10 @@ export function DirectoryAddProvider({
             }
           >
             {hasCopied ? <IconCheck /> : <IconCopy />}
-            <span className="sr-only">Copy command</span>
+            <span className="sr-only">{t("common.copyCommand")}</span>
           </TooltipTrigger>
           <TooltipContent>
-            {hasCopied ? "Copied!" : "Copy command"}
+            {hasCopied ? t("common.copiedExclaim") : t("common.copyCommand")}
           </TooltipContent>
         </Tooltip>
       </div>
@@ -177,15 +180,19 @@ export function DirectoryAddProvider({
         <Drawer open={isOpen} onOpenChange={setIsOpen}>
           <DrawerContent>
             <DrawerHeader>
-              <DrawerTitle>Add Registry</DrawerTitle>
+              <DrawerTitle>{t("common.addRegistry")}</DrawerTitle>
               <DrawerDescription>
-                Run this command to add {selectedRegistry?.name} to your
-                project.
+                {t("common.addRegistryDescription").replaceAll(
+                  "{name}",
+                  selectedRegistry?.name ?? ""
+                )}
               </DrawerDescription>
             </DrawerHeader>
             <div className="px-4">{Content}</div>
             <DrawerFooter>
-              <DrawerClose render={<Button size="sm" />}>Done</DrawerClose>
+              <DrawerClose render={<Button size="sm" />}>
+                {t("common.done")}
+              </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
         </Drawer>
@@ -193,16 +200,18 @@ export function DirectoryAddProvider({
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogContent className="animate-none! sm:max-w-md">
             <DialogHeader>
-              <DialogTitle>Add Registry</DialogTitle>
+              <DialogTitle>{t("common.addRegistry")}</DialogTitle>
               <DialogDescription>
-                Run this command to add {selectedRegistry?.name} to your
-                project.
+                {t("common.addRegistryDescription").replaceAll(
+                  "{name}",
+                  selectedRegistry?.name ?? ""
+                )}
               </DialogDescription>
             </DialogHeader>
             {Content}
             <DialogFooter>
               <DialogClose render={<Button size="sm" variant="outline" />}>
-                Done
+                {t("common.done")}
               </DialogClose>
             </DialogFooter>
           </DialogContent>

@@ -19,6 +19,7 @@ import {
   PickerTrigger,
 } from "@/app/(app)/(create)/components/picker"
 import { usePreviewOverride } from "@/app/(app)/(create)/components/preview-override"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 export function ChartColorPicker({
@@ -31,6 +32,7 @@ export function ChartColorPicker({
   const mounted = useMounted()
   const [params, setParams] = useDesignSystemSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
+  const { t } = useTranslations()
 
   const availableChartColors = React.useMemo(
     () => getThemesForBaseColor(params.baseColor),
@@ -59,7 +61,9 @@ export function ChartColorPicker({
       >
         <PickerTrigger>
           <div className="flex flex-col justify-start text-left">
-            <div className="text-xs text-muted-foreground">Chart Color</div>
+            <div className="text-xs text-muted-foreground">
+              {t("create.chartColor")}
+            </div>
             <div className="text-sm font-medium text-foreground">
               {currentChartColor?.title}
             </div>

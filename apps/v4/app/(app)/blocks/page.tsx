@@ -2,10 +2,10 @@ import { type Metadata } from "next"
 import Link from "next/link"
 
 import { BlockDisplay } from "@/components/block-display"
+import { getTranslator } from "@/lib/i18n/get-translator"
 import { getActiveStyle } from "@/registry/_legacy-styles"
 import { Button } from "@/registry/new-york-v4/ui/button"
 
-export const dynamic = "force-static"
 export const revalidate = false
 
 export const metadata: Metadata = {
@@ -23,6 +23,7 @@ const FEATURED_BLOCKS = [
 ]
 
 export default async function BlocksPage() {
+  const { t } = await getTranslator()
   const activeStyle = await getActiveStyle()
 
   return (
@@ -33,7 +34,7 @@ export default async function BlocksPage() {
       <div className="container-wrapper">
         <div className="container flex justify-center py-6">
           <Button asChild variant="outline">
-            <Link href="/blocks/sidebar">Browse more blocks</Link>
+            <Link href="/blocks/sidebar">{t("common.browseMoreBlocks")}</Link>
           </Button>
         </div>
       </div>

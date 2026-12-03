@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { PAGES_NEW } from "@/lib/docs"
+import { getTranslator } from "@/lib/i18n/get-translator"
 import {
   getPagesFromFolder,
   type PageTreeFolder,
@@ -10,9 +11,11 @@ import {
 function ComponentLink({
   component,
   showNewIndicator,
+  newLabel,
 }: {
   component: PageTreePage
   showNewIndicator: boolean
+  newLabel: string
 }) {
   const isNew = showNewIndicator && PAGES_NEW.includes(component.url)
 
@@ -24,7 +27,7 @@ function ComponentLink({
       {component.name}
       {isNew && (
         <>
-          <span className="sr-only">New</span>
+          <span className="sr-only">{newLabel}</span>
           <span
             aria-hidden="true"
             className="flex size-2 rounded-full bg-blue-500"
@@ -35,7 +38,7 @@ function ComponentLink({
   )
 }
 
-export function ComponentsList({
+export async function ComponentsList({
   componentsFolder,
   currentBase,
   variant = "all",
@@ -52,6 +55,8 @@ export function ComponentsList({
     return null
   }
 
+  const { t } = await getTranslator()
+
   return (
     <div
       data-not-typeset
@@ -62,6 +67,7 @@ export function ComponentsList({
           key={component.$id}
           component={component}
           showNewIndicator={variant === "all"}
+          newLabel={t("nav.new")}
         />
       ))}
     </div>

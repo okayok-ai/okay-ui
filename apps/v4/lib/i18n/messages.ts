@@ -1,0 +1,74 @@
+import en from "@/messages/en.json"
+import zh from "@/messages/zh.json"
+
+import { type Locale } from "@/lib/i18n/locales"
+
+export type MessageTree = {
+  [key: string]: string | MessageTree
+}
+
+/** Turn imported JSON into a string tree. Non-string leaves are dropped. */
+function readMessageTree(value: unknown): MessageTree {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return {}
+  }
+
+  const tree: MessageTree = {}
+  for (const [key, child] of Object.entries(value)) {
+    if (typeof child === "string") {
+      tree[key] = child
+      continue
+    }
+    if (typeof child === "object" && child !== null && !Array.isArray(child)) {
+      tree[key] = readMessageTree(child)
+    }
+  }
+  return tree
+}
+
+const catalogs: Record<Locale, MessageTree> = {
+  en: readMessageTree(en),
+  zh: readMessageTree(zh),
+}
+
+/** Message catalog for locale. Reads messages/en.json or messages/zh.json. */
+export function getMessages(locale: Locale): MessageTree {
+  return catalogs[locale]
+}
+
+/**
+ * Looks up a message. Flat keys such as "nav.docs" win.
+ * Nested objects are also accepted. Missing keys return fallback, or the key.
+ */
+export function translate(
+  messages: MessageTree,
+  key: string,
+  fallback?: string
+): string {
+  const direct = messages[key]
+  if (typeof direct === "string") {
+    return direct
+  }
+
+  const parts = key.split(".")
+  if (parts.length < 2) {
+    return fallback ?? key
+  }
+
+  let current: string | MessageTree = messages
+  for (const part of parts) {
+    if (typeof current !== "object") {
+      return fallback ?? key
+    }
+    const next = current[part]
+    if (next === undefined) {
+      return fallback ?? key
+    }
+    current = next
+  }
+
+  if (typeof current === "string") {
+    return current
+  }
+  return fallback ?? key
+}

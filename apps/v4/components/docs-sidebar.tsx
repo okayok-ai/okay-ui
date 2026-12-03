@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation"
 
 import { PAGES_NEW } from "@/lib/docs"
 import { DOCS_SIDEBAR_SCROLL_STORAGE_KEY } from "@/lib/docs-sidebar-scroll"
+import { sectionLabel } from "@/lib/i18n/shell-labels"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { showMcpDocs } from "@/lib/flags"
 import { getCurrentBase, getPagesFromFolder } from "@/lib/page-tree"
 import type { source } from "@/lib/source"
@@ -124,6 +126,7 @@ export function DocsSidebar({
   const pathname = usePathname()
   const currentBase = getCurrentBase(pathname)
   const contentRef = React.useRef<HTMLDivElement>(null)
+  const { t } = useTranslations()
 
   React.useLayoutEffect(() => {
     const container = contentRef.current
@@ -186,7 +189,7 @@ export function DocsSidebar({
       >
         <SidebarGroup className="pt-12">
           <SidebarGroupLabel className="font-medium text-muted-foreground">
-            Sections
+            {t("nav.sections")}
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
@@ -207,11 +210,11 @@ export function DocsSidebar({
                     >
                       <Link href={href}>
                         <span className="absolute inset-0 flex w-(--sidebar-menu-width) bg-transparent" />
-                        {name}
+                        {sectionLabel(t, name)}
                         {PAGES_NEW.includes(href) && (
                           <span
                             className="flex size-2 rounded-full bg-blue-500"
-                            title="New"
+                            title={t("nav.new")}
                           />
                         )}
                       </Link>
@@ -257,7 +260,7 @@ export function DocsSidebar({
                               {PAGES_NEW.includes(page.url) && (
                                 <span
                                   className="flex size-2 rounded-full bg-blue-500"
-                                  title="New"
+                                  title={t("nav.new")}
                                 />
                               )}
                             </Link>

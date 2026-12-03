@@ -9,6 +9,7 @@ import {
 import { type IconSvgElement } from "@hugeicons/react"
 
 import { useIsMobile } from "@/hooks/use-mobile"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Card,
   CardContent,
@@ -75,6 +76,7 @@ const LineHeightIcon: IconSvgElement = [
 export function TypesetCustomizer() {
   const [params, setParams] = useTypesetSearchParams()
   const isMobile = useIsMobile()
+  const { t } = useTranslations()
   const anchorRef = React.useRef<HTMLDivElement | null>(null)
 
   // Resolve the rhythm to px off the current size: leading is a multiple,
@@ -121,7 +123,7 @@ export function TypesetCustomizer() {
             anchorRef={anchorRef}
           />
           <FontPicker
-            label="Mono"
+            label={t("create.mono")}
             param="mono"
             isMobile={isMobile}
             anchorRef={anchorRef}

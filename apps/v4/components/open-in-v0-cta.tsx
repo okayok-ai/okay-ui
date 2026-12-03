@@ -1,8 +1,11 @@
 import { cn } from "cn"
 
+import { getTranslator } from "@/lib/i18n/get-translator"
 import { Button } from "@/styles/base-nova/ui/button"
 
-export function OpenInV0Cta({ className }: React.ComponentProps<"div">) {
+export async function OpenInV0Cta({ className }: React.ComponentProps<"div">) {
+  const { t } = await getTranslator()
+
   return (
     <div
       className={cn(
@@ -21,7 +24,7 @@ export function OpenInV0Cta({ className }: React.ComponentProps<"div">) {
         scale.
       </div>
       <Button variant="outline" size="sm" className="mt-2 w-fit">
-        Deploy Now
+        {t("common.deployNow")}
       </Button>
       <a
         href="https://vercel.com/new?utm_source=shadcn_site&utm_medium=web&utm_campaign=docs_cta_deploy_now_callout"
@@ -29,7 +32,7 @@ export function OpenInV0Cta({ className }: React.ComponentProps<"div">) {
         rel="noreferrer"
         className="absolute inset-0"
       >
-        <span className="sr-only">Deploy to Vercel</span>
+        <span className="sr-only">{t("common.deployToVercel")}</span>
       </a>
     </div>
   )

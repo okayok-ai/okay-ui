@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation"
 import { useBreadcrumb } from "fumadocs-core/breadcrumb"
 import type { Root } from "fumadocs-core/page-tree"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -24,6 +26,7 @@ export function DocsBreadcrumb({
 }) {
   const pathname = usePathname()
   const items = useBreadcrumb(pathname, tree)
+  const { t } = useTranslations()
 
   if (items.length === 0) return null
 
@@ -33,7 +36,7 @@ export function DocsBreadcrumb({
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
             <Link href="/docs" className="hover:text-accent-foreground">
-              Docs
+              {t("nav.docs")}
             </Link>
           </BreadcrumbLink>
         </BreadcrumbItem>

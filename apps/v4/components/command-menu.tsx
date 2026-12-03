@@ -11,6 +11,8 @@ import { encodePreset } from "shadcn/preset"
 
 import { type Color, type ColorPalette } from "@/lib/colors"
 import { trackEvent } from "@/lib/events"
+import { navItemLabel } from "@/lib/i18n/shell-labels"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { showMcpDocs } from "@/lib/flags"
 import { getCurrentBase, getPagesFromFolder } from "@/lib/page-tree"
 import { type source } from "@/lib/source"
@@ -53,6 +55,7 @@ export function CommandMenu({
 }) {
   const router = useRouter()
   const pathname = usePathname()
+  const { t } = useTranslations()
   const [config] = useConfig()
   const currentBase = getCurrentBase(pathname)
   const [open, setOpen] = React.useState(false)
@@ -186,14 +189,19 @@ export function CommandMenu({
 
     return (
       <CommandGroup
-        heading="Pages"
+        heading={t("command.pages")}
         className="p-0! **:[[cmdk-group-heading]]:scroll-mt-16 **:[[cmdk-group-heading]]:p-3! **:[[cmdk-group-heading]]:pb-1!"
       >
         {navItems.map((item) => (
           <CommandMenuItem
             key={item.href}
             value={`Navigation ${item.label}`}
-            keywords={["nav", "navigation", item.label.toLowerCase()]}
+            keywords={[
+              "nav",
+              "navigation",
+              item.label.toLowerCase(),
+              navItemLabel(t, item.href, item.label),
+            ]}
             onHighlight={() => {
               setSelectedType("page")
               setCopyPayload("")
@@ -203,17 +211,17 @@ export function CommandMenu({
             }}
           >
             <IconArrowRight />
-            {item.label}
+            {navItemLabel(t, item.href, item.label)}
           </CommandMenuItem>
         ))}
       </CommandGroup>
     )
-  }, [navItems, runCommand, router])
+  }, [navItems, runCommand, router, t])
 
   const stylesSection = React.useMemo(() => {
     return (
       <CommandGroup
-        heading="Styles"
+        heading={t("command.styles")}
         className="p-0! **:[[cmdk-group-heading]]:scroll-mt-16 **:[[cmdk-group-heading]]:p-3! **:[[cmdk-group-heading]]:pb-1!"
       >
         {STYLES.map((style) => (
@@ -236,13 +244,13 @@ export function CommandMenu({
             {style.icon}
             {style.title}
             <span className="ml-auto text-xs font-normal text-muted-foreground">
-              Open style in shadcn/create
+              {t("command.openStyleInCreate")}
             </span>
           </CommandMenuItem>
         ))}
       </CommandGroup>
     )
-  }, [runCommand, router])
+  }, [runCommand, router, t])
 
   const pageGroupsSection = React.useMemo(() => {
     return tree.children.map((group) => {
@@ -342,7 +350,7 @@ export function CommandMenu({
 
     return (
       <CommandGroup
-        heading="Blocks"
+        heading={t("command.blocks")}
         className="p-0! **:[[cmdk-group-heading]]:p-3!"
       >
         {blocks.map((block) => (
@@ -373,7 +381,7 @@ export function CommandMenu({
         ))}
       </CommandGroup>
     )
-  }, [blocks, handleBlockHighlight, runCommand, router])
+  }, [blocks, handleBlockHighlight, runCommand, router, t])
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -432,14 +440,16 @@ export function CommandMenu({
           onClick={() => setOpen(true)}
           {...props}
         >
-          <span className="hidden xl:inline-flex">Search documentation...</span>
-          <span className="inline-flex xl:hidden">Search...</span>
+          <span className="hidden xl:inline-flex">
+            {t("command.searchDocumentation")}
+          </span>
+          <span className="inline-flex xl:hidden">{t("command.search")}</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="rounded-xl border-none bg-clip-padding p-2 pb-11 shadow-2xl ring-4 ring-neutral-200/80 dark:bg-neutral-900 dark:ring-neutral-800">
         <DialogHeader className="sr-only">
-          <DialogTitle>Search documentation...</DialogTitle>
-          <DialogDescription>Search for a command to run...</DialogDescription>
+          <DialogTitle>{t("command.searchDocumentation")}</DialogTitle>
+          <DialogDescription>{t("command.searchForCommand")}</DialogDescription>
         </DialogHeader>
         <Command
           className="rounded-none bg-transparent **:data-[slot=command-input]:h-9! **:data-[slot=command-input]:py-0 **:data-[slot=command-input-wrapper]:mb-0 **:data-[slot=command-input-wrapper]:h-9! **:data-[slot=command-input-wrapper]:rounded-md **:data-[slot=command-input-wrapper]:border **:data-[slot=command-input-wrapper]:border-input **:data-[slot=command-input-wrapper]:bg-input/50"
@@ -447,7 +457,7 @@ export function CommandMenu({
         >
           <div className="relative">
             <CommandInput
-              placeholder="Search documentation..."
+              placeholder={t("command.searchDocumentation")}
               onValueChange={handleSearchChange}
             />
             {query.isLoading && (
@@ -458,7 +468,9 @@ export function CommandMenu({
           </div>
           <CommandList className="no-scrollbar min-h-80 scroll-pt-2 scroll-pb-1.5">
             <CommandEmpty className="py-12 text-center text-sm text-muted-foreground">
-              {query.isLoading ? "Searching..." : "No results found."}
+              {query.isLoading
+                ? t("command.searching")
+                : t("command.noResults")}
             </CommandEmpty>
             {navItemsSection}
             {stylesSection}
@@ -482,10 +494,10 @@ export function CommandMenu({
               <CornerDownLeftIcon />
             </CommandMenuKbd>{" "}
             {selectedType === "page" || selectedType === "component"
-              ? "Go to Page"
+              ? t("command.goToPage")
               : null}
-            {selectedType === "color" ? "Copy OKLCH" : null}
-            {selectedType === "style" ? "Open in shadcn/create" : null}
+            {selectedType === "color" ? t("command.copyOklch") : null}
+            {selectedType === "style" ? t("command.openInCreate") : null}
           </div>
           {copyPayload && (
             <>
@@ -565,6 +577,7 @@ function SearchResults({
   search: string
 }) {
   const router = useRouter()
+  const { t } = useTranslations()
 
   const uniqueResults = React.useMemo(() => {
     if (!query.data || !Array.isArray(query.data)) {
@@ -594,7 +607,7 @@ function SearchResults({
   return (
     <CommandGroup
       className="px-0! **:[[cmdk-group-heading]]:scroll-mt-16 **:[[cmdk-group-heading]]:p-3! **:[[cmdk-group-heading]]:pb-1!"
-      heading="Search Results"
+      heading={t("command.searchResults")}
     >
       {uniqueResults.map((item) => {
         return (

@@ -5,6 +5,7 @@ import { IconCheck, IconCopy, IconTerminal } from "@tabler/icons-react"
 
 import { useConfig } from "@/hooks/use-config"
 import { copyToClipboardWithMeta } from "@/components/copy-button"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Tabs,
@@ -31,6 +32,7 @@ export function CodeBlockCommand({
 }) {
   const [config, setConfig] = useConfig()
   const [hasCopied, setHasCopied] = React.useState(false)
+  const { t } = useTranslations()
 
   React.useEffect(() => {
     if (hasCopied) {
@@ -120,7 +122,7 @@ export function CodeBlockCommand({
         className="absolute top-2 right-2 z-10 size-7 opacity-70 hover:opacity-100 focus-visible:opacity-100"
         onClick={copyCommand}
       >
-        <span className="sr-only">Copy</span>
+        <span className="sr-only">{t("common.copy")}</span>
         {hasCopied ? <IconCheck /> : <IconCopy />}
       </Button>
     </div>

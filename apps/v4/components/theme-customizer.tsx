@@ -5,6 +5,7 @@ import { IconCheck, IconCopy } from "@tabler/icons-react"
 import { cn } from "cn"
 import template from "lodash/template"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { THEMES } from "@/lib/themes"
 import { useThemeConfig } from "@/components/active-theme"
 import { copyToClipboardWithMeta } from "@/components/copy-button"
@@ -55,6 +56,7 @@ interface BaseColorOKLCH {
 
 export function ThemeCustomizer({ className }: React.ComponentProps<"div">) {
   const { activeTheme = "neutral", setActiveTheme } = useThemeConfig()
+  const { t } = useTranslations()
 
   return (
     <div className={cn("flex w-full items-center gap-2", className)}>
@@ -69,7 +71,7 @@ export function ThemeCustomizer({ className }: React.ComponentProps<"div">) {
               className="flex h-7 cursor-pointer items-center justify-center px-4 text-center text-base font-medium text-muted-foreground capitalize transition-colors hover:text-primary hover:no-underline data-[active=true]:text-primary"
               onClick={() => setActiveTheme(theme.name)}
             >
-              {theme.name === "neutral" ? "Default" : theme.name}
+              {theme.name === "neutral" ? t("create.default") : theme.name}
             </Button>
           ))}
         </div>
@@ -77,7 +79,7 @@ export function ThemeCustomizer({ className }: React.ComponentProps<"div">) {
       </ScrollArea>
       <div className="flex items-center gap-2 lg:hidden">
         <Label htmlFor="theme-selector" className="sr-only">
-          Theme
+          {t("create.theme")}
         </Label>
         <Select
           value={activeTheme === "default" ? "neutral" : activeTheme}
@@ -164,6 +166,8 @@ export function CopyCodeButton({
 }
 
 function CustomizerCode({ themeName }: { themeName: string }) {
+  const { t } = useTranslations()
+
   const [hasCopied, setHasCopied] = React.useState(false)
   const [tailwindVersion, setTailwindVersion] = React.useState("v4-oklch")
   const activeTheme = React.useMemo(
@@ -229,7 +233,7 @@ function CustomizerCode({ themeName }: { themeName: string }) {
                   setHasCopied(true)
                 }}
               >
-                <span className="sr-only">Copy</span>
+                <span className="sr-only">{t("common.copy")}</span>
                 {hasCopied ? <IconCheck /> : <IconCopy />}
               </Button>
               <code data-line-numbers data-language="css">
@@ -309,7 +313,7 @@ function CustomizerCode({ themeName }: { themeName: string }) {
                   setHasCopied(true)
                 }}
               >
-                <span className="sr-only">Copy</span>
+                <span className="sr-only">{t("common.copy")}</span>
                 {hasCopied ? <IconCheck /> : <IconCopy />}
               </Button>
               <code data-line-numbers data-language="css">
@@ -390,7 +394,7 @@ function CustomizerCode({ themeName }: { themeName: string }) {
                   setHasCopied(true)
                 }}
               >
-                <span className="sr-only">Copy</span>
+                <span className="sr-only">{t("common.copy")}</span>
                 {hasCopied ? <IconCheck /> : <IconCopy />}
               </Button>
               <code data-line-numbers data-language="css">

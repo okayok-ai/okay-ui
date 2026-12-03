@@ -2,6 +2,7 @@ import { type Metadata } from "next"
 import Link from "next/link"
 
 import { Announcement } from "@/components/announcement"
+import { getTranslator } from "@/lib/i18n/get-translator"
 import { ColorsNav } from "@/components/colors-nav"
 import {
   PageActions,
@@ -39,11 +40,13 @@ export const metadata: Metadata = {
   },
 }
 
-export default function ColorsLayout({
+export default async function ColorsLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const { t } = await getTranslator()
+
   return (
     <div>
       <PageHeader>
@@ -52,10 +55,10 @@ export default function ColorsLayout({
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
           <Button asChild className="h-[35px]">
-            <a href="#colors">Browse Colors</a>
+            <a href="#colors">{t("common.browseColors")}</a>
           </Button>
           <Button asChild variant="secondary">
-            <Link href="/docs/theming">Documentation</Link>
+            <Link href="/docs/theming">{t("common.documentation")}</Link>
           </Button>
         </PageActions>
       </PageHeader>

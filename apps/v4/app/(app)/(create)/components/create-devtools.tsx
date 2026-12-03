@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { BASES } from "@/registry/config"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import { getDocsPathForItem } from "@/app/(app)/(create)/lib/devtools"
@@ -12,6 +13,7 @@ import {
 
 export function CreateDevtools() {
   const [params, setParams] = useDesignSystemSearchParams()
+  const { t } = useTranslations()
 
   const previewUrl = React.useMemo(
     () =>
@@ -53,7 +55,7 @@ export function CreateDevtools() {
         className="h-7 rounded-lg px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground"
       >
         <a href={previewUrl} target="_blank" rel="noreferrer">
-          Open in New Tab
+          {t("common.openInNewTab")}
         </a>
       </Button>
       <div className="mx-0.5 h-4 w-px bg-border/80" />

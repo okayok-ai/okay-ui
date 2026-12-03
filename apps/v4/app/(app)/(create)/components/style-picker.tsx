@@ -13,6 +13,7 @@ import {
   PickerTrigger,
 } from "@/app/(app)/(create)/components/picker"
 import { usePreviewOverride } from "@/app/(app)/(create)/components/preview-override"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 export function StylePicker({
@@ -26,6 +27,7 @@ export function StylePicker({
 }) {
   const [params, setParams] = useDesignSystemSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
+  const { t } = useTranslations()
 
   const currentStyle = styles.find((style) => style.name === params.style)
 
@@ -40,7 +42,7 @@ export function StylePicker({
       >
         <PickerTrigger>
           <div className="flex flex-col justify-start text-left">
-            <div className="text-xs text-muted-foreground">Style</div>
+            <div className="text-xs text-muted-foreground">{t("create.style")}</div>
             <div className="text-sm font-medium text-foreground">
               {currentStyle?.title}
             </div>

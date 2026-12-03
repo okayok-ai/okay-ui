@@ -5,6 +5,7 @@ import { IconCheck, IconCopy } from "@tabler/icons-react"
 import { cn } from "cn"
 
 import { trackEvent, type Event } from "@/lib/events"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Tooltip,
@@ -24,6 +25,7 @@ export function ChartCopyButton({
   code: string
 } & React.ComponentProps<typeof Button>) {
   const [hasCopied, setHasCopied] = React.useState(false)
+  const { t } = useTranslations()
 
   React.useEffect(() => {
     setTimeout(() => {
@@ -53,11 +55,13 @@ export function ChartCopyButton({
           }}
           {...props}
         >
-          <span className="sr-only">Copy</span>
+          <span className="sr-only">{t("common.copy")}</span>
           {hasCopied ? <IconCheck /> : <IconCopy />}
         </Button>
       </TooltipTrigger>
-      <TooltipContent className="bg-black text-white">Copy code</TooltipContent>
+      <TooltipContent className="bg-black text-white">
+        {t("common.copyCode")}
+      </TooltipContent>
     </Tooltip>
   )
 }

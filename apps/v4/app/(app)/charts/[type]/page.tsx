@@ -12,7 +12,6 @@ import { getActiveStyle } from "@/registry/_legacy-styles"
 import { charts } from "@/app/(app)/charts/charts"
 
 export const revalidate = false
-export const dynamic = "force-static"
 export const dynamicParams = false
 
 interface ChartPageProps {

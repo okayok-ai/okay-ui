@@ -8,7 +8,6 @@ import { OpenInV0Cta } from "@/components/open-in-v0-cta"
 import { Button } from "@/styles/radix-nova/ui/button"
 
 export const revalidate = false
-export const dynamic = "force-static"
 
 const NUMBER_OF_LATEST_PAGES = 5
 
