@@ -271,9 +271,7 @@ function MarkerAccordion() {
           </AccordionTrigger>
           <AccordionContent>
             <p className="text-sm text-muted-foreground">
-              The user asked for a list of all the files in the current
-              directory. The assistant responded with a list of all the files in
-              the current directory.
+              {t("examples.paragraph.h011")}
             </p>
           </AccordionContent>
         </AccordionItem>

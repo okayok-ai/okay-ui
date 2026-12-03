@@ -281,8 +281,7 @@ function DialogChatSettings() {
           <DialogHeader>
             <DialogTitle>{t("examples.more.m001")}</DialogTitle>
             <DialogDescription>
-              Customize your chat settings: theme, accent color, spoken
-              language, voice, personality, and custom instructions.
+              {t("examples.paragraph.h028")}
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-4">
@@ -373,9 +372,7 @@ function DialogChatSettings() {
                             {t("visitor.spokenLanguage")}
                           </FieldLabel>
                           <FieldDescription>
-                            For best results, select the language you mainly
-                            speak. If it&apos;s not listed, it may still be
-                            supported via auto-detection.
+                            {t("examples.paragraph.h029")}
                           </FieldDescription>
                         </FieldContent>
                         <Select
@@ -435,8 +432,7 @@ function DialogChatSettings() {
                     <FieldSet>
                       <FieldLabel>{t("examples.field.responses")}</FieldLabel>
                       <FieldDescription>
-                        Get notified when ChatGPT responds to requests that take
-                        time, like research or image generation.
+                        {t("examples.paragraph.h030")}
                       </FieldDescription>
                       <FieldGroup data-slot="checkbox-group">
                         <Field orientation="horizontal">
@@ -515,8 +511,7 @@ function DialogChatSettings() {
                       <FieldContent>
                         <FieldLabel htmlFor="about">{t("visitor.moreAboutYou")}</FieldLabel>
                         <FieldDescription>
-                          Tell us more about yourself. This will be used to help
-                          us personalize your experience.
+                          {t("examples.paragraph.h031")}
                         </FieldDescription>
                       </FieldContent>
                       <Textarea
@@ -550,10 +545,7 @@ function DialogChatSettings() {
                           {t("examples.field.multiFactorAuthentication")}
                         </FieldLabel>
                         <FieldDescription>
-                          Enable multi-factor authentication to secure your
-                          account. If you do not have a two-factor
-                          authentication device, you can use a one-time code
-                          sent to your email.
+                          {t("examples.paragraph.h032")}
                         </FieldDescription>
                       </FieldContent>
                       <Switch id="2fa" />
@@ -575,9 +567,7 @@ function DialogChatSettings() {
                       <FieldContent>
                         <FieldTitle>{t("examples.more.m138")}</FieldTitle>
                         <FieldDescription>
-                          This will log you out of all devices, including the
-                          current session. It may take up to 30 minutes for the
-                          changes to take effect.
+                          {t("examples.paragraph.h033")}
                         </FieldDescription>
                       </FieldContent>
                       <Button variant="outline" size="sm">

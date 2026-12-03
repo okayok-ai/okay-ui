@@ -523,8 +523,7 @@ function CodeBlockTypeset() {
           </CodeBlockContent>
         </CodeBlock>
         <p>
-          The model streams text parts as they arrive, so the answer renders
-          while it is written.
+          {t("examples.paragraph.h012")}
         </p>
       </div>
     </Example>

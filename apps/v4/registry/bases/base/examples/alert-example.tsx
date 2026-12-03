@@ -140,9 +140,7 @@ function AlertExample2() {
             This is an equally long description that contains detailed
             information about the alert. It shows how the component can
             accommodate extensive content while preserving proper spacing,
-            alignment, and readability across different screen sizes and
-            viewport widths. This helps ensure the user experience remains
-            consistent regardless of the content length.
+            {t("examples.paragraph.h035")}
           </AlertDescription>
         </Alert>
       </div>

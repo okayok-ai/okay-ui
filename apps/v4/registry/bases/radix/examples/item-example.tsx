@@ -1700,8 +1700,7 @@ function ItemHeaderAndFooterExamples() {
         <ItemContent>
           <ItemTitle>{t("examples.more.m044")}</ItemTitle>
           <ItemDescription>
-            Step-by-step instructions for integrating third-party APIs with
-            authentication and error handling.
+            {t("examples.paragraph.h004")}
           </ItemDescription>
         </ItemContent>
         <ItemFooter>

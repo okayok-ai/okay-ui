@@ -1639,8 +1639,7 @@ function AttachmentTriggers() {
           <DialogHeader>
             <DialogTitle>research-summary.pdf</DialogTitle>
             <DialogDescription>
-              Attachment triggers can open dialogs while actions remain
-              independently reachable.
+              {t("examples.paragraph.h017")}
             </DialogDescription>
           </DialogHeader>
         </DialogContent>

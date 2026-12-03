@@ -202,8 +202,7 @@ function MessageDefault() {
             <BubbleGroup>
               <Bubble variant="muted">
                 <BubbleContent>
-                  It&apos;s always a one-line change 😭. Make sure to run the
-                  tests this time.
+                  {t("examples.paragraph.h006")}
                 </BubbleContent>
               </Bubble>
               <Bubble variant="muted">
@@ -524,8 +523,7 @@ function MessageHeaderFooter() {
             </MessageHeader>
             <Bubble variant="muted">
               <BubbleContent>
-                I checked the logs. The retry finished and the missing invoices
-                are included now.
+                {t("examples.paragraph.h007")}
               </BubbleContent>
               <BubbleReactions>
                 <Button variant="ghost" size="xs">
@@ -616,8 +614,7 @@ function MessageAttachment() {
             </Attachment>
             <Bubble>
               <BubbleContent>
-                Here&apos;s the image. Can you add it to the PDF? Use it for the
-                cover page.
+                {t("examples.paragraph.h008")}
               </BubbleContent>
             </Bubble>
           </MessageContent>
@@ -626,8 +623,7 @@ function MessageAttachment() {
           <MessageContent>
             <Bubble variant="muted">
               <BubbleContent>
-                Done. Here&apos;s the PDF with the image added as the cover
-                page.
+                {t("examples.paragraph.h009")}
               </BubbleContent>
             </Bubble>
             <Attachment>
@@ -885,8 +881,7 @@ function MessageActions() {
           <MessageContent>
             <Bubble variant="muted">
               <BubbleContent>
-                The install failure is coming from the workspace package. I can
-                open the exact log line or retry the deployment.
+                {t("examples.paragraph.h010")}
               </BubbleContent>
             </Bubble>
             <MessageFooter>

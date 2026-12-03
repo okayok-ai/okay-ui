@@ -62,8 +62,7 @@ function SwitchWithDescription() {
           <FieldContent>
             <FieldTitle>{t("examples.switch.shareAcrossDevices")}</FieldTitle>
             <FieldDescription>
-              Focus is shared across devices, and turns off when you leave the
-              app.
+              {t("examples.paragraph.h034")}
             </FieldDescription>
           </FieldContent>
           <Switch id="switch-focus-mode" />

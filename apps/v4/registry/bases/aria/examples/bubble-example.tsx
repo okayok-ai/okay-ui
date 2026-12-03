@@ -106,8 +106,7 @@ function BubbleSizes() {
           <BubbleContent>
             <p>{t("examples.more.m013")}</p>
             <p>
-              It should wrap to the next line and you should see a different
-              radius on the corners.
+              {t("examples.paragraph.h003")}
             </p>
             <p>{t("examples.more.m014")}</p>
           </BubbleContent>

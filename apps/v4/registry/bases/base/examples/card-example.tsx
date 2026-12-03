@@ -95,9 +95,7 @@ function CardContentEdgeToEdge() {
               {t("examples.paragraph.g033")}
             </p>
             <p>
-              We may update features or limits as the service evolves. When
-              those changes materially affect your workflow, we will notify your
-              workspace administrators.
+              {t("examples.paragraph.h013")}
             </p>
             <p>
               {t("examples.paragraph.g034")}
@@ -250,8 +248,7 @@ function CardMeetingNotes() {
         </CardHeader>
         <CardContent>
           <p>
-            Client requested dashboard redesign with focus on mobile
-            responsiveness.
+            {t("examples.paragraph.h014")}
           </p>
           <ol className="mt-4 flex list-decimal flex-col gap-2 pl-6">
             <li>{t("examples.more.m087")}</li>
@@ -417,8 +414,7 @@ function CardDefault() {
         </CardHeader>
         <CardContent>
           <p>
-            The card component supports a size prop that defaults to
-            &quot;default&quot; for standard spacing and sizing.
+            {t("examples.paragraph.h015")}
           </p>
         </CardContent>
         <CardFooter>
@@ -444,8 +440,7 @@ function CardSmall() {
         </CardHeader>
         <CardContent>
           <p>
-            The card component supports a size prop that can be set to
-            &quot;sm&quot; for a more compact appearance.
+            {t("examples.paragraph.h016")}
           </p>
         </CardContent>
         <CardFooter>

@@ -80,8 +80,7 @@ export function Demo() {
             <CardHeader>
               <CardTitle>{t("examples.more.m045")}</CardTitle>
               <CardDescription className="line-clamp-2">
-                Designers love packing quirky glyphs into test phrases. This is
-                a preview of the typography styles.
+                {t("examples.paragraph.h005")}
               </CardDescription>
             </CardHeader>
             <CardContent>

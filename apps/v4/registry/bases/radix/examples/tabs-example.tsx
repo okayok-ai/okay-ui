@@ -334,12 +334,11 @@ function TabsVertical() {
           </TabsContent>
           <TabsContent value="password">
             {t("examples.item.updatePassword")} Use a strong
-            password with a mix of letters, numbers, and symbols.
+            {t("examples.paragraph.h001")}
           </TabsContent>
           <TabsContent value="notifications">
             {t("examples.item.configureNotifications")} Choose which
-            types of notifications you want to receive and how you want to
-            receive them.
+            {t("examples.paragraph.h002")}
           </TabsContent>
         </div>
       </Tabs>
