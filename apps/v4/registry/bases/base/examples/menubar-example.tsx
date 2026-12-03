@@ -620,7 +620,7 @@ function MenubarInDialog() {
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Menubar Example</DialogTitle>
+            <DialogTitle>{t("examples.tail.t03")}</DialogTitle>
             <DialogDescription>
               {t("examples.paragraph.i003")}
             </DialogDescription>

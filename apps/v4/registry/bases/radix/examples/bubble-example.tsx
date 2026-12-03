@@ -481,7 +481,7 @@ function BubbleButtonLinks() {
       <div className="flex w-full max-w-md flex-col gap-8">
         <Bubble>
           <BubbleContent asChild>
-            <a href="#">This bubble is a link.</a>
+            <a href="#">{t("examples.tail.t04")}</a>
           </BubbleContent>
         </Bubble>
         <Bubble variant="secondary">

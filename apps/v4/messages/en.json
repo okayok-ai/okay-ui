@@ -3815,5 +3815,13 @@
   "examples.bubble.ghostLead": "Ghost bubbles work for assistant text and other content that should not be framed.",
   "examples.bubble.reviewLead": "The accessibility review found two focus states that were visually too subtle in dark mode.",
   "examples.bubble.reviewTail": "I also recommend keeping the change in the style file instead of the primitive so the other themes can choose their own focus treatment later.",
-  "examples.bubble.fullRow": "Use this for content that needs the whole row."
+  "examples.bubble.fullRow": "Use this for content that needs the whole row.",
+  "examples.tail.t01": "Open Alert Dialog",
+  "examples.tail.t02": "Nested drawer",
+  "examples.tail.t03": "Menubar Example",
+  "examples.tail.t04": "This bubble is a link.",
+  "examples.tail.t05": "Explored files",
+  "examples.tail.t06": "Created 2 days ago",
+  "examples.tail.t07": "Ran 3 commands, 1 failed",
+  "examples.tail.t08": "Uploaded · 1.2 MB"
 }

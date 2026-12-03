@@ -1739,7 +1739,7 @@ function ItemWithDrawer() {
         </Item>
         <DrawerContent>
           <DrawerHeader>
-            <DrawerTitle>Explored files</DrawerTitle>
+            <DrawerTitle>{t("examples.tail.t05")}</DrawerTitle>
             <DrawerDescription>
               {t("examples.paragraph.i005")}
             </DrawerDescription>

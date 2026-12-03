@@ -1350,7 +1350,7 @@ function TraceTurn() {
                   <TraceIcon>
                     <TerminalGlyph />
                   </TraceIcon>
-                  <TraceTitle>Ran 3 commands, 1 failed</TraceTitle>
+                  <TraceTitle>{t("examples.tail.t07")}</TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent>

@@ -215,7 +215,7 @@ function AlertDialogInDialog() {
           <DialogFooter>
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button>Open Alert Dialog</Button>
+                <Button>{t("examples.tail.t01")}</Button>
               </AlertDialogTrigger>
               <AlertDialogContent size="sm">
                 <AlertDialogHeader>

@@ -1073,7 +1073,7 @@ function AttachmentImageStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>workspace.png</AttachmentTitle>
-              <AttachmentDescription>Uploaded · 1.2 MB</AttachmentDescription>
+              <AttachmentDescription>{t("examples.tail.t08")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label={t("examples.aria.a089")}>

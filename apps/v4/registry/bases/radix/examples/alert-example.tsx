@@ -318,7 +318,7 @@ function AlertExample5() {
             </ItemMedia>
             <ItemContent>
               <ItemTitle>{t("examples.phrase.p028")}</ItemTitle>
-              <ItemDescription>Created 2 days ago</ItemDescription>
+              <ItemDescription>{t("examples.tail.t06")}</ItemDescription>
             </ItemContent>
           </Item>
         </CardContent>

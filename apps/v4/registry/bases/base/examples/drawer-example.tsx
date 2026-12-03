@@ -416,7 +416,7 @@ function DrawerNested() {
                   </DrawerTrigger>
                   <DrawerContent>
                     <DrawerHeader>
-                      <DrawerTitle>Nested drawer</DrawerTitle>
+                      <DrawerTitle>{t("examples.tail.t02")}</DrawerTitle>
                       <DrawerDescription>
                         {t("visitor.theParentDrawerStaysMountedBehind")}
                       </DrawerDescription>

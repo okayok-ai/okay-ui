@@ -3815,5 +3815,13 @@
   "examples.bubble.ghostLead": "幽灵气泡适合不需要边框的助手文字和其他内容。",
   "examples.bubble.reviewLead": "无障碍检查发现深色模式下有两处焦点状态太淡。",
   "examples.bubble.reviewTail": "我也建议把改动留在样式文件里，而不是基础组件里，这样其他主题以后可以自己决定焦点样式。",
-  "examples.bubble.fullRow": "需要占满整行的内容用这个。"
+  "examples.bubble.fullRow": "需要占满整行的内容用这个。",
+  "examples.tail.t01": "打开警告对话框",
+  "examples.tail.t02": "嵌套抽屉",
+  "examples.tail.t03": "菜单栏示例",
+  "examples.tail.t04": "这个气泡是一个链接。",
+  "examples.tail.t05": "已查看的文件",
+  "examples.tail.t06": "2 天前创建",
+  "examples.tail.t07": "运行了 3 条命令，1 条失败",
+  "examples.tail.t08": "已上传 · 1.2 MB"
 }
