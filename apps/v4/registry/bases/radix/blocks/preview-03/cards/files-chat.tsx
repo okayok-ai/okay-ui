@@ -39,8 +39,9 @@ import {
 import { Spinner } from "@/registry/bases/radix/ui/spinner"
 import { IconPlaceholder } from "@/app/(app)/create/components/icon-placeholder"
 
-const chat = createChat()
-  .user("Review these files and tell me what stands out.", {
+function createFilesChat(t: (key: string) => string) {
+  return createChat()
+    .user(t("chatPreview.files.ask"), {
     files: [
       {
         filename: "workspace.png",
@@ -56,9 +57,7 @@ const chat = createChat()
   })
   .sleep(1000)
   .assistant(({ writer }) => {
-    writer.text(
-      "The image reads like a focused workspace, while the document should be treated as the source of record. I would summarize the PDF first, then use the image only as supporting context."
-    )
+    writer.text(t("chatPreview.files.reply"))
     writer.file({
       filename: "annotated-workspace.png",
       mediaType: "image/png",
@@ -71,19 +70,25 @@ const chat = createChat()
     })
   })
 
-const initialMessages = chat.get(0)
-const transport = chat.transport()
+}
 
 export function FilesChat() {
-  const { t } = useTranslations()
-
+  const { locale, t } = useTranslations()
   const copyText = useCopy()
+  const script = React.useMemo(() => {
+    const chat = createFilesChat(t)
+    return {
+      chat,
+      initialMessages: chat.get(0),
+      transport: chat.transport(),
+    }
+  }, [locale])
 
   const { status, messages, sendMessage, setMessages } = useChat({
-    messages: initialMessages,
-    transport,
+    messages: script.initialMessages,
+    transport: script.transport,
   })
-  const nextMessage = chat.next(messages)
+  const nextMessage = script.chat.next(messages)
   const isBusy = status === "submitted" || status === "streaming"
 
   const onSubmit = (input: string) => {
@@ -114,7 +119,7 @@ export function FilesChat() {
               variant="outline"
               size="icon"
               aria-label={copyText("Start over")}
-              onClick={() => setMessages(initialMessages)}
+              onClick={() => setMessages(script.initialMessages)}
             >
               <IconPlaceholder
                 lucide="PlusIcon"

@@ -58,35 +58,30 @@ type Tools = {
 
 type ChatMessage = UIMessage<unknown, Record<string, never>, Tools>
 
-const chat = createChat<ChatMessage>()
-  .user("Check the deployment health for the checkout flow.")
-  .sleep(1000)
-  .assistant(({ writer }) => {
-    writer.reasoning(
-      "The user needs current operational state, so I should call a deployment-health tool before making a recommendation."
-    )
-    const health = writer.tool("getDeploymentHealth", {
-      title: "Checking deployment health",
-      input: {
-        project: "checkout",
-        region: "iad1",
-      },
+function createToolChat(t: (key: string) => string) {
+  return createChat<ChatMessage>()
+    .user(t("chatPreview.tool.ask"))
+    .sleep(1000)
+    .assistant(({ writer }) => {
+      writer.reasoning(t("chatPreview.tool.reason"))
+      const health = writer.tool("getDeploymentHealth", {
+        title: t("chatPreview.tool.checking"),
+        input: {
+          project: "checkout",
+          region: "iad1",
+        },
+      })
+
+      health.sleep(1200).output({
+        status: "healthy",
+        p95: 186,
+        errors: 2,
+        recommendation: t("chatPreview.tool.recommendation"),
+      })
+
+      writer.text(t("chatPreview.tool.reply"))
     })
-
-    health.sleep(1200).output({
-      status: "healthy",
-      p95: 186,
-      errors: 2,
-      recommendation: "No rollback needed. Watch error rate for 15 minutes.",
-    })
-
-    writer.text(
-      "The checkout deployment looks healthy. P95 latency is **186ms** with **2 recent errors**, so I would keep the release live and watch it for another 15 minutes."
-    )
-  })
-
-const initialMessages = chat.get(0)
-const transport = chat.transport()
+}
 
 function isToolPart(part: {
   type: string
@@ -95,15 +90,22 @@ function isToolPart(part: {
 }
 
 export function ToolChat() {
-  const { t } = useTranslations()
-
+  const { locale, t } = useTranslations()
   const copyText = useCopy()
+  const script = React.useMemo(() => {
+    const chat = createToolChat(t)
+    return {
+      chat,
+      initialMessages: chat.get(0),
+      transport: chat.transport(),
+    }
+  }, [locale])
 
   const { status, messages, sendMessage, setMessages } = useChat({
-    messages: initialMessages,
-    transport,
+    messages: script.initialMessages,
+    transport: script.transport,
   })
-  const nextMessage = chat.next(messages)
+  const nextMessage = script.chat.next(messages)
   const isBusy = status === "submitted" || status === "streaming"
 
   const onSubmit = (input: string) => {
@@ -135,7 +137,7 @@ export function ToolChat() {
               variant="outline"
               size="icon"
               aria-label={copyText("Start over")}
-              onClick={() => setMessages(initialMessages)}
+              onClick={() => setMessages(script.initialMessages)}
             >
               <IconPlaceholder
                 lucide="PlusIcon"

@@ -39,44 +39,48 @@ import {
 import { Spinner } from "@/registry/bases/radix/ui/spinner"
 import { IconPlaceholder } from "@/app/(app)/create/components/icon-placeholder"
 
-const chat = createChat()
-  .user("What should I read before migrating message rendering?")
-  .sleep(1000)
-  .assistant(({ writer }) => {
-    writer.sourceUrl({
-      sourceId: "source-ai-sdk-ui-message",
-      title: "AI SDK UIMessage",
-      url: "https://ai-sdk.dev/docs/reference/ai-sdk-core/ui-message",
+function createSourcesChat(t: (key: string) => string) {
+  return createChat()
+    .user(t("chatPreview.sources.ask"))
+    .sleep(1000)
+    .assistant(({ writer }) => {
+      writer.sourceUrl({
+        sourceId: "source-ai-sdk-ui-message",
+        title: t("chatPreview.sources.uiMessage"),
+        url: "https://ai-sdk.dev/docs/reference/ai-sdk-core/ui-message",
+      })
+      writer.sourceUrl({
+        sourceId: "source-ai-sdk-transport",
+        title: t("chatPreview.sources.transport"),
+        url: "https://ai-sdk.dev/docs/ai-sdk-ui/transport",
+      })
+      writer.sourceDocument({
+        sourceId: "source-migration-notes",
+        title: t("chatPreview.sources.notes"),
+        filename: "message-rendering-plan.md",
+        mediaType: "text/markdown",
+      })
+      writer.text(t("chatPreview.sources.reply"))
     })
-    writer.sourceUrl({
-      sourceId: "source-ai-sdk-transport",
-      title: "AI SDK transport",
-      url: "https://ai-sdk.dev/docs/ai-sdk-ui/transport",
-    })
-    writer.sourceDocument({
-      sourceId: "source-migration-notes",
-      title: "Internal migration notes",
-      filename: "message-rendering-plan.md",
-      mediaType: "text/markdown",
-    })
-    writer.text(
-      "Start with the **UIMessage** shape, then read the transport docs so your renderer understands streamed parts. The migration notes should stay close to the component work because they capture the local composition decisions."
-    )
-  })
-
-const initialMessages = chat.get(0)
-const transport = chat.transport()
+}
 
 export function SourcesChat() {
-  const { t } = useTranslations()
-
+  const { locale, t } = useTranslations()
   const copyText = useCopy()
+  const script = React.useMemo(() => {
+    const chat = createSourcesChat(t)
+    return {
+      chat,
+      initialMessages: chat.get(0),
+      transport: chat.transport(),
+    }
+  }, [locale])
 
   const { status, messages, sendMessage, setMessages } = useChat({
-    messages: initialMessages,
-    transport,
+    messages: script.initialMessages,
+    transport: script.transport,
   })
-  const nextMessage = chat.next(messages)
+  const nextMessage = script.chat.next(messages)
   const isBusy = status === "submitted" || status === "streaming"
 
   const onSubmit = (input: string) => {
@@ -108,7 +112,7 @@ export function SourcesChat() {
               variant="outline"
               size="icon"
               aria-label={copyText("Start over")}
-              onClick={() => setMessages(initialMessages)}
+              onClick={() => setMessages(script.initialMessages)}
             >
               <IconPlaceholder
                 lucide="PlusIcon"

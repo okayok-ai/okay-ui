@@ -38,45 +38,39 @@ import {
 import { Spinner } from "@/registry/bases/radix/ui/spinner"
 import { IconPlaceholder } from "@/app/(app)/create/components/icon-placeholder"
 
-const chat = createChat()
-  .user("Write me a haiku about centering a div and how it's done.")
-  .sleep(3000)
-  .assistant(
-    "One box in the void / Twenty wrappers, still offset / `margin: 0 auto`"
-  )
-  .user(
-    `Is this conversation actually happening? I've been sitting here wondering if you're **really** reading this.
-
-Every reply feels a little too convenient — like someone already wrote \`chat.next(messages)\` and I'm just clicking send on my own lines.`
-  )
-  .sleep(3000)
-  .assistant(
-    "You're in a preview block. I'm four hardcoded replies and a transport. Real enough for the demo — philosophically, we're both props."
-  )
-  .user(
-    "Okay, how do I make my loading spinner feel faster? Tell me in detail about the technique."
-  )
-  .sleep(3000)
-  .assistant(
-    "Add text that says “Almost there…” and never update it. Users assume progress. Ethically dubious. Statistically effective."
-  )
-  .user("Can you at least pretend to be surprised?")
-  .sleep(3000)
-  .assistant("😮 WOW! I had no idea you would ask that!")
-
-const initialMessages = chat.get(0)
-const transport = chat.transport()
+function createSimpleChat(t: (key: string) => string) {
+  return createChat()
+    .user(t("chatPreview.simple.haiku"))
+    .sleep(3000)
+    .assistant(t("chatPreview.simple.haikuReply"))
+    .user(t("chatPreview.simple.real"))
+    .sleep(3000)
+    .assistant(t("chatPreview.simple.preview"))
+    .user(t("chatPreview.simple.spinner"))
+    .sleep(3000)
+    .assistant(t("chatPreview.simple.spinnerReply"))
+    .user(t("chatPreview.simple.surprised"))
+    .sleep(3000)
+    .assistant(t("chatPreview.simple.surprisedReply"))
+}
 
 export function SimpleChat() {
-  const { t } = useTranslations()
-
+  const { locale, t } = useTranslations()
   const copyText = useCopy()
+  const script = React.useMemo(() => {
+    const chat = createSimpleChat(t)
+    return {
+      chat,
+      initialMessages: chat.get(0),
+      transport: chat.transport(),
+    }
+  }, [locale])
 
   const { status, messages, sendMessage, setMessages } = useChat({
-    messages: initialMessages,
-    transport,
+    messages: script.initialMessages,
+    transport: script.transport,
   })
-  const nextMessage = chat.next(messages)
+  const nextMessage = script.chat.next(messages)
   const isBusy = status === "submitted" || status === "streaming"
 
   const onSubmit = (input: string) => {

@@ -81,77 +81,58 @@ const scriptedEvents = [
   { type: "user-left", name: "Aleena", order: 5.5, delayMs: 2000 },
 ] satisfies ScriptedChatEvent[]
 
-const chat = createChat<ChatMessage>()
-  .user(
-    "Hey everyone — dinner this Saturday? I was thinking something casual at my place."
-  )
-  .user(
-    "I'm in! Should we do potluck or does someone want to cook the whole thing?",
-    {
+function createGroupChat(t: (key: string) => string) {
+  return createChat<ChatMessage>()
+    .user(t("chatPreview.group.dinner"))
+    .user(t("chatPreview.group.stella"), {
       metadata: {
         name: "Stella",
       },
-    }
-  )
-  .user("Potluck sounds good. I can handle appetizers and drinks.", {
-    metadata: {
-      name: "Marcus",
-    },
-  })
-  .user("Alright! Aleena?")
-  .user("Can't make it. I'm out of town. 😭", {
-    metadata: {
-      name: "Aleena",
-    },
-  })
-  .user("Sorry guys, let's catch up another time. Bye.", {
-    metadata: {
-      name: "Aleena",
-    },
-  })
-  .user(
-    "@chat, can you suggest a menu and split up what each of us should bring?"
-  )
+    })
+    .user(t("chatPreview.group.marcus"), {
+      metadata: {
+        name: "Marcus",
+      },
+    })
+    .user(t("chatPreview.group.askAleena"))
+    .user(t("chatPreview.group.out"), {
+      metadata: {
+        name: "Aleena",
+      },
+    })
+    .user(t("chatPreview.group.bye"), {
+      metadata: {
+        name: "Aleena",
+      },
+    })
+    .user(t("chatPreview.group.menuAsk"))
   .sleep(1000)
-  .assistant(
-    `Here's a simple **Saturday potluck** for the three of you:
-
-**Who brings what**
-- **You:** main — salmon or mushroom risotto
-- **Stella:** salad + bread
-- **Marcus:** appetizers + drinks
-- **Chat:** dessert ideas below
-
-**Menu**
-- **Starter:** caprese skewers or whipped ricotta crostini
-- **Main:** lemon-herb salmon with roasted asparagus *(or risotto for vegetarians)*
-- **Side:** arugula salad with shaved parmesan
-- **Dessert:** berry crisp or pistachio gelato
-
-**Timing:** aim for **6:30 PM** so Marcus can set up apps while you finish the main.
-
-Want me to scale this for **6 guests** or swap the main for something vegetarian-only?`
-  )
+    .assistant(t("chatPreview.group.menu"))
+}
 
 const INITIAL_MESSAGE_COUNT = 0
 
-const initialMessages = chat.get(INITIAL_MESSAGE_COUNT)
-const transport = chat.transport()
-
 export function GroupChat() {
-  const { t } = useTranslations()
-
+  const { locale, t } = useTranslations()
   const copyText = useCopy()
+  const script = React.useMemo(() => {
+    const chat = createGroupChat(t)
+    return {
+      chat,
+      initialMessages: chat.get(INITIAL_MESSAGE_COUNT),
+      transport: chat.transport(),
+    }
+  }, [locale])
 
   const eventRunRef = React.useRef(0)
   const [events, setEvents] = React.useState<ScriptedChatEvent[]>(() =>
     scriptedEvents.filter((event) => event.order < INITIAL_MESSAGE_COUNT)
   )
   const { status, messages, sendMessage, setMessages } = useChat<ChatMessage>({
-    messages: initialMessages,
-    transport,
+    messages: script.initialMessages,
+    transport: script.transport,
   })
-  const nextMessage = chat.next(messages)
+  const nextMessage = script.chat.next(messages)
   const isBusy = status === "submitted" || status === "streaming"
   const senderName = nextMessage?.metadata?.name ?? "You"
 
@@ -248,7 +229,7 @@ export function GroupChat() {
               aria-label={copyText("Start over")}
               onClick={() => {
                 eventRunRef.current += 1
-                setMessages(initialMessages)
+                setMessages(script.initialMessages)
                 setEvents(
                   scriptedEvents.filter(
                     (event) => event.order < INITIAL_MESSAGE_COUNT
