@@ -3013,5 +3013,7 @@
   "typeset.size": "字号",
   "typeset.leading": "行距",
   "typeset.flow": "段距",
-  "typeset.previewTitle": "排版预览"
+  "typeset.previewTitle": "排版预览",
+  "examples.placeholderParagraph": "这是一段用来占位的正文。它出现在可滚动的对话框、抽屉和侧栏里，让你看清内容超出视口时界面怎么滚动、怎么换行。真正的产品文案会替换这里。",
+  "examples.markdownSample": "## 开始使用\n\nMarkdown 让你用简单的语法写带格式的文字。\n\n### 功能\n\n- **粗体**和 *斜体*\n- [链接](https://example.com) 和 `行内代码`\n- 有序列表和无序列表\n- 表格、引用和代码块\n\n| 语法 | 结果 |\n| --- | --- |\n| `**bold**` | **粗体** |\n| `*italic*` | *斜体* |\n| `` `code` `` | `code` |\n\n引用看起来怎么样？\n\n> 学 Markdown 最好的办法就是写。这段文字用来看引用在版面上的样子。\n\n下面试一个代码块。它应该有行号、复制按钮和语法高亮。\n\n```tsx\nexport function Greeting({ name }: { name: string }) {\n  return <p>Hello, {name}!</p>\n}\n```\n\n如果还需要插件，可以把它们传给 `Markdown` 组件。\n"
 }

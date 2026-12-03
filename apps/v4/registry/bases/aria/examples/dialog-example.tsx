@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 
 import {
@@ -111,15 +113,16 @@ function DialogWithForm() {
 }
 
 function DialogScrollableContent() {
+  const { t } = useTranslations()
   return (
-    <Example title="Scrollable Content" className="items-center justify-center">
+    <Example title={t("examples.scrollableContent")} className="items-center justify-center">
       <DialogTrigger>
-        <Button variant="outline">Scrollable Content</Button>
+        <Button variant="outline">{t("examples.scrollableContent")}</Button>
         <Dialog>
           <DialogHeader>
-            <DialogTitle>Scrollable Content</DialogTitle>
+            <DialogTitle>{t("examples.scrollableContent")}</DialogTitle>
             <DialogDescription>
-              This is a dialog with scrollable content.
+              {t("examples.scrollableDescription")}
             </DialogDescription>
           </DialogHeader>
           <div className="no-scrollbar max-h-[70vh] overflow-y-auto style-vega:-mx-6 style-vega:px-6 style-nova:-mx-4 style-nova:px-4 style-lyra:-mx-4 style-lyra:px-4 style-maia:-mx-6 style-maia:px-6 style-mira:-mx-4 style-mira:px-4 style-luma:-mx-6 style-luma:px-6 style-rhea:-mx-6 style-rhea:px-6">
@@ -128,13 +131,7 @@ function DialogScrollableContent() {
                 key={index}
                 className="mb-4 leading-normal style-lyra:mb-2 style-lyra:leading-relaxed"
               >
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-                enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor
-                in reprehenderit in voluptate velit esse cillum dolore eu fugiat
-                nulla pariatur. Excepteur sint occaecat cupidatat non proident,
-                sunt in culpa qui officia deserunt mollit anim id est laborum.
+                {t("examples.placeholderParagraph")}
               </p>
             ))}
           </div>
@@ -145,15 +142,17 @@ function DialogScrollableContent() {
 }
 
 function DialogWithStickyFooter() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="With Sticky Footer" className="items-center justify-center">
+    <Example title={t("examples.stickyFooter")} className="items-center justify-center">
       <DialogTrigger>
-        <Button variant="outline">Sticky Footer</Button>
+        <Button variant="outline">{t("examples.stickyFooter")}</Button>
         <Dialog>
           <DialogHeader>
-            <DialogTitle>Scrollable Content</DialogTitle>
+            <DialogTitle>{t("examples.scrollableContent")}</DialogTitle>
             <DialogDescription>
-              This is a dialog with scrollable content.
+              {t("examples.scrollableDescription")}
             </DialogDescription>
           </DialogHeader>
           <div className="no-scrollbar max-h-[70vh] overflow-y-auto style-vega:-mx-6 style-vega:px-6 style-nova:-mx-4 style-nova:px-4 style-lyra:-mx-4 style-lyra:px-4 style-maia:-mx-6 style-maia:px-6 style-mira:-mx-4 style-mira:px-4 style-luma:-mx-6 style-luma:px-6 style-rhea:-mx-6 style-rhea:px-6">
@@ -162,18 +161,12 @@ function DialogWithStickyFooter() {
                 key={index}
                 className="mb-4 leading-normal style-lyra:mb-2 style-lyra:leading-relaxed"
               >
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-                enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor
-                in reprehenderit in voluptate velit esse cillum dolore eu fugiat
-                nulla pariatur. Excepteur sint occaecat cupidatat non proident,
-                sunt in culpa qui officia deserunt mollit anim id est laborum.
+                {t("examples.placeholderParagraph")}
               </p>
             ))}
           </div>
           <DialogFooter>
-            <DialogClose variant="outline">Close</DialogClose>
+            <DialogClose variant="outline">{t("examples.close")}</DialogClose>
           </DialogFooter>
         </Dialog>
       </DialogTrigger>
@@ -182,6 +175,8 @@ function DialogWithStickyFooter() {
 }
 
 function DialogNoCloseButton() {
+  const { t } = useTranslations()
+
   return (
     <Example title="No Close Button" className="items-center justify-center">
       <DialogTrigger>
@@ -195,7 +190,7 @@ function DialogNoCloseButton() {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <DialogClose variant="outline">Close</DialogClose>
+            <DialogClose variant="outline">{t("examples.close")}</DialogClose>
           </DialogFooter>
         </Dialog>
       </DialogTrigger>

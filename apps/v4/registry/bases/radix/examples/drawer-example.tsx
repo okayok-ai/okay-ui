@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   Example,
   ExampleWrapper,
@@ -28,6 +30,7 @@ export default function DrawerExample() {
 const DRAWER_SIDES = ["top", "right", "bottom", "left"] as const
 
 function DrawerWithSides() {
+  const { t } = useTranslations()
   return (
     <Example title="Sides">
       <div className="flex flex-wrap gap-2">
@@ -59,14 +62,7 @@ function DrawerWithSides() {
                     key={index}
                     className="mb-4 leading-normal style-lyra:mb-2 style-lyra:leading-relaxed style-sera:leading-relaxed"
                   >
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                    do eiusmod tempor incididunt ut labore et dolore magna
-                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                    Duis aute irure dolor in reprehenderit in voluptate velit
-                    esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-                    occaecat cupidatat non proident, sunt in culpa qui officia
-                    deserunt mollit anim id est laborum.
+                    {t("examples.placeholderParagraph")}
                   </p>
                 ))}
               </div>
@@ -85,6 +81,8 @@ function DrawerWithSides() {
 }
 
 function DrawerScrollableContent() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Scrollable Content">
       <Drawer direction="right">
@@ -102,13 +100,7 @@ function DrawerScrollableContent() {
                 key={index}
                 className="mb-4 leading-normal style-lyra:mb-2 style-lyra:leading-relaxed style-sera:leading-relaxed"
               >
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-                enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor
-                in reprehenderit in voluptate velit esse cillum dolore eu fugiat
-                nulla pariatur. Excepteur sint occaecat cupidatat non proident,
-                sunt in culpa qui officia deserunt mollit anim id est laborum.
+                {t("examples.placeholderParagraph")}
               </p>
             ))}
           </div>
