@@ -3842,5 +3842,8 @@
   "examples.status.s08": "Quantity",
   "examples.status.s09": "Docs",
   "examples.status.s10": "You",
-  "examples.status.s11": "Text"
+  "examples.status.s11": "Text",
+  "examples.word.w1": "read",
+  "examples.word.w2": "Tooltip",
+  "examples.word.w3": "Australia"
 }

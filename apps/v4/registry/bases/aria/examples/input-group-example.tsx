@@ -368,7 +368,7 @@ function InputGroupWithTooltip({
     <Example title={t("examples.heading.h008")}>
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="input-tooltip-20">Tooltip</FieldLabel>
+          <FieldLabel htmlFor="input-tooltip-20">{t("examples.word.w2")}</FieldLabel>
           <InputGroup>
             <InputGroupInput id="input-tooltip-20" />
             <InputGroupAddon align="inline-end">

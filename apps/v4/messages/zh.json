@@ -3842,5 +3842,8 @@
   "examples.status.s08": "数量",
   "examples.status.s09": "文档",
   "examples.status.s10": "你",
-  "examples.status.s11": "文本"
+  "examples.status.s11": "文本",
+  "examples.word.w1": "已读",
+  "examples.word.w2": "文字提示",
+  "examples.word.w3": "澳大利亚"
 }
