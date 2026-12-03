@@ -93,9 +93,7 @@ function CardExample() {
         <CardHeader>
           <CardTitle>{t("ui.observabilityCard.observabilityPlusReplacingMonitoring")}</CardTitle>
           <CardDescription>
-            Switch to the improved way to explore your data, with natural
-            language. Monitoring will no longer be available on the Pro plan in
-            November, 2025
+            {t("examples.card.observabilitySwitch")}
           </CardDescription>
         </CardHeader>
         <CardFooter>

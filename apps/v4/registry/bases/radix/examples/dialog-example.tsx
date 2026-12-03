@@ -433,8 +433,7 @@ function DialogChatSettings() {
                     <FieldSet>
                       <FieldLabel>{t("pages.tasks")}</FieldLabel>
                       <FieldDescription>
-                        Get notified when tasks you&apos;ve created have
-                        updates. <a href="#">{t("examples.field.manageTasks")}</a>
+                        {t("examples.dialog.taskUpdates")} <a href="#">{t("examples.field.manageTasks")}</a>
                       </FieldDescription>
                       <FieldGroup data-slot="checkbox-group">
                         <Field orientation="horizontal">

@@ -39,20 +39,20 @@ function AccordionBasic() {
   const items = [
     {
       value: "item-1",
-      trigger: "Is it accessible?",
-      content: "Yes. It adheres to the WAI-ARIA design pattern.",
+      trigger: t("examples.accordion.accessible"),
+      content: t("examples.accordion.accessibleAnswer"),
     },
     {
       value: "item-2",
-      trigger: "Is it styled?",
+      trigger: t("examples.accordion.styled"),
       content:
-        "Yes. It comes with default styles that matches the other components' aesthetic.",
+        t("examples.accordion.styledAnswer"),
     },
     {
       value: "item-3",
-      trigger: "Is it animated?",
+      trigger: t("examples.accordion.animated"),
       content:
-        "Yes. It's animated by default, but you can disable it if you prefer.",
+        t("examples.accordion.animatedAnswer"),
     },
   ]
 
@@ -77,16 +77,16 @@ function AccordionMultiple() {
     {
       value: "item-1",
       trigger:
-        "What are the key considerations when implementing a comprehensive enterprise-level authentication system?",
+        t("examples.accordion.auth"),
       content:
-        "Implementing a robust enterprise authentication system requires careful consideration of multiple factors. This includes secure password hashing and storage, multi-factor authentication (MFA) implementation, session management, OAuth2 and SSO integration, regular security audits, rate limiting to prevent brute force attacks, and maintaining detailed audit logs. Additionally, you'll need to consider scalability, performance impact, and compliance with relevant data protection regulations such as GDPR or HIPAA.",
+        t("examples.accordion.authAnswer"),
     },
     {
       value: "item-2",
       trigger:
-        "How does modern distributed system architecture handle eventual consistency and data synchronization across multiple regions?",
+        t("examples.accordion.distributed"),
       content:
-        "Modern distributed systems employ various strategies to maintain data consistency across regions. This often involves using techniques like CRDT (Conflict-Free Replicated Data Types), vector clocks, and gossip protocols. Systems might implement event sourcing patterns, utilize message queues for asynchronous updates, and employ sophisticated conflict resolution strategies. Popular solutions like Amazon's DynamoDB and Google's Spanner demonstrate different approaches to solving these challenges, balancing between consistency, availability, and partition tolerance as described in the CAP theorem.",
+        t("examples.accordion.distributedAnswer"),
     },
   ]
 
@@ -110,25 +110,23 @@ function AccordionWithBorders() {
   const items = [
     {
       value: "billing",
-      trigger: "How does billing work?",
+      trigger: t("examples.accordion.billing"),
       content:
-        "We offer monthly and annual subscription plans. Billing is charged at the beginning of each cycle, and you can cancel anytime. All plans include automatic backups, 24/7 support, and unlimited team members. There are no hidden fees or setup costs.",
+        t("examples.accordion.billingAnswer"),
     },
     {
       value: "security",
-      trigger: "Is my data secure?",
+      trigger: t("examples.accordion.secure"),
       content:
-        "Yes. We use end-to-end encryption, SOC 2 Type II compliance, and regular third-party security audits. All data is encrypted at rest and in transit using industry-standard protocols. We also offer optional two-factor authentication and single sign-on for enterprise customers.",
+        t("examples.accordion.secureAnswer"),
     },
     {
       value: "integration",
-      trigger: "What integrations do you support?",
+      trigger: t("examples.accordion.integrations"),
       content: (
         <>
           <p>
-            We integrate with 500+ popular tools including Slack, Zapier,
-            Salesforce, HubSpot, and more. You can also build custom
-            integrations using our REST API and webhooks.{" "}
+            {t("examples.accordion.integrationsBody")}
           </p>
           <p>
             {t("examples.paragraph.h018")}
@@ -169,16 +167,15 @@ function AccordionInCard() {
   const items = [
     {
       value: "plans",
-      trigger: "What subscription plans do you offer?",
+      trigger: t("examples.accordion.plans"),
       content: (
         <>
           <p>
-            We offer three subscription tiers: Starter ($9/month), Professional
-            ($29/month), and Enterprise ($99/month). Each plan includes
+            {t("examples.accordion.planTiers")}
             {t("examples.paragraph.h019")}
           </p>
           <p>
-            <a href="#">{t("examples.more.m137")}</a> with a 20% discount. All
+            <a href="#">{t("examples.more.m137")}</a> {t("examples.accordion.discountAll")}
             {t("examples.paragraph.h020")}
           </p>
           <Button size="sm">
@@ -196,7 +193,7 @@ function AccordionInCard() {
     },
     {
       value: "billing",
-      trigger: "How does billing work?",
+      trigger: t("examples.accordion.billing"),
       content: (
         <>
           <p>
@@ -210,11 +207,11 @@ function AccordionInCard() {
     },
     {
       value: "upgrade",
-      trigger: "Can I upgrade or downgrade my plan?",
+      trigger: t("examples.accordion.changePlan"),
       content: (
         <>
           <p>
-            Yes, you can change your plan at any time. When upgrading,
+            {t("examples.accordion.changePlanBody")}
             {t("examples.paragraph.h023")}
           </p>
           <p>
@@ -225,7 +222,7 @@ function AccordionInCard() {
     },
     {
       value: "cancel",
-      trigger: "How do I cancel my subscription?",
+      trigger: t("examples.accordion.cancel"),
       content: (
         <>
           <p>
@@ -233,17 +230,14 @@ function AccordionInCard() {
             {t("examples.paragraph.h025")}
           </p>
           <p>
-            After cancellation, your data is retained for 30 days in case you
-            want to reactivate. You can export all your data before or after
-            canceling. We&apos;d love to hear your feedback about why
-            you&apos;re leaving.
+            {t("examples.accordion.afterCancel")}
           </p>
         </>
       ),
     },
     {
       value: "refund",
-      trigger: "What is your refund policy?",
+      trigger: t("examples.accordion.refund"),
       content: (
         <>
           <p>
@@ -292,23 +286,23 @@ function AccordionWithDisabled() {
   const items = [
     {
       value: "item-1",
-      trigger: "Can I access my account history?",
+      trigger: t("examples.accordion.history"),
       content:
-        "Yes, you can view your complete account history including all transactions, plan changes, and support tickets in the Account History section of your dashboard.",
+        t("examples.accordion.historyAnswer"),
       disabled: false,
     },
     {
       value: "item-2",
-      trigger: "Premium feature information",
+      trigger: t("examples.accordion.premium"),
       content:
-        "This section contains information about premium features. Upgrade your plan to access this content.",
+        t("examples.accordion.premiumAnswer"),
       disabled: true,
     },
     {
       value: "item-3",
-      trigger: "How do I update my email address?",
+      trigger: t("examples.accordion.updateEmail"),
       content:
-        "You can update your email address in your account settings. You'll receive a verification email at your new address to confirm the change.",
+        t("examples.accordion.updateEmailAnswer"),
       disabled: false,
     },
   ]
