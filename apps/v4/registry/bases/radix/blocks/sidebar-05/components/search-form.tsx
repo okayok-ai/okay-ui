@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Label } from "@/registry/bases/radix/ui/label"
 import {
   SidebarGroup,
@@ -9,16 +11,17 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function SearchForm({ ...props }: React.ComponentProps<"form">) {
+  const copyText = useCopy()
+
   return (
     <form {...props}>
       <SidebarGroup className="py-0">
         <SidebarGroupContent className="relative">
           <Label htmlFor="search" className="sr-only">
-            Search
-          </Label>
+            {copyText("Search")}</Label>
           <SidebarInput
             id="search"
-            placeholder="Search the docs..."
+            placeholder={copyText("Search the docs...")}
             className="pl-8"
           />
           <IconPlaceholder

@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { ArrowLeftIcon, SlidersHorizontalIcon, UploadIcon } from "lucide-react"
 
 import {
@@ -10,6 +13,8 @@ import { Button } from "@/styles/base-sera/ui/button"
 import { ButtonGroup } from "@/styles/base-sera/ui/button-group"
 
 export function PreviewHeader() {
+  const copyText = useCopy()
+
   return (
     <header>
       <div className="container flex flex-col items-center justify-center gap-(--gap) py-(--gap) sm:flex-row sm:justify-between">
@@ -19,14 +24,12 @@ export function PreviewHeader() {
               <BreadcrumbItem>
                 <BreadcrumbLink href="#" className="flex items-center gap-1.5">
                   <ArrowLeftIcon className="size-3.5" />
-                  Asset management
-                </BreadcrumbLink>
+                  {copyText("Asset management")}</BreadcrumbLink>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
           <h1 className="line-clamp-1 font-heading text-3xl tracking-wide uppercase md:text-3xl lg:text-4xl">
-            Media Library
-          </h1>
+            {copyText("Media Library")}</h1>
         </div>
         <ButtonGroup className="gap-2 sm:ml-auto md:gap-4">
           <Button
@@ -34,12 +37,10 @@ export function PreviewHeader() {
             className="bg-background hover:bg-background/80"
           >
             <SlidersHorizontalIcon data-icon="inline-start" />
-            Filters
-          </Button>
+            {copyText("Filters")}</Button>
           <Button>
             <UploadIcon data-icon="inline-start" />
-            Upload Assets
-          </Button>
+            {copyText("Upload Assets")}</Button>
         </ButtonGroup>
       </div>
     </header>

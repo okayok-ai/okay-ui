@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Cancel01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
@@ -66,19 +69,20 @@ const HOLDINGS = [
 ]
 
 export function DividendIncome() {
+  const { t } = useTranslations()
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Q2 Dividend Income</CardTitle>
-        <CardDescription>
-          Quarterly dividend payouts across your portfolio holdings.
+        <CardTitle>Q2 {t("homeCards.dividendIncome")}</CardTitle>
+<CardDescription>
+          {t("homeCards.dividendDescription")}
         </CardDescription>
         <CardAction>
           <Button
             variant="ghost"
             size="icon-sm"
             className="bg-muted"
-            aria-label="Dismiss dividend income"
+            aria-label={t("homeCards.dismissDividend")}
           >
             <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
           </Button>
@@ -90,7 +94,12 @@ export function DividendIncome() {
             <Item key={holding.name} role="listitem" variant="muted">
               <ItemContent>
                 <ItemTitle>{holding.name}</ItemTitle>
-                <ItemDescription>{holding.shares}</ItemDescription>
+                <ItemDescription>
+                {holding.shares.replace(
+                  "Shares",
+                  t("homeCards.shares")
+                )}
+              </ItemDescription>
               </ItemContent>
               <div
                 className="hidden h-8 w-24 items-end gap-1 md:flex"

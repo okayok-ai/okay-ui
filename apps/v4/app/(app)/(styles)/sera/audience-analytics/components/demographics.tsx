@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import * as React from "react"
 import { MoveRightIcon } from "lucide-react"
@@ -26,11 +27,13 @@ const DEMOGRAPHIC_DATA = [
 ]
 
 export function Demographics({ ...props }: React.ComponentProps<typeof Card>) {
+  const copyText = useCopy()
+
   return (
     <Card {...props}>
       <CardHeader>
-        <CardTitle className="text-2xl">Demographics</CardTitle>
-        <CardDescription>Reader Profile</CardDescription>
+        <CardTitle className="text-2xl">{copyText("Demographics")}</CardTitle>
+        <CardDescription>{copyText("Reader Profile")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-10">
         {DEMOGRAPHIC_DATA.map((item) => (
@@ -48,7 +51,7 @@ export function Demographics({ ...props }: React.ComponentProps<typeof Card>) {
       </CardContent>
       <CardFooter>
         <Button variant="link" className="w-full">
-          View all source <MoveRightIcon data-icon="inline-end" />
+          {copyText("View all source")}<MoveRightIcon data-icon="inline-end" />
         </Button>
       </CardFooter>
     </Card>

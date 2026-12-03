@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 import { TrendingUp } from "lucide-react"
 import { LabelList, Pie, PieChart } from "recharts"
 
@@ -55,15 +57,17 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartPieLabelList() {
+  const { t } = useTranslations()
+  const chartLabels = withChartLabels(chartConfig, t)
   return (
     <Card className="flex flex-col">
       <CardHeader className="items-center pb-0">
-        <CardTitle>Pie Chart - Label List</CardTitle>
+        <CardTitle>{t("charts.card.pieChartLabelList")}</CardTitle>
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer
-          config={chartConfig}
+          config={chartLabels}
           className="mx-auto aspect-square max-h-[250px] [&_.recharts-text]:fill-background"
         >
           <PieChart>
@@ -77,7 +81,7 @@ export function ChartPieLabelList() {
                 stroke="none"
                 fontSize={12}
                 formatter={(value) =>
-                  chartConfig[value as keyof typeof chartConfig]?.label
+                  chartLabels[value as keyof typeof chartLabels]?.label
                 }
               />
             </Pie>
@@ -86,10 +90,10 @@ export function ChartPieLabelList() {
       </CardContent>
       <CardFooter className="flex-col gap-2 text-sm">
         <div className="flex items-center gap-2 leading-none font-medium">
-          Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
+          {t("charts.trendingUp")} <TrendingUp className="h-4 w-4" />
         </div>
         <div className="leading-none text-muted-foreground">
-          Showing total visitors for the last 6 months
+          {t("charts.showingLast6")}
         </div>
       </CardFooter>
     </Card>

@@ -88,7 +88,19 @@ function ExampleLink({
       className="flex h-7 items-center justify-center gap-2 px-4 text-center text-base font-medium text-muted-foreground transition-colors hover:text-primary data-[active=true]:text-primary"
       data-active={isActive}
     >
-      {example.name === "RTL" ? t("nav.rtl") : example.name}
+      {example.name === "Examples"
+        ? t("pages.examples")
+        : example.name === "Dashboard"
+          ? t("pages.dashboard")
+          : example.name === "Tasks"
+            ? t("pages.tasks")
+            : example.name === "Playground"
+              ? t("pages.playground")
+              : example.name === "Authentication"
+                ? t("pages.authentication")
+                : example.name === "RTL"
+                  ? t("nav.rtl")
+                  : example.name}
       {example.name === "RTL" && (
         <span
           className="flex size-2 rounded-full bg-blue-500"

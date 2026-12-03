@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Card,
   CardContent,
@@ -31,6 +34,7 @@ const qrCells = [
 ]
 
 export function QrConnect() {
+  const { t } = useTranslations()
   return (
     <Card>
       <CardContent className="flex justify-center pt-6">
@@ -39,7 +43,7 @@ export function QrConnect() {
             viewBox="0 0 21 21"
             className="size-40 text-black"
             role="img"
-            aria-label="Connect device QR code"
+            aria-label={t("homeCards.qrLabel")}
             shapeRendering="crispEdges"
           >
             <rect width="21" height="21" fill="white" />
@@ -54,9 +58,9 @@ export function QrConnect() {
         </div>
       </CardContent>
       <CardHeader className="text-center">
-        <CardTitle>Scan to connect your mobile device</CardTitle>
-        <CardDescription className="text-balance">
-          Open the Ledger mobile app and scan this code to link your device.
+        <CardTitle>{t("homeCards.scanQr")}</CardTitle>
+<CardDescription className="text-balance">
+          {t("homeCards.scanQrDescription")}
         </CardDescription>
       </CardHeader>
     </Card>

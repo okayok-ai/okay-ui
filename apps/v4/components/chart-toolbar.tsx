@@ -1,6 +1,8 @@
 "use client"
 
 import { cn } from "cn"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   AreaChartIcon,
   BarChartBigIcon,
@@ -46,10 +48,12 @@ export function ChartToolbar({
 }
 
 function ChartTitle({ chart }: { chart: Chart }) {
+  const { t } = useTranslations()
+
   if (chart.name.includes("chart-line")) {
     return (
       <>
-        <LineChartIcon /> Line Chart
+        <LineChartIcon /> {t("charts.kind.line")}
       </>
     )
   }
@@ -57,7 +61,7 @@ function ChartTitle({ chart }: { chart: Chart }) {
   if (chart.name.includes("chart-bar")) {
     return (
       <>
-        <BarChartBigIcon /> Bar Chart
+        <BarChartBigIcon /> {t("charts.kind.bar")}
       </>
     )
   }
@@ -65,7 +69,7 @@ function ChartTitle({ chart }: { chart: Chart }) {
   if (chart.name.includes("chart-pie")) {
     return (
       <>
-        <PieChartIcon /> Pie Chart
+        <PieChartIcon /> {t("charts.kind.pie")}
       </>
     )
   }
@@ -73,7 +77,7 @@ function ChartTitle({ chart }: { chart: Chart }) {
   if (chart.name.includes("chart-area")) {
     return (
       <>
-        <AreaChartIcon /> Area Chart
+        <AreaChartIcon /> {t("charts.kind.area")}
       </>
     )
   }
@@ -81,7 +85,7 @@ function ChartTitle({ chart }: { chart: Chart }) {
   if (chart.name.includes("chart-radar")) {
     return (
       <>
-        <HexagonIcon /> Radar Chart
+        <HexagonIcon /> {t("charts.kind.radar")}
       </>
     )
   }
@@ -89,7 +93,7 @@ function ChartTitle({ chart }: { chart: Chart }) {
   if (chart.name.includes("chart-radial")) {
     return (
       <>
-        <RadarIcon /> Radial Chart
+        <RadarIcon /> {t("charts.kind.radial")}
       </>
     )
   }
@@ -98,7 +102,7 @@ function ChartTitle({ chart }: { chart: Chart }) {
     return (
       <>
         <MousePointer2Icon />
-        Tooltip
+        {t("charts.kind.tooltip")}
       </>
     )
   }

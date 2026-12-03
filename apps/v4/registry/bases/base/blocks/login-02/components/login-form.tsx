@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { cn } from "cn"
 
 import { Button } from "@/registry/bases/base/ui/button"
@@ -14,35 +18,35 @@ export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"form">) {
+  const copyText = useCopy()
+
   return (
     <form className={cn("flex flex-col gap-6", className)} {...props}>
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="text-2xl font-bold">Login to your account</h1>
+          <h1 className="text-2xl font-bold">{copyText("Login to your account")}</h1>
           <p className="text-sm text-balance text-muted-foreground">
-            Enter your email below to login to your account
-          </p>
+            {copyText("Enter your email below to login to your account")}</p>
         </div>
         <Field>
-          <FieldLabel htmlFor="email">Email</FieldLabel>
+          <FieldLabel htmlFor="email">{copyText("Email")}</FieldLabel>
           <Input id="email" type="email" placeholder="m@example.com" required />
         </Field>
         <Field>
           <div className="flex items-center">
-            <FieldLabel htmlFor="password">Password</FieldLabel>
+            <FieldLabel htmlFor="password">{copyText("Password")}</FieldLabel>
             <a
               href="#"
               className="ml-auto text-sm underline-offset-4 hover:underline"
             >
-              Forgot your password?
-            </a>
+              {copyText("Forgot your password?")}</a>
           </div>
           <Input id="password" type="password" required />
         </Field>
         <Field>
-          <Button type="submit">Login</Button>
+          <Button type="submit">{copyText("Login")}</Button>
         </Field>
-        <FieldSeparator>Or continue with</FieldSeparator>
+        <FieldSeparator>{copyText("Or continue with")}</FieldSeparator>
         <Field>
           <Button variant="outline" type="button">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -51,13 +55,11 @@ export function LoginForm({
                 fill="currentColor"
               />
             </svg>
-            Login with GitHub
-          </Button>
+            {copyText("Login with GitHub")}</Button>
           <FieldDescription className="text-center">
-            Don&apos;t have an account?{" "}
+            {copyText("Don't have an account?")}{" "}
             <a href="#" className="underline underline-offset-4">
-              Sign up
-            </a>
+              {copyText("Sign up")}</a>
           </FieldDescription>
         </Field>
       </FieldGroup>

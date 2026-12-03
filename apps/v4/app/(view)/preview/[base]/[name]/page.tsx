@@ -20,7 +20,6 @@ import "@/app/style-registry.css"
 import "streamdown/styles.css"
 
 export const revalidate = false
-export const dynamic = "force-static"
 export const dynamicParams = true
 
 const STATIC_PREVIEW_ITEMS = ["preview", "preview-02"] as const

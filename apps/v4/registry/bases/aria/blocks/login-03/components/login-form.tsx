@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { cn } from "cn"
 
 import { Button } from "@/registry/bases/aria/ui/button"
@@ -21,14 +25,15 @@ export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  const copyText = useCopy()
+
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
         <CardHeader className="text-center">
-          <CardTitle className="text-xl">Welcome back</CardTitle>
+          <CardTitle className="text-xl">{copyText("Welcome back")}</CardTitle>
           <CardDescription>
-            Login with your Apple or Google account
-          </CardDescription>
+            {copyText("Login with your Apple or Google account")}</CardDescription>
         </CardHeader>
         <CardContent>
           <form>
@@ -41,8 +46,7 @@ export function LoginForm({
                       fill="currentColor"
                     />
                   </svg>
-                  Login with Apple
-                </Button>
+                  {copyText("Login with Apple")}</Button>
                 <Button variant="outline" type="button">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                     <path
@@ -50,14 +54,12 @@ export function LoginForm({
                       fill="currentColor"
                     />
                   </svg>
-                  Login with Google
-                </Button>
+                  {copyText("Login with Google")}</Button>
               </Field>
               <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
-                Or continue with
-              </FieldSeparator>
+                {copyText("Or continue with")}</FieldSeparator>
               <Field>
-                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <FieldLabel htmlFor="email">{copyText("Email")}</FieldLabel>
                 <Input
                   id="email"
                   type="email"
@@ -67,20 +69,19 @@ export function LoginForm({
               </Field>
               <Field>
                 <div className="flex items-center">
-                  <FieldLabel htmlFor="password">Password</FieldLabel>
+                  <FieldLabel htmlFor="password">{copyText("Password")}</FieldLabel>
                   <a
                     href="#"
                     className="ml-auto text-sm underline-offset-4 hover:underline"
                   >
-                    Forgot your password?
-                  </a>
+                    {copyText("Forgot your password?")}</a>
                 </div>
                 <Input id="password" type="password" required />
               </Field>
               <Field>
-                <Button type="submit">Login</Button>
+                <Button type="submit">{copyText("Login")}</Button>
                 <FieldDescription className="text-center">
-                  Don&apos;t have an account? <a href="#">Sign up</a>
+                  {copyText("Don't have an account?")} <a href="#">{copyText("Sign up")}</a>
                 </FieldDescription>
               </Field>
             </FieldGroup>
@@ -88,8 +89,8 @@ export function LoginForm({
         </CardContent>
       </Card>
       <FieldDescription className="px-6 text-center">
-        By clicking continue, you agree to our <a href="#">Terms of Service</a>{" "}
-        and <a href="#">Privacy Policy</a>.
+        {copyText("By clicking continue, you agree to our")} <a href="#">{copyText("Terms of Service")}</a>{" "}
+        {copyText("and")} <a href="#">{copyText("Privacy Policy")}</a>.
       </FieldDescription>
     </div>
   )

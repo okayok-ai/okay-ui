@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import { type ReactTable, type RowData } from "@tanstack/react-table"
 import { X } from "lucide-react"
@@ -18,13 +19,15 @@ interface DataTableToolbarProps<TData extends RowData> {
 export function DataTableToolbar<TData extends RowData>({
   table,
 }: DataTableToolbarProps<TData>) {
+  const copyText = useCopy()
+
   const isFiltered = table.state.columnFilters.length > 0
 
   return (
     <div className="flex items-center justify-between">
       <div className="flex flex-1 items-center gap-2">
         <Input
-          placeholder="Filter tasks..."
+          placeholder={copyText("Filter tasks...")}
           value={(table.getColumn("title")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
             table.getColumn("title")?.setFilterValue(event.target.value)
@@ -34,14 +37,14 @@ export function DataTableToolbar<TData extends RowData>({
         {table.getColumn("status") && (
           <DataTableFacetedFilter
             column={table.getColumn("status")}
-            title="Status"
+            title={copyText("Status")}
             options={statuses}
           />
         )}
         {table.getColumn("priority") && (
           <DataTableFacetedFilter
             column={table.getColumn("priority")}
-            title="Priority"
+            title={copyText("Priority")}
             options={priorities}
           />
         )}
@@ -51,14 +54,13 @@ export function DataTableToolbar<TData extends RowData>({
             size="sm"
             onClick={() => table.resetColumnFilters()}
           >
-            Reset
-            <X />
+            {copyText("Reset")}<X />
           </Button>
         )}
       </div>
       <div className="flex items-center gap-2">
         <DataTableViewOptions table={table} />
-        <Button size="sm">Add Task</Button>
+        <Button size="sm">{copyText("Add Task")}</Button>
       </div>
     </div>
   )

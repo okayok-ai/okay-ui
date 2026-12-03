@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import { NavUser } from "@/registry/bases/aria/blocks/sidebar-09/components/nav-user"
@@ -183,6 +185,8 @@ const data = {
   ],
 }
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const copyText = useCopy()
+
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
   const [activeItem, setActiveItem] = React.useState(data.navMain[0])
@@ -217,7 +221,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">Acme Inc</span>
-                  <span className="truncate text-xs">Enterprise</span>
+                  <span className="truncate text-xs">{copyText("Enterprise")}</span>
                 </div>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -231,7 +235,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton
                       tooltip={{
-                        children: item.title,
+                        children: copyText(item.title),
                         hidden: false,
                       }}
                       onClick={() => {
@@ -249,7 +253,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       className="px-2.5 md:px-2"
                     >
                       {item.icon}
-                      <span>{item.title}</span>
+                      <span>{copyText(item.title)}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
@@ -267,14 +271,14 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarHeader className="gap-3.5 border-b p-4">
           <div className="flex w-full items-center justify-between">
             <div className="text-base font-medium text-foreground">
-              {activeItem?.title}
+              {copyText(activeItem?.title)}
             </div>
             <Label className="flex items-center gap-2 text-sm">
-              <span>Unreads</span>
+              <span>{copyText("Unreads")}</span>
               <Switch className="shadow-none" />
             </Label>
           </div>
-          <SidebarInput placeholder="Type to search..." />
+          <SidebarInput placeholder={copyText("Type to search...")} />
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup className="px-0">
@@ -286,12 +290,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   className="flex flex-col items-start gap-2 border-b p-4 text-sm leading-tight whitespace-nowrap last:border-b-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                 >
                   <div className="flex w-full items-center gap-2">
-                    <span>{mail.name}</span>{" "}
+                    <span>{copyText(mail.name)}</span>{" "}
                     <span className="ml-auto text-xs">{mail.date}</span>
                   </div>
-                  <span className="font-medium">{mail.subject}</span>
+                  <span className="font-medium">{copyText(mail.subject)}</span>
                   <span className="line-clamp-2 w-[260px] text-xs whitespace-break-spaces">
-                    {mail.teaser}
+                    {copyText(mail.teaser)}
                   </span>
                 </a>
               ))}

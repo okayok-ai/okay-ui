@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 import { Footprints, Waves } from "lucide-react"
 import { Bar, BarChart, XAxis } from "recharts"
 
@@ -42,14 +44,16 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartTooltipIcons() {
+  const { t } = useTranslations()
+  const chartLabels = withChartLabels(chartConfig, t)
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Tooltip - Icons</CardTitle>
-        <CardDescription>Tooltip with icons.</CardDescription>
+        <CardTitle>{t("charts.card.tooltipIcons")}</CardTitle>
+        <CardDescription>{t("charts.tooltipIcons")}</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
+        <ChartContainer config={chartLabels}>
           <BarChart accessibilityLayer data={chartData}>
             <XAxis
               dataKey="date"

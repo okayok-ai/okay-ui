@@ -1,9 +1,13 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { SignupForm } from "@/registry/bases/radix/blocks/signup-02/components/signup-form"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export default function SignupPage() {
+  const copyText = useCopy()
+
   return (
     <div className="grid min-h-svh lg:grid-cols-2">
       <div className="flex flex-col gap-4 p-6 md:p-10">
@@ -31,7 +35,7 @@ export default function SignupPage() {
       <div className="relative hidden bg-muted lg:block">
         <img
           src="/placeholder.svg"
-          alt="Image"
+          alt={copyText("Image")}
           className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
         />
       </div>

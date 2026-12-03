@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import { cn } from "cn"
 import { ChevronLeftIcon, ChevronRightIcon, SearchIcon } from "lucide-react"
@@ -121,6 +122,8 @@ const STATUS_DOT_CLASSNAME = {
 }
 
 export function ArticleDirectory() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
@@ -128,18 +131,18 @@ export function ArticleDirectory() {
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
-          <InputGroupInput type="search" placeholder="Search articles..." />
+          <InputGroupInput type="search" placeholder={copyText("Search articles...")} />
         </InputGroup>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent">
-              <TableHead>Title</TableHead>
-              <TableHead className="w-[170px]">Author</TableHead>
-              <TableHead className="w-[150px]">Issue</TableHead>
-              <TableHead className="w-[180px]">Status</TableHead>
-              <TableHead className="w-[140px]">Progress</TableHead>
+              <TableHead>{copyText("Title")}</TableHead>
+              <TableHead className="w-[170px]">{copyText("Author")}</TableHead>
+              <TableHead className="w-[150px]">{copyText("Issue")}</TableHead>
+              <TableHead className="w-[180px]">{copyText("Status")}</TableHead>
+              <TableHead className="w-[140px]">{copyText("Progress")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -148,7 +151,7 @@ export function ArticleDirectory() {
                 <TableCell>
                   <div className="flex flex-col gap-1">
                     <p className="font-heading text-xl tracking-tight text-foreground">
-                      {row.title}
+                      {copyText(row.title)}
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {row.wordProgress}
@@ -191,7 +194,7 @@ export function ArticleDirectory() {
               <PaginationLink
                 href="#"
                 size="icon-sm"
-                aria-label="Previous page"
+                aria-label={copyText("Previous page")}
               >
                 <ChevronLeftIcon className="cn-rtl-flip" />
               </PaginationLink>
@@ -204,7 +207,7 @@ export function ArticleDirectory() {
               </PaginationItem>
             ))}
             <PaginationItem>
-              <PaginationLink href="#" size="icon-sm" aria-label="Next page">
+              <PaginationLink href="#" size="icon-sm" aria-label={copyText("Next page")}>
                 <ChevronRightIcon className="cn-rtl-flip" />
               </PaginationLink>
             </PaginationItem>

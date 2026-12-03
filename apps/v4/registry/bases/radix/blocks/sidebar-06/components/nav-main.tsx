@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,6 +31,8 @@ export function NavMain({
     }[]
   }[]
 }) {
+  const copyText = useCopy()
+
   const { isMobile } = useSidebar()
 
   return (
@@ -39,7 +43,7 @@ export function NavMain({
             <SidebarMenuItem>
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
-                  {item.title}{" "}
+                  {copyText(item.title)}{" "}
                   <IconPlaceholder
                     lucide="MoreHorizontalIcon"
                     tabler="IconDots"
@@ -58,7 +62,7 @@ export function NavMain({
                 >
                   {item.items.map((item) => (
                     <DropdownMenuItem asChild key={item.title}>
-                      <a href={item.url}>{item.title}</a>
+                      <a href={item.url}>{copyText(item.title)}</a>
                     </DropdownMenuItem>
                   ))}
                 </DropdownMenuContent>

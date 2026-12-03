@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import { SidebarIcon } from "lucide-react"
 
@@ -16,6 +17,8 @@ import { Separator } from "@/registry/new-york-v4/ui/separator"
 import { useSidebar } from "@/registry/new-york-v4/ui/sidebar"
 
 export function SiteHeader() {
+  const copyText = useCopy()
+
   const { toggleSidebar } = useSidebar()
 
   return (
@@ -33,11 +36,11 @@ export function SiteHeader() {
         <Breadcrumb className="hidden sm:block">
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
+              <BreadcrumbLink href="#">{copyText("Build Your Application")}</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+              <BreadcrumbPage>{copyText("Data Fetching")}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>

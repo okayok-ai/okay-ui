@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   Avatar,
   AvatarFallback,
@@ -30,6 +32,8 @@ export function NavUser({
     avatar: string
   }
 }) {
+  const copyText = useCopy()
+
   const { isMobile } = useSidebar()
   return (
     <SidebarMenu>
@@ -40,11 +44,11 @@ export function NavUser({
             className="aria-expanded:bg-sidebar-accent aria-expanded:text-sidebar-accent-foreground md:h-8 md:p-0"
           >
             <Avatar className="h-8 w-8 rounded-lg">
-              <AvatarImage src={user.avatar} alt={user.name} />
+              <AvatarImage src={user.avatar} alt={copyText(user.name)} />
               <AvatarFallback className="rounded-lg">CN</AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-medium">{user.name}</span>
+              <span className="truncate font-medium">{copyText(user.name)}</span>
               <span className="truncate text-xs">{user.email}</span>
             </div>
             <IconPlaceholder
@@ -64,11 +68,11 @@ export function NavUser({
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={user.avatar} alt={user.name} />
+                  <AvatarImage src={user.avatar} alt={copyText(user.name)} />
                   <AvatarFallback className="rounded-lg">CN</AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user.name}</span>
+                  <span className="truncate font-medium">{copyText(user.name)}</span>
                   <span className="truncate text-xs">{user.email}</span>
                 </div>
               </div>
@@ -83,8 +87,7 @@ export function NavUser({
                   phosphor="SparkleIcon"
                   remixicon="RiSparklingLine"
                 />
-                Upgrade to Pro
-              </DropdownMenuItem>
+                {copyText("Upgrade to Pro")}</DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
@@ -96,8 +99,7 @@ export function NavUser({
                   phosphor="CheckCircleIcon"
                   remixicon="RiCheckboxCircleLine"
                 />
-                Account
-              </DropdownMenuItem>
+                {copyText("Account")}</DropdownMenuItem>
               <DropdownMenuItem>
                 <IconPlaceholder
                   lucide="CreditCardIcon"
@@ -106,8 +108,7 @@ export function NavUser({
                   phosphor="CreditCardIcon"
                   remixicon="RiBankCardLine"
                 />
-                Billing
-              </DropdownMenuItem>
+                {copyText("Billing")}</DropdownMenuItem>
               <DropdownMenuItem>
                 <IconPlaceholder
                   lucide="BellIcon"
@@ -116,8 +117,7 @@ export function NavUser({
                   phosphor="BellIcon"
                   remixicon="RiNotificationLine"
                 />
-                Notifications
-              </DropdownMenuItem>
+                {copyText("Notifications")}</DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
@@ -128,8 +128,7 @@ export function NavUser({
                 phosphor="SignOutIcon"
                 remixicon="RiLogoutBoxLine"
               />
-              Log out
-            </DropdownMenuItem>
+              {copyText("Log out")}</DropdownMenuItem>
           </DropdownMenu>
         </DropdownMenuTrigger>
       </SidebarMenuItem>

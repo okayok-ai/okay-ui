@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import * as React from "react"
 import { cn } from "cn"
@@ -36,6 +37,8 @@ interface ModelSelectorProps
 }
 
 export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
+  const copyText = useCopy()
+
   const [open, setOpen] = React.useState(false)
   const [selectedModel, setSelectedModel] = React.useState<Model>(models[0])
   const [peekedModel, setPeekedModel] = React.useState<Model>(models[0])
@@ -44,16 +47,14 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
     <div className="grid gap-3">
       <HoverCard openDelay={200}>
         <HoverCardTrigger asChild>
-          <Label htmlFor="model">Model</Label>
+          <Label htmlFor="model">{copyText("Model")}</Label>
         </HoverCardTrigger>
         <HoverCardContent
           align="start"
           className="w-[260px] text-sm"
           side="left"
         >
-          The model which will generate the completion. Some models are suitable
-          for natural language tasks, others specialize in code. Learn more.
-        </HoverCardContent>
+          {copyText("The model which will generate the completion. Some models are suitable for natural language tasks, others specialize in code. Learn more.")}</HoverCardContent>
       </HoverCard>
       <Popover open={open} onOpenChange={setOpen} {...props}>
         <PopoverTrigger asChild>
@@ -61,10 +62,10 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
             variant="outline"
             role="combobox"
             aria-expanded={open}
-            aria-label="Select a model"
+            aria-label={copyText("Select a model")}
             className="w-full justify-between"
           >
-            {selectedModel ? selectedModel.name : "Select a model..."}
+            {selectedModel ? copyText(selectedModel.name) : copyText("Select a model...")}
             <ChevronsUpDown className="text-muted-foreground" />
           </Button>
         </PopoverTrigger>
@@ -77,17 +78,16 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
               className="min-h-[280px]"
             >
               <div className="grid gap-2">
-                <h4 className="leading-none font-medium">{peekedModel.name}</h4>
+                <h4 className="leading-none font-medium">{copyText(peekedModel.name)}</h4>
                 <div className="text-sm text-muted-foreground">
-                  {peekedModel.description}
+                  {copyText(peekedModel.description)}
                 </div>
                 {peekedModel.strengths ? (
                   <div className="mt-4 grid gap-2">
                     <h5 className="text-sm leading-none font-medium">
-                      Strengths
-                    </h5>
+                      {copyText("Strengths")}</h5>
                     <ul className="text-sm text-muted-foreground">
-                      {peekedModel.strengths}
+                      {copyText(peekedModel.strengths)}
                     </ul>
                   </div>
                 ) : null}
@@ -95,8 +95,8 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
             </HoverCardContent>
             <Command loop>
               <CommandList className="h-(--cmdk-list-height) max-h-[400px]">
-                <CommandInput placeholder="Search Models..." />
-                <CommandEmpty>No Models found.</CommandEmpty>
+                <CommandInput placeholder={copyText("Search Models...")} />
+                <CommandEmpty>{copyText("No Models found.")}</CommandEmpty>
                 <HoverCardTrigger />
                 {types.map((type) => (
                   <CommandGroup key={type} heading={type}>
@@ -133,6 +133,8 @@ interface ModelItemProps {
 }
 
 function ModelItem({ model, isSelected, onSelect, onPeek }: ModelItemProps) {
+  const copyText = useCopy()
+
   const ref = React.useRef<HTMLDivElement>(null)
 
   useMutationObserver(ref, (mutations) => {
@@ -154,7 +156,7 @@ function ModelItem({ model, isSelected, onSelect, onPeek }: ModelItemProps) {
       ref={ref}
       className="data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground"
     >
-      {model.name}
+      {copyText(model.name)}
       <Check
         className={cn("ml-auto", isSelected ? "opacity-100" : "opacity-0")}
       />

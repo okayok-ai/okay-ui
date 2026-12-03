@@ -1,3 +1,5 @@
+import { getTranslator } from "@/lib/i18n/get-translator"
+import { lookupCopy } from "@/lib/i18n/copy-keys"
 import { AppSidebar } from "@/registry/new-york-v4/blocks/sidebar-09/components/app-sidebar"
 import {
   Breadcrumb,
@@ -14,7 +16,10 @@ import {
   SidebarTrigger,
 } from "@/registry/new-york-v4/ui/sidebar"
 
-export default function Page() {
+export default async function Page() {
+  const { t } = await getTranslator()
+  const copyText = (text: string) => lookupCopy(text, t)
+
   return (
     <SidebarProvider
       style={
@@ -34,11 +39,11 @@ export default function Page() {
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem className="hidden md:block">
-                <BreadcrumbLink href="#">All Inboxes</BreadcrumbLink>
+                <BreadcrumbLink href="#">{copyText("All Inboxes")}</BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator className="hidden md:block" />
               <BreadcrumbItem>
-                <BreadcrumbPage>Inbox</BreadcrumbPage>
+                <BreadcrumbPage>{copyText("Inbox")}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>

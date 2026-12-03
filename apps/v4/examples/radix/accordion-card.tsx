@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Accordion,
@@ -37,15 +39,15 @@ const items = [
 ]
 
 export default function AccordionCard() {
+  const copyText = useCopy()
+
   const { t } = useTranslations()
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
         <CardTitle>{t("examples.p65963a7f")}</CardTitle>
         <CardDescription>
-          Common questions about your account, plans, payments and
-          cancellations.
-        </CardDescription>
+          {copyText("Common questions about your account, plans, payments and cancellations.")}</CardDescription>
       </CardHeader>
       <CardContent>
         <Accordion type="single" collapsible defaultValue="plans">

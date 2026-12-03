@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import { cn } from "cn"
 import {
@@ -57,6 +58,8 @@ export function AssetGrid({
   selectedId: string
   onSelect: (id: string) => void
 }) {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
@@ -64,7 +67,7 @@ export function AssetGrid({
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
-          <InputGroupInput placeholder="Search files, tags, or metadata..." />
+          <InputGroupInput placeholder={copyText("Search files, tags, or metadata...")} />
         </InputGroup>
       </CardHeader>
       <CardContent>
@@ -115,6 +118,8 @@ function AssetGridItem({
   selected: boolean
   onSelect: () => void
 }) {
+  const copyText = useCopy()
+
   return (
     <button
       type="button"
@@ -150,7 +155,7 @@ function AssetGridItem({
         />
       </div>
       <div className="flex flex-col gap-0.5 px-0.5">
-        <p className="line-clamp-1 text-sm font-medium">{asset.name}</p>
+        <p className="line-clamp-1 text-sm font-medium">{copyText(asset.name)}</p>
         <p className="text-[0.625rem] font-semibold tracking-wider text-muted-foreground uppercase">
           {asset.date} · {asset.size}
         </p>

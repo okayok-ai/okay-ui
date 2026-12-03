@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 import * as React from "react"
 import { Label, Pie, PieChart, Sector } from "recharts"
 import type {
@@ -72,6 +74,8 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartPieInteractive() {
+  const { t } = useTranslations()
+  const chartLabels = withChartLabels(chartConfig, t)
   const id = "pie-interactive"
   const [activeMonth, setActiveMonth] = React.useState(desktopData[0].month)
 
@@ -103,22 +107,22 @@ export function ChartPieInteractive() {
 
   return (
     <Card data-chart={id} className="flex flex-col">
-      <ChartStyle id={id} config={chartConfig} />
+      <ChartStyle id={id} config={chartLabels} />
       <CardHeader className="flex-row items-start space-y-0 pb-0">
         <div className="grid gap-1">
-          <CardTitle>Pie Chart - Interactive</CardTitle>
+          <CardTitle>{t("charts.card.pieChartInteractive")}</CardTitle>
           <CardDescription>January - June 2024</CardDescription>
         </div>
         <Select value={activeMonth} onValueChange={setActiveMonth}>
           <SelectTrigger
             className="ml-auto h-7 w-[130px] rounded-lg pl-2.5"
-            aria-label="Select a value"
+            aria-label={t("charts.selectValue")}
           >
-            <SelectValue placeholder="Select month" />
+            <SelectValue placeholder={t("charts.selectMonth")} />
           </SelectTrigger>
           <SelectContent align="end" className="rounded-xl">
             {months.map((key) => {
-              const config = chartConfig[key as keyof typeof chartConfig]
+              const config = chartLabels[key as keyof typeof chartLabels]
 
               if (!config) {
                 return null
@@ -148,7 +152,7 @@ export function ChartPieInteractive() {
       <CardContent className="flex flex-1 justify-center pb-0">
         <ChartContainer
           id={id}
-          config={chartConfig}
+          config={chartLabels}
           className="mx-auto aspect-square w-full max-w-[300px]"
         >
           <PieChart>

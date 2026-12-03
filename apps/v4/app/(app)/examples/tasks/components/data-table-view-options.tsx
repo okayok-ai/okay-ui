@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import { type ReactTable, type RowData } from "@tanstack/react-table"
 import { Settings2 } from "lucide-react"
@@ -20,6 +21,8 @@ export function DataTableViewOptions<TData extends RowData>({
 }: {
   table: ReactTable<TasksTableFeatures, TData>
 }) {
+  const copyText = useCopy()
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -29,11 +32,10 @@ export function DataTableViewOptions<TData extends RowData>({
           className="ml-auto hidden h-8 lg:flex"
         >
           <Settings2 />
-          View
-        </Button>
+          {copyText("View")}</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[150px]">
-        <DropdownMenuLabel>Toggle columns</DropdownMenuLabel>
+        <DropdownMenuLabel>{copyText("Toggle columns")}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {table
           .getAllColumns()

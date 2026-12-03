@@ -17,7 +17,6 @@ import "@/app/legacy-themes.css"
 import { ComponentPreview } from "./component-preview"
 
 export const revalidate = false
-export const dynamic = "force-static"
 export const dynamicParams = false
 
 const getCachedRegistryItem = React.cache(

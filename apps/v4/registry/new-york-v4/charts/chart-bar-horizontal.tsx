@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 import { TrendingUp } from "lucide-react"
 import { Bar, BarChart, XAxis, YAxis } from "recharts"
 
@@ -37,14 +39,16 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartBarHorizontal() {
+  const { t } = useTranslations()
+  const chartLabels = withChartLabels(chartConfig, t)
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Bar Chart - Horizontal</CardTitle>
+        <CardTitle>{t("charts.card.barChartHorizontal")}</CardTitle>
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
+        <ChartContainer config={chartLabels}>
           <BarChart
             accessibilityLayer
             data={chartData}
@@ -72,10 +76,10 @@ export function ChartBarHorizontal() {
       </CardContent>
       <CardFooter className="flex-col items-start gap-2 text-sm">
         <div className="flex gap-2 leading-none font-medium">
-          Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
+          {t("charts.trendingUp")} <TrendingUp className="h-4 w-4" />
         </div>
         <div className="leading-none text-muted-foreground">
-          Showing total visitors for the last 6 months
+          {t("charts.showingLast6")}
         </div>
       </CardFooter>
     </Card>

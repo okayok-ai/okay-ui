@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   Collapsible,
   CollapsibleContent,
@@ -30,9 +32,11 @@ export function NavWorkspaces({
     }[]
   }[]
 }) {
+  const copyText = useCopy()
+
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Workspaces</SidebarGroupLabel>
+      <SidebarGroupLabel>{copyText("Workspaces")}</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
           {workspaces.map((workspace) => (
@@ -40,7 +44,7 @@ export function NavWorkspaces({
               <SidebarMenuItem>
                 <SidebarMenuButton href="#">
                   <span>{workspace.emoji}</span>
-                  <span>{workspace.name}</span>
+                  <span>{copyText(workspace.name)}</span>
                 </SidebarMenuButton>
                 <SidebarMenuAction
                   slot="trigger"
@@ -70,7 +74,7 @@ export function NavWorkspaces({
                       <SidebarMenuSubItem key={page.name}>
                         <SidebarMenuSubButton href="#">
                           <span>{page.emoji}</span>
-                          <span>{page.name}</span>
+                          <span>{copyText(page.name)}</span>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
                     ))}
@@ -88,7 +92,7 @@ export function NavWorkspaces({
                 phosphor="DotsThreeOutlineIcon"
                 remixicon="RiMoreLine"
               />
-              <span>More</span>
+              <span>{copyText("More")}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

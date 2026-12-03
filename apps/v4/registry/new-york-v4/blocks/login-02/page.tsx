@@ -1,8 +1,13 @@
+import { getTranslator } from "@/lib/i18n/get-translator"
+import { lookupCopy } from "@/lib/i18n/copy-keys"
 import { GalleryVerticalEnd } from "lucide-react"
 
 import { LoginForm } from "@/registry/new-york-v4/blocks/login-02/components/login-form"
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  const { t } = await getTranslator()
+  const copyText = (text: string) => lookupCopy(text, t)
+
   return (
     <div className="grid min-h-svh lg:grid-cols-2">
       <div className="flex flex-col gap-4 p-6 md:p-10">
@@ -23,7 +28,7 @@ export default function LoginPage() {
       <div className="relative hidden bg-muted lg:block">
         <img
           src="/placeholder.svg"
-          alt="Image"
+          alt={copyText("Image")}
           className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
         />
       </div>

@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import {
   columnFilteringFeature,
@@ -127,7 +129,8 @@ function DragHandle() {
     </Button>
   )
 }
-const columns = columnHelper.columns([
+function buildColumns(copyText: (text: string) => string) {
+  return columnHelper.columns([
   columnHelper.display({
     id: "drag",
     header: () => null,
@@ -149,24 +152,24 @@ const columns = columnHelper.columns([
     enableHiding: false,
   }),
   columnHelper.accessor("header", {
-    header: "Header",
+    header: copyText("Header"),
     cell: ({ row }) => {
       return <TableCellViewer item={row.original} />
     },
     enableHiding: false,
   }),
   columnHelper.accessor("type", {
-    header: "Section Type",
+    header: copyText("Section Type"),
     cell: ({ row }) => (
       <div className="w-32">
         <Badge variant="outline" className="px-1.5 text-muted-foreground">
-          {row.original.type}
+          {copyText(row.original.type)}
         </Badge>
       </div>
     ),
   }),
   columnHelper.accessor("status", {
-    header: "Status",
+    header: copyText("Status"),
     cell: ({ row }) => (
       <Badge variant="outline" className="px-1.5 text-muted-foreground">
         {row.original.status === "Done" ? (
@@ -187,26 +190,25 @@ const columns = columnHelper.columns([
             remixicon="RiLoader4Line"
           />
         )}
-        {row.original.status}
+        {copyText(row.original.status)}
       </Badge>
     ),
   }),
   columnHelper.accessor("target", {
-    header: () => <div className="w-full text-right">Target</div>,
+    header: () => <div className="w-full text-right">{copyText("Target")}</div>,
     cell: ({ row }) => (
       <form
         onSubmit={(e) => {
           e.preventDefault()
           toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
-            loading: `Saving ${row.original.header}`,
-            success: "Done",
-            error: "Error",
+            loading: `${copyText("Saving")} ${copyText(row.original.header)}`,
+            success: copyText("Done"),
+            error: copyText("Error"),
           })
         }}
       >
         <Label htmlFor={`${row.original.id}-target`} className="sr-only">
-          Target
-        </Label>
+          {copyText("Target")}</Label>
         <Input
           className="h-8 w-16 border-transparent bg-transparent text-right shadow-none hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent dark:hover:bg-input/30 dark:focus-visible:bg-input/30"
           defaultValue={row.original.target}
@@ -216,21 +218,20 @@ const columns = columnHelper.columns([
     ),
   }),
   columnHelper.accessor("limit", {
-    header: () => <div className="w-full text-right">Limit</div>,
+    header: () => <div className="w-full text-right">{copyText("Limit")}</div>,
     cell: ({ row }) => (
       <form
         onSubmit={(e) => {
           e.preventDefault()
           toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
-            loading: `Saving ${row.original.header}`,
-            success: "Done",
-            error: "Error",
+            loading: `${copyText("Saving")} ${copyText(row.original.header)}`,
+            success: copyText("Done"),
+            error: copyText("Error"),
           })
         }}
       >
         <Label htmlFor={`${row.original.id}-limit`} className="sr-only">
-          Limit
-        </Label>
+          {copyText("Limit")}</Label>
         <Input
           className="h-8 w-16 border-transparent bg-transparent text-right shadow-none hover:bg-input/30 focus-visible:border focus-visible:bg-background dark:bg-transparent dark:hover:bg-input/30 dark:focus-visible:bg-input/30"
           defaultValue={row.original.limit}
@@ -240,7 +241,7 @@ const columns = columnHelper.columns([
     ),
   }),
   columnHelper.accessor("reviewer", {
-    header: "Reviewer",
+    header: copyText("Reviewer"),
     cell: ({ row }) => {
       const isAssigned = row.original.reviewer !== "Assign reviewer"
       if (isAssigned) {
@@ -249,9 +250,8 @@ const columns = columnHelper.columns([
       return (
         <>
           <Label htmlFor={`${row.original.id}-reviewer`} className="sr-only">
-            Reviewer
-          </Label>
-          <Select placeholder="Assign reviewer">
+            {copyText("Reviewer")}</Label>
+          <Select placeholder={copyText("Assign reviewer")}>
             <SelectTrigger
               className="w-38 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate"
               size="sm"
@@ -288,25 +288,28 @@ const columns = columnHelper.columns([
             phosphor="DotsThreeVerticalIcon"
             remixicon="RiMore2Line"
           />
-          <span className="sr-only">Open menu</span>
+          <span className="sr-only">{copyText("Open menu")}</span>
         </Button>
         <DropdownMenu placement="bottom end" className="w-32">
-          <DropdownMenuItem>Edit</DropdownMenuItem>
-          <DropdownMenuItem>Make a copy</DropdownMenuItem>
-          <DropdownMenuItem>Favorite</DropdownMenuItem>
+          <DropdownMenuItem>{copyText("Edit")}</DropdownMenuItem>
+          <DropdownMenuItem>{copyText("Make a copy")}</DropdownMenuItem>
+          <DropdownMenuItem>{copyText("Favorite")}</DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+          <DropdownMenuItem variant="destructive">{copyText("Delete")}</DropdownMenuItem>
         </DropdownMenu>
       </DropdownMenuTrigger>
     ),
   }),
 ])
+}
 
 export function DataTable({
   data: initialData,
 }: {
   data: z.infer<typeof schema>[]
 }) {
+  const copyText = useCopy()
+
   const list = useListData({
     initialItems: initialData,
     getKey: (item) => String(item.id),
@@ -326,7 +329,7 @@ export function DataTable({
   const table = useTable({
     features,
     data,
-    columns,
+    columns: buildColumns(copyText),
     state: {
       sorting,
       columnVisibility,
@@ -371,8 +374,7 @@ export function DataTable({
     >
       <div className="flex items-center justify-between px-4 lg:px-6">
         <Label htmlFor="view-selector" className="sr-only">
-          View
-        </Label>
+          {copyText("View")}</Label>
         {/* <Select placeholder="Select a view" defaultValue="outline">
           <SelectTrigger
             className="flex w-fit @4xl/main:hidden"
@@ -391,14 +393,14 @@ export function DataTable({
           </SelectContent>
         </Select> */}
         <TabsList className="hidden **:data-[slot=badge]:size-5 **:data-[slot=badge]:rounded-full **:data-[slot=badge]:bg-muted-foreground/30 **:data-[slot=badge]:px-1 @4xl/main:flex">
-          <TabsTrigger id="outline">Outline</TabsTrigger>
+          <TabsTrigger id="outline">{copyText("Outline")}</TabsTrigger>
           <TabsTrigger id="past-performance">
-            Past Performance <Badge variant="secondary">3</Badge>
+            {copyText("Past Performance")} <Badge variant="secondary">3</Badge>
           </TabsTrigger>
           <TabsTrigger id="key-personnel">
-            Key Personnel <Badge variant="secondary">2</Badge>
+            {copyText("Key Personnel")} <Badge variant="secondary">2</Badge>
           </TabsTrigger>
-          <TabsTrigger id="focus-documents">Focus Documents</TabsTrigger>
+          <TabsTrigger id="focus-documents">{copyText("Focus Documents")}</TabsTrigger>
         </TabsList>
         <div className="flex items-center gap-2">
           {/* <DropdownMenuTrigger>
@@ -473,7 +475,7 @@ export function DataTable({
               phosphor="PlusIcon"
               remixicon="RiAddLine"
             />
-            <span className="hidden lg:inline">Add Section</span>
+            <span className="hidden lg:inline">{copyText("Add Section")}</span>
           </Button>
         </div>
       </div>
@@ -483,7 +485,7 @@ export function DataTable({
       >
         <div className="overflow-hidden rounded-lg border">
           <Table
-            aria-label="Tasks"
+            aria-label={copyText("Tasks")}
             dragAndDropHooks={dragAndDropHooks}
             selectionMode="multiple"
             onSelectionChange={(selection) => {
@@ -549,16 +551,15 @@ export function DataTable({
         </div>
         <div className="flex items-center justify-between px-4">
           <div className="hidden flex-1 text-sm text-muted-foreground lg:flex">
-            {table.getFilteredSelectedRowModel().rows.length} of{" "}
-            {table.getFilteredRowModel().rows.length} row(s) selected.
-          </div>
+            {copyText("{selected} of {total} row(s) selected.")
+              .replace("{selected}", String(table.getFilteredSelectedRowModel().rows.length))
+              .replace("{total}", String(table.getFilteredRowModel().rows.length))}</div>
           <div className="flex w-full items-center gap-8 lg:w-fit">
             <div className="hidden items-center gap-2 lg:flex">
               <Label htmlFor="rows-per-page" className="text-sm font-medium">
-                Rows per page
-              </Label>
+                {copyText("Rows per page")}</Label>
               <Select
-                aria-label="Rows per page"
+                aria-label={copyText("Rows per page")}
                 placeholder={`${table.state.pagination.pageSize}`}
                 value={`${table.state.pagination.pageSize}`}
                 onChange={(value) => {
@@ -580,8 +581,9 @@ export function DataTable({
               </Select>
             </div>
             <div className="flex w-fit items-center justify-center text-sm font-medium">
-              Page {table.state.pagination.pageIndex + 1} of{" "}
-              {table.getPageCount()}
+              {copyText("Page {current} of {total}")
+                .replace("{current}", String(table.state.pagination.pageIndex + 1))
+                .replace("{total}", String(table.getPageCount()))}
             </div>
             <div className="ml-auto flex items-center gap-2 lg:ml-0">
               <Button
@@ -590,7 +592,7 @@ export function DataTable({
                 onPress={() => table.setPageIndex(0)}
                 isDisabled={!table.getCanPreviousPage()}
               >
-                <span className="sr-only">Go to first page</span>
+                <span className="sr-only">{copyText("Go to first page")}</span>
                 <IconPlaceholder
                   lucide="ChevronsLeftIcon"
                   tabler="IconChevronsLeft"
@@ -606,7 +608,7 @@ export function DataTable({
                 onPress={() => table.previousPage()}
                 isDisabled={!table.getCanPreviousPage()}
               >
-                <span className="sr-only">Go to previous page</span>
+                <span className="sr-only">{copyText("Go to previous page")}</span>
                 <IconPlaceholder
                   lucide="ChevronLeftIcon"
                   tabler="IconChevronLeft"
@@ -622,7 +624,7 @@ export function DataTable({
                 onPress={() => table.nextPage()}
                 isDisabled={!table.getCanNextPage()}
               >
-                <span className="sr-only">Go to next page</span>
+                <span className="sr-only">{copyText("Go to next page")}</span>
                 <IconPlaceholder
                   lucide="ChevronRightIcon"
                   tabler="IconChevronRight"
@@ -638,7 +640,7 @@ export function DataTable({
                 onPress={() => table.setPageIndex(table.getPageCount() - 1)}
                 isDisabled={!table.getCanNextPage()}
               >
-                <span className="sr-only">Go to last page</span>
+                <span className="sr-only">{copyText("Go to last page")}</span>
                 <IconPlaceholder
                   lucide="ChevronsRightIcon"
                   tabler="IconChevronsRight"
@@ -695,17 +697,21 @@ const chartData = [
     mobile: 140,
   },
 ]
-const chartConfig = {
+function buildChartConfig(copyText: (text: string) => string) {
+  return {
   desktop: {
-    label: "Desktop",
+    label: copyText("Desktop"),
     color: "var(--primary)",
   },
   mobile: {
-    label: "Mobile",
+    label: copyText("Mobile"),
     color: "var(--primary)",
   },
 } satisfies ChartConfig
+}
 function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
+  const copyText = useCopy()
+
   const isMobile = useIsMobile()
   return (
     <Drawer swipeDirection={isMobile ? "down" : "right"}>
@@ -717,19 +723,18 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
           />
         }
       >
-        {item.header}
+        {copyText(item.header)}
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader className="gap-1">
-          <DrawerTitle>{item.header}</DrawerTitle>
+          <DrawerTitle>{copyText(item.header)}</DrawerTitle>
           <DrawerDescription>
-            Showing total visitors for the last 6 months
-          </DrawerDescription>
+            {copyText("Showing total visitors for the last 6 months")}</DrawerDescription>
         </DrawerHeader>
         <div className="flex flex-col gap-4 overflow-y-auto px-4 text-sm">
           {!isMobile && (
             <>
-              <ChartContainer config={chartConfig}>
+              <ChartContainer config={buildChartConfig(copyText)}>
                 <AreaChart
                   accessibilityLayer
                   data={chartData}
@@ -772,7 +777,7 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
               <Separator />
               <div className="grid gap-2">
                 <div className="flex gap-2 leading-none font-medium">
-                  Trending up by 5.2% this month{" "}
+                  {copyText("Trending up by 5.2% this month")}{" "}
                   <IconPlaceholder
                     lucide="TrendingUpIcon"
                     tabler="IconTrendingUp"
@@ -783,25 +788,22 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                   />
                 </div>
                 <div className="text-muted-foreground">
-                  Showing total visitors for the last 6 months. This is just
-                  some random text to test the layout. It spans multiple lines
-                  and should wrap around.
-                </div>
+                  {copyText("Showing total visitors for the last 6 months. This is just some random text to test the layout. It spans multiple lines and should wrap around.")}</div>
               </div>
               <Separator />
             </>
           )}
           <form className="flex flex-col gap-4">
             <div className="flex flex-col gap-3">
-              <Label htmlFor="header">Header</Label>
+              <Label htmlFor="header">{copyText("Header")}</Label>
               <Input id="header" defaultValue={item.header} />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="flex flex-col gap-3">
-                <Label htmlFor="type">Type</Label>
+                <Label htmlFor="type">{copyText("Type")}</Label>
                 <Select
-                  placeholder="Select a type"
-                  aria-label="Type"
+                  placeholder={copyText("Select a type")}
+                  aria-label={copyText("Type")}
                   defaultValue={item.type}
                 >
                   <SelectTrigger id="type" className="w-full">
@@ -810,30 +812,29 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                   <SelectContent>
                     <SelectGroup>
                       <SelectItem id="Table of Contents">
-                        Table of Contents
-                      </SelectItem>
+                        {copyText("Table of Contents")}</SelectItem>
                       <SelectItem id="Executive Summary">
                         Executive Summary
                       </SelectItem>
                       <SelectItem id="Technical Approach">
                         Technical Approach
                       </SelectItem>
-                      <SelectItem id="Design">Design</SelectItem>
-                      <SelectItem id="Capabilities">Capabilities</SelectItem>
+                      <SelectItem id="Design">{copyText("Design")}</SelectItem>
+                      <SelectItem id="Capabilities">{copyText("Capabilities")}</SelectItem>
                       <SelectItem id="Focus Documents">
                         Focus Documents
                       </SelectItem>
-                      <SelectItem id="Narrative">Narrative</SelectItem>
+                      <SelectItem id="Narrative">{copyText("Narrative")}</SelectItem>
                       <SelectItem id="Cover Page">Cover Page</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>
               </div>
               <div className="flex flex-col gap-3">
-                <Label htmlFor="status">Status</Label>
+                <Label htmlFor="status">{copyText("Status")}</Label>
                 <Select
-                  aria-label="Status"
-                  placeholder="Select a status"
+                  aria-label={copyText("Status")}
+                  placeholder={copyText("Select a status")}
                   defaultValue={item.status}
                 >
                   <SelectTrigger id="status" className="w-full">
@@ -841,7 +842,7 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      <SelectItem id="Done">Done</SelectItem>
+                      <SelectItem id="Done">{copyText("Done")}</SelectItem>
                       <SelectItem id="In Progress">In Progress</SelectItem>
                       <SelectItem id="Not Started">Not Started</SelectItem>
                     </SelectGroup>
@@ -851,19 +852,19 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="flex flex-col gap-3">
-                <Label htmlFor="target">Target</Label>
+                <Label htmlFor="target">{copyText("Target")}</Label>
                 <Input id="target" defaultValue={item.target} />
               </div>
               <div className="flex flex-col gap-3">
-                <Label htmlFor="limit">Limit</Label>
+                <Label htmlFor="limit">{copyText("Limit")}</Label>
                 <Input id="limit" defaultValue={item.limit} />
               </div>
             </div>
             <div className="flex flex-col gap-3">
-              <Label htmlFor="reviewer">Reviewer</Label>
+              <Label htmlFor="reviewer">{copyText("Reviewer")}</Label>
               <Select
-                aria-label="Reviewer"
-                placeholder="Select a reviewer"
+                aria-label={copyText("Reviewer")}
+                placeholder={copyText("Select a reviewer")}
                 defaultValue={item.reviewer}
               >
                 <SelectTrigger id="reviewer" className="w-full">
@@ -883,8 +884,8 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
           </form>
         </div>
         <DrawerFooter>
-          <Button>Submit</Button>
-          <DrawerClose render={<Button variant="outline" />}>Done</DrawerClose>
+          <Button>{copyText("Submit")}</Button>
+          <DrawerClose render={<Button variant="outline" />}>{copyText("Done")}</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

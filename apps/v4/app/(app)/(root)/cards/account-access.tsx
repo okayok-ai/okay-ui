@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   AlertCircleIcon,
   ArrowRight01Icon,
@@ -25,18 +28,19 @@ import {
 } from "@/styles/base-rhea/ui/item"
 
 export function AccountAccess() {
+  const { t } = useTranslations()
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Account Access</CardTitle>
-        <CardDescription>
-          Update your credentials or re-authenticate.
+        <CardTitle>{t("homeCards.accountAccess")}</CardTitle>
+<CardDescription>
+          {t("homeCards.accountAccessDescription")}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="email-address">Email Address</FieldLabel>
+            <FieldLabel htmlFor="email-address">{t("homeCards.emailAddress")}</FieldLabel>
             <Input
               id="email-address"
               type="email"
@@ -46,13 +50,13 @@ export function AccountAccess() {
           <Field>
             <div className="flex items-center justify-between">
               <FieldLabel htmlFor="current-password">
-                Current Password
+                {t("homeCards.currentPassword")}
               </FieldLabel>
               <a
                 href="#"
                 className="text-xs font-medium tracking-wider text-muted-foreground uppercase hover:text-foreground"
               >
-                Forgot?
+                {t("homeCards.forgot")}
               </a>
             </div>
             <Input
@@ -66,7 +70,7 @@ export function AccountAccess() {
       <CardFooter className="flex-col gap-4">
         <Button className="w-full">
           <HugeiconsIcon icon={SquareLock02Icon} strokeWidth={2} />
-          Update Security
+          {t("homeCards.updateSecurity")}
         </Button>
         <Item variant="muted" render={<a href="#" />}>
           <ItemMedia variant="icon">
@@ -77,9 +81,9 @@ export function AccountAccess() {
             />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>Danger Zone</ItemTitle>
+<ItemTitle>{t("homeCards.dangerZone")}</ItemTitle>
             <ItemDescription className="line-clamp-1">
-              Archive account and remove catalog
+              {t("homeCards.archiveAccount")}
             </ItemDescription>
           </ItemContent>
           <HugeiconsIcon

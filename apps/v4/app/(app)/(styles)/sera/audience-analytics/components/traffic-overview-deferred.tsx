@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import * as React from "react"
 import dynamic from "next/dynamic"
@@ -31,14 +32,14 @@ export function TrafficOverviewDeferred({
 }
 
 function TrafficOverviewFallback() {
+  const copyText = useCopy()
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-2xl">Traffic Overview</CardTitle>
+        <CardTitle className="text-2xl">{copyText("Traffic Overview")}</CardTitle>
         <CardDescription>
-          Traffic for the last 30 days has increased by 12.4% compared to the
-          previous period.
-        </CardDescription>
+          {copyText("Traffic for the last 30 days has increased by 12.4% compared to the previous period.")}</CardDescription>
       </CardHeader>
       <CardContent>
         <div

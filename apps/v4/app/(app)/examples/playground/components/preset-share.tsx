@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Copy } from "lucide-react"
 
 import { Button } from "@/registry/new-york-v4/ui/button"
@@ -10,23 +13,22 @@ import {
 } from "@/registry/new-york-v4/ui/popover"
 
 export function PresetShare() {
+  const copyText = useCopy()
+
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="secondary">Share</Button>
+        <Button variant="secondary">{copyText("Share")}</Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="flex w-[520px] flex-col gap-4">
         <div className="flex flex-col gap-1 text-center sm:text-left">
-          <h3 className="text-lg font-semibold">Share preset</h3>
+          <h3 className="text-lg font-semibold">{copyText("Share preset")}</h3>
           <p className="text-sm text-muted-foreground">
-            Anyone who has this link and an OpenAI account will be able to view
-            this.
-          </p>
+            {copyText("Anyone who has this link and an OpenAI account will be able to view this.")}</p>
         </div>
         <div className="relative flex-1">
           <Label htmlFor="link" className="sr-only">
-            Link
-          </Label>
+            {copyText("Link")}</Label>
           <Input
             id="link"
             defaultValue="https://platform.openai.com/playground/p/7bbKYQvsVkNmVb8NGcdUOLae?model=text-davinci-003"
@@ -39,7 +41,7 @@ export function PresetShare() {
             variant="ghost"
             className="absolute top-1 right-1 size-7"
           >
-            <span className="sr-only">Copy</span>
+            <span className="sr-only">{copyText("Copy")}</span>
             <Copy className="size-3.5" />
           </Button>
         </div>

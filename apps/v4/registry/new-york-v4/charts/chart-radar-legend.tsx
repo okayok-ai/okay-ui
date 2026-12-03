@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 import { TrendingUp } from "lucide-react"
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts"
 
@@ -43,17 +45,19 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartRadarLegend() {
+  const { t } = useTranslations()
+  const chartLabels = withChartLabels(chartConfig, t)
   return (
     <Card>
       <CardHeader className="items-center">
-        <CardTitle>Radar Chart - Legend</CardTitle>
+        <CardTitle>{t("charts.card.radarChartLegend")}</CardTitle>
         <CardDescription>
-          Showing total visitors for the last 6 months
+          {t("charts.showingLast6")}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer
-          config={chartConfig}
+          config={chartLabels}
           className="mx-auto aspect-square max-h-[250px]"
         >
           <RadarChart
@@ -83,7 +87,7 @@ export function ChartRadarLegend() {
       </CardContent>
       <CardFooter className="flex-col gap-2 pt-4 text-sm">
         <div className="flex items-center gap-2 leading-none font-medium">
-          Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
+          {t("charts.trendingUp")} <TrendingUp className="h-4 w-4" />
         </div>
         <div className="flex items-center gap-2 leading-none text-muted-foreground">
           January - June 2024

@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import {
@@ -178,15 +180,16 @@ const data = {
 }
 
 export function SettingsDialog() {
+  const copyText = useCopy()
+
   const [open, setOpen] = React.useState(true)
   return (
     <DialogTrigger isOpen={open} onOpenChange={setOpen}>
-      <Button size="sm">Open Dialog</Button>
+      <Button size="sm">{copyText("Open Dialog")}</Button>
       <Dialog className="overflow-hidden p-0 md:max-h-[500px] md:max-w-[700px] lg:max-w-[800px]">
-        <DialogTitle className="sr-only">Settings</DialogTitle>
+        <DialogTitle className="sr-only">{copyText("Settings")}</DialogTitle>
         <DialogDescription className="sr-only">
-          Customize your settings here.
-        </DialogDescription>
+          {copyText("Customize your settings here.")}</DialogDescription>
         <SidebarProvider className="items-start">
           <Sidebar collapsible="none" className="hidden md:flex">
             <SidebarContent>
@@ -200,7 +203,7 @@ export function SettingsDialog() {
                           href="#"
                         >
                           {item.icon}
-                          <span>{item.name}</span>
+                          <span>{copyText(item.name)}</span>
                         </SidebarMenuButton>
                       </SidebarMenuItem>
                     ))}
@@ -215,10 +218,10 @@ export function SettingsDialog() {
                 <Breadcrumb>
                   <BreadcrumbList>
                     <BreadcrumbItem className="hidden md:inline-flex">
-                      <BreadcrumbLink href="#">Settings</BreadcrumbLink>
+                      <BreadcrumbLink href="#">{copyText("Settings")}</BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbItem>
-                      <BreadcrumbPage>Messages & media</BreadcrumbPage>
+                      <BreadcrumbPage>{copyText("Messages & media")}</BreadcrumbPage>
                     </BreadcrumbItem>
                   </BreadcrumbList>
                 </Breadcrumb>

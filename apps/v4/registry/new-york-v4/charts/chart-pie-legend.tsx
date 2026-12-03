@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 import { Pie, PieChart } from "recharts"
 
 import {
@@ -53,15 +55,17 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartPieLegend() {
+  const { t } = useTranslations()
+  const chartLabels = withChartLabels(chartConfig, t)
   return (
     <Card className="flex flex-col">
       <CardHeader className="items-center pb-0">
-        <CardTitle>Pie Chart - Legend</CardTitle>
+        <CardTitle>{t("charts.card.pieChartLegend")}</CardTitle>
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer
-          config={chartConfig}
+          config={chartLabels}
           className="mx-auto aspect-square max-h-[300px]"
         >
           <PieChart>

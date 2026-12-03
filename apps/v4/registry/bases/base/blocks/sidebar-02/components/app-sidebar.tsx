@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import { SearchForm } from "@/registry/bases/base/blocks/sidebar-02/components/search-form"
@@ -165,6 +167,8 @@ const data = {
   ],
 }
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const copyText = useCopy()
+
   return (
     <Sidebar {...props}>
       <SidebarHeader>
@@ -179,7 +183,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         {data.navMain.map((item) => (
           <Collapsible
             key={item.title}
-            title={item.title}
+            title={copyText(item.title)}
             defaultOpen
             className="group/collapsible"
           >
@@ -188,7 +192,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 className="group/label text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                 render={<CollapsibleTrigger />}
               >
-                {item.title}{" "}
+                {copyText(item.title)}{" "}
                 <IconPlaceholder
                   lucide="ChevronRightIcon"
                   tabler="IconChevronRight"
@@ -207,7 +211,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                           isActive={item.isActive}
                           render={<a href={item.url} />}
                         >
-                          {item.title}
+                          {copyText(item.title)}
                         </SidebarMenuButton>
                       </SidebarMenuItem>
                     ))}

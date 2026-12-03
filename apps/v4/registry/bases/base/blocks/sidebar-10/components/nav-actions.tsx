@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import { Button } from "@/registry/bases/base/ui/button"
@@ -186,6 +188,8 @@ const data = [
   ],
 ]
 export function NavActions() {
+  const copyText = useCopy()
+
   const [isOpen, setIsOpen] = React.useState(false)
   React.useEffect(() => {
     setIsOpen(true)
@@ -193,8 +197,7 @@ export function NavActions() {
   return (
     <div className="flex items-center gap-2 text-sm">
       <div className="hidden font-medium text-muted-foreground md:inline-block">
-        Edit Oct 08
-      </div>
+        {copyText("Edit Oct 08")}</div>
       <Button variant="ghost" size="icon" className="h-7 w-7">
         <IconPlaceholder
           lucide="StarIcon"
@@ -235,7 +238,7 @@ export function NavActions() {
                       {group.map((item, index) => (
                         <SidebarMenuItem key={index}>
                           <SidebarMenuButton>
-                            {item.icon} <span>{item.label}</span>
+                            {item.icon} <span>{copyText(item.label)}</span>
                           </SidebarMenuButton>
                         </SidebarMenuItem>
                       ))}

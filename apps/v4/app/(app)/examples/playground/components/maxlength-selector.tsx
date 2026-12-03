@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import * as React from "react"
 import type { Slider as SliderPrimitive } from "radix-ui"
@@ -18,6 +19,8 @@ interface MaxLengthSelectorProps {
 }
 
 export function MaxLengthSelector({ defaultValue }: MaxLengthSelectorProps) {
+  const copyText = useCopy()
+
   const [value, setValue] = React.useState(defaultValue)
 
   return (
@@ -26,7 +29,7 @@ export function MaxLengthSelector({ defaultValue }: MaxLengthSelectorProps) {
         <HoverCardTrigger asChild>
           <div className="grid gap-4">
             <div className="flex items-center justify-between">
-              <Label htmlFor="maxlength">Maximum Length</Label>
+              <Label htmlFor="maxlength">{copyText("Maximum Length")}</Label>
               <span className="w-12 rounded-md border border-transparent px-2 py-0.5 text-right text-sm text-muted-foreground hover:border-border">
                 {value}
               </span>
@@ -37,7 +40,7 @@ export function MaxLengthSelector({ defaultValue }: MaxLengthSelectorProps) {
               defaultValue={value}
               step={10}
               onValueChange={setValue}
-              aria-label="Maximum Length"
+              aria-label={copyText("Maximum Length")}
             />
           </div>
         </HoverCardTrigger>
@@ -46,10 +49,7 @@ export function MaxLengthSelector({ defaultValue }: MaxLengthSelectorProps) {
           className="w-[260px] text-sm"
           side="left"
         >
-          The maximum number of tokens to generate. Requests can use up to 2,048
-          or 4,000 tokens, shared between prompt and completion. The exact limit
-          varies by model.
-        </HoverCardContent>
+          {copyText("The maximum number of tokens to generate. Requests can use up to 2,048 or 4,000 tokens, shared between prompt and completion. The exact limit varies by model.")}</HoverCardContent>
       </HoverCard>
     </div>
   )

@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import * as React from "react"
 import type { Slider as SliderPrimitive } from "radix-ui"
@@ -20,6 +21,8 @@ interface TemperatureSelectorProps {
 export function TemperatureSelector({
   defaultValue,
 }: TemperatureSelectorProps) {
+  const copyText = useCopy()
+
   const [value, setValue] = React.useState(defaultValue)
 
   return (
@@ -28,7 +31,7 @@ export function TemperatureSelector({
         <HoverCardTrigger asChild>
           <div className="grid gap-4">
             <div className="flex items-center justify-between">
-              <Label htmlFor="temperature">Temperature</Label>
+              <Label htmlFor="temperature">{copyText("Temperature")}</Label>
               <span className="w-12 rounded-md border border-transparent px-2 py-0.5 text-right text-sm text-muted-foreground hover:border-border">
                 {value}
               </span>
@@ -39,7 +42,7 @@ export function TemperatureSelector({
               defaultValue={value}
               step={0.1}
               onValueChange={setValue}
-              aria-label="Temperature"
+              aria-label={copyText("Temperature")}
             />
           </div>
         </HoverCardTrigger>
@@ -48,10 +51,7 @@ export function TemperatureSelector({
           className="w-[260px] text-sm"
           side="left"
         >
-          Controls randomness: lowering results in less random completions. As
-          the temperature approaches zero, the model will become deterministic
-          and repetitive.
-        </HoverCardContent>
+          {copyText("Controls randomness: lowering results in less random completions. As the temperature approaches zero, the model will become deterministic and repetitive.")}</HoverCardContent>
       </HoverCard>
     </div>
   )

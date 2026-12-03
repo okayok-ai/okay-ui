@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { AppSidebar } from "@/registry/bases/radix/blocks/sidebar-09/components/app-sidebar"
 import {
   Breadcrumb,
@@ -15,6 +19,8 @@ import {
 } from "@/registry/bases/radix/ui/sidebar"
 
 export default function Page() {
+  const copyText = useCopy()
+
   return (
     <SidebarProvider
       style={
@@ -34,11 +40,11 @@ export default function Page() {
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem className="hidden md:block">
-                <BreadcrumbLink href="#">All Inboxes</BreadcrumbLink>
+                <BreadcrumbLink href="#">{copyText("All Inboxes")}</BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator className="hidden md:block" />
               <BreadcrumbItem>
-                <BreadcrumbPage>Inbox</BreadcrumbPage>
+                <BreadcrumbPage>{copyText("Inbox")}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>

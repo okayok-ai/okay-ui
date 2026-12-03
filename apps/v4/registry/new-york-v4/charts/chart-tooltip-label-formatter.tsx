@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 import { Bar, BarChart, XAxis } from "recharts"
 
 import {
@@ -39,14 +41,16 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartTooltipLabelFormatter() {
+  const { t } = useTranslations()
+  const chartLabels = withChartLabels(chartConfig, t)
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Tooltip - Label Formatter</CardTitle>
-        <CardDescription>Tooltip with label formatter.</CardDescription>
+        <CardTitle>{t("charts.card.tooltipLabelFormatter")}</CardTitle>
+        <CardDescription>{t("charts.tooltipLabelFormatter")}</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
+        <ChartContainer config={chartLabels}>
           <BarChart accessibilityLayer data={chartData}>
             <XAxis
               dataKey="date"

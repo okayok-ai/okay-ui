@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { Plus } from "lucide-react"
 
@@ -40,6 +43,8 @@ const data = {
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const copyText = useCopy()
+
   return (
     <Sidebar {...props}>
       <SidebarHeader className="h-16 border-b border-sidebar-border">
@@ -55,7 +60,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <SidebarMenuButton>
               <Plus />
-              <span>New Calendar</span>
+              <span>{copyText("New Calendar")}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

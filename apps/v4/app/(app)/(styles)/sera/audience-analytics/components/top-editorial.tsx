@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import * as React from "react"
 import { ArrowDownIcon, MoreHorizontalIcon } from "lucide-react"
@@ -140,6 +141,8 @@ export function TopEditorial({
   selectedMetric = "views",
   ...props
 }: TopEditorialProps) {
+  const copyText = useCopy()
+
   const [visibleCount, setVisibleCount] = React.useState(5)
   const [isLoadingMore, setIsLoadingMore] = React.useState(false)
   const hasMoreRows = visibleCount < EDITORIAL_ROWS.length
@@ -163,11 +166,11 @@ export function TopEditorial({
       <CardHeader>
         <div className="flex flex-col gap-(--gap) sm:flex-row">
           <div className="flex flex-col gap-1.5">
-            <CardTitle className="text-2xl">Top Editorials</CardTitle>
-            <CardDescription>Ranked by engagement</CardDescription>
+            <CardTitle className="text-2xl">{copyText("Top Editorials")}</CardTitle>
+            <CardDescription>{copyText("Ranked by engagement")}</CardDescription>
           </div>
           <ToggleGroup
-            aria-label="Top editorials metric selector"
+            aria-label={copyText("Top editorials metric selector")}
             value={[selectedMetric]}
             variant="outline"
             className="w-full sm:ml-auto sm:w-fit"
@@ -187,11 +190,11 @@ export function TopEditorial({
           <TableHeader>
             <TableRow>
               <TableHead>#</TableHead>
-              <TableHead>Title</TableHead>
-              <TableHead>Published</TableHead>
-              <TableHead>Page Views</TableHead>
-              <TableHead>Read Time</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead>{copyText("Title")}</TableHead>
+              <TableHead>{copyText("Published")}</TableHead>
+              <TableHead>{copyText("Page Views")}</TableHead>
+              <TableHead>{copyText("Read Time")}</TableHead>
+              <TableHead className="text-right">{copyText("Actions")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -203,10 +206,10 @@ export function TopEditorial({
                 <TableCell>
                   <div className="flex flex-col gap-2">
                     <p className="font-heading text-xl tracking-tight text-foreground">
-                      {row.title}
+                      {copyText(row.title)}
                     </p>
                     <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                      By {row.author}
+                      {copyText("By")}{row.author}
                     </p>
                   </div>
                 </TableCell>
@@ -217,16 +220,15 @@ export function TopEditorial({
                   <DropdownMenu>
                     <DropdownMenuTrigger
                       render={<Button variant="ghost" size="icon-xs" />}
-                      aria-label={`Open actions for ${row.title}`}
+                      aria-label={`Open actions for ${copyText(row.title)}`}
                     >
                       <MoreHorizontalIcon />
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
-                      <DropdownMenuItem>Publish</DropdownMenuItem>
+                      <DropdownMenuItem>{copyText("Edit")}</DropdownMenuItem>
+                      <DropdownMenuItem>{copyText("Publish")}</DropdownMenuItem>
                       <DropdownMenuItem variant="destructive">
-                        Delete
-                      </DropdownMenuItem>
+                        {copyText("Delete")}</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
@@ -243,7 +245,7 @@ export function TopEditorial({
             onClick={handleLoadMore}
             disabled={isLoadingMore}
           >
-            Load more content{" "}
+            {copyText("Load more content")}{" "}
             {isLoadingMore ? (
               <Spinner data-icon="inline-end" />
             ) : (

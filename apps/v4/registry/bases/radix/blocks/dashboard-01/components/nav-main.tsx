@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/bases/radix/ui/button"
 import {
   SidebarGroup,
@@ -19,13 +21,15 @@ export function NavMain({
     icon?: React.ReactNode
   }[]
 }) {
+  const copyText = useCopy()
+
   return (
     <SidebarGroup>
       <SidebarGroupContent className="flex flex-col gap-2">
         <SidebarMenu>
           <SidebarMenuItem className="flex items-center gap-2">
             <SidebarMenuButton
-              tooltip="Quick Create"
+              tooltip={copyText("Quick Create")}
               className="min-w-8 bg-primary text-primary-foreground duration-200 ease-linear hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground"
             >
               <IconPlaceholder
@@ -35,7 +39,7 @@ export function NavMain({
                 phosphor="PlusCircleIcon"
                 remixicon="RiAddCircleFill"
               />
-              <span>Quick Create</span>
+              <span>{copyText("Quick Create")}</span>
             </SidebarMenuButton>
             <Button
               size="icon"
@@ -49,16 +53,16 @@ export function NavMain({
                 phosphor="EnvelopeIcon"
                 remixicon="RiMailLine"
               />
-              <span className="sr-only">Inbox</span>
+              <span className="sr-only">{copyText("Inbox")}</span>
             </Button>
           </SidebarMenuItem>
         </SidebarMenu>
         <SidebarMenu>
           {items.map((item) => (
             <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton tooltip={item.title}>
+              <SidebarMenuButton tooltip={copyText(item.title)}>
                 {item.icon}
-                <span>{item.title}</span>
+                <span>{copyText(item.title)}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}

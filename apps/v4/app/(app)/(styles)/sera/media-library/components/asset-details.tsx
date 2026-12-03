@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   DownloadIcon,
   FileTextIcon,
@@ -28,6 +31,8 @@ const TYPE_LABEL: Record<AssetType, string> = {
 }
 
 export function AssetDetails({ asset }: { asset: Asset }) {
+  const copyText = useCopy()
+
   return (
     <Card className="gap-0">
       <CardContent className="flex flex-col gap-6">
@@ -41,27 +46,24 @@ export function AssetDetails({ asset }: { asset: Asset }) {
           )}
         </div>
         <h2 className="line-clamp-2 font-heading text-xl tracking-wide">
-          {asset.name}
+          {copyText(asset.name)}
         </h2>
         <Separator />
         <dl className="flex flex-col gap-5 text-sm">
           <div className="flex flex-col gap-1.5">
             <dt className="text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
-              Asset Type
-            </dt>
+              {copyText("Asset Type")}</dt>
             <dd>{TYPE_LABEL[asset.type]}</dd>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="flex flex-col gap-1.5">
               <dt className="text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
-                Dimensions
-              </dt>
+                {copyText("Dimensions")}</dt>
               <dd>{asset.dimensions}</dd>
             </div>
             <div className="flex flex-col gap-1.5">
               <dt className="text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
-                File Size
-              </dt>
+                {copyText("File Size")}</dt>
               <dd>{asset.size}</dd>
             </div>
           </div>
@@ -70,9 +72,8 @@ export function AssetDetails({ asset }: { asset: Asset }) {
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <h3 className="text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
-              Tags
-            </h3>
-            <Button variant="ghost" size="icon-xs" aria-label="Add tag">
+              {copyText("Tags")}</h3>
+            <Button variant="ghost" size="icon-xs" aria-label={copyText("Add tag")}>
               <PlusIcon />
             </Button>
           </div>
@@ -85,13 +86,12 @@ export function AssetDetails({ asset }: { asset: Asset }) {
         <Separator />
         <div className="flex flex-col gap-3">
           <h3 className="text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
-            Used In
-          </h3>
+            {copyText("Used In")}</h3>
           <div className="flex flex-col gap-2">
             {asset.usedIn.map((usage) => (
               <Item key={usage.title} variant="outline">
                 <ItemContent>
-                  <ItemTitle>{usage.title}</ItemTitle>
+                  <ItemTitle>{copyText(usage.title)}</ItemTitle>
                   <ItemDescription>{usage.role}</ItemDescription>
                 </ItemContent>
               </Item>
@@ -102,8 +102,7 @@ export function AssetDetails({ asset }: { asset: Asset }) {
       <CardFooter className="mt-6 border-t pt-6">
         <Button className="w-full">
           <DownloadIcon data-icon="inline-start" />
-          Download
-        </Button>
+          {copyText("Download")}</Button>
       </CardFooter>
     </Card>
   )

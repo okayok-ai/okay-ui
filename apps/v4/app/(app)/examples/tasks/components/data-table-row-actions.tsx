@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import { type Row, type RowData } from "@tanstack/react-table"
 import { MoreHorizontal } from "lucide-react"
@@ -29,6 +30,8 @@ interface DataTableRowActionsProps<TData extends RowData> {
 export function DataTableRowActions<TData extends RowData>({
   row,
 }: DataTableRowActionsProps<TData>) {
+  const copyText = useCopy()
+
   const task = taskSchema.parse(row.original)
 
   return (
@@ -40,21 +43,21 @@ export function DataTableRowActions<TData extends RowData>({
           className="size-8 data-[state=open]:bg-muted"
         >
           <MoreHorizontal />
-          <span className="sr-only">Open menu</span>
+          <span className="sr-only">{copyText("Open menu")}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[160px]">
-        <DropdownMenuItem>Edit</DropdownMenuItem>
-        <DropdownMenuItem>Make a copy</DropdownMenuItem>
-        <DropdownMenuItem>Favorite</DropdownMenuItem>
+        <DropdownMenuItem>{copyText("Edit")}</DropdownMenuItem>
+        <DropdownMenuItem>{copyText("Make a copy")}</DropdownMenuItem>
+        <DropdownMenuItem>{copyText("Favorite")}</DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuSub>
-          <DropdownMenuSubTrigger>Labels</DropdownMenuSubTrigger>
+          <DropdownMenuSubTrigger>{copyText("Labels")}</DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
             <DropdownMenuRadioGroup value={task.label}>
               {labels.map((label) => (
                 <DropdownMenuRadioItem key={label.value} value={label.value}>
-                  {label.label}
+                  {copyText(label.label)}
                 </DropdownMenuRadioItem>
               ))}
             </DropdownMenuRadioGroup>
@@ -62,8 +65,7 @@ export function DataTableRowActions<TData extends RowData>({
         </DropdownMenuSub>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive">
-          Delete
-          <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
+          {copyText("Delete")}<DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

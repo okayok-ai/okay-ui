@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import { type Icon } from "@tabler/icons-react"
 
@@ -20,16 +21,18 @@ export function NavMain({
     icon?: Icon
   }[]
 }) {
+  const copyText = useCopy()
+
   return (
     <SidebarGroup>
       <SidebarGroupContent>
-        <SidebarGroupLabel>Home</SidebarGroupLabel>
+        <SidebarGroupLabel>{copyText("Home")}</SidebarGroupLabel>
         <SidebarMenu>
           {items.map((item) => (
             <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton tooltip={item.title}>
+              <SidebarMenuButton tooltip={copyText(item.title)}>
                 {item.icon && <item.icon />}
-                <span>{item.title}</span>
+                <span>{copyText(item.title)}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}

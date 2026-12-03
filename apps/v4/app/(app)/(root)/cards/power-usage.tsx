@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Card,
   CardContent,
@@ -19,19 +22,20 @@ const chartData = [
 ]
 
 export function PowerUsage() {
+  const { t } = useTranslations()
   const maxUsage = Math.max(...chartData.map((item) => item.usage))
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Power Usage</CardTitle>
-        <CardDescription>Whole Home</CardDescription>
+        <CardTitle>{t("homeCards.powerUsage")}</CardTitle>
+        <CardDescription>{t("homeCards.wholeHome")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <div
           className="flex h-[140px] w-full items-end gap-2"
           role="img"
-          aria-label="Power usage by hour"
+          aria-label={t("homeCards.powerByHour")}
         >
           {chartData.map((item) => (
             <div
@@ -52,12 +56,12 @@ export function PowerUsage() {
         <div className="grid grid-cols-2 gap-4">
           <div className="flex flex-col gap-0.5">
             <span className="text-sm text-muted-foreground">
-              Currently Using
+              {t("homeCards.currentlyUsing")}
             </span>
             <span className="text-lg font-semibold tabular-nums">3.4 kW</span>
           </div>
           <div className="flex flex-col gap-0.5">
-            <span className="text-sm text-muted-foreground">Solar Gen</span>
+            <span className="text-sm text-muted-foreground">{t("homeCards.solarGen")}</span>
             <span className="text-lg font-semibold tabular-nums">+1.2 kW</span>
           </div>
         </div>

@@ -1,6 +1,8 @@
 import { type Metadata } from "next"
 import Link from "next/link"
 
+import { getTranslator } from "@/lib/i18n/get-translator"
+
 import {
   PageActions,
   PageHeader,
@@ -55,7 +57,7 @@ export default function SeraPage() {
           </Button>
         </PageActions>
       </PageHeader>
-      <ImagePreview />
+              {t("command.openInCreate")}
       <div className="container-wrapper hidden flex-1 flex-col section-soft px-0 md:flex md:px-2 md:py-12">
         <div className="container flex flex-1 flex-col gap-10 px-0 3xl:max-w-[2000px] md:px-6">
           <AudienceAnalytics />

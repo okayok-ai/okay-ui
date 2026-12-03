@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { cn } from "cn"
 import { TrendingDownIcon, TrendingUpIcon } from "lucide-react"
 
@@ -69,11 +72,13 @@ function MetricCard({
   metric: Metric
   className: string
 }) {
+  const copyText = useCopy()
+
   return (
     <Card className={cn("gap-0", className)}>
       <CardContent className="flex flex-col gap-2">
         <CardDescription className="text-xs uppercase">
-          {metric.label}
+          {copyText(metric.label)}
         </CardDescription>
         <CardTitle className="text-5xl tracking-tight lowercase">
           {metric.value}

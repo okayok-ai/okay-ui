@@ -6,6 +6,7 @@ import { cn } from "cn"
 import { CheckIcon, CopyIcon } from "lucide-react"
 
 import { trackEvent } from "@/lib/events"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { absoluteUrl } from "@/lib/utils"
 import { useConfig } from "@/hooks/use-config"
 import { Button } from "@/styles/base-nova/ui/button"
@@ -34,6 +35,8 @@ import {
 } from "@/app/(app)/(typeset)/lib/search-params"
 
 export function TypesetDocsPanel() {
+  const { t } = useTranslations()
+
   return (
     <div className="hidden w-88 flex-col items-start gap-3 xl:flex 2xl:w-104">
       <div className="isolate flex max-h-[calc(100vh-16rem)] w-full flex-col overflow-hidden rounded-2xl bg-background ring-1 ring-foreground/10">
@@ -46,13 +49,14 @@ export function TypesetDocsPanel() {
         render={<Link href="/docs/typeset" />}
         nativeButton={false}
       >
-        Read the docs
+        {t("typeset.readDocs")}
       </Button>
     </div>
   )
 }
 
 export function TypesetDocsContent() {
+  const { t } = useTranslations()
   const [params] = useTypesetSearchParams()
   const [rawCss, setRawCss] = React.useState<string | null>(null)
   const [framework, setFramework] = React.useState<TemplateValue>("next")
@@ -153,37 +157,30 @@ Notes:
     <Tabs defaultValue="docs" className="flex min-h-0 flex-1 flex-col gap-0">
       <div className="flex items-center justify-between gap-2 border-b px-4 py-3">
         <TabsList>
-          <TabsTrigger value="docs">Docs</TabsTrigger>
-          <TabsTrigger value="prompt">Prompt</TabsTrigger>
+          <TabsTrigger value="docs">{t("typeset.docs")}</TabsTrigger>
+          <TabsTrigger value="prompt">{t("typeset.prompt")}</TabsTrigger>
         </TabsList>
         <FrameworkPicker value={framework} onValueChange={setFramework} />
       </div>
       <div className="min-h-0 flex-1 scroll-fade scrollbar-none overflow-y-auto p-4 md:p-6">
         <TabsContent value="docs" className="flex flex-col gap-6">
-          <DocsSection step={1} title="Create typeset.css">
-            <DocsProse>
-              Copy the stylesheet into a{" "}
-              <code className="font-mono">typeset.css</code> file next to your
-              main CSS file, then import it:
-            </DocsProse>
+          <DocsSection step={1} title={t("typeset.createCss")}>
+            <DocsProse>{t("typeset.copyStylesheet")}</DocsProse>
             <CopyCssButton css={rawCss} framework={framework} />
             <DocsCode>{`@import "tailwindcss";\n@import "./typeset.css";`}</DocsCode>
           </DocsSection>
-          <DocsSection step={2} title="Add the fonts">
+          <DocsSection step={2} title={t("typeset.addFonts")}>
             <DocsFonts fonts={pickedFonts} framework={framework} />
           </DocsSection>
-          <DocsSection step={3} title="Create your custom typeset">
+          <DocsSection step={3} title={t("typeset.createCustom")}>
             <DocsCode>{preset}</DocsCode>
           </DocsSection>
-          <DocsSection step={4} title="Wrap your content">
+          <DocsSection step={4} title={t("typeset.wrapContent")}>
             <DocsCode>{usage}</DocsCode>
           </DocsSection>
         </TabsContent>
         <TabsContent value="prompt" className="flex flex-col gap-2.5">
-          <DocsProse>
-            One prompt with your picks baked in. Copy it and paste it into your
-            coding agent.
-          </DocsProse>
+          <DocsProse>{t("typeset.onePrompt")}</DocsProse>
           <DocsCode className="max-h-102 scroll-fade overflow-y-auto whitespace-pre-wrap">
             {prompt}
           </DocsCode>
@@ -277,6 +274,7 @@ function DocsFonts({
   fonts: PickedFonts
   framework: TemplateValue
 }) {
+  const { t } = useTranslations()
   const nextFontCode = getNextFontCode(fonts)
   const fontsourceCommand = getFontsourceCommand(fonts)
   const fontsourceCss = getFontsourceCss(fonts)
@@ -285,16 +283,13 @@ function DocsFonts({
     <>
       {framework === "next" ? (
         <>
-          <DocsProse>
-            Load the fonts with <code className="font-mono">next/font</code> in
-            your root layout:
-          </DocsProse>
+          <DocsProse>{t("typeset.loadFonts")}</DocsProse>
           <DocsCode>{nextFontCode}</DocsCode>
         </>
       ) : (
         <>
           <DocsCommand command={fontsourceCommand} />
-          <DocsProse>Then import them in your CSS file:</DocsProse>
+          <DocsProse>{t("typeset.importCss")}</DocsProse>
           <DocsCode>{fontsourceCss}</DocsCode>
         </>
       )}
@@ -377,6 +372,7 @@ function CopyCssButton({
   css: string | null
   framework: TemplateValue
 }) {
+  const { t } = useTranslations()
   const [params] = useTypesetSearchParams()
   const [hasCopied, setHasCopied] = React.useState(false)
 
@@ -418,7 +414,7 @@ function CopyCssButton({
       ) : (
         <CopyIcon data-icon="inline-start" />
       )}
-      Copy typeset.css
+      {t("typeset.copyCss")}
     </Button>
   )
 }
@@ -430,6 +426,7 @@ function CopyPromptButton({
   prompt: string
   framework: TemplateValue
 }) {
+  const { t } = useTranslations()
   const [params] = useTypesetSearchParams()
   const [hasCopied, setHasCopied] = React.useState(false)
 
@@ -468,7 +465,7 @@ function CopyPromptButton({
       ) : (
         <CopyIcon data-icon="inline-start" />
       )}
-      Copy Prompt
+      {t("typeset.copyPrompt")}
     </Button>
   )
 }

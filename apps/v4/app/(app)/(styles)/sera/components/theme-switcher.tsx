@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import * as React from "react"
 import { cn } from "cn"
@@ -28,6 +29,8 @@ function applyThemeToPreviews(theme: string) {
 }
 
 export function ThemeSwitcher() {
+  const copyText = useCopy()
+
   const [theme, setTheme] = React.useState<string>(DEFAULT_THEME)
 
   React.useEffect(() => {
@@ -48,7 +51,7 @@ export function ThemeSwitcher() {
               }}
               className="shrink-0 snap-center rounded-full px-3 py-1.5 text-sm font-medium text-neutral-300 outline-hidden transition-colors select-none hover:text-neutral-100 data-active:bg-neutral-500 data-active:text-neutral-100"
             >
-              {option.label}
+              {copyText(option.label)}
             </button>
           ))}
         </div>

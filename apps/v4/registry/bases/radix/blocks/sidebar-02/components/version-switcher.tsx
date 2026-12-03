@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import {
@@ -22,6 +24,8 @@ export function VersionSwitcher({
   versions: string[]
   defaultVersion: string
 }) {
+  const copyText = useCopy()
+
   const [selectedVersion, setSelectedVersion] = React.useState(defaultVersion)
 
   return (
@@ -44,7 +48,7 @@ export function VersionSwitcher({
                 />
               </div>
               <div className="flex flex-col gap-0.5 leading-none">
-                <span className="font-medium">Documentation</span>
+                <span className="font-medium">{copyText("Documentation")}</span>
                 <span className="">v{selectedVersion}</span>
               </div>
               <IconPlaceholder

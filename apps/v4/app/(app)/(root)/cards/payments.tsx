@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   ArrowRight01Icon,
   Calendar03Icon,
@@ -34,13 +37,14 @@ import {
 } from "@/styles/base-rhea/ui/item"
 
 export function Payments() {
+  const { t } = useTranslations()
   return (
     <Card>
       <CardHeader className="flex flex-col gap-3">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="#">Home</BreadcrumbLink>
+              <BreadcrumbLink href="#">{t("examples.home")}</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -50,7 +54,7 @@ export function Payments() {
                     <Button
                       size="icon-sm"
                       variant="ghost"
-                      aria-label="Account options"
+                      aria-label={t("homeCards.accountOptions")}
                     />
                   }
                 >
@@ -58,20 +62,20 @@ export function Payments() {
                     icon={MoreHorizontalCircle01Icon}
                     strokeWidth={2}
                   />
-                  <span className="sr-only">Account options</span>
+<span className="sr-only">{t("homeCards.accountOptions")}</span>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start">
                   <DropdownMenuGroup>
-                    <DropdownMenuItem>Profile</DropdownMenuItem>
-                    <DropdownMenuItem>Statements</DropdownMenuItem>
-                    <DropdownMenuItem>Documents</DropdownMenuItem>
+<DropdownMenuItem>{t("examples.profile")}</DropdownMenuItem>
+<DropdownMenuItem>{t("homeCards.statements")}</DropdownMenuItem>
+<DropdownMenuItem>{t("examples.p687c8286")}</DropdownMenuItem>
                   </DropdownMenuGroup>
                 </DropdownMenuContent>
               </DropdownMenu>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>Payments</BreadcrumbPage>
+<BreadcrumbPage>{t("homeCards.payments")}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -84,9 +88,9 @@ export function Payments() {
                 <HugeiconsIcon icon={Settings01Icon} strokeWidth={2} />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>Change transfer limit</ItemTitle>
-                <ItemDescription>
-                  Adjust how much you can send from your balance.
+<ItemTitle>{t("homeCards.changeLimit")}</ItemTitle>
+<ItemDescription>
+                  {t("homeCards.changeLimitDescription")}
                 </ItemDescription>
               </ItemContent>
               <HugeiconsIcon
@@ -102,9 +106,9 @@ export function Payments() {
                 <HugeiconsIcon icon={Calendar03Icon} strokeWidth={2} />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>Scheduled transfers</ItemTitle>
-                <ItemDescription>
-                  Set up a transfer to send at a later date.
+<ItemTitle>{t("homeCards.scheduledTransfers")}</ItemTitle>
+<ItemDescription>
+                  {t("homeCards.scheduledTransfersDescription")}
                 </ItemDescription>
               </ItemContent>
               <HugeiconsIcon
@@ -120,9 +124,9 @@ export function Payments() {
                 <HugeiconsIcon icon={RefreshIcon} strokeWidth={2} />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>Recurring card payments</ItemTitle>
-                <ItemDescription>
-                  Manage your repeated card transactions.
+<ItemTitle>{t("homeCards.recurringCards")}</ItemTitle>
+<ItemDescription>
+                  {t("homeCards.recurringCardsDescription")}
                 </ItemDescription>
               </ItemContent>
               <HugeiconsIcon

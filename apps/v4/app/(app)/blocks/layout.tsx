@@ -13,32 +13,34 @@ import {
 import { PageNav } from "@/components/page-nav"
 import { Button } from "@/styles/radix-luma/ui/button"
 
-const title = "Building Blocks for the Web"
-const description =
-  "Clean, modern building blocks. Copy and paste into your apps. Works with all React frameworks. Open Source. Free forever."
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getTranslator()
+  const title = t("blocks.title")
+  const description = t("blocks.description")
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: {
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
+  return {
+    title,
+    description,
+    openGraph: {
+      images: [
+        {
+          url: `/og?title=${encodeURIComponent(
+            title
+          )}&description=${encodeURIComponent(description)}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [
+        {
+          url: `/og?title=${encodeURIComponent(
+            title
+          )}&description=${encodeURIComponent(description)}`,
+        },
+      ],
+    },
+  }
 }
 
 export default async function BlocksLayout({
@@ -47,6 +49,8 @@ export default async function BlocksLayout({
   children: React.ReactNode
 }) {
   const { t } = await getTranslator()
+  const title = t("blocks.title")
+  const description = t("blocks.description")
 
   return (
     <>

@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import * as React from "react"
 import { addDays, format } from "date-fns"
@@ -92,6 +93,8 @@ const TAGS = [
 ] as const
 
 export function FilterLibrary() {
+  const copyText = useCopy()
+
   const tagAnchor = useComboboxAnchor()
   const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
     from: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
@@ -104,23 +107,23 @@ export function FilterLibrary() {
   return (
     <Card>
       <CardHeader className="border-b">
-        <CardTitle>Filter Library</CardTitle>
+        <CardTitle>{copyText("Filter Library")}</CardTitle>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <FieldSet>
-            <FieldLegend>File Type</FieldLegend>
+            <FieldLegend>{copyText("File Type")}</FieldLegend>
             <Field>
               {FILE_TYPES.map((type) => (
                 <Field key={type.id} orientation="horizontal">
                   <Checkbox id={type.id} defaultChecked={type.defaultChecked} />
-                  <FieldLabel htmlFor={type.id}>{type.label}</FieldLabel>
+                  <FieldLabel htmlFor={type.id}>{copyText(type.label)}</FieldLabel>
                 </Field>
               ))}
             </Field>
           </FieldSet>
           <FieldSet>
-            <FieldLegend>Date Uploaded</FieldLegend>
+            <FieldLegend>{copyText("Date Uploaded")}</FieldLegend>
             <RadioGroup defaultValue="any">
               {DATE_OPTIONS.map((option) => (
                 <Field key={option.value} orientation="horizontal">
@@ -129,14 +132,14 @@ export function FilterLibrary() {
                     id={`date-${option.value}`}
                   />
                   <FieldLabel htmlFor={`date-${option.value}`}>
-                    {option.label}
+                    {copyText(option.label)}
                   </FieldLabel>
                 </Field>
               ))}
             </RadioGroup>
           </FieldSet>
           <Field>
-            <FieldLabel htmlFor="custom-range">Custom Range</FieldLabel>
+            <FieldLabel htmlFor="custom-range">{copyText("Custom Range")}</FieldLabel>
             <Popover>
               <PopoverTrigger
                 render={
@@ -158,7 +161,7 @@ export function FilterLibrary() {
                     format(dateRange.from, "LLL dd, y")
                   )
                 ) : (
-                  <span>Pick a date range</span>
+                  <span>{copyText("Pick a date range")}</span>
                 )}
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0" align="end">
@@ -173,7 +176,7 @@ export function FilterLibrary() {
             </Popover>
           </Field>
           <FieldSet>
-            <FieldLegend>File Size</FieldLegend>
+            <FieldLegend>{copyText("File Size")}</FieldLegend>
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 <span>0 MB</span>
@@ -181,13 +184,13 @@ export function FilterLibrary() {
               </div>
               <Slider defaultValue={[0, 60]} max={100} step={1} />
               <div className="flex items-center justify-between text-xs font-medium">
-                <span>Min: 0 MB</span>
-                <span>Max: 300 MB</span>
+                <span>{copyText("Min: 0 MB")}</span>
+                <span>{copyText("Max: 300 MB")}</span>
               </div>
             </div>
           </FieldSet>
           <FieldSet>
-            <FieldLegend>Tags</FieldLegend>
+            <FieldLegend>{copyText("Tags")}</FieldLegend>
             <Field>
               <Combobox
                 multiple
@@ -202,13 +205,13 @@ export function FilterLibrary() {
                         {values.map((value: string) => (
                           <ComboboxChip key={value}>{value}</ComboboxChip>
                         ))}
-                        <ComboboxChipsInput placeholder="Filter by tag..." />
+                        <ComboboxChipsInput placeholder={copyText("Filter by tag...")} />
                       </React.Fragment>
                     )}
                   </ComboboxValue>
                 </ComboboxChips>
                 <ComboboxContent anchor={tagAnchor}>
-                  <ComboboxEmpty>No tags found.</ComboboxEmpty>
+                  <ComboboxEmpty>{copyText("No tags found.")}</ComboboxEmpty>
                   <ComboboxList>
                     {(item) => (
                       <ComboboxItem key={item} value={item}>
@@ -223,10 +226,9 @@ export function FilterLibrary() {
         </FieldGroup>
       </CardContent>
       <CardFooter className="flex flex-col gap-2 border-t">
-        <Button className="w-full">Apply Filters</Button>
+        <Button className="w-full">{copyText("Apply Filters")}</Button>
         <Button variant="ghost" className="w-full">
-          Reset
-        </Button>
+          {copyText("Reset")}</Button>
       </CardFooter>
     </Card>
   )

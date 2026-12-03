@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import { TrendingUpIcon } from "lucide-react"
 import {
@@ -88,14 +89,14 @@ function formatXAxisTick(value: string) {
 export function TrafficOverview({
   ...props
 }: React.ComponentProps<typeof Card>) {
+  const copyText = useCopy()
+
   return (
     <Card {...props}>
       <CardHeader>
-        <CardTitle className="text-2xl">Traffic Overview</CardTitle>
+        <CardTitle className="text-2xl">{copyText("Traffic Overview")}</CardTitle>
         <CardDescription>
-          Traffic for the last 30 days has increased by 12.4% compared to the
-          previous period.
-        </CardDescription>
+          {copyText("Traffic for the last 30 days has increased by 12.4% compared to the previous period.")}</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={TRAFFIC_CHART_CONFIG} className="h-82 w-full">

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 import { Bar, BarChart, XAxis } from "recharts"
 
 import {
@@ -39,16 +41,18 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartTooltipAdvanced() {
+  const { t } = useTranslations()
+  const chartLabels = withChartLabels(chartConfig, t)
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Tooltip - Advanced</CardTitle>
+        <CardTitle>{t("charts.card.tooltipAdvanced")}</CardTitle>
         <CardDescription>
-          Tooltip with custom formatter and total.
+          {t("charts.tooltipFormatterTotal")}
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
+        <ChartContainer config={chartLabels}>
           <BarChart accessibilityLayer data={chartData}>
             <XAxis
               dataKey="date"
@@ -88,7 +92,7 @@ export function ChartTooltipAdvanced() {
                           } as React.CSSProperties
                         }
                       />
-                      {chartConfig[name as keyof typeof chartConfig]?.label ||
+                      {chartLabels[name as keyof typeof chartLabels]?.label ||
                         name}
                       <div className="ml-auto flex items-baseline gap-0.5 font-mono font-medium text-foreground tabular-nums">
                         {value}

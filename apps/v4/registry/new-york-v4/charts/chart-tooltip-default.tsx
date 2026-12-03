@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 import { Bar, BarChart, XAxis } from "recharts"
 
 import {
@@ -42,16 +44,18 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartTooltipDefault() {
+  const { t } = useTranslations()
+  const chartLabels = withChartLabels(chartConfig, t)
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Tooltip - Default</CardTitle>
+        <CardTitle>{t("charts.card.tooltipDefault")}</CardTitle>
         <CardDescription>
-          Default tooltip with ChartTooltipContent.
+          {t("charts.tooltipDefault")}
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
+        <ChartContainer config={chartLabels}>
           <BarChart accessibilityLayer data={chartData}>
             <XAxis
               dataKey="date"

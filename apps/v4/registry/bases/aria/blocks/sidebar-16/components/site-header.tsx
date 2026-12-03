@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { SearchForm } from "@/registry/bases/aria/blocks/sidebar-16/components/search-form"
 import {
   Breadcrumb,
@@ -14,6 +16,8 @@ import { useSidebar } from "@/registry/bases/aria/ui/sidebar"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function SiteHeader() {
+  const copyText = useCopy()
+
   const { toggleSidebar } = useSidebar()
 
   return (
@@ -40,11 +44,11 @@ export function SiteHeader() {
         <Breadcrumb className="hidden sm:block">
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
+              <BreadcrumbLink href="#">{copyText("Build Your Application")}</BreadcrumbLink>
             </BreadcrumbItem>
 
             <BreadcrumbItem>
-              <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+              <BreadcrumbPage>{copyText("Data Fetching")}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>

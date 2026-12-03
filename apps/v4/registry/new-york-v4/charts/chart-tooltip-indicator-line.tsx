@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 import { Bar, BarChart, XAxis } from "recharts"
 
 import {
@@ -42,14 +44,16 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartTooltipIndicatorLine() {
+  const { t } = useTranslations()
+  const chartLabels = withChartLabels(chartConfig, t)
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Tooltip - Line Indicator</CardTitle>
-        <CardDescription>Tooltip with line indicator.</CardDescription>
+        <CardTitle>{t("charts.card.tooltipLineIndicator")}</CardTitle>
+        <CardDescription>{t("charts.tooltipLine")}</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
+        <ChartContainer config={chartLabels}>
           <BarChart accessibilityLayer data={chartData}>
             <XAxis
               dataKey="date"

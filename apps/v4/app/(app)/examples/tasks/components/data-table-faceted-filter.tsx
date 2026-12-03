@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { type Column, type RowData } from "@tanstack/react-table"
 import { cn } from "cn"
@@ -38,6 +41,8 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
   title,
   options,
 }: DataTableFacetedFilterProps<TData, TValue>) {
+  const copyText = useCopy()
+
   const facets = column?.getFacetedUniqueValues()
   const selectedValues = new Set(column?.getFilterValue() as string[])
 
@@ -73,7 +78,7 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
                         key={option.value}
                         className="rounded-sm px-1 font-normal"
                       >
-                        {option.label}
+                        {copyText(option.label)}
                       </Badge>
                     ))
                 )}
@@ -86,7 +91,7 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
         <Command>
           <CommandInput placeholder={title} />
           <CommandList>
-            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandEmpty>{copyText("No results found.")}</CommandEmpty>
             <CommandGroup>
               {options.map((option) => {
                 const isSelected = selectedValues.has(option.value)
@@ -118,7 +123,7 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
                     {option.icon && (
                       <option.icon className="size-4 text-muted-foreground" />
                     )}
-                    <span>{option.label}</span>
+                    <span>{copyText(option.label)}</span>
                     {facets?.get(option.value) && (
                       <span className="ml-auto flex size-4 items-center justify-center font-mono text-xs text-muted-foreground">
                         {facets.get(option.value)}
@@ -136,8 +141,7 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
                     onSelect={() => column?.setFilterValue(undefined)}
                     className="justify-center text-center"
                   >
-                    Clear filters
-                  </CommandItem>
+                    {copyText("Clear filters")}</CommandItem>
                 </CommandGroup>
               </>
             )}

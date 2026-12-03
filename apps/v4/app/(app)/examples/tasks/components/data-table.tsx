@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import * as React from "react"
 import {
@@ -19,6 +20,8 @@ import {
   TableRow,
 } from "@/registry/new-york-v4/ui/table"
 
+import { type Task } from "../data/schema"
+import { useTaskColumns } from "./columns"
 import { features, type TasksTableFeatures } from "./data-table-features"
 import { DataTablePagination } from "./data-table-pagination"
 import { DataTableToolbar } from "./data-table-toolbar"
@@ -32,6 +35,8 @@ export function DataTable<TData extends RowData>({
   columns,
   data,
 }: DataTableProps<TData>) {
+  const copyText = useCopy()
+
   const [rowSelection, setRowSelection] = React.useState({})
   const [columnVisibility, setColumnVisibility] =
     React.useState<ColumnVisibilityState>({})
@@ -103,8 +108,7 @@ export function DataTable<TData extends RowData>({
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  No results.
-                </TableCell>
+                  {copyText("No results.")}</TableCell>
               </TableRow>
             )}
           </TableBody>
@@ -113,4 +117,13 @@ export function DataTable<TData extends RowData>({
       <DataTablePagination table={table} />
     </div>
   )
+}
+
+export function TasksTable({
+  data,
+}: {
+  data: Task[]
+}) {
+  const columns = useTaskColumns()
+  return <DataTable columns={columns} data={data} />
 }

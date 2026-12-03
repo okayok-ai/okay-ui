@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import { registryCategories } from "@/lib/categories"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ScrollArea, ScrollBar } from "@/registry/new-york-v4/ui/scroll-area"
 
 export function BlocksNav() {
@@ -38,9 +39,22 @@ function BlocksNavLink({
   category: (typeof registryCategories)[number]
   isActive: boolean
 }) {
+  const { t } = useTranslations()
+
   if (category.hidden) {
     return null
   }
+
+  const label =
+    category.slug === ""
+      ? t("blocks.featured")
+      : category.slug === "sidebar"
+        ? t("blocks.sidebar")
+        : category.slug === "login"
+          ? t("blocks.login")
+          : category.slug === "signup"
+            ? t("blocks.signup")
+            : category.name
 
   return (
     <Link
@@ -49,7 +63,7 @@ function BlocksNavLink({
       className="flex h-7 items-center justify-center px-4 text-center text-base font-medium text-muted-foreground transition-colors hover:text-primary data-[active=true]:text-primary"
       data-active={isActive}
     >
-      {category.name}
+      {label}
     </Link>
   )
 }

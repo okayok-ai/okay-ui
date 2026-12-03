@@ -1,3 +1,5 @@
+import { getTranslator } from "@/lib/i18n/get-translator"
+import { lookupCopy } from "@/lib/i18n/copy-keys"
 import Image from "next/image"
 
 import {
@@ -12,7 +14,10 @@ import { SiteHeader } from "@/app/(app)/examples/dashboard/components/site-heade
 
 import data from "./data.json"
 
-export default function Page() {
+export default async function Page() {
+  const { t } = await getTranslator()
+  const copyText = (text: string) => lookupCopy(text, t)
+
   return (
     <>
       <div className="md:hidden">
@@ -20,7 +25,7 @@ export default function Page() {
           src="/examples/dashboard-light.png"
           width={1280}
           height={843}
-          alt="Authentication"
+          alt={copyText("Authentication")}
           className="block dark:hidden"
           priority
         />
@@ -28,7 +33,7 @@ export default function Page() {
           src="/examples/dashboard-dark.png"
           width={1280}
           height={843}
-          alt="Authentication"
+          alt={copyText("Authentication")}
           className="hidden dark:block"
           priority
         />

@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import {
   AlignCenterIcon,
@@ -101,6 +102,8 @@ const ISSUES = [
 ]
 
 export function EditorWorkspace() {
+  const copyText = useCopy()
+
   return (
     <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
       <section className="flex flex-col border border-border/70 bg-background">
@@ -110,52 +113,45 @@ export function EditorWorkspace() {
               <DropdownMenuTrigger
                 render={
                   <Button variant="ghost" size="sm">
-                    Normal Text
-                    <ChevronDownIcon data-icon="inline-end" />
+                    {copyText("Normal Text")}<ChevronDownIcon data-icon="inline-end" />
                   </Button>
                 }
               />
               <DropdownMenuContent>
                 <DropdownMenuItem>
                   <TypeIcon />
-                  Normal Text
-                </DropdownMenuItem>
+                  {copyText("Normal Text")}</DropdownMenuItem>
                 <DropdownMenuItem>
                   <Heading1Icon />
-                  Heading 1
-                </DropdownMenuItem>
+                  {copyText("Heading 1")}</DropdownMenuItem>
                 <DropdownMenuItem>
                   <Heading2Icon />
-                  Heading 2
-                </DropdownMenuItem>
+                  {copyText("Heading 2")}</DropdownMenuItem>
                 <DropdownMenuItem>
                   <Heading3Icon />
-                  Heading 3
-                </DropdownMenuItem>
+                  {copyText("Heading 3")}</DropdownMenuItem>
                 <DropdownMenuItem>
                   <ListIcon />
-                  Bullet List
-                </DropdownMenuItem>
+                  {copyText("Bullet List")}</DropdownMenuItem>
                 <DropdownMenuItem>
                   <ListOrderedIcon />
-                  Numbered List
-                </DropdownMenuItem>
+                  {copyText("Numbered List")}</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <ButtonGroupSeparator className="mx-2 data-vertical:h-4 data-vertical:self-center" />
-            <Button variant="ghost" size="icon-sm" aria-label="Bold">
+            <Button variant="ghost" size="icon-sm" aria-label={copyText("Bold")}>
               <BoldIcon />
             </Button>
-            <Button variant="ghost" size="icon-sm" aria-label="Italic">
+            <Button variant="ghost" size="icon-sm" aria-label={copyText("Italic")}>
               <ItalicIcon />
             </Button>
-            <Button variant="ghost" size="icon-sm" aria-label="Underline">
+            <Button variant="ghost" size="icon-sm" aria-label={copyText("Underline")}>
               <UnderlineIcon />
             </Button>
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label="Strikethrough"
+              aria-label={copyText("Strikethrough")}
               className="hidden md:flex"
             >
               <StrikethroughIcon />
@@ -172,7 +168,7 @@ export function EditorWorkspace() {
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label="Align Left"
+              aria-label={copyText("Align Left")}
               className="hidden md:flex"
             >
               <AlignLeftIcon />
@@ -180,7 +176,7 @@ export function EditorWorkspace() {
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label="Align Center"
+              aria-label={copyText("Align Center")}
               className="hidden md:flex"
             >
               <AlignCenterIcon />
@@ -188,7 +184,7 @@ export function EditorWorkspace() {
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label="Align Right"
+              aria-label={copyText("Align Right")}
               className="hidden md:flex"
             >
               <AlignRightIcon />
@@ -197,7 +193,7 @@ export function EditorWorkspace() {
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label="Link"
+              aria-label={copyText("Link")}
               className="hidden md:flex"
             >
               <LinkIcon />
@@ -205,69 +201,47 @@ export function EditorWorkspace() {
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label="Image"
+              aria-label={copyText("Image")}
               className="hidden md:flex"
             >
               <ImageIcon />
             </Button>
           </ButtonGroup>
           <ButtonGroup className="ml-auto">
-            <Button variant="ghost" size="icon-sm" aria-label="Undo">
+            <Button variant="ghost" size="icon-sm" aria-label={copyText("Undo")}>
               <UndoIcon />
             </Button>
-            <Button variant="ghost" size="icon-sm" aria-label="Redo">
+            <Button variant="ghost" size="icon-sm" aria-label={copyText("Redo")}>
               <RedoIcon />
             </Button>
           </ButtonGroup>
         </div>
         <div className="mx-auto flex max-w-2xl flex-1 flex-col gap-8 px-10 py-10 leading-loose md:px-14 lg:py-18">
           <h1 className="font-heading text-4xl leading-12 font-medium tracking-wide uppercase">
-            The Future of Sustainable Architecture
-          </h1>
+            {copyText("The Future of Sustainable Architecture")}</h1>
           <p>
-            As cities continue to expand at an unprecedented rate, the
-            architectural paradigm is shifting from mere expansion to
-            sustainable integration. The concrete jungles of the 20th century
-            are making way for structures that breathe, adapt, and give back to
-            their environments.
-          </p>
+            {copyText("As cities continue to expand at an unprecedented rate, the architectural paradigm is shifting from mere expansion to sustainable integration. The concrete jungles of the 20th century are making way for structures that breathe, adapt, and give back to their environments.")}</p>
           <p>
-            Historically, urban development has been a zero-sum game with
-            nature.
-          </p>
+            {copyText("Historically, urban development has been a zero-sum game with nature.")}</p>
           <h2 className="font-heading text-2xl tracking-wide uppercase">
-            The Living Building Challenge
-          </h2>
+            {copyText("The Living Building Challenge")}</h2>
           <p>
-            Sterling&apos;s latest project in downtown Seattle is a testament to
-            this new philosophy. &quot;We are no longer designing static
-            structures,&quot; Sterling explained during a recent site visit.
-            &quot;We are engineering localized ecosystems.&quot;
-          </p>
+            {copyText("Sterling's latest project in downtown Seattle is a testament to this new philosophy. \"We are no longer designing static structures,\" Sterling explained during a recent site visit. \"We are engineering localized ecosystems.\"")}</p>
           <p>
-            The building features a facade of responsive biomaterials that
-            adjust their porosity based on humidity and temperature,
-            significantly reducing the need for artificial climate control.
-            Rainwater is not merely channeled away but captured, filtered
-            through a series of integrated rooftop wetlands, and reused within
-            the building&apos;s greywater system.
-          </p>
+            {copyText("The building features a facade of responsive biomaterials that adjust their porosity based on humidity and temperature, significantly reducing the need for artificial climate control. Rainwater is not merely channeled away but captured, filtered through a series of integrated rooftop wetlands, and reused within the building's greywater system.")}</p>
           <p className="text-sm text-muted-foreground">
-            This shift requires more than just innovative materials; it demands
-            a fundamental change in how we value space. Check with engineering
-            team for specific stats.
-          </p>
+            {copyText("This shift requires more than just innovative materials; it demands a fundamental change in how we value space. Check with engineering team for specific stats.")}</p>
         </div>
       </section>
       <aside className="grid grid-cols-12 gap-(--gap) xl:flex xl:flex-col">
         <Card className="col-span-full md:col-span-6 lg:col-span-4">
           <CardHeader>
-            <CardTitle>Article Details</CardTitle>
+            <CardTitle>{copyText("Article Details")}</CardTitle>
           </CardHeader>
           <CardContent>
             <FieldGroup>
               <Field>
-                <FieldLabel>Issue</FieldLabel>
+                <FieldLabel>{copyText("Issue")}</FieldLabel>
                 <Select items={ISSUES} defaultValue="summer-2024">
                   <SelectTrigger>
                     <SelectValue />
@@ -276,7 +250,7 @@ export function EditorWorkspace() {
                     <SelectGroup>
                       {ISSUES.map((issue) => (
                         <SelectItem key={issue.value} value={issue.value}>
-                          {issue.label}
+                          {copyText(issue.label)}
                         </SelectItem>
                       ))}
                     </SelectGroup>
@@ -284,7 +258,7 @@ export function EditorWorkspace() {
                 </Select>
               </Field>
               <Field>
-                <FieldLabel>Author</FieldLabel>
+                <FieldLabel>{copyText("Author")}</FieldLabel>
                 <Input defaultValue="Elena Rostova" />
               </Field>
             </FieldGroup>
@@ -292,12 +266,12 @@ export function EditorWorkspace() {
         </Card>
         <Card className="col-span-full md:col-span-6 lg:col-span-4">
           <CardHeader>
-            <CardTitle>Publication Flow</CardTitle>
+            <CardTitle>{copyText("Publication Flow")}</CardTitle>
           </CardHeader>
           <CardContent>
             <FieldGroup>
               <FieldSet>
-                <FieldLegend>Required Milestones</FieldLegend>
+                <FieldLegend>{copyText("Required Milestones")}</FieldLegend>
                 <Field>
                   {MILESTONES.map((milestone) => (
                     <Field key={milestone.name} orientation="horizontal">
@@ -307,26 +281,26 @@ export function EditorWorkspace() {
                         id={milestone.name}
                       />
                       <FieldLabel htmlFor={milestone.name}>
-                        {milestone.name}
+                        {copyText(milestone.name)}
                       </FieldLabel>
                     </Field>
                   ))}
                 </Field>
               </FieldSet>
               <Field>
-                <FieldLabel>Add note for editor</FieldLabel>
-                <Textarea placeholder="This article needs to be revised for clarity and accuracy." />
+                <FieldLabel>{copyText("Add note for editor")}</FieldLabel>
+                <Textarea placeholder={copyText("This article needs to be revised for clarity and accuracy.")} />
               </Field>
             </FieldGroup>
           </CardContent>
         </Card>
         <Card className="col-span-full lg:col-span-4">
           <CardHeader>
-            <CardTitle>Word Count</CardTitle>
+            <CardTitle>{copyText("Word Count")}</CardTitle>
           </CardHeader>
           <CardContent>
             <Progress value={70}>
-              <ProgressLabel>1,402 / 2,000 words</ProgressLabel>
+              <ProgressLabel>{copyText("1,402 / 2,000 words")}</ProgressLabel>
               <ProgressValue />
             </Progress>
           </CardContent>

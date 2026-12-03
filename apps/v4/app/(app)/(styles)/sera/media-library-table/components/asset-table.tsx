@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import * as React from "react"
 import {
@@ -67,6 +68,8 @@ function AssetTypeIcon({
 }
 
 export function AssetTable() {
+  const copyText = useCopy()
+
   const [selectedIds, setSelectedIds] = React.useState<Set<string>>(
     new Set(["1"])
   )
@@ -92,22 +95,22 @@ export function AssetTable() {
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
-          <InputGroupInput placeholder="Search files, tags, or metadata..." />
+          <InputGroupInput placeholder={copyText("Search files, tags, or metadata...")} />
         </InputGroup>
       </CardHeader>
       <CardContent className="px-0 py-0">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-10 pl-6" aria-label="Select" />
-              <TableHead className="w-20" aria-label="Preview" />
-              <TableHead>Filename</TableHead>
-              <TableHead>Type</TableHead>
-              <TableHead>Dimensions</TableHead>
-              <TableHead>Size</TableHead>
-              <TableHead>Uploaded By</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead className="w-10 pr-6" aria-label="Actions" />
+              <TableHead className="w-10 pl-6" aria-label={copyText("Select")} />
+              <TableHead className="w-20" aria-label={copyText("Preview")} />
+              <TableHead>{copyText("Filename")}</TableHead>
+              <TableHead>{copyText("Type")}</TableHead>
+              <TableHead>{copyText("Dimensions")}</TableHead>
+              <TableHead>{copyText("Size")}</TableHead>
+              <TableHead>{copyText("Uploaded By")}</TableHead>
+              <TableHead>{copyText("Date")}</TableHead>
+              <TableHead className="w-10 pr-6" aria-label={copyText("Actions")} />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -124,7 +127,7 @@ export function AssetTable() {
                   <TableCell className="pl-6">
                     <Checkbox
                       checked={isSelected}
-                      aria-label={`Select ${asset.name}`}
+                      aria-label={`Select ${copyText(asset.name)}`}
                       onClick={(event) => event.stopPropagation()}
                       onCheckedChange={() => toggleSelection(asset.id)}
                     />
@@ -143,7 +146,7 @@ export function AssetTable() {
                     </div>
                   </TableCell>
                   <TableCell className="text-sm font-medium text-foreground">
-                    {asset.name}
+                    {copyText(asset.name)}
                   </TableCell>
                   <TableCell>
                     <Badge
@@ -163,17 +166,16 @@ export function AssetTable() {
                     <DropdownMenu>
                       <DropdownMenuTrigger
                         render={<Button variant="ghost" size="icon-xs" />}
-                        aria-label={`Open actions for ${asset.name}`}
+                        aria-label={`Open actions for ${copyText(asset.name)}`}
                         onClick={(event) => event.stopPropagation()}
                       >
                         <MoreVerticalIcon />
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem>Preview</DropdownMenuItem>
-                        <DropdownMenuItem>Download</DropdownMenuItem>
+                        <DropdownMenuItem>{copyText("Preview")}</DropdownMenuItem>
+                        <DropdownMenuItem>{copyText("Download")}</DropdownMenuItem>
                         <DropdownMenuItem variant="destructive">
-                          Delete
-                        </DropdownMenuItem>
+                          {copyText("Delete")}</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>

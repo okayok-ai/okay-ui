@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import { Calendars } from "@/registry/bases/base/blocks/sidebar-15/components/calendars"
@@ -44,6 +46,8 @@ const data = {
 export function SidebarRight({
   ...props
 }: React.ComponentProps<typeof Sidebar>) {
+  const copyText = useCopy()
+
   return (
     <Sidebar
       collapsible="none"
@@ -69,7 +73,7 @@ export function SidebarRight({
                 phosphor="PlusIcon"
                 remixicon="RiAddLine"
               />
-              <span>New Calendar</span>
+              <span>{copyText("New Calendar")}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

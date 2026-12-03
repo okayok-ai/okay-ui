@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import * as React from "react"
 import { cn } from "cn"
@@ -18,6 +19,8 @@ export function UserAuthForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  const copyText = useCopy()
+
   const [isLoading, setIsLoading] = React.useState<boolean>(false)
 
   async function onSubmit(event: React.SyntheticEvent) {
@@ -35,8 +38,7 @@ export function UserAuthForm({
         <FieldGroup>
           <Field>
             <FieldLabel className="sr-only" htmlFor="email">
-              Email
-            </FieldLabel>
+              {copyText("Email")}</FieldLabel>
             <Input
               id="email"
               placeholder="name@example.com"
@@ -50,12 +52,11 @@ export function UserAuthForm({
           <Field>
             <Button disabled={isLoading}>
               {isLoading && <Spinner />}
-              Sign In with Email
-            </Button>
+              {copyText("Sign In with Email")}</Button>
           </Field>
         </FieldGroup>
       </form>
-      <FieldSeparator>Or continue with</FieldSeparator>
+      <FieldSeparator>{copyText("Or continue with")}</FieldSeparator>
       <Button variant="outline" type="button" disabled={isLoading}>
         {isLoading ? <Spinner /> : <Icons.gitHub className="mr-2 h-4 w-4" />}{" "}
         GitHub

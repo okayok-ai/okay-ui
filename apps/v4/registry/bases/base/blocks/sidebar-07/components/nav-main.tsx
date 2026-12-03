@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   Collapsible,
   CollapsibleContent,
@@ -31,9 +33,11 @@ export function NavMain({
     }[]
   }[]
 }) {
+  const copyText = useCopy()
+
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Platform</SidebarGroupLabel>
+      <SidebarGroupLabel>{copyText("Platform")}</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <Collapsible
@@ -43,10 +47,10 @@ export function NavMain({
             render={<SidebarMenuItem />}
           >
             <CollapsibleTrigger
-              render={<SidebarMenuButton tooltip={item.title} />}
+              render={<SidebarMenuButton tooltip={copyText(item.title)} />}
             >
               {item.icon}
-              <span>{item.title}</span>
+              <span>{copyText(item.title)}</span>
               <IconPlaceholder
                 lucide="ChevronRightIcon"
                 tabler="IconChevronRight"
@@ -61,7 +65,7 @@ export function NavMain({
                 {item.items?.map((subItem) => (
                   <SidebarMenuSubItem key={subItem.title}>
                     <SidebarMenuSubButton render={<a href={subItem.url} />}>
-                      <span>{subItem.title}</span>
+                      <span>{copyText(subItem.title)}</span>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                 ))}

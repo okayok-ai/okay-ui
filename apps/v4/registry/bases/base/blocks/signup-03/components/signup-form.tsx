@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { cn } from "cn"
 
 import { Button } from "@/registry/bases/base/ui/button"
@@ -20,24 +24,25 @@ export function SignupForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  const copyText = useCopy()
+
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
         <CardHeader className="text-center">
-          <CardTitle className="text-xl">Create your account</CardTitle>
+          <CardTitle className="text-xl">{copyText("Create your account")}</CardTitle>
           <CardDescription>
-            Enter your email below to create your account
-          </CardDescription>
+            {copyText("Enter your email below to create your account")}</CardDescription>
         </CardHeader>
         <CardContent>
           <form>
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="name">Full Name</FieldLabel>
+                <FieldLabel htmlFor="name">{copyText("Full Name")}</FieldLabel>
                 <Input id="name" type="text" placeholder="John Doe" required />
               </Field>
               <Field>
-                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <FieldLabel htmlFor="email">{copyText("Email")}</FieldLabel>
                 <Input
                   id="email"
                   type="email"
@@ -48,24 +53,22 @@ export function SignupForm({
               <Field>
                 <Field className="grid grid-cols-2 gap-4">
                   <Field>
-                    <FieldLabel htmlFor="password">Password</FieldLabel>
+                    <FieldLabel htmlFor="password">{copyText("Password")}</FieldLabel>
                     <Input id="password" type="password" required />
                   </Field>
                   <Field>
                     <FieldLabel htmlFor="confirm-password">
-                      Confirm Password
-                    </FieldLabel>
+                      {copyText("Confirm Password")}</FieldLabel>
                     <Input id="confirm-password" type="password" required />
                   </Field>
                 </Field>
                 <FieldDescription>
-                  Must be at least 8 characters long.
-                </FieldDescription>
+                  {copyText("Must be at least 8 characters long.")}</FieldDescription>
               </Field>
               <Field>
-                <Button type="submit">Create Account</Button>
+                <Button type="submit">{copyText("Create Account")}</Button>
                 <FieldDescription className="text-center">
-                  Already have an account? <a href="#">Sign in</a>
+                  {copyText("Already have an account?")} <a href="#">{copyText("Sign in")}</a>
                 </FieldDescription>
               </Field>
             </FieldGroup>
@@ -73,8 +76,8 @@ export function SignupForm({
         </CardContent>
       </Card>
       <FieldDescription className="px-6 text-center">
-        By clicking continue, you agree to our <a href="#">Terms of Service</a>{" "}
-        and <a href="#">Privacy Policy</a>.
+        {copyText("By clicking continue, you agree to our")} <a href="#">{copyText("Terms of Service")}</a>{" "}
+        {copyText("and")} <a href="#">{copyText("Privacy Policy")}</a>.
       </FieldDescription>
     </div>
   )

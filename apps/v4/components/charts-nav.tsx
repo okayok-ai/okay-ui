@@ -4,35 +4,36 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "cn"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ScrollArea, ScrollBar } from "@/registry/new-york-v4/ui/scroll-area"
 
 const links = [
   {
-    name: "Area Charts",
+    nameKey: "charts.nav.area",
     href: "/charts/area#charts",
   },
   {
-    name: "Bar Charts",
+    nameKey: "charts.nav.bar",
     href: "/charts/bar#charts",
   },
   {
-    name: "Line Charts",
+    nameKey: "charts.nav.line",
     href: "/charts/line#charts",
   },
   {
-    name: "Pie Charts",
+    nameKey: "charts.nav.pie",
     href: "/charts/pie#charts",
   },
   {
-    name: "Radar Charts",
+    nameKey: "charts.nav.radar",
     href: "/charts/radar#charts",
   },
   {
-    name: "Radial Charts",
+    nameKey: "charts.nav.radial",
     href: "/charts/radial#charts",
   },
   {
-    name: "Tooltips",
+    nameKey: "charts.nav.tooltip",
     href: "/charts/tooltip#charts",
   },
 ]
@@ -42,6 +43,7 @@ export function ChartsNav({
   ...props
 }: React.ComponentProps<"div">) {
   const pathname = usePathname()
+  const { t } = useTranslations()
 
   return (
     <div className="relative overflow-hidden">
@@ -56,7 +58,7 @@ export function ChartsNav({
                 "flex h-7 shrink-0 items-center justify-center px-4 text-center text-base font-medium text-muted-foreground transition-colors hover:text-primary data-[active=true]:text-primary"
               )}
             >
-              {link.name}
+              {t(link.nameKey)}
             </Link>
           ))}
         </div>

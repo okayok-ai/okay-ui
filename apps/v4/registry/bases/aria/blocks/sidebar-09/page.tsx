@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { AppSidebar } from "@/registry/bases/aria/blocks/sidebar-09/components/app-sidebar"
 import {
   Breadcrumb,
@@ -14,6 +18,8 @@ import {
 } from "@/registry/bases/aria/ui/sidebar"
 
 export default function Page() {
+  const copyText = useCopy()
+
   return (
     <SidebarProvider
       style={
@@ -33,11 +39,11 @@ export default function Page() {
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem className="hidden md:inline-flex">
-                <BreadcrumbLink href="#">All Inboxes</BreadcrumbLink>
+                <BreadcrumbLink href="#">{copyText("All Inboxes")}</BreadcrumbLink>
               </BreadcrumbItem>
 
               <BreadcrumbItem>
-                <BreadcrumbPage>Inbox</BreadcrumbPage>
+                <BreadcrumbPage>{copyText("Inbox")}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>

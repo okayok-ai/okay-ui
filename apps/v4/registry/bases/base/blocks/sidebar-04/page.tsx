@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { AppSidebar } from "@/registry/bases/base/blocks/sidebar-04/components/app-sidebar"
 import {
   Breadcrumb,
@@ -15,6 +19,8 @@ import {
 } from "@/registry/bases/base/ui/sidebar"
 
 export default function Page() {
+  const copyText = useCopy()
+
   return (
     <SidebarProvider
       style={
@@ -34,11 +40,11 @@ export default function Page() {
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem className="hidden md:block">
-                <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
+                <BreadcrumbLink href="#">{copyText("Build Your Application")}</BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator className="hidden md:block" />
               <BreadcrumbItem>
-                <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+                <BreadcrumbPage>{copyText("Data Fetching")}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>

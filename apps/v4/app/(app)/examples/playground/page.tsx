@@ -1,3 +1,5 @@
+import { getTranslator } from "@/lib/i18n/get-translator"
+import { lookupCopy } from "@/lib/i18n/copy-keys"
 import { type Metadata } from "next"
 import Image from "next/image"
 import { RotateCcw } from "lucide-react"
@@ -30,12 +32,19 @@ import { TopPSelector } from "./components/top-p-selector"
 import { models, types } from "./data/models"
 import { presets } from "./data/presets"
 
-export const metadata: Metadata = {
-  title: "Playground",
-  description: "The OpenAI Playground built using the components.",
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getTranslator()
+  const copyText = (text: string) => lookupCopy(text, t)
+  return {
+    title: copyText("Playground"),
+    description: copyText("The OpenAI Playground built using the components."),
+  }
 }
 
-export default function PlaygroundPage() {
+export default async function PlaygroundPage() {
+  const { t } = await getTranslator()
+  const copyText = (text: string) => lookupCopy(text, t)
+
   return (
     <>
       <div className="md:hidden">
@@ -43,20 +52,20 @@ export default function PlaygroundPage() {
           src="/examples/playground-light.png"
           width={1280}
           height={916}
-          alt="Playground"
+          alt={copyText("Playground")}
           className="block dark:hidden"
         />
         <Image
           src="/examples/playground-dark.png"
           width={1280}
           height={916}
-          alt="Playground"
+          alt={copyText("Playground")}
           className="hidden dark:block"
         />
       </div>
       <div className="hidden flex-1 flex-col md:flex">
         <div className="container flex flex-col items-start justify-between gap-2 py-4 sm:flex-row sm:items-center sm:gap-0 md:h-16">
-          <h2 className="pl-0.5 text-lg font-semibold">Playground</h2>
+          <h2 className="pl-0.5 text-lg font-semibold">{copyText("Playground")}</h2>
           <div className="ml-auto flex w-full gap-2 sm:justify-end">
             <PresetSelector presets={presets} />
             <PresetSave />
@@ -76,19 +85,14 @@ export default function PlaygroundPage() {
                   <HoverCard openDelay={200}>
                     <HoverCardTrigger asChild>
                       <span className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                        Mode
-                      </span>
+                        {copyText("Mode")}</span>
                     </HoverCardTrigger>
                     <HoverCardContent className="w-[320px] text-sm" side="left">
-                      Choose the interface that best suits your task. You can
-                      provide: a simple prompt to complete, starting and ending
-                      text to insert a completion within, or some text with
-                      instructions to edit it.
-                    </HoverCardContent>
+                      {copyText("Choose the interface that best suits your task. You can provide: a simple prompt to complete, starting and ending text to insert a completion within, or some text with instructions to edit it.")}</HoverCardContent>
                   </HoverCard>
                   <TabsList className="grid w-full grid-cols-3">
                     <TabsTrigger value="complete">
-                      <span className="sr-only">Complete</span>
+                      <span className="sr-only">{copyText("Complete")}</span>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20"
@@ -153,7 +157,7 @@ export default function PlaygroundPage() {
                       </svg>
                     </TabsTrigger>
                     <TabsTrigger value="insert">
-                      <span className="sr-only">Insert</span>
+                      <span className="sr-only">{copyText("Insert")}</span>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20"
@@ -193,7 +197,7 @@ export default function PlaygroundPage() {
                       </svg>
                     </TabsTrigger>
                     <TabsTrigger value="edit">
-                      <span className="sr-only">Edit</span>
+                      <span className="sr-only">{copyText("Edit")}</span>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20"
@@ -257,13 +261,13 @@ export default function PlaygroundPage() {
                 <TabsContent value="complete" className="mt-0 border-0 p-0">
                   <div className="flex h-full flex-col gap-4">
                     <Textarea
-                      placeholder="Write a tagline for an ice cream shop"
+                      placeholder={copyText("Write a tagline for an ice cream shop")}
                       className="min-h-[400px] flex-1 p-4 md:min-h-[700px] lg:min-h-[700px]"
                     />
                     <div className="flex items-center gap-2">
-                      <Button>Submit</Button>
+                      <Button>{copyText("Submit")}</Button>
                       <Button variant="secondary">
-                        <span className="sr-only">Show history</span>
+                        <span className="sr-only">{copyText("Show history")}</span>
                         <RotateCcw />
                       </Button>
                     </div>
@@ -275,15 +279,15 @@ export default function PlaygroundPage() {
                 >
                   <div className="grid h-full grid-rows-2 gap-6 lg:grid-cols-2 lg:grid-rows-1">
                     <Textarea
-                      placeholder="We're writing to [inset]. Congrats from OpenAI!"
+                      placeholder={copyText("We're writing to [inset]. Congrats from OpenAI!")}
                       className="h-full min-h-[300px] p-4 lg:min-h-[700px] xl:min-h-[700px]"
                     />
                     <div className="rounded-md border bg-muted"></div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Button>Submit</Button>
+                    <Button>{copyText("Submit")}</Button>
                     <Button variant="secondary">
-                      <span className="sr-only">Show history</span>
+                      <span className="sr-only">{copyText("Show history")}</span>
                       <RotateCcw />
                     </Button>
                   </div>
@@ -296,28 +300,27 @@ export default function PlaygroundPage() {
                     <div className="flex flex-col gap-4">
                       <div className="flex flex-1 flex-col gap-2">
                         <Label htmlFor="input" className="sr-only">
-                          Input
-                        </Label>
+                          {copyText("Input")}</Label>
                         <Textarea
                           id="input"
-                          placeholder="We is going to the market."
+                          placeholder={copyText("We is going to the market.")}
                           className="flex-1 p-4 lg:min-h-[580px]"
                         />
                       </div>
                       <div className="flex flex-col gap-2">
-                        <Label htmlFor="instructions">Instructions</Label>
+                        <Label htmlFor="instructions">{copyText("Instructions")}</Label>
                         <Textarea
                           id="instructions"
-                          placeholder="Fix the grammar."
+                          placeholder={copyText("Fix the grammar.")}
                         />
                       </div>
                     </div>
                     <div className="min-h-[400px] rounded-md border bg-muted lg:min-h-[700px]" />
                   </div>
                   <div className="flex items-center gap-2">
-                    <Button>Submit</Button>
+                    <Button>{copyText("Submit")}</Button>
                     <Button variant="secondary">
-                      <span className="sr-only">Show history</span>
+                      <span className="sr-only">{copyText("Show history")}</span>
                       <RotateCcw />
                     </Button>
                   </div>

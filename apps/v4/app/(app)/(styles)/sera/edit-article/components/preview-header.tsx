@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { ArrowLeftIcon, ExternalLinkIcon } from "lucide-react"
 
 import { Badge } from "@/styles/base-sera/ui/badge"
@@ -11,6 +14,8 @@ import { Button } from "@/styles/base-sera/ui/button"
 import { ButtonGroup } from "@/styles/base-sera/ui/button-group"
 
 export function PreviewHeader() {
+  const copyText = useCopy()
+
   return (
     <header>
       <div className="container flex flex-col items-center justify-center gap-(--gap) py-(--gap) sm:flex-row sm:justify-between">
@@ -20,23 +25,20 @@ export function PreviewHeader() {
               <BreadcrumbItem>
                 <BreadcrumbLink href="#" className="flex items-center gap-1.5">
                   <ArrowLeftIcon className="size-3.5" />
-                  Back to articles
-                </BreadcrumbLink>
+                  {copyText("Back to articles")}</BreadcrumbLink>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
           <h1 className="line-clamp-1 font-heading text-3xl tracking-wide uppercase md:text-3xl lg:text-4xl">
-            EDIT ARTICLE
-          </h1>
+            {copyText("EDIT ARTICLE")}</h1>
         </div>
         <ButtonGroup className="gap-2 md:gap-4">
-          <Badge title="2 minutes ago">Autosaved</Badge>
+          <Badge title={copyText("2 minutes ago")}>{copyText("Autosaved")}</Badge>
           <ButtonGroup className="gap-2 md:gap-4">
             <Button variant="link">
-              Preview
-              <ExternalLinkIcon data-icon="inline-end" />
+              {copyText("Preview")}<ExternalLinkIcon data-icon="inline-end" />
             </Button>
-            <Button>Submit Draft</Button>
+            <Button>{copyText("Submit Draft")}</Button>
           </ButtonGroup>
         </ButtonGroup>
       </div>

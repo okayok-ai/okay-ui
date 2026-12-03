@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import {
@@ -157,18 +160,20 @@ const data = {
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const copyText = useCopy()
+
   return (
     <Sidebar {...props}>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Table of Contents</SidebarGroupLabel>
+          <SidebarGroupLabel>{copyText("Table of Contents")}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {data.navMain.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
                     <a href={item.url} className="font-medium">
-                      {item.title}
+                      {copyText(item.title)}
                     </a>
                   </SidebarMenuButton>
                   {item.items?.length ? (
@@ -179,7 +184,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                             asChild
                             isActive={item.isActive}
                           >
-                            <a href={item.url}>{item.title}</a>
+                            <a href={item.url}>{copyText(item.title)}</a>
                           </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
                       ))}

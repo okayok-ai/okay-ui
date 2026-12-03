@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { type Column, type RowData } from "@tanstack/react-table"
 import { cn } from "cn"
 import { ArrowDown, ArrowUp, ChevronsUpDown, EyeOff } from "lucide-react"
@@ -24,6 +27,8 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
   title,
   className,
 }: DataTableColumnHeaderProps<TData, TValue>) {
+  const copyText = useCopy()
+
   if (!column.getCanSort()) {
     return <div className={cn(className)}>{title}</div>
   }
@@ -50,17 +55,14 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
         <DropdownMenuContent align="start">
           <DropdownMenuItem onClick={() => column.toggleSorting(false)}>
             <ArrowUp />
-            Asc
-          </DropdownMenuItem>
+            {copyText("Asc")}</DropdownMenuItem>
           <DropdownMenuItem onClick={() => column.toggleSorting(true)}>
             <ArrowDown />
-            Desc
-          </DropdownMenuItem>
+            {copyText("Desc")}</DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => column.toggleVisibility(false)}>
             <EyeOff />
-            Hide
-          </DropdownMenuItem>
+            {copyText("Hide")}</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

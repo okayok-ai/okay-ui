@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,6 +31,8 @@ export function NavMain({
     }[]
   }[]
 }) {
+  const copyText = useCopy()
+
   const { isMobile } = useSidebar()
   return (
     <SidebarGroup>
@@ -41,7 +45,7 @@ export function NavMain({
                   <SidebarMenuButton className="aria-expanded:bg-muted" />
                 }
               >
-                {item.title}{" "}
+                {copyText(item.title)}{" "}
                 <IconPlaceholder
                   lucide="MoreHorizontalIcon"
                   tabler="IconDots"
@@ -62,7 +66,7 @@ export function NavMain({
                       key={item.title}
                       render={<a href={item.url} />}
                     >
-                      {item.title}
+                      {copyText(item.title)}
                     </DropdownMenuItem>
                   ))}
                 </DropdownMenuContent>

@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 import * as React from "react"
 import { CartesianGrid, Line, LineChart, XAxis } from "recharts"
 
@@ -128,8 +130,10 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartLineInteractive() {
+  const { t } = useTranslations()
+  const chartLabels = withChartLabels(chartConfig, t)
   const [activeChart, setActiveChart] =
-    React.useState<keyof typeof chartConfig>("desktop")
+    React.useState<keyof typeof chartLabels>("desktop")
 
   const total = React.useMemo(
     () => ({
@@ -143,14 +147,14 @@ export function ChartLineInteractive() {
     <Card className="py-4 sm:py-0">
       <CardHeader className="flex flex-col items-stretch border-b p-0! sm:flex-row">
         <div className="flex flex-1 flex-col justify-center gap-1 px-6 pb-3 sm:pb-0">
-          <CardTitle>Line Chart - Interactive</CardTitle>
+          <CardTitle>{t("charts.card.lineChartInteractive")}</CardTitle>
           <CardDescription>
-            Showing total visitors for the last 3 months
+            {t("charts.showingLast3")}
           </CardDescription>
         </div>
         <div className="flex">
           {["desktop", "mobile"].map((key) => {
-            const chart = key as keyof typeof chartConfig
+            const chart = key as keyof typeof chartLabels
             return (
               <button
                 key={chart}
@@ -159,7 +163,7 @@ export function ChartLineInteractive() {
                 onClick={() => setActiveChart(chart)}
               >
                 <span className="text-xs text-muted-foreground">
-                  {chartConfig[chart].label}
+                  {chartLabels[chart].label}
                 </span>
                 <span className="text-lg leading-none font-bold sm:text-3xl">
                   {total[key as keyof typeof total].toLocaleString()}
@@ -171,7 +175,7 @@ export function ChartLineInteractive() {
       </CardHeader>
       <CardContent className="px-2 sm:p-6">
         <ChartContainer
-          config={chartConfig}
+          config={chartLabels}
           className="aspect-auto h-[250px] w-full"
         >
           <LineChart

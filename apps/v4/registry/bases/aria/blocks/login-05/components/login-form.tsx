@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { cn } from "cn"
 
 import { Button } from "@/registry/bases/aria/ui/button"
@@ -17,6 +19,8 @@ export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  const copyText = useCopy()
+
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <form>
@@ -38,13 +42,13 @@ export function LoginForm({
               </div>
               <span className="sr-only">Acme Inc.</span>
             </a>
-            <h1 className="text-xl font-bold">Welcome to Acme Inc.</h1>
+            <h1 className="text-xl font-bold">{copyText("Welcome to Acme Inc.")}</h1>
             <FieldDescription>
-              Don&apos;t have an account? <a href="#">Sign up</a>
+              {copyText("Don't have an account?")} <a href="#">{copyText("Sign up")}</a>
             </FieldDescription>
           </div>
           <Field>
-            <FieldLabel htmlFor="email">Email</FieldLabel>
+            <FieldLabel htmlFor="email">{copyText("Email")}</FieldLabel>
             <Input
               id="email"
               type="email"
@@ -53,9 +57,9 @@ export function LoginForm({
             />
           </Field>
           <Field>
-            <Button type="submit">Login</Button>
+            <Button type="submit">{copyText("Login")}</Button>
           </Field>
-          <FieldSeparator>Or</FieldSeparator>
+          <FieldSeparator>{copyText("Or")}</FieldSeparator>
           <Field className="grid gap-4 sm:grid-cols-2">
             <Button variant="outline" type="button">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -64,8 +68,7 @@ export function LoginForm({
                   fill="currentColor"
                 />
               </svg>
-              Continue with Apple
-            </Button>
+              {copyText("Continue with Apple")}</Button>
             <Button variant="outline" type="button">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                 <path
@@ -73,14 +76,13 @@ export function LoginForm({
                   fill="currentColor"
                 />
               </svg>
-              Continue with Google
-            </Button>
+              {copyText("Continue with Google")}</Button>
           </Field>
         </FieldGroup>
       </form>
       <FieldDescription className="px-6 text-center">
-        By clicking continue, you agree to our <a href="#">Terms of Service</a>{" "}
-        and <a href="#">Privacy Policy</a>.
+        {copyText("By clicking continue, you agree to our")} <a href="#">{copyText("Terms of Service")}</a>{" "}
+        {copyText("and")} <a href="#">{copyText("Privacy Policy")}</a>.
       </FieldDescription>
     </div>
   )

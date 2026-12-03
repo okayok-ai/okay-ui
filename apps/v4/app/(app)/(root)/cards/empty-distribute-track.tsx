@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Add01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
@@ -13,6 +16,7 @@ import {
 } from "@/styles/base-rhea/ui/empty"
 
 export function EmptyDistributeTrack() {
+  const { t } = useTranslations()
   return (
     <Card>
       <CardContent>
@@ -21,14 +25,13 @@ export function EmptyDistributeTrack() {
             <HugeiconsIcon icon={Add01Icon} strokeWidth={2} />
           </EmptyMedia>
           <EmptyHeader>
-            <EmptyTitle>Distribute Track</EmptyTitle>
-            <EmptyDescription>
-              Upload your first master to start reaching listeners on Spotify,
-              Apple Music, and more.
+            <EmptyTitle>{t("homeCards.distributeTrack")}</EmptyTitle>
+<EmptyDescription>
+              {t("homeCards.distributeDescription")}
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button>Create Release</Button>
+            <Button>{t("homeCards.createRelease")}</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

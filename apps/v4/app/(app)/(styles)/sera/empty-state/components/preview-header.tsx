@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { ArrowLeftIcon, PlusIcon } from "lucide-react"
 
 import {
@@ -9,6 +12,8 @@ import {
 import { Button } from "@/styles/base-sera/ui/button"
 
 export function PreviewHeader() {
+  const copyText = useCopy()
+
   return (
     <header>
       <div className="container flex flex-col items-center justify-center gap-(--gap) py-(--gap) sm:flex-row sm:justify-between">
@@ -18,19 +23,16 @@ export function PreviewHeader() {
               <BreadcrumbItem>
                 <BreadcrumbLink href="#" className="flex items-center gap-1.5">
                   <ArrowLeftIcon className="size-3.5" />
-                  Editorial Dashboard
-                </BreadcrumbLink>
+                  {copyText("Editorial Dashboard")}</BreadcrumbLink>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
           <h1 className="line-clamp-1 font-heading text-3xl tracking-wide uppercase md:text-3xl lg:text-4xl">
-            Article Directory
-          </h1>
+            {copyText("Article Directory")}</h1>
         </div>
         <Button className="sm:ml-auto">
           <PlusIcon data-icon="inline-start" />
-          New Article
-        </Button>
+          {copyText("New Article")}</Button>
       </div>
     </header>
   )

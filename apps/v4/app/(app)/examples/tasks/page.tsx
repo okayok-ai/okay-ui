@@ -1,17 +1,22 @@
+import { getTranslator } from "@/lib/i18n/get-translator"
+import { lookupCopy } from "@/lib/i18n/copy-keys"
 import { promises as fs } from "fs"
 import path from "path"
 import { type Metadata } from "next"
 import Image from "next/image"
 import { z } from "zod"
 
-import { columns } from "./components/columns"
-import { DataTable } from "./components/data-table"
+import { TasksTable } from "./components/data-table"
 import { UserNav } from "./components/user-nav"
 import { taskSchema } from "./data/schema"
 
-export const metadata: Metadata = {
-  title: "Tasks",
-  description: "A task and issue tracker build using Tanstack Table.",
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getTranslator()
+  const copyText = (text: string) => lookupCopy(text, t)
+  return {
+    title: copyText("Tasks"),
+    description: copyText("A task and issue tracker build using Tanstack Table."),
+  }
 }
 
 // Simulate a database read for tasks.
@@ -26,6 +31,9 @@ async function getTasks() {
 }
 
 export default async function TaskPage() {
+  const { t } = await getTranslator()
+  const copyText = (text: string) => lookupCopy(text, t)
+
   const tasks = await getTasks()
 
   return (
@@ -35,14 +43,14 @@ export default async function TaskPage() {
           src="/examples/tasks-light.png"
           width={1280}
           height={998}
-          alt="Playground"
+          alt={copyText("Playground")}
           className="block dark:hidden"
         />
         <Image
           src="/examples/tasks-dark.png"
           width={1280}
           height={998}
-          alt="Playground"
+          alt={copyText("Playground")}
           className="hidden dark:block"
         />
       </div>
@@ -50,17 +58,15 @@ export default async function TaskPage() {
         <div className="flex items-center justify-between gap-2">
           <div className="flex flex-col gap-1">
             <h2 className="text-2xl font-semibold tracking-tight">
-              Welcome back!
-            </h2>
+              {copyText("Welcome back!")}</h2>
             <p className="text-muted-foreground">
-              Here&apos;s a list of your tasks for this month.
-            </p>
+              {copyText("Here's a list of your tasks for this month.")}</p>
           </div>
           <div className="flex items-center gap-2">
             <UserNav />
           </div>
         </div>
-        <DataTable data={tasks} columns={columns} />
+        <TasksTable data={tasks} />
       </div>
     </>
   )

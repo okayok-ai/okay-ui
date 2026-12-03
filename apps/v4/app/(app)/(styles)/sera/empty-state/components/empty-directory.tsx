@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { FileTextIcon, PlusIcon } from "lucide-react"
 
 import { Badge } from "@/styles/base-sera/ui/badge"
@@ -45,6 +48,8 @@ const STAGES: Stage[] = [
 ]
 
 export function EmptyDirectory() {
+  const copyText = useCopy()
+
   return (
     <Card className="py-24">
       <CardContent className="flex flex-col items-center gap-10">
@@ -57,18 +62,14 @@ export function EmptyDirectory() {
               <FileTextIcon className="size-5" />
             </EmptyMedia>
             <EmptyTitle className="font-heading text-2xl tracking-normal normal-case">
-              A Blank Canvas
-            </EmptyTitle>
+              {copyText("A Blank Canvas")}</EmptyTitle>
             <EmptyDescription>
-              Your editorial directory is currently empty. Start building your
-              publication&apos;s next issue by drafting the first piece.
-            </EmptyDescription>
+              {copyText("Your editorial directory is currently empty. Start building your publication's next issue by drafting the first piece.")}</EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
             <Button>
               <PlusIcon data-icon="inline-start" />
-              Create first article
-            </Button>
+              {copyText("Create first article")}</Button>
           </EmptyContent>
         </Empty>
         <Separator className="max-w-2xl" />
@@ -81,10 +82,10 @@ export function EmptyDirectory() {
                   className={`size-1.5 rounded-full ${stage.dotClassName}`}
                 />
 
-                {stage.label}
+                {copyText(stage.label)}
               </Badge>
               <p className="text-xs leading-relaxed text-muted-foreground">
-                {stage.description}
+                {copyText(stage.description)}
               </p>
             </div>
           ))}

@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   ActivityIcon,
@@ -65,16 +68,17 @@ function SidebarSection({
 }
 
 export function SidebarNav() {
+  const { t } = useTranslations()
   return (
     <div className="grid w-full grid-cols-2 gap-4 xl:gap-6">
       <SidebarSection
-        label="Overview"
+        label={t("examples.overview")}
         className="xl:col-start-1 xl:row-start-2"
       >
         <SidebarMenuItem>
           <SidebarMenuButton isActive>
             <HugeiconsIcon icon={Analytics01Icon} strokeWidth={2} />
-            Analytics
+            {t("examples.analytics")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
@@ -83,133 +87,133 @@ export function SidebarNav() {
               icon={ArrowDataTransferHorizontalIcon}
               strokeWidth={2}
             />
-            Transactions
+            {t("homeCards.transactions")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={AnalyticsUpIcon} strokeWidth={2} />
-            Investments
+            {t("homeCards.investments")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={BankIcon} strokeWidth={2} />
-            Accounts
+            {t("homeCards.accounts")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={PieChartIcon} strokeWidth={2} />
-            Spending
+            {t("homeCards.spending")}
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarSection>
 
       <SidebarSection
-        label="Planning"
+        label={t("homeCards.planning")}
         className="xl:col-start-1 xl:row-start-1"
       >
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={File02Icon} strokeWidth={2} />
-            Documents
+            {t("examples.p687c8286")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={Wallet01Icon} strokeWidth={2} />
-            Budget
+            {t("homeCards.budget")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={ChartBarLineIcon} strokeWidth={2} />
-            Reports
+            {t("examples.reports")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={Target02Icon} strokeWidth={2} />
-            Goals
+            {t("homeCards.goals")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={Calendar03Icon} strokeWidth={2} />
-            Calendar
+            {t("examples.calendar")}
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarSection>
 
       <SidebarSection
-        label="Support"
+        label={t("homeCards.support")}
         className="flex xl:col-start-2 xl:row-start-1"
       >
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={HelpCircleIcon} strokeWidth={2} />
-            Help Center
+            {t("homeCards.helpCenter")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={BookOpen02Icon} strokeWidth={2} />
-            Docs
+            {t("nav.docs")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={Message01Icon} strokeWidth={2} />
-            Contact Us
+            {t("homeCards.contactUs")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={ActivityIcon} strokeWidth={2} />
-            Status
+            {t("examples.status")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={Globe02Icon} strokeWidth={2} />
-            Community
+            {t("homeCards.community")}
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarSection>
 
       <SidebarSection
-        label="Account"
+        label={t("examples.account")}
         className="flex xl:col-start-2 xl:row-start-2"
       >
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={UserIcon} strokeWidth={2} />
-            Profile
+            {t("examples.profile")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton isActive>
             <HugeiconsIcon icon={CreditCardIcon} strokeWidth={2} />
-            Billing
+            {t("examples.billing")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={Notification03Icon} strokeWidth={2} />
-            Notifications
+            {t("examples.notifications")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={ShieldIcon} strokeWidth={2} />
-            Security
+            {t("examples.pf25ce1b8")}
           </SidebarMenuButton>
         </SidebarMenuItem>
         <SidebarMenuItem>
           <SidebarMenuButton>
             <HugeiconsIcon icon={PaintBoardIcon} strokeWidth={2} />
-            Appearance
+            {t("create.appearance")}
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarSection>

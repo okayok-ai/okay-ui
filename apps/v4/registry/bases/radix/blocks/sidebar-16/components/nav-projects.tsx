@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,18 +29,20 @@ export function NavProjects({
     icon: React.ReactNode
   }[]
 }) {
+  const copyText = useCopy()
+
   const { isMobile } = useSidebar()
 
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <SidebarGroupLabel>Projects</SidebarGroupLabel>
+      <SidebarGroupLabel>{copyText("Projects")}</SidebarGroupLabel>
       <SidebarMenu>
         {projects.map((item) => (
           <SidebarMenuItem key={item.name}>
             <SidebarMenuButton asChild>
               <a href={item.url}>
                 {item.icon}
-                <span>{item.name}</span>
+                <span>{copyText(item.name)}</span>
               </a>
             </SidebarMenuButton>
             <DropdownMenu>
@@ -54,7 +58,7 @@ export function NavProjects({
                     phosphor="DotsThreeOutlineIcon"
                     remixicon="RiMoreLine"
                   />
-                  <span className="sr-only">More</span>
+                  <span className="sr-only">{copyText("More")}</span>
                 </SidebarMenuAction>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -71,7 +75,7 @@ export function NavProjects({
                     remixicon="RiFolderLine"
                     className="text-muted-foreground"
                   />
-                  <span>View Project</span>
+                  <span>{copyText("View Project")}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <IconPlaceholder
@@ -82,7 +86,7 @@ export function NavProjects({
                     remixicon="RiShareLine"
                     className="text-muted-foreground"
                   />
-                  <span>Share Project</span>
+                  <span>{copyText("Share Project")}</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
@@ -94,7 +98,7 @@ export function NavProjects({
                     remixicon="RiDeleteBinLine"
                     className="text-muted-foreground"
                   />
-                  <span>Delete Project</span>
+                  <span>{copyText("Delete Project")}</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -109,7 +113,7 @@ export function NavProjects({
               phosphor="DotsThreeOutlineIcon"
               remixicon="RiMoreLine"
             />
-            <span>More</span>
+            <span>{copyText("More")}</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>

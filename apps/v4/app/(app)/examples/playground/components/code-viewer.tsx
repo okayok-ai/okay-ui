@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Dialog,
@@ -9,18 +12,18 @@ import {
 } from "@/registry/new-york-v4/ui/dialog"
 
 export function CodeViewer() {
+  const copyText = useCopy()
+
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="secondary">View code</Button>
+        <Button variant="secondary">{copyText("View code")}</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>View code</DialogTitle>
+          <DialogTitle>{copyText("View code")}</DialogTitle>
           <DialogDescription>
-            You can use the following code to start integrating your current
-            prompt and settings into your application.
-          </DialogDescription>
+            {copyText("You can use the following code to start integrating your current prompt and settings into your application.")}</DialogDescription>
         </DialogHeader>
         <div className="grid gap-4">
           <div className="rounded-md bg-black p-6">
@@ -77,10 +80,7 @@ export function CodeViewer() {
           </div>
           <div>
             <p className="text-sm text-muted-foreground">
-              Your API Key can be found here. You should use environment
-              variables or a secret management tool to expose your key to your
-              applications.
-            </p>
+              {copyText("Your API Key can be found here. You should use environment variables or a secret management tool to expose your key to your applications.")}</p>
           </div>
         </div>
       </DialogContent>

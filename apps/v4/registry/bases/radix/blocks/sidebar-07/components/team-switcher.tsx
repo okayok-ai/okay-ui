@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import {
@@ -28,6 +30,8 @@ export function TeamSwitcher({
     plan: string
   }[]
 }) {
+  const copyText = useCopy()
+
   const { isMobile } = useSidebar()
   const [activeTeam, setActiveTeam] = React.useState(teams[0])
 
@@ -48,8 +52,8 @@ export function TeamSwitcher({
                 {activeTeam.logo}
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{activeTeam.name}</span>
-                <span className="truncate text-xs">{activeTeam.plan}</span>
+                <span className="truncate font-medium">{copyText(activeTeam.name)}</span>
+                <span className="truncate text-xs">{copyText(activeTeam.plan)}</span>
               </div>
               <IconPlaceholder
                 lucide="ChevronsUpDownIcon"
@@ -68,8 +72,7 @@ export function TeamSwitcher({
             sideOffset={4}
           >
             <DropdownMenuLabel className="text-xs text-muted-foreground">
-              Teams
-            </DropdownMenuLabel>
+              {copyText("Teams")}</DropdownMenuLabel>
             {teams.map((team, index) => (
               <DropdownMenuItem
                 key={team.name}
@@ -79,7 +82,7 @@ export function TeamSwitcher({
                 <div className="flex size-6 items-center justify-center rounded-md border">
                   {team.logo}
                 </div>
-                {team.name}
+                {copyText(team.name)}
                 <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
               </DropdownMenuItem>
             ))}
@@ -95,7 +98,7 @@ export function TeamSwitcher({
                   className="size-4"
                 />
               </div>
-              <div className="font-medium text-muted-foreground">Add team</div>
+              <div className="font-medium text-muted-foreground">{copyText("Add team")}</div>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

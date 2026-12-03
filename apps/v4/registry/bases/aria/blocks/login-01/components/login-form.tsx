@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { cn } from "cn"
 
 import { Button } from "@/registry/bases/aria/ui/button"
@@ -20,20 +24,21 @@ export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  const copyText = useCopy()
+
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
         <CardHeader>
-          <CardTitle>Login to your account</CardTitle>
+          <CardTitle>{copyText("Login to your account")}</CardTitle>
           <CardDescription>
-            Enter your email below to login to your account
-          </CardDescription>
+            {copyText("Enter your email below to login to your account")}</CardDescription>
         </CardHeader>
         <CardContent>
           <form>
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <FieldLabel htmlFor="email">{copyText("Email")}</FieldLabel>
                 <Input
                   id="email"
                   type="email"
@@ -43,23 +48,21 @@ export function LoginForm({
               </Field>
               <Field>
                 <div className="flex items-center">
-                  <FieldLabel htmlFor="password">Password</FieldLabel>
+                  <FieldLabel htmlFor="password">{copyText("Password")}</FieldLabel>
                   <a
                     href="#"
                     className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
                   >
-                    Forgot your password?
-                  </a>
+                    {copyText("Forgot your password?")}</a>
                 </div>
                 <Input id="password" type="password" required />
               </Field>
               <Field>
-                <Button type="submit">Login</Button>
+                <Button type="submit">{copyText("Login")}</Button>
                 <Button variant="outline" type="button">
-                  Login with Google
-                </Button>
+                  {copyText("Login with Google")}</Button>
                 <FieldDescription className="text-center">
-                  Don&apos;t have an account? <a href="#">Sign up</a>
+                  {copyText("Don't have an account?")} <a href="#">{copyText("Sign up")}</a>
                 </FieldDescription>
               </Field>
             </FieldGroup>

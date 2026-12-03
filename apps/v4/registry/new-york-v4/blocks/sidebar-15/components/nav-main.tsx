@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import { type LucideIcon } from "lucide-react"
 
@@ -18,6 +19,8 @@ export function NavMain({
     isActive?: boolean
   }[]
 }) {
+  const copyText = useCopy()
+
   return (
     <SidebarMenu>
       {items.map((item) => (
@@ -25,7 +28,7 @@ export function NavMain({
           <SidebarMenuButton asChild isActive={item.isActive}>
             <a href={item.url}>
               <item.icon />
-              <span>{item.title}</span>
+              <span>{copyText(item.title)}</span>
             </a>
           </SidebarMenuButton>
         </SidebarMenuItem>

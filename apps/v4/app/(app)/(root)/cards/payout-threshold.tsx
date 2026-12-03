@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Cancel01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
@@ -29,26 +32,27 @@ import {
 import { Textarea } from "@/styles/base-rhea/ui/textarea"
 
 const CURRENCIES = [
-  { label: "USD — United States Dollar", value: "usd" },
-  { label: "EUR — Euro", value: "eur" },
-  { label: "GBP — British Pound", value: "gbp" },
-  { label: "JPY — Japanese Yen", value: "jpy" },
+  { labelKey: "homeCards.currencyUsd", value: "usd" },
+  { labelKey: "homeCards.currencyEur", value: "eur" },
+  { labelKey: "homeCards.currencyGbp", value: "gbp" },
+  { labelKey: "homeCards.currencyYen", value: "jpy" },
 ]
 
 export function PayoutThreshold() {
+  const { t } = useTranslations()
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Payout Threshold</CardTitle>
-        <CardDescription>
-          Set the minimum balance required before a payout is triggered.
+        <CardTitle>{t("homeCards.payoutThreshold")}</CardTitle>
+<CardDescription>
+          {t("homeCards.payoutDescription")}
         </CardDescription>
         <CardAction>
           <Button
             variant="ghost"
             size="icon-sm"
             className="bg-muted"
-            aria-label="Dismiss payout threshold"
+            aria-label={t("homeCards.dismissPayout")}
           >
             <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
           </Button>
@@ -58,7 +62,7 @@ export function PayoutThreshold() {
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="preferred-currency">
-              Preferred Currency
+              {t("homeCards.preferredCurrency")}
             </FieldLabel>
             <Select items={CURRENCIES} defaultValue="usd">
               <SelectTrigger id="preferred-currency" className="w-full">
@@ -68,7 +72,7 @@ export function PayoutThreshold() {
                 <SelectGroup>
                   {CURRENCIES.map((item) => (
                     <SelectItem key={item.value} value={item.value}>
-                      {item.label}
+                      {t(item.labelKey)}
                     </SelectItem>
                   ))}
                 </SelectGroup>
@@ -78,7 +82,7 @@ export function PayoutThreshold() {
           <Field>
             <div className="flex items-baseline justify-between">
               <FieldLabel id="min-payout-label">
-                Minimum Payout Amount
+                {t("homeCards.minimumPayout")}
               </FieldLabel>
               <span className="text-2xl font-semibold tabular-nums">
                 $2500.00
@@ -90,22 +94,22 @@ export function PayoutThreshold() {
               aria-valuetext="$2,500 of $10,000"
             />
             <div className="flex items-center justify-between">
-              <FieldDescription>$50 (MIN)</FieldDescription>
-              <FieldDescription>$10,000 (MAX)</FieldDescription>
+              <FieldDescription>$50 ({t("homeCards.min")})</FieldDescription>
+              <FieldDescription>$10,000 ({t("homeCards.max")})</FieldDescription>
             </div>
           </Field>
           <Field>
-            <FieldLabel htmlFor="payout-notes">Notes</FieldLabel>
+            <FieldLabel htmlFor="payout-notes">{t("homeCards.notes")}</FieldLabel>
             <Textarea
               id="payout-notes"
-              placeholder="Add any notes for this payout configuration..."
+              placeholder={t("homeCards.notesPlaceholder")}
               className="min-h-[100px]"
             />
           </Field>
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">Save Threshold</Button>
+        <Button className="w-full">{t("homeCards.saveThreshold")}</Button>
       </CardFooter>
     </Card>
   )

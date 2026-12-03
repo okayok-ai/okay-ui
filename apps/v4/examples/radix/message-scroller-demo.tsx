@@ -1,5 +1,9 @@
 "use client"
 
+import { useMemo } from "react"
+
+import { lookupCopy } from "@/lib/i18n/copy-keys"
+import { getMessages, translate } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { useChat } from "@ai-sdk/react"
 import {
@@ -57,38 +61,46 @@ import {
   TooltipTrigger,
 } from "@/styles/radix-rhea/ui/tooltip"
 
-const chat = createChat()
+function createDemoChat(copy: (text: string) => string) {
+  return createChat()
   .user(
-    "I'm building a chat for our app and the scroll behavior is driving me nuts. Every time the AI streams a reply, the whole thread jumps around."
+    copy("I'm building a chat for our app and the scroll behavior is driving me nuts. Every time the AI streams a reply, the whole thread jumps around.")
   )
   .sleep(1000)
   .assistant(
-    "That's the classic streaming scroll problem. Wrap your message list in `MessageScroller` and turn on `autoScroll` — the viewport pins to the bottom as tokens arrive, so users always see the latest text land in place.\n\nThe important part: it only auto-scrolls while the reader is already at the bottom. The moment they scroll up to read something earlier, auto-scroll backs off and their position is preserved. You get smooth streaming without fighting the user's intent."
-  )
-  .user(
-    "Okay, but when someone sends a new message the view still feels jarring — like the whole conversation reloads from the top."
-  )
-  .sleep(1000)
-  .assistant(
-    "MessageScrollerItem fixes that with turn anchoring. Set `scrollAnchor` on the turn that should settle near the top instead of blindly snapping to the document bottom.\n\nIt also leaves a small peek of the previous exchange visible above the anchor, so context isn't lost. The reply starts in view without that disorienting jump you get from a plain overflow container."
+    copy("That's the classic streaming scroll problem. Wrap your message list in `MessageScroller` and turn on `autoScroll` — the viewport pins to the bottom as tokens arrive, so users always see the latest text land in place.\n\nThe important part: it only auto-scrolls while the reader is already at the bottom. The moment they scroll up to read something earlier, auto-scroll backs off and their position is preserved. You get smooth streaming without fighting the user's intent.")
   )
   .user(
-    "And if they've scrolled up to re-read an older answer? I don't want to yank them back down."
+    copy("Okay, but when someone sends a new message the view still feels jarring — like the whole conversation reloads from the top.")
   )
   .sleep(1000)
   .assistant(
-    "You won't. Auto-scroll only runs when the viewport is already pinned to the bottom, so scrolling up is a deliberate opt-out — their place in the thread stays put even as new tokens keep arriving below.\n\nWhen there is content they haven't seen yet, `MessageScrollerButton` appears at the bottom of the viewport. One tap jumps them back to the newest message and re-engages auto-scroll. Same pattern as Slack or iMessage: quiet when you're caught up, helpful when you're not."
+    copy("MessageScrollerItem fixes that with turn anchoring. Set `scrollAnchor` on the turn that should settle near the top instead of blindly snapping to the document bottom.\n\nIt also leaves a small peek of the previous exchange visible above the anchor, so context isn't lost. The reply starts in view without that disorienting jump you get from a plain overflow container.")
   )
-  .user("Last one — does this work with assistive tech?")
+  .user(
+    copy("And if they've scrolled up to re-read an older answer? I don't want to yank them back down.")
+  )
   .sleep(1000)
   .assistant(
-    '`MessageScrollerContent` sets `role="log"` and `aria-relevant="additions"` by default, so screen readers announce new messages as they stream in.\n\nThe scroll button is a real `<button>` with an sr-only label, and it\'s removed from the tab order when you\'re already at the bottom — no ghost focus stops.'
+    copy("You won't. Auto-scroll only runs when the viewport is already pinned to the bottom, so scrolling up is a deliberate opt-out — their place in the thread stays put even as new tokens keep arriving below.\n\nWhen there is content they haven't seen yet, `MessageScrollerButton` appears at the bottom of the viewport. One tap jumps them back to the newest message and re-engages auto-scroll. Same pattern as Slack or iMessage: quiet when you're caught up, helpful when you're not.")
   )
-const initialMessages = chat.get(0)
-const transport = chat.transport({ delayMs: 20 })
+  .user(copy("Last one — does this work with assistive tech?"))
+  .sleep(1000)
+  .assistant(
+    copy('`MessageScrollerContent` sets `role="log"` and `aria-relevant="additions"` by default, so screen readers announce new messages as they stream in.\n\nThe scroll button is a real `<button>` with an sr-only label, and it\'s removed from the tab order when you\'re already at the bottom — no ghost focus stops.')
+  )
+}
 
 export function MessageScrollerDemo() {
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
+  const chat = useMemo(() => {
+    const messages = getMessages(locale)
+    const copy = (text: string) =>
+      lookupCopy(text, (key, fallback) => translate(messages, key, fallback))
+    return createDemoChat(copy)
+  }, [locale])
+  const initialMessages = chat.get(0)
+  const transport = chat.transport({ delayMs: 20 })
 
   const { messages, sendMessage, status, setMessages } = useChat({
     messages: initialMessages,
@@ -131,9 +143,8 @@ export function MessageScrollerDemo() {
                     <MessageCircleDashedIcon />
                   </EmptyMedia>
                   <EmptyTitle>{t("examples.p9e28701f")}</EmptyTitle>
-                  <EmptyDescription>
-                    What are we working on today? Press send to start a new
-                    conversation
+<EmptyDescription>
+                    {t("homeCards.chatEmpty")}
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
@@ -178,7 +189,7 @@ export function MessageScrollerDemo() {
                       getMessageText(nextMessage)
                     ) : (
                       <span className="text-muted-foreground">
-                        No messages queued. Reset the conversation.
+                        {t("homeCards.noMessagesQueued")}
                       </span>
                     )}
                   </span>
@@ -202,20 +213,20 @@ export function MessageScrollerDemo() {
                     >
                       <DropdownMenuItem>
                         <PaperclipIcon />
-                        Add Photos & Files
+                        {t("homeCards.addPhotos")}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem>
                         <ImageIcon />
-                        Create Image
+                        {t("homeCards.createImage")}
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <TelescopeIcon />
-                        Deep Research
+                        {t("homeCards.deepResearch")}
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <GlobeIcon />
-                        Web Search
+                        {t("homeCards.webSearch")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -235,7 +246,7 @@ export function MessageScrollerDemo() {
           </CardFooter>
         </Card>
         <div className="px-0.5 text-center text-xs text-muted-foreground">
-          Demo is read only. Press send to send messages.
+          {t("homeCards.demoReadOnly")}
         </div>
       </div>
     </MessageScrollerProvider>

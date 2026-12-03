@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { AppSidebar } from "@/registry/bases/base/blocks/sidebar-10/components/app-sidebar"
 import { NavActions } from "@/registry/bases/base/blocks/sidebar-10/components/nav-actions"
 import {
@@ -14,6 +18,8 @@ import {
 } from "@/registry/bases/base/ui/sidebar"
 
 export default function Page() {
+  const copyText = useCopy()
+
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -29,8 +35,7 @@ export default function Page() {
               <BreadcrumbList>
                 <BreadcrumbItem>
                   <BreadcrumbPage className="line-clamp-1">
-                    Project Management & Task Tracking
-                  </BreadcrumbPage>
+                    {copyText("Project Management & Task Tracking")}</BreadcrumbPage>
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>

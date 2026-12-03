@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import * as React from "react"
 import { cn } from "cn"
@@ -29,6 +30,8 @@ interface PresetSelectorProps
 }
 
 export function PresetSelector({ presets, ...props }: PresetSelectorProps) {
+  const copyText = useCopy()
+
   const [open, setOpen] = React.useState(false)
   const [selectedPreset, setSelectedPreset] = React.useState<Preset>()
 
@@ -38,20 +41,20 @@ export function PresetSelector({ presets, ...props }: PresetSelectorProps) {
         <Button
           variant="outline"
           role="combobox"
-          aria-label="Load a preset..."
+          aria-label={copyText("Load a preset...")}
           aria-expanded={open}
           className="flex-1 justify-between md:max-w-[200px] lg:max-w-[300px]"
         >
-          {selectedPreset ? selectedPreset.name : "Load a preset..."}
+          {selectedPreset ? copyText(selectedPreset.name) : copyText("Load a preset...")}
           <ChevronsUpDown className="opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[300px] p-0">
         <Command>
-          <CommandInput placeholder="Search presets..." />
+          <CommandInput placeholder={copyText("Search presets...")} />
           <CommandList>
-            <CommandEmpty>No presets found.</CommandEmpty>
-            <CommandGroup heading="Examples">
+            <CommandEmpty>{copyText("No presets found.")}</CommandEmpty>
+            <CommandGroup heading={copyText("Examples")}>
               {presets.map((preset) => (
                 <CommandItem
                   key={preset.id}
@@ -60,7 +63,7 @@ export function PresetSelector({ presets, ...props }: PresetSelectorProps) {
                     setOpen(false)
                   }}
                 >
-                  {preset.name}
+                  {copyText(preset.name)}
                   <Check
                     className={cn(
                       "ml-auto",
@@ -74,7 +77,7 @@ export function PresetSelector({ presets, ...props }: PresetSelectorProps) {
             </CommandGroup>
             <CommandSeparator />
             <CommandGroup>
-              <CommandItem>More examples</CommandItem>
+              <CommandItem>{copyText("More examples")}</CommandItem>
             </CommandGroup>
           </CommandList>
         </Command>

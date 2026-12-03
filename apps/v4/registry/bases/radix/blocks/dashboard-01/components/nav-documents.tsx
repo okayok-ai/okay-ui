@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,18 +29,20 @@ export function NavDocuments({
     icon: React.ReactNode
   }[]
 }) {
+  const copyText = useCopy()
+
   const { isMobile } = useSidebar()
 
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <SidebarGroupLabel>Documents</SidebarGroupLabel>
+      <SidebarGroupLabel>{copyText("Documents")}</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <SidebarMenuItem key={item.name}>
             <SidebarMenuButton asChild>
               <a href={item.url}>
                 {item.icon}
-                <span>{item.name}</span>
+                <span>{copyText(item.name)}</span>
               </a>
             </SidebarMenuButton>
             <DropdownMenu>
@@ -54,7 +58,7 @@ export function NavDocuments({
                     phosphor="DotsThreeOutlineIcon"
                     remixicon="RiMoreLine"
                   />
-                  <span className="sr-only">More</span>
+                  <span className="sr-only">{copyText("More")}</span>
                 </SidebarMenuAction>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -70,7 +74,7 @@ export function NavDocuments({
                     phosphor="FolderIcon"
                     remixicon="RiFolderLine"
                   />
-                  <span>Open</span>
+                  <span>{copyText("Open")}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <IconPlaceholder
@@ -80,7 +84,7 @@ export function NavDocuments({
                     phosphor="ShareIcon"
                     remixicon="RiShareLine"
                   />
-                  <span>Share</span>
+                  <span>{copyText("Share")}</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive">
@@ -91,7 +95,7 @@ export function NavDocuments({
                     phosphor="TrashIcon"
                     remixicon="RiDeleteBinLine"
                   />
-                  <span>Delete</span>
+                  <span>{copyText("Delete")}</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -107,7 +111,7 @@ export function NavDocuments({
               remixicon="RiMoreLine"
               className="text-sidebar-foreground/70"
             />
-            <span>More</span>
+            <span>{copyText("More")}</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>

@@ -16,32 +16,34 @@ import { Button } from "@/styles/radix-luma/ui/button"
 
 export const revalidate = false
 
-const title = "The Foundation for your Design System"
-const description =
-  "A set of beautifully designed components that you can customize, extend, and build on. Start here then make it your own. Open Source. Open Code."
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getTranslator()
+  const title = t("pages.examplesTitle")
+  const description = t("pages.examplesDescription")
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: {
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
+  return {
+    title,
+    description,
+    openGraph: {
+      images: [
+        {
+          url: `/og?title=${encodeURIComponent(
+            title
+          )}&description=${encodeURIComponent(description)}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [
+        {
+          url: `/og?title=${encodeURIComponent(
+            title
+          )}&description=${encodeURIComponent(description)}`,
+        },
+      ],
+    },
+  }
 }
 
 export default async function ExamplesLayout({
@@ -50,6 +52,8 @@ export default async function ExamplesLayout({
   children: React.ReactNode
 }) {
   const { t } = await getTranslator()
+  const title = t("pages.examplesTitle")
+  const description = t("pages.examplesDescription")
 
   return (
     <>

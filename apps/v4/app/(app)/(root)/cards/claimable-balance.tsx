@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Badge } from "@/styles/base-rhea/ui/badge"
 import {
   Card,
@@ -21,16 +24,17 @@ const formatCurrency = (amount: number) =>
   })
 
 export function ClaimableBalance() {
+  const { t } = useTranslations()
   return (
     <Card>
       <CardHeader>
-        <CardDescription>Claimable Balance</CardDescription>
+        <CardDescription>{t("homeCards.claimableBalance")}</CardDescription>
         <CardTitle className="text-4xl tabular-nums">
           ${formatCurrency(totalClaimable)}
         </CardTitle>
         <Badge variant="outline">
           <span className="size-2 rounded-full bg-yellow-500" />
-          Pending Setup
+          {t("homeCards.pendingSetup")}
         </Badge>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col justify-end">
@@ -38,7 +42,7 @@ export function ClaimableBalance() {
           <ItemContent className="gap-3">
             <div className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">
-                Net Royalties
+                {t("homeCards.netRoyalties")}
               </span>
               <span className="text-sm font-medium tabular-nums">
                 ${formatCurrency(netRoyalties)}
@@ -46,7 +50,7 @@ export function ClaimableBalance() {
             </div>
             <div className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">
-                Processing Fee
+                {t("homeCards.processingFee")}
               </span>
               <span className="text-sm font-medium tabular-nums">
                 -${formatCurrency(processingFee)}
@@ -55,7 +59,7 @@ export function ClaimableBalance() {
             <Separator />
             <div className="flex items-center justify-between">
               <span className="text-sm text-muted-foreground">
-                Total Ready to Claim
+                {t("homeCards.totalReady")}
               </span>
               <span className="text-sm font-semibold tabular-nums">
                 ${formatCurrency(totalClaimable)} USD
@@ -65,9 +69,8 @@ export function ClaimableBalance() {
         </Item>
       </CardContent>
       <CardFooter>
-        <CardDescription>
-          Once your bank is connected, balances over $10.00 are automatically
-          eligible for monthly distribution on the 15th of each month.
+<CardDescription>
+          {t("homeCards.bankDistribution")}
         </CardDescription>
       </CardFooter>
     </Card>

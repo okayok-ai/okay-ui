@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Cancel01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
@@ -29,30 +32,31 @@ import {
 } from "@/styles/base-rhea/ui/select"
 import { Separator } from "@/styles/base-rhea/ui/separator"
 
+export function TransferFunds() {
+  const { t } = useTranslations()
 const FROM_ACCOUNTS = [
-  { label: "Main Checking (··8402) — $12,450.00", value: "checking" },
-  { label: "Business (··7731) — $8,920.00", value: "business" },
+  { label: `${t("homeCards.mainChecking")} (··8402) — $12,450.00`, value: "checking" },
+  { label: `${t("homeCards.businessAccount")} (··7731) — $8,920.00`, value: "business" },
 ]
 
 const TO_ACCOUNTS = [
-  { label: "High Yield Savings (··1192) — $42,100.00", value: "savings" },
-  { label: "Investment (··3349) — $18,200.00", value: "investment" },
+  { label: `${t("homeCards.highYield")} (··1192) — $42,100.00`, value: "savings" },
+  { label: `${t("homeCards.investmentAccount")} (··3349) — $18,200.00`, value: "investment" },
 ]
 
-export function TransferFunds() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Transfer Funds</CardTitle>
-        <CardDescription>
-          Move money between your connected accounts.
+        <CardTitle>{t("homeCards.transferFunds")}</CardTitle>
+<CardDescription>
+          {t("homeCards.transferDescription")}
         </CardDescription>
         <CardAction>
           <Button
             variant="ghost"
             size="icon-sm"
             className="bg-muted"
-            aria-label="Dismiss transfer funds"
+            aria-label={t("homeCards.dismissTransfer")}
           >
             <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
           </Button>
@@ -62,7 +66,7 @@ export function TransferFunds() {
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="transfer-amount">
-              Amount to Transfer
+              {t("homeCards.amountToTransfer")}
             </FieldLabel>
             <InputGroup>
               <InputGroupAddon>
@@ -72,7 +76,7 @@ export function TransferFunds() {
             </InputGroup>
           </Field>
           <Field>
-            <FieldLabel htmlFor="from-account">From Account</FieldLabel>
+            <FieldLabel htmlFor="from-account">{t("homeCards.fromAccount")}</FieldLabel>
             <Select items={FROM_ACCOUNTS} defaultValue="checking">
               <SelectTrigger id="from-account" className="w-full">
                 <SelectValue />
@@ -89,7 +93,7 @@ export function TransferFunds() {
             </Select>
           </Field>
           <Field>
-            <FieldLabel htmlFor="to-account">To Account</FieldLabel>
+            <FieldLabel htmlFor="to-account">{t("homeCards.toAccount")}</FieldLabel>
             <Select items={TO_ACCOUNTS} defaultValue="savings">
               <SelectTrigger id="to-account" className="w-full">
                 <SelectValue />
@@ -109,20 +113,20 @@ export function TransferFunds() {
             <ItemContent className="gap-3">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">
-                  Estimated arrival
+                  {t("homeCards.estimatedArrival")}
                 </span>
-                <span className="text-sm font-medium">Today, Apr 14</span>
+                <span className="text-sm font-medium">{t("homeCards.todayApr14")}</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">
-                  Transaction fee
+                  {t("homeCards.transactionFee")}
                 </span>
                 <span className="text-sm font-medium tabular-nums">$0.00</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Total amount</span>
+                <span className="text-sm font-medium">{t("homeCards.totalAmount")}</span>
                 <span className="text-sm font-semibold tabular-nums">
                   $1,200.00
                 </span>
@@ -132,7 +136,7 @@ export function TransferFunds() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">Confirm Transfer</Button>
+        <Button className="w-full">{t("homeCards.confirmTransfer")}</Button>
       </CardFooter>
     </Card>
   )

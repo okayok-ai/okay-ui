@@ -9,6 +9,7 @@ import {
   getChartHighlightedCode,
 } from "@/components/chart-display"
 import { getActiveStyle } from "@/registry/_legacy-styles"
+import { getTranslator } from "@/lib/i18n/get-translator"
 import { charts } from "@/app/(app)/charts/charts"
 
 export const revalidate = false
@@ -44,7 +45,8 @@ export async function generateMetadata({ params }: ChartPageProps) {
     return notFound()
   }
 
-  const title = `${type.charAt(0).toUpperCase() + type.slice(1)} Charts`
+  const { t } = await getTranslator()
+  const title = t(`charts.nav.${type}`)
 
   return {
     title,
@@ -64,6 +66,7 @@ export default async function ChartPage({ params }: ChartPageProps) {
   const chartType = type as ChartType
   const chartList = charts[chartType]
   const activeStyle = await getActiveStyle()
+  const { t } = await getTranslator()
 
   // Prefetch all chart data in parallel for better performance.
   // Charts are rendered via iframes, so we only need the metadata and highlighted code.
@@ -88,7 +91,7 @@ export default async function ChartPage({ params }: ChartPageProps) {
   return (
     <div className="grid flex-1 gap-12 lg:gap-24">
       <h2 className="sr-only">
-        {type.charAt(0).toUpperCase() + type.slice(1)} Charts
+        {t(`charts.nav.${type}`)}
       </h2>
       <div className="grid flex-1 scroll-mt-20 items-stretch gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:gap-10">
         {Array.from({ length: 12 }).map((_, index) => {

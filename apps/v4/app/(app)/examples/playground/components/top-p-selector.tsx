@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import * as React from "react"
 import type { Slider as SliderPrimitive } from "radix-ui"
@@ -18,6 +19,8 @@ interface TopPSelectorProps {
 }
 
 export function TopPSelector({ defaultValue }: TopPSelectorProps) {
+  const copyText = useCopy()
+
   const [value, setValue] = React.useState(defaultValue)
 
   return (
@@ -26,7 +29,7 @@ export function TopPSelector({ defaultValue }: TopPSelectorProps) {
         <HoverCardTrigger asChild>
           <div className="grid gap-4">
             <div className="flex items-center justify-between">
-              <Label htmlFor="top-p">Top P</Label>
+              <Label htmlFor="top-p">{copyText("Top P")}</Label>
               <span className="w-12 rounded-md border border-transparent px-2 py-0.5 text-right text-sm text-muted-foreground hover:border-border">
                 {value}
               </span>
@@ -37,7 +40,7 @@ export function TopPSelector({ defaultValue }: TopPSelectorProps) {
               defaultValue={value}
               step={0.1}
               onValueChange={setValue}
-              aria-label="Top P"
+              aria-label={copyText("Top P")}
             />
           </div>
         </HoverCardTrigger>
@@ -46,9 +49,7 @@ export function TopPSelector({ defaultValue }: TopPSelectorProps) {
           className="w-[260px] text-sm"
           side="left"
         >
-          Control diversity via nucleus sampling: 0.5 means half of all
-          likelihood-weighted options are considered.
-        </HoverCardContent>
+          {copyText("Control diversity via nucleus sampling: 0.5 means half of all likelihood-weighted options are considered.")}</HoverCardContent>
       </HoverCard>
     </div>
   )

@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   SidebarMenu,
   SidebarMenuButton,
@@ -16,13 +18,15 @@ export function NavMain({
     isActive?: boolean
   }[]
 }) {
+  const copyText = useCopy()
+
   return (
     <SidebarMenu>
       {items.map((item) => (
         <SidebarMenuItem key={item.title}>
           <SidebarMenuButton href={item.url} isActive={item.isActive}>
             {item.icon}
-            <span>{item.title}</span>
+            <span>{copyText(item.title)}</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
       ))}

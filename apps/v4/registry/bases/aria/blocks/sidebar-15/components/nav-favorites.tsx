@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   DropdownMenu,
   DropdownMenuItem,
@@ -26,16 +28,18 @@ export function NavFavorites({
     emoji: string
   }[]
 }) {
+  const copyText = useCopy()
+
   const { isMobile } = useSidebar()
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <SidebarGroupLabel>Favorites</SidebarGroupLabel>
+      <SidebarGroupLabel>{copyText("Favorites")}</SidebarGroupLabel>
       <SidebarMenu>
         {favorites.map((item) => (
           <SidebarMenuItem key={item.name}>
-            <SidebarMenuButton href={item.url} tooltip={item.name}>
+            <SidebarMenuButton href={item.url} tooltip={copyText(item.name)}>
               <span>{item.emoji}</span>
-              <span>{item.name}</span>
+              <span>{copyText(item.name)}</span>
             </SidebarMenuButton>
 
             <DropdownMenuTrigger>
@@ -47,7 +51,7 @@ export function NavFavorites({
                   phosphor="DotsThreeOutlineIcon"
                   remixicon="RiMoreLine"
                 />
-                <span className="sr-only">More</span>
+                <span className="sr-only">{copyText("More")}</span>
               </SidebarMenuAction>
               <DropdownMenu
                 className="w-56 rounded-lg"
@@ -62,7 +66,7 @@ export function NavFavorites({
                     remixicon="RiStarOffLine"
                     className="text-muted-foreground"
                   />
-                  <span>Remove from Favorites</span>
+                  <span>{copyText("Remove from Favorites")}</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
@@ -74,7 +78,7 @@ export function NavFavorites({
                     remixicon="RiLinksLine"
                     className="text-muted-foreground"
                   />
-                  <span>Copy Link</span>
+                  <span>{copyText("Copy Link")}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <IconPlaceholder
@@ -85,7 +89,7 @@ export function NavFavorites({
                     remixicon="RiArrowRightUpLine"
                     className="text-muted-foreground"
                   />
-                  <span>Open in New Tab</span>
+                  <span>{copyText("Open in New Tab")}</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
@@ -97,7 +101,7 @@ export function NavFavorites({
                     remixicon="RiDeleteBinLine"
                     className="text-muted-foreground"
                   />
-                  <span>Delete</span>
+                  <span>{copyText("Delete")}</span>
                 </DropdownMenuItem>
               </DropdownMenu>
             </DropdownMenuTrigger>
@@ -112,7 +116,7 @@ export function NavFavorites({
               phosphor="DotsThreeOutlineIcon"
               remixicon="RiMoreLine"
             />
-            <span>More</span>
+            <span>{copyText("More")}</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>

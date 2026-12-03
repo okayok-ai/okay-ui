@@ -3,6 +3,7 @@
 import { LinkSquare02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Tooltip,
@@ -22,6 +23,8 @@ import {
 type ItemValue = TypesetSearchParams["item"]
 
 export function TypesetToolbar() {
+  const { t } = useTranslations()
+
   return (
     <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center gap-1.5">
       <div className="dark flex items-center gap-1 rounded-xl bg-card/90 p-1 shadow-xl backdrop-blur-xl">
@@ -29,7 +32,7 @@ export function TypesetToolbar() {
           <ItemPill
             key={option.value}
             value={option.value}
-            label={option.label}
+            label={t(`typeset.item.${option.value}`)}
             number={index + 1}
           />
         ))}
@@ -41,7 +44,7 @@ export function TypesetToolbar() {
               <ItemPill
                 key={option.value}
                 value={option.value}
-                label={option.label}
+                label={t(`typeset.item.${option.value}`)}
                 number={CONTENT_OPTIONS.length + index + 1}
               />
             ))}
@@ -89,6 +92,7 @@ function ItemPill({
 }
 
 function OpenInNewTab() {
+  const { t } = useTranslations()
   const [params] = useTypesetSearchParams()
   const href = serializeTypesetSearchParams(
     `/preview/typeset/${params.item}`,
@@ -108,7 +112,7 @@ function OpenInNewTab() {
           strokeWidth={2}
           className="size-3.5 md:hidden"
         />
-        <span className="max-md:sr-only">Open in New Tab</span>
+        <span className="max-md:sr-only">{t("common.openInNewTab")}</span>
       </a>
     </Button>
   )

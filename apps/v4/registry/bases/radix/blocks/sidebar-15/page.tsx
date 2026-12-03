@@ -1,3 +1,7 @@
+"use client"
+
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { SidebarLeft } from "@/registry/bases/radix/blocks/sidebar-15/components/sidebar-left"
 import { SidebarRight } from "@/registry/bases/radix/blocks/sidebar-15/components/sidebar-right"
 import {
@@ -14,6 +18,8 @@ import {
 } from "@/registry/bases/radix/ui/sidebar"
 
 export default function Page() {
+  const copyText = useCopy()
+
   return (
     <SidebarProvider>
       <SidebarLeft />
@@ -29,8 +35,7 @@ export default function Page() {
               <BreadcrumbList>
                 <BreadcrumbItem>
                   <BreadcrumbPage className="line-clamp-1">
-                    Project Management & Task Tracking
-                  </BreadcrumbPage>
+                    {copyText("Project Management & Task Tracking")}</BreadcrumbPage>
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>

@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import {
@@ -27,6 +29,8 @@ export function TeamSwitcher({
     plan: string
   }[]
 }) {
+  const copyText = useCopy()
+
   const [activeTeam, setActiveTeam] = React.useState(teams[0])
 
   if (!activeTeam) {
@@ -42,7 +46,7 @@ export function TeamSwitcher({
               <div className="flex aspect-square size-5 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
                 {activeTeam.logo}
               </div>
-              <span className="truncate font-medium">{activeTeam.name}</span>
+              <span className="truncate font-medium">{copyText(activeTeam.name)}</span>
               <IconPlaceholder
                 lucide="ChevronDownIcon"
                 tabler="IconChevronDown"
@@ -60,8 +64,7 @@ export function TeamSwitcher({
             sideOffset={4}
           >
             <DropdownMenuLabel className="text-xs text-muted-foreground">
-              Teams
-            </DropdownMenuLabel>
+              {copyText("Teams")}</DropdownMenuLabel>
             {teams.map((team, index) => (
               <DropdownMenuItem
                 key={team.name}
@@ -71,7 +74,7 @@ export function TeamSwitcher({
                 <div className="flex size-6 items-center justify-center rounded-xs border">
                   {team.logo}
                 </div>
-                {team.name}
+                {copyText(team.name)}
                 <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
               </DropdownMenuItem>
             ))}
@@ -87,7 +90,7 @@ export function TeamSwitcher({
                   className="size-4"
                 />
               </div>
-              <div className="font-medium text-muted-foreground">Add team</div>
+              <div className="font-medium text-muted-foreground">{copyText("Add team")}</div>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

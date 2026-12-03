@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Badge } from "@/styles/base-rhea/ui/badge"
 import { Button } from "@/styles/base-rhea/ui/button"
 import {
@@ -12,16 +15,17 @@ const areaPath = "M0 52L18 40L36 46L54 70L72 50L100 49V86H0Z"
 const strokePath = "M0 52L18 40L36 46L54 70L72 50L100 49"
 
 export function AnalyticsCard() {
+  const { t } = useTranslations()
   return (
     <Card className="mx-auto w-full max-w-sm data-[size=sm]:pb-0" size="sm">
       <CardHeader>
-        <CardTitle>Analytics</CardTitle>
+        <CardTitle>{t("examples.analytics")}</CardTitle>
         <CardDescription>
-          418.2K Visitors <Badge>+10%</Badge>
+          418.2K {t("homeCards.visitors")} <Badge>+10%</Badge>
         </CardDescription>
         <CardAction>
           <Button variant="outline" size="sm">
-            View Analytics
+            {t("homeCards.viewAnalytics")}
           </Button>
         </CardAction>
       </CardHeader>
@@ -30,7 +34,7 @@ export function AnalyticsCard() {
         preserveAspectRatio="none"
         className="aspect-[1/0.35] w-full text-chart-1"
         role="img"
-        aria-label="Visitor trend"
+        aria-label={t("homeCards.visitorTrend")}
       >
         <path d={areaPath} fill="currentColor" opacity="0.28" />
         <path

@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import React from "react"
 
 import {
@@ -22,6 +24,8 @@ export function NavSecondary({
     badge?: React.ReactNode
   }[]
 } & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
+  const copyText = useCopy()
+
   return (
     <SidebarGroup {...props}>
       <SidebarGroupContent>
@@ -30,7 +34,7 @@ export function NavSecondary({
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton render={<a href={item.url} />}>
                 {item.icon}
-                <span>{item.title}</span>
+                <span>{copyText(item.title)}</span>
               </SidebarMenuButton>
               {item.badge && <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>}
             </SidebarMenuItem>

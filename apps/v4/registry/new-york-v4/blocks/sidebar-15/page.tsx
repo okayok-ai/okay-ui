@@ -1,3 +1,5 @@
+import { getTranslator } from "@/lib/i18n/get-translator"
+import { lookupCopy } from "@/lib/i18n/copy-keys"
 import { SidebarLeft } from "@/registry/new-york-v4/blocks/sidebar-15/components/sidebar-left"
 import { SidebarRight } from "@/registry/new-york-v4/blocks/sidebar-15/components/sidebar-right"
 import {
@@ -13,7 +15,10 @@ import {
   SidebarTrigger,
 } from "@/registry/new-york-v4/ui/sidebar"
 
-export default function Page() {
+export default async function Page() {
+  const { t } = await getTranslator()
+  const copyText = (text: string) => lookupCopy(text, t)
+
   return (
     <SidebarProvider>
       <SidebarLeft />
@@ -29,8 +34,7 @@ export default function Page() {
               <BreadcrumbList>
                 <BreadcrumbItem>
                   <BreadcrumbPage className="line-clamp-1">
-                    Project Management & Task Tracking
-                  </BreadcrumbPage>
+                    {copyText("Project Management & Task Tracking")}</BreadcrumbPage>
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>

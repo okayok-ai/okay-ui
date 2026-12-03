@@ -1,5 +1,7 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 
 import { SearchForm } from "@/registry/bases/aria/blocks/sidebar-05/components/search-form"
@@ -163,6 +165,8 @@ const data = {
   ],
 }
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const copyText = useCopy()
+
   return (
     <Sidebar {...props}>
       <SidebarHeader>
@@ -180,7 +184,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 />
               </div>
               <div className="flex flex-col gap-0.5 leading-none">
-                <span className="font-medium">Documentation</span>
+                <span className="font-medium">{copyText("Documentation")}</span>
                 <span className="">v1.0.0</span>
               </div>
             </SidebarMenuButton>
@@ -199,7 +203,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               >
                 <SidebarMenuItem>
                   <SidebarMenuButton slot="trigger">
-                    {item.title}{" "}
+                    {copyText(item.title)}{" "}
                     <IconPlaceholder
                       lucide="PlusIcon"
                       tabler="IconPlus"
@@ -226,7 +230,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                               href={item.url}
                               isActive={item.isActive}
                             >
-                              {item.title}
+                              {copyText(item.title)}
                             </SidebarMenuSubButton>
                           </SidebarMenuSubItem>
                         ))}

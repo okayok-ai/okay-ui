@@ -1,19 +1,22 @@
 "use client"
 
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Label } from "@/registry/bases/aria/ui/label"
 import { SidebarInput } from "@/registry/bases/aria/ui/sidebar"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export function SearchForm({ ...props }: React.ComponentProps<"form">) {
+  const copyText = useCopy()
+
   return (
     <form {...props}>
       <div className="relative">
         <Label htmlFor="search" className="sr-only">
-          Search
-        </Label>
+          {copyText("Search")}</Label>
         <SidebarInput
           id="search"
-          placeholder="Type to search..."
+          placeholder={copyText("Type to search...")}
           className="h-8 pl-7"
         />
         <IconPlaceholder

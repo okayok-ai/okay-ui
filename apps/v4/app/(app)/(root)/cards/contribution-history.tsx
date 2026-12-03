@@ -1,3 +1,6 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Badge } from "@/styles/base-rhea/ui/badge"
 import { Button } from "@/styles/base-rhea/ui/button"
 import {
@@ -20,19 +23,20 @@ const chartData = [
 ]
 
 export function ContributionHistory() {
+  const { t } = useTranslations()
   const maxAmount = Math.max(...chartData.map((item) => item.amount))
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Contribution History</CardTitle>
-        <CardDescription>Last 6 months of activity</CardDescription>
+        <CardTitle>{t("homeCards.contributionHistory")}</CardTitle>
+        <CardDescription>{t("homeCards.last6Months")}</CardDescription>
       </CardHeader>
       <CardContent>
         <div
           className="flex h-[200px] w-full items-end gap-3"
           role="img"
-          aria-label="Last 6 months of contribution activity"
+          aria-label={t("homeCards.last6MonthsChart")}
         >
           {chartData.map((item, index) => (
             <div
@@ -56,12 +60,12 @@ export function ContributionHistory() {
           <Item variant="muted" className="flex-col items-stretch">
             <ItemContent className="gap-1">
               <ItemDescription className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                Upcoming
+                {t("homeCards.upcoming")}
               </ItemDescription>
               <span className="cn-font-heading text-base font-semibold">
                 May 2024
               </span>
-              <span className="text-sm text-muted-foreground">Scheduled</span>
+<span className="text-sm text-muted-foreground">{t("homeCards.scheduled")}</span>
             </ItemContent>
           </Item>
           <Item
@@ -70,18 +74,18 @@ export function ContributionHistory() {
           >
             <ItemContent className="gap-1">
               <ItemDescription className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                Savings Plan
+                {t("homeCards.savingsPlan")}
               </ItemDescription>
               <span className="cn-font-heading text-base font-semibold">
-                Accelerated
+                {t("homeCards.accelerated")}
               </span>
-              <span className="text-sm text-muted-foreground">Recurring</span>
+<span className="text-sm text-muted-foreground">{t("homeCards.recurring")}</span>
             </ItemContent>
           </Item>
         </div>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">View Full Report</Button>
+        <Button className="w-full">{t("homeCards.viewFullReport")}</Button>
       </CardFooter>
     </Card>
   )

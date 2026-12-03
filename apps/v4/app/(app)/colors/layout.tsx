@@ -12,32 +12,34 @@ import {
 } from "@/components/page-header"
 import { Button } from "@/styles/radix-luma/ui/button"
 
-const title = "Tailwind Colors in Every Format"
-const description =
-  "The complete Tailwind color palette in HEX, RGB, HSL, CSS variables, and classes. Ready to copy and paste into your project."
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getTranslator()
+  const title = t("colors.title")
+  const description = t("colors.description")
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: {
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
+  return {
+    title,
+    description,
+    openGraph: {
+      images: [
+        {
+          url: `/og?title=${encodeURIComponent(
+            title
+          )}&description=${encodeURIComponent(description)}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [
+        {
+          url: `/og?title=${encodeURIComponent(
+            title
+          )}&description=${encodeURIComponent(description)}`,
+        },
+      ],
+    },
+  }
 }
 
 export default async function ColorsLayout({
@@ -46,6 +48,8 @@ export default async function ColorsLayout({
   children: React.ReactNode
 }) {
   const { t } = await getTranslator()
+  const title = t("colors.title")
+  const description = t("colors.description")
 
   return (
     <div>

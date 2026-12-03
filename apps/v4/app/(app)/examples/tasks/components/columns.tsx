@@ -1,4 +1,5 @@
 "use client"
+import { useCopy } from "@/lib/i18n/use-copy"
 
 import { createColumnHelper } from "@tanstack/react-table"
 
@@ -14,7 +15,9 @@ import { DataTableRowActions } from "./data-table-row-actions"
 // Use `accessor` for data columns and `display` for columns without one.
 const columnHelper = createColumnHelper<TasksTableFeatures, Task>()
 
-export const columns = columnHelper.columns([
+export function useTaskColumns() {
+  const copyText = useCopy()
+  return columnHelper.columns([
   columnHelper.display({
     id: "select",
     header: ({ table }) => (
@@ -24,7 +27,7 @@ export const columns = columnHelper.columns([
           (table.getIsSomePageRowsSelected() && "indeterminate")
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
+        aria-label={copyText("Select all")}
         className="translate-y-[2px]"
       />
     ),
@@ -32,7 +35,7 @@ export const columns = columnHelper.columns([
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
+        aria-label={copyText("Select row")}
         className="translate-y-[2px]"
       />
     ),
@@ -41,7 +44,7 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("id", {
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Task" />
+      <DataTableColumnHeader column={column} title={copyText("Task")} />
     ),
     cell: ({ row }) => <div className="w-[80px]">{row.getValue("id")}</div>,
     enableSorting: false,
@@ -49,16 +52,16 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("title", {
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Title" />
+      <DataTableColumnHeader column={column} title={copyText("Title")} />
     ),
     cell: ({ row }) => {
       const label = labels.find((label) => label.value === row.original.label)
 
       return (
         <div className="flex gap-2">
-          {label && <Badge variant="outline">{label.label}</Badge>}
+          {label && <Badge variant="outline">{copyText(label.label)}</Badge>}
           <span className="max-w-[500px] truncate font-medium">
-            {row.getValue("title")}
+            {copyText(row.getValue("title"))}
           </span>
         </div>
       )
@@ -66,7 +69,7 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("status", {
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Status" />
+      <DataTableColumnHeader column={column} title={copyText("Status")} />
     ),
     cell: ({ row }) => {
       const status = statuses.find(
@@ -82,7 +85,7 @@ export const columns = columnHelper.columns([
           {status.icon && (
             <status.icon className="size-4 text-muted-foreground" />
           )}
-          <span>{status.label}</span>
+          <span>{copyText(status.label)}</span>
         </div>
       )
     },
@@ -92,7 +95,7 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("priority", {
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Priority" />
+      <DataTableColumnHeader column={column} title={copyText("Priority")} />
     ),
     cell: ({ row }) => {
       const priority = priorities.find(
@@ -108,7 +111,7 @@ export const columns = columnHelper.columns([
           {priority.icon && (
             <priority.icon className="size-4 text-muted-foreground" />
           )}
-          <span>{priority.label}</span>
+          <span>{copyText(priority.label)}</span>
         </div>
       )
     },
@@ -121,3 +124,4 @@ export const columns = columnHelper.columns([
     cell: ({ row }) => <DataTableRowActions row={row} />,
   }),
 ])
+}
