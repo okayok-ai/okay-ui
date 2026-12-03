@@ -768,7 +768,8 @@ const ansi = `$ pnpm test
 
 Tests  \x1b[31m1 failed\x1b[39m | \x1b[32m6 passed\x1b[39m (7)`
 
-const answer = `Wrap the input in a \`useDebounce\` hook:
+function buildAnswer(t: (key: string) => string) {
+  return `Wrap the input in a \`useDebounce\` hook:
 
 \`\`\`tsx
 export function useDebounce<T>(value: T, delay = 300) {
@@ -783,11 +784,12 @@ export function useDebounce<T>(value: T, delay = 300) {
 }
 \`\`\`
 
-{t("examples.phrase.p050")}
+${t("examples.phrase.p050")}
 
 \`\`\`bash
 pnpm dlx shadcn@latest add use-debounce
 \`\`\``
+}
 
 const files = [
   { id: "route", title: "app/api/chat/route.ts", language: "ts", code: source },
@@ -1169,6 +1171,7 @@ const markdownComponents = { code: MarkdownCode }
 
 function CodeBlockMarkdown() {
   const { t } = useTranslations()
+  const answer = buildAnswer(t)
   const [position, replay] = useStream(answer.length)
 
   return (

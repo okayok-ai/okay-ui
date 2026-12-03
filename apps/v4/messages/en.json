@@ -3805,5 +3805,15 @@
   "chatPreview.trace.readmeAsk": "Read the README and the changelog, then check the Node version.",
   "chatPreview.trace.readmeReason": "Read both files first. Running a command needs the user's approval.",
   "chatPreview.trace.readmeYes": "The README covers setup and the chat route. There is no changelog. The project runs on Node v24.18.0.",
-  "chatPreview.trace.readmeNo": "The README covers setup and the chat route. There is no changelog. I didn't run the command."
+  "chatPreview.trace.readmeNo": "The README covers setup and the chat route. There is no changelog. I didn't run the command.",
+  "chatPreview.slow.ask": "Why is the checkout deploy so slow?",
+  "chatPreview.slow.intro": "The user wants to know why the checkout deploy is slow, so I should start from the build log instead of guessing.",
+  "chatPreview.slow.cache": "Keying the cache on the lockfile and the image directory should let most deploys skip that step entirely.",
+  "chatPreview.slow.reply": "Image optimization is the bottleneck. It reruns on every deploy because the cache key includes the commit hash. Key it on the lockfile and the image directory instead.",
+  "chatPreview.slow.thinking": "Thinking",
+  "chatPreview.slow.thought": "Thought",
+  "examples.bubble.ghostLead": "Ghost bubbles work for assistant text and other content that should not be framed.",
+  "examples.bubble.reviewLead": "The accessibility review found two focus states that were visually too subtle in dark mode.",
+  "examples.bubble.reviewTail": "I also recommend keeping the change in the style file instead of the primitive so the other themes can choose their own focus treatment later.",
+  "examples.bubble.fullRow": "Use this for content that needs the whole row."
 }

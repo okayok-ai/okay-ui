@@ -74,12 +74,13 @@ function BubbleVariants() {
         <Bubble variant="ghost">
           <BubbleContent>
             <span className="whitespace-pre-wrap">
-              {`Ghost bubbles work for assistant text and other content that should not be framed.
-
-{t("examples.item.assistantFullWidth")}
-
-{t("examples.phrase.p012")}
-`}
+              <>
+              {t("examples.bubble.ghostLead")}
+              {" "}
+              {t("examples.item.assistantFullWidth")}
+              {" "}
+              {t("examples.phrase.p012")}
+            </>
             </span>
           </BubbleContent>
         </Bubble>
@@ -148,13 +149,15 @@ function BubbleGrouped() {
   )
 }
 
-const text = `The accessibility review found two focus states that were visually too subtle in dark mode.
+function reviewText(t: (key: string) => string) {
+  return `${t("examples.bubble.reviewLead")}
 
-{t("examples.phrase.p014")}
+${t("examples.phrase.p014")}
 
-{t("examples.phrase.p015")}
+${t("examples.phrase.p015")}
 
-I also recommend keeping the change in the style file instead of the primitive so the other themes can choose their own focus treatment later.`
+${t("examples.bubble.reviewTail")}`
+}
 
 const previewLength = 180
 
@@ -162,6 +165,7 @@ function BubbleCollapsible() {
   const { t } = useTranslations()
 
   const [open, setOpen] = React.useState(false)
+  const text = reviewText(t)
   const isLong = text.length > previewLength
   const preview = `${text.slice(0, previewLength)}...`
 
@@ -196,11 +200,8 @@ function BubbleCollapsible() {
         <Bubble variant="ghost">
           <BubbleContent>
             <span className="whitespace-pre-wrap">
-              {`Ghost bubbles work for assistant text and other content that should not be framed.
-
-{t("examples.item.assistantFullWidth")}
-
-Use this for content that needs the whole row.`}
+              {t("examples.bubble.ghostLead")} {t("examples.item.assistantFullWidth")}{" "}
+              {t("examples.bubble.fullRow")}
             </span>
           </BubbleContent>
         </Bubble>

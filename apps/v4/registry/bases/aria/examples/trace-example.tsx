@@ -60,11 +60,13 @@ import {
 } from "@/registry/bases/aria/ui/trace"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
-const REASONING = `The user wants to know why the checkout deploy is slow, so I should start from the build log instead of guessing.
+function reasoningText(t: (key: string) => string) {
+  return `${t("chatPreview.slow.intro")}
 
-{t("examples.phrase.p019")}
+${t("examples.phrase.p019")}
 
-Keying the cache on the lockfile and the image directory should let most deploys skip that step entirely.`
+${t("chatPreview.slow.cache")}`
+}
 
 export default function TraceExample() {
   return (
@@ -448,7 +450,7 @@ function ReasoningActivity({
       <ActivityRow
         status={running ? "running" : undefined}
         icon={<BrainGlyph />}
-        title={running ? "Thinking" : "Thought"}
+        title={running ? t("chatPreview.slow.thinking") : t("chatPreview.slow.thought")}
       />
     )
   }
@@ -460,7 +462,7 @@ function ReasoningActivity({
           <TraceIcon>
             <BrainGlyph />
           </TraceIcon>
-          <TraceTitle>{running ? "Thinking" : "Thought"}</TraceTitle>
+          <TraceTitle>{running ? t("chatPreview.slow.thinking") : t("chatPreview.slow.thought")}</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent className="whitespace-pre-wrap">
@@ -1003,22 +1005,18 @@ function TraceToolCalls() {
   )
 }
 
-const chat = createChat()
-  .user("Why is the checkout deploy so slow?")
-  .assistant(({ writer }) => {
-    writer.reasoning(REASONING, { delayMs: 60 })
-    writer.sleep(400)
-    writer.text(
-      "Image optimization is the bottleneck. It reruns on every deploy because the cache key includes the commit hash. Key it on the lockfile and the image directory instead."
-    )
-  })
-
-const initialMessages = chat.get(0)
-const transport = chat.transport({
-  delayMs: 20,
-})
+function createSlowChat(t: (key: string) => string) {
+  return createChat()
+    .user(t("chatPreview.slow.ask"))
+    .assistant(({ writer }) => {
+      writer.reasoning(reasoningText(t), { delayMs: 60 })
+      writer.sleep(400)
+      writer.text(t("chatPreview.slow.reply"))
+    })
+}
 
 function ThinkingTrace({ text, running }: { text: string; running: boolean }) {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState<boolean>()
 
   return (
@@ -1028,7 +1026,7 @@ function ThinkingTrace({ text, running }: { text: string; running: boolean }) {
     >
       <TraceCollapsibleTrigger>
         <TraceLine status={running ? "running" : undefined}>
-          <TraceTitle>{running ? "Thinking" : "Thought"}</TraceTitle>
+          <TraceTitle>{running ? t("chatPreview.slow.thinking") : t("chatPreview.slow.thought")}</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent className="whitespace-pre-wrap">
@@ -1039,12 +1037,20 @@ function ThinkingTrace({ text, running }: { text: string; running: boolean }) {
 }
 
 function TraceReasoning() {
-  const { t } = useTranslations()
+  const { locale, t } = useTranslations()
+  const script = React.useMemo(() => {
+    const chat = createSlowChat(t)
+    return {
+      chat,
+      initialMessages: chat.get(0),
+      transport: chat.transport({ delayMs: 20 }),
+    }
+  }, [locale])
   const { messages, sendMessage, setMessages, status } = useChat({
-    messages: initialMessages,
-    transport,
+    messages: script.initialMessages,
+    transport: script.transport,
   })
-  const nextMessage = chat.next(messages)
+  const nextMessage = script.chat.next(messages)
   const isBusy = status === "submitted" || status === "streaming"
 
   function handleClick() {
@@ -1053,7 +1059,7 @@ function TraceReasoning() {
       return
     }
 
-    setMessages(initialMessages)
+    setMessages(script.initialMessages)
   }
 
   return (
@@ -1066,7 +1072,7 @@ function TraceReasoning() {
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent className="whitespace-pre-wrap">
-            {REASONING}
+            {reasoningText(t)}
           </TraceCollapsibleContent>
         </TraceCollapsible>
         <div className="flex min-h-80 flex-col gap-4 border-t pt-8">
@@ -1335,7 +1341,7 @@ function TraceTurn() {
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent className="whitespace-pre-wrap">
-                {REASONING}
+                {reasoningText(t)}
               </TraceCollapsibleContent>
             </TraceCollapsible>
             <TraceCollapsible defaultExpanded>

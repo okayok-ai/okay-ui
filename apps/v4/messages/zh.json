@@ -3805,5 +3805,15 @@
   "chatPreview.trace.readmeAsk": "读 README 和更新日志，然后查看 Node 版本。",
   "chatPreview.trace.readmeReason": "先读这两个文件。运行命令需要用户批准。",
   "chatPreview.trace.readmeYes": "README 写了安装和聊天路由。没有更新日志。项目运行在 Node v24.18.0。",
-  "chatPreview.trace.readmeNo": "README 写了安装和聊天路由。没有更新日志。我没有运行那条命令。"
+  "chatPreview.trace.readmeNo": "README 写了安装和聊天路由。没有更新日志。我没有运行那条命令。",
+  "chatPreview.slow.ask": "为什么结账部署这么慢？",
+  "chatPreview.slow.intro": "用户想知道结账部署为什么慢，所以我应该从构建日志开始，而不是猜测。",
+  "chatPreview.slow.cache": "把缓存键放在锁文件和图片目录上，大多数部署就可以跳过这一步。",
+  "chatPreview.slow.reply": "图片优化是瓶颈。它每次部署都重跑，因为缓存键包含提交哈希。应该改成锁文件和图片目录。",
+  "chatPreview.slow.thinking": "思考中",
+  "chatPreview.slow.thought": "已思考",
+  "examples.bubble.ghostLead": "幽灵气泡适合不需要边框的助手文字和其他内容。",
+  "examples.bubble.reviewLead": "无障碍检查发现深色模式下有两处焦点状态太淡。",
+  "examples.bubble.reviewTail": "我也建议把改动留在样式文件里，而不是基础组件里，这样其他主题以后可以自己决定焦点样式。",
+  "examples.bubble.fullRow": "需要占满整行的内容用这个。"
 }
