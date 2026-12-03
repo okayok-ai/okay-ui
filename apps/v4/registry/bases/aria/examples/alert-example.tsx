@@ -77,8 +77,8 @@ function AlertExample2() {
             remixicon="RiErrorWarningLine"
           />
           <AlertDescription>
-            This one has an icon and a description only. No title.{" "}
-            <a href="#">{t("examples.more.m143")}</a> and a <a href="#">second link</a>.
+            {t("examples.alert.iconOnly")}{" "}
+            <a href="#">{t("examples.more.m143")}</a> {t("examples.alert.andA")} <a href="#">{t("examples.alert.secondLink")}</a>.
           </AlertDescription>
         </Alert>
 
@@ -104,9 +104,7 @@ function AlertExample2() {
             remixicon="RiErrorWarningLine"
           />
           <AlertTitle>
-            This is a very long alert title that demonstrates how the component
-            handles extended text content and potentially wraps across multiple
-            lines
+            {t("examples.alert.longTitle")}
           </AlertTitle>
         </Alert>
         <Alert>
@@ -118,9 +116,7 @@ function AlertExample2() {
             remixicon="RiErrorWarningLine"
           />
           <AlertDescription>
-            This is a very long alert description that demonstrates how the
-            component handles extended text content and potentially wraps across
-            multiple lines
+            {t("examples.alert.longDescription")}
           </AlertDescription>
         </Alert>
         <Alert>
@@ -132,14 +128,10 @@ function AlertExample2() {
             remixicon="RiErrorWarningLine"
           />
           <AlertTitle>
-            This is an extremely long alert title that spans multiple lines to
-            demonstrate how the component handles very lengthy headings while
-            maintaining readability and proper text wrapping behavior
+            {t("examples.alert.extremeTitle")}
           </AlertTitle>
           <AlertDescription>
-            This is an equally long description that contains detailed
-            information about the alert. It shows how the component can
-            accommodate extensive content while preserving proper spacing,
+            {t("examples.alert.extremeDescription")}
             {t("examples.paragraph.h035")}
           </AlertDescription>
         </Alert>

@@ -216,25 +216,6 @@ function DialogNoCloseButton() {
   )
 }
 
-const spokenLanguages = [
-  { label: "English", value: "en" },
-  { label: "Spanish", value: "es" },
-  { label: "French", value: "fr" },
-  { label: "German", value: "de" },
-  { label: "Italian", value: "it" },
-  { label: "Portuguese", value: "pt" },
-  { label: "Russian", value: "ru" },
-  { label: "Chinese", value: "zh" },
-  { label: "Japanese", value: "ja" },
-  { label: "Korean", value: "ko" },
-  { label: "Arabic", value: "ar" },
-  { label: "Hindi", value: "hi" },
-  { label: "Bengali", value: "bn" },
-  { label: "Telugu", value: "te" },
-  { label: "Marathi", value: "mr" },
-  { label: "Kannada", value: "kn" },
-  { label: "Malayalam", value: "ml" },
-]
 
 const voices = [
   { label: "Samantha", value: "samantha" },
@@ -254,6 +235,26 @@ function DialogChatSettings() {
   const [accentColor, setAccentColor] = React.useState("default")
   const [spokenLanguage, setSpokenLanguage] = React.useState("en")
   const [voice, setVoice] = React.useState("samantha")
+
+  const spokenLanguages = [
+    { label: t("examples.language.english"), value: "en" },
+    { label: t("examples.language.spanish"), value: "es" },
+    { label: t("examples.language.french"), value: "fr" },
+    { label: t("examples.language.german"), value: "de" },
+    { label: t("examples.language.italian"), value: "it" },
+    { label: t("examples.language.portuguese"), value: "pt" },
+    { label: t("examples.language.russian"), value: "ru" },
+    { label: t("examples.language.chinese"), value: "zh" },
+    { label: t("examples.language.japanese"), value: "ja" },
+    { label: t("examples.language.korean"), value: "ko" },
+    { label: t("examples.language.arabic"), value: "ar" },
+    { label: t("examples.language.hindi"), value: "hi" },
+    { label: t("examples.language.bengali"), value: "bn" },
+    { label: t("examples.language.telugu"), value: "te" },
+    { label: t("examples.language.marathi"), value: "mr" },
+    { label: t("examples.language.kannada"), value: "kn" },
+    { label: t("examples.language.malayalam"), value: "ml" },
+  ]
 
   return (
     <Example title={t("examples.heading.h185")} className="items-center justify-center">
@@ -390,7 +391,7 @@ function DialogChatSettings() {
                       </Field>
                       <FieldSeparator />
                       <Field orientation="horizontal">
-                        <FieldLabel htmlFor="voice">Voice</FieldLabel>
+                        <FieldLabel htmlFor="voice">{t("examples.dialog.voice")}</FieldLabel>
                         <Select value={voice} onValueChange={setVoice}>
                           <SelectTrigger id="voice">
                             <SelectValue placeholder={t("ui.select")} />
@@ -461,7 +462,7 @@ function DialogChatSettings() {
                 <TabsContent value="personalization">
                   <FieldGroup>
                     <Field orientation="responsive">
-                      <FieldLabel htmlFor="nickname">Nickname</FieldLabel>
+                      <FieldLabel htmlFor="nickname">{t("examples.dialog.nickname")}</FieldLabel>
                       <InputGroup>
                         <InputGroupInput
                           id="nickname"
@@ -543,7 +544,7 @@ function DialogChatSettings() {
                         </FieldDescription>
                       </FieldContent>
                       <Button variant="outline" size="sm">
-                        Log Out
+                        {t("examples.logOut")}
                       </Button>
                     </Field>
                     <FieldSeparator />

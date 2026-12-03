@@ -97,7 +97,7 @@ function DrawerDemo() {
         </Drawer>
         <Drawer>
           <DrawerTrigger render={<Button variant="outline" />}>
-            Header and Footer
+            {t("examples.drawer.headerAndFooter")}
           </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
@@ -119,7 +119,7 @@ function DrawerDemo() {
         </Drawer>
         <Drawer>
           <DrawerTrigger render={<Button variant="outline" />}>
-            Edge to Edge
+            {t("examples.drawer.edgeToEdge")}
           </DrawerTrigger>
           <DrawerContent>
             <div className="h-80 w-full bg-blue-200" />
@@ -412,7 +412,7 @@ function DrawerNested() {
               <DrawerFooter>
                 <Drawer swipeDirection={side}>
                   <DrawerTrigger render={<Button />}>
-                    Open nested drawer
+                    {t("examples.drawer.openNested")}
                   </DrawerTrigger>
                   <DrawerContent>
                     <DrawerHeader>
@@ -427,7 +427,7 @@ function DrawerNested() {
                     <DrawerFooter>
                       <Drawer swipeDirection={side}>
                         <DrawerTrigger render={<Button />}>
-                          Open third drawer
+                          {t("examples.drawer.openThird")}
                         </DrawerTrigger>
                         <DrawerContent>
                           <DrawerHeader>
@@ -470,7 +470,7 @@ function DrawerNonModal() {
     <Example title={t("examples.heading.h196")}>
       <Drawer modal={false} disablePointerDismissal swipeDirection="right">
         <DrawerTrigger render={<Button variant="outline" />}>
-          Non Modal
+          {t("examples.drawer.nonModal")}
         </DrawerTrigger>
         <DrawerContent>
           <DrawerHeader>

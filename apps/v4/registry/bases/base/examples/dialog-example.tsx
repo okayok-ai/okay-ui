@@ -216,27 +216,6 @@ function DialogNoCloseButton() {
   )
 }
 
-const spokenLanguages = [
-  { label: "Auto", value: "auto" },
-  { label: "English", value: "en" },
-  { label: "Spanish", value: "es" },
-  { label: "French", value: "fr" },
-  { label: "German", value: "de" },
-  { label: "Italian", value: "it" },
-  { label: "Portuguese", value: "pt" },
-  { label: "Russian", value: "ru" },
-  { label: "Chinese", value: "zh" },
-  { label: "Japanese", value: "ja" },
-  { label: "Korean", value: "ko" },
-  { label: "Arabic", value: "ar" },
-  { label: "Hindi", value: "hi" },
-  { label: "Bengali", value: "bn" },
-  { label: "Telugu", value: "te" },
-  { label: "Marathi", value: "mr" },
-  { label: "Kannada", value: "kn" },
-  { label: "Malayalam", value: "ml" },
-]
-
 const voices = [
   { label: "Samantha", value: "samantha" },
   { label: "Alex", value: "alex" },
@@ -248,21 +227,6 @@ const voices = [
   { label: "Daniel", value: "daniel" },
 ]
 
-const themes = [
-  { label: "Light", value: "light" },
-  { label: "Dark", value: "dark" },
-  { label: "System", value: "system" },
-]
-
-const accents = [
-  { label: "Default", value: "default" },
-  { label: "Red", value: "red" },
-  { label: "Blue", value: "blue" },
-  { label: "Green", value: "green" },
-  { label: "Purple", value: "purple" },
-  { label: "Pink", value: "pink" },
-]
-
 function DialogChatSettings() {
   const { t } = useTranslations()
   const [tab, setTab] = React.useState("general")
@@ -271,11 +235,48 @@ function DialogChatSettings() {
   const [spokenLanguage, setSpokenLanguage] = React.useState("en")
   const [voice, setVoice] = React.useState("samantha")
 
+  const spokenLanguages = [
+    { label: t("examples.language.auto"), value: "auto" },
+    { label: t("examples.language.english"), value: "en" },
+    { label: t("examples.language.spanish"), value: "es" },
+    { label: t("examples.language.french"), value: "fr" },
+    { label: t("examples.language.german"), value: "de" },
+    { label: t("examples.language.italian"), value: "it" },
+    { label: t("examples.language.portuguese"), value: "pt" },
+    { label: t("examples.language.russian"), value: "ru" },
+    { label: t("examples.language.chinese"), value: "zh" },
+    { label: t("examples.language.japanese"), value: "ja" },
+    { label: t("examples.language.korean"), value: "ko" },
+    { label: t("examples.language.arabic"), value: "ar" },
+    { label: t("examples.language.hindi"), value: "hi" },
+    { label: t("examples.language.bengali"), value: "bn" },
+    { label: t("examples.language.telugu"), value: "te" },
+    { label: t("examples.language.marathi"), value: "mr" },
+    { label: t("examples.language.kannada"), value: "kn" },
+    { label: t("examples.language.malayalam"), value: "ml" },
+  ]
+
+  const themes = [
+    { label: t("examples.theme.light"), value: "light" },
+    { label: t("examples.theme.dark"), value: "dark" },
+    { label: t("examples.theme.system"), value: "system" },
+  ]
+
+  const accents = [
+    { label: t("examples.accent.default"), value: "default" },
+    { label: t("examples.accent.red"), value: "red" },
+    { label: t("examples.accent.blue"), value: "blue" },
+    { label: t("examples.accent.green"), value: "green" },
+    { label: t("examples.accent.purple"), value: "purple" },
+    { label: t("examples.accent.pink"), value: "pink" },
+  ]
+
+
   return (
     <Example title={t("examples.heading.h185")} className="items-center justify-center">
       <Dialog>
         <DialogTrigger render={<Button variant="outline" />}>
-          Chat Settings
+          {t("examples.dialog.chatSettings")}
         </DialogTrigger>
         <DialogContent className="min-w-md">
           <DialogHeader>
@@ -401,7 +402,7 @@ function DialogChatSettings() {
                       </Field>
                       <FieldSeparator />
                       <Field orientation="horizontal">
-                        <FieldLabel htmlFor="voice">Voice</FieldLabel>
+                        <FieldLabel htmlFor="voice">{t("examples.dialog.voice")}</FieldLabel>
                         <Select
                           items={voices}
                           value={voice}
@@ -476,7 +477,7 @@ function DialogChatSettings() {
                 <TabsContent value="personalization">
                   <FieldGroup>
                     <Field orientation="responsive">
-                      <FieldLabel htmlFor="nickname">Nickname</FieldLabel>
+                      <FieldLabel htmlFor="nickname">{t("examples.dialog.nickname")}</FieldLabel>
                       <InputGroup>
                         <InputGroupInput
                           id="nickname"
@@ -558,7 +559,7 @@ function DialogChatSettings() {
                         </FieldDescription>
                       </FieldContent>
                       <Button variant="outline" size="sm">
-                        Log Out
+                        {t("examples.logOut")}
                       </Button>
                     </Field>
                     <FieldSeparator />
