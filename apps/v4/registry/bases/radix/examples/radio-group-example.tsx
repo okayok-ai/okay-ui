@@ -106,7 +106,7 @@ function RadioGroupWithFieldSet() {
   return (
     <Example title="With FieldSet">
       <FieldSet>
-        <FieldLegend>Battery Level</FieldLegend>
+        <FieldLegend>{t("examples.item.batteryLevel")}</FieldLegend>
         <FieldDescription>
           {t("visitor.chooseYourPreferredBatteryLevel")}
         </FieldDescription>

@@ -1066,7 +1066,7 @@ function TraceReasoning() {
         <TraceCollapsible>
           <TraceCollapsibleTrigger>
             <TraceLine>
-              <TraceTitle>Thought for 12 seconds</TraceTitle>
+              <TraceTitle>{t("examples.item.thoughtSeconds")}</TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent className="whitespace-pre-wrap">
@@ -1335,7 +1335,7 @@ function TraceTurn() {
                   <TraceIcon>
                     <BrainGlyph />
                   </TraceIcon>
-                  <TraceTitle>Thought for 12 seconds</TraceTitle>
+                  <TraceTitle>{t("examples.item.thoughtSeconds")}</TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent className="whitespace-pre-wrap">

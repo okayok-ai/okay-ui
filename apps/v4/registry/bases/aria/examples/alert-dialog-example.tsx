@@ -79,7 +79,7 @@ function AlertDialogSmall() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Don&apos;t allow</AlertDialogCancel>
+            <AlertDialogCancel>{t("examples.item.dontAllow")}</AlertDialogCancel>
             <AlertDialogAction>{t("homeCards.allow")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialog>
@@ -145,7 +145,7 @@ function AlertDialogSmallWithMedia() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Don&apos;t allow</AlertDialogCancel>
+            <AlertDialogCancel>{t("examples.item.dontAllow")}</AlertDialogCancel>
             <AlertDialogAction>{t("homeCards.allow")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialog>

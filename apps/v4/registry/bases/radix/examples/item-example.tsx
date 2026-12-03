@@ -69,12 +69,12 @@ function DefaultVariantItems() {
     <Example title={t("create.default")}>
       <Item>
         <ItemContent>
-          <ItemTitle>Title Only</ItemTitle>
+          <ItemTitle>{t("examples.item.titleOnly")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item>
         <ItemContent>
-          <ItemTitle>Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline">{t("visitor.action")}</Button>
@@ -82,7 +82,7 @@ function DefaultVariantItems() {
       </Item>
       <Item>
         <ItemContent>
-          <ItemTitle>Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescription")}</ItemTitle>
           <ItemDescription>
             This is a description that provides additional context.
           </ItemDescription>
@@ -90,7 +90,7 @@ function DefaultVariantItems() {
       </Item>
       <Item>
         <ItemContent>
-          <ItemTitle>Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescriptionButton")}</ItemTitle>
           <ItemDescription>
             This item includes a title, description, and action button.
           </ItemDescription>
@@ -110,7 +110,7 @@ function DefaultVariantItems() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitle")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item>
@@ -124,7 +124,7 @@ function DefaultVariantItems() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button size="sm">{t("visitor.action")}</Button>
@@ -141,7 +141,7 @@ function DefaultVariantItems() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescription")}</ItemTitle>
           <ItemDescription>
             This item includes media, title, and description.
           </ItemDescription>
@@ -158,7 +158,7 @@ function DefaultVariantItems() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescriptionButton")}</ItemTitle>
           <ItemDescription>
             Complete item with all components: media, title, description, and
             button.
@@ -170,7 +170,7 @@ function DefaultVariantItems() {
       </Item>
       <Item>
         <ItemContent>
-          <ItemTitle>Multiple Actions</ItemTitle>
+          <ItemTitle>{t("examples.item.multipleActions")}</ItemTitle>
           <ItemDescription>
             Item with multiple action buttons in the actions area.
           </ItemDescription>
@@ -192,12 +192,12 @@ function OutlineVariantItems() {
     <Example title={t("examples.outline")}>
       <Item variant="outline">
         <ItemContent>
-          <ItemTitle>Title Only</ItemTitle>
+          <ItemTitle>{t("examples.item.titleOnly")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="outline">
         <ItemContent>
-          <ItemTitle>Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline">{t("visitor.action")}</Button>
@@ -205,7 +205,7 @@ function OutlineVariantItems() {
       </Item>
       <Item variant="outline">
         <ItemContent>
-          <ItemTitle>Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescription")}</ItemTitle>
           <ItemDescription>
             This is a description that provides additional context.
           </ItemDescription>
@@ -213,7 +213,7 @@ function OutlineVariantItems() {
       </Item>
       <Item variant="outline">
         <ItemContent>
-          <ItemTitle>Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescriptionButton")}</ItemTitle>
           <ItemDescription>
             This item includes a title, description, and action button.
           </ItemDescription>
@@ -233,7 +233,7 @@ function OutlineVariantItems() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitle")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="outline">
@@ -247,7 +247,7 @@ function OutlineVariantItems() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button size="sm">{t("visitor.action")}</Button>
@@ -264,7 +264,7 @@ function OutlineVariantItems() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescription")}</ItemTitle>
           <ItemDescription>
             This item includes media, title, and description.
           </ItemDescription>
@@ -281,7 +281,7 @@ function OutlineVariantItems() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescriptionButton")}</ItemTitle>
           <ItemDescription>
             Complete item with all components: media, title, description, and
             button.
@@ -293,7 +293,7 @@ function OutlineVariantItems() {
       </Item>
       <Item variant="outline">
         <ItemContent>
-          <ItemTitle>Multiple Actions</ItemTitle>
+          <ItemTitle>{t("examples.item.multipleActions")}</ItemTitle>
           <ItemDescription>
             Item with multiple action buttons in the actions area.
           </ItemDescription>
@@ -315,12 +315,12 @@ function MutedVariantItems() {
     <Example title="Muted">
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>Title Only</ItemTitle>
+          <ItemTitle>{t("examples.item.titleOnly")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline">{t("visitor.action")}</Button>
@@ -328,7 +328,7 @@ function MutedVariantItems() {
       </Item>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescription")}</ItemTitle>
           <ItemDescription>
             This is a description that provides additional context.
           </ItemDescription>
@@ -336,7 +336,7 @@ function MutedVariantItems() {
       </Item>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescriptionButton")}</ItemTitle>
           <ItemDescription>
             This item includes a title, description, and action button.
           </ItemDescription>
@@ -356,7 +356,7 @@ function MutedVariantItems() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitle")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="muted">
@@ -370,7 +370,7 @@ function MutedVariantItems() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button size="sm">{t("visitor.action")}</Button>
@@ -387,7 +387,7 @@ function MutedVariantItems() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescription")}</ItemTitle>
           <ItemDescription>
             This item includes media, title, and description.
           </ItemDescription>
@@ -404,7 +404,7 @@ function MutedVariantItems() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescriptionButton")}</ItemTitle>
           <ItemDescription>
             Complete item with all components: media, title, description, and
             button.
@@ -416,7 +416,7 @@ function MutedVariantItems() {
       </Item>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>Multiple Actions</ItemTitle>
+          <ItemTitle>{t("examples.item.multipleActions")}</ItemTitle>
           <ItemDescription>
             Item with multiple action buttons in the actions area.
           </ItemDescription>
@@ -438,12 +438,12 @@ function DefaultVariantItemsSmall() {
     <Example title={t("examples.small")}>
       <Item size="sm">
         <ItemContent>
-          <ItemTitle>Title Only</ItemTitle>
+          <ItemTitle>{t("examples.item.titleOnly")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item size="sm">
         <ItemContent>
-          <ItemTitle>Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -453,7 +453,7 @@ function DefaultVariantItemsSmall() {
       </Item>
       <Item size="sm">
         <ItemContent>
-          <ItemTitle>Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescription")}</ItemTitle>
           <ItemDescription>
             This is a description that provides additional context.
           </ItemDescription>
@@ -461,7 +461,7 @@ function DefaultVariantItemsSmall() {
       </Item>
       <Item size="sm">
         <ItemContent>
-          <ItemTitle>Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescriptionButton")}</ItemTitle>
           <ItemDescription>
             This item includes a title, description, and action button.
           </ItemDescription>
@@ -483,7 +483,7 @@ function DefaultVariantItemsSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitle")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item size="sm">
@@ -497,7 +497,7 @@ function DefaultVariantItemsSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button size="sm">{t("visitor.action")}</Button>
@@ -514,7 +514,7 @@ function DefaultVariantItemsSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescription")}</ItemTitle>
           <ItemDescription>
             This item includes media, title, and description.
           </ItemDescription>
@@ -531,7 +531,7 @@ function DefaultVariantItemsSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescriptionButton")}</ItemTitle>
           <ItemDescription>
             Complete item with all components: media, title, description, and
             button.
@@ -543,7 +543,7 @@ function DefaultVariantItemsSmall() {
       </Item>
       <Item size="sm">
         <ItemContent>
-          <ItemTitle>Multiple Actions</ItemTitle>
+          <ItemTitle>{t("examples.item.multipleActions")}</ItemTitle>
           <ItemDescription>
             Item with multiple action buttons in the actions area.
           </ItemDescription>
@@ -565,12 +565,12 @@ function OutlineVariantItemsSmall() {
     <Example title="Outline - Small">
       <Item variant="outline" size="sm">
         <ItemContent>
-          <ItemTitle>Title Only</ItemTitle>
+          <ItemTitle>{t("examples.item.titleOnly")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="outline" size="sm">
         <ItemContent>
-          <ItemTitle>Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -580,7 +580,7 @@ function OutlineVariantItemsSmall() {
       </Item>
       <Item variant="outline" size="sm">
         <ItemContent>
-          <ItemTitle>Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescription")}</ItemTitle>
           <ItemDescription>
             This is a description that provides additional context.
           </ItemDescription>
@@ -588,7 +588,7 @@ function OutlineVariantItemsSmall() {
       </Item>
       <Item variant="outline" size="sm">
         <ItemContent>
-          <ItemTitle>Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescriptionButton")}</ItemTitle>
           <ItemDescription>
             This item includes a title, description, and action button.
           </ItemDescription>
@@ -610,7 +610,7 @@ function OutlineVariantItemsSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitle")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="outline" size="sm">
@@ -624,7 +624,7 @@ function OutlineVariantItemsSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button size="sm">{t("visitor.action")}</Button>
@@ -641,7 +641,7 @@ function OutlineVariantItemsSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescription")}</ItemTitle>
           <ItemDescription>
             This item includes media, title, and description.
           </ItemDescription>
@@ -658,7 +658,7 @@ function OutlineVariantItemsSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescriptionButton")}</ItemTitle>
           <ItemDescription>
             Complete item with all components: media, title, description, and
             button.
@@ -670,7 +670,7 @@ function OutlineVariantItemsSmall() {
       </Item>
       <Item variant="outline" size="sm">
         <ItemContent>
-          <ItemTitle>Multiple Actions</ItemTitle>
+          <ItemTitle>{t("examples.item.multipleActions")}</ItemTitle>
           <ItemDescription>
             Item with multiple action buttons in the actions area.
           </ItemDescription>
@@ -692,12 +692,12 @@ function MutedVariantItemsSmall() {
     <Example title="Muted - Small">
       <Item variant="muted" size="sm">
         <ItemContent>
-          <ItemTitle>Title Only</ItemTitle>
+          <ItemTitle>{t("examples.item.titleOnly")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="muted" size="sm">
         <ItemContent>
-          <ItemTitle>Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -707,7 +707,7 @@ function MutedVariantItemsSmall() {
       </Item>
       <Item variant="muted" size="sm">
         <ItemContent>
-          <ItemTitle>Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescription")}</ItemTitle>
           <ItemDescription>
             This is a description that provides additional context.
           </ItemDescription>
@@ -715,7 +715,7 @@ function MutedVariantItemsSmall() {
       </Item>
       <Item variant="muted" size="sm">
         <ItemContent>
-          <ItemTitle>Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescriptionButton")}</ItemTitle>
           <ItemDescription>
             This item includes a title, description, and action button.
           </ItemDescription>
@@ -737,7 +737,7 @@ function MutedVariantItemsSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitle")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="muted" size="sm">
@@ -751,7 +751,7 @@ function MutedVariantItemsSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button size="sm">{t("visitor.action")}</Button>
@@ -768,7 +768,7 @@ function MutedVariantItemsSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescription")}</ItemTitle>
           <ItemDescription>
             This item includes media, title, and description.
           </ItemDescription>
@@ -785,7 +785,7 @@ function MutedVariantItemsSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescriptionButton")}</ItemTitle>
           <ItemDescription>
             Complete item with all components: media, title, description, and
             button.
@@ -797,7 +797,7 @@ function MutedVariantItemsSmall() {
       </Item>
       <Item variant="muted" size="sm">
         <ItemContent>
-          <ItemTitle>Multiple Actions</ItemTitle>
+          <ItemTitle>{t("examples.item.multipleActions")}</ItemTitle>
           <ItemDescription>
             Item with multiple action buttons in the actions area.
           </ItemDescription>
@@ -819,12 +819,12 @@ function DefaultVariantItemsExtraSmall() {
     <Example title={t("visitor.extraSmall")}>
       <Item size="xs">
         <ItemContent>
-          <ItemTitle>Title Only</ItemTitle>
+          <ItemTitle>{t("examples.item.titleOnly")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item size="xs">
         <ItemContent>
-          <ItemTitle>Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -834,12 +834,12 @@ function DefaultVariantItemsExtraSmall() {
       </Item>
       <Item size="xs">
         <ItemContent>
-          <ItemTitle>Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescription")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item size="xs">
         <ItemContent>
-          <ItemTitle>Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescriptionButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -858,7 +858,7 @@ function DefaultVariantItemsExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitle")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item size="xs">
@@ -872,7 +872,7 @@ function DefaultVariantItemsExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button size="sm">{t("visitor.action")}</Button>
@@ -889,7 +889,7 @@ function DefaultVariantItemsExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescription")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item size="xs">
@@ -903,7 +903,7 @@ function DefaultVariantItemsExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescriptionButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button size="sm">{t("visitor.action")}</Button>
@@ -911,7 +911,7 @@ function DefaultVariantItemsExtraSmall() {
       </Item>
       <Item size="xs">
         <ItemContent>
-          <ItemTitle>Multiple Actions</ItemTitle>
+          <ItemTitle>{t("examples.item.multipleActions")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -930,12 +930,12 @@ function OutlineVariantItemsExtraSmall() {
     <Example title="Outline - Extra Small">
       <Item variant="outline" size="xs">
         <ItemContent>
-          <ItemTitle>Title Only</ItemTitle>
+          <ItemTitle>{t("examples.item.titleOnly")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="outline" size="xs">
         <ItemContent>
-          <ItemTitle>Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -945,12 +945,12 @@ function OutlineVariantItemsExtraSmall() {
       </Item>
       <Item variant="outline" size="xs">
         <ItemContent>
-          <ItemTitle>Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescription")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="outline" size="xs">
         <ItemContent>
-          <ItemTitle>Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescriptionButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -969,7 +969,7 @@ function OutlineVariantItemsExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitle")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="outline" size="xs">
@@ -983,7 +983,7 @@ function OutlineVariantItemsExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button size="sm">{t("visitor.action")}</Button>
@@ -1000,7 +1000,7 @@ function OutlineVariantItemsExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescription")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="outline" size="xs">
@@ -1014,7 +1014,7 @@ function OutlineVariantItemsExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescriptionButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button size="sm">{t("visitor.action")}</Button>
@@ -1022,7 +1022,7 @@ function OutlineVariantItemsExtraSmall() {
       </Item>
       <Item variant="outline" size="xs">
         <ItemContent>
-          <ItemTitle>Multiple Actions</ItemTitle>
+          <ItemTitle>{t("examples.item.multipleActions")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -1041,12 +1041,12 @@ function MutedVariantItemsExtraSmall() {
     <Example title="Muted - Extra Small">
       <Item variant="muted" size="xs">
         <ItemContent>
-          <ItemTitle>Title Only</ItemTitle>
+          <ItemTitle>{t("examples.item.titleOnly")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="muted" size="xs">
         <ItemContent>
-          <ItemTitle>Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -1056,12 +1056,12 @@ function MutedVariantItemsExtraSmall() {
       </Item>
       <Item variant="muted" size="xs">
         <ItemContent>
-          <ItemTitle>Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescription")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="muted" size="xs">
         <ItemContent>
-          <ItemTitle>Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.titleDescriptionButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -1080,7 +1080,7 @@ function MutedVariantItemsExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitle")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="muted" size="xs">
@@ -1094,7 +1094,7 @@ function MutedVariantItemsExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button size="sm">{t("visitor.action")}</Button>
@@ -1111,7 +1111,7 @@ function MutedVariantItemsExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescription")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="muted" size="xs">
@@ -1125,7 +1125,7 @@ function MutedVariantItemsExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Media + Title + Description + Button</ItemTitle>
+          <ItemTitle>{t("examples.item.mediaTitleDescriptionButton")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button size="sm">{t("visitor.action")}</Button>
@@ -1133,7 +1133,7 @@ function MutedVariantItemsExtraSmall() {
       </Item>
       <Item variant="muted" size="xs">
         <ItemContent>
-          <ItemTitle>Multiple Actions</ItemTitle>
+          <ItemTitle>{t("examples.item.multipleActions")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -1154,14 +1154,14 @@ function DefaultLinkItems() {
         <Item asChild>
           <a href="#">
             <ItemContent>
-              <ItemTitle>Title Only (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.titleOnlyLink")}</ItemTitle>
             </ItemContent>
           </a>
         </Item>
         <Item asChild>
           <a href="#">
             <ItemContent>
-              <ItemTitle>Title + Description (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.titleDescriptionLink")}</ItemTitle>
               <ItemDescription>
                 Clickable item with title and description.
               </ItemDescription>
@@ -1180,7 +1180,7 @@ function DefaultLinkItems() {
               />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>Media + Title (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.mediaTitleLink")}</ItemTitle>
             </ItemContent>
           </a>
         </Item>
@@ -1196,7 +1196,7 @@ function DefaultLinkItems() {
               />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>Media + Title + Description (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.mediaTitleDescriptionLink")}</ItemTitle>
               <ItemDescription>
                 Complete link item with media, title, and description.
               </ItemDescription>
@@ -1206,7 +1206,7 @@ function DefaultLinkItems() {
         <Item asChild>
           <a href="#">
             <ItemContent>
-              <ItemTitle>With Actions (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.withActionsLink")}</ItemTitle>
               <ItemDescription>
                 Link item that also has action buttons.
               </ItemDescription>
@@ -1231,14 +1231,14 @@ function OutlineLinkItems() {
         <Item variant="outline" asChild>
           <a href="#">
             <ItemContent>
-              <ItemTitle>Title Only (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.titleOnlyLink")}</ItemTitle>
             </ItemContent>
           </a>
         </Item>
         <Item variant="outline" asChild>
           <a href="#">
             <ItemContent>
-              <ItemTitle>Title + Description (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.titleDescriptionLink")}</ItemTitle>
               <ItemDescription>
                 Clickable item with title and description.
               </ItemDescription>
@@ -1257,7 +1257,7 @@ function OutlineLinkItems() {
               />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>Media + Title (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.mediaTitleLink")}</ItemTitle>
             </ItemContent>
           </a>
         </Item>
@@ -1273,7 +1273,7 @@ function OutlineLinkItems() {
               />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>Media + Title + Description (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.mediaTitleDescriptionLink")}</ItemTitle>
               <ItemDescription>
                 Complete link item with media, title, and description.
               </ItemDescription>
@@ -1283,7 +1283,7 @@ function OutlineLinkItems() {
         <Item variant="outline" asChild>
           <a href="#">
             <ItemContent>
-              <ItemTitle>With Actions (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.withActionsLink")}</ItemTitle>
               <ItemDescription>
                 Link item that also has action buttons.
               </ItemDescription>
@@ -1308,14 +1308,14 @@ function MutedLinkItems() {
         <Item variant="muted" asChild>
           <a href="#">
             <ItemContent>
-              <ItemTitle>Title Only (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.titleOnlyLink")}</ItemTitle>
             </ItemContent>
           </a>
         </Item>
         <Item variant="muted" asChild>
           <a href="#">
             <ItemContent>
-              <ItemTitle>Title + Description (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.titleDescriptionLink")}</ItemTitle>
               <ItemDescription>
                 Clickable item with title and description.
               </ItemDescription>
@@ -1334,7 +1334,7 @@ function MutedLinkItems() {
               />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>Media + Title (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.mediaTitleLink")}</ItemTitle>
             </ItemContent>
           </a>
         </Item>
@@ -1350,7 +1350,7 @@ function MutedLinkItems() {
               />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>Media + Title + Description (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.mediaTitleDescriptionLink")}</ItemTitle>
               <ItemDescription>
                 Complete link item with media, title, and description.
               </ItemDescription>
@@ -1360,7 +1360,7 @@ function MutedLinkItems() {
         <Item variant="muted" asChild>
           <a href="#">
             <ItemContent>
-              <ItemTitle>With Actions (Link)</ItemTitle>
+              <ItemTitle>{t("examples.item.withActionsLink")}</ItemTitle>
               <ItemDescription>
                 Link item that also has action buttons.
               </ItemDescription>
@@ -1801,7 +1801,7 @@ function DefaultVariantItemsWithImage() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Project Dashboard</ItemTitle>
+          <ItemTitle>{t("examples.item.projectDashboard")}</ItemTitle>
           <ItemDescription>
             Overview of project settings and configuration.
           </ItemDescription>
@@ -1819,7 +1819,7 @@ function DefaultVariantItemsWithImage() {
         </ItemMedia>
         <ItemContent>
           <ItemTitle>{t("ui.preview.document")}</ItemTitle>
-          <ItemDescription>A document with metadata displayed.</ItemDescription>
+          <ItemDescription>{t("examples.item.documentWithMetadata")}</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -1838,7 +1838,7 @@ function DefaultVariantItemsWithImage() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>File Attachment</ItemTitle>
+          <ItemTitle>{t("examples.item.fileAttachment")}</ItemTitle>
           <ItemDescription>
             Complete file with image, title, description, and action button.
           </ItemDescription>
@@ -1866,7 +1866,7 @@ function OutlineVariantItemsWithImage() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Project Dashboard</ItemTitle>
+          <ItemTitle>{t("examples.item.projectDashboard")}</ItemTitle>
           <ItemDescription>
             Overview of project settings and configuration.
           </ItemDescription>
@@ -1884,7 +1884,7 @@ function OutlineVariantItemsWithImage() {
         </ItemMedia>
         <ItemContent>
           <ItemTitle>{t("ui.preview.document")}</ItemTitle>
-          <ItemDescription>A document with metadata displayed.</ItemDescription>
+          <ItemDescription>{t("examples.item.documentWithMetadata")}</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -1903,7 +1903,7 @@ function OutlineVariantItemsWithImage() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>File Attachment</ItemTitle>
+          <ItemTitle>{t("examples.item.fileAttachment")}</ItemTitle>
           <ItemDescription>
             Complete file with image, title, description, and action button.
           </ItemDescription>
@@ -1931,7 +1931,7 @@ function OutlineVariantItemsWithImageSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Project Dashboard</ItemTitle>
+          <ItemTitle>{t("examples.item.projectDashboard")}</ItemTitle>
           <ItemDescription>
             Overview of project settings and configuration.
           </ItemDescription>
@@ -1949,7 +1949,7 @@ function OutlineVariantItemsWithImageSmall() {
         </ItemMedia>
         <ItemContent>
           <ItemTitle>{t("ui.preview.document")}</ItemTitle>
-          <ItemDescription>A document with metadata displayed.</ItemDescription>
+          <ItemDescription>{t("examples.item.documentWithMetadata")}</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -1968,7 +1968,7 @@ function OutlineVariantItemsWithImageSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>File Attachment</ItemTitle>
+          <ItemTitle>{t("examples.item.fileAttachment")}</ItemTitle>
           <ItemDescription>
             Complete file with image, title, description, and action button.
           </ItemDescription>
@@ -1996,7 +1996,7 @@ function OutlineVariantItemsWithImageExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Project Dashboard</ItemTitle>
+          <ItemTitle>{t("examples.item.projectDashboard")}</ItemTitle>
         </ItemContent>
       </Item>
       <Item variant="outline" size="xs">
@@ -2029,7 +2029,7 @@ function OutlineVariantItemsWithImageExtraSmall() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>File Attachment</ItemTitle>
+          <ItemTitle>{t("examples.item.fileAttachment")}</ItemTitle>
         </ItemContent>
         <ItemActions>
           <Button size="sm">{t("examples.download")}</Button>
@@ -2054,7 +2054,7 @@ function MutedVariantItemsWithImage() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Project Dashboard</ItemTitle>
+          <ItemTitle>{t("examples.item.projectDashboard")}</ItemTitle>
           <ItemDescription>
             Overview of project settings and configuration.
           </ItemDescription>
@@ -2072,7 +2072,7 @@ function MutedVariantItemsWithImage() {
         </ItemMedia>
         <ItemContent>
           <ItemTitle>{t("ui.preview.document")}</ItemTitle>
-          <ItemDescription>A document with metadata displayed.</ItemDescription>
+          <ItemDescription>{t("examples.item.documentWithMetadata")}</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm">
@@ -2091,7 +2091,7 @@ function MutedVariantItemsWithImage() {
           />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>File Attachment</ItemTitle>
+          <ItemTitle>{t("examples.item.fileAttachment")}</ItemTitle>
           <ItemDescription>
             Complete file with image, title, description, and action button.
           </ItemDescription>

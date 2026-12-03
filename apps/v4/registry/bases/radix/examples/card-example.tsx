@@ -302,7 +302,7 @@ function CardWithImage() {
           className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
         />
         <CardHeader>
-          <CardTitle>Beautiful Landscape</CardTitle>
+          <CardTitle>{t("examples.item.beautifulLandscape")}</CardTitle>
           <CardDescription>
             A stunning view that captures the essence of natural beauty.
           </CardDescription>
@@ -338,7 +338,7 @@ function CardWithImageSmall() {
           className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
         />
         <CardHeader>
-          <CardTitle>Beautiful Landscape</CardTitle>
+          <CardTitle>{t("examples.item.beautifulLandscape")}</CardTitle>
           <CardDescription>
             A stunning view that captures the essence of natural beauty.
           </CardDescription>
@@ -362,11 +362,13 @@ function CardWithImageSmall() {
 }
 
 function CardHeaderWithBorder() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Header with Border">
       <Card className="mx-auto w-full max-w-sm">
         <CardHeader className="border-b">
-          <CardTitle>Header with Border</CardTitle>
+          <CardTitle>{t("examples.item.headerWithBorder")}</CardTitle>
           <CardDescription>
             This is a card with a header that has a bottom border.
           </CardDescription>
@@ -457,11 +459,13 @@ function CardSmall() {
 }
 
 function CardHeaderWithBorderSmall() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Header with Border (Small)">
       <Card size="sm" className="mx-auto w-full max-w-sm">
         <CardHeader className="border-b">
-          <CardTitle>Header with Border</CardTitle>
+          <CardTitle>{t("examples.item.headerWithBorder")}</CardTitle>
           <CardDescription>
             This is a small card with a header that has a bottom border.
           </CardDescription>

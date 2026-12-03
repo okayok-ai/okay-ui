@@ -459,7 +459,7 @@ function SelectWithField() {
   return (
     <Example title="With Field">
       <Field>
-        <FieldLabel htmlFor="select-fruit">Favorite Fruit</FieldLabel>
+        <FieldLabel htmlFor="select-fruit">{t("examples.item.favoriteFruit")}</FieldLabel>
         <Select aria-label={t("examples.select.fruits")} placeholder={t("examples.select.aFruit")}>
           <SelectTrigger id="select-fruit">
             <SelectValue />
@@ -509,7 +509,7 @@ function SelectInvalid() {
           </SelectContent>
         </Select>
         <Field data-invalid>
-          <FieldLabel htmlFor="select-fruit-invalid">Favorite Fruit</FieldLabel>
+          <FieldLabel htmlFor="select-fruit-invalid">{t("examples.item.favoriteFruit")}</FieldLabel>
           <Select aria-label={t("examples.select.fruits")} isInvalid>
             <SelectTrigger id="select-fruit-invalid">
               <SelectValue />

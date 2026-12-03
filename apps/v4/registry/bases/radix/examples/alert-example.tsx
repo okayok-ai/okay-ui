@@ -59,10 +59,10 @@ function AlertExample1() {
     <Example title={t("visitor.basic")} className="style-sera:bg-transparent">
       <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
         <Alert>
-          <AlertTitle>Success! Your changes have been saved.</AlertTitle>
+          <AlertTitle>{t("examples.item.changesSaved")}</AlertTitle>
         </Alert>
         <Alert>
-          <AlertTitle>Success! Your changes have been saved.</AlertTitle>
+          <AlertTitle>{t("examples.item.changesSaved")}</AlertTitle>
           <AlertDescription>
             This is an alert with title and description.
           </AlertDescription>
@@ -233,7 +233,7 @@ function AlertExample4() {
             phosphor="WarningCircleIcon"
             remixicon="RiErrorWarningLine"
           />
-          <AlertTitle>The selected emails have been marked as spam.</AlertTitle>
+          <AlertTitle>{t("examples.item.markedSpam")}</AlertTitle>
           <AlertAction>
             <Button size="xs">{t("create.undo")}</Button>
           </AlertAction>
@@ -246,7 +246,7 @@ function AlertExample4() {
             phosphor="WarningCircleIcon"
             remixicon="RiErrorWarningLine"
           />
-          <AlertTitle>The selected emails have been marked as spam.</AlertTitle>
+          <AlertTitle>{t("examples.item.markedSpam")}</AlertTitle>
           <AlertDescription>
             This is a very long alert title that demonstrates how the component
             handles extended text content.

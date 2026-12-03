@@ -70,7 +70,7 @@ function ButtonGroupBasic() {
       <div className="flex flex-col gap-4">
         <ButtonGroup>
           <Button variant="outline">{t("examples.button")}</Button>
-          <Button variant="outline">Another Button</Button>
+          <Button variant="outline">{t("examples.item.anotherButton")}</Button>
         </ButtonGroup>
       </div>
     </Example>
@@ -96,12 +96,14 @@ function ButtonGroupWithInput() {
 }
 
 function ButtonGroupWithText() {
+  const { t } = useTranslations()
+
   return (
     <Example title="With Text">
       <div className="flex flex-col gap-4">
         <ButtonGroup>
           <ButtonGroupText>Text</ButtonGroupText>
-          <Button variant="outline">Another Button</Button>
+          <Button variant="outline">{t("examples.item.anotherButton")}</Button>
         </ButtonGroup>
         <ButtonGroup>
           <ButtonGroupText

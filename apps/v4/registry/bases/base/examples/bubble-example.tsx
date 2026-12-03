@@ -223,7 +223,7 @@ function BubbleWithReactions() {
           <MarkerContent>side=bottom align=end</MarkerContent>
         </Marker>
         <Bubble>
-          <BubbleContent>This is a one line message.</BubbleContent>
+          <BubbleContent>{t("examples.item.oneLineMessage")}</BubbleContent>
           <BubbleReactions
             side="bottom"
             align="end"
@@ -270,7 +270,7 @@ function BubbleWithReactions() {
           <MarkerContent>side=bottom align=start</MarkerContent>
         </Marker>
         <Bubble variant="secondary">
-          <BubbleContent>This is a one line message.</BubbleContent>
+          <BubbleContent>{t("examples.item.oneLineMessage")}</BubbleContent>
           <BubbleReactions
             side="bottom"
             align="start"
@@ -301,7 +301,7 @@ function BubbleWithReactions() {
           <MarkerContent>side=top align=start</MarkerContent>
         </Marker>
         <Bubble variant="secondary">
-          <BubbleContent>This is a one line message.</BubbleContent>
+          <BubbleContent>{t("examples.item.oneLineMessage")}</BubbleContent>
           <BubbleReactions
             side="top"
             align="start"
@@ -332,7 +332,7 @@ function BubbleWithReactions() {
           <MarkerContent>side=bottom align=end</MarkerContent>
         </Marker>
         <Bubble variant="muted">
-          <BubbleContent>This is a one line message.</BubbleContent>
+          <BubbleContent>{t("examples.item.oneLineMessage")}</BubbleContent>
           <BubbleReactions
             side="top"
             align="end"
@@ -370,7 +370,7 @@ function BubbleReactionsButtons() {
     <Example title="Reactions Buttons">
       <div className="flex w-full max-w-md flex-col gap-8">
         <Bubble>
-          <BubbleContent>This is a one line message.</BubbleContent>
+          <BubbleContent>{t("examples.item.oneLineMessage")}</BubbleContent>
           <BubbleReactions>
             <Button
               variant="outline"
@@ -384,7 +384,7 @@ function BubbleReactionsButtons() {
           </BubbleReactions>
         </Bubble>
         <Bubble align="end">
-          <BubbleContent>This is a one line message.</BubbleContent>
+          <BubbleContent>{t("examples.item.oneLineMessage")}</BubbleContent>
           <BubbleReactions align="start">
             <Button
               variant="ghost"

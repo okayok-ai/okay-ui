@@ -439,6 +439,8 @@ function SelectItemAligned() {
 }
 
 function SelectWithField() {
+  const { t } = useTranslations()
+
   const items = [
     { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
@@ -450,7 +452,7 @@ function SelectWithField() {
   return (
     <Example title="With Field">
       <Field>
-        <FieldLabel htmlFor="select-fruit">Favorite Fruit</FieldLabel>
+        <FieldLabel htmlFor="select-fruit">{t("examples.item.favoriteFruit")}</FieldLabel>
         <Select items={items}>
           <SelectTrigger id="select-fruit">
             <SelectValue />
@@ -501,7 +503,7 @@ function SelectInvalid() {
           </SelectContent>
         </Select>
         <Field data-invalid>
-          <FieldLabel htmlFor="select-fruit-invalid">Favorite Fruit</FieldLabel>
+          <FieldLabel htmlFor="select-fruit-invalid">{t("examples.item.favoriteFruit")}</FieldLabel>
           <Select items={items}>
             <SelectTrigger id="select-fruit-invalid" aria-invalid>
               <SelectValue />

@@ -218,6 +218,8 @@ function MessageDefault() {
 }
 
 function MessageWithAvatar() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Avatar">
       <div className="flex w-full max-w-md flex-col gap-10">
@@ -234,7 +236,7 @@ function MessageWithAvatar() {
           </MessageAvatar>
           <MessageContent>
             <Bubble variant="muted">
-              <BubbleContent>Something went wrong. Any idea?</BubbleContent>
+              <BubbleContent>{t("examples.item.somethingWrong")}</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>
@@ -269,7 +271,7 @@ function MessageWithAvatar() {
           </MessageAvatar>
           <MessageContent>
             <Bubble variant="muted">
-              <BubbleContent>Something went wrong. Any idea?</BubbleContent>
+              <BubbleContent>{t("examples.item.somethingWrong")}</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>
@@ -303,7 +305,7 @@ function MessageWithAvatar() {
           </MessageAvatar>
           <MessageContent>
             <Bubble variant="destructive">
-              <BubbleContent>Something went wrong. Any idea?</BubbleContent>
+              <BubbleContent>{t("examples.item.somethingWrong")}</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>

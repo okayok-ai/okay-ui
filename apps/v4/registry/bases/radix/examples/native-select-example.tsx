@@ -98,7 +98,7 @@ function NativeSelectWithField() {
       <Field>
         <FieldLabel htmlFor="native-select-country">{t("examples.shared.country")}</FieldLabel>
         <NativeSelect id="native-select-country">
-          <NativeSelectOption value="">Select a country</NativeSelectOption>
+          <NativeSelectOption value="">{t("examples.item.selectCountry")}</NativeSelectOption>
           <NativeSelectOption value="us">{t("examples.input.unitedStates")}</NativeSelectOption>
           <NativeSelectOption value="uk">{t("examples.input.unitedKingdom")}</NativeSelectOption>
           <NativeSelectOption value="ca">{t("examples.input.canada")}</NativeSelectOption>

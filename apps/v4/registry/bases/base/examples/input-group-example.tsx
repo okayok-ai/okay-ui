@@ -689,7 +689,7 @@ function InputGroupInCard() {
         <CardContent>
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="email-input">Email Address</FieldLabel>
+              <FieldLabel htmlFor="email-input">{t("examples.item.emailAddress")}</FieldLabel>
               <InputGroup>
                 <InputGroupInput
                   id="email-input"

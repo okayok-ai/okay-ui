@@ -355,7 +355,7 @@ export function Demo() {
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogCancel>Don&apos;t allow</AlertDialogCancel>
+                      <AlertDialogCancel>{t("examples.item.dontAllow")}</AlertDialogCancel>
                       <AlertDialogAction>{t("homeCards.allow")}</AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>

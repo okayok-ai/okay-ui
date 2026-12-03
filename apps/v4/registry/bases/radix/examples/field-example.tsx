@@ -85,7 +85,7 @@ function InputFields() {
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-desc-first">Email Address</FieldLabel>
+          <FieldLabel htmlFor="input-desc-first">{t("examples.item.emailAddress")}</FieldLabel>
           <FieldDescription>
             We&apos;ll never share your email with anyone.
           </FieldDescription>
@@ -217,7 +217,7 @@ function SelectFields() {
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="option1">Option 1</SelectItem>
+                <SelectItem value="option1">{t("examples.item.option1")}</SelectItem>
                 <SelectItem value="option2">{t("visitor.option2")}</SelectItem>
                 <SelectItem value="option3">{t("visitor.option3")}</SelectItem>
               </SelectGroup>
@@ -268,7 +268,7 @@ function SelectFields() {
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="option1">Option 1</SelectItem>
+                <SelectItem value="option1">{t("examples.item.option1")}</SelectItem>
                 <SelectItem value="option2">{t("visitor.option2")}</SelectItem>
                 <SelectItem value="option3">{t("visitor.option3")}</SelectItem>
               </SelectGroup>
@@ -288,7 +288,7 @@ function SelectFields() {
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="option1">Option 1</SelectItem>
+                <SelectItem value="option1">{t("examples.item.option1")}</SelectItem>
                 <SelectItem value="option2">{t("visitor.option2")}</SelectItem>
                 <SelectItem value="option3">{t("visitor.option3")}</SelectItem>
               </SelectGroup>
@@ -312,7 +312,7 @@ function NativeSelectFields() {
           </FieldLabel>
           <NativeSelect id="native-select-basic">
             <NativeSelectOption value="">Choose an option</NativeSelectOption>
-            <NativeSelectOption value="option1">Option 1</NativeSelectOption>
+            <NativeSelectOption value="option1">{t("examples.item.option1")}</NativeSelectOption>
             <NativeSelectOption value="option2">{t("visitor.option2")}</NativeSelectOption>
             <NativeSelectOption value="option3">{t("visitor.option3")}</NativeSelectOption>
           </NativeSelect>
@@ -372,7 +372,7 @@ function NativeSelectFields() {
             <NativeSelectOption value="">
               This field has an error
             </NativeSelectOption>
-            <NativeSelectOption value="option1">Option 1</NativeSelectOption>
+            <NativeSelectOption value="option1">{t("examples.item.option1")}</NativeSelectOption>
             <NativeSelectOption value="option2">{t("visitor.option2")}</NativeSelectOption>
             <NativeSelectOption value="option3">{t("visitor.option3")}</NativeSelectOption>
           </NativeSelect>
@@ -386,7 +386,7 @@ function NativeSelectFields() {
           </FieldLabel>
           <NativeSelect id="native-select-disabled-field" disabled>
             <NativeSelectOption value="">Cannot select</NativeSelectOption>
-            <NativeSelectOption value="option1">Option 1</NativeSelectOption>
+            <NativeSelectOption value="option1">{t("examples.item.option1")}</NativeSelectOption>
             <NativeSelectOption value="option2">{t("visitor.option2")}</NativeSelectOption>
             <NativeSelectOption value="option3">{t("visitor.option3")}</NativeSelectOption>
           </NativeSelect>
@@ -496,7 +496,7 @@ function RadioFields() {
           </RadioGroup>
         </FieldSet>
         <FieldSet>
-          <FieldLegend variant="label">Battery Level</FieldLegend>
+          <FieldLegend variant="label">{t("examples.item.batteryLevel")}</FieldLegend>
           <FieldDescription>
             {t("visitor.chooseYourPreferredBatteryLevel")}
           </FieldDescription>
@@ -939,7 +939,7 @@ function HorizontalFields() {
         </Field>
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldLabel htmlFor="horizontal-select">Favorite Fruit</FieldLabel>
+            <FieldLabel htmlFor="horizontal-select">{t("examples.item.favoriteFruit")}</FieldLabel>
             <FieldDescription>Choose your favorite fruit.</FieldDescription>
           </FieldContent>
           <Select>
@@ -961,7 +961,7 @@ function HorizontalFields() {
             <FieldDescription>Select your country.</FieldDescription>
           </FieldContent>
           <NativeSelect id="horizontal-native-select">
-            <NativeSelectOption value="">Select a country</NativeSelectOption>
+            <NativeSelectOption value="">{t("examples.item.selectCountry")}</NativeSelectOption>
             <NativeSelectOption value="us">{t("examples.input.unitedStates")}</NativeSelectOption>
             <NativeSelectOption value="uk">{t("examples.input.unitedKingdom")}</NativeSelectOption>
             <NativeSelectOption value="ca">{t("examples.input.canada")}</NativeSelectOption>
