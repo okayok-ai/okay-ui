@@ -144,7 +144,7 @@ function KbdWithIconsAndText() {
             phosphor="CircleDashedIcon"
             remixicon="RiLoaderLine"
           />
-          Voice Enabled
+          {t("examples.phrase.p036")}
         </Kbd>
       </KbdGroup>
     </Example>

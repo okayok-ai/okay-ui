@@ -71,7 +71,7 @@ function TextareaWithDescription() {
           rows={6}
         />
         <FieldDescription>
-          Type your message and press enter to send.
+          {t("examples.phrase.p058")}
         </FieldDescription>
       </Field>
     </Example>

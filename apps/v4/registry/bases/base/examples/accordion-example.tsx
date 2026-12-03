@@ -176,7 +176,7 @@ function AccordionInCard() {
             plans include a 14-day free trial with no credit card required.
           </p>
           <Button size="sm">
-            View plans
+            {t("examples.phrase.p097")}
             <IconPlaceholder
               lucide="ArrowUpRightIcon"
               tabler="IconArrowUpRight"
@@ -231,7 +231,7 @@ function AccordionInCard() {
       content: (
         <>
           <p>
-            You can cancel your subscription anytime from your account settings.
+            {t("examples.phrase.p098")}
             There are no cancellation fees or penalties. Your access will
             continue until the end of your current billing period.
           </p>

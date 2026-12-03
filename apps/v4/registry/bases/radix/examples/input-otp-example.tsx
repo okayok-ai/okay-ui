@@ -197,6 +197,8 @@ function InputOTPFourDigits() {
 }
 
 function InputOTPInvalid() {
+  const { t } = useTranslations()
+
   const [value, setValue] = React.useState("000000")
 
   return (
@@ -204,7 +206,7 @@ function InputOTPInvalid() {
       <Field>
         <FieldLabel htmlFor="invalid">Invalid State</FieldLabel>
         <FieldDescription>
-          Example showing the invalid error state.
+          {t("examples.phrase.p060")}
         </FieldDescription>
         <InputOTP id="invalid" maxLength={6} value={value} onChange={setValue}>
           <InputOTPGroup>

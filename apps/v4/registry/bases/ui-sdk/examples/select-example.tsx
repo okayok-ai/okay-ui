@@ -111,6 +111,8 @@ function SelectSides() {
 }
 
 function SelectWithIcons() {
+  const { t } = useTranslations()
+
   const items = [
     { label: "Line", value: "line" },
     { label: "Bar", value: "bar" },
@@ -149,12 +151,12 @@ function SelectWithIcons() {
     <Example title="With Icons">
       <div className="flex flex-col gap-4">
         {(["sm", "default"] as const).map((size) => (
-          <Select key={size} items={items} placeholder="Chart Type">
+          <Select key={size} items={items} placeholder={t("examples.phrase.p001")}>
             <SelectTrigger size={size}>
               <SelectValue>
                 {(state) =>
                   state.placeholder ? (
-                    state.label || "Chart Type"
+                    state.label || "{t("examples.phrase.p001")}"
                   ) : (
                     <>
                       {icons[state.value as string]}
@@ -494,7 +496,7 @@ function SelectInDialog() {
           <DialogHeader>
             <DialogTitle>Select Example</DialogTitle>
             <DialogDescription>
-              Use the select below to choose a fruit.
+              {t("examples.phrase.p006")}
             </DialogDescription>
           </DialogHeader>
           <Select items={items}>

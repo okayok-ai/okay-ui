@@ -75,7 +75,7 @@ function MarkerExample() {
           <Spinner />
         </MarkerIcon>
         <MarkerContent className="shimmer">
-          Marker with shimmer effect
+          {t("examples.phrase.p048")}
         </MarkerContent>
       </Marker>
       <Marker role="status">

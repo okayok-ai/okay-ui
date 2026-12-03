@@ -174,7 +174,7 @@ function ButtonGroupWithDropdown() {
                     phosphor="SpeakerSlashIcon"
                     remixicon="RiVolumeMuteLine"
                   />
-                  Mute Conversation
+                  {t("examples.phrase.p044")}
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <IconPlaceholder

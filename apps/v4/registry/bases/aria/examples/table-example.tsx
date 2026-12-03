@@ -39,7 +39,7 @@ const invoices = [
     invoice: "INV001",
     paymentStatus: "Paid",
     totalAmount: "$250.00",
-    paymentMethod: "Credit Card",
+    paymentMethod: "{t("examples.phrase.p003")}",
   },
   {
     invoice: "INV002",
@@ -57,7 +57,7 @@ const invoices = [
     invoice: "INV004",
     paymentStatus: "Paid",
     totalAmount: "$450.00",
-    paymentMethod: "Credit Card",
+    paymentMethod: "{t("examples.phrase.p003")}",
   },
   {
     invoice: "INV005",
@@ -75,7 +75,7 @@ const invoices = [
     invoice: "INV007",
     paymentStatus: "Unpaid",
     totalAmount: "$300.00",
-    paymentMethod: "Credit Card",
+    paymentMethod: "{t("examples.phrase.p003")}",
   },
 ]
 

@@ -292,14 +292,14 @@ function ToggleGroupDateRange() {
         <ToggleGroupItem id="today" aria-label={t("examples.marker.today")}>
           {t("examples.marker.today")}
         </ToggleGroupItem>
-        <ToggleGroupItem id="week" aria-label="This Week">
-          This Week
+        <ToggleGroupItem id="week" aria-label={t("examples.phrase.p008")}>
+          {t("examples.phrase.p008")}
         </ToggleGroupItem>
-        <ToggleGroupItem id="month" aria-label="This Month">
-          This Month
+        <ToggleGroupItem id="month" aria-label={t("examples.phrase.p009")}>
+          {t("examples.phrase.p009")}
         </ToggleGroupItem>
-        <ToggleGroupItem id="year" aria-label="This Year">
-          This Year
+        <ToggleGroupItem id="year" aria-label={t("examples.phrase.p010")}>
+          {t("examples.phrase.p010")}
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>

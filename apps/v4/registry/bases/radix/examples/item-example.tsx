@@ -1615,6 +1615,8 @@ function ItemHeaderExamples() {
 }
 
 function ItemFooterExamples() {
+  const { t } = useTranslations()
+
   return (
     <Example title="ItemFooter">
       <Item>
@@ -1627,7 +1629,7 @@ function ItemFooterExamples() {
         </ItemContent>
         <ItemFooter>
           <span className="text-sm text-muted-foreground">
-            Last updated 2 hours ago
+            {t("examples.phrase.p023")}
           </span>
         </ItemFooter>
       </Item>
@@ -1678,7 +1680,7 @@ function ItemHeaderAndFooterExamples() {
         </ItemContent>
         <ItemFooter>
           <span className="text-sm text-muted-foreground">
-            Updated 5 minutes ago
+            {t("examples.phrase.p024")}
           </span>
         </ItemFooter>
       </Item>
@@ -1695,7 +1697,7 @@ function ItemHeaderAndFooterExamples() {
         </ItemContent>
         <ItemFooter>
           <span className="text-sm text-muted-foreground">
-            Status: In Progress
+            {t("examples.phrase.p025")}
           </span>
         </ItemFooter>
       </Item>
@@ -1712,7 +1714,7 @@ function ItemHeaderAndFooterExamples() {
         </ItemContent>
         <ItemFooter>
           <span className="text-sm text-muted-foreground">
-            Category: Technical • 3 attachments
+            {t("examples.phrase.p026")}
           </span>
         </ItemFooter>
       </Item>

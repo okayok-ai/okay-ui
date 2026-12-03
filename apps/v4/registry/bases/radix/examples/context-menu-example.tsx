@@ -323,7 +323,7 @@ function ContextMenuWithRadio() {
   const [theme, setTheme] = React.useState("light")
 
   return (
-    <Example title="With Radio Group">
+    <Example title="With {t("examples.phrase.p002")}">
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
           {t("visitor.rightClickHere")}
@@ -485,7 +485,7 @@ function ContextMenuInDialog() {
           <DialogHeader>
             <DialogTitle>Context Menu Example</DialogTitle>
             <DialogDescription>
-              Right click on the area below to see the context menu.
+              {t("examples.phrase.p027")}
             </DialogDescription>
           </DialogHeader>
           <ContextMenu>

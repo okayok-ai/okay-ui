@@ -81,7 +81,7 @@ function HoverCardInDialog() {
           <DialogHeader>
             <DialogTitle>Hover Card Example</DialogTitle>
             <DialogDescription>
-              Hover over the button below to see the hover card.
+              {t("examples.phrase.p047")}
             </DialogDescription>
           </DialogHeader>
           <HoverCard>

@@ -104,7 +104,7 @@ function NativeSelectWithField() {
           <NativeSelectOption value="ca">{t("examples.input.canada")}</NativeSelectOption>
           <NativeSelectOption value="au">Australia</NativeSelectOption>
         </NativeSelect>
-        <FieldDescription>Select your country of residence.</FieldDescription>
+        <FieldDescription>{t("examples.phrase.p065")} of residence.</FieldDescription>
       </Field>
     </Example>
   )

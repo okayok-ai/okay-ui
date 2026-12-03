@@ -299,11 +299,13 @@ function BadgeAsLink() {
 }
 
 function BadgeLongText() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Long Text">
       <div className="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge variant="secondary">
-          A badge with a lot of text to see how it wraps
+          {t("examples.phrase.p033")}
         </Badge>
       </div>
     </Example>

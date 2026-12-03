@@ -61,6 +61,8 @@ function CalendarInCard() {
 }
 
 function CalendarInPopover() {
+  const { t } = useTranslations()
+
   return (
     <Example title="In Popover">
       <PopoverTrigger>
@@ -73,7 +75,7 @@ function CalendarInPopover() {
             remixicon="RiCalendarLine"
             data-icon="inline-start"
           />
-          Open Calendar
+          {t("examples.phrase.p057")}
         </Button>
         <Popover className="w-auto p-0" placement="bottom start">
           <Calendar />

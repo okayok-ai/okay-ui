@@ -386,7 +386,7 @@ export function Demo() {
                     >
                       <DropdownMenuGroup>
                         <DropdownMenuLabel>{t("homeCards.quickActions")}</DropdownMenuLabel>
-                        <DropdownMenuItem>Mute Conversation</DropdownMenuItem>
+                        <DropdownMenuItem>{t("examples.phrase.p044")}</DropdownMenuItem>
                         <DropdownMenuItem>{t("homeCards.markAsRead")}</DropdownMenuItem>
                         <DropdownMenuItem>{t("homeCards.blockUser")}</DropdownMenuItem>
                       </DropdownMenuGroup>

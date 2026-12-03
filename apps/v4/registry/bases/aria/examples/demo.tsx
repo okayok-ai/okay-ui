@@ -378,7 +378,7 @@ export function Demo() {
                     <DropdownMenu placement="top end" className="w-fit">
                       <DropdownMenuGroup>
                         <DropdownMenuLabel>{t("homeCards.quickActions")}</DropdownMenuLabel>
-                        <DropdownMenuItem>Mute Conversation</DropdownMenuItem>
+                        <DropdownMenuItem>{t("examples.phrase.p044")}</DropdownMenuItem>
                         <DropdownMenuItem>{t("homeCards.markAsRead")}</DropdownMenuItem>
                         <DropdownMenuItem>{t("homeCards.blockUser")}</DropdownMenuItem>
                       </DropdownMenuGroup>

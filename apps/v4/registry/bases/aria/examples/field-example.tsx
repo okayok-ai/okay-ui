@@ -77,7 +77,7 @@ function InputFields() {
         </Field>
         <Field>
           <FieldLabel htmlFor="input-with-desc">
-            Input with Description
+            {t("examples.phrase.p061")}
           </FieldLabel>
           <Input id="input-with-desc" placeholder={t("examples.input.enterYourUsername")} />
           <FieldDescription>
@@ -124,7 +124,7 @@ function InputFields() {
           <FieldLabel htmlFor="input-invalid">{t("examples.input.invalidInput")}</FieldLabel>
           <Input
             id="input-invalid"
-            placeholder="This field has an error"
+            placeholder={t("examples.phrase.p069")}
             aria-invalid
           />
           <FieldDescription>
@@ -162,7 +162,7 @@ function TextareaFields() {
         <Field>
           <FieldLabel htmlFor="textarea-bio">{t("ui.githubProfile.bio")}</FieldLabel>
           <FieldDescription>
-            Tell us about yourself in a few sentences.
+            {t("examples.phrase.p062")}
           </FieldDescription>
           <Textarea
             id="textarea-bio"
@@ -174,14 +174,14 @@ function TextareaFields() {
           <FieldLabel htmlFor="textarea-desc-after">{t("examples.message")}</FieldLabel>
           <Textarea id="textarea-desc-after" placeholder={t("examples.inputGroup.enterYourMessage")} />
           <FieldDescription>
-            Enter your message so it is long enough to test the layout.
+            {t("examples.phrase.p063")}
           </FieldDescription>
         </Field>
         <Field data-invalid>
           <FieldLabel htmlFor="textarea-invalid">Invalid Textarea</FieldLabel>
           <Textarea
             id="textarea-invalid"
-            placeholder="This field has an error"
+            placeholder={t("examples.phrase.p069")}
             aria-invalid
           />
           <FieldDescription>
@@ -254,7 +254,7 @@ function SelectFields() {
         </Field>
         <Field>
           <FieldLabel htmlFor="select-country">{t("examples.shared.country")}</FieldLabel>
-          <Select placeholder="Select your country">
+          <Select placeholder={t("examples.phrase.p065")}>
             <SelectTrigger id="select-country">
               <SelectValue />
             </SelectTrigger>
@@ -294,7 +294,7 @@ function SelectFields() {
         </Field>
         <Field data-invalid>
           <FieldLabel htmlFor="select-invalid">Invalid Select</FieldLabel>
-          <Select placeholder="This field has an error" isInvalid>
+          <Select placeholder={t("examples.phrase.p069")} isInvalid>
             <SelectTrigger id="select-invalid">
               <SelectValue />
             </SelectTrigger>
@@ -344,7 +344,7 @@ function NativeSelectFields() {
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="native-select-basic">
-            Basic Native Select
+            {t("examples.phrase.p064")}
           </FieldLabel>
           <NativeSelect id="native-select-basic">
             <NativeSelectOption value="">Choose an option</NativeSelectOption>
@@ -357,7 +357,7 @@ function NativeSelectFields() {
           <FieldLabel htmlFor="native-select-country">{t("examples.shared.country")}</FieldLabel>
           <NativeSelect id="native-select-country">
             <NativeSelectOption value="">
-              Select your country
+              {t("examples.phrase.p065")}
             </NativeSelectOption>
             <NativeSelectOption value="us">{t("examples.input.unitedStates")}</NativeSelectOption>
             <NativeSelectOption value="uk">{t("examples.input.unitedKingdom")}</NativeSelectOption>
@@ -381,7 +381,7 @@ function NativeSelectFields() {
         </Field>
         <Field>
           <FieldLabel htmlFor="native-select-grouped">
-            Grouped Options
+            {t("examples.phrase.p066")}
           </FieldLabel>
           <NativeSelect id="native-select-grouped">
             <NativeSelectOption value="">Select a region</NativeSelectOption>
@@ -397,16 +397,16 @@ function NativeSelectFields() {
             </NativeSelectOptGroup>
           </NativeSelect>
           <FieldDescription>
-            Native select with grouped options using optgroup.
+            {t("examples.phrase.p067")}
           </FieldDescription>
         </Field>
         <Field data-invalid>
           <FieldLabel htmlFor="native-select-invalid">
-            Invalid Native Select
+            {t("examples.phrase.p068")}
           </FieldLabel>
           <NativeSelect id="native-select-invalid" aria-invalid>
             <NativeSelectOption value="">
-              This field has an error
+              {t("examples.phrase.p069")}
             </NativeSelectOption>
             <NativeSelectOption value="option1">{t("examples.item.option1")}</NativeSelectOption>
             <NativeSelectOption value="option2">{t("visitor.option2")}</NativeSelectOption>
@@ -441,7 +441,7 @@ function CheckboxFields() {
         <Field orientation="horizontal">
           <Checkbox id="checkbox-basic" defaultSelected />
           <FieldLabel htmlFor="checkbox-basic">
-            I agree to the terms and conditions
+            {t("examples.phrase.p070")}
           </FieldLabel>
         </Field>
         <Field orientation="horizontal">
@@ -454,10 +454,10 @@ function CheckboxFields() {
           <Checkbox id="checkbox-with-desc" />
           <FieldContent>
             <FieldLabel htmlFor="checkbox-with-desc">
-              Subscribe to newsletter
+              {t("examples.phrase.p071")}
             </FieldLabel>
             <FieldDescription>
-              Receive weekly updates about new features and promotions.
+              {t("examples.phrase.p072")}
             </FieldDescription>
           </FieldContent>
         </Field>
@@ -475,7 +475,7 @@ function CheckboxFields() {
         <FieldSet>
           <FieldLegend variant="label">Preferences</FieldLegend>
           <FieldDescription>
-            Select all that apply to customize your experience.
+            {t("examples.phrase.p073")}
           </FieldDescription>
           <FieldGroup className="gap-3">
             <Field orientation="horizontal">
@@ -501,7 +501,7 @@ function CheckboxFields() {
         <Field data-disabled orientation="horizontal">
           <Checkbox id="checkbox-disabled-field" isDisabled />
           <FieldLabel htmlFor="checkbox-disabled-field">
-            Disabled checkbox
+            {t("examples.phrase.p074")}
           </FieldLabel>
         </Field>
       </FieldGroup>
@@ -623,7 +623,7 @@ function SwitchFields() {
           <FieldContent>
             <FieldLabel htmlFor="switch-airplane">{t("examples.switch.airplaneMode")}</FieldLabel>
             <FieldDescription>
-              Turn on airplane mode to disable all connections.
+              {t("examples.phrase.p075")}
             </FieldDescription>
           </FieldContent>
           <Switch id="switch-airplane" />
@@ -637,7 +637,7 @@ function SwitchFields() {
           <FieldContent>
             <FieldLabel htmlFor="switch-marketing">Marketing Emails</FieldLabel>
             <FieldDescription>
-              Receive emails about new products, features, and more.
+              {t("examples.phrase.p076")}
             </FieldDescription>
           </FieldContent>
         </Field>
@@ -647,13 +647,13 @@ function SwitchFields() {
           <Field orientation="horizontal">
             <Switch id="switch-profile" defaultSelected />
             <FieldLabel htmlFor="switch-profile">
-              Make profile visible to others
+              {t("examples.phrase.p077")}
             </FieldLabel>
           </Field>
           <Field orientation="horizontal">
             <Switch id="switch-email" />
             <FieldLabel htmlFor="switch-email">
-              Show email on profile
+              {t("examples.phrase.p078")}
             </FieldLabel>
           </Field>
         </Field>
@@ -661,7 +661,7 @@ function SwitchFields() {
           <FieldContent>
             <FieldLabel htmlFor="switch-invalid">Invalid Switch</FieldLabel>
             <FieldDescription>
-              This switch has validation errors.
+              {t("examples.phrase.p079")}
             </FieldDescription>
           </FieldContent>
           <Switch id="switch-invalid" />
@@ -669,10 +669,10 @@ function SwitchFields() {
         <Field data-disabled orientation="horizontal">
           <FieldContent>
             <FieldLabel htmlFor="switch-disabled-field">
-              Disabled Switch
+              {t("examples.phrase.p080")}
             </FieldLabel>
             <FieldDescription>
-              This switch is currently disabled.
+              {t("examples.phrase.p081")}
             </FieldDescription>
           </FieldContent>
           <Switch id="switch-disabled-field" isDisabled />
@@ -719,7 +719,7 @@ function SliderFields() {
         <Field>
           <FieldLabel htmlFor="slider-quality">Video Quality</FieldLabel>
           <FieldDescription>
-            Higher quality uses more bandwidth.
+            {t("examples.phrase.p082")}
           </FieldDescription>
           <Slider
             id="slider-quality"
@@ -731,7 +731,7 @@ function SliderFields() {
         </Field>
         <Field>
           <FieldLabel htmlFor="slider-temperature">
-            Temperature Range
+            {t("examples.phrase.p083")}
           </FieldLabel>
           <Slider
             id="slider-temperature"
@@ -781,12 +781,12 @@ function SliderFields() {
             aria-invalid
           />
           <FieldDescription>
-            This slider has validation errors.
+            {t("examples.phrase.p084")}
           </FieldDescription>
         </Field>
         <Field data-disabled>
           <FieldLabel htmlFor="slider-disabled-field">
-            Disabled Slider
+            {t("examples.phrase.p085")}
           </FieldLabel>
           <Slider
             id="slider-disabled-field"
@@ -795,7 +795,7 @@ function SliderFields() {
             isDisabled
           />
           <FieldDescription>
-            This slider is currently disabled.
+            {t("examples.phrase.p086")}
           </FieldDescription>
         </Field>
       </FieldGroup>
@@ -804,6 +804,8 @@ function SliderFields() {
 }
 
 function InputOTPFields() {
+  const { t } = useTranslations()
+
   const [value, setValue] = useState("")
   const [pinValue, setPinValue] = useState("")
 
@@ -841,12 +843,12 @@ function InputOTPFields() {
             </InputOTPGroup>
           </InputOTP>
           <FieldDescription>
-            Enter the 6-digit code sent to your email.
+            {t("examples.phrase.p087")}
           </FieldDescription>
         </Field>
         <Field>
           <FieldLabel htmlFor="otp-separator">
-            Two-Factor Authentication
+            {t("examples.phrase.p088")}
           </FieldLabel>
           <InputOTP id="otp-separator" maxLength={6}>
             <InputOTPGroup>
@@ -862,7 +864,7 @@ function InputOTPFields() {
             </InputOTPGroup>
           </InputOTP>
           <FieldDescription>
-            Enter the code from your authenticator app.
+            {t("examples.phrase.p089")}
           </FieldDescription>
         </Field>
         <Field>
@@ -882,7 +884,7 @@ function InputOTPFields() {
             </InputOTPGroup>
           </InputOTP>
           <FieldDescription>
-            Enter your 4-digit PIN (numbers only).
+            {t("examples.phrase.p090")}
           </FieldDescription>
         </Field>
         <Field data-invalid>
@@ -898,7 +900,7 @@ function InputOTPFields() {
             </InputOTPGroup>
           </InputOTP>
           <FieldDescription>
-            This OTP field contains validation errors.
+            {t("examples.phrase.p091")}
           </FieldDescription>
         </Field>
         <Field data-disabled>
@@ -914,7 +916,7 @@ function InputOTPFields() {
             </InputOTPGroup>
           </InputOTP>
           <FieldDescription>
-            This OTP field is currently disabled.
+            {t("examples.phrase.p092")}
           </FieldDescription>
         </Field>
       </FieldGroup>
@@ -944,7 +946,7 @@ function HorizontalFields() {
           <FieldContent>
             <FieldLabel htmlFor="horizontal-textarea">{t("ui.githubProfile.bio")}</FieldLabel>
             <FieldDescription>
-              Write a short description about yourself.
+              {t("examples.phrase.p093")}
             </FieldDescription>
           </FieldContent>
           <Textarea
@@ -958,7 +960,7 @@ function HorizontalFields() {
               {t("ui.preferences.emailNotifications")}
             </FieldLabel>
             <FieldDescription>
-              Receive email updates about your account.
+              {t("examples.phrase.p094")}
             </FieldDescription>
           </FieldContent>
           <Switch id="horizontal-switch" />
@@ -986,7 +988,7 @@ function HorizontalFields() {
         <Field orientation="horizontal">
           <FieldContent>
             <FieldLabel htmlFor="horizontal-native-select">{t("examples.shared.country")}</FieldLabel>
-            <FieldDescription>Select your country.</FieldDescription>
+            <FieldDescription>{t("examples.phrase.p065")}.</FieldDescription>
           </FieldContent>
           <NativeSelect id="horizontal-native-select">
             <NativeSelectOption value="">{t("examples.item.selectCountry")}</NativeSelectOption>

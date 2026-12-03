@@ -63,7 +63,7 @@ import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 const REASONING = `The user wants to know why the checkout deploy is slow, so I should start from the build log instead of guessing.
 
-The install and compile steps finish in under a minute. Image optimization takes almost four, and it runs on every deploy because the cache key includes the commit hash.
+{t("examples.phrase.p019")}
 
 Keying the cache on the lockfile and the image directory should let most deploys skip that step entirely.`
 
@@ -119,7 +119,7 @@ type ApprovalResponse = { id: string; approved: boolean }
 
 const README = `# Acme Chat
 
-A chat app built with Next.js and the AI SDK.
+{t("examples.phrase.p020")}
 
 ## Getting started
 
@@ -1181,8 +1181,8 @@ function TraceChainOfThought() {
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent>
-                Image optimization takes almost four minutes on every deploy.
-                The other steps finish in under a minute.
+                {t("examples.phrase.p021")}
+                {t("examples.phrase.p022")}
               </TraceCollapsibleContent>
             </TraceCollapsible>
             <TraceCollapsible>

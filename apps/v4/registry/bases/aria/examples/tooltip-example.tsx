@@ -177,7 +177,7 @@ function TooltipFormatted() {
         <Tooltip>
           <div className="flex flex-col gap-1">
             <p className="font-semibold">Active</p>
-            <p className="text-xs opacity-80">Last updated 2 hours ago</p>
+            <p className="text-xs opacity-80">{t("examples.phrase.p023")}</p>
           </div>
         </Tooltip>
       </TooltipTrigger>

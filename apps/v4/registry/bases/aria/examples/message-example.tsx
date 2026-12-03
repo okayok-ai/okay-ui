@@ -425,7 +425,7 @@ function MessageGroupChat() {
           <MessageContent>
             <Bubble variant="tinted">
               <BubbleContent>
-                Why is the dashboard showing zero users
+                {t("examples.phrase.p037")}
               </BubbleContent>
             </Bubble>
           </MessageContent>
@@ -507,7 +507,7 @@ function MessageHeaderFooter() {
             <MessageHeader className="justify-end">You</MessageHeader>
             <Bubble>
               <BubbleContent>
-                Can we keep this style quiet and send the update today?
+                {t("examples.phrase.p038")}
               </BubbleContent>
             </Bubble>
             <MessageFooter className="gap-2">
@@ -581,7 +581,7 @@ function MessageHeaderFooter() {
         <Message align="end">
           <MessageContent>
             <MessageHeader className="justify-end">
-              Automation warning
+              {t("examples.phrase.p039")}
             </MessageHeader>
             <Bubble variant="destructive">
               <BubbleContent>
@@ -679,6 +679,8 @@ function MessageAttachment() {
 }
 
 function MessageAttachmentGroup() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Attachment Group">
       <div className="flex w-full max-w-sm flex-col gap-8">
@@ -712,7 +714,7 @@ function MessageAttachmentGroup() {
             </AttachmentGroup>
             <Bubble>
               <BubbleContent>
-                Here are the brand photos. Can you add them to the deck?
+                {t("examples.phrase.p040")}
               </BubbleContent>
             </Bubble>
           </MessageContent>
@@ -721,7 +723,7 @@ function MessageAttachmentGroup() {
           <MessageContent>
             <Bubble variant="muted">
               <BubbleContent>
-                Done. Here&apos;s the draft deck and the exported assets.
+                {t("examples.phrase.p041")}
               </BubbleContent>
             </Bubble>
             <AttachmentGroup className="w-full">
@@ -835,7 +837,7 @@ function MessageActions() {
           <MessageContent>
             <Bubble>
               <BubbleContent>
-                What is the status of the deployment?
+                {t("examples.phrase.p042")}
               </BubbleContent>
             </Bubble>
             <MessageFooter>
@@ -916,7 +918,7 @@ function MessageActions() {
           <MessageContent>
             <Bubble>
               <BubbleContent>
-                Okay drop me a link. I&apos;ll check it out.
+                {t("examples.phrase.p043")}
               </BubbleContent>
             </Bubble>
             <MessageFooter className="gap-2">

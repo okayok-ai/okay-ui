@@ -62,7 +62,7 @@ const build = `$ pnpm build
 > next build
 
    ▲ Next.js 16.0.0
-   Creating an optimized production build ...
+   {t("examples.phrase.p049")}
  ✓ Compiled successfully in 4.2s
  ✓ Generating static pages (12/12)
 
@@ -767,7 +767,7 @@ export function useDebounce<T>(value: T, delay = 300) {
 }
 \`\`\`
 
-Then install it:
+{t("examples.phrase.p050")}
 
 \`\`\`bash
 pnpm dlx shadcn@latest add use-debounce
@@ -1229,7 +1229,7 @@ function CodeBlockInCard() {
             <DialogHeader>
               <DialogTitle>app/api/chat/route.ts</DialogTitle>
               <DialogDescription>
-                The route that streams the answer.
+                {t("examples.phrase.p051")}
               </DialogDescription>
             </DialogHeader>
             <CodeBlock>

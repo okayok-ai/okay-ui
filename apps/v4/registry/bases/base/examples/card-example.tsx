@@ -117,6 +117,8 @@ function CardContentEdgeToEdge() {
 }
 
 function CardCustomSpacing() {
+  const { t } = useTranslations()
+
   const [spacing, setSpacing] = React.useState("4")
   const selectedSpacing = spacingOptions.find(
     (option) => option.value === spacing
@@ -146,7 +148,7 @@ function CardCustomSpacing() {
           <CardHeader>
             <CardTitle>Release Health</CardTitle>
             <CardDescription>
-              Track readiness across launch signals.
+              {t("examples.phrase.p052")}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -225,13 +227,15 @@ function CardLogin() {
 }
 
 function CardMeetingNotes() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Meeting Notes">
       <Card className="mx-auto w-full max-w-sm">
         <CardHeader>
           <CardTitle>Meeting Notes</CardTitle>
           <CardDescription>
-            Transcript from the meeting with the client.
+            {t("examples.phrase.p053")}
           </CardDescription>
           <CardAction>
             <Button variant="outline" size="sm">
@@ -369,7 +373,7 @@ function CardHeaderWithBorder() {
         <CardHeader className="border-b">
           <CardTitle>{t("examples.item.headerWithBorder")}</CardTitle>
           <CardDescription>
-            This is a card with a header that has a bottom border.
+            {t("examples.phrase.p054")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -387,7 +391,7 @@ function CardFooterWithBorder() {
   const { t } = useTranslations()
 
   return (
-    <Example title="{t("examples.item.footerWithBorder")}">
+    <Example title={t("examples.item.footerWithBorder")}>
       <Card className="mx-auto w-full max-w-sm">
         <CardContent>
           <p>
@@ -413,7 +417,7 @@ function CardDefault() {
         <CardHeader>
           <CardTitle>Default Card</CardTitle>
           <CardDescription>
-            This card uses the default size variant.
+            {t("examples.phrase.p055")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -468,7 +472,7 @@ function CardHeaderWithBorderSmall() {
         <CardHeader className="border-b">
           <CardTitle>{t("examples.item.headerWithBorder")}</CardTitle>
           <CardDescription>
-            This is a small card with a header that has a bottom border.
+            {t("examples.phrase.p056")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -486,7 +490,7 @@ function CardFooterWithBorderSmall() {
   const { t } = useTranslations()
 
   return (
-    <Example title="{t("examples.item.footerWithBorder")} (Small)">
+    <Example title={`${t("examples.item.footerWithBorder")} (Small)`}>
       <Card size="sm" className="mx-auto w-full max-w-sm">
         <CardContent>
           <p>

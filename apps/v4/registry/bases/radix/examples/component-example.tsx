@@ -230,7 +230,7 @@ function FormExample() {
                               phosphor="CodeIcon"
                               remixicon="RiCodeLine"
                             />
-                            Project Alpha
+                            {t("examples.phrase.p028")}
                           </DropdownMenuItem>
                           <DropdownMenuItem>
                             <IconPlaceholder
@@ -240,7 +240,7 @@ function FormExample() {
                               phosphor="CodeIcon"
                               remixicon="RiCodeLine"
                             />
-                            Project Beta
+                            {t("examples.phrase.p029")}
                           </DropdownMenuItem>
                           <DropdownMenuSub>
                             <DropdownMenuSubTrigger>
@@ -263,7 +263,7 @@ function FormExample() {
                                     phosphor="CodeIcon"
                                     remixicon="RiCodeLine"
                                   />
-                                  Project Gamma
+                                  {t("examples.phrase.p030")}
                                 </DropdownMenuItem>
                                 <DropdownMenuItem>
                                   <IconPlaceholder
@@ -273,7 +273,7 @@ function FormExample() {
                                     phosphor="CodeIcon"
                                     remixicon="RiCodeLine"
                                   />
-                                  Project Delta
+                                  {t("examples.phrase.p031")}
                                 </DropdownMenuItem>
                               </DropdownMenuSubContent>
                             </DropdownMenuPortal>

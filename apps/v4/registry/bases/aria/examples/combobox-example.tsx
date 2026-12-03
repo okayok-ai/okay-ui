@@ -1075,7 +1075,7 @@ function ComboboxMultipleInvalid() {
             </ComboboxContent>
           </Combobox>
           <FieldDescription>
-            Please select at least one framework.
+            {t("examples.phrase.p034")}
           </FieldDescription>
           <FieldError errors={[{ message: "This field is required." }]} />
         </Field>
@@ -1172,7 +1172,7 @@ function ComboboxInDialog() {
           <DialogHeader>
             <DialogTitle>Select Framework</DialogTitle>
             <DialogDescription>
-              Choose your preferred framework from the list below.
+              {t("examples.phrase.p035")}
             </DialogDescription>
           </DialogHeader>
           <Field>

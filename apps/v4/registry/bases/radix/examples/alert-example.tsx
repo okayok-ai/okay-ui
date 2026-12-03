@@ -64,12 +64,12 @@ function AlertExample1() {
         <Alert>
           <AlertTitle>{t("examples.item.changesSaved")}</AlertTitle>
           <AlertDescription>
-            This is an alert with title and description.
+            {t("examples.phrase.p105")}
           </AlertDescription>
         </Alert>
         <Alert>
           <AlertDescription>
-            This one has a description only. No title. No icon.
+            {t("examples.phrase.p106")}
           </AlertDescription>
         </Alert>
       </div>
@@ -320,7 +320,7 @@ function AlertExample5() {
               />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>Project Alpha</ItemTitle>
+              <ItemTitle>{t("examples.phrase.p028")}</ItemTitle>
               <ItemDescription>Created 2 days ago</ItemDescription>
             </ItemContent>
           </Item>

@@ -20,13 +20,15 @@ export default function SeparatorExample() {
 }
 
 function SeparatorHorizontal() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Horizontal">
       <div className="flex flex-col gap-4 text-sm style-lyra:text-xs/relaxed">
         <div className="flex flex-col gap-1">
           <div className="leading-none font-medium">shadcn/ui</div>
           <div className="text-muted-foreground">
-            The Foundation for your Design System
+            {t("examples.phrase.p046")}
           </div>
         </div>
         <Separator />

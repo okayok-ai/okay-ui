@@ -171,7 +171,7 @@ function PopoverInDialog() {
           <DialogHeader>
             <DialogTitle>Popover Example</DialogTitle>
             <DialogDescription>
-              Click the button below to see the popover.
+              {t("examples.phrase.p045")}
             </DialogDescription>
           </DialogHeader>
           <PopoverTrigger>

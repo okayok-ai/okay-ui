@@ -135,6 +135,8 @@ function SelectSides() {
 }
 
 function SelectWithIcons() {
+  const { t } = useTranslations()
+
   const items = [
     {
       label: (
@@ -185,7 +187,7 @@ function SelectWithIcons() {
   return (
     <Example title="With Icons">
       <div className="flex flex-col gap-4">
-        <Select aria-label="Chart Type">
+        <Select aria-label={t("examples.phrase.p001")}>
           <SelectTrigger size="sm">
             <SelectValue>
               {({ isPlaceholder, defaultChildren }) =>
@@ -198,7 +200,7 @@ function SelectWithIcons() {
                       phosphor="ChartLineIcon"
                       remixicon="RiLineChartLine"
                     />
-                    Chart Type
+                    {t("examples.phrase.p001")}
                   </>
                 ) : (
                   defaultChildren
@@ -216,7 +218,7 @@ function SelectWithIcons() {
             </SelectGroup>
           </SelectContent>
         </Select>
-        <Select aria-label="Chart Type">
+        <Select aria-label={t("examples.phrase.p001")}>
           <SelectTrigger size="default">
             <SelectValue>
               {({ isPlaceholder, defaultChildren }) =>
@@ -229,7 +231,7 @@ function SelectWithIcons() {
                       phosphor="ChartLineIcon"
                       remixicon="RiLineChartLine"
                     />
-                    Chart Type
+                    {t("examples.phrase.p001")}
                   </>
                 ) : (
                   defaultChildren
@@ -475,7 +477,7 @@ function SelectWithField() {
           </SelectContent>
         </Select>
         <FieldDescription>
-          Choose your favorite fruit from the list.
+          {t("examples.phrase.p059")}
         </FieldDescription>
       </Field>
     </Example>
@@ -703,7 +705,7 @@ function SelectInDialog() {
           <DialogHeader>
             <DialogTitle>Select Example</DialogTitle>
             <DialogDescription>
-              Use the select below to choose a fruit.
+              {t("examples.phrase.p006")}
             </DialogDescription>
           </DialogHeader>
           <Select aria-label={t("examples.select.fruits")} placeholder={t("examples.select.aFruit")}>

@@ -73,7 +73,7 @@ function BubbleVariants() {
         </Bubble>
         <Bubble variant="destructive">
           <BubbleContent>
-            Destructive bubbles flag errors or failed actions in a conversation.
+            {t("examples.phrase.p011")}
           </BubbleContent>
         </Bubble>
         <Bubble variant="ghost">
@@ -83,7 +83,7 @@ function BubbleVariants() {
 
 {t("examples.item.assistantFullWidth")}
 
-Ghost bubbles are full width and can take the full width of the container.
+{t("examples.phrase.p012")}
 `}
             </span>
           </BubbleContent>
@@ -122,6 +122,8 @@ function BubbleSizes() {
 }
 
 function BubbleGrouped() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Grouped">
       <div className="flex w-full max-w-md flex-col gap-8">
@@ -131,7 +133,7 @@ function BubbleGrouped() {
           </Bubble>
           <Bubble variant="secondary">
             <BubbleContent>
-              The registry output looks clean, but I found one stale route.
+              {t("examples.phrase.p013")}
             </BubbleContent>
           </Bubble>
           <Bubble variant="secondary">
@@ -153,9 +155,9 @@ function BubbleGrouped() {
 
 const text = `The accessibility review found two focus states that were visually too subtle in dark mode.
 
-I checked the dialog, menu, and drawer paths because each one renders focusable controls inside a layered surface.
+{t("examples.phrase.p014")}
 
-The dialog and drawer are fine. The menu needs the hover and focus tokens split so keyboard focus stays visible when the pointer is not involved.
+{t("examples.phrase.p015")}
 
 I also recommend keeping the change in the style file instead of the primitive so the other themes can choose their own focus treatment later.`
 
@@ -342,7 +344,7 @@ function BubbleWithReactions() {
         </Bubble>
         <Bubble variant="muted">
           <BubbleContent>
-            A longer message that wraps across lines so the reaction offset.
+            {t("examples.phrase.p016")}
           </BubbleContent>
           <BubbleReactions
             side="top"
@@ -395,7 +397,7 @@ function BubbleReactionsButtons() {
         </Bubble>
         <Bubble variant="tinted">
           <BubbleContent>
-            We are going to the movies first then dinner. Are you in?
+            {t("examples.phrase.p017")}
           </BubbleContent>
           <BubbleReactions className="gap-1 bg-background">
             <Button
@@ -498,7 +500,7 @@ function BubbleButtonLinks() {
           <BubbleContent
             render={(props) => <button type="button" {...props} />}
           >
-            You can also do tinted buttons. Even ones that are multilines.
+            {t("examples.phrase.p018")}
           </BubbleContent>
         </Bubble>
         <Marker variant="separator">

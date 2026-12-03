@@ -327,12 +327,12 @@ function DropdownMenuWithRadio() {
   const [position, setPosition] = React.useState("bottom")
 
   return (
-    <Example title="With Radio Group">
+    <Example title="With {t("examples.phrase.p002")}">
       <DropdownMenu>
         <DropdownMenuTrigger
           render={<Button variant="outline" className="w-fit" />}
         >
-          Radio Group
+          {t("examples.phrase.p002")}
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuGroup>
@@ -477,7 +477,7 @@ function DropdownMenuWithRadioIcons() {
                   phosphor="CreditCardIcon"
                   remixicon="RiBankCardLine"
                 />
-                Credit Card
+                {t("examples.phrase.p003")}
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="paypal">
                 <IconPlaceholder
@@ -682,7 +682,7 @@ function DropdownMenuInDialog() {
           <DialogHeader>
             <DialogTitle>Dropdown Menu Example</DialogTitle>
             <DialogDescription>
-              Click the button below to see the dropdown menu.
+              {t("examples.phrase.p004")}
             </DialogDescription>
           </DialogHeader>
           <DropdownMenu>
@@ -935,7 +935,7 @@ function DropdownMenuComplex() {
                   phosphor="UsersIcon"
                   remixicon="RiTeamLine"
                 />
-                Invite Users
+                {t("examples.phrase.p005")}
               </DropdownMenuSubTrigger>
               <DropdownMenuPortal>
                 <DropdownMenuSubContent>

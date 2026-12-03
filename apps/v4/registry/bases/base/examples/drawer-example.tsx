@@ -175,7 +175,7 @@ function DrawerCustomWidthAndHeight() {
             <DrawerHeader>
               <DrawerTitle>Down drawer</DrawerTitle>
               <DrawerDescription>
-                Drawer with a custom height.
+                {t("examples.phrase.p007")}
               </DrawerDescription>
             </DrawerHeader>
             <div className="flex-1 scroll-fade scrollbar-thin overflow-y-auto p-4">
@@ -203,7 +203,7 @@ function DrawerCustomWidthAndHeight() {
             <DrawerHeader>
               <DrawerTitle>Up drawer</DrawerTitle>
               <DrawerDescription>
-                Drawer with a custom height.
+                {t("examples.phrase.p007")}
               </DrawerDescription>
             </DrawerHeader>
             <div className="flex-1 scroll-fade overflow-y-auto p-4">

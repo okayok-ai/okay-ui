@@ -70,13 +70,15 @@ function EmptyBasic() {
 }
 
 function EmptyWithMutedBackground() {
+  const { t } = useTranslations()
+
   return (
     <Example title="With Muted Background">
       <Empty className="bg-muted">
         <EmptyHeader>
           <EmptyTitle>No results found</EmptyTitle>
           <EmptyDescription>
-            No results found for your search. Try adjusting your search terms.
+            {t("examples.phrase.p103")}
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>

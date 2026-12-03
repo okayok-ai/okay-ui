@@ -342,7 +342,7 @@ function DialogChatSettings() {
                       <FieldSeparator />
                       <Field orientation="horizontal">
                         <FieldLabel htmlFor="accent-color">
-                          Accent Color
+                          {t("examples.phrase.p099")}
                         </FieldLabel>
                         <Select
                           items={accents}
@@ -532,10 +532,10 @@ function DialogChatSettings() {
                       <Field orientation="horizontal">
                         <FieldContent>
                           <FieldLabel htmlFor="customization">
-                            Enable customizations
+                            {t("examples.phrase.p100")}
                           </FieldLabel>
                           <FieldDescription>
-                            Enable customizations to make ChatGPT more
+                            {t("examples.phrase.p100")} to make ChatGPT more
                             personalized.
                           </FieldDescription>
                         </FieldContent>
@@ -565,7 +565,7 @@ function DialogChatSettings() {
                       <FieldContent>
                         <FieldTitle>{t("examples.logOut")}</FieldTitle>
                         <FieldDescription>
-                          Log out of your account on this device.
+                          {t("examples.phrase.p101")}
                         </FieldDescription>
                       </FieldContent>
                       <Button variant="outline" size="sm">
@@ -583,7 +583,7 @@ function DialogChatSettings() {
                         </FieldDescription>
                       </FieldContent>
                       <Button variant="outline" size="sm">
-                        Log Out All
+                        {t("examples.phrase.p102")}
                       </Button>
                     </Field>
                   </FieldGroup>

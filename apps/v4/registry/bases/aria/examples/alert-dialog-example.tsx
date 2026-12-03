@@ -198,7 +198,7 @@ function AlertDialogInDialog() {
           <DialogHeader>
             <DialogTitle>Alert Dialog Example</DialogTitle>
             <DialogDescription>
-              Click the button below to open an alert dialog.
+              {t("examples.phrase.p032")}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

@@ -334,7 +334,7 @@ function AttachmentContentOnly() {
       </div>
       <div className="flex w-full flex-col gap-2">
         <div className="px-1 text-xs font-medium text-muted-foreground">
-          Title and Description
+          {t("examples.phrase.p095")}
         </div>
         <div className="flex flex-col gap-3">
           <Attachment className="w-full">
@@ -1565,7 +1565,7 @@ function AttachmentTriggers() {
         </Attachment>
       ) : (
         <Button variant="outline" onClick={() => setIsVisible(true)}>
-          Restore attachment
+          {t("examples.phrase.p096")}
         </Button>
       )}
       <Dialog>
