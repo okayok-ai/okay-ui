@@ -4,17 +4,20 @@ import { HugeiconsIcon } from "@hugeicons/react"
 
 import { getColors } from "@/lib/colors"
 import { siteConfig } from "@/lib/config"
+import { getTranslator } from "@/lib/i18n/get-translator"
 import { source } from "@/lib/source"
 import { CommandMenu } from "@/components/command-menu"
 import { DesignerActions } from "@/components/designer-actions"
 import { GitHubLink } from "@/components/github-link"
+import { LocaleSwitcher } from "@/components/locale-switcher"
 import { MainNav } from "@/components/main-nav"
 import { MobileNav } from "@/components/mobile-nav"
 import { ModeSwitcher } from "@/components/mode-switcher"
 import { Separator } from "@/registry/new-york-v4/ui/separator"
 import { Button } from "@/styles/radix-nova/ui/button"
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const { t } = await getTranslator()
   const colors = getColors()
   const pageTree = source.pageTree
 
@@ -42,6 +45,7 @@ export function SiteHeader() {
             />
             <GitHubLink />
             <Separator orientation="vertical" />
+            <LocaleSwitcher />
             <ModeSwitcher />
             <DesignerActions />
             <div className="flex items-center gap-2 group-has-data-[slot=designer]/layout:hidden">
@@ -49,7 +53,7 @@ export function SiteHeader() {
               <Button asChild size="sm" className="h-[31px] rounded-lg">
                 <Link href="/create">
                   <HugeiconsIcon icon={PlusSignIcon} />
-                  New
+                  {t("nav.new")}
                 </Link>
               </Button>
             </div>

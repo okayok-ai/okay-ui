@@ -4,6 +4,7 @@ import * as React from "react"
 import Script from "next/script"
 import { cn } from "cn"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import { useThemeToggle } from "@/app/(app)/(create)/hooks/use-theme-toggle"
 
@@ -17,6 +18,7 @@ export function ModeSwitcher({
   className?: React.ComponentProps<typeof Button>["className"]
 }) {
   const { toggleTheme } = useThemeToggle()
+  const { t } = useTranslations()
 
   return (
     <Button
@@ -45,7 +47,7 @@ export function ModeSwitcher({
         <path d="M12 14.3l7.37 -7.37" />
         <path d="M12 19.6l8.85 -8.85" />
       </svg>
-      <span className="sr-only">Toggle theme</span>
+      <span className="sr-only">{t("common.toggleTheme")}</span>
     </Button>
   )
 }

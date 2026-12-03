@@ -5,6 +5,7 @@ import { Menu09Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { cn } from "cn"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { type Button } from "@/styles/base-nova/ui/button"
 import {
   Picker,
@@ -26,6 +27,7 @@ const APPLE_PLATFORM_REGEX = /Mac|iPhone|iPad|iPod/
 
 export function MainMenu({ className }: React.ComponentProps<typeof Button>) {
   const [isMac, setIsMac] = React.useState(false)
+  const { t } = useTranslations()
   const { canGoBack, canGoForward, goBack, goForward } = useHistory()
   const { openActionMenu } = useActionMenuTrigger()
   const { openPreset } = useOpenPresetTrigger()
@@ -48,37 +50,38 @@ export function MainMenu({ className }: React.ComponentProps<typeof Button>) {
             className
           )}
         >
-          <span className="font-medium">Menu</span>
+          <span className="font-medium">{t("create.menu")}</span>
           <HugeiconsIcon icon={Menu09Icon} strokeWidth={2} className="size-5" />
         </PickerTrigger>
         <PickerContent side="right" align="start" alignOffset={-8}>
           <PickerGroup>
             <PickerItem onClick={openActionMenu}>
-              Navigate...
+              {t("create.navigate")}
               <PickerShortcut>{isMac ? "⌘P" : "Ctrl+P"}</PickerShortcut>
             </PickerItem>
             <PickerItem onClick={openPreset}>
-              Open Preset... <PickerShortcut>O</PickerShortcut>
+              {t("create.openPresetEllipsis")} <PickerShortcut>O</PickerShortcut>
             </PickerItem>
             <PickerItem onClick={randomize}>
-              Shuffle <PickerShortcut>R</PickerShortcut>
+              {t("create.shuffle")} <PickerShortcut>R</PickerShortcut>
             </PickerItem>
             <PickerItem onClick={toggleTheme}>
-              Light/Dark <PickerShortcut>D</PickerShortcut>
+              {t("create.lightDark")} <PickerShortcut>D</PickerShortcut>
             </PickerItem>
           </PickerGroup>
           <PickerSeparator />
           <PickerGroup>
             <PickerItem onClick={goBack} disabled={!canGoBack}>
-              Undo <PickerShortcut>{isMac ? "⌘Z" : "Ctrl+Z"}</PickerShortcut>
+              {t("create.undo")}{" "}
+              <PickerShortcut>{isMac ? "⌘Z" : "Ctrl+Z"}</PickerShortcut>
             </PickerItem>
             <PickerItem onClick={goForward} disabled={!canGoForward}>
-              Redo{" "}
+              {t("create.redo")}{" "}
               <PickerShortcut>{isMac ? "⇧⌘Z" : "Ctrl+Shift+Z"}</PickerShortcut>
             </PickerItem>
             <PickerSeparator />
             <PickerItem onClick={() => setShowResetDialog(true)}>
-              Reset <PickerShortcut>⇧R</PickerShortcut>
+              {t("create.reset")} <PickerShortcut>⇧R</PickerShortcut>
             </PickerItem>
           </PickerGroup>
         </PickerContent>

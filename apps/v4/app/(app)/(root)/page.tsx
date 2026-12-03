@@ -3,6 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { siteConfig } from "@/lib/config"
+import { getTranslator } from "@/lib/i18n/get-translator"
 import { Announcement } from "@/components/announcement"
 import {
   PageActions,
@@ -30,7 +31,6 @@ const websiteJsonLd = {
   sameAs: [siteConfig.links.github, siteConfig.links.twitter],
 }
 
-export const dynamic = "force-static"
 export const revalidate = false
 
 export const metadata: Metadata = {
@@ -69,7 +69,9 @@ export const metadata: Metadata = {
   },
 }
 
-export default function IndexPage() {
+export default async function IndexPage() {
+  const { t } = await getTranslator()
+
   return (
     <div className="flex flex-1 flex-col">
       <script
@@ -84,10 +86,10 @@ export default function IndexPage() {
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
           <Button asChild className="h-[35px]">
-            <Link href="/docs/installation">Get Started</Link>
+            <Link href="/docs/installation">{t("common.getStarted")}</Link>
           </Button>
           <Button asChild variant="secondary">
-            <Link href="/docs/components">View Components</Link>
+            <Link href="/docs/components">{t("common.viewComponents")}</Link>
           </Button>
         </PageActions>
       </PageHeader>

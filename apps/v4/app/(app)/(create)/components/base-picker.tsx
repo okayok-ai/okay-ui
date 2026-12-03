@@ -11,6 +11,7 @@ import {
   PickerRadioItem,
   PickerTrigger,
 } from "@/app/(app)/(create)/components/picker"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 export function BasePicker({
@@ -21,6 +22,7 @@ export function BasePicker({
   anchorRef: React.RefObject<HTMLDivElement | null>
 }) {
   const [params, setParams] = useDesignSystemSearchParams()
+  const { t } = useTranslations()
 
   const currentBase = React.useMemo(
     () => BASES.find((base) => base.name === params.base),
@@ -44,7 +46,7 @@ export function BasePicker({
       <Picker>
         <PickerTrigger>
           <div className="flex flex-col justify-start text-left">
-            <div className="text-xs text-muted-foreground">Base</div>
+            <div className="text-xs text-muted-foreground">{t("create.base")}</div>
             <div className="text-sm font-medium text-foreground">
               {currentBase && hasWordmark(currentBase) ? (
                 <BaseWordmark base={currentBase} />

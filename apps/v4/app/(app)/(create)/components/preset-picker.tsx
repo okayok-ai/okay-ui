@@ -11,6 +11,7 @@ import {
   PickerRadioItem,
   PickerTrigger,
 } from "@/app/(app)/(create)/components/picker"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 export function PresetPicker({
@@ -23,6 +24,7 @@ export function PresetPicker({
   anchorRef: React.RefObject<HTMLDivElement | null>
 }) {
   const [params, setParams] = useDesignSystemSearchParams()
+  const { t } = useTranslations()
 
   const currentPreset = React.useMemo(() => {
     return presets.find(
@@ -86,7 +88,9 @@ export function PresetPicker({
     <Picker>
       <PickerTrigger>
         <div className="flex flex-col justify-start text-left">
-          <div className="text-xs text-muted-foreground">Preset</div>
+          <div className="text-xs text-muted-foreground">
+            {t("create.preset")}
+          </div>
           <div className="line-clamp-1 text-sm font-medium text-foreground">
             {currentPreset?.description ?? "Custom"}
           </div>

@@ -5,6 +5,7 @@ import { Share03Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
 import { copyToClipboardWithMeta } from "@/components/copy-button"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import { usePresetCode } from "@/app/(app)/(create)/hooks/use-design-system"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
@@ -13,6 +14,7 @@ export function ShareButton() {
   const [params] = useDesignSystemSearchParams()
   const presetCode = usePresetCode()
   const [hasCopied, setHasCopied] = React.useState(false)
+  const { t } = useTranslations()
 
   const shareUrl = React.useMemo(() => {
     const origin = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
@@ -60,7 +62,7 @@ export function ShareButton() {
           data-icon="inline-start"
         />
       )}
-      Share
+      {t("create.share")}
     </Button>
   )
 }

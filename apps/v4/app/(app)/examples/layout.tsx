@@ -2,6 +2,7 @@ import { type Metadata } from "next"
 import Link from "next/link"
 
 import { Announcement } from "@/components/announcement"
+import { getTranslator } from "@/lib/i18n/get-translator"
 import { ExamplesNav } from "@/components/examples-nav"
 import {
   PageActions,
@@ -13,7 +14,6 @@ import { PageNav } from "@/components/page-nav"
 import { ThemeSelector } from "@/components/theme-selector"
 import { Button } from "@/styles/radix-luma/ui/button"
 
-export const dynamic = "force-static"
 export const revalidate = false
 
 const title = "The Foundation for your Design System"
@@ -44,11 +44,13 @@ export const metadata: Metadata = {
   },
 }
 
-export default function ExamplesLayout({
+export default async function ExamplesLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const { t } = await getTranslator()
+
   return (
     <>
       <PageHeader>
@@ -57,10 +59,10 @@ export default function ExamplesLayout({
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
           <Button asChild className="h-[35px]">
-            <Link href="/docs/installation">Get Started</Link>
+            <Link href="/docs/installation">{t("common.getStarted")}</Link>
           </Button>
           <Button asChild variant="secondary">
-            <Link href="/docs/components">View Components</Link>
+            <Link href="/docs/components">{t("common.viewComponents")}</Link>
           </Button>
         </PageActions>
       </PageHeader>

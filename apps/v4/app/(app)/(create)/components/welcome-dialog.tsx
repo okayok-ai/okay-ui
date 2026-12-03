@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { Icons } from "@/components/icons"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
   Dialog,
@@ -18,6 +19,7 @@ const STORAGE_KEY = "shadcn-create-welcome-dialog"
 
 export function WelcomeDialog() {
   const [isOpen, setIsOpen] = React.useState(false)
+  const { t } = useTranslations()
 
   React.useEffect(() => {
     const dismissed = localStorage.getItem(STORAGE_KEY)
@@ -47,19 +49,18 @@ export function WelcomeDialog() {
         </div>
         <DialogHeader className="gap-1 p-4">
           <DialogTitle className="text-left text-base">
-            Build your own shadcn/ui
+            {t("create.buildYourOwn")}
           </DialogTitle>
           <DialogDescription className="text-left leading-relaxed text-foreground">
-            Customize everything from the ground up. Pick your component
-            library, font, color scheme, and more.
+            {t("create.customizeEverything")}
           </DialogDescription>
           <DialogDescription className="mt-2 text-left leading-relaxed font-medium text-foreground">
-            Available for all major React frameworks.
+            {t("create.availableFrameworks")}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="m-0">
           <DialogClose render={<Button className="w-full" />}>
-            Get Started
+            {t("common.getStarted")}
           </DialogClose>
         </DialogFooter>
       </DialogContent>

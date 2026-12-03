@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "cn"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ScrollArea, ScrollBar } from "@/registry/new-york-v4/ui/scroll-area"
 
 const examples = [
@@ -74,6 +75,8 @@ function ExampleLink({
   example: (typeof examples)[number]
   isActive: boolean
 }) {
+  const { t } = useTranslations()
+
   if (example.hidden) {
     return null
   }
@@ -85,9 +88,12 @@ function ExampleLink({
       className="flex h-7 items-center justify-center gap-2 px-4 text-center text-base font-medium text-muted-foreground transition-colors hover:text-primary data-[active=true]:text-primary"
       data-active={isActive}
     >
-      {example.name}
+      {example.name === "RTL" ? t("nav.rtl") : example.name}
       {example.name === "RTL" && (
-        <span className="flex size-2 rounded-full bg-blue-500" title="New" />
+        <span
+          className="flex size-2 rounded-full bg-blue-500"
+          title={t("nav.new")}
+        />
       )}
     </Link>
   )

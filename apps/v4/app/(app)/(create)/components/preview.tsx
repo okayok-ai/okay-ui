@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { CMD_K_FORWARD_TYPE } from "@/app/(app)/(create)/components/action-menu"
 import { CreateDevtools } from "@/app/(app)/(create)/components/create-devtools"
 import {
@@ -39,6 +40,7 @@ function isSameParams(
 export function Preview() {
   const [params] = useDesignSystemSearchParams()
   const override = usePreviewOverrideValue()
+  const { t } = useTranslations()
   const iframeRef = React.useRef<HTMLIFrameElement>(null)
   const lastSentParamsRef = React.useRef<typeof params | null>(null)
 
@@ -187,7 +189,7 @@ export function Preview() {
           ref={iframeRef}
           src={iframeSrc}
           className="z-10 size-full flex-1"
-          title="Preview"
+          title={t("common.preview")}
         />
       </div>
       <CreateDevtools />

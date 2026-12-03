@@ -4,6 +4,7 @@ import * as React from "react"
 import { IconMenu3 } from "@tabler/icons-react"
 import { cn } from "cn"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   DropdownMenu,
@@ -61,6 +62,7 @@ export function DocsTableOfContents({
   className?: string
 }) {
   const [open, setOpen] = React.useState(false)
+  const { t } = useTranslations()
   const itemIds = React.useMemo(
     () => toc.map((item) => item.url.replace("#", "")),
     [toc]
@@ -80,7 +82,7 @@ export function DocsTableOfContents({
             size="sm"
             className={cn("h-8 md:h-7", className)}
           >
-            <IconMenu3 /> On This Page
+            <IconMenu3 /> {t("common.onThisPage")}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
@@ -108,7 +110,7 @@ export function DocsTableOfContents({
   return (
     <div className={cn("flex flex-col gap-2 p-4 pt-0 text-sm", className)}>
       <p className="h-6 bg-background text-xs font-medium text-muted-foreground">
-        On This Page
+        {t("common.onThisPage")}
       </p>
       {toc.map((item) => (
         <a

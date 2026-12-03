@@ -12,6 +12,7 @@ import {
   CommandItem,
   CommandList,
 } from "@/styles/base-nova/ui/command"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useActionMenu } from "@/app/(app)/(create)/hooks/use-action-menu"
 
 export const CMD_K_FORWARD_TYPE = "cmd-k-forward"
@@ -29,13 +30,14 @@ export function ActionMenu({
     open,
     setOpen,
   } = useActionMenu(itemsByBase)
+  const { t } = useTranslations()
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen} className="animate-none!">
       <Command loop>
-        <CommandInput placeholder="Search" />
+        <CommandInput placeholder={t("create.search")} />
         <CommandList>
-          <CommandEmpty>No items found.</CommandEmpty>
+          <CommandEmpty>{t("create.noItems")}</CommandEmpty>
           <CommandGroup>
             {groups.map((group) =>
               group.items.map((item) => (

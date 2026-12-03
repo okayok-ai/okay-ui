@@ -2,6 +2,7 @@
 
 import { cn } from "cn"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { THEMES } from "@/lib/themes"
 import { useThemeConfig } from "@/components/active-theme"
 import { Label } from "@/styles/base-nova/ui/label"
@@ -19,6 +20,7 @@ import { CopyCodeButton } from "./theme-customizer"
 
 export function ThemeSelector({ className }: React.ComponentProps<"div">) {
   const { activeTheme, setActiveTheme } = useThemeConfig()
+  const { t } = useTranslations()
 
   const value = activeTheme === "default" ? "neutral" : activeTheme
 
@@ -30,7 +32,7 @@ export function ThemeSelector({ className }: React.ComponentProps<"div">) {
   return (
     <div className={cn("flex items-center gap-2", className)}>
       <Label htmlFor="theme-selector" className="sr-only">
-        Theme
+        {t("create.theme")}
       </Label>
       <Select
         items={items}
@@ -42,7 +44,7 @@ export function ThemeSelector({ className }: React.ComponentProps<"div">) {
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectLabel>Theme</SelectLabel>
+            <SelectLabel>{t("create.theme")}</SelectLabel>
             {items.map((item) => (
               <SelectItem
                 key={item.value}

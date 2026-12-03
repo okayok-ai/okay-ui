@@ -3,6 +3,7 @@
 import { IconCheck, IconCopy } from "@tabler/icons-react"
 
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
+import { useTranslations } from "@/lib/i18n/use-translations"
 
 function getPromptUrl(baseURL: string, url: string) {
   return `${baseURL}?q=${encodeURIComponent(
@@ -14,6 +15,7 @@ Help me understand how to use it. Be ready to explain concepts, give examples, o
 
 export function DocsPageLinks({ page, url }: { page: string; url: string }) {
   const { copyToClipboard, isCopied } = useCopyToClipboard()
+  const { t } = useTranslations()
 
   return (
     <div className="flex flex-col gap-3 px-6">
@@ -28,7 +30,7 @@ export function DocsPageLinks({ page, url }: { page: string; url: string }) {
             ) : (
               <IconCopy className="size-4" />
             )}
-            Copy page
+            {t("common.copyPageLink")}
           </button>
         </li>
         <li>
@@ -46,7 +48,7 @@ export function DocsPageLinks({ page, url }: { page: string; url: string }) {
                 fill="currentColor"
               />
             </svg>
-            View as Markdown
+            {t("common.viewAsMarkdown")}
           </a>
         </li>
         <li>
@@ -64,7 +66,7 @@ export function DocsPageLinks({ page, url }: { page: string; url: string }) {
             >
               <path d="M56 50.203V14h14v46.156C70 65.593 65.593 70 60.156 70c-2.596 0-5.158-1-7-2.843L0 14h19.797L56 50.203ZM147 56h-14V23.953L100.953 56H133v14H96.687C85.814 70 77 61.186 77 50.312V14h14v32.156L123.156 14H91V0h36.312C138.186 0 147 8.814 147 19.688V56Z" />
             </svg>
-            Open in v0
+            {t("common.openInV0")}
           </a>
         </li>
         <li>
@@ -84,7 +86,7 @@ export function DocsPageLinks({ page, url }: { page: string; url: string }) {
                 fill="currentColor"
               />
             </svg>
-            Open in ChatGPT
+            {t("common.openInChatgpt")}
           </a>
         </li>
         <li>
@@ -104,7 +106,7 @@ export function DocsPageLinks({ page, url }: { page: string; url: string }) {
                 fill="currentColor"
               />
             </svg>
-            Open in Claude
+            {t("common.openInClaude")}
           </a>
         </li>
         <li>
@@ -170,7 +172,7 @@ export function DocsPageLinks({ page, url }: { page: string; url: string }) {
                 strokeLinejoin="round"
               />
             </svg>
-            Open in Scira
+            {t("common.openInScira")}
           </a>
         </li>
       </ul>

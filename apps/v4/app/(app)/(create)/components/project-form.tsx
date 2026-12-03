@@ -11,6 +11,8 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { cn } from "cn"
 
 import { useConfig } from "@/hooks/use-config"
+import { templateTitle } from "@/lib/i18n/shell-labels"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { copyToClipboardWithMeta } from "@/components/copy-button"
 import {
   BASES,
@@ -73,30 +75,41 @@ type PackageManager = (typeof PACKAGE_MANAGERS)[number]
 const APPLY_MODES = [
   {
     value: "full",
-    title: "Full preset",
-    description:
-      "Everything from the preset, including components, theme, and fonts.",
     flag: null,
     label: "full preset",
   },
   {
     value: "theme",
-    title: "Theme only",
-    description:
-      "Theme tokens only, like colors, radii, and shadows. Components stay as they are.",
     flag: "--only theme",
     label: "--only theme",
   },
   {
     value: "font",
-    title: "Fonts only",
-    description:
-      "Only preset fonts for body and headings. Components stay as they are.",
     flag: "--only font",
     label: "--only font",
   },
 ] as const
 type ApplyMode = (typeof APPLY_MODES)[number]["value"]
+
+function applyModeCopy(t: (key: string) => string, value: ApplyMode) {
+  switch (value) {
+    case "full":
+      return {
+        title: t("create.fullPreset"),
+        description: t("create.fullPresetDescription"),
+      }
+    case "theme":
+      return {
+        title: t("create.themeOnly"),
+        description: t("create.themeOnlyDescription"),
+      }
+    case "font":
+      return {
+        title: t("create.fontsOnly"),
+        description: t("create.fontsOnlyDescription"),
+      }
+  }
+}
 type ProjectFormTab = "new-project" | "existing-project" | "theme"
 type CopyTarget = "command" | "apply" | "theme"
 type ThemeCssVars = NonNullable<
@@ -122,6 +135,7 @@ export function ProjectForm({
   className,
 }: React.ComponentProps<typeof Button>) {
   const [open, setOpen] = React.useState(false)
+  const { t } = useTranslations()
   const [params, setParams] = useDesignSystemSearchParams()
   const presetCode = usePresetCode()
   const [config, setConfig] = useConfig()
@@ -301,7 +315,7 @@ export function ProjectForm({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button className={cn(className)} />}>
-        Get Code
+        {t("create.getCode")}
       </DialogTrigger>
       <DialogContent className="dark top-[64px] no-scrollbar flex max-h-[calc(100svh-2rem)] translate-y-0 flex-col rounded-2xl p-0 shadow-xl **:data-[slot=dialog-close]:top-4.5 **:data-[slot=dialog-close]:right-4 **:data-[slot=field-separator]:h-2 sm:max-w-md">
         <div className="flex min-w-0 flex-1 flex-col gap-0 overflow-hidden rounded-2xl">
@@ -311,22 +325,24 @@ export function ProjectForm({
               onValueChange={(values) =>
                 setActiveTab((values[0] as typeof activeTab) ?? "new-project")
               }
-              aria-label="Project type"
+              aria-label={t("create.projectType")}
               spacing={2}
               className="**:data-[slot=toggle-group-item]:data-pressed:bg-neutral-700/70"
             >
-              <ToggleGroupItem value="new-project">New Project</ToggleGroupItem>
-              <ToggleGroupItem value="existing-project">
-                Existing Project
+              <ToggleGroupItem value="new-project">
+                {t("create.newProject")}
               </ToggleGroupItem>
-              <ToggleGroupItem value="theme">Theme</ToggleGroupItem>
+              <ToggleGroupItem value="existing-project">
+                {t("create.existingProject")}
+              </ToggleGroupItem>
+              <ToggleGroupItem value="theme">{t("create.theme")}</ToggleGroupItem>
             </ToggleGroup>
           </DialogHeader>
           {activeTab === "new-project" && (
             <div className="no-scrollbar overflow-y-auto">
               <FieldGroup className="px-6 py-4">
                 <Field className="gap-3">
-                  <FieldLabel>Template</FieldLabel>
+                  <FieldLabel>{t("create.template")}</FieldLabel>
                   <TemplateGrid
                     template={params.template}
                     setParams={setParams}
@@ -334,13 +350,13 @@ export function ProjectForm({
                 </Field>
                 <FieldSeparator className="-mx-6" />
                 <Field>
-                  <FieldLabel>Base</FieldLabel>
+                  <FieldLabel>{t("create.base")}</FieldLabel>
                   <BaseGrid base={params.base} setParams={setParams} />
                 </Field>
                 <FieldSeparator className="-mx-6" />
                 <FieldSet>
                   <FieldLegend variant="label" className="sr-only">
-                    Options
+                    {t("create.options")}
                   </FieldLegend>
                   <Field orientation="horizontal">
                     <FieldLabel htmlFor="pointer">
@@ -348,7 +364,7 @@ export function ProjectForm({
                         icon={HandPointingRight04Icon}
                         className="size-4 -rotate-90"
                       />
-                      Use pointer on buttons
+                      {t("create.usePointer")}
                     </FieldLabel>
                     <Switch
                       id="pointer"
@@ -370,7 +386,7 @@ export function ProjectForm({
                           __html: TURBOREPO_LOGO,
                         }}
                       />
-                      Create a monorepo
+                      {t("create.createMonorepo")}
                     </FieldLabel>
                     <Switch
                       id="monorepo"
@@ -393,7 +409,7 @@ export function ProjectForm({
                   <Field orientation="horizontal">
                     <FieldLabel htmlFor="rtl">
                       <HugeiconsIcon icon={Globe02Icon} className="size-4" />
-                      Enable RTL support
+                      {t("create.enableRtl")}
                     </FieldLabel>
                     <Switch
                       id="rtl"
@@ -442,7 +458,7 @@ export function ProjectForm({
                         ) : (
                           <HugeiconsIcon icon={Copy01Icon} />
                         )}
-                        <span className="sr-only">Copy command</span>
+                        <span className="sr-only">{t("common.copyCommand")}</span>
                       </Button>
                     </div>
                     {Object.entries(commands).map(([key, cmd]) => {
@@ -460,7 +476,9 @@ export function ProjectForm({
                     })}
                   </Tabs>
                   <Button onClick={handleCopy} className="h-9 w-full">
-                    {copiedTarget === "command" ? "Copied" : "Copy Command"}
+                    {copiedTarget === "command"
+                      ? t("common.copied")
+                      : t("common.copyCommandTitle")}
                   </Button>
                 </div>
               </DialogFooter>
@@ -470,9 +488,9 @@ export function ProjectForm({
             <div className="no-scrollbar overflow-y-auto">
               <FieldGroup className="px-6 py-4">
                 <FieldSet className="gap-3">
-                  <FieldLegend variant="label">Apply Preset</FieldLegend>
+                  <FieldLegend variant="label">{t("create.applyPreset")}</FieldLegend>
                   <FieldDescription>
-                    Pick which parts of the preset to apply.
+                    {t("create.pickPresetParts")}
                   </FieldDescription>
                   <ApplyModeGrid mode={applyMode} setMode={setApplyMode} />
                 </FieldSet>
@@ -514,7 +532,7 @@ export function ProjectForm({
                         ) : (
                           <HugeiconsIcon icon={Copy01Icon} />
                         )}
-                        <span className="sr-only">Copy command</span>
+                        <span className="sr-only">{t("common.copyCommand")}</span>
                       </Button>
                     </div>
                     {Object.entries(applyCommands).map(([key, cmd]) => {
@@ -532,7 +550,9 @@ export function ProjectForm({
                     })}
                   </Tabs>
                   <Button onClick={handleCopyApply} className="h-9 w-full">
-                    {copiedTarget === "apply" ? "Copied" : "Copy Command"}
+                    {copiedTarget === "apply"
+                      ? t("common.copied")
+                      : t("common.copyCommandTitle")}
                   </Button>
                 </div>
               </DialogFooter>
@@ -542,10 +562,8 @@ export function ProjectForm({
             <div className="no-scrollbar overflow-y-auto">
               <FieldGroup className="min-w-0 px-6 py-4">
                 <FieldSet className="min-w-0 gap-3">
-                  <FieldLegend variant="label">Theme Tokens</FieldLegend>
-                  <FieldDescription>
-                    Copy the CSS variables for this preset.
-                  </FieldDescription>
+                  <FieldLegend variant="label">{t("create.themeTokens")}</FieldLegend>
+                  <FieldDescription>{t("create.copyCssVars")}</FieldDescription>
                   <div className="w-full min-w-0 overflow-hidden rounded-xl border-0 ring-1 ring-border">
                     <div className="flex items-center gap-2 py-1 pr-1.5 pl-3">
                       <div className="min-w-0 truncate font-mono text-sm text-muted-foreground">
@@ -562,7 +580,7 @@ export function ProjectForm({
                         ) : (
                           <HugeiconsIcon icon={Copy01Icon} />
                         )}
-                        <span className="sr-only">Copy theme</span>
+                        <span className="sr-only">{t("common.copyTheme")}</span>
                       </Button>
                     </div>
                     <div className="relative no-scrollbar max-h-[45svh] overflow-auto border-t bg-popover p-3">
@@ -575,7 +593,9 @@ export function ProjectForm({
               </FieldGroup>
               <DialogFooter className="m-0 min-w-0 p-6">
                 <Button onClick={handleCopyTheme} className="h-9 w-full">
-                  {copiedTarget === "theme" ? "Copied" : "Copy Theme"}
+                  {copiedTarget === "theme"
+                    ? t("common.copied")
+                    : t("common.copyThemeTitle")}
                 </Button>
               </DialogFooter>
             </div>
@@ -595,6 +615,7 @@ const TemplateGrid = React.memo(function TemplateGrid({
 }) {
   const isMonorepo = template?.endsWith("-monorepo") ?? false
   const framework = getFramework(template ?? "next")
+  const { t } = useTranslations()
 
   const handleTemplateChange = React.useCallback(
     (value: string) => {
@@ -631,7 +652,9 @@ const TemplateGrid = React.memo(function TemplateGrid({
                   __html: item.logo,
                 }}
               ></div>
-              <FieldTitle>{item.title}</FieldTitle>
+              <FieldTitle>
+                {templateTitle(t, item.value, item.title)}
+              </FieldTitle>
             </FieldContent>
             <RadioGroupItem
               value={item.value}
@@ -652,19 +675,23 @@ const ApplyModeGrid = React.memo(function ApplyModeGrid({
   mode: ApplyMode
   setMode: (mode: ApplyMode) => void
 }) {
+  const { t } = useTranslations()
+
   return (
     <RadioGroup
       value={mode}
       onValueChange={(value) => setMode(value as ApplyMode)}
-      aria-label="Apply"
+      aria-label={t("create.apply")}
     >
       {APPLY_MODES.map((option) => (
         <FieldLabel key={option.value} htmlFor={`apply-${option.value}`}>
           <Field orientation="horizontal">
             <RadioGroupItem value={option.value} id={`apply-${option.value}`} />
             <FieldContent>
-              <FieldTitle>{option.title}</FieldTitle>
-              <FieldDescription>{option.description}</FieldDescription>
+              <FieldTitle>{applyModeCopy(t, option.value).title}</FieldTitle>
+              <FieldDescription>
+                {applyModeCopy(t, option.value).description}
+              </FieldDescription>
             </FieldContent>
           </Field>
         </FieldLabel>
@@ -680,6 +707,7 @@ const BaseGrid = React.memo(function BaseGrid({
   base: DesignSystemSearchParams["base"]
   setParams: ReturnType<typeof useDesignSystemSearchParams>[1]
 }) {
+  const { t } = useTranslations()
   const handleBaseChange = React.useCallback(
     (value: string) => {
       setParams({ base: value as BaseName })
@@ -691,7 +719,7 @@ const BaseGrid = React.memo(function BaseGrid({
     <RadioGroup
       value={base}
       onValueChange={handleBaseChange}
-      aria-label="Base"
+      aria-label={t("create.base")}
       className="grid grid-cols-2 gap-2"
     >
       {BASES.map((item) => (

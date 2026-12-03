@@ -7,6 +7,8 @@ import { cn } from "cn"
 
 import { PAGES_NEW } from "@/lib/docs"
 import { showMcpDocs } from "@/lib/flags"
+import { navItemLabel, sectionLabel } from "@/lib/i18n/shell-labels"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { getCurrentBase, getPagesFromFolder } from "@/lib/page-tree"
 import { type source } from "@/lib/source"
 import { Button } from "@/registry/new-york-v4/ui/button"
@@ -76,6 +78,7 @@ export function MobileNav({
   const [open, setOpen] = React.useState(false)
   const pathname = usePathname()
   const currentBase = getCurrentBase(pathname)
+  const { t } = useTranslations()
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -102,10 +105,10 @@ export function MobileNav({
                 )}
               />
             </div>
-            <span className="sr-only">Toggle Menu</span>
+            <span className="sr-only">{t("nav.toggleMenu")}</span>
           </div>
           <span className="flex h-8 items-center text-lg leading-none font-medium">
-            Menu
+            {t("nav.menu")}
           </span>
         </Button>
       </PopoverTrigger>
@@ -119,19 +122,19 @@ export function MobileNav({
         <div className="flex flex-col gap-12 overflow-auto px-6 py-6">
           <div className="flex flex-col gap-4">
             <div className="text-sm font-medium text-muted-foreground">
-              Menu
+              {t("nav.menu")}
             </div>
             <div className="flex flex-col gap-3">
               {items.map((item, index) => (
                 <MobileLink key={index} href={item.href} onOpenChange={setOpen}>
-                  {item.label}
+                  {navItemLabel(t, item.href, item.label)}
                 </MobileLink>
               ))}
             </div>
           </div>
           <div className="flex flex-col gap-4">
             <div className="text-sm font-medium text-muted-foreground">
-              Sections
+              {t("nav.sections")}
             </div>
             <div className="flex flex-col gap-3">
               {TOP_LEVEL_SECTIONS.map(({ name, href }) => {
@@ -140,11 +143,11 @@ export function MobileNav({
                 }
                 return (
                   <MobileLink key={name} href={href} onOpenChange={setOpen}>
-                    {name}
+                    {sectionLabel(t, name)}
                     {PAGES_NEW.includes(href) && (
                       <span
                         className="flex size-2 rounded-full bg-blue-500"
-                        title="New"
+                        title={t("nav.new")}
                       />
                     )}
                   </MobileLink>

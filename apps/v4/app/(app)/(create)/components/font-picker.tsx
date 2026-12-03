@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { fontGroupLabel } from "@/lib/i18n/shell-labels"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { LockButton } from "@/app/(app)/(create)/components/lock-button"
 import {
   Picker,
@@ -46,6 +48,7 @@ export function FontPicker({
 }) {
   const [params, setParams] = useDesignSystemSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
+  const { t } = useTranslations()
   const currentValue = param === "font" ? params.font : params.fontHeading
   const handleFontChange = React.useCallback(
     (value: string) => {
@@ -68,7 +71,9 @@ export function FontPicker({
   const displayFontName = inheritsBodyFont
     ? currentBodyFont?.name
     : currentFont?.name
-  const inheritFontLabel = currentBodyFont ? currentBodyFont.name : "Body font"
+  const inheritFontLabel = currentBodyFont
+    ? currentBodyFont.name
+    : t("create.bodyFont")
   const groupedFonts = React.useMemo(() => {
     const pickerFonts =
       param === "fontHeading"
@@ -88,10 +93,10 @@ export function FontPicker({
 
     return Array.from(groups.entries()).map(([type, items]) => ({
       type,
-      label: `${type.charAt(0).toUpperCase()}${type.slice(1)}`,
+      label: fontGroupLabel(t, type),
       items,
     }))
-  }, [fonts, param])
+  }, [fonts, param, t])
 
   return (
     <div className="group/picker relative">

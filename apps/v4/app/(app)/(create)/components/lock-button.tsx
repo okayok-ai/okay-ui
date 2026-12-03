@@ -7,6 +7,8 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react"
 import { cn } from "cn"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import {
   useLocks,
   type LockableParam,
@@ -20,13 +22,15 @@ export function LockButton({
   className?: string
 }) {
   const { isLocked, toggleLock } = useLocks()
+  const { t } = useTranslations()
   const locked = isLocked(param)
+  const lockLabel = locked ? t("create.unlock") : t("create.lock")
 
   return (
     <button
       type="button"
-      title={locked ? "Unlock" : "Lock"}
-      aria-label={locked ? "Unlock" : "Lock"}
+      title={lockLabel}
+      aria-label={lockLabel}
       onClick={() => toggleLock(param)}
       data-locked={locked}
       className={cn(

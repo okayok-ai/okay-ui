@@ -6,7 +6,6 @@ import { BlockDisplay } from "@/components/block-display"
 import { getActiveStyle } from "@/registry/_legacy-styles"
 
 export const revalidate = false
-export const dynamic = "force-static"
 export const dynamicParams = false
 
 export async function generateStaticParams() {

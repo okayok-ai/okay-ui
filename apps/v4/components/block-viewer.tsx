@@ -26,6 +26,7 @@ import {
   type FileTree,
 } from "@/lib/registry"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { getIconForLanguageExtension } from "@/components/icons"
 import { OpenInV0Button } from "@/components/open-in-v0-button"
 import { type Style } from "@/registry/_legacy-styles"
@@ -143,6 +144,7 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
   const { setView, view, item, resizablePanelRef, setIframeKey } =
     useBlockViewer()
   const { copyToClipboard, isCopied } = useCopyToClipboard()
+  const { t } = useTranslations()
 
   return (
     <div className="hidden w-full items-center gap-2 pl-2 md:pr-6 lg:flex">
@@ -151,8 +153,8 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
         onValueChange={(value) => setView(value as "preview" | "code")}
       >
         <TabsList className="grid h-8! grid-cols-2 items-center rounded-lg p-1 *:data-[slot=tabs-trigger]:h-6 *:data-[slot=tabs-trigger]:rounded-sm *:data-[slot=tabs-trigger]:px-2 *:data-[slot=tabs-trigger]:text-xs">
-          <TabsTrigger value="preview">Preview</TabsTrigger>
-          <TabsTrigger value="code">Code</TabsTrigger>
+          <TabsTrigger value="preview">{t("common.preview")}</TabsTrigger>
+          <TabsTrigger value="code">{t("common.code")}</TabsTrigger>
         </TabsList>
       </Tabs>
       <Separator orientation="vertical" className="mx-2 h-4!" />
@@ -175,13 +177,13 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
             }}
             className="gap-1 *:data-[slot=toggle-group-item]:size-6! *:data-[slot=toggle-group-item]:rounded-sm!"
           >
-            <ToggleGroupItem value="100%" title="Desktop">
+            <ToggleGroupItem value="100%" title={t("common.desktop")}>
               <Monitor />
             </ToggleGroupItem>
-            <ToggleGroupItem value="60%" title="Tablet">
+            <ToggleGroupItem value="60%" title={t("common.tablet")}>
               <Tablet />
             </ToggleGroupItem>
-            <ToggleGroupItem value="30%" title="Mobile">
+            <ToggleGroupItem value="30%" title={t("common.mobile")}>
               <Smartphone />
             </ToggleGroupItem>
             <Separator orientation="vertical" className="h-4!" />
@@ -190,10 +192,10 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
               variant="ghost"
               className="size-6 rounded-sm p-0"
               asChild
-              title="Open in New Tab"
+              title={t("common.openInNewTab")}
             >
               <Link href={`/view/${styleName}/${item.name}`} target="_blank">
-                <span className="sr-only">Open in New Tab</span>
+                <span className="sr-only">{t("common.openInNewTab")}</span>
                 <Fullscreen />
               </Link>
             </Button>
@@ -202,7 +204,7 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
               size="icon"
               variant="ghost"
               className="size-6 rounded-sm p-0"
-              title="Refresh Preview"
+              title={t("common.refreshPreview")}
               onClick={() => {
                 if (setIframeKey) {
                   setIframeKey((k) => k + 1)
@@ -210,7 +212,7 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
               }}
             >
               <RotateCw />
-              <span className="sr-only">Refresh Preview</span>
+              <span className="sr-only">{t("common.refreshPreview")}</span>
             </Button>
           </ToggleGroup>
         </div>

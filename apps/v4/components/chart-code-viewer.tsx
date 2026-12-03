@@ -1,7 +1,10 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "cn"
 
 import { useMediaQuery } from "@/hooks/use-media-query"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ChartCopyButton } from "@/components/chart-copy-button"
 import { type Chart } from "@/components/chart-display"
 import { getIconForLanguageExtension } from "@/components/icons"
@@ -32,6 +35,7 @@ export function ChartCodeViewer({
   chart: Chart
 } & React.ComponentProps<"div">) {
   const isDesktop = useMediaQuery("(min-width: 768px)")
+  const { t } = useTranslations()
 
   const button = (
     <Button
@@ -39,7 +43,7 @@ export function ChartCodeViewer({
       variant="outline"
       className="h-6 rounded-[6px] border bg-transparent px-2 text-xs text-foreground shadow-none hover:bg-muted dark:text-foreground"
     >
-      View Code
+      {t("common.viewCode")}
     </Button>
   )
 
@@ -90,8 +94,8 @@ export function ChartCodeViewer({
           )}
         >
           <DrawerHeader className="sr-only">
-            <DrawerTitle>Code</DrawerTitle>
-            <DrawerDescription>View the code for the chart.</DrawerDescription>
+            <DrawerTitle>{t("common.code")}</DrawerTitle>
+            <DrawerDescription>{t("common.viewChartCode")}</DrawerDescription>
           </DrawerHeader>
           <div className="flex h-full flex-col overflow-auto">{content}</div>
         </DrawerContent>
@@ -110,8 +114,8 @@ export function ChartCodeViewer({
         )}
       >
         <SheetHeader className="sr-only">
-          <SheetTitle>Code</SheetTitle>
-          <SheetDescription>View the code for the chart.</SheetDescription>
+          <SheetTitle>{t("common.code")}</SheetTitle>
+          <SheetDescription>{t("common.viewChartCode")}</SheetDescription>
         </SheetHeader>
         {content}
       </SheetContent>

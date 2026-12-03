@@ -6,12 +6,14 @@ import { cn } from "cn"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { useMounted } from "@/hooks/use-mounted"
 import { Icons } from "@/components/icons"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import { Skeleton } from "@/styles/base-nova/ui/skeleton"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 export function V0Button({ className }: { className?: string }) {
   const [params] = useDesignSystemSearchParams()
+  const { t } = useTranslations()
   const isMobile = useIsMobile()
   const isMounted = useMounted()
 
@@ -30,8 +32,8 @@ export function V0Button({ className }: { className?: string }) {
   const title = React.useMemo(() => {
     return params.base && params.style
       ? `New ${params.base}-${params.style} project`
-      : "New Project"
-  }, [params.base, params.style])
+      : t("create.newProject")
+  }, [params.base, params.style, t])
 
   if (!isMounted) {
     return <Skeleton className="h-8 w-24 rounded-lg" />
@@ -50,7 +52,7 @@ export function V0Button({ className }: { className?: string }) {
         />
       }
     >
-      <span>Open in</span>
+      <span>{t("common.openIn")}</span>
       <Icons.v0 className="size-5" data-icon="inline-end" />
     </Button>
   )

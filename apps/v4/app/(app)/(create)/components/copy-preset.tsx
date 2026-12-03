@@ -4,13 +4,15 @@ import * as React from "react"
 import { cn } from "cn"
 
 import { copyToClipboardWithMeta } from "@/components/copy-button"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import { usePresetCode } from "@/app/(app)/(create)/hooks/use-design-system"
 
 export function CopyPreset({ className }: React.ComponentProps<typeof Button>) {
   const presetCode = usePresetCode()
   const [hasCopied, setHasCopied] = React.useState(false)
-  const label = hasCopied ? "Copied" : `--preset ${presetCode}`
+  const { t } = useTranslations()
+  const label = hasCopied ? t("common.copied") : `--preset ${presetCode}`
 
   React.useEffect(() => {
     if (hasCopied) {

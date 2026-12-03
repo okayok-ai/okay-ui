@@ -5,6 +5,7 @@ import Script from "next/script"
 import { cn } from "cn"
 
 import { useIsMobile } from "@/hooks/use-mobile"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
   Dialog,
@@ -35,16 +36,14 @@ import {
 import { parsePresetInput } from "@/app/(app)/(create)/lib/parse-preset-input"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
-const PRESET_EXAMPLE = "b2D0wqNxT"
-const PRESET_TITLE = "Open Preset"
-const PRESET_DESCRIPTION = "Paste a preset code to load a saved configuration."
-
 export function OpenPreset({
   className,
-  label = "Open Preset",
+  label,
 }: React.ComponentProps<typeof Button> & {
   label?: string
 }) {
+  const { t } = useTranslations()
+  const triggerLabel = label ?? t("create.openPreset")
   const [input, setInput] = React.useState("")
   const [, setParams] = useDesignSystemSearchParams()
   const isMobile = useIsMobile()
@@ -90,14 +89,14 @@ export function OpenPreset({
   const fields = (
     <Field data-invalid={isInvalid || undefined}>
       <FieldLabel htmlFor="preset-code" className="sr-only">
-        Preset code
+        {t("create.presetCode")}
       </FieldLabel>
       <FieldContent>
         <Input
           id="preset-code"
           value={input}
           onChange={(event) => setInput(event.target.value)}
-          placeholder={`${PRESET_EXAMPLE} or --preset ${PRESET_EXAMPLE}`}
+          placeholder={t("create.presetPlaceholder")}
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
@@ -114,26 +113,26 @@ export function OpenPreset({
         <DrawerTrigger
           render={<Button variant="outline" className={triggerClassName} />}
         >
-          {label}
+          {triggerLabel}
         </DrawerTrigger>
 
         <DrawerContent className="dark rounded-t-2xl!">
           <DrawerHeader>
-            <DrawerTitle className="text-xl">{PRESET_TITLE}</DrawerTitle>
-            <DrawerDescription>{PRESET_DESCRIPTION}</DrawerDescription>
+            <DrawerTitle className="text-xl">{t("create.openPreset")}</DrawerTitle>
+            <DrawerDescription>{t("create.pastePreset")}</DrawerDescription>
           </DrawerHeader>
           <form onSubmit={handleSubmit}>
             <div className="px-4 py-2">{fields}</div>
             <DrawerFooter>
               <Button type="submit" className="h-10" disabled={!nextPreset}>
-                Open
+                {t("create.open")}
               </Button>
-              <DrawerClose
+              <DrawerClose>
                 render={
                   <Button variant="outline" type="button" className="h-10" />
                 }
               >
-                Cancel
+                {t("common.cancel")}
               </DrawerClose>
             </DrawerFooter>
           </form>
@@ -144,20 +143,20 @@ export function OpenPreset({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogTrigger render={desktopTrigger}>{label}</DialogTrigger>
+      <DialogTrigger render={desktopTrigger}>{triggerLabel}</DialogTrigger>
       <DialogContent className="dark">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle>{PRESET_TITLE}</DialogTitle>
-            <DialogDescription>{PRESET_DESCRIPTION}</DialogDescription>
+            <DialogTitle>{t("create.openPreset")}</DialogTitle>
+            <DialogDescription>{t("create.pastePreset")}</DialogDescription>
           </DialogHeader>
           <div className="py-4">{fields}</div>
           <DialogFooter>
             <DialogClose render={<Button variant="outline" type="button" />}>
-              Cancel
+              {t("common.cancel")}
             </DialogClose>
             <Button type="submit" disabled={!nextPreset}>
-              Open
+              {t("create.open")}
             </Button>
           </DialogFooter>
         </form>

@@ -2,6 +2,7 @@ import { type Metadata } from "next"
 import Link from "next/link"
 
 import { Announcement } from "@/components/announcement"
+import { getTranslator } from "@/lib/i18n/get-translator"
 import { BlocksNav } from "@/components/blocks-nav"
 import {
   PageActions,
@@ -40,11 +41,13 @@ export const metadata: Metadata = {
   },
 }
 
-export default function BlocksLayout({
+export default async function BlocksLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const { t } = await getTranslator()
+
   return (
     <>
       <PageHeader>
@@ -53,10 +56,10 @@ export default function BlocksLayout({
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
           <Button asChild className="h-[35px]">
-            <a href="#blocks">Browse Blocks</a>
+            <a href="#blocks">{t("common.browseBlocks")}</a>
           </Button>
           <Button asChild variant="secondary">
-            <Link href="/docs/components">View Components</Link>
+            <Link href="/docs/components">{t("common.viewComponents")}</Link>
           </Button>
         </PageActions>
       </PageHeader>
@@ -68,7 +71,7 @@ export default function BlocksLayout({
           size="sm"
           className="mr-7 hidden shadow-none lg:flex"
         >
-          <Link href="/blocks/sidebar">Browse all blocks</Link>
+          <Link href="/blocks/sidebar">{t("common.browseAllBlocks")}</Link>
         </Button>
       </PageNav>
       <div className="container-wrapper flex-1 section-soft md:py-12">

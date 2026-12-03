@@ -10,6 +10,7 @@ import {
 import { cn } from "cn"
 
 import { useSearchRegistry } from "@/hooks/use-search-registry"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   DirectoryAddButton,
   DirectoryAddProvider,
@@ -126,9 +127,11 @@ function DirectoryPaginationLink({
 
 function DirectoryPaginationPrevious({
   className,
-  text = "Previous",
+  text,
   ...props
 }: DirectoryPaginationLinkProps & { text?: string }) {
+  const { t } = useTranslations()
+
   return (
     <DirectoryPaginationLink
       aria-label="Go to previous page"
@@ -137,16 +140,18 @@ function DirectoryPaginationPrevious({
       {...props}
     >
       <IconChevronLeft className="cn-rtl-flip size-4" />
-      <span className="hidden sm:block">{text}</span>
+      <span className="hidden sm:block">{text ?? t("common.previous")}</span>
     </DirectoryPaginationLink>
   )
 }
 
 function DirectoryPaginationNext({
   className,
-  text = "Next",
+  text,
   ...props
 }: DirectoryPaginationLinkProps & { text?: string }) {
+  const { t } = useTranslations()
+
   return (
     <DirectoryPaginationLink
       aria-label="Go to next page"
@@ -154,7 +159,7 @@ function DirectoryPaginationNext({
       className={cn("pr-1.5!", className)}
       {...props}
     >
-      <span className="hidden sm:block">{text}</span>
+      <span className="hidden sm:block">{text ?? t("common.next")}</span>
       <IconChevronRight className="cn-rtl-flip size-4" />
     </DirectoryPaginationLink>
   )

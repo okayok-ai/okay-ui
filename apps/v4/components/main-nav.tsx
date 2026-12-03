@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation"
 import { cn } from "cn"
 
 import { PAGES_NEW } from "@/lib/docs"
+import { navItemLabel } from "@/lib/i18n/shell-labels"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 
 export function MainNav({
@@ -15,6 +17,7 @@ export function MainNav({
   items: { href: string; label: string }[]
 }) {
   const pathname = usePathname()
+  const { t } = useTranslations()
 
   return (
     <nav className={cn("items-center gap-0", className)} {...props}>
@@ -32,7 +35,7 @@ export function MainNav({
             data-new={PAGES_NEW.includes(item.href)}
             className="relative items-center"
           >
-            {item.label}
+            {navItemLabel(t, item.href, item.label)}
           </Link>
         </Button>
       ))}

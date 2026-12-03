@@ -2,6 +2,7 @@ import { type Metadata } from "next"
 import Link from "next/link"
 
 import { Announcement } from "@/components/announcement"
+import { getTranslator } from "@/lib/i18n/get-translator"
 import { ChartsNav } from "@/components/charts-nav"
 import {
   PageActions,
@@ -41,11 +42,13 @@ export const metadata: Metadata = {
   },
 }
 
-export default function ChartsLayout({
+export default async function ChartsLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const { t } = await getTranslator()
+
   return (
     <>
       <PageHeader>
@@ -54,10 +57,10 @@ export default function ChartsLayout({
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
           <Button asChild className="h-[35px]">
-            <a href="#charts">Browse Charts</a>
+            <a href="#charts">{t("common.browseCharts")}</a>
           </Button>
           <Button asChild variant="secondary">
-            <Link href="/docs/components/chart">Documentation</Link>
+            <Link href="/docs/components/chart">{t("common.documentation")}</Link>
           </Button>
         </PageActions>
       </PageHeader>

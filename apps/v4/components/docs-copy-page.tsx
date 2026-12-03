@@ -3,6 +3,7 @@
 import { IconCheck, IconChevronDown, IconCopy } from "@tabler/icons-react"
 
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   DropdownMenu,
@@ -27,7 +28,7 @@ Help me understand how to use it. Be ready to explain concepts, give examples, o
 }
 
 const menuItems = {
-  markdown: (url: string) => (
+  markdown: (url: string, label: string) => (
     <a href={`${url}.md`} target="_blank" rel="noopener noreferrer">
       <svg strokeLinejoin="round" viewBox="0 0 22 16">
         <path
@@ -37,10 +38,10 @@ const menuItems = {
           fill="currentColor"
         />
       </svg>
-      View as Markdown
+      {label}
     </a>
   ),
-  v0: (url: string) => (
+  v0: (url: string, label: string) => (
     <a
       href={getPromptUrl("https://v0.dev", url)}
       target="_blank"
@@ -54,10 +55,10 @@ const menuItems = {
       >
         <path d="M56 50.203V14h14v46.156C70 65.593 65.593 70 60.156 70c-2.596 0-5.158-1-7-2.843L0 14h19.797L56 50.203ZM147 56h-14V23.953L100.953 56H133v14H96.687C85.814 70 77 61.186 77 50.312V14h14v32.156L123.156 14H91V0h36.312C138.186 0 147 8.814 147 19.688V56Z" />
       </svg>
-      <span className="-translate-x-[2px]">Open in v0</span>
+      <span className="-translate-x-[2px]">{label}</span>
     </a>
   ),
-  chatgpt: (url: string) => (
+  chatgpt: (url: string, label: string) => (
     <a
       href={getPromptUrl("https://chatgpt.com", url)}
       target="_blank"
@@ -69,10 +70,10 @@ const menuItems = {
           fill="currentColor"
         />
       </svg>
-      Open in ChatGPT
+      {label}
     </a>
   ),
-  claude: (url: string) => (
+  claude: (url: string, label: string) => (
     <a
       href={getPromptUrl("https://claude.ai/new", url)}
       target="_blank"
@@ -84,10 +85,10 @@ const menuItems = {
           fill="currentColor"
         />
       </svg>
-      Open in Claude
+      {label}
     </a>
   ),
-  scira: (url: string) => (
+  scira: (url: string, label: string) => (
     <a
       href={getPromptUrl("https://scira.ai/", url)}
       target="_blank"
@@ -148,13 +149,21 @@ const menuItems = {
           strokeLinejoin="round"
         />
       </svg>
-      Open in Scira
+      {label}
     </a>
   ),
 }
 
 export function DocsCopyPage({ page, url }: { page: string; url: string }) {
   const { copyToClipboard, isCopied } = useCopyToClipboard()
+  const { t } = useTranslations()
+  const menuLabels: Record<string, string> = {
+    markdown: t("common.viewAsMarkdown"),
+    v0: t("common.openInV0"),
+    chatgpt: t("common.openInChatgpt"),
+    claude: t("common.openInClaude"),
+    scira: t("common.openInScira"),
+  }
 
   const trigger = (
     <Button
@@ -177,7 +186,7 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
           onClick={() => copyToClipboard(page)}
         >
           {isCopied ? <IconCheck /> : <IconCopy />}
-          Copy Page
+          {t("common.copyPage")}
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild className="hidden sm:flex">
@@ -189,7 +198,7 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
           >
             {Object.entries(menuItems).map(([key, value]) => (
               <DropdownMenuItem key={key} asChild>
-                {value(url)}
+                {value(url, menuLabels[key] ?? "")}
               </DropdownMenuItem>
             ))}
           </DropdownMenuContent>
@@ -213,7 +222,7 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
               key={key}
               className="w-full justify-start text-base font-normal *:[svg]:text-muted-foreground"
             >
-              {value(url)}
+              {value(url, menuLabels[key] ?? "")}
             </Button>
           ))}
         </PopoverContent>

@@ -4,6 +4,7 @@ import Script from "next/script"
 import { Redo02Icon, Undo02Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import { useHistory } from "@/app/(app)/(create)/hooks/use-history"
 
@@ -12,28 +13,29 @@ export const REDO_FORWARD_TYPE = "redo-forward"
 
 export function HistoryButtons() {
   const { canGoBack, canGoForward, goBack, goForward } = useHistory()
+  const { t } = useTranslations()
 
   return (
     <div className="flex items-center gap-1">
       <Button
         variant="ghost"
         size="icon"
-        title="Undo"
+        title={t("create.undo")}
         disabled={!canGoBack}
         onClick={goBack}
       >
         <HugeiconsIcon icon={Undo02Icon} />
-        <span className="sr-only">Undo</span>
+        <span className="sr-only">{t("create.undo")}</span>
       </Button>
       <Button
         variant="ghost"
         size="icon"
-        title="Redo"
+        title={t("create.redo")}
         disabled={!canGoForward}
         onClick={goForward}
       >
         <HugeiconsIcon icon={Redo02Icon} />
-        <span className="sr-only">Redo</span>
+        <span className="sr-only">{t("create.redo")}</span>
       </Button>
     </div>
   )

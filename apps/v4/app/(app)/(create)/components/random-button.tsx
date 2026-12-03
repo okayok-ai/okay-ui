@@ -5,6 +5,7 @@ import { DiceFaces05Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { cn } from "cn"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import { useRandom } from "@/app/(app)/(create)/hooks/use-random"
 import { RESET_FORWARD_TYPE } from "@/app/(app)/(create)/hooks/use-reset"
@@ -17,6 +18,7 @@ export function RandomButton({
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { randomize } = useRandom()
+  const { t } = useTranslations()
 
   return (
     <Button
@@ -28,7 +30,9 @@ export function RandomButton({
       )}
       {...props}
     >
-      <span className="w-full truncate text-center font-medium">Shuffle</span>
+      <span className="w-full truncate text-center font-medium">
+        {t("create.shuffle")}
+      </span>
     </Button>
   )
 }
