@@ -1,5 +1,9 @@
 name: Deploy
 
+# Production deploys on every push to main, same as the previous site deploy.
+# workflow_dispatch deploys the current main without waiting for a push.
+# The site has no v* release tag. Sibling apps that deploy only on tags
+# (slideokay, memwork, designokay) use that because their release is a tag.
 on:
   push:
     branches:
@@ -7,86 +11,35 @@ on:
   workflow_dispatch:
 
 # One production upload at a time. A second push waits instead of canceling
-# an in-flight Wrangler deploy.
+# an in-flight Vercel deploy.
 concurrency:
-  group: cloudflare-pages-okay-ui
+  group: vercel-okay-ui
   cancel-in-progress: false
 
 permissions:
   contents: read
-  deployments: write
 
 jobs:
   deploy:
     if: github.repository == 'okayok-ai/okay-ui'
     runs-on: ubuntu-latest
-    name: Deploy to Cloudflare Pages
+    name: Deploy to Vercel
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10.33.4
-          run_install: false
-
-      - name: Install Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
 
-      # CLOUDFLARE_API_TOKEN must be an account API token with
-      # Cloudflare Pages / Edit. The local Wrangler OAuth token is not a
-      # durable CI credential and is intentionally not stored here.
-      - name: Require Cloudflare credentials
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      # Builds on Vercel. Project root directory is apps/v4, so this is a
+      # Next.js build and does not upload a static apps/v4/out directory.
+      - name: Deploy production
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          set -euo pipefail
-          missing=0
-          if [ -z "${CLOUDFLARE_API_TOKEN}" ]; then
-            echo "::error::Missing GitHub secret CLOUDFLARE_API_TOKEN. Create a Cloudflare API token with Account / Cloudflare Pages / Edit. Do not copy the local Wrangler OAuth token."
-            missing=1
-          fi
-          if [ -z "${CLOUDFLARE_ACCOUNT_ID}" ]; then
-            echo "::error::Missing GitHub secret CLOUDFLARE_ACCOUNT_ID."
-            missing=1
-          fi
-          if [ "$missing" -ne 0 ]; then
-            exit 1
-          fi
-
-      - name: Install Bun
-        uses: oven-sh/setup-bun@v2
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build docs site
-        run: pnpm v4:build
-        env:
-          NEXT_PUBLIC_APP_URL: https://ui.okayok.ai
-          NEXT_PUBLIC_V0_URL: https://v0.dev
-
-      # Pages direct upload serves a directory of assets. This app's
-      # `next build` does not emit `out/` unless it is a static export, and
-      # uploading `.next` would replace https://ui.okayok.ai with a bundle
-      # Pages cannot run.
-      - name: Check Pages output
-        run: |
-          set -euo pipefail
-          if [ ! -d apps/v4/out ]; then
-            echo "::error::apps/v4/out is missing. Refusing to upload apps/v4/.next to Cloudflare Pages project okay-ui."
-            exit 1
-          fi
-
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy apps/v4/out --project-name=okay-ui --branch=${{ github.ref_name }} --commit-hash=${{ github.sha }}
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: vercel deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}

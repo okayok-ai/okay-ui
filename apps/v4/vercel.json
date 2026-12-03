@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "command -v bun >/dev/null 2>&1 || npm install --global bun; pnpm build",
+  "git": {
+    "deploymentEnabled": false
+  }
+}

@@ -19,20 +19,48 @@ export function GitHubLink() {
   )
 }
 
+const GITHUB_REPO_STARS_URL = "https://api.github.com/repos/okayok-ai/okay-ui"
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null
+}
+
+/** Star count from the GitHub response. Null when the payload is unusable. */
+function readStarCount(value: unknown): number | null {
+  if (!isRecord(value)) return null
+  const count = value.stargazers_count
+  if (typeof count !== "number" || !Number.isFinite(count)) return null
+  return count
+}
+
+function formatStarCount(count: number): string {
+  if (count >= 1000) {
+    return `${Math.round(count / 1000)}k`
+  }
+  return count.toLocaleString()
+}
+
+function StarCountFallback() {
+  return <Skeleton className="h-4 w-[42px]" />
+}
+
 export async function StarsCount() {
-  const data = await fetch("https://api.github.com/repos/okayok-ai/okay-ui", {
-    next: { revalidate: 86400 },
-  })
-  const json = await data.json()
+  try {
+    const data = await fetch(GITHUB_REPO_STARS_URL, {
+      next: { revalidate: 86400 },
+    })
+    if (!data.ok) return <StarCountFallback />
 
-  const formattedCount =
-    json.stargazers_count >= 1000
-      ? `${Math.round(json.stargazers_count / 1000)}k`
-      : json.stargazers_count?.toLocaleString()
+    const count = readStarCount(await data.json())
+    if (count === null) return <StarCountFallback />
 
-  return (
-    <span className="w-fit text-xs text-muted-foreground tabular-nums">
-      {formattedCount}
-    </span>
-  )
+    return (
+      <span className="w-fit text-xs text-muted-foreground tabular-nums">
+        {formatStarCount(count)}
+      </span>
+    )
+  } catch {
+    // api.github.com timeouts must not fail `next build` prerender of /create.
+    return <StarCountFallback />
+  }
 }
