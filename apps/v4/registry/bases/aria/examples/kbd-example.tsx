@@ -187,7 +187,7 @@ function KbdInTooltip() {
         </Button>
         <Tooltip className="pr-1.5">
           <div className="flex items-center gap-2">
-            Save Changes <Kbd>S</Kbd>
+            {t("ui.saveChanges")} <Kbd>S</Kbd>
           </div>
         </Tooltip>
       </TooltipTrigger>

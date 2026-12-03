@@ -140,7 +140,7 @@ function TooltipWithKeyboard() {
           />
         </Button>
         <Tooltip>
-          Save Changes <Kbd>S</Kbd>
+          {t("ui.saveChanges")} <Kbd>S</Kbd>
         </Tooltip>
       </TooltipTrigger>
     </Example>

@@ -244,7 +244,7 @@ function InputOTPForm() {
         <CardHeader>
           <CardTitle>{t("examples.inputOtp.verifyYourLogin")}</CardTitle>
           <CardDescription>
-            Enter the verification code we sent to your email address:{" "}
+            {t("examples.inputOtp.sentToEmail")}{" "}
             <span className="font-medium">m@example.com</span>.
           </CardDescription>
         </CardHeader>

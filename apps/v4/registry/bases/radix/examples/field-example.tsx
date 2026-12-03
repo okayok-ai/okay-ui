@@ -97,7 +97,7 @@ function InputFields() {
         </Field>
         <Field>
           <FieldLabel htmlFor="input-required">
-            Required Field <span className="text-destructive">*</span>
+            {t("examples.field.requiredField")} <span className="text-destructive">*</span>
           </FieldLabel>
           <Input
             id="input-required"

@@ -4006,5 +4006,21 @@
   "examples.faq.multipleGoalsAnswer": "可以。Pro 账户不限目标数量。Basic 账户最多 3 个进行中的目标。",
   "examples.faq.contribution": "每月存入金额是怎么算的？",
   "examples.faq.contributionAnswer": "我们用剩余金额除以距离目标日期的月数，再按你当前的储蓄速度和自动转账计划调整。",
-  "examples.accordion.discountAll": "可享 20% 折扣。所有"
+  "examples.accordion.discountAll": "可享 20% 折扣。所有",
+  "examples.drawer.copy1": "输入时会自动保存更改。",
+  "examples.drawer.copy2": "配送通常需要三到五个工作日，具体取决于你的位置和结账时选择的配送方式。",
+  "examples.drawer.copy3": "我们用你的邮箱发送账户通知和订单更新。你可以随时在个人资料设置里修改。",
+  "examples.drawer.copy4": "双因素认证会为账户多加一层保护。开启后，除了密码，还要输入认证应用里的验证码。如果账户里保存了支付方式或敏感信息，建议开启。",
+  "examples.drawer.copy5": "继续即表示你同意我们的服务条款和隐私政策。我们会收集使用数据，用来改进产品、个性化体验和排查问题。你可以随时在账户设置里导出或删除数据。第三方集成可能有各自的政策，连接外部服务前请先查看。",
+  "examples.drawer.copy6": "我们收到退货后，会在五到十个工作日内处理退款。商品须未使用并保持原包装才符合条件。除非是我们的失误或商品有缺陷，运费不予退还。审核通过后，退款会退回原支付方式；信用卡退款可能要再等一个账单周期才会出现在账单上。如果用的是商店余额，会立即退回账户。两周后仍未收到退款，请联系支持。",
+  "examples.drawer.copy7": "最近更新：March 12, 2026。",
+  "examples.drawer.copy8": "升级到 Pro，即可获得不限数量的项目、优先支持和高级分析。可以随时在账单设置里取消。",
+  "examples.drawer.copy9": "你还没有验证邮箱。请查看收件箱里的确认链接，这是你注册时发出的。链接在 24 小时后失效，也可以在下面重新发送。",
+  "examples.drawer.copy10": "免费方案的 API 请求限制为每小时 1,000 次。超出后会返回带 Retry-After 头的 429 响应。升级到付费方案可以提高限额并获得专属支持。如果端点返回非 2xx 状态，webhook 投递最多重试三次，并使用指数退避。",
+  "examples.drawer.copy11": "尚未添加支付方式。",
+  "examples.drawer.copy12": "设计团队在上个季度访谈了 42 位客户后，重做了结账流程。最大的阻碍是最后一步才出现的意外费用，所以我们把运费和税费估算提前了。早期测试显示购物车放弃率下降了百分之十二。我们仍在按地区逐步发布，账户迁移完成前你可能还会看到旧流程。",
+  "examples.alertDialog.deleteChatLead": "这将永久删除这段聊天。前往",
+  "examples.alertDialog.deleteMemories": "删除这次聊天中保存的记忆。",
+  "examples.inputOtp.sentToEmail": "请输入我们发到你邮箱的验证码：",
+  "examples.field.requiredField": "必填字段"
 }

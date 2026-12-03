@@ -211,7 +211,7 @@ function CardLogin() {
             {t("ui.login.withGoogle")}
           </Button>
           <div className="mt-4 text-center style-nova:mt-2">
-            Don&apos;t have an account?{" "}
+            {t("ui.login.dontHaveAnAccount")}{" "}
             <a href="#" className="underline underline-offset-4">
               {t("ui.login.signUp")}
             </a>

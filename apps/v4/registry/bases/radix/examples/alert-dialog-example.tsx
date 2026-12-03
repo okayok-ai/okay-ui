@@ -182,9 +182,8 @@ function AlertDialogDestructive() {
             </AlertDialogMedia>
             <AlertDialogTitle>{t("examples.alertDialog.deleteChat2")}</AlertDialogTitle>
             <AlertDialogDescription>
-              This will permanently delete this chat conversation. View{" "}
-              <a href="#">{t("examples.settings")}</a> delete any memories saved during this
-              chat.
+              {t("examples.alertDialog.deleteChatLead")}{" "}
+              <a href="#">{t("examples.settings")}</a> {t("examples.alertDialog.deleteMemories")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
