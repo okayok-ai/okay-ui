@@ -3827,5 +3827,7 @@
   "directory.clear": "清除",
   "directory.registryOne": "个注册表",
   "directory.registryMany": "个注册表",
-  "theme.select": "选择主题"
+  "theme.select": "选择主题",
+  "common.toggle": "切换",
+  "common.format": "格式："
 }

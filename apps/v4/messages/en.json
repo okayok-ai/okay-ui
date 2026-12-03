@@ -3827,5 +3827,7 @@
   "directory.clear": "Clear",
   "directory.registryOne": "registry",
   "directory.registryMany": "registries",
-  "theme.select": "Select a theme"
+  "theme.select": "Select a theme",
+  "common.toggle": "Toggle",
+  "common.format": "Format:"
 }

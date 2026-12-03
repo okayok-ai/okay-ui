@@ -74,7 +74,7 @@ export function ComponentPreviewTabs({
                     className="ml-auto size-7"
                   >
                     <IconAlertCircle />
-                    <span className="sr-only">Toggle</span>
+                    <span className="sr-only">{t("common.toggle")}</span>
                   </Button>
                 }
               ></PopoverTrigger>

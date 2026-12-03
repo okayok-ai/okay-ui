@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "cn"
 
 import { getColorFormat, type Color } from "@/lib/colors"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useColors } from "@/hooks/use-colors"
 import {
   Select,
@@ -21,6 +22,7 @@ export function ColorFormatSelector({
   color: Color
 }) {
   const { format, setFormat, isLoading } = useColors()
+  const { t } = useTranslations()
   const formats = React.useMemo(() => getColorFormat(color), [color])
 
   if (isLoading) {
@@ -37,7 +39,7 @@ export function ColorFormatSelector({
         )}
         {...props}
       >
-        <span className="font-medium">Format: </span>
+        <span className="font-medium">{t("common.format")}</span>
         <span className="font-mono text-muted-foreground">{format}</span>
       </SelectTrigger>
       <SelectContent align="end" position="popper" className="rounded-xl">
