@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "command -v bun >/dev/null 2>&1 || npm install --global bun; pnpm build",
+  "buildCommand": "command -v bun >/dev/null 2>&1 || npm install --global bun; pnpm registry:build && pnpm exec next build --webpack",
   "git": {
     "deploymentEnabled": false
   }
