@@ -559,7 +559,7 @@ function SelectInline() {
           </SelectContent>
         </Select>
         <NativeSelect className="w-[140px]">
-          <NativeSelectOption value="">Sort by</NativeSelectOption>
+          <NativeSelectOption value="">{t("examples.more.m093")}</NativeSelectOption>
           <NativeSelectOption value="name">{t("examples.name")}</NativeSelectOption>
           <NativeSelectOption value="date">{t("examples.shared.date")}</NativeSelectOption>
           <NativeSelectOption value="status">{t("examples.status")}</NativeSelectOption>
@@ -703,7 +703,7 @@ function SelectInDialog() {
         <Button variant="outline">{t("examples.openDialog")}</Button>
         <Dialog>
           <DialogHeader>
-            <DialogTitle>Select Example</DialogTitle>
+            <DialogTitle>{t("examples.more.m008")}</DialogTitle>
             <DialogDescription>
               {t("examples.phrase.p006")}
             </DialogDescription>

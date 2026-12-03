@@ -171,8 +171,8 @@ function FormExample() {
     <Example title="Form">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>User Information</CardTitle>
-          <CardDescription>Please fill in your details below</CardDescription>
+          <CardTitle>{t("examples.more.m047")}</CardTitle>
+          <CardDescription>{t("examples.more.m048")}</CardDescription>
           <CardAction>
             <DropdownMenu>
               <DropdownMenuTrigger
@@ -634,7 +634,7 @@ function FormExample() {
                     required
                   />
                   <ComboboxContent>
-                    <ComboboxEmpty>No frameworks found.</ComboboxEmpty>
+                    <ComboboxEmpty>{t("examples.more.m049")}</ComboboxEmpty>
                     <ComboboxList>
                       {(item) => (
                         <ComboboxItem key={item} value={item}>

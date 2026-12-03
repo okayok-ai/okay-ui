@@ -93,12 +93,14 @@ function InputOTPPattern() {
 }
 
 function InputOTPWithSeparator() {
+  const { t } = useTranslations()
+
   const [value, setValue] = React.useState("123456")
 
   return (
     <Example title="With Separator">
       <Field>
-        <FieldLabel htmlFor="with-separator">With Separator</FieldLabel>
+        <FieldLabel htmlFor="with-separator">{t("examples.more.m094")}</FieldLabel>
         <InputOTP
           id="with-separator"
           maxLength={6}
@@ -126,11 +128,13 @@ function InputOTPWithSeparator() {
 }
 
 function InputOTPAlphanumeric() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Alphanumeric">
       <Field>
         <FieldLabel htmlFor="alphanumeric">Alphanumeric</FieldLabel>
-        <FieldDescription>Accepts both letters and numbers.</FieldDescription>
+        <FieldDescription>{t("examples.more.m095")}</FieldDescription>
         <InputOTP
           id="alphanumeric"
           maxLength={6}
@@ -178,11 +182,13 @@ function InputOTPDisabled() {
 }
 
 function InputOTPFourDigits() {
+  const { t } = useTranslations()
+
   return (
     <Example title="4 Digits">
       <Field>
         <FieldLabel htmlFor="four-digits">4 Digits</FieldLabel>
-        <FieldDescription>Common pattern for PIN codes.</FieldDescription>
+        <FieldDescription>{t("examples.more.m096")}</FieldDescription>
         <InputOTP id="four-digits" maxLength={4} pattern={REGEXP_ONLY_DIGITS}>
           <InputOTPGroup>
             <InputOTPSlot index={0} />
@@ -204,7 +210,7 @@ function InputOTPInvalid() {
   return (
     <Example title="Invalid State">
       <Field>
-        <FieldLabel htmlFor="invalid">Invalid State</FieldLabel>
+        <FieldLabel htmlFor="invalid">{t("examples.more.m097")}</FieldLabel>
         <FieldDescription>
           {t("examples.phrase.p060")}
         </FieldDescription>

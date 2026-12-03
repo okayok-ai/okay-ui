@@ -72,7 +72,7 @@ function InputFields() {
     <Example title="Input Fields">
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="input-basic">Basic Input</FieldLabel>
+          <FieldLabel htmlFor="input-basic">{t("examples.more.m098")}</FieldLabel>
           <Input id="input-basic" placeholder={t("examples.input.enterText")} />
         </Field>
         <Field>
@@ -107,7 +107,7 @@ function InputFields() {
           <FieldDescription>{t("examples.input.fieldMustFilledOut")}</FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-disabled">Disabled Input</FieldLabel>
+          <FieldLabel htmlFor="input-disabled">{t("examples.more.m099")}</FieldLabel>
           <Input id="input-disabled" placeholder="Cannot edit" disabled />
           <FieldDescription>{t("examples.input.fieldCurrentlyDisabled")}</FieldDescription>
         </Field>
@@ -147,7 +147,7 @@ function TextareaFields() {
     <Example title="Textarea Fields">
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="textarea-basic">Basic Textarea</FieldLabel>
+          <FieldLabel htmlFor="textarea-basic">{t("examples.more.m100")}</FieldLabel>
           <Textarea id="textarea-basic" placeholder={t("examples.inputGroup.enterYourMessage")} />
         </Field>
         <Field>
@@ -157,7 +157,7 @@ function TextareaFields() {
             placeholder={t("examples.inputGroup.shareYourThoughts")}
             className="min-h-[100px]"
           />
-          <FieldDescription>Maximum 500 characters allowed.</FieldDescription>
+          <FieldDescription>{t("examples.more.m101")}</FieldDescription>
         </Field>
         <Field>
           <FieldLabel htmlFor="textarea-bio">{t("ui.githubProfile.bio")}</FieldLabel>
@@ -178,7 +178,7 @@ function TextareaFields() {
           </FieldDescription>
         </Field>
         <Field data-invalid>
-          <FieldLabel htmlFor="textarea-invalid">Invalid Textarea</FieldLabel>
+          <FieldLabel htmlFor="textarea-invalid">{t("examples.more.m102")}</FieldLabel>
           <Textarea
             id="textarea-invalid"
             placeholder={t("examples.phrase.p069")}
@@ -210,7 +210,7 @@ function SelectFields() {
     <Example title="Select Fields">
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="select-basic">Basic Select</FieldLabel>
+          <FieldLabel htmlFor="select-basic">{t("examples.more.m103")}</FieldLabel>
           <Select>
             <SelectTrigger id="select-basic">
               <SelectValue placeholder="Choose an option" />
@@ -254,14 +254,14 @@ function SelectFields() {
             <SelectContent>
               <SelectGroup>
                 <SelectItem value="utc">UTC</SelectItem>
-                <SelectItem value="est">Eastern Time</SelectItem>
-                <SelectItem value="pst">Pacific Time</SelectItem>
+                <SelectItem value="est">{t("examples.more.m009")}</SelectItem>
+                <SelectItem value="pst">{t("examples.more.m010")}</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
         </Field>
         <Field data-invalid>
-          <FieldLabel htmlFor="select-invalid">Invalid Select</FieldLabel>
+          <FieldLabel htmlFor="select-invalid">{t("examples.more.m104")}</FieldLabel>
           <Select>
             <SelectTrigger id="select-invalid" aria-invalid>
               <SelectValue placeholder={t("examples.phrase.p069")} />
@@ -311,7 +311,7 @@ function NativeSelectFields() {
             {t("examples.phrase.p064")}
           </FieldLabel>
           <NativeSelect id="native-select-basic">
-            <NativeSelectOption value="">Choose an option</NativeSelectOption>
+            <NativeSelectOption value="">{t("examples.more.m105")}</NativeSelectOption>
             <NativeSelectOption value="option1">{t("examples.item.option1")}</NativeSelectOption>
             <NativeSelectOption value="option2">{t("visitor.option2")}</NativeSelectOption>
             <NativeSelectOption value="option3">{t("visitor.option3")}</NativeSelectOption>
@@ -337,10 +337,10 @@ function NativeSelectFields() {
             {t("examples.item.chooseTimezone")}
           </FieldDescription>
           <NativeSelect id="native-select-timezone">
-            <NativeSelectOption value="">Select timezone</NativeSelectOption>
+            <NativeSelectOption value="">{t("examples.more.m106")}</NativeSelectOption>
             <NativeSelectOption value="utc">UTC</NativeSelectOption>
-            <NativeSelectOption value="est">Eastern Time</NativeSelectOption>
-            <NativeSelectOption value="pst">Pacific Time</NativeSelectOption>
+            <NativeSelectOption value="est">{t("examples.more.m009")}</NativeSelectOption>
+            <NativeSelectOption value="pst">{t("examples.more.m010")}</NativeSelectOption>
           </NativeSelect>
         </Field>
         <Field>
@@ -348,7 +348,7 @@ function NativeSelectFields() {
             {t("examples.phrase.p066")}
           </FieldLabel>
           <NativeSelect id="native-select-grouped">
-            <NativeSelectOption value="">Select a region</NativeSelectOption>
+            <NativeSelectOption value="">{t("examples.more.m107")}</NativeSelectOption>
             <NativeSelectOptGroup label={t("examples.select.northAmerica")}>
               <NativeSelectOption value="us">{t("examples.input.unitedStates")}</NativeSelectOption>
               <NativeSelectOption value="ca">{t("examples.input.canada")}</NativeSelectOption>
@@ -385,7 +385,7 @@ function NativeSelectFields() {
             {t("examples.item.disabledField")}
           </FieldLabel>
           <NativeSelect id="native-select-disabled-field" disabled>
-            <NativeSelectOption value="">Cannot select</NativeSelectOption>
+            <NativeSelectOption value="">{t("examples.more.m108")}</NativeSelectOption>
             <NativeSelectOption value="option1">{t("examples.item.option1")}</NativeSelectOption>
             <NativeSelectOption value="option2">{t("visitor.option2")}</NativeSelectOption>
             <NativeSelectOption value="option3">{t("visitor.option3")}</NativeSelectOption>
@@ -444,11 +444,11 @@ function CheckboxFields() {
           <FieldGroup className="gap-3">
             <Field orientation="horizontal">
               <Checkbox id="pref-dark" />
-              <FieldLabel htmlFor="pref-dark">Dark mode</FieldLabel>
+              <FieldLabel htmlFor="pref-dark">{t("examples.more.m109")}</FieldLabel>
             </Field>
             <Field orientation="horizontal">
               <Checkbox id="pref-compact" />
-              <FieldLabel htmlFor="pref-compact">Compact view</FieldLabel>
+              <FieldLabel htmlFor="pref-compact">{t("examples.more.m110")}</FieldLabel>
             </Field>
             <Field orientation="horizontal">
               <Checkbox id="pref-notifications" />
@@ -460,7 +460,7 @@ function CheckboxFields() {
         </FieldSet>
         <Field data-invalid orientation="horizontal">
           <Checkbox id="checkbox-invalid" aria-invalid />
-          <FieldLabel htmlFor="checkbox-invalid">Invalid checkbox</FieldLabel>
+          <FieldLabel htmlFor="checkbox-invalid">{t("examples.more.m111")}</FieldLabel>
         </Field>
         <Field data-disabled orientation="horizontal">
           <Checkbox id="checkbox-disabled-field" disabled />
@@ -609,21 +609,21 @@ function SwitchFields() {
           <Switch id="switch-airplane" />
         </Field>
         <Field orientation="horizontal">
-          <FieldLabel htmlFor="switch-dark">Dark Mode</FieldLabel>
+          <FieldLabel htmlFor="switch-dark">{t("examples.more.m112")}</FieldLabel>
           <Switch id="switch-dark" />
         </Field>
         <Field orientation="horizontal">
           <Switch id="switch-marketing" />
           <FieldContent>
-            <FieldLabel htmlFor="switch-marketing">Marketing Emails</FieldLabel>
+            <FieldLabel htmlFor="switch-marketing">{t("examples.more.m113")}</FieldLabel>
             <FieldDescription>
               {t("examples.phrase.p076")}
             </FieldDescription>
           </FieldContent>
         </Field>
         <Field>
-          <FieldLabel>Privacy Settings</FieldLabel>
-          <FieldDescription>Manage your privacy preferences.</FieldDescription>
+          <FieldLabel>{t("examples.more.m114")}</FieldLabel>
+          <FieldDescription>{t("examples.more.m115")}</FieldDescription>
           <Field orientation="horizontal">
             <Switch id="switch-profile" defaultChecked />
             <FieldLabel htmlFor="switch-profile">
@@ -639,7 +639,7 @@ function SwitchFields() {
         </Field>
         <Field data-invalid orientation="horizontal">
           <FieldContent>
-            <FieldLabel htmlFor="switch-invalid">Invalid Switch</FieldLabel>
+            <FieldLabel htmlFor="switch-invalid">{t("examples.more.m116")}</FieldLabel>
             <FieldDescription>
               {t("examples.phrase.p079")}
             </FieldDescription>
@@ -684,7 +684,7 @@ function SliderFields() {
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="slider-brightness">Screen Brightness</FieldLabel>
+          <FieldLabel htmlFor="slider-brightness">{t("examples.more.m117")}</FieldLabel>
           <Slider
             id="slider-brightness"
             value={brightness}
@@ -697,7 +697,7 @@ function SliderFields() {
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="slider-quality">Video Quality</FieldLabel>
+          <FieldLabel htmlFor="slider-quality">{t("examples.more.m118")}</FieldLabel>
           <FieldDescription>
             {t("examples.phrase.p082")}
           </FieldDescription>
@@ -739,7 +739,7 @@ function SliderFields() {
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="slider-color-balance">Color Balance</FieldLabel>
+          <FieldLabel htmlFor="slider-color-balance">{t("examples.more.m119")}</FieldLabel>
           <Slider
             id="slider-color-balance"
             value={colorBalance}
@@ -753,7 +753,7 @@ function SliderFields() {
           </FieldDescription>
         </Field>
         <Field data-invalid>
-          <FieldLabel htmlFor="slider-invalid">Invalid Slider</FieldLabel>
+          <FieldLabel htmlFor="slider-invalid">{t("examples.more.m120")}</FieldLabel>
           <Slider
             id="slider-invalid"
             defaultValue={[30]}
@@ -793,7 +793,7 @@ function InputOTPFields() {
     <Example title="OTP Input Fields">
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="otp-basic">Verification Code</FieldLabel>
+          <FieldLabel htmlFor="otp-basic">{t("examples.more.m121")}</FieldLabel>
           <InputOTP id="otp-basic" maxLength={6}>
             <InputOTPGroup>
               <InputOTPSlot index={0} />
@@ -806,7 +806,7 @@ function InputOTPFields() {
           </InputOTP>
         </Field>
         <Field>
-          <FieldLabel htmlFor="otp-with-desc">Enter OTP</FieldLabel>
+          <FieldLabel htmlFor="otp-with-desc">{t("examples.more.m122")}</FieldLabel>
           <InputOTP
             id="otp-with-desc"
             maxLength={6}
@@ -848,7 +848,7 @@ function InputOTPFields() {
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="otp-pin">PIN Code</FieldLabel>
+          <FieldLabel htmlFor="otp-pin">{t("examples.more.m123")}</FieldLabel>
           <InputOTP
             id="otp-pin"
             maxLength={4}
@@ -868,7 +868,7 @@ function InputOTPFields() {
           </FieldDescription>
         </Field>
         <Field data-invalid>
-          <FieldLabel htmlFor="otp-invalid">Invalid OTP</FieldLabel>
+          <FieldLabel htmlFor="otp-invalid">{t("examples.more.m124")}</FieldLabel>
           <InputOTP id="otp-invalid" maxLength={6}>
             <InputOTPGroup>
               <InputOTPSlot index={0} aria-invalid />
@@ -884,7 +884,7 @@ function InputOTPFields() {
           </FieldDescription>
         </Field>
         <Field data-disabled>
-          <FieldLabel htmlFor="otp-disabled-field">Disabled OTP</FieldLabel>
+          <FieldLabel htmlFor="otp-disabled-field">{t("examples.more.m125")}</FieldLabel>
           <InputOTP id="otp-disabled-field" maxLength={6} disabled>
             <InputOTPGroup>
               <InputOTPSlot index={0} />
@@ -912,7 +912,7 @@ function HorizontalFields() {
         <Field orientation="horizontal">
           <FieldContent>
             <FieldLabel htmlFor="horizontal-input">{t("examples.username")}</FieldLabel>
-            <FieldDescription>Enter your preferred username.</FieldDescription>
+            <FieldDescription>{t("examples.more.m126")}</FieldDescription>
           </FieldContent>
           <Input id="horizontal-input" placeholder="johndoe" />
         </Field>
@@ -942,7 +942,7 @@ function HorizontalFields() {
         <Field orientation="horizontal">
           <FieldContent>
             <FieldLabel htmlFor="horizontal-select">{t("examples.item.favoriteFruit")}</FieldLabel>
-            <FieldDescription>Choose your favorite fruit.</FieldDescription>
+            <FieldDescription>{t("examples.more.m127")}</FieldDescription>
           </FieldContent>
           <Select>
             <SelectTrigger id="horizontal-select">
@@ -972,7 +972,7 @@ function HorizontalFields() {
         <Field orientation="horizontal">
           <FieldContent>
             <FieldLabel htmlFor="horizontal-slider">{t("ui.kitchenIsland.volume")}</FieldLabel>
-            <FieldDescription>Adjust the volume level.</FieldDescription>
+            <FieldDescription>{t("examples.more.m128")}</FieldDescription>
           </FieldContent>
           <Slider id="horizontal-slider" defaultValue={[50]} max={100} />
         </Field>

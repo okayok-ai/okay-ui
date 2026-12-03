@@ -494,7 +494,7 @@ function SelectInDialog() {
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Select Example</DialogTitle>
+            <DialogTitle>{t("examples.more.m008")}</DialogTitle>
             <DialogDescription>
               {t("examples.phrase.p006")}
             </DialogDescription>

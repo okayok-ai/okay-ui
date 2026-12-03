@@ -1379,19 +1379,19 @@ function DefaultItemGroup() {
         <Item>
           <ItemContent>
             <ItemTitle>{t("examples.shared.item1")}</ItemTitle>
-            <ItemDescription>First item in the group.</ItemDescription>
+            <ItemDescription>{t("examples.more.m027")}</ItemDescription>
           </ItemContent>
         </Item>
         <Item>
           <ItemContent>
             <ItemTitle>{t("examples.shared.item2")}</ItemTitle>
-            <ItemDescription>Second item in the group.</ItemDescription>
+            <ItemDescription>{t("examples.more.m028")}</ItemDescription>
           </ItemContent>
         </Item>
         <Item>
           <ItemContent>
             <ItemTitle>{t("examples.shared.item3")}</ItemTitle>
-            <ItemDescription>Third item in the group.</ItemDescription>
+            <ItemDescription>{t("examples.more.m029")}</ItemDescription>
           </ItemContent>
         </Item>
       </ItemGroup>
@@ -1514,7 +1514,7 @@ function ItemSeparatorExample() {
           </ItemMedia>
           <ItemContent>
             <ItemTitle>{t("examples.command.inbox")}</ItemTitle>
-            <ItemDescription>View all incoming messages.</ItemDescription>
+            <ItemDescription>{t("examples.more.m030")}</ItemDescription>
           </ItemContent>
         </Item>
         <ItemSeparator />
@@ -1530,7 +1530,7 @@ function ItemSeparatorExample() {
           </ItemMedia>
           <ItemContent>
             <ItemTitle>{t("ui.sidebar.sent")}</ItemTitle>
-            <ItemDescription>View all sent messages.</ItemDescription>
+            <ItemDescription>{t("examples.more.m031")}</ItemDescription>
           </ItemContent>
         </Item>
         <ItemSeparator />
@@ -1546,7 +1546,7 @@ function ItemSeparatorExample() {
           </ItemMedia>
           <ItemContent>
             <ItemTitle>{t("ui.sidebar.drafts")}</ItemTitle>
-            <ItemDescription>View all draft messages.</ItemDescription>
+            <ItemDescription>{t("examples.more.m032")}</ItemDescription>
           </ItemContent>
         </Item>
         <ItemSeparator />
@@ -1562,7 +1562,7 @@ function ItemSeparatorExample() {
           </ItemMedia>
           <ItemContent>
             <ItemTitle>{t("examples.archive")}</ItemTitle>
-            <ItemDescription>View archived messages.</ItemDescription>
+            <ItemDescription>{t("examples.more.m033")}</ItemDescription>
           </ItemContent>
         </Item>
       </ItemGroup>
@@ -1576,10 +1576,10 @@ function ItemHeaderExamples() {
     <Example title="ItemHeader">
       <Item>
         <ItemHeader>
-          <span className="text-sm font-medium">Design System</span>
+          <span className="text-sm font-medium">{t("examples.more.m034")}</span>
         </ItemHeader>
         <ItemContent>
-          <ItemTitle>Component Library</ItemTitle>
+          <ItemTitle>{t("examples.more.m035")}</ItemTitle>
           <ItemDescription>
             A comprehensive collection of reusable UI components for building
             consistent interfaces.
@@ -1591,7 +1591,7 @@ function ItemHeaderExamples() {
           <span className="text-sm font-medium">{t("examples.field.marketing")}</span>
         </ItemHeader>
         <ItemContent>
-          <ItemTitle>Campaign Analytics</ItemTitle>
+          <ItemTitle>{t("examples.more.m036")}</ItemTitle>
           <ItemDescription>
             Track performance metrics and engagement rates across all marketing
             channels.
@@ -1621,7 +1621,7 @@ function ItemFooterExamples() {
     <Example title="ItemFooter">
       <Item>
         <ItemContent>
-          <ItemTitle>Quarterly Report Q4 2024</ItemTitle>
+          <ItemTitle>{t("examples.more.m037")}</ItemTitle>
           <ItemDescription>
             Financial overview including revenue, expenses, and growth metrics
             for the fourth quarter.
@@ -1635,7 +1635,7 @@ function ItemFooterExamples() {
       </Item>
       <Item variant="outline">
         <ItemContent>
-          <ItemTitle>User Research Findings</ItemTitle>
+          <ItemTitle>{t("examples.more.m038")}</ItemTitle>
           <ItemDescription>
             Insights from interviews and surveys conducted with 50+ users across
             different demographics.
@@ -1649,7 +1649,7 @@ function ItemFooterExamples() {
       </Item>
       <Item variant="muted">
         <ItemContent>
-          <ItemTitle>Product Roadmap</ItemTitle>
+          <ItemTitle>{t("examples.more.m039")}</ItemTitle>
           <ItemDescription>
             Planned features and improvements scheduled for the next three
             months.
@@ -1669,10 +1669,10 @@ function ItemHeaderAndFooterExamples() {
     <Example title="ItemHeader + ItemFooter">
       <Item>
         <ItemHeader>
-          <span className="text-sm font-medium">Team Project</span>
+          <span className="text-sm font-medium">{t("examples.more.m040")}</span>
         </ItemHeader>
         <ItemContent>
-          <ItemTitle>Website Redesign</ItemTitle>
+          <ItemTitle>{t("examples.more.m041")}</ItemTitle>
           <ItemDescription>
             Complete overhaul of the company website with modern design
             principles and improved user experience.
@@ -1686,10 +1686,10 @@ function ItemHeaderAndFooterExamples() {
       </Item>
       <Item variant="outline">
         <ItemHeader>
-          <span className="text-sm font-medium">Client Work</span>
+          <span className="text-sm font-medium">{t("examples.more.m042")}</span>
         </ItemHeader>
         <ItemContent>
-          <ItemTitle>Mobile App Development</ItemTitle>
+          <ItemTitle>{t("examples.more.m043")}</ItemTitle>
           <ItemDescription>
             Building a cross-platform mobile application for iOS and Android
             with React Native.
@@ -1706,7 +1706,7 @@ function ItemHeaderAndFooterExamples() {
           <span className="text-sm font-medium">{t("common.documentation")}</span>
         </ItemHeader>
         <ItemContent>
-          <ItemTitle>API Integration Guide</ItemTitle>
+          <ItemTitle>{t("examples.more.m044")}</ItemTitle>
           <ItemDescription>
             Step-by-step instructions for integrating third-party APIs with
             authentication and error handling.

@@ -499,7 +499,7 @@ function CodeBlockTypeset() {
             ))}
           </CodeBlockContent>
         </CodeBlock>
-        <p>Then install the packages the route uses.</p>
+        <p>{t("examples.more.m079")}</p>
         <CodeBlock>
           <CodeBlockContent>
             {command.map((line, index) => (
@@ -854,12 +854,14 @@ function CodeBlockDiffWrap() {
 }
 
 function CodeBlockHeaderEdges() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Header Edges">
       <div className="flex flex-col gap-4">
         <CodeBlock>
           <CodeBlockHeader>
-            <CodeBlockTitle>Title only</CodeBlockTitle>
+            <CodeBlockTitle>{t("examples.more.m080")}</CodeBlockTitle>
           </CodeBlockHeader>
           <CodeBlockContent>
             {'console.log("title, no actions")'}
@@ -1205,8 +1207,8 @@ function CodeBlockInCard() {
       <div className="flex flex-col items-start gap-4">
         <Card className="w-full">
           <CardHeader>
-            <CardTitle>Install the AI SDK</CardTitle>
-            <CardDescription>Add the packages to your project.</CardDescription>
+            <CardTitle>{t("examples.more.m081")}</CardTitle>
+            <CardDescription>{t("examples.more.m082")}</CardDescription>
           </CardHeader>
           <CardContent>
             <CodeBlock>

@@ -78,7 +78,7 @@ function AlertExample2() {
           />
           <AlertDescription>
             This one has an icon and a description only. No title.{" "}
-            <a href="#">But it has a link</a> and a <a href="#">second link</a>.
+            <a href="#">{t("examples.more.m143")}</a> and a <a href="#">second link</a>.
           </AlertDescription>
         </Alert>
 
@@ -163,7 +163,7 @@ function AlertExample3() {
             phosphor="WarningCircleIcon"
             remixicon="RiErrorWarningLine"
           />
-          <AlertTitle>Something went wrong!</AlertTitle>
+          <AlertTitle>{t("examples.more.m144")}</AlertTitle>
           <AlertDescription>
             {t("visitor.yourSessionHasExpiredPleaseLog")}
           </AlertDescription>

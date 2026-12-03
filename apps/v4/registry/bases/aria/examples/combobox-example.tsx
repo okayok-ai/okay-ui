@@ -699,7 +699,7 @@ function ComboboxInvalid() {
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
-          <FieldDescription>Please select a valid framework.</FieldDescription>
+          <FieldDescription>{t("examples.more.m053")}</FieldDescription>
           <FieldError errors={[{ message: "This field is required." }]} />
         </Field>
       </div>
@@ -1170,7 +1170,7 @@ function ComboboxInDialog() {
         <Button variant="outline">{t("examples.openDialog")}</Button>
         <Dialog className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>Select Framework</DialogTitle>
+            <DialogTitle>{t("examples.more.m054")}</DialogTitle>
             <DialogDescription>
               {t("examples.phrase.p035")}
             </DialogDescription>

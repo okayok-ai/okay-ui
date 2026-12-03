@@ -508,7 +508,7 @@ function ContextMenuInDialog() {
         <Button variant="outline">{t("examples.openDialog")}</Button>
         <Dialog>
           <DialogHeader>
-            <DialogTitle>Context Menu Example</DialogTitle>
+            <DialogTitle>{t("examples.more.m046")}</DialogTitle>
             <DialogDescription>
               {t("examples.phrase.p027")}
             </DialogDescription>

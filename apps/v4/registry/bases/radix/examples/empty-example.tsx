@@ -80,13 +80,13 @@ function EmptyWithMutedBackground() {
     <Example title="With Muted Background">
       <Empty className="bg-muted">
         <EmptyHeader>
-          <EmptyTitle>No results found</EmptyTitle>
+          <EmptyTitle>{t("examples.more.m139")}</EmptyTitle>
           <EmptyDescription>
             {t("examples.phrase.p103")}
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button>Try again</Button>
+          <Button>{t("examples.more.m140")}</Button>
           <Button variant="link" asChild className="text-muted-foreground">
             <a href="#">
               Learn more{" "}
@@ -157,7 +157,7 @@ function EmptyWithIcon() {
               remixicon="RiFolderLine"
             />
           </EmptyMedia>
-          <EmptyTitle>Nothing to see here</EmptyTitle>
+          <EmptyTitle>{t("examples.more.m141")}</EmptyTitle>
           <EmptyDescription>
             No posts have been created yet. Get started by{" "}
             <a href="#">creating your first post</a>.

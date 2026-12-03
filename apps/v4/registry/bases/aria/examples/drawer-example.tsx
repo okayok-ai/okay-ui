@@ -71,8 +71,7 @@ function DrawerDemo() {
             <DrawerHeader>
               <DrawerTitle>{t("examples.editProfile")}</DrawerTitle>
               <DrawerDescription>
-                Make changes to your profile here. Click save when you&apos;re
-                done.
+                {t("examples.more.profileDone")}
               </DrawerDescription>
             </DrawerHeader>
             <div className="p-4">
@@ -104,8 +103,7 @@ function DrawerDemo() {
             <DrawerHeader>
               <DrawerTitle>{t("examples.editProfile")}</DrawerTitle>
               <DrawerDescription>
-                Make changes to your profile here. Click save when you&apos;re
-                done.
+                {t("examples.more.profileDone")}
               </DrawerDescription>
             </DrawerHeader>
             <div className="p-4">
@@ -230,7 +228,7 @@ function DrawerCustomWidthAndHeight() {
           <DrawerContent className="data-[swipe-direction=left]:w-xl">
             <DrawerHeader>
               <DrawerTitle>Left drawer</DrawerTitle>
-              <DrawerDescription>Drawer with a custom width.</DrawerDescription>
+              <DrawerDescription>{t("examples.more.m011")}</DrawerDescription>
             </DrawerHeader>
             <div className="flex-1 scroll-fade overflow-y-auto p-4">
               {Array.from({ length: 10 }).map((_, index) => (
@@ -256,7 +254,7 @@ function DrawerCustomWidthAndHeight() {
           <DrawerContent className="data-[swipe-direction=right]:w-xs">
             <DrawerHeader>
               <DrawerTitle>Right drawer</DrawerTitle>
-              <DrawerDescription>Drawer with a custom width.</DrawerDescription>
+              <DrawerDescription>{t("examples.more.m011")}</DrawerDescription>
             </DrawerHeader>
             <div className="flex-1 scroll-fade overflow-y-auto p-4">
               {Array.from({ length: 10 }).map((_, index) => (

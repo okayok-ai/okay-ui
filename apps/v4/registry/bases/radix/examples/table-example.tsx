@@ -210,7 +210,7 @@ function TableWithBadges() {
         </TableHeader>
         <TableBody>
           <TableRow>
-            <TableCell className="font-medium">Design homepage</TableCell>
+            <TableCell className="font-medium">{t("examples.more.m005")}</TableCell>
             <TableCell>
               <span className="inline-flex items-center rounded-full bg-green-500/10 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400">
                 Completed
@@ -223,7 +223,7 @@ function TableWithBadges() {
             </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Implement API</TableCell>
+            <TableCell className="font-medium">{t("examples.more.m006")}</TableCell>
             <TableCell>
               <span className="inline-flex items-center rounded-full bg-yellow-500/10 px-2 py-1 text-xs font-medium text-yellow-700 dark:text-yellow-400">
                 {t("examples.nativeSelect.inProgress")}
@@ -236,7 +236,7 @@ function TableWithBadges() {
             </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Write tests</TableCell>
+            <TableCell className="font-medium">{t("examples.more.m007")}</TableCell>
             <TableCell>
               <span className="inline-flex items-center rounded-full bg-gray-500/10 px-2 py-1 text-xs font-medium text-gray-700 dark:text-gray-400">
                 {t("ui.invoice.pending")}
@@ -371,7 +371,7 @@ function TableWithSelect() {
         </TableHeader>
         <TableBody>
           <TableRow>
-            <TableCell className="font-medium">Design homepage</TableCell>
+            <TableCell className="font-medium">{t("examples.more.m005")}</TableCell>
             <TableCell>
               <Select defaultValue="sarah">
                 <SelectTrigger className="w-40" size="sm">
@@ -390,7 +390,7 @@ function TableWithSelect() {
             <TableCell>{t("examples.nativeSelect.inProgress")}</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Implement API</TableCell>
+            <TableCell className="font-medium">{t("examples.more.m006")}</TableCell>
             <TableCell>
               <Select defaultValue="marcus">
                 <SelectTrigger className="w-40" size="sm">
@@ -409,7 +409,7 @@ function TableWithSelect() {
             <TableCell>{t("ui.invoice.pending")}</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-medium">Write tests</TableCell>
+            <TableCell className="font-medium">{t("examples.more.m007")}</TableCell>
             <TableCell>
               <Select defaultValue="emily">
                 <SelectTrigger className="w-40" size="sm">

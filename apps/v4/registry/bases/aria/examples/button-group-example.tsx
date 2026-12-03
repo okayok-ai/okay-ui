@@ -635,7 +635,7 @@ function ButtonGroupTextAlignment() {
   return (
     <Example title="Text Alignment">
       <Field>
-        <Label id="alignment-label">Text Alignment</Label>
+        <Label id="alignment-label">{t("examples.more.m067")}</Label>
         <ButtonGroup aria-labelledby="alignment-label">
           <Button variant="outline" size="sm">
             {t("visitor.left")}

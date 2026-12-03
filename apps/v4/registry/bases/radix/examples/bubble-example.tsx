@@ -97,11 +97,13 @@ function BubbleVariants() {
 }
 
 function BubbleSizes() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Sizes">
       <div className="flex w-full max-w-md flex-col gap-8">
         <Bubble>
-          <BubbleContent>This is a one line bubble.</BubbleContent>
+          <BubbleContent>{t("examples.more.m012")}</BubbleContent>
         </Bubble>
         <Bubble>
           <BubbleContent>
@@ -111,12 +113,12 @@ function BubbleSizes() {
         </Bubble>
         <Bubble>
           <BubbleContent>
-            <p>This bubble has multiple lines.</p>
+            <p>{t("examples.more.m013")}</p>
             <p>
               It should wrap to the next line and you should see a different
               radius on the corners.
             </p>
-            <p>Here is some more text to see how it wraps.</p>
+            <p>{t("examples.more.m014")}</p>
           </BubbleContent>
         </Bubble>
       </div>
@@ -132,7 +134,7 @@ function BubbleGrouped() {
       <div className="flex w-full max-w-md flex-col gap-8">
         <BubbleGroup>
           <Bubble variant="secondary">
-            <BubbleContent>I finished the audit pass.</BubbleContent>
+            <BubbleContent>{t("examples.more.m015")}</BubbleContent>
           </Bubble>
           <Bubble variant="secondary">
             <BubbleContent>
@@ -140,15 +142,15 @@ function BubbleGrouped() {
             </BubbleContent>
           </Bubble>
           <Bubble variant="secondary">
-            <BubbleContent>Want me to remove it now?</BubbleContent>
+            <BubbleContent>{t("examples.more.m016")}</BubbleContent>
           </Bubble>
         </BubbleGroup>
         <BubbleGroup>
           <Bubble variant="tinted" align="end">
-            <BubbleContent>Yes, clean that up.</BubbleContent>
+            <BubbleContent>{t("examples.more.m017")}</BubbleContent>
           </Bubble>
           <Bubble variant="tinted" align="end">
-            <BubbleContent>Then rerun the registry build.</BubbleContent>
+            <BubbleContent>{t("examples.more.m018")}</BubbleContent>
           </Bubble>
         </BubbleGroup>
       </div>
@@ -239,8 +241,7 @@ function BubbleWithReactions() {
         </Bubble>
         <Bubble variant="secondary" align="end">
           <BubbleContent>
-            A longer message that wraps across lines so the reaction offset is
-            easier to inspect.
+            {t("examples.more.longBubble")}
           </BubbleContent>
           <BubbleReactions
             side="bottom"
@@ -254,8 +255,7 @@ function BubbleWithReactions() {
         </Bubble>
         <Bubble variant="tinted">
           <BubbleContent>
-            A longer message that wraps across lines so the reaction offset is
-            easier to inspect.
+            {t("examples.more.longBubble")}
           </BubbleContent>
           <BubbleReactions
             side="bottom"
@@ -286,8 +286,7 @@ function BubbleWithReactions() {
         </Bubble>
         <Bubble variant="secondary">
           <BubbleContent>
-            A longer message that wraps across lines so the reaction offset is
-            easier to inspect.
+            {t("examples.more.longBubble")}
           </BubbleContent>
           <BubbleReactions
             side="bottom"
@@ -317,8 +316,7 @@ function BubbleWithReactions() {
         </Bubble>
         <Bubble variant="secondary">
           <BubbleContent>
-            A longer message that wraps across lines so the reaction offset is
-            easier to inspect.
+            {t("examples.more.longBubble")}
           </BubbleContent>
           <BubbleReactions
             side="top"
@@ -440,14 +438,16 @@ function BubbleReactionsButtons() {
 }
 
 function BubbleAlignment() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Alignment">
       <div className="flex w-full max-w-md flex-col gap-8">
         <Bubble variant="muted">
-          <BubbleContent>This bubble is aligned to the start.</BubbleContent>
+          <BubbleContent>{t("examples.more.m019")}</BubbleContent>
         </Bubble>
         <Bubble align="end">
-          <BubbleContent>This bubble is aligned to the end.</BubbleContent>
+          <BubbleContent>{t("examples.more.m020")}</BubbleContent>
         </Bubble>
         <Bubble variant="muted">
           <BubbleContent>
@@ -506,7 +506,7 @@ function BubbleButtonLinks() {
           </BubbleContent>
         </Bubble>
         <Marker variant="separator">
-          <MarkerContent>Chat Suggestions</MarkerContent>
+          <MarkerContent>{t("examples.more.m021")}</MarkerContent>
         </Marker>
         <Bubble>
           <BubbleContent>{t("examples.helpToday")}</BubbleContent>

@@ -91,8 +91,7 @@ function DialogWithForm() {
             <DialogHeader>
               <DialogTitle>{t("examples.editProfile")}</DialogTitle>
               <DialogDescription>
-                Make changes to your profile here. Click save when you&apos;re
-                done. Your profile will be updated immediately.
+                {t("examples.more.profileSaved")}
               </DialogDescription>
             </DialogHeader>
             <FieldGroup>
@@ -261,11 +260,11 @@ function DialogChatSettings() {
     <Example title="Chat Settings" className="items-center justify-center">
       <Dialog>
         <DialogTrigger asChild>
-          <Button variant="outline">Chat Settings</Button>
+          <Button variant="outline">{t("examples.more.m001")}</Button>
         </DialogTrigger>
         <DialogContent className="min-w-md">
           <DialogHeader>
-            <DialogTitle>Chat Settings</DialogTitle>
+            <DialogTitle>{t("examples.more.m001")}</DialogTitle>
             <DialogDescription>
               Customize your chat settings: theme, accent color, spoken
               language, voice, personality, and custom instructions.
@@ -560,7 +559,7 @@ function DialogChatSettings() {
                     <FieldSeparator />
                     <Field orientation="horizontal">
                       <FieldContent>
-                        <FieldTitle>Log out of all devices</FieldTitle>
+                        <FieldTitle>{t("examples.more.m138")}</FieldTitle>
                         <FieldDescription>
                           This will log you out of all devices, including the
                           current session. It may take up to 30 minutes for the

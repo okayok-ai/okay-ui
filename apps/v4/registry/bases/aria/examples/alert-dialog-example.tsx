@@ -93,7 +93,7 @@ function AlertDialogWithMedia() {
   return (
     <Example title="With Media" className="items-center">
       <AlertDialogTrigger>
-        <Button variant="outline">Default (Media)</Button>
+        <Button variant="outline">{t("examples.more.m050")}</Button>
         <AlertDialog>
           <AlertDialogHeader>
             <AlertDialogMedia>
@@ -126,7 +126,7 @@ function AlertDialogSmallWithMedia() {
   return (
     <Example title="Small With Media" className="items-center">
       <AlertDialogTrigger>
-        <Button variant="outline">Small (Media)</Button>
+        <Button variant="outline">{t("examples.more.m051")}</Button>
 
         <AlertDialog size="sm">
           <AlertDialogHeader>
@@ -196,7 +196,7 @@ function AlertDialogInDialog() {
         <Button variant="outline">{t("examples.openDialog")}</Button>
         <Dialog>
           <DialogHeader>
-            <DialogTitle>Alert Dialog Example</DialogTitle>
+            <DialogTitle>{t("examples.more.m052")}</DialogTitle>
             <DialogDescription>
               {t("examples.phrase.p032")}
             </DialogDescription>

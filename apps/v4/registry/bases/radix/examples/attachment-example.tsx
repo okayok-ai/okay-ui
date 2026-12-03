@@ -287,7 +287,7 @@ function AttachmentContentOnly() {
         <div className="flex flex-col gap-3">
           <Attachment className="w-full">
             <AttachmentContent>
-              <AttachmentTitle>React Documentation</AttachmentTitle>
+              <AttachmentTitle>{t("examples.more.m129")}</AttachmentTitle>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove React Documentation">
@@ -303,7 +303,7 @@ function AttachmentContentOnly() {
           </Attachment>
           <Attachment className="w-full">
             <AttachmentContent>
-              <AttachmentTitle>Tailwind CSS</AttachmentTitle>
+              <AttachmentTitle>{t("examples.more.m130")}</AttachmentTitle>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove Tailwind CSS">
@@ -339,7 +339,7 @@ function AttachmentContentOnly() {
         <div className="flex flex-col gap-3">
           <Attachment className="w-full">
             <AttachmentContent>
-              <AttachmentTitle>Building accessible components</AttachmentTitle>
+              <AttachmentTitle>{t("examples.more.m131")}</AttachmentTitle>
               <AttachmentDescription>
                 react.dev · 8 min read
               </AttachmentDescription>
@@ -358,7 +358,7 @@ function AttachmentContentOnly() {
           </Attachment>
           <Attachment className="w-full">
             <AttachmentContent>
-              <AttachmentTitle>Utility-first CSS framework</AttachmentTitle>
+              <AttachmentTitle>{t("examples.more.m132")}</AttachmentTitle>
               <AttachmentDescription>tailwindcss.com</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -375,7 +375,7 @@ function AttachmentContentOnly() {
           </Attachment>
           <Attachment size="sm" className="w-full max-w-80">
             <AttachmentContent>
-              <AttachmentTitle>Compound components in React</AttachmentTitle>
+              <AttachmentTitle>{t("examples.more.m133")}</AttachmentTitle>
               <AttachmentDescription>/docs</AttachmentDescription>
             </AttachmentContent>
             <AttachmentTrigger asChild>
@@ -993,7 +993,7 @@ function AttachmentImageStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>workspace.png</AttachmentTitle>
-              <AttachmentDescription>Uploading · 72%</AttachmentDescription>
+              <AttachmentDescription>{t("examples.more.m134")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove workspace.png">
@@ -1016,7 +1016,7 @@ function AttachmentImageStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>desk-reference.jpg</AttachmentTitle>
-              <AttachmentDescription>Processing image</AttachmentDescription>
+              <AttachmentDescription>{t("examples.more.m135")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Remove desk-reference.jpg">
@@ -1039,7 +1039,7 @@ function AttachmentImageStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>office-reference.jpg</AttachmentTitle>
-              <AttachmentDescription>Upload failed</AttachmentDescription>
+              <AttachmentDescription>{t("examples.more.m136")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label="Retry image upload">

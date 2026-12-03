@@ -656,7 +656,7 @@ function DropdownMenuInDialog() {
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Dropdown Menu Example</DialogTitle>
+            <DialogTitle>{t("examples.more.m002")}</DialogTitle>
             <DialogDescription>
               {t("examples.phrase.p004")}
             </DialogDescription>

@@ -186,14 +186,14 @@ function MessageDefault() {
         <Message>
           <MessageContent>
             <Bubble variant="muted">
-              <BubbleContent>It&apos;s 4:55 PM. On a Friday.</BubbleContent>
+              <BubbleContent>{t("examples.more.m055")}</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>
         <Message align="end">
           <MessageContent>
             <Bubble>
-              <BubbleContent>It&apos;s a one-line change.</BubbleContent>
+              <BubbleContent>{t("examples.more.m056")}</BubbleContent>
             </Bubble>
           </MessageContent>
         </Message>
@@ -207,7 +207,7 @@ function MessageDefault() {
                 </BubbleContent>
               </Bubble>
               <Bubble variant="muted">
-                <BubbleContent>Alright, go for it.</BubbleContent>
+                <BubbleContent>{t("examples.more.m057")}</BubbleContent>
               </Bubble>
             </BubbleGroup>
           </MessageContent>
@@ -292,7 +292,7 @@ function MessageWithAvatar() {
                   I checked the latest deployment and found the build failed
                   during dependency installation.
                 </div>
-                <div>Can you share the exact error message from the logs?</div>
+                <div>{t("examples.more.m058")}</div>
               </BubbleContent>
             </Bubble>
           </MessageContent>
@@ -435,7 +435,7 @@ function MessageGroupChat() {
             <MessageAvatar />
             <MessageContent>
               <Bubble variant="muted">
-                <BubbleContent>Define &quot;zero.&quot;</BubbleContent>
+                <BubbleContent>{t("examples.more.m059")}</BubbleContent>
               </Bubble>
             </MessageContent>
           </Message>
@@ -451,7 +451,7 @@ function MessageGroupChat() {
             </MessageAvatar>
             <MessageContent>
               <Bubble variant="muted">
-                <BubbleContent>What do you mean?</BubbleContent>
+                <BubbleContent>{t("examples.more.m060")}</BubbleContent>
               </Bubble>
             </MessageContent>
           </Message>
@@ -470,7 +470,7 @@ function MessageGroupChat() {
             <MarkerIcon>
               <Spinner />
             </MarkerIcon>
-            <MarkerContent>Checking the logs...</MarkerContent>
+            <MarkerContent>{t("examples.more.m061")}</MarkerContent>
           </Marker>
         </Message>
         <Message>
@@ -536,7 +536,7 @@ function MessageHeaderFooter() {
               </BubbleReactions>
             </Bubble>
             <MessageFooter className="gap-2">
-              <span>From Support queue</span>
+              <span>{t("examples.more.m062")}</span>
               <Button variant="ghost" size="xs">
                 {t("common.copy")}
               </Button>
@@ -553,7 +553,7 @@ function MessageHeaderFooter() {
               </BubbleContent>
             </Bubble>
             <MessageFooter className="gap-2">
-              <span>Draft ready</span>
+              <span>{t("examples.more.m063")}</span>
               <Button variant="outline" size="xs">
                 {t("visitor.review")}
               </Button>
@@ -563,7 +563,7 @@ function MessageHeaderFooter() {
         </Message>
         <Message align="start">
           <MessageContent>
-            <MessageHeader>Assistant note</MessageHeader>
+            <MessageHeader>{t("examples.more.m064")}</MessageHeader>
             <Bubble variant="ghost">
               <BubbleContent>
                 Ghost messages keep long-form assistant notes aligned with the
@@ -571,7 +571,7 @@ function MessageHeaderFooter() {
               </BubbleContent>
             </Bubble>
             <MessageFooter className="gap-2">
-              <span>Internal only</span>
+              <span>{t("examples.more.m065")}</span>
               <Button variant="ghost" size="xs">
                 Pin
               </Button>
@@ -590,7 +590,7 @@ function MessageHeaderFooter() {
               </BubbleContent>
             </Bubble>
             <MessageFooter className="gap-2">
-              <span>Needs action</span>
+              <span>{t("examples.more.m066")}</span>
               <Button variant="destructive" size="xs">
                 Regenerate
               </Button>

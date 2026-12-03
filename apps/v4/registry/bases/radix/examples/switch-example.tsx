@@ -84,7 +84,7 @@ function SwitchDisabled() {
         </div>
         <div className="flex items-center gap-2">
           <Switch id="switch-disabled-checked" defaultChecked disabled />
-          <Label htmlFor="switch-disabled-checked">Disabled (Checked)</Label>
+          <Label htmlFor="switch-disabled-checked">{t("examples.more.m142")}</Label>
         </div>
       </div>
     </Example>

@@ -53,7 +53,7 @@ function NativeSelectWithGroups() {
   return (
     <Example title="With Groups">
       <NativeSelect>
-        <NativeSelectOption value="">Select a food</NativeSelectOption>
+        <NativeSelectOption value="">{t("examples.more.m022")}</NativeSelectOption>
         <NativeSelectOptGroup label={t("examples.select.fruits")}>
           <NativeSelectOption value="apple">{t("homeCards.apple")}</NativeSelectOption>
           <NativeSelectOption value="banana">{t("homeCards.banana")}</NativeSelectOption>

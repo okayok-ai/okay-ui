@@ -74,7 +74,7 @@ function HoverCardInDialog() {
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Hover Card Example</DialogTitle>
+            <DialogTitle>{t("examples.more.m070")}</DialogTitle>
             <DialogDescription>
               {t("examples.phrase.p047")}
             </DialogDescription>

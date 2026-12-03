@@ -169,7 +169,7 @@ function PopoverInDialog() {
         <Button variant="outline">{t("examples.openDialog")}</Button>
         <Dialog>
           <DialogHeader>
-            <DialogTitle>Popover Example</DialogTitle>
+            <DialogTitle>{t("examples.more.m068")}</DialogTitle>
             <DialogDescription>
               {t("examples.phrase.p045")}
             </DialogDescription>
@@ -180,7 +180,7 @@ function PopoverInDialog() {
             </Button>
             <Popover placement="bottom start">
               <PopoverHeader>
-                <PopoverTitle>Popover in Dialog</PopoverTitle>
+                <PopoverTitle>{t("examples.more.m069")}</PopoverTitle>
                 <PopoverDescription>
                   This popover appears inside a dialog. Click the button to open
                   it.

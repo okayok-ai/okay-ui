@@ -147,7 +147,7 @@ function CardCustomSpacing() {
         </ToggleGroup>
         <Card className={selectedSpacing?.className}>
           <CardHeader>
-            <CardTitle>Release Health</CardTitle>
+            <CardTitle>{t("examples.more.m083")}</CardTitle>
             <CardDescription>
               {t("examples.phrase.p052")}
             </CardDescription>
@@ -155,11 +155,11 @@ function CardCustomSpacing() {
           <CardContent>
             <div className="grid gap-2 rounded-lg bg-muted/50 p-3 text-sm style-lyra:rounded-none style-sera:rounded-none">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-muted-foreground">Checks passed</span>
+                <span className="text-muted-foreground">{t("examples.more.m084")}</span>
                 <span className="font-medium">24 / 26</span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-muted-foreground">Open blockers</span>
+                <span className="text-muted-foreground">{t("examples.more.m085")}</span>
                 <span className="font-medium">2</span>
               </div>
             </div>
@@ -234,7 +234,7 @@ function CardMeetingNotes() {
     <Example title="Meeting Notes">
       <Card className="mx-auto w-full max-w-sm">
         <CardHeader>
-          <CardTitle>Meeting Notes</CardTitle>
+          <CardTitle>{t("examples.more.m086")}</CardTitle>
           <CardDescription>
             {t("examples.phrase.p053")}
           </CardDescription>
@@ -258,11 +258,11 @@ function CardMeetingNotes() {
             responsiveness.
           </p>
           <ol className="mt-4 flex list-decimal flex-col gap-2 pl-6">
-            <li>New analytics widgets for daily/weekly metrics</li>
-            <li>Simplified navigation menu</li>
-            <li>Dark mode support</li>
-            <li>Timeline: 6 weeks</li>
-            <li>Follow-up meeting scheduled for next Tuesday</li>
+            <li>{t("examples.more.m087")}</li>
+            <li>{t("examples.more.m088")}</li>
+            <li>{t("examples.more.m089")}</li>
+            <li>{t("examples.more.m090")}</li>
+            <li>{t("examples.more.m091")}</li>
           </ol>
         </CardContent>
         <CardFooter>
@@ -416,7 +416,7 @@ function CardDefault() {
     <Example title={t("examples.item.defaultSize")}>
       <Card size="default" className="mx-auto w-full max-w-sm">
         <CardHeader>
-          <CardTitle>Default Card</CardTitle>
+          <CardTitle>{t("examples.more.m092")}</CardTitle>
           <CardDescription>
             {t("examples.phrase.p055")}
           </CardDescription>

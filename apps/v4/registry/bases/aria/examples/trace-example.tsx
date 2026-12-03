@@ -835,7 +835,7 @@ function TraceRows() {
           <TraceIcon>
             <FileSearchGlyph />
           </TraceIcon>
-          <TraceTitle>Scanning 52 files</TraceTitle>
+          <TraceTitle>{t("examples.more.m023")}</TraceTitle>
         </TraceLine>
         <TraceCollapsible>
           <TraceCollapsibleTrigger>
@@ -912,9 +912,9 @@ function TraceRows() {
               </DialogDescription>
             </DialogHeader>
             <ul className="flex flex-col gap-2 text-sm">
-              <li>Caching build outputs</li>
-              <li>Image optimization reference</li>
-              <li>Deploy hooks and cache keys</li>
+              <li>{t("examples.more.m024")}</li>
+              <li>{t("examples.more.m025")}</li>
+              <li>{t("examples.more.m026")}</li>
             </ul>
           </Dialog>
         </DialogTrigger>

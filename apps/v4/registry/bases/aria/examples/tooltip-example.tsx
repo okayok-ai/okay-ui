@@ -82,7 +82,7 @@ function TooltipWithIcon() {
           <span className="sr-only">{t("examples.inputGroup.info")}</span>
         </Button>
         <Tooltip>
-          <p>Additional information</p>
+          <p>{t("examples.more.m003")}</p>
         </Tooltip>
       </TooltipTrigger>
     </Example>
@@ -159,7 +159,7 @@ function TooltipOnLink() {
           {t("examples.learnMore")}
         </Link>
         <Tooltip>
-          <p>Click to read the documentation</p>
+          <p>{t("examples.more.m004")}</p>
         </Tooltip>
       </TooltipTrigger>
     </Example>

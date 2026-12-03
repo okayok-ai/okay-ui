@@ -50,7 +50,7 @@ function MarkerExample() {
   return (
     <Example title="Markers" className="gap-8">
       <Marker>
-        <MarkerContent>A default marker</MarkerContent>
+        <MarkerContent>{t("examples.more.m071")}</MarkerContent>
       </Marker>
       <Marker>
         <MarkerIcon>
@@ -62,13 +62,13 @@ function MarkerExample() {
             remixicon="RiFileTextLine"
           />
         </MarkerIcon>
-        <MarkerContent>Marker with icon</MarkerContent>
+        <MarkerContent>{t("examples.more.m072")}</MarkerContent>
       </Marker>
       <Marker role="status">
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent>Marker with a spinner</MarkerContent>
+        <MarkerContent>{t("examples.more.m073")}</MarkerContent>
       </Marker>
       <Marker role="status">
         <MarkerIcon>
@@ -91,7 +91,7 @@ function MarkerExample() {
             remixicon="RiGitBranchLine"
           />
         </MarkerIcon>
-        <MarkerContent>Marker as a link</MarkerContent>
+        <MarkerContent>{t("examples.more.m074")}</MarkerContent>
       </Marker>
       <Marker
         render={
@@ -111,7 +111,7 @@ function MarkerExample() {
           />
         </MarkerIcon>
         <MarkerContent className="flex-1">
-          <div>Marker as a button</div>
+          <div>{t("examples.more.m075")}</div>
         </MarkerContent>
         <MarkerIcon>
           <IconPlaceholder
@@ -133,7 +133,7 @@ function MarkerExample() {
             remixicon="RiUserSmileLine"
           />
         </MarkerIcon>
-        <MarkerContent>Rhea joined the chat</MarkerContent>
+        <MarkerContent>{t("examples.more.m076")}</MarkerContent>
       </Marker>
       <Marker className="justify-center">
         <MarkerContent>
@@ -150,7 +150,7 @@ function MarkerExample() {
             remixicon="RiFileTextLine"
           />
         </MarkerIcon>
-        <MarkerContent>Marker with icon at the top</MarkerContent>
+        <MarkerContent>{t("examples.more.m077")}</MarkerContent>
       </Marker>
     </Example>
   )
@@ -304,7 +304,7 @@ function MarkerDrawer() {
         </Marker>
         <DrawerContent>
           <DrawerHeader>
-            <DrawerTitle>File Activity</DrawerTitle>
+            <DrawerTitle>{t("examples.more.m078")}</DrawerTitle>
             <DrawerDescription>
               {t("visitor.filesReadWhilePreparingTheResponse")}
             </DrawerDescription>

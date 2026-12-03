@@ -632,7 +632,7 @@ function DropdownMenuInDialog() {
         <Button variant="outline">{t("examples.openDialog")}</Button>
         <Dialog>
           <DialogHeader>
-            <DialogTitle>Dropdown Menu Example</DialogTitle>
+            <DialogTitle>{t("examples.more.m002")}</DialogTitle>
             <DialogDescription>
               {t("examples.phrase.p004")}
             </DialogDescription>
