@@ -15,7 +15,7 @@ on:
 
 jobs:
   prerelease:
-    if: "${{ github.event_name == 'pull_request' && github.repository_owner == 'shadcn-ui' && (contains(github.event.pull_request.labels.*.name, 'release: beta') || contains(github.event.pull_request.labels.*.name, 'release: rc')) }}"
+    if: "${{ github.event_name == 'pull_request' && github.repository_owner == 'okayok-ai' && (contains(github.event.pull_request.labels.*.name, 'release: beta') || contains(github.event.pull_request.labels.*.name, 'release: rc')) }}"
     name: Publish Prerelease to NPM
     runs-on: ubuntu-latest
     environment: Preview
@@ -128,7 +128,7 @@ jobs:
           path: prerelease-info.json
 
   release:
-    if: ${{ github.event_name == 'push' && github.repository_owner == 'shadcn-ui' }}
+    if: ${{ github.event_name == 'push' && github.repository_owner == 'okayok-ai' }}
     name: Create Version PR or Publish Stable Release
     runs-on: ubuntu-latest
     # One release at a time: changeset-publish.js checks npm and git tags, and a

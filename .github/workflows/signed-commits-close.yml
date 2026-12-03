@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   close-unsigned-prs:
-    if: github.repository_owner == 'shadcn-ui'
+    if: github.repository_owner == 'okayok-ai'
     runs-on: ubuntu-latest
     name: Close unsigned PRs
     steps:

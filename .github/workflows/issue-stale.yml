@@ -14,7 +14,7 @@ permissions:
 jobs:
   stale:
     runs-on: ubuntu-latest
-    if: github.repository_owner == 'shadcn-ui'
+    if: github.repository_owner == 'okayok-ai'
     steps:
       - uses: actions/stale@v9
         id: issue-stale
