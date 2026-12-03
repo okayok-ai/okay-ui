@@ -3829,5 +3829,7 @@
   "directory.registryMany": "registries",
   "theme.select": "Select a theme",
   "common.toggle": "Toggle",
-  "common.format": "Format:"
+  "common.format": "Format:",
+  "examples.table.paid": "Paid",
+  "examples.table.unpaid": "Unpaid"
 }

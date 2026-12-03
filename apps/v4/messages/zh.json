@@ -3829,5 +3829,7 @@
   "directory.registryMany": "个注册表",
   "theme.select": "选择主题",
   "common.toggle": "切换",
-  "common.format": "格式："
+  "common.format": "格式：",
+  "examples.table.paid": "已支付",
+  "examples.table.unpaid": "未支付"
 }

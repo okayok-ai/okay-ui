@@ -94,6 +94,14 @@ export default function TableExample() {
   )
 }
 
+
+function invoiceStatus(status: string, t: (key: string) => string) {
+  if (status === "Paid") return t("examples.table.paid")
+  if (status === "Pending") return t("ui.invoice.pending")
+  if (status === "Unpaid") return t("examples.table.unpaid")
+  return status
+}
+
 function TableBasic() {
   const { t } = useTranslations()
   return (
@@ -112,7 +120,7 @@ function TableBasic() {
           {invoices.slice(0, 3).map((invoice) => (
             <TableRow key={invoice.invoice}>
               <TableCell className="font-medium">{invoice.invoice}</TableCell>
-              <TableCell>{invoice.paymentStatus}</TableCell>
+              <TableCell>{invoiceStatus(invoice.paymentStatus, t)}</TableCell>
               <TableCell>
                 {invoice.paymentMethod === "Credit Card"
                   ? t("examples.phrase.p003")
@@ -147,7 +155,7 @@ function TableWithFooter() {
           {invoices.slice(0, 3).map((invoice) => (
             <TableRow key={invoice.invoice}>
               <TableCell className="font-medium">{invoice.invoice}</TableCell>
-              <TableCell>{invoice.paymentStatus}</TableCell>
+              <TableCell>{invoiceStatus(invoice.paymentStatus, t)}</TableCell>
               <TableCell>
                 {invoice.paymentMethod === "Credit Card"
                   ? t("examples.phrase.p003")
@@ -436,7 +444,7 @@ function TableWithSelect() {
                   </SelectContent>
                 </Select>
               </TableCell>
-              <TableCell>{item.status}</TableCell>
+              <TableCell>{invoiceStatus(item.status, t)}</TableCell>
             </TableRow>
           ))}
         </TableBody>
