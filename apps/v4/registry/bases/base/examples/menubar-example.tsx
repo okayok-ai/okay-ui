@@ -64,15 +64,15 @@ function MenubarBasic() {
           <MenubarTrigger>{t("examples.file")}</MenubarTrigger>
           <MenubarContent>
             <MenubarItem>
-              New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+              {t("visitor.newTab")} <MenubarShortcut>⌘T</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
-              New Window <MenubarShortcut>⌘N</MenubarShortcut>
+              {t("visitor.newWindow")} <MenubarShortcut>⌘N</MenubarShortcut>
             </MenubarItem>
             <MenubarItem disabled>{t("examples.menubar.newIncognitoWindow")}</MenubarItem>
             <MenubarSeparator />
             <MenubarItem>
-              Print... <MenubarShortcut>⌘P</MenubarShortcut>
+              {t("visitor.print")} <MenubarShortcut>⌘P</MenubarShortcut>
             </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
@@ -80,10 +80,10 @@ function MenubarBasic() {
           <MenubarTrigger>{t("examples.edit")}</MenubarTrigger>
           <MenubarContent>
             <MenubarItem>
-              Undo <MenubarShortcut>⌘Z</MenubarShortcut>
+              {t("create.undo")} <MenubarShortcut>⌘Z</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
-              Redo <MenubarShortcut>⇧⌘Z</MenubarShortcut>
+              {t("create.redo")} <MenubarShortcut>⇧⌘Z</MenubarShortcut>
             </MenubarItem>
             <MenubarSeparator />
             <MenubarItem>{t("examples.shared.cut")}</MenubarItem>
@@ -144,12 +144,12 @@ function MenubarWithSubmenu() {
               <MenubarSubContent>
                 <MenubarItem>{t("examples.menubar.emailLink")}</MenubarItem>
                 <MenubarItem>{t("examples.menubar.messages")}</MenubarItem>
-                <MenubarItem>Notes</MenubarItem>
+                <MenubarItem>{t("examples.menubar.notes")}</MenubarItem>
               </MenubarSubContent>
             </MenubarSub>
             <MenubarSeparator />
             <MenubarItem>
-              Print... <MenubarShortcut>⌘P</MenubarShortcut>
+              {t("visitor.print")} <MenubarShortcut>⌘P</MenubarShortcut>
             </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
@@ -157,10 +157,10 @@ function MenubarWithSubmenu() {
           <MenubarTrigger>{t("examples.edit")}</MenubarTrigger>
           <MenubarContent>
             <MenubarItem>
-              Undo <MenubarShortcut>⌘Z</MenubarShortcut>
+              {t("create.undo")} <MenubarShortcut>⌘Z</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
-              Redo <MenubarShortcut>⇧⌘Z</MenubarShortcut>
+              {t("create.redo")} <MenubarShortcut>⇧⌘Z</MenubarShortcut>
             </MenubarItem>
             <MenubarSeparator />
             <MenubarSub>
@@ -196,10 +196,10 @@ function MenubarWithCheckboxes() {
             </MenubarCheckboxItem>
             <MenubarSeparator />
             <MenubarItem inset>
-              Reload <MenubarShortcut>⌘R</MenubarShortcut>
+              {t("examples.reload")} <MenubarShortcut>⌘R</MenubarShortcut>
             </MenubarItem>
             <MenubarItem disabled inset>
-              Force Reload <MenubarShortcut>⇧⌘R</MenubarShortcut>
+              {t("visitor.forceReload")} <MenubarShortcut>⇧⌘R</MenubarShortcut>
             </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
@@ -268,7 +268,7 @@ function MenubarWithIcons() {
                 phosphor="FileIcon"
                 remixicon="RiFileLine"
               />
-              New File <MenubarShortcut>⌘N</MenubarShortcut>
+              {t("examples.command.newFile")} <MenubarShortcut>⌘N</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
               <IconPlaceholder
@@ -289,7 +289,7 @@ function MenubarWithIcons() {
                 phosphor="FloppyDiskIcon"
                 remixicon="RiSaveLine"
               />
-              Save <MenubarShortcut>⌘S</MenubarShortcut>
+              {t("examples.save")} <MenubarShortcut>⌘S</MenubarShortcut>
             </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
@@ -345,13 +345,13 @@ function MenubarWithShortcuts() {
           <MenubarTrigger>{t("examples.file")}</MenubarTrigger>
           <MenubarContent>
             <MenubarItem>
-              New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+              {t("visitor.newTab")} <MenubarShortcut>⌘T</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
-              New Window <MenubarShortcut>⌘N</MenubarShortcut>
+              {t("visitor.newWindow")} <MenubarShortcut>⌘N</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
-              Print... <MenubarShortcut>⌘P</MenubarShortcut>
+              {t("visitor.print")} <MenubarShortcut>⌘P</MenubarShortcut>
             </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
@@ -359,20 +359,20 @@ function MenubarWithShortcuts() {
           <MenubarTrigger>{t("examples.edit")}</MenubarTrigger>
           <MenubarContent>
             <MenubarItem>
-              Undo <MenubarShortcut>⌘Z</MenubarShortcut>
+              {t("create.undo")} <MenubarShortcut>⌘Z</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
-              Redo <MenubarShortcut>⇧⌘Z</MenubarShortcut>
+              {t("create.redo")} <MenubarShortcut>⇧⌘Z</MenubarShortcut>
             </MenubarItem>
             <MenubarSeparator />
             <MenubarItem>
-              Cut <MenubarShortcut>⌘X</MenubarShortcut>
+              {t("examples.shared.cut")} <MenubarShortcut>⌘X</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
-              Copy <MenubarShortcut>⌘C</MenubarShortcut>
+              {t("common.copy")} <MenubarShortcut>⌘C</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
-              Paste <MenubarShortcut>⌘V</MenubarShortcut>
+              {t("examples.shared.paste")} <MenubarShortcut>⌘V</MenubarShortcut>
             </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
@@ -397,7 +397,7 @@ function MenubarFormat() {
                 phosphor="TextBIcon"
                 remixicon="RiBold"
               />
-              Bold <MenubarShortcut>⌘B</MenubarShortcut>
+              {t("examples.toggleGroup.bold")} <MenubarShortcut>⌘B</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
               <IconPlaceholder
@@ -407,7 +407,7 @@ function MenubarFormat() {
                 phosphor="TextItalicIcon"
                 remixicon="RiItalic"
               />
-              Italic <MenubarShortcut>⌘I</MenubarShortcut>
+              {t("ui.italic")} <MenubarShortcut>⌘I</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
               <IconPlaceholder
@@ -417,7 +417,7 @@ function MenubarFormat() {
                 phosphor="TextUnderlineIcon"
                 remixicon="RiUnderline"
               />
-              Underline <MenubarShortcut>⌘U</MenubarShortcut>
+              {t("ui.underline")} <MenubarShortcut>⌘U</MenubarShortcut>
             </MenubarItem>
             <MenubarSeparator />
             <MenubarCheckboxItem checked>{t("examples.menubar.strikethrough")}</MenubarCheckboxItem>
@@ -427,8 +427,8 @@ function MenubarFormat() {
         <MenubarMenu>
           <MenubarTrigger>{t("examples.view")}</MenubarTrigger>
           <MenubarContent>
-            <MenubarCheckboxItem>Show Ruler</MenubarCheckboxItem>
-            <MenubarCheckboxItem checked>Show Grid</MenubarCheckboxItem>
+            <MenubarCheckboxItem>{t("examples.menubar.showRuler")}</MenubarCheckboxItem>
+            <MenubarCheckboxItem checked>{t("examples.menubar.showGrid")}</MenubarCheckboxItem>
             <MenubarSeparator />
             <MenubarItem inset>{t("examples.command.zoomIn")}</MenubarItem>
             <MenubarItem inset>{t("examples.command.zoomOut")}</MenubarItem>
@@ -456,12 +456,12 @@ function MenubarInsert() {
                   phosphor="ImageIcon"
                   remixicon="RiImageLine"
                 />
-                Media
+                {t("examples.menubar.media")}
               </MenubarSubTrigger>
               <MenubarSubContent>
                 <MenubarItem>{t("ui.image")}</MenubarItem>
-                <MenubarItem>Video</MenubarItem>
-                <MenubarItem>Audio</MenubarItem>
+                <MenubarItem>{t("examples.menubar.video")}</MenubarItem>
+                <MenubarItem>{t("examples.menubar.audio")}</MenubarItem>
               </MenubarSubContent>
             </MenubarSub>
             <MenubarSeparator />
@@ -473,7 +473,7 @@ function MenubarInsert() {
                 phosphor="LinkIcon"
                 remixicon="RiLinksLine"
               />
-              Link <MenubarShortcut>⌘K</MenubarShortcut>
+              {t("examples.link")} <MenubarShortcut>⌘K</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
               <IconPlaceholder
@@ -483,12 +483,12 @@ function MenubarInsert() {
                 phosphor="TableIcon"
                 remixicon="RiTableLine"
               />
-              Table
+              {t("examples.menubar.table")}
             </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
         <MenubarMenu>
-          <MenubarTrigger>Tools</MenubarTrigger>
+          <MenubarTrigger>{t("examples.menubar.tools")}</MenubarTrigger>
           <MenubarContent className="w-44">
             <MenubarItem>
               <IconPlaceholder
@@ -498,7 +498,7 @@ function MenubarInsert() {
                 phosphor="MagnifyingGlassIcon"
                 remixicon="RiSearchLine"
               />
-              Find & Replace <MenubarShortcut>⌘F</MenubarShortcut>
+              {t("examples.menubar.findReplace")} <MenubarShortcut>⌘F</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
               <IconPlaceholder
@@ -508,7 +508,7 @@ function MenubarInsert() {
                 phosphor="CheckIcon"
                 remixicon="RiCheckLine"
               />
-              Spell Check
+              {t("examples.menubar.spellCheck")}
             </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
@@ -533,7 +533,7 @@ function MenubarDestructive() {
                 phosphor="FileIcon"
                 remixicon="RiFileLine"
               />
-              New File <MenubarShortcut>⌘N</MenubarShortcut>
+              {t("examples.command.newFile")} <MenubarShortcut>⌘N</MenubarShortcut>
             </MenubarItem>
             <MenubarItem>
               <IconPlaceholder
@@ -554,7 +554,7 @@ function MenubarDestructive() {
                 phosphor="TrashIcon"
                 remixicon="RiDeleteBinLine"
               />
-              Delete File <MenubarShortcut>⌘⌫</MenubarShortcut>
+              {t("examples.menubar.deleteFile")} <MenubarShortcut>⌘⌫</MenubarShortcut>
             </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
@@ -687,10 +687,10 @@ function MenubarInDialog() {
               <MenubarTrigger>{t("examples.edit")}</MenubarTrigger>
               <MenubarContent>
                 <MenubarItem>
-                  Undo <MenubarShortcut>⌘Z</MenubarShortcut>
+                  {t("create.undo")} <MenubarShortcut>⌘Z</MenubarShortcut>
                 </MenubarItem>
                 <MenubarItem>
-                  Redo <MenubarShortcut>⇧⌘Z</MenubarShortcut>
+                  {t("create.redo")} <MenubarShortcut>⇧⌘Z</MenubarShortcut>
                 </MenubarItem>
               </MenubarContent>
             </MenubarMenu>
@@ -745,7 +745,7 @@ function MenubarWithInset() {
                 checked={showBookmarks}
                 onCheckedChange={setShowBookmarks}
               >
-                Bookmarks
+                {t("examples.menubar.bookmarks")}
               </MenubarCheckboxItem>
               <MenubarCheckboxItem
                 inset

@@ -3856,5 +3856,17 @@
   "examples.option.developer": "Developer",
   "examples.option.designer": "Designer",
   "examples.option.manager": "Manager",
-  "examples.option.orange": "Orange"
+  "examples.option.orange": "Orange",
+  "examples.menubar.notes": "Notes",
+  "examples.menubar.video": "Video",
+  "examples.menubar.audio": "Audio",
+  "examples.menubar.showRuler": "Show Ruler",
+  "examples.menubar.showGrid": "Show Grid",
+  "examples.menubar.media": "Media",
+  "examples.menubar.tools": "Tools",
+  "examples.menubar.table": "Table",
+  "examples.menubar.findReplace": "Find & Replace",
+  "examples.menubar.spellCheck": "Spell Check",
+  "examples.menubar.deleteFile": "Delete File",
+  "examples.menubar.bookmarks": "Bookmarks"
 }

@@ -3856,5 +3856,17 @@
   "examples.option.developer": "开发者",
   "examples.option.designer": "设计师",
   "examples.option.manager": "经理",
-  "examples.option.orange": "橙子"
+  "examples.option.orange": "橙子",
+  "examples.menubar.notes": "笔记",
+  "examples.menubar.video": "视频",
+  "examples.menubar.audio": "音频",
+  "examples.menubar.showRuler": "显示标尺",
+  "examples.menubar.showGrid": "显示网格",
+  "examples.menubar.media": "媒体",
+  "examples.menubar.tools": "工具",
+  "examples.menubar.table": "表格",
+  "examples.menubar.findReplace": "查找和替换",
+  "examples.menubar.spellCheck": "拼写检查",
+  "examples.menubar.deleteFile": "删除文件",
+  "examples.menubar.bookmarks": "书签"
 }
