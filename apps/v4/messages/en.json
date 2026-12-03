@@ -3848,5 +3848,13 @@
   "examples.word.w3": "Australia",
   "examples.country.mexico": "Mexico",
   "examples.country.france": "France",
-  "examples.country.germany": "Germany"
+  "examples.country.germany": "Germany",
+  "examples.option.inactive": "Inactive",
+  "examples.option.hours": "Hours",
+  "examples.option.days": "Days",
+  "examples.option.weeks": "Weeks",
+  "examples.option.developer": "Developer",
+  "examples.option.designer": "Designer",
+  "examples.option.manager": "Manager",
+  "examples.option.orange": "Orange"
 }

@@ -952,7 +952,7 @@ function HorizontalFields() {
               <SelectGroup>
                 <SelectItem value="apple">{t("homeCards.apple")}</SelectItem>
                 <SelectItem value="banana">{t("homeCards.banana")}</SelectItem>
-                <SelectItem value="orange">Orange</SelectItem>
+                <SelectItem value="orange">{t("examples.option.orange")}</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>

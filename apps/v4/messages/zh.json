@@ -3848,5 +3848,13 @@
   "examples.word.w3": "澳大利亚",
   "examples.country.mexico": "墨西哥",
   "examples.country.france": "法国",
-  "examples.country.germany": "德国"
+  "examples.country.germany": "德国",
+  "examples.option.inactive": "未激活",
+  "examples.option.hours": "小时",
+  "examples.option.days": "天",
+  "examples.option.weeks": "周",
+  "examples.option.developer": "开发者",
+  "examples.option.designer": "设计师",
+  "examples.option.manager": "经理",
+  "examples.option.orange": "橙子"
 }

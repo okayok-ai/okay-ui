@@ -607,9 +607,9 @@ function FormExample() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectGroup>
-                        <SelectItem value="developer">Developer</SelectItem>
-                        <SelectItem value="designer">Designer</SelectItem>
-                        <SelectItem value="manager">Manager</SelectItem>
+                        <SelectItem value="developer">{t("examples.option.developer")}</SelectItem>
+                        <SelectItem value="designer">{t("examples.option.designer")}</SelectItem>
+                        <SelectItem value="manager">{t("examples.option.manager")}</SelectItem>
                         <SelectItem value="other">{t("charts.label.other")}</SelectItem>
                       </SelectGroup>
                     </SelectContent>

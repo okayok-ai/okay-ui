@@ -433,9 +433,9 @@ function ButtonGroupWithSelectAndInput() {
           </SelectTrigger>
           <SelectContent align="start">
             <SelectGroup>
-              <SelectItem value="hours">Hours</SelectItem>
-              <SelectItem value="days">Days</SelectItem>
-              <SelectItem value="weeks">Weeks</SelectItem>
+              <SelectItem value="hours">{t("examples.option.hours")}</SelectItem>
+              <SelectItem value="days">{t("examples.option.days")}</SelectItem>
+              <SelectItem value="weeks">{t("examples.option.weeks")}</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>
