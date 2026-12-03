@@ -237,7 +237,7 @@ function ButtonGroupWithDropdown() {
                     phosphor="TrashIcon"
                     remixicon="RiDeleteBinLine"
                   />
-                  Delete Conversation
+                  {t("examples.item.deleteConversation")}
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>

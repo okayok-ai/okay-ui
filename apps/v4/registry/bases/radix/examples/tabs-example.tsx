@@ -210,13 +210,13 @@ function TabsWithContent() {
         </TabsList>
         <div className="border style-vega:rounded-lg style-vega:p-6 style-nova:rounded-lg style-nova:p-4 style-lyra:rounded-none style-lyra:p-4 style-maia:rounded-xl style-maia:p-6 style-mira:rounded-md style-mira:p-4 style-luma:rounded-xl style-luma:p-6 style-sera:rounded-none style-sera:p-6 style-rhea:rounded-xl style-rhea:p-6">
           <TabsContent value="account">
-            Manage your account preferences and profile information.
+            {t("examples.item.manageAccount")}
           </TabsContent>
           <TabsContent value="password">
-            Update your password to keep your account secure.
+            {t("examples.item.updatePassword")}
           </TabsContent>
           <TabsContent value="notifications">
-            Configure how you receive notifications and alerts.
+            {t("examples.item.configureNotifications")}
           </TabsContent>
         </div>
       </Tabs>
@@ -236,13 +236,13 @@ function TabsLineWithContent() {
         </TabsList>
         <div className="border style-vega:rounded-lg style-vega:p-6 style-nova:rounded-lg style-nova:p-4 style-lyra:rounded-none style-lyra:p-4 style-maia:rounded-xl style-maia:p-6 style-mira:rounded-md style-mira:p-4 style-luma:rounded-xl style-luma:p-6 style-sera:rounded-none style-sera:p-6 style-rhea:rounded-xl style-rhea:p-6">
           <TabsContent value="account">
-            Manage your account preferences and profile information.
+            {t("examples.item.manageAccount")}
           </TabsContent>
           <TabsContent value="password">
-            Update your password to keep your account secure.
+            {t("examples.item.updatePassword")}
           </TabsContent>
           <TabsContent value="notifications">
-            Configure how you receive notifications and alerts.
+            {t("examples.item.configureNotifications")}
           </TabsContent>
         </div>
       </Tabs>
@@ -302,13 +302,13 @@ function TabsWithDropdown() {
 
         <div className="border style-vega:rounded-lg style-vega:p-6 style-nova:rounded-lg style-nova:p-4 style-lyra:rounded-none style-lyra:p-4 style-maia:rounded-xl style-maia:p-6 style-mira:rounded-md style-mira:p-4 style-luma:rounded-xl style-luma:p-6 style-sera:rounded-none style-sera:p-6 style-rhea:rounded-xl style-rhea:p-6">
           <TabsContent value="overview">
-            View your dashboard metrics and key performance indicators.
+            {t("examples.item.viewDashboard")}
           </TabsContent>
           <TabsContent value="analytics">
-            Detailed analytics and insights about your data.
+            {t("examples.item.detailedAnalytics")}
           </TabsContent>
           <TabsContent value="reports">
-            Generate and view custom reports.
+            {t("examples.item.customReports")}
           </TabsContent>
         </div>
       </Tabs>
@@ -328,14 +328,14 @@ function TabsVertical() {
         </TabsList>
         <div className="border style-vega:rounded-lg style-vega:p-6 style-nova:rounded-lg style-nova:p-4 style-lyra:rounded-none style-lyra:p-4 style-maia:rounded-xl style-maia:p-6 style-mira:rounded-md style-mira:p-4 style-luma:rounded-xl style-luma:p-6 style-sera:rounded-none style-sera:p-6 style-rhea:rounded-xl style-rhea:p-6">
           <TabsContent value="account">
-            Manage your account preferences and profile information.
+            {t("examples.item.manageAccount")}
           </TabsContent>
           <TabsContent value="password">
-            Update your password to keep your account secure. Use a strong
+            {t("examples.item.updatePassword")} Use a strong
             password with a mix of letters, numbers, and symbols.
           </TabsContent>
           <TabsContent value="notifications">
-            Configure how you receive notifications and alerts. Choose which
+            {t("examples.item.configureNotifications")} Choose which
             types of notifications you want to receive and how you want to
             receive them.
           </TabsContent>
@@ -362,13 +362,13 @@ function TabsWithInputAndButton() {
         </div>
         <div className="border style-vega:rounded-lg style-vega:p-6 style-nova:rounded-lg style-nova:p-4 style-lyra:rounded-none style-lyra:p-4 style-maia:rounded-xl style-maia:p-6 style-mira:rounded-md style-mira:p-4 style-luma:rounded-xl style-luma:p-6 style-sera:rounded-none style-sera:p-6 style-rhea:rounded-xl style-rhea:p-6">
           <TabsContent value="overview">
-            View your dashboard metrics and key performance indicators.
+            {t("examples.item.viewDashboard")}
           </TabsContent>
           <TabsContent value="analytics">
-            Detailed analytics and insights about your data.
+            {t("examples.item.detailedAnalytics")}
           </TabsContent>
           <TabsContent value="reports">
-            Generate and view custom reports.
+            {t("examples.item.customReports")}
           </TabsContent>
         </div>
       </Tabs>

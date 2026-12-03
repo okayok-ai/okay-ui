@@ -87,7 +87,7 @@ function InputFields() {
         <Field>
           <FieldLabel htmlFor="input-desc-first">{t("examples.item.emailAddress")}</FieldLabel>
           <FieldDescription>
-            We&apos;ll never share your email with anyone.
+            {t("examples.item.neverShareEmail")}
           </FieldDescription>
           <Input
             id="input-desc-first"
@@ -132,7 +132,7 @@ function InputFields() {
           </FieldDescription>
         </Field>
         <Field data-disabled>
-          <FieldLabel htmlFor="input-disabled-field">Disabled Field</FieldLabel>
+          <FieldLabel htmlFor="input-disabled-field">{t("examples.item.disabledField")}</FieldLabel>
           <Input id="input-disabled-field" placeholder="Cannot edit" disabled />
           <FieldDescription>{t("examples.input.fieldCurrentlyDisabled")}</FieldDescription>
         </Field>
@@ -190,7 +190,7 @@ function TextareaFields() {
         </Field>
         <Field data-disabled>
           <FieldLabel htmlFor="textarea-disabled-field">
-            Disabled Field
+            {t("examples.item.disabledField")}
           </FieldLabel>
           <Textarea
             id="textarea-disabled-field"
@@ -269,13 +269,13 @@ function SelectFields() {
             </SelectContent>
           </Select>
           <FieldDescription>
-            Select the country where you currently reside.
+            {t("examples.item.selectResidence")}
           </FieldDescription>
         </Field>
         <Field>
           <FieldLabel htmlFor="select-timezone">{t("examples.combobox.timezone")}</FieldLabel>
           <FieldDescription>
-            Choose your local timezone for accurate scheduling.
+            {t("examples.item.chooseTimezone")}
           </FieldDescription>
           <Select placeholder="Select timezone">
             <SelectTrigger id="select-timezone">
@@ -314,7 +314,7 @@ function SelectFields() {
         </Field>
         <Field data-disabled>
           <FieldLabel htmlFor="select-disabled-field">
-            Disabled Field
+            {t("examples.item.disabledField")}
           </FieldLabel>
           <Select placeholder="Cannot select" isDisabled>
             <SelectTrigger id="select-disabled-field">
@@ -364,13 +364,13 @@ function NativeSelectFields() {
             <NativeSelectOption value="ca">{t("examples.input.canada")}</NativeSelectOption>
           </NativeSelect>
           <FieldDescription>
-            Select the country where you currently reside.
+            {t("examples.item.selectResidence")}
           </FieldDescription>
         </Field>
         <Field>
           <FieldLabel htmlFor="native-select-timezone">{t("examples.combobox.timezone")}</FieldLabel>
           <FieldDescription>
-            Choose your local timezone for accurate scheduling.
+            {t("examples.item.chooseTimezone")}
           </FieldDescription>
           <NativeSelect id="native-select-timezone">
             <NativeSelectOption value="">Select timezone</NativeSelectOption>
@@ -418,7 +418,7 @@ function NativeSelectFields() {
         </Field>
         <Field data-disabled>
           <FieldLabel htmlFor="native-select-disabled-field">
-            Disabled Field
+            {t("examples.item.disabledField")}
           </FieldLabel>
           <NativeSelect id="native-select-disabled-field" disabled>
             <NativeSelectOption value="">Cannot select</NativeSelectOption>

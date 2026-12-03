@@ -39,6 +39,8 @@ export default function BubbleExample() {
 }
 
 function BubbleVariants() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Variants">
       <div className="flex w-full max-w-md flex-col gap-8">
@@ -82,7 +84,7 @@ function BubbleVariants() {
             <span className="whitespace-pre-wrap">
               {`Ghost bubbles work for assistant text and other content that should not be framed.
 
-This is perfect for assistant messages that should not have a frame and can take the full width of the container.
+{t("examples.item.assistantFullWidth")}
 
 Ghost bubbles are full width and can take the full width of the container.
 `}
@@ -163,6 +165,8 @@ I also recommend keeping the change in the style file instead of the primitive s
 const previewLength = 180
 
 function BubbleCollapsible() {
+  const { t } = useTranslations()
+
   const [open, setOpen] = React.useState(false)
   const isLong = text.length > previewLength
   const preview = `${text.slice(0, previewLength)}...`
@@ -203,7 +207,7 @@ function BubbleCollapsible() {
             <span className="whitespace-pre-wrap">
               {`Ghost bubbles work for assistant text and other content that should not be framed.
 
-This is perfect for assistant messages that should not have a frame and can take the full width of the container.
+{t("examples.item.assistantFullWidth")}
 
 Use this for content that needs the whole row.`}
             </span>

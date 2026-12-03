@@ -34,7 +34,7 @@ function TooltipBasic() {
     <Example title={t("visitor.basic")}>
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline" className="w-fit" />}>
-          Show Tooltip
+          {t("examples.item.showTooltip")}
         </TooltipTrigger>
         <TooltipContent>
           <p>{t("examples.tooltip.addToLibrary")}</p>
@@ -94,11 +94,13 @@ function TooltipWithIcon() {
 }
 
 function TooltipLongContent() {
+  const { t } = useTranslations()
+
   return (
     <Example title="Long Content">
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline" className="w-fit" />}>
-          Show Tooltip
+          {t("examples.item.showTooltip")}
         </TooltipTrigger>
         <TooltipContent>
           To learn more about how this works, check out the docs. If you have

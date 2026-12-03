@@ -236,7 +236,7 @@ function InputForm() {
               placeholder="john@example.com"
             />
             <FieldDescription>
-              We&apos;ll never share your email with anyone.
+              {t("examples.item.neverShareEmail")}
             </FieldDescription>
           </Field>
           <div className="grid grid-cols-2 gap-4">

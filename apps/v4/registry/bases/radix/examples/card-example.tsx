@@ -304,7 +304,7 @@ function CardWithImage() {
         <CardHeader>
           <CardTitle>{t("examples.item.beautifulLandscape")}</CardTitle>
           <CardDescription>
-            A stunning view that captures the essence of natural beauty.
+            {t("examples.item.stunningView")}
           </CardDescription>
         </CardHeader>
         <CardFooter>
@@ -340,7 +340,7 @@ function CardWithImageSmall() {
         <CardHeader>
           <CardTitle>{t("examples.item.beautifulLandscape")}</CardTitle>
           <CardDescription>
-            A stunning view that captures the essence of natural beauty.
+            {t("examples.item.stunningView")}
           </CardDescription>
         </CardHeader>
         <CardFooter>
@@ -385,8 +385,10 @@ function CardHeaderWithBorder() {
 }
 
 function CardFooterWithBorder() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Footer with Border">
+    <Example title="{t("examples.item.footerWithBorder")}">
       <Card className="mx-auto w-full max-w-sm">
         <CardContent>
           <p>
@@ -396,7 +398,7 @@ function CardFooterWithBorder() {
         </CardContent>
         <CardFooter className="border-t">
           <Button variant="outline" className="w-full">
-            Footer with Border
+            {t("examples.item.footerWithBorder")}
           </Button>
         </CardFooter>
       </Card>
@@ -482,8 +484,10 @@ function CardHeaderWithBorderSmall() {
 }
 
 function CardFooterWithBorderSmall() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Footer with Border (Small)">
+    <Example title="{t("examples.item.footerWithBorder")} (Small)">
       <Card size="sm" className="mx-auto w-full max-w-sm">
         <CardContent>
           <p>
@@ -493,7 +497,7 @@ function CardFooterWithBorderSmall() {
         </CardContent>
         <CardFooter className="border-t">
           <Button variant="outline" size="sm" className="w-full">
-            Footer with Border
+            {t("examples.item.footerWithBorder")}
           </Button>
         </CardFooter>
       </Card>

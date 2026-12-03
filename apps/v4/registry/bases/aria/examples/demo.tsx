@@ -392,7 +392,7 @@ export function Demo() {
                       <DropdownMenuSeparator />
                       <DropdownMenuGroup>
                         <DropdownMenuItem variant="destructive">
-                          Delete Conversation
+                          {t("examples.item.deleteConversation")}
                         </DropdownMenuItem>
                       </DropdownMenuGroup>
                     </DropdownMenu>
