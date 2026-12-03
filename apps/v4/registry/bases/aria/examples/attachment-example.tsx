@@ -51,7 +51,7 @@ function AttachmentFiles() {
     <Example title={t("ui.files")} className="gap-8">
       <div className="flex w-full flex-col gap-2">
         <div className="px-1 text-xs font-medium text-muted-foreground">
-          Horizontal
+          {t("examples.layout.horizontal")}
         </div>
         <div className="flex flex-col gap-3">
           <Attachment className="w-full">
@@ -136,7 +136,7 @@ function AttachmentFiles() {
       </div>
       <div className="flex w-full flex-col gap-2">
         <div className="px-1 text-xs font-medium text-muted-foreground">
-          Vertical
+          {t("examples.layout.vertical")}
         </div>
         <AttachmentGroup className="w-full">
           <Attachment orientation="vertical">
@@ -404,7 +404,7 @@ function AttachmentStates() {
     <Example title={t("examples.heading.h174")} className="gap-8">
       <div className="flex w-full flex-col gap-3">
         <div className="px-1 text-xs font-medium text-muted-foreground">
-          Horizontal
+          {t("examples.layout.horizontal")}
         </div>
         <div className="flex flex-col gap-2">
           <Attachment state="idle" className="w-full">
@@ -546,7 +546,7 @@ function AttachmentStates() {
       </div>
       <div className="flex w-full flex-col gap-3">
         <div className="px-1 text-xs font-medium text-muted-foreground">
-          Vertical
+          {t("examples.layout.vertical")}
         </div>
         <AttachmentGroup className="w-full">
           <Attachment state="idle" orientation="vertical">
@@ -695,7 +695,7 @@ function AttachmentImages() {
     <Example title={t("examples.heading.h175")} className="gap-8">
       <div className="flex w-full flex-col gap-3">
         <div className="px-1 text-xs font-medium text-muted-foreground">
-          Horizontal
+          {t("examples.layout.horizontal")}
         </div>
         <div className="flex flex-col gap-2">
           <Attachment className="w-full">
@@ -804,7 +804,7 @@ function AttachmentImages() {
       </div>
       <div className="flex w-full flex-col gap-2">
         <div className="px-1 text-xs font-medium text-muted-foreground">
-          Vertical
+          {t("examples.layout.vertical")}
         </div>
         <AttachmentGroup className="w-full">
           <Attachment orientation="vertical">
@@ -989,7 +989,7 @@ function AttachmentImageStates() {
     <Example title={t("examples.heading.h176")} className="gap-8">
       <div className="flex w-full flex-col gap-3">
         <div className="px-1 text-xs font-medium text-muted-foreground">
-          Horizontal
+          {t("examples.layout.horizontal")}
         </div>
         <div className="flex flex-col gap-2">
           <Attachment state="idle" className="w-full">
@@ -1120,7 +1120,7 @@ function AttachmentImageStates() {
       </div>
       <div className="flex w-full flex-col gap-2">
         <div className="px-1 text-xs font-medium text-muted-foreground">
-          Vertical
+          {t("examples.layout.vertical")}
         </div>
         <AttachmentGroup className="w-full">
           <Attachment state="idle" orientation="vertical">

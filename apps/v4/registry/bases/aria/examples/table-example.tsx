@@ -230,7 +230,7 @@ function TableWithBadges() {
             <TableCell className="font-medium">{t("examples.more.m005")}</TableCell>
             <TableCell>
               <span className="inline-flex items-center rounded-full bg-green-500/10 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400">
-                Completed
+                {t("examples.status.completed")}
               </span>
             </TableCell>
             <TableCell className="text-right">

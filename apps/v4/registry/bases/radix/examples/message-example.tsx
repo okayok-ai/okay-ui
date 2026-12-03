@@ -527,7 +527,7 @@ function MessageHeaderFooter() {
               </BubbleContent>
               <BubbleReactions>
                 <Button variant="ghost" size="xs">
-                  Thanks
+                  {t("examples.message.thanks")}
                 </Button>
               </BubbleReactions>
             </Bubble>
@@ -580,14 +580,13 @@ function MessageHeaderFooter() {
             </MessageHeader>
             <Bubble variant="destructive">
               <BubbleContent>
-                The old export link expires in 10 minutes. Regenerate before
-                sending this transcript externally.
+                {t("examples.message.exportExpires")}
               </BubbleContent>
             </Bubble>
             <MessageFooter className="gap-2">
               <span>{t("examples.more.m066")}</span>
               <Button variant="destructive" size="xs">
-                Regenerate
+                {t("examples.message.regenerate")}
               </Button>
             </MessageFooter>
           </MessageContent>

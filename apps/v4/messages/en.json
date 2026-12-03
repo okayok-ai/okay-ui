@@ -3882,5 +3882,21 @@
   "examples.navigationMenu.tooltip": "Tooltip",
   "examples.navigationMenu.tooltipDescription": "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
   "examples.navigationMenu.simpleList": "Simple List",
-  "examples.dropdownMenu.checkboxes": "Checkboxes"
+  "examples.dropdownMenu.checkboxes": "Checkboxes",
+  "examples.layout.horizontal": "Horizontal",
+  "examples.layout.vertical": "Vertical",
+  "examples.layout.grid": "Grid",
+  "examples.buttonGroup.gpuSize": "GPU Size",
+  "examples.buttonGroup.uninstall": "Uninstall",
+  "examples.pagination.previous": "Previous",
+  "examples.pagination.next": "Next",
+  "examples.chart.line": "Line",
+  "examples.status.completed": "Completed",
+  "examples.status.active": "Active",
+  "examples.sort.newest": "Newest",
+  "examples.sort.oldest": "Oldest",
+  "examples.sort.popular": "Popular",
+  "examples.message.thanks": "Thanks",
+  "examples.message.regenerate": "Regenerate",
+  "examples.message.exportExpires": "The old export link expires in 10 minutes. Regenerate before sending this transcript externally."
 }

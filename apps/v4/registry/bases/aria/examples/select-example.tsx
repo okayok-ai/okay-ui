@@ -148,7 +148,7 @@ function SelectWithIcons() {
             phosphor="ChartLineIcon"
             remixicon="RiLineChartLine"
           />
-          Line
+          {t("examples.chart.line")}
         </>
       ),
       value: "line",

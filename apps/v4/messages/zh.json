@@ -3882,5 +3882,21 @@
   "examples.navigationMenu.tooltip": "工具提示",
   "examples.navigationMenu.tooltipDescription": "元素获得键盘焦点或鼠标悬停时，显示相关信息的弹出层。",
   "examples.navigationMenu.simpleList": "简单列表",
-  "examples.dropdownMenu.checkboxes": "复选框"
+  "examples.dropdownMenu.checkboxes": "复选框",
+  "examples.layout.horizontal": "水平",
+  "examples.layout.vertical": "垂直",
+  "examples.layout.grid": "网格",
+  "examples.buttonGroup.gpuSize": "显存大小",
+  "examples.buttonGroup.uninstall": "卸载",
+  "examples.pagination.previous": "上一页",
+  "examples.pagination.next": "下一页",
+  "examples.chart.line": "折线",
+  "examples.status.completed": "已完成",
+  "examples.status.active": "进行中",
+  "examples.sort.newest": "最新",
+  "examples.sort.oldest": "最早",
+  "examples.sort.popular": "热门",
+  "examples.message.thanks": "谢谢",
+  "examples.message.regenerate": "重新生成",
+  "examples.message.exportExpires": "旧的导出链接将在 10 分钟后失效。对外发送这份记录前，请先重新生成。"
 }

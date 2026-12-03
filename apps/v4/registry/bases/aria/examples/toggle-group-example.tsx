@@ -266,10 +266,10 @@ function ToggleGroupFilter() {
           {t("visitor.all")}
         </ToggleGroupItem>
         <ToggleGroupItem id="active" aria-label={t("examples.aria.a005")}>
-          Active
+          {t("examples.status.active")}
         </ToggleGroupItem>
         <ToggleGroupItem id="completed" aria-label={t("examples.aria.a006")}>
-          Completed
+          {t("examples.status.completed")}
         </ToggleGroupItem>
         <ToggleGroupItem id="archived" aria-label={t("ui.archived")}>
           {t("ui.archived")}
@@ -320,7 +320,7 @@ function ToggleGroupSort() {
             phosphor="ArrowDownIcon"
             remixicon="RiArrowDownLine"
           />
-          Newest
+          {t("examples.sort.newest")}
         </ToggleGroupItem>
         <ToggleGroupItem id="oldest" aria-label={t("examples.aria.a018")}>
           <IconPlaceholder
@@ -330,7 +330,7 @@ function ToggleGroupSort() {
             phosphor="ArrowUpIcon"
             remixicon="RiArrowUpLine"
           />
-          Oldest
+          {t("examples.sort.oldest")}
         </ToggleGroupItem>
         <ToggleGroupItem id="popular" aria-label={t("examples.aria.a021")}>
           <IconPlaceholder
@@ -340,7 +340,7 @@ function ToggleGroupSort() {
             phosphor="TrendUpIcon"
             remixicon="RiLineChartLine"
           />
-          Popular
+          {t("examples.sort.popular")}
         </ToggleGroupItem>
       </ToggleGroup>
     </Example>
@@ -374,7 +374,7 @@ function ToggleGroupWithInputAndSelect() {
         </Select>
         <ToggleGroup defaultSelectedKeys={["grid"]} variant="outline">
           <ToggleGroupItem id="grid" aria-label={t("examples.aria.a012")}>
-            Grid
+            {t("examples.layout.grid")}
           </ToggleGroupItem>
           <ToggleGroupItem id="list" aria-label={t("examples.aria.a016")}>
             {t("visitor.list")}
@@ -436,10 +436,10 @@ function ToggleGroupVerticalOutline() {
           {t("visitor.all")}
         </ToggleGroupItem>
         <ToggleGroupItem id="active" aria-label={t("examples.aria.a033")}>
-          Active
+          {t("examples.status.active")}
         </ToggleGroupItem>
         <ToggleGroupItem id="completed" aria-label={t("examples.aria.a036")}>
-          Completed
+          {t("examples.status.completed")}
         </ToggleGroupItem>
         <ToggleGroupItem id="archived" aria-label={t("examples.aria.a034")}>
           {t("ui.archived")}

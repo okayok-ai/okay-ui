@@ -110,7 +110,7 @@ function ButtonGroupWithText() {
         </ButtonGroup>
         <ButtonGroup>
           <ButtonGroupText render={<Label htmlFor="input-text" />}>
-            GPU Size
+            {t("examples.buttonGroup.gpuSize")}
           </ButtonGroupText>
           <Input
             id="input-text"
@@ -145,7 +145,7 @@ function ButtonGroupWithDropdown() {
             <DropdownMenuContent align="end">
               <DropdownMenuItem>{t("examples.status.s06")}</DropdownMenuItem>
               <DropdownMenuItem variant="destructive">
-                Uninstall
+                {t("examples.buttonGroup.uninstall")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -516,7 +516,7 @@ function ButtonGroupPagination() {
             remixicon="RiArrowLeftLine"
             data-icon="inline-start"
           />
-          Previous
+          {t("examples.pagination.previous")}
         </Button>
         <Button variant="outline" size="sm">
           1
@@ -534,7 +534,7 @@ function ButtonGroupPagination() {
           5
         </Button>
         <Button variant="outline" size="sm">
-          Next
+          {t("examples.pagination.next")}
           <IconPlaceholder
             lucide="ArrowRightIcon"
             tabler="IconArrowRight"

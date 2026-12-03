@@ -123,7 +123,7 @@ function SelectWithIcons() {
                   phosphor="ChartBarIcon"
                   remixicon="RiBarChartLine"
                 />
-                Line
+                {t("examples.chart.line")}
               </SelectItem>
               <SelectItem value="bar">
                 <IconPlaceholder
@@ -175,7 +175,7 @@ function SelectWithIcons() {
                   phosphor="ChartLineIcon"
                   remixicon="RiLineChartLine"
                 />
-                Line
+                {t("examples.chart.line")}
               </SelectItem>
               <SelectItem value="bar">
                 <IconPlaceholder
