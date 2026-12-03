@@ -278,7 +278,7 @@ function AttachmentFiles() {
 function AttachmentContentOnly() {
   const { t } = useTranslations()
   return (
-    <Example title="Content Only" className="gap-8">
+    <Example title={t("examples.heading.h173")} className="gap-8">
       <div className="flex w-full flex-col gap-2">
         <div className="px-1 text-xs font-medium text-muted-foreground">
           {t("examples.title")}
@@ -401,7 +401,7 @@ function AttachmentContentOnly() {
 function AttachmentStates() {
   const { t } = useTranslations()
   return (
-    <Example title="States" className="gap-8">
+    <Example title={t("examples.heading.h174")} className="gap-8">
       <div className="flex w-full flex-col gap-3">
         <div className="px-1 text-xs font-medium text-muted-foreground">
           Horizontal
@@ -689,8 +689,10 @@ function AttachmentStates() {
 }
 
 function AttachmentImages() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Images" className="gap-8">
+    <Example title={t("examples.heading.h175")} className="gap-8">
       <div className="flex w-full flex-col gap-3">
         <div className="px-1 text-xs font-medium text-muted-foreground">
           Horizontal
@@ -984,7 +986,7 @@ function AttachmentImages() {
 function AttachmentImageStates() {
   const { t } = useTranslations()
   return (
-    <Example title="Image States" className="gap-8">
+    <Example title={t("examples.heading.h176")} className="gap-8">
       <div className="flex w-full flex-col gap-3">
         <div className="px-1 text-xs font-medium text-muted-foreground">
           Horizontal
@@ -1304,8 +1306,10 @@ function AttachmentSizes() {
 }
 
 function AttachmentScrollableGroup() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Scrollable Group" className="gap-4">
+    <Example title={t("examples.heading.h177")} className="gap-4">
       <AttachmentGroup className="w-full">
         <Attachment className="w-64">
           <AttachmentMedia>
@@ -1544,7 +1548,7 @@ function AttachmentTriggers() {
   const [isVisible, setIsVisible] = React.useState(true)
 
   return (
-    <Example title="Triggers" className="gap-3">
+    <Example title={t("examples.heading.h178")} className="gap-3">
       {isVisible ? (
         <Attachment className="w-full">
           <AttachmentMedia>

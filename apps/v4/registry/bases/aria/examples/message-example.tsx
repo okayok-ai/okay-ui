@@ -500,7 +500,7 @@ Can you check if the users are being created?`}
 function MessageHeaderFooter() {
   const { t } = useTranslations()
   return (
-    <Example title="Header and Footer">
+    <Example title={t("examples.heading.h089")}>
       <div className="flex w-full max-w-md flex-col gap-12">
         <Message align="end">
           <MessageContent>
@@ -605,7 +605,7 @@ function MessageHeaderFooter() {
 function MessageAttachment() {
   const { t } = useTranslations()
   return (
-    <Example title="Attachment">
+    <Example title={t("examples.heading.h090")}>
       <div className="flex w-full max-w-sm flex-col gap-8">
         <Message align="end">
           <MessageContent>
@@ -682,7 +682,7 @@ function MessageAttachmentGroup() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Attachment Group">
+    <Example title={t("examples.heading.h091")}>
       <div className="flex w-full max-w-sm flex-col gap-8">
         <Message align="end">
           <MessageContent>

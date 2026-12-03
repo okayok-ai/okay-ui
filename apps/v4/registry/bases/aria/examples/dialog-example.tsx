@@ -254,7 +254,7 @@ function DialogChatSettings() {
   const [voice, setVoice] = React.useState("samantha")
 
   return (
-    <Example title="Chat Settings" className="items-center justify-center">
+    <Example title={t("examples.heading.h185")} className="items-center justify-center">
       <DialogTrigger>
         <Button variant="outline">{t("examples.more.m001")}</Button>
         <Dialog className="min-w-md">

@@ -73,7 +73,7 @@ function EmptyWithMutedBackground() {
   const { t } = useTranslations()
 
   return (
-    <Example title="With Muted Background">
+    <Example title={t("examples.heading.h188")}>
       <Empty className="bg-muted">
         <EmptyHeader>
           <EmptyTitle>{t("examples.more.m139")}</EmptyTitle>
@@ -102,7 +102,7 @@ function EmptyWithMutedBackground() {
 function EmptyWithBorder() {
   const { t } = useTranslations()
   return (
-    <Example title="With Border">
+    <Example title={t("examples.heading.h189")}>
       <Empty className="border">
         <EmptyHeader>
           <EmptyTitle>{t("ui.notFound.notFound404")}</EmptyTitle>
@@ -178,7 +178,7 @@ function EmptyWithIcon() {
 function EmptyWithMutedBackgroundAlt() {
   const { t } = useTranslations()
   return (
-    <Example title="With Muted Background Alt">
+    <Example title={t("examples.heading.h190")}>
       <Empty className="bg-muted/50">
         <EmptyHeader>
           <EmptyTitle>{t("ui.notFound.notFound404")}</EmptyTitle>

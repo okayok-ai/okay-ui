@@ -33,8 +33,10 @@ export default function ProgressExample() {
 }
 
 function ProgressValues() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Progress Bar">
+    <Example title={t("examples.heading.h002")}>
       <div className="flex w-full flex-col gap-4">
         <Progress value={0} />
         <Progress value={25} className="w-full" />
@@ -83,6 +85,8 @@ function ProgressControlled() {
 }
 
 function FileUploadList() {
+  const { t } = useTranslations()
+
   const files = React.useMemo(
     () => [
       {
@@ -114,7 +118,7 @@ function FileUploadList() {
   )
 
   return (
-    <Example title="File Upload List">
+    <Example title={t("examples.heading.h003")}>
       <ItemGroup>
         {files.map((file) => (
           <Item key={file.id} size="xs" className="px-0">

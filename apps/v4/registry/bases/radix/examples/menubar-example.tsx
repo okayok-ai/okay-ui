@@ -210,7 +210,7 @@ function MenubarWithRadio() {
   const [theme, setTheme] = React.useState("system")
 
   return (
-    <Example title="With Radio">
+    <Example title={t("examples.heading.h202")}>
       <Menubar>
         <MenubarMenu>
           <MenubarTrigger>{t("examples.menubar.profiles")}</MenubarTrigger>

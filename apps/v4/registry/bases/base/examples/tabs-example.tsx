@@ -348,7 +348,7 @@ function TabsVertical() {
 function TabsWithInputAndButton() {
   const { t } = useTranslations()
   return (
-    <Example title="With Input and Button" containerClassName="col-span-full">
+    <Example title={t("examples.heading.h029")} containerClassName="col-span-full">
       <Tabs defaultValue="overview" className="mx-auto w-full max-w-lg">
         <div className="flex items-center gap-4">
           <TabsList>

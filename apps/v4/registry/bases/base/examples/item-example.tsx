@@ -301,7 +301,7 @@ function OutlineVariantItems() {
 function MutedVariantItems() {
   const { t } = useTranslations()
   return (
-    <Example title="Muted">
+    <Example title={t("examples.heading.h039")}>
       <Item variant="muted">
         <ItemContent>
           <ItemTitle>{t("examples.item.titleOnly")}</ItemTitle>
@@ -549,7 +549,7 @@ function DefaultVariantItemsSmall() {
 function OutlineVariantItemsSmall() {
   const { t } = useTranslations()
   return (
-    <Example title="Outline - Small">
+    <Example title={t("examples.heading.h040")}>
       <Item variant="outline" size="sm">
         <ItemContent>
           <ItemTitle>{t("examples.item.titleOnly")}</ItemTitle>
@@ -675,7 +675,7 @@ function OutlineVariantItemsSmall() {
 function MutedVariantItemsSmall() {
   const { t } = useTranslations()
   return (
-    <Example title="Muted - Small">
+    <Example title={t("examples.heading.h041")}>
       <Item variant="muted" size="sm">
         <ItemContent>
           <ItemTitle>{t("examples.item.titleOnly")}</ItemTitle>
@@ -927,7 +927,7 @@ function DefaultVariantItemsExtraSmall() {
 function OutlineVariantItemsExtraSmall() {
   const { t } = useTranslations()
   return (
-    <Example title="Outline - Extra Small">
+    <Example title={t("examples.heading.h042")}>
       <Item variant="outline" size="xs">
         <ItemContent>
           <ItemTitle>{t("examples.item.titleOnly")}</ItemTitle>
@@ -1053,7 +1053,7 @@ function OutlineVariantItemsExtraSmall() {
 function MutedVariantItemsExtraSmall() {
   const { t } = useTranslations()
   return (
-    <Example title="Muted - Extra Small">
+    <Example title={t("examples.heading.h043")}>
       <Item variant="muted" size="xs">
         <ItemContent>
           <ItemTitle>{t("examples.item.titleOnly")}</ItemTitle>
@@ -1246,7 +1246,7 @@ function DefaultLinkItems() {
 function OutlineLinkItems() {
   const { t } = useTranslations()
   return (
-    <Example title="Outline - asChild">
+    <Example title={t("examples.heading.h197")}>
       <ItemGroup>
         <Item variant="outline" render={<a href="#" />}>
           <ItemContent>
@@ -1313,7 +1313,7 @@ function OutlineLinkItems() {
 function MutedLinkItems() {
   const { t } = useTranslations()
   return (
-    <Example title="Muted - asChild">
+    <Example title={t("examples.heading.h044")}>
       <ItemGroup>
         <Item variant="muted" render={<a href="#" />}>
           <ItemContent>
@@ -1380,7 +1380,7 @@ function MutedLinkItems() {
 function DefaultItemGroup() {
   const { t } = useTranslations()
   return (
-    <Example title="ItemGroup">
+    <Example title={t("examples.heading.h045")}>
       <ItemGroup>
         <Item>
           <ItemContent>
@@ -1408,7 +1408,7 @@ function DefaultItemGroup() {
 function OutlineItemGroup() {
   const { t } = useTranslations()
   return (
-    <Example title="Outline - ItemGroup">
+    <Example title={t("examples.heading.h046")}>
       <ItemGroup>
         <Item variant="outline">
           <ItemMedia variant="icon">
@@ -1463,7 +1463,7 @@ function OutlineItemGroup() {
 function MutedItemGroup() {
   const { t } = useTranslations()
   return (
-    <Example title="Muted - ItemGroup">
+    <Example title={t("examples.heading.h047")}>
       <ItemGroup>
         <Item variant="muted">
           <ItemContent>
@@ -1506,7 +1506,7 @@ function MutedItemGroup() {
 function ItemSeparatorExample() {
   const { t } = useTranslations()
   return (
-    <Example title="ItemSeparator">
+    <Example title={t("examples.heading.h048")}>
       <ItemGroup>
         <Item variant="outline">
           <ItemMedia variant="icon">
@@ -1579,7 +1579,7 @@ function ItemSeparatorExample() {
 function ItemHeaderExamples() {
   const { t } = useTranslations()
   return (
-    <Example title="ItemHeader">
+    <Example title={t("examples.heading.h049")}>
       <Item>
         <ItemHeader>
           <span className="text-sm font-medium">{t("examples.more.m034")}</span>
@@ -1624,7 +1624,7 @@ function ItemFooterExamples() {
   const { t } = useTranslations()
 
   return (
-    <Example title="ItemFooter">
+    <Example title={t("examples.heading.h050")}>
       <Item>
         <ItemContent>
           <ItemTitle>{t("examples.more.m037")}</ItemTitle>
@@ -1672,7 +1672,7 @@ function ItemFooterExamples() {
 function ItemHeaderAndFooterExamples() {
   const { t } = useTranslations()
   return (
-    <Example title="ItemHeader + ItemFooter">
+    <Example title={t("examples.heading.h051")}>
       <Item>
         <ItemHeader>
           <span className="text-sm font-medium">{t("examples.more.m040")}</span>
@@ -1731,7 +1731,7 @@ function ItemHeaderAndFooterExamples() {
 function DefaultVariantItemsWithImage() {
   const { t } = useTranslations()
   return (
-    <Example title="Default - ItemMedia image">
+    <Example title={t("examples.heading.h052")}>
       <Item>
         <ItemMedia variant="image">
           <Image
@@ -1796,7 +1796,7 @@ function DefaultVariantItemsWithImage() {
 function OutlineVariantItemsWithImage() {
   const { t } = useTranslations()
   return (
-    <Example title="Outline - ItemMedia image">
+    <Example title={t("examples.heading.h053")}>
       <Item variant="outline">
         <ItemMedia variant="image">
           <Image
@@ -1861,7 +1861,7 @@ function OutlineVariantItemsWithImage() {
 function OutlineVariantItemsWithImageSmall() {
   const { t } = useTranslations()
   return (
-    <Example title="Outline - ItemMedia image - Small">
+    <Example title={t("examples.heading.h054")}>
       <Item variant="outline" size="sm">
         <ItemMedia variant="image">
           <Image
@@ -1926,7 +1926,7 @@ function OutlineVariantItemsWithImageSmall() {
 function OutlineVariantItemsWithImageExtraSmall() {
   const { t } = useTranslations()
   return (
-    <Example title="Outline - ItemMedia image - Extra Small">
+    <Example title={t("examples.heading.h055")}>
       <Item variant="outline" size="xs">
         <ItemMedia variant="image">
           <Image
@@ -1984,7 +1984,7 @@ function OutlineVariantItemsWithImageExtraSmall() {
 function MutedVariantItemsWithImage() {
   const { t } = useTranslations()
   return (
-    <Example title="Muted - ItemMedia image">
+    <Example title={t("examples.heading.h056")}>
       <Item variant="muted">
         <ItemMedia variant="image">
           <Image

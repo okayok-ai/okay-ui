@@ -51,7 +51,7 @@ export default function DrawerExample() {
 function DrawerDemo() {
   const { t } = useTranslations()
   return (
-    <Example title="Demo">
+    <Example title={t("examples.heading.h191")}>
       <div className="flex flex-wrap gap-2">
         <Drawer>
           <DrawerTrigger render={<Button variant="outline" />}>
@@ -133,7 +133,7 @@ function DrawerDemo() {
 function DrawerSwipeHandleExample() {
   const { t } = useTranslations()
   return (
-    <Example title="Swipe Handle">
+    <Example title={t("examples.heading.h192")}>
       <div className="flex flex-wrap gap-2">
         {DRAWER_SIDES.map((side) => (
           <Drawer key={side} swipeDirection={side} showSwipeHandle>
@@ -163,7 +163,7 @@ function DrawerSwipeHandleExample() {
 function DrawerCustomWidthAndHeight() {
   const { t } = useTranslations()
   return (
-    <Example title="Custom Width and Height">
+    <Example title={t("examples.heading.h193")}>
       <div className="flex flex-wrap gap-2">
         <Drawer swipeDirection="down">
           <DrawerTrigger render={<Button variant="outline" />}>
@@ -283,7 +283,7 @@ const DRAWER_SIDES = ["up", "right", "down", "left"] as const
 function DrawerPosition() {
   const { t } = useTranslations()
   return (
-    <Example title="Position">
+    <Example title={t("examples.heading.h194")}>
       <div className="flex flex-wrap gap-2">
         {DRAWER_SIDES.map((side) => (
           <Drawer key={side} swipeDirection={side}>
@@ -364,7 +364,7 @@ const SNAP_POINTS = ["31rem", 1]
 function DrawerSnapPoints() {
   const { t } = useTranslations()
   return (
-    <Example title="Snap Points">
+    <Example title={t("examples.heading.h195")}>
       <Drawer snapPoints={SNAP_POINTS} showSwipeHandle>
         <DrawerTrigger render={<Button variant="outline" />}>
           {t("visitor.openSnapDrawer")}
@@ -468,7 +468,7 @@ function DrawerNested() {
 function DrawerNonModal() {
   const { t } = useTranslations()
   return (
-    <Example title="Non Modal">
+    <Example title={t("examples.heading.h196")}>
       <Drawer modal={false} disablePointerDismissal swipeDirection="right">
         <DrawerTrigger render={<Button variant="outline" />}>
           Non Modal

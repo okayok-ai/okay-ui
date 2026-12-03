@@ -188,8 +188,10 @@ export default function CodeBlockExample() {
 }
 
 function CodeBlockPlain() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Plain">
+    <Example title={t("examples.heading.h116")}>
       <CodeBlock>
         <CodeBlockContent>{build}</CodeBlockContent>
       </CodeBlock>
@@ -198,8 +200,10 @@ function CodeBlockPlain() {
 }
 
 function CodeBlockWrap() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Wrap">
+    <Example title={t("examples.heading.h117")}>
       <CodeBlock>
         <CodeBlockContent wrap>{error}</CodeBlockContent>
       </CodeBlock>
@@ -208,10 +212,12 @@ function CodeBlockWrap() {
 }
 
 function CodeBlockLineNumbers() {
+  const { t } = useTranslations()
+
   const lines = useHighlightedCode(source, "ts")
 
   return (
-    <Example title="Line Numbers">
+    <Example title={t("examples.heading.h118")}>
       <CodeBlock>
         <CodeBlockContent lineNumbers>
           {lines.map((line, index) => (
@@ -267,13 +273,15 @@ function CodeBlockDestructive() {
 }
 
 function CodeBlockDiff() {
+  const { t } = useTranslations()
+
   const lines = useHighlightedCode(
     diff.map((line) => line.text).join("\n"),
     "tsx"
   )
 
   return (
-    <Example title="Diff">
+    <Example title={t("examples.heading.h119")}>
       <CodeBlock>
         <CodeBlockHeader>
           <CodeBlockTitle>components/greeting.tsx</CodeBlockTitle>
@@ -291,10 +299,12 @@ function CodeBlockDiff() {
 }
 
 function CodeBlockHighlightedLines() {
+  const { t } = useTranslations()
+
   const lines = useHighlightedCode(source, "ts")
 
   return (
-    <Example title="Highlighted Lines">
+    <Example title={t("examples.heading.h120")}>
       <CodeBlock>
         <CodeBlockContent lineNumbers>
           {lines.map((line, index) => (
@@ -331,10 +341,12 @@ function CodeBlockHeight() {
 }
 
 function CodeBlockHighlighted() {
+  const { t } = useTranslations()
+
   const lines = useHighlightedCode(source, "ts")
 
   return (
-    <Example title="Syntax Highlighting">
+    <Example title={t("examples.heading.h121")}>
       <CodeBlock>
         <CodeBlockHeader>
           <CodeBlockTitle>
@@ -399,8 +411,10 @@ function CodeBlockSmall() {
 }
 
 function CodeBlockSmallDestructive() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Small Destructive">
+    <Example title={t("examples.heading.h122")}>
       <CodeBlock size="sm" variant="destructive">
         <CodeBlockContent wrap>{error}</CodeBlockContent>
       </CodeBlock>
@@ -411,7 +425,7 @@ function CodeBlockSmallDestructive() {
 function CodeBlockTrace() {
   const { t } = useTranslations()
   return (
-    <Example title="Trace">
+    <Example title={t("examples.heading.h123")}>
       <Trace>
         <TraceCollapsible defaultOpen>
           <TraceCollapsibleTrigger>
@@ -582,12 +596,14 @@ function download(code: string, filename: string) {
 }
 
 function CodeBlockShowMore() {
+  const { t } = useTranslations()
+
   const [expanded, setExpanded] = React.useState(false)
   const lines = useHighlightedCode(chat, "tsx")
   const id = React.useId()
 
   return (
-    <Example title="Show More">
+    <Example title={t("examples.heading.h124")}>
       <CodeBlock>
         <CodeBlockHeader>
           <CodeBlockTitle>components/chat.tsx</CodeBlockTitle>
@@ -637,7 +653,7 @@ function CodeBlockShowMoreScroll() {
   const id = React.useId()
 
   return (
-    <Example title="Show More with Max Height">
+    <Example title={t("examples.heading.h125")}>
       <CodeBlock>
         <CodeBlockHeader>
           <CodeBlockTitle>components/chat.tsx</CodeBlockTitle>
@@ -805,8 +821,10 @@ function Highlighted({
 }
 
 function CodeBlockWrapLineNumbers() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Wrap and Line Numbers">
+    <Example title={t("examples.heading.h126")}>
       <CodeBlock>
         <CodeBlockHeader>
           <CodeBlockTitle>components/chat.tsx</CodeBlockTitle>
@@ -818,8 +836,10 @@ function CodeBlockWrapLineNumbers() {
 }
 
 function CodeBlockStartLine() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Start Line">
+    <Example title={t("examples.heading.h127")}>
       <CodeBlock>
         <CodeBlockHeader>
           <CodeBlockTitle>app/dashboard/page.tsx</CodeBlockTitle>
@@ -831,13 +851,15 @@ function CodeBlockStartLine() {
 }
 
 function CodeBlockDiffWrap() {
+  const { t } = useTranslations()
+
   const lines = useHighlightedCode(
     longDiff.map((line) => line.text).join("\n"),
     "ts"
   )
 
   return (
-    <Example title="Diff, Wrap and Highlighting">
+    <Example title={t("examples.heading.h128")}>
       <CodeBlock>
         <CodeBlockHeader>
           <CodeBlockTitle>app/api/projects/route.ts</CodeBlockTitle>
@@ -858,7 +880,7 @@ function CodeBlockHeaderEdges() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Header Edges">
+    <Example title={t("examples.heading.h129")}>
       <div className="flex flex-col gap-4">
         <CodeBlock>
           <CodeBlockHeader>
@@ -900,8 +922,10 @@ function CodeBlockHeaderEdges() {
 }
 
 function CodeBlockSmallest() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Single Line and Empty">
+    <Example title={t("examples.heading.h130")}>
       <div className="flex flex-col gap-4">
         <CodeBlock>
           <CodeBlockHeader>
@@ -937,7 +961,7 @@ function CodeBlockSmallCombinations() {
   )
 
   return (
-    <Example title="Small Combinations">
+    <Example title={t("examples.heading.h131")}>
       <div className="flex flex-col gap-4">
         <CodeBlock size="sm">
           <CodeBlockHeader>
@@ -1079,7 +1103,7 @@ function CodeBlockStreamed() {
   const [position, replay] = useStream(streamedLength)
 
   return (
-    <Example title="Streaming">
+    <Example title={t("examples.heading.h132")}>
       <div className="flex flex-col gap-4">
         {streamed.map(
           (block, index) =>
@@ -1149,7 +1173,7 @@ function CodeBlockMarkdown() {
   const [position, replay] = useStream(answer.length)
 
   return (
-    <Example title="Markdown">
+    <Example title={t("examples.heading.h133")}>
       <div className="flex flex-col gap-4 text-sm">
         <Streamdown
           components={markdownComponents}
@@ -1173,10 +1197,12 @@ function CodeBlockMarkdown() {
 }
 
 function CodeBlockLanguages() {
+  const { t } = useTranslations()
+
   const lines = useHighlightedCode(ansi, "ansi")
 
   return (
-    <Example title="Languages">
+    <Example title={t("examples.heading.h134")}>
       <div className="flex flex-col gap-4">
         {samples.map((sample) => (
           <CodeBlock key={sample.language}>
@@ -1204,7 +1230,7 @@ function CodeBlockLanguages() {
 function CodeBlockInCard() {
   const { t } = useTranslations()
   return (
-    <Example title="Card and Dialog">
+    <Example title={t("examples.heading.h135")}>
       <div className="flex flex-col items-start gap-4">
         <Card className="w-full">
           <CardHeader>
@@ -1250,7 +1276,7 @@ function CodeBlockInCard() {
 function CodeBlockInMessage() {
   const { t } = useTranslations()
   return (
-    <Example title="Chat Answer">
+    <Example title={t("examples.heading.h136")}>
       <div className="flex flex-col gap-4 text-sm">
         <Message align="end">
           <MessageContent>
@@ -1282,7 +1308,7 @@ function CodeBlockInMessage() {
 function CodeBlockTabs() {
   const { t } = useTranslations()
   return (
-    <Example title="Tabs">
+    <Example title={t("examples.heading.h137")}>
       <Tabs defaultValue="route">
         <TabsList>
           {files.map((file) => (

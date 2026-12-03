@@ -429,7 +429,7 @@ function SelectInvalid() {
 function SelectInline() {
   const { t } = useTranslations()
   return (
-    <Example title="Inline with Input & NativeSelect">
+    <Example title={t("examples.heading.h157")}>
       <div className="flex items-center gap-2">
         <Input placeholder={t("command.search")} className="flex-1" />
         <Select>

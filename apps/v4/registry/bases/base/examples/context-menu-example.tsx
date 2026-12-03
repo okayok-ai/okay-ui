@@ -219,7 +219,7 @@ function ContextMenuWithSubmenu() {
 function ContextMenuWithGroups() {
   const { t } = useTranslations()
   return (
-    <Example title="With Groups, Labels & Separators">
+    <Example title={t("examples.heading.h057")}>
       <ContextMenu>
         <ContextMenuTrigger className="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm">
           {t("visitor.rightClickHere")}
@@ -405,7 +405,7 @@ function ContextMenuWithDestructive() {
 function ContextMenuWithSides() {
   const { t } = useTranslations()
   return (
-    <Example title="With Sides" containerClassName="col-span-2">
+    <Example title={t("examples.heading.h058")} containerClassName="col-span-2">
       <div className="flex flex-wrap justify-center gap-2">
         {(
           [

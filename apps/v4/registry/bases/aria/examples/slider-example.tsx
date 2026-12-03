@@ -53,8 +53,10 @@ function SliderRange() {
 }
 
 function SliderMultiple() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Multiple Thumbs">
+    <Example title={t("examples.heading.h088")}>
       <Slider
         aria-label="Multiple thumbs slider"
         defaultValue={[10, 20, 70]}

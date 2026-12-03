@@ -195,7 +195,7 @@ function BadgeWithIconRight() {
 function BadgeWithSpinner() {
   const { t } = useTranslations()
   return (
-    <Example title="With Spinner" className="max-w-fit">
+    <Example title={t("examples.heading.h063")} className="max-w-fit">
       <div className="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge>
           <Spinner data-icon="inline-start" />
@@ -302,7 +302,7 @@ function BadgeLongText() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Long Text">
+    <Example title={t("examples.heading.h064")}>
       <div className="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge variant="secondary">
           {t("examples.phrase.p033")}
@@ -315,7 +315,7 @@ function BadgeLongText() {
 function BadgeCustomColors() {
   const { t } = useTranslations()
   return (
-    <Example title="Custom Colors" className="max-w-fit">
+    <Example title={t("examples.heading.h065")} className="max-w-fit">
       <div className="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge className="bg-blue-600 text-blue-50 dark:bg-blue-600 dark:text-blue-50">
           {t("visitor.blue")}

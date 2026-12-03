@@ -50,8 +50,10 @@ function KbdBasic() {
 }
 
 function KbdModifierKeys() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Modifier Keys">
+    <Example title={t("examples.heading.h081")}>
       <div className="flex items-center gap-2">
         <Kbd>⌘</Kbd>
         <Kbd>C</Kbd>
@@ -61,8 +63,10 @@ function KbdModifierKeys() {
 }
 
 function KbdGroupExample() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="KbdGroup">
+    <Example title={t("examples.heading.h082")}>
       <KbdGroup>
         <Kbd>Ctrl</Kbd>
         <Kbd>Shift</Kbd>
@@ -73,8 +77,10 @@ function KbdGroupExample() {
 }
 
 function KbdArrowKeys() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Arrow Keys">
+    <Example title={t("examples.heading.h083")}>
       <div className="flex items-center gap-2">
         <Kbd>↑</Kbd>
         <Kbd>↓</Kbd>
@@ -126,7 +132,7 @@ function KbdWithIcons() {
 function KbdWithIconsAndText() {
   const { t } = useTranslations()
   return (
-    <Example title="With Icons and Text">
+    <Example title={t("examples.heading.h084")}>
       <KbdGroup>
         <Kbd>
           <IconPlaceholder
@@ -154,8 +160,10 @@ function KbdWithIconsAndText() {
 }
 
 function KbdInInputGroup() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="InputGroup">
+    <Example title={t("examples.heading.h085")}>
       <InputGroup>
         <InputGroupInput />
         <InputGroupAddon>
@@ -167,8 +175,10 @@ function KbdInInputGroup() {
 }
 
 function KbdInTooltip() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Tooltip">
+    <Example title={t("examples.heading.h086")}>
       <Tooltip>
         <TooltipTrigger render={<Button size="icon-sm" variant="outline" />}>
           <IconPlaceholder
@@ -192,7 +202,7 @@ function KbdInTooltip() {
 function KbdWithSamp() {
   const { t } = useTranslations()
   return (
-    <Example title="With samp">
+    <Example title={t("examples.heading.h087")}>
       <Kbd>
         <samp>{t("examples.file")}</samp>
       </Kbd>

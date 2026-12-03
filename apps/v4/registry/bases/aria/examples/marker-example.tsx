@@ -48,7 +48,7 @@ export default function MarkerExamples() {
 function MarkerExample() {
   const { t } = useTranslations()
   return (
-    <Example title="Markers" className="gap-8">
+    <Example title={t("examples.heading.h112")} className="gap-8">
       <Marker>
         <MarkerContent>{t("examples.more.m071")}</MarkerContent>
       </Marker>
@@ -157,7 +157,7 @@ function MarkerExample() {
 function MarkerBorder() {
   const { t } = useTranslations()
   return (
-    <Example title="Border" className="gap-3">
+    <Example title={t("examples.heading.h113")} className="gap-3">
       <Marker variant="border">
         <MarkerIcon>
           <IconPlaceholder
@@ -201,7 +201,7 @@ function MarkerBorder() {
 function MarkerSeparator() {
   const { t } = useTranslations()
   return (
-    <Example title="Separator" className="gap-8">
+    <Example title={t("examples.heading.h114")} className="gap-8">
       <Marker variant="separator">
         <MarkerContent>{t("examples.marker.workedFor42s")}</MarkerContent>
       </Marker>
@@ -252,7 +252,7 @@ function MarkerSeparator() {
 function MarkerAccordion() {
   const { t } = useTranslations()
   return (
-    <Example title="Accordion" containerClassName="min-h-72">
+    <Example title={t("examples.heading.h115")} containerClassName="min-h-72">
       <Accordion>
         <AccordionItem id="1">
           <AccordionTrigger>

@@ -59,7 +59,7 @@ function SeparatorVertical() {
 function SeparatorVerticalMenu() {
   const { t } = useTranslations()
   return (
-    <Example title="Vertical Menu">
+    <Example title={t("examples.heading.h107")}>
       <div className="flex items-center gap-2 text-sm md:gap-4 style-lyra:text-xs/relaxed">
         <div className="flex flex-col gap-1">
           <span className="font-medium">{t("examples.settings")}</span>
@@ -87,7 +87,7 @@ function SeparatorVerticalMenu() {
 function SeparatorInList() {
   const { t } = useTranslations()
   return (
-    <Example title="In List">
+    <Example title={t("examples.heading.h108")}>
       <div className="flex flex-col gap-2 text-sm style-lyra:text-xs/relaxed">
         <dl className="flex items-center justify-between">
           <dt>{t("examples.shared.item1")}</dt>

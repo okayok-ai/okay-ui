@@ -98,7 +98,7 @@ function InputOTPWithSeparator() {
   const [value, setValue] = React.useState("123456")
 
   return (
-    <Example title="With Separator">
+    <Example title={t("examples.heading.h159")}>
       <Field>
         <FieldLabel htmlFor="with-separator">{t("examples.more.m094")}</FieldLabel>
         <InputOTP
@@ -131,7 +131,7 @@ function InputOTPAlphanumeric() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Alphanumeric">
+    <Example title={t("examples.heading.h160")}>
       <Field>
         <FieldLabel htmlFor="alphanumeric">Alphanumeric</FieldLabel>
         <FieldDescription>{t("examples.more.m095")}</FieldDescription>
@@ -185,7 +185,7 @@ function InputOTPFourDigits() {
   const { t } = useTranslations()
 
   return (
-    <Example title="4 Digits">
+    <Example title={t("examples.heading.h161")}>
       <Field>
         <FieldLabel htmlFor="four-digits">4 Digits</FieldLabel>
         <FieldDescription>{t("examples.more.m096")}</FieldDescription>
@@ -208,7 +208,7 @@ function InputOTPInvalid() {
   const [value, setValue] = React.useState("000000")
 
   return (
-    <Example title="Invalid State">
+    <Example title={t("examples.heading.h162")}>
       <Field>
         <FieldLabel htmlFor="invalid">{t("examples.more.m097")}</FieldLabel>
         <FieldDescription>

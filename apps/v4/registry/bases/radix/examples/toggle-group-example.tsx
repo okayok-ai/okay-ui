@@ -106,7 +106,7 @@ function ToggleGroupOutline() {
 function ToggleGroupOutlineWithIcons() {
   const { t } = useTranslations()
   return (
-    <Example title="Outline With Icons">
+    <Example title={t("examples.heading.h011")}>
       <ToggleGroup variant="outline" type="multiple" size="sm">
         <ToggleGroupItem value="bold" aria-label={t("examples.toggle.bold")}>
           <IconPlaceholder
@@ -186,7 +186,7 @@ function ToggleGroupSizes() {
 function ToggleGroupSpacing() {
   const { t } = useTranslations()
   return (
-    <Example title="With Spacing">
+    <Example title={t("examples.heading.h012")}>
       <ToggleGroup type="single" size="sm" defaultValue="top" spacing={2}>
         <ToggleGroupItem value="top" aria-label={t("examples.toggleGroup.toggleTop")}>
           {t("examples.dropdownMenu.top")}
@@ -285,7 +285,7 @@ function ToggleGroupFilter() {
 function ToggleGroupDateRange() {
   const { t } = useTranslations()
   return (
-    <Example title="Date Range">
+    <Example title={t("examples.heading.h013")}>
       <ToggleGroup
         type="single"
         defaultValue="today"
@@ -311,8 +311,10 @@ function ToggleGroupDateRange() {
 }
 
 function ToggleGroupSort() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Sort">
+    <Example title={t("examples.heading.h014")}>
       <ToggleGroup
         type="single"
         defaultValue="newest"
@@ -360,7 +362,7 @@ function ToggleGroupSort() {
 function ToggleGroupWithInputAndSelect() {
   const { t } = useTranslations()
   return (
-    <Example title="With Input and Select">
+    <Example title={t("examples.heading.h015")}>
       <div className="flex items-center gap-2">
         <Input type="search" placeholder={t("command.search")} className="flex-1" />
         <Select defaultValue="all">
@@ -428,7 +430,7 @@ function ToggleGroupVertical() {
 function ToggleGroupVerticalOutline() {
   const { t } = useTranslations()
   return (
-    <Example title="Vertical Outline">
+    <Example title={t("examples.heading.h016")}>
       <ToggleGroup
         variant="outline"
         type="single"
@@ -456,7 +458,7 @@ function ToggleGroupVerticalOutline() {
 function ToggleGroupVerticalOutlineWithIcons() {
   const { t } = useTranslations()
   return (
-    <Example title="Vertical Outline With Icons">
+    <Example title={t("examples.heading.h017")}>
       <ToggleGroup
         variant="outline"
         type="multiple"
@@ -499,7 +501,7 @@ function ToggleGroupFontWeightSelector() {
   const { t } = useTranslations()
   const [fontWeight, setFontWeight] = React.useState("normal")
   return (
-    <Example title="Font Weight Selector">
+    <Example title={t("examples.heading.h018")}>
       <Field>
         <FieldLabel>{t("examples.toggleGroup.fontWeight")}</FieldLabel>
         <ToggleGroup
@@ -558,7 +560,7 @@ function ToggleGroupFontWeightSelector() {
 function ToggleGroupVerticalWithSpacing() {
   const { t } = useTranslations()
   return (
-    <Example title="Vertical With Spacing">
+    <Example title={t("examples.heading.h019")}>
       <ToggleGroup
         type="single"
         size="sm"

@@ -69,7 +69,7 @@ export default function FieldExample() {
 function InputFields() {
   const { t } = useTranslations()
   return (
-    <Example title="Input Fields">
+    <Example title={t("examples.heading.h163")}>
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="input-basic">{t("examples.more.m098")}</FieldLabel>
@@ -144,7 +144,7 @@ function InputFields() {
 function TextareaFields() {
   const { t } = useTranslations()
   return (
-    <Example title="Textarea Fields">
+    <Example title={t("examples.heading.h164")}>
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="textarea-basic">{t("examples.more.m100")}</FieldLabel>
@@ -238,7 +238,7 @@ function SelectFields() {
   ]
 
   return (
-    <Example title="Select Fields">
+    <Example title={t("examples.heading.h165")}>
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="select-basic">{t("examples.more.m103")}</FieldLabel>
@@ -345,7 +345,7 @@ function SelectFields() {
 function NativeSelectFields() {
   const { t } = useTranslations()
   return (
-    <Example title="Native Select Fields">
+    <Example title={t("examples.heading.h166")}>
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="native-select-basic">
@@ -441,7 +441,7 @@ function NativeSelectFields() {
 function CheckboxFields() {
   const { t } = useTranslations()
   return (
-    <Example title="Checkbox Fields">
+    <Example title={t("examples.heading.h167")}>
       <FieldGroup>
         <Field orientation="horizontal">
           <Checkbox id="checkbox-basic" defaultChecked />
@@ -517,7 +517,7 @@ function CheckboxFields() {
 function RadioFields() {
   const { t } = useTranslations()
   return (
-    <Example title="Radio Fields">
+    <Example title={t("examples.heading.h168")}>
       <FieldGroup>
         <FieldSet>
           <FieldLegend variant="label">{t("examples.subscriptionPlan")}</FieldLegend>
@@ -638,7 +638,7 @@ function RadioFields() {
 function SwitchFields() {
   const { t } = useTranslations()
   return (
-    <Example title="Switch Fields">
+    <Example title={t("examples.heading.h169")}>
       <FieldGroup>
         <Field orientation="horizontal">
           <FieldContent>
@@ -712,7 +712,7 @@ function SliderFields() {
   const [colorBalance, setColorBalance] = useState([10, 20, 70])
 
   return (
-    <Example title="Slider Fields">
+    <Example title={t("examples.heading.h170")}>
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="slider-volume">{t("ui.kitchenIsland.volume")}</FieldLabel>
@@ -831,7 +831,7 @@ function InputOTPFields() {
   const [pinValue, setPinValue] = useState("")
 
   return (
-    <Example title="OTP Input Fields">
+    <Example title={t("examples.heading.h171")}>
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="otp-basic">{t("examples.more.m121")}</FieldLabel>
@@ -955,7 +955,7 @@ function HorizontalFields() {
   ]
 
   return (
-    <Example title="Horizontal Fields">
+    <Example title={t("examples.heading.h172")}>
       <FieldGroup className="**:data-[slot=field-content]:min-w-48">
         <Field orientation="horizontal">
           <FieldContent>

@@ -104,7 +104,7 @@ function ButtonGroupWithText() {
   const { t } = useTranslations()
 
   return (
-    <Example title="With Text">
+    <Example title={t("examples.heading.h092")}>
       <div className="flex flex-col gap-4">
         <ButtonGroup>
           <ButtonGroupText>Text</ButtonGroupText>
@@ -330,7 +330,7 @@ function ButtonGroupWithIcons() {
 function ButtonGroupWithInputGroup() {
   const { t } = useTranslations()
   return (
-    <Example title="With Input Group">
+    <Example title={t("examples.heading.h093")}>
       <div className="flex flex-col gap-4">
         <InputGroup>
           <InputGroupInput placeholder={t("examples.input.typeToSearch")} />
@@ -355,7 +355,7 @@ function ButtonGroupWithInputGroup() {
 function ButtonGroupWithFields() {
   const { t } = useTranslations()
   return (
-    <Example title="With Fields">
+    <Example title={t("examples.heading.h094")}>
       <FieldGroup className="grid grid-cols-3 gap-4">
         <Field className="col-span-2">
           <Label htmlFor="width">{t("examples.popover.width")}</Label>
@@ -400,7 +400,7 @@ function ButtonGroupWithFields() {
 function ButtonGroupWithLike() {
   const { t } = useTranslations()
   return (
-    <Example title="With Like">
+    <Example title={t("examples.heading.h095")}>
       <ButtonGroup>
         <Button variant="outline">
           <IconPlaceholder
@@ -422,8 +422,10 @@ function ButtonGroupWithLike() {
 }
 
 function ButtonGroupWithSelectAndInput() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="With Select and Input">
+    <Example title={t("examples.heading.h096")}>
       <ButtonGroup>
         <Select defaultValue="hours">
           <SelectTrigger id="duration">
@@ -484,8 +486,10 @@ function ButtonGroupNested() {
 }
 
 function ButtonGroupPagination() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Pagination">
+    <Example title={t("examples.heading.h097")}>
       <ButtonGroup>
         <Button variant="outline" size="sm">
           <IconPlaceholder
@@ -530,8 +534,10 @@ function ButtonGroupPagination() {
 }
 
 function ButtonGroupPaginationSplit() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Pagination Split">
+    <Example title={t("examples.heading.h098")}>
       <ButtonGroup>
         <ButtonGroup>
           <Button variant="outline" size="sm">
@@ -619,7 +625,7 @@ function ButtonGroupNavigation() {
 function ButtonGroupTextAlignment() {
   const { t } = useTranslations()
   return (
-    <Example title="Text Alignment">
+    <Example title={t("examples.heading.h099")}>
       <Field>
         <Label id="alignment-label">{t("examples.more.m067")}</Label>
         <ButtonGroup aria-labelledby="alignment-label">
@@ -676,8 +682,10 @@ function ButtonGroupVertical() {
 }
 
 function ButtonGroupVerticalNested() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Vertical Nested">
+    <Example title={t("examples.heading.h100")}>
       <ButtonGroup orientation="vertical" aria-label="Design tools palette">
         <ButtonGroup orientation="vertical">
           <Button variant="outline" size="icon">

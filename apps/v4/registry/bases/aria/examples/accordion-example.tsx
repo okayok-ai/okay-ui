@@ -105,6 +105,8 @@ function AccordionMultiple() {
 }
 
 function AccordionWithBorders() {
+  const { t } = useTranslations()
+
   const items = [
     {
       value: "billing",
@@ -138,7 +140,7 @@ function AccordionWithBorders() {
   ]
 
   return (
-    <Example title="With Borders">
+    <Example title={t("examples.heading.h179")}>
       <Accordion className="mx-auto max-w-lg style-vega:gap-2 style-nova:gap-2 style-lyra:gap-2">
         {items.map((item) => (
           <AccordionItem
@@ -296,6 +298,8 @@ function AccordionInCard() {
 }
 
 function AccordionWithDisabled() {
+  const { t } = useTranslations()
+
   const items = [
     {
       value: "item-1",
@@ -321,7 +325,7 @@ function AccordionWithDisabled() {
   ]
 
   return (
-    <Example title="With Disabled">
+    <Example title={t("examples.heading.h180")}>
       <Accordion className="mx-auto max-w-lg overflow-hidden border style-vega:rounded-lg style-nova:rounded-lg style-lyra:rounded-none style-maia:rounded-lg style-mira:rounded-lg style-luma:rounded-xl">
         {items.map((item) => (
           <AccordionItem

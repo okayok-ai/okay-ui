@@ -579,7 +579,7 @@ function DropdownMenuWithAvatar() {
   )
 
   return (
-    <Example title="With Avatar">
+    <Example title={t("examples.heading.h010")}>
       <div className="flex items-center justify-between gap-4">
         <DropdownMenuTrigger>
           <Button

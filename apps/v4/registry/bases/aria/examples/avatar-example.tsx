@@ -122,8 +122,10 @@ function AvatarWithBadge() {
 }
 
 function AvatarWithBadgeIcon() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Badge with Icon">
+    <Example title={t("examples.heading.h181")}>
       <div className="flex flex-wrap items-center gap-2">
         <Avatar size="sm">
           <AvatarImage
@@ -286,8 +288,10 @@ function AvatarGroupExample() {
 }
 
 function AvatarGroupWithCount() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Group with Count">
+    <Example title={t("examples.heading.h182")}>
       <AvatarGroup>
         <Avatar size="sm">
           <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
@@ -356,8 +360,10 @@ function AvatarGroupWithCount() {
 }
 
 function AvatarGroupWithIconCount() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Group with Icon Count">
+    <Example title={t("examples.heading.h183")}>
       <AvatarGroup>
         <Avatar size="sm">
           <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
@@ -458,7 +464,7 @@ function AvatarGroupWithIconCount() {
 function AvatarInEmpty() {
   const { t } = useTranslations()
   return (
-    <Example title="In Empty">
+    <Example title={t("examples.heading.h184")}>
       <Empty className="w-full flex-none border">
         <EmptyHeader>
           <EmptyMedia>

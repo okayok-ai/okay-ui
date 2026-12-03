@@ -63,7 +63,7 @@ function RadioGroupBasic() {
 function RadioGroupWithDescriptions() {
   const { t } = useTranslations()
   return (
-    <Example title="With Descriptions">
+    <Example title={t("examples.heading.h103")}>
       <RadioGroup defaultValue="plus">
         <FieldLabel htmlFor="plus-plan">
           <Field orientation="horizontal">
@@ -104,7 +104,7 @@ function RadioGroupWithDescriptions() {
 function RadioGroupWithFieldSet() {
   const { t } = useTranslations()
   return (
-    <Example title="With FieldSet">
+    <Example title={t("examples.heading.h104")}>
       <FieldSet>
         <FieldLegend>{t("examples.item.batteryLevel")}</FieldLegend>
         <FieldDescription>
@@ -138,7 +138,7 @@ function RadioGroupWithFieldSet() {
 function RadioGroupGrid() {
   const { t } = useTranslations()
   return (
-    <Example title="Grid Layout">
+    <Example title={t("examples.heading.h105")}>
       <RadioGroup defaultValue="medium" className="grid grid-cols-2 gap-2">
         <FieldLabel htmlFor="size-small">
           <Field orientation="horizontal">

@@ -95,7 +95,7 @@ function AlertDialogSmall() {
 function AlertDialogWithMedia() {
   const { t } = useTranslations()
   return (
-    <Example title="With Media" className="items-center">
+    <Example title={t("examples.heading.h059")} className="items-center">
       <AlertDialog>
         <AlertDialogTrigger
           render={<Button variant="outline">{t("examples.more.m050")}</Button>}
@@ -130,7 +130,7 @@ function AlertDialogWithMedia() {
 function AlertDialogSmallWithMedia() {
   const { t } = useTranslations()
   return (
-    <Example title="Small With Media" className="items-center">
+    <Example title={t("examples.heading.h060")} className="items-center">
       <AlertDialog>
         <AlertDialogTrigger
           render={<Button variant="outline">{t("examples.more.m051")}</Button>}

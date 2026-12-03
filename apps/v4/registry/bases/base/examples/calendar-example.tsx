@@ -66,7 +66,7 @@ function CalendarInPopover() {
   const { t } = useTranslations()
 
   return (
-    <Example title="In Popover">
+    <Example title={t("examples.heading.h147")}>
       <Popover>
         <PopoverTrigger
           render={<Button variant="outline" className="px-2.5 font-normal" />}
@@ -90,11 +90,13 @@ function CalendarInPopover() {
 }
 
 function CalendarSingle() {
+  const { t } = useTranslations()
+
   const [date, setDate] = React.useState<Date | undefined>(
     new Date(new Date().getFullYear(), new Date().getMonth(), 12)
   )
   return (
-    <Example title="Single">
+    <Example title={t("examples.heading.h148")}>
       <Card className="mx-auto w-fit p-0">
         <CardContent className="p-0">
           <Calendar
@@ -155,6 +157,8 @@ function CalendarRange() {
 }
 
 function CalendarRangeMultipleMonths() {
+  const { t } = useTranslations()
+
   const [range, setRange] = React.useState<DateRange | undefined>({
     from: new Date(new Date().getFullYear(), 3, 12),
     to: addDays(new Date(new Date().getFullYear(), 3, 12), 60),
@@ -162,7 +166,7 @@ function CalendarRangeMultipleMonths() {
 
   return (
     <Example
-      title="Range Multiple Months"
+      title={t("examples.heading.h149")}
       containerClassName="lg:col-span-full 2xl:col-span-full"
       className="p-12"
     >
@@ -184,6 +188,8 @@ function CalendarRangeMultipleMonths() {
 }
 
 function CalendarBookedDates() {
+  const { t } = useTranslations()
+
   const [date, setDate] = React.useState<Date | undefined>(
     new Date(new Date().getFullYear(), 1, 3)
   )
@@ -193,7 +199,7 @@ function CalendarBookedDates() {
   )
 
   return (
-    <Example title="Booked Dates">
+    <Example title={t("examples.heading.h150")}>
       <Card className="mx-auto w-fit p-0">
         <CardContent className="p-0">
           <Calendar
@@ -222,7 +228,7 @@ function CalendarWithTime() {
   )
 
   return (
-    <Example title="With Time">
+    <Example title={t("examples.heading.h151")}>
       <Card size="sm" className="mx-auto w-fit">
         <CardContent>
           <Calendar
@@ -286,13 +292,15 @@ function CalendarWithTime() {
 }
 
 function CalendarCustomDays() {
+  const { t } = useTranslations()
+
   const [range, setRange] = React.useState<DateRange | undefined>({
     from: new Date(new Date().getFullYear(), 11, 8),
     to: addDays(new Date(new Date().getFullYear(), 11, 8), 10),
   })
 
   return (
-    <Example title="Custom Days">
+    <Example title={t("examples.heading.h152")}>
       <Card className="mx-auto w-fit p-0">
         <CardContent className="p-0">
           <Calendar
@@ -331,6 +339,8 @@ function CalendarCustomDays() {
 }
 
 function CalendarWithPresets() {
+  const { t } = useTranslations()
+
   const [date, setDate] = React.useState<Date | undefined>(
     new Date(new Date().getFullYear(), 1, 12)
   )
@@ -339,7 +349,7 @@ function CalendarWithPresets() {
   )
 
   return (
-    <Example title="With Presets">
+    <Example title={t("examples.heading.h153")}>
       <Card className="mx-auto w-fit max-w-[300px]" size="sm">
         <CardContent>
           <Calendar
@@ -387,7 +397,7 @@ function DatePickerSimple() {
   const [date, setDate] = React.useState<Date>()
 
   return (
-    <Example title="Date Picker Simple">
+    <Example title={t("examples.heading.h154")}>
       <Field className="mx-auto w-72">
         <FieldLabel htmlFor="date-picker-simple">{t("examples.shared.date")}</FieldLabel>
         <Popover>
@@ -482,7 +492,7 @@ function DataPickerWithDropdowns() {
   const [open, setOpen] = React.useState(false)
 
   return (
-    <Example title="Date Picker with Dropdowns">
+    <Example title={t("examples.heading.h155")}>
       <Field className="mx-auto w-72">
         <Popover open={open} onOpenChange={setOpen}>
           <FieldLabel htmlFor="date-picker-with-dropdowns-desktop">
@@ -533,12 +543,14 @@ function DataPickerWithDropdowns() {
 }
 
 function CalendarWeekNumbers() {
+  const { t } = useTranslations()
+
   const [date, setDate] = React.useState<Date | undefined>(
     new Date(new Date().getFullYear(), 1, 3)
   )
 
   return (
-    <Example title="Week Numbers" className="justify-center">
+    <Example title={t("examples.heading.h201")} className="justify-center">
       <Card className="mx-auto w-fit p-0">
         <CardContent className="p-0">
           <Calendar

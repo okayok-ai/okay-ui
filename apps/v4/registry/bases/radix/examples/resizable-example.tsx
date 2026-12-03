@@ -78,7 +78,7 @@ function ResizableVertical() {
 function ResizableWithHandle() {
   const { t } = useTranslations()
   return (
-    <Example title="With Handle">
+    <Example title={t("examples.heading.h061")}>
       <ResizablePanelGroup
         orientation="horizontal"
         className="min-h-[200px] rounded-lg border style-lyra:rounded-none style-sera:rounded-none"

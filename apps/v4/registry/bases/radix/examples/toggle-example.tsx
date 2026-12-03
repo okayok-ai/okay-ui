@@ -116,7 +116,7 @@ function ToggleSizes() {
 function ToggleWithButtonText() {
   const { t } = useTranslations()
   return (
-    <Example title="With Button Text">
+    <Example title={t("examples.heading.h020")}>
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
           <Button size="sm" variant="outline">
@@ -148,8 +148,10 @@ function ToggleWithButtonText() {
 }
 
 function ToggleWithButtonIcon() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="With Button Icon">
+    <Example title={t("examples.heading.h021")}>
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
           <Button variant="outline" size="icon-sm">
@@ -223,7 +225,7 @@ function ToggleWithButtonIcon() {
 function ToggleWithButtonIconText() {
   const { t } = useTranslations()
   return (
-    <Example title="With Button Icon + Text">
+    <Example title={t("examples.heading.h022")}>
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
           <Button size="sm" variant="outline">

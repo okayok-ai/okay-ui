@@ -414,6 +414,8 @@ function SelectWithButton() {
 }
 
 function SelectItemAligned() {
+  const { t } = useTranslations()
+
   const items = [
     { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
@@ -423,7 +425,7 @@ function SelectItemAligned() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Example title="Item Aligned">
+    <Example title={t("examples.heading.h156")}>
       <Select items={items}>
         <SelectTrigger>
           <SelectValue />
@@ -542,7 +544,7 @@ function SelectInline() {
     { label: "Inactive", value: "inactive" },
   ]
   return (
-    <Example title="Inline with Input & NativeSelect">
+    <Example title={t("examples.heading.h157")}>
       <div className="flex items-center gap-2">
         <Input placeholder={t("command.search")} className="flex-1" />
         <Select items={items}>
@@ -660,6 +662,8 @@ function SelectPlanItem({ plan }: { plan: (typeof plans)[number] }) {
 }
 
 function SelectMultiple() {
+  const { t } = useTranslations()
+
   const items = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -670,7 +674,7 @@ function SelectMultiple() {
     { label: "Watermelon", value: "watermelon" },
   ]
   return (
-    <Example title="Multiple Selection">
+    <Example title={t("examples.heading.h158")}>
       <Select items={items} multiple defaultValue={[]}>
         <SelectTrigger className="w-72">
           <SelectValue>

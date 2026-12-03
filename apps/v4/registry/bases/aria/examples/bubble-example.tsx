@@ -127,7 +127,7 @@ function BubbleGrouped() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Grouped">
+    <Example title={t("examples.heading.h023")}>
       <div className="flex w-full max-w-md flex-col gap-8">
         <BubbleGroup>
           <Bubble variant="secondary">
@@ -173,7 +173,7 @@ function BubbleCollapsible() {
   const preview = `${text.slice(0, previewLength)}...`
 
   return (
-    <Example title="Collapsible">
+    <Example title={t("examples.heading.h024")}>
       <div className="flex w-full max-w-md flex-col gap-8">
         <Collapsible isExpanded={open} onExpandedChange={setOpen}>
           <Bubble variant="muted" align="end">
@@ -219,7 +219,7 @@ Use this for content that needs the whole row.`}
 function BubbleWithReactions() {
   const { t } = useTranslations()
   return (
-    <Example title="Reaction Placement">
+    <Example title={t("examples.heading.h025")}>
       <div className="flex w-full max-w-md flex-col gap-12">
         <Marker variant="separator">
           <MarkerContent>side=bottom align=end</MarkerContent>
@@ -365,7 +365,7 @@ function BubbleWithReactions() {
 function BubbleReactionsButtons() {
   const { t } = useTranslations()
   return (
-    <Example title="Reactions Buttons">
+    <Example title={t("examples.heading.h026")}>
       <div className="flex w-full max-w-md flex-col gap-8">
         <Bubble>
           <BubbleContent>{t("examples.item.oneLineMessage")}</BubbleContent>
@@ -437,7 +437,7 @@ function BubbleAlignment() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Alignment">
+    <Example title={t("examples.heading.h027")}>
       <div className="flex w-full max-w-md flex-col gap-8">
         <Bubble variant="muted">
           <BubbleContent>{t("examples.more.m019")}</BubbleContent>
@@ -482,7 +482,7 @@ const quickReplies = [
 function BubbleButtonLinks() {
   const { t } = useTranslations()
   return (
-    <Example title="Button & Links">
+    <Example title={t("examples.heading.h028")}>
       <div className="flex w-full max-w-md flex-col gap-8">
         <Bubble>
           <BubbleContent render={(props) => <a href="#" {...props} />}>

@@ -38,7 +38,7 @@ export default function CommandExample() {
 function CommandInline() {
   const { t } = useTranslations()
   return (
-    <Example title="Inline">
+    <Example title={t("examples.heading.h110")}>
       <Card className="w-full p-0">
         <CardContent className="p-0">
           <Command>
@@ -327,7 +327,7 @@ function CommandManyItems() {
   const [open, setOpen] = React.useState(false)
 
   return (
-    <Example title="Many Groups & Items">
+    <Example title={t("examples.heading.h111")}>
       <div className="flex flex-col gap-4">
         <Button
           onPress={() => setOpen(true)}

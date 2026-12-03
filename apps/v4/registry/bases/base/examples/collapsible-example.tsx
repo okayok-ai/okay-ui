@@ -149,7 +149,7 @@ function CollapsibleFileTree() {
   }
 
   return (
-    <Example title="File Tree" className="items-center">
+    <Example title={t("examples.heading.h001")} className="items-center">
       <Card className="mx-auto w-full max-w-[16rem] gap-2" size="sm">
         <CardHeader>
           <Tabs defaultValue="explorer">

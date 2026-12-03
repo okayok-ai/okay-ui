@@ -96,7 +96,7 @@ function CheckboxDisabled() {
 function CheckboxWithTitle() {
   const { t } = useTranslations()
   return (
-    <Example title="With Title">
+    <Example title={t("examples.heading.h186")}>
       <FieldGroup>
         <FieldLabel htmlFor="toggle-2">
           <Field orientation="horizontal">
@@ -179,7 +179,7 @@ function CheckboxInTable() {
   }
 
   return (
-    <Example title="In Table">
+    <Example title={t("examples.heading.h187")}>
       <Table>
         <TableHeader>
           <TableRow>

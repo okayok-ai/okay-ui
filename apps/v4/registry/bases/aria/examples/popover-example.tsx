@@ -132,7 +132,7 @@ function PopoverWithForm() {
 function PopoverAlignments() {
   const { t } = useTranslations()
   return (
-    <Example title="Alignments">
+    <Example title={t("examples.heading.h106")}>
       <div className="flex gap-6">
         <PopoverTrigger>
           <Button variant="outline" size="sm">

@@ -82,8 +82,10 @@ function CarouselMultiple() {
 }
 
 function CarouselWithGap() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="With Gap">
+    <Example title={t("examples.heading.h080")}>
       <Carousel className="mx-auto max-w-xs sm:max-w-sm">
         <CarouselContent className="-ml-1">
           {Array.from({ length: 5 }).map((_, index) => (

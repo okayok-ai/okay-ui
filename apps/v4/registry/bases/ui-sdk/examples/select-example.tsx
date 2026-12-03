@@ -360,6 +360,8 @@ function SelectWithButton() {
 }
 
 function SelectItemAligned() {
+  const { t } = useTranslations()
+
   const items = [
     { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
@@ -369,7 +371,7 @@ function SelectItemAligned() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Example title="Item Aligned">
+    <Example title={t("examples.heading.h156")}>
       <Select items={items}>
         <SelectTrigger>
           <SelectValue />
@@ -442,6 +444,8 @@ const plans = [
 ]
 
 function SelectMultiple() {
+  const { t } = useTranslations()
+
   const items = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -452,7 +456,7 @@ function SelectMultiple() {
     { label: "Watermelon", value: "watermelon" },
   ]
   return (
-    <Example title="Multiple Selection">
+    <Example title={t("examples.heading.h158")}>
       <Select items={items} multiple defaultValue={[]}>
         <SelectTrigger className="w-72">
           <SelectValue>

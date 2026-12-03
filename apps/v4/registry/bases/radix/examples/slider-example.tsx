@@ -43,8 +43,10 @@ function SliderRange() {
 }
 
 function SliderMultiple() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="Multiple Thumbs">
+    <Example title={t("examples.heading.h088")}>
       <Slider defaultValue={[10, 20, 70]} max={100} step={10} />
     </Example>
   )

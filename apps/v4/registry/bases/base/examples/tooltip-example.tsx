@@ -137,8 +137,10 @@ function TooltipDisabled() {
 }
 
 function TooltipWithKeyboard() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="With Keyboard Shortcut">
+    <Example title={t("examples.heading.h062")}>
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline" size="icon-sm" />}>
           <IconPlaceholder

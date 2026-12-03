@@ -279,7 +279,7 @@ function TraceChat() {
             <ActivityRow
               status="running"
               icon={<BrainGlyph />}
-              title="Thinking"
+              title={t("examples.heading.h034")}
             />
           </Trace>
         )}
@@ -829,7 +829,7 @@ function ToolInputOutput({
 function TraceRows() {
   const { t } = useTranslations()
   return (
-    <Example title="Rows">
+    <Example title={t("examples.heading.h035")}>
       <Trace className="max-w-md">
         <TraceLine status="running">
           <TraceIcon>
@@ -926,7 +926,7 @@ function TraceRows() {
 function TraceToolCalls() {
   const { t } = useTranslations()
   return (
-    <Example title="Tool Calls">
+    <Example title={t("examples.heading.h036")}>
       <Trace className="max-w-md">
         <TraceCollapsible>
           <TraceCollapsibleTrigger>
@@ -1146,7 +1146,7 @@ function TraceReasoning() {
 function TraceChainOfThought() {
   const { t } = useTranslations()
   return (
-    <Example title="Chain of Thought">
+    <Example title={t("examples.heading.h037")}>
       <TraceCollapsible className="max-w-md" defaultExpanded>
         <TraceCollapsibleTrigger>
           <TraceLine status="running">
@@ -1319,7 +1319,7 @@ function TraceSources() {
 function TraceTurn() {
   const { t } = useTranslations()
   return (
-    <Example title="Whole Turn" containerClassName="md:col-span-2">
+    <Example title={t("examples.heading.h038")} containerClassName="md:col-span-2">
       <TraceCollapsible className="max-w-md" defaultExpanded>
         <TraceCollapsibleTrigger>
           <TraceLine status="error">

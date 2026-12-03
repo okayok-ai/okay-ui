@@ -105,6 +105,8 @@ function AccordionMultiple() {
 }
 
 function AccordionWithBorders() {
+  const { t } = useTranslations()
+
   const items = [
     {
       value: "billing",
@@ -138,7 +140,7 @@ function AccordionWithBorders() {
   ]
 
   return (
-    <Example title="With Borders">
+    <Example title={t("examples.heading.h179")}>
       <Accordion
         type="single"
         collapsible
@@ -301,6 +303,8 @@ function AccordionInCard() {
 }
 
 function AccordionWithDisabled() {
+  const { t } = useTranslations()
+
   const items = [
     {
       value: "item-1",
@@ -326,7 +330,7 @@ function AccordionWithDisabled() {
   ]
 
   return (
-    <Example title="With Disabled">
+    <Example title={t("examples.heading.h180")}>
       <Accordion
         type="single"
         collapsible

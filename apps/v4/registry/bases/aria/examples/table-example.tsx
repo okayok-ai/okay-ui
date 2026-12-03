@@ -129,7 +129,7 @@ function TableBasic() {
 function TableWithFooter() {
   const { t } = useTranslations()
   return (
-    <Example title="With Footer">
+    <Example title={t("examples.heading.h101")}>
       <figure>
         <Table>
           <TableHeader>
@@ -200,7 +200,7 @@ function TableSimple() {
 function TableWithBadges() {
   const { t } = useTranslations()
   return (
-    <Example title="With Badges">
+    <Example title={t("examples.heading.h102")}>
       <Table>
         <TableHeader>
           <TableHead isRowHeader>{t("ui.tasks.task")}</TableHead>

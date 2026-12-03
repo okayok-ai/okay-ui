@@ -426,7 +426,7 @@ function SelectItemAligned() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Example title="Item Aligned">
+    <Example title={t("examples.heading.h156")}>
       <Select aria-label={t("examples.select.fruits")} placeholder={t("examples.select.aFruit")}>
         <SelectTrigger>
           <SelectValue />
@@ -541,7 +541,7 @@ function SelectInline() {
     { label: "Inactive", value: "inactive" },
   ]
   return (
-    <Example title="Inline with Input & NativeSelect">
+    <Example title={t("examples.heading.h157")}>
       <div className="flex items-center gap-2">
         <Input placeholder={t("command.search")} className="flex-1" />
         <Select aria-label={t("examples.filter")} placeholder={t("examples.filter")}>
@@ -665,7 +665,7 @@ function SelectMultiple() {
   ]
 
   return (
-    <Example title="Multiple Selection">
+    <Example title={t("examples.heading.h158")}>
       <Select selectionMode="multiple" aria-label={t("examples.select.fruits")}>
         <SelectTrigger className="w-72">
           <SelectValue<(typeof items)[0]>>

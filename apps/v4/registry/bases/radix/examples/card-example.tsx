@@ -78,7 +78,7 @@ export default function CardExample() {
 function CardContentEdgeToEdge() {
   const { t } = useTranslations()
   return (
-    <Example title="Content Edge to Edge">
+    <Example title={t("examples.heading.h140")}>
       <Card className="mx-auto w-full max-w-sm">
         <CardHeader>
           <CardTitle>{t("examples.card.termsOfService")}</CardTitle>
@@ -125,7 +125,7 @@ function CardCustomSpacing() {
   )
 
   return (
-    <Example title="Custom Spacing">
+    <Example title={t("examples.heading.h141")}>
       <div className="mx-auto grid w-full max-w-sm gap-4">
         <ToggleGroup
           type="single"
@@ -231,7 +231,7 @@ function CardMeetingNotes() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Meeting Notes">
+    <Example title={t("examples.heading.h142")}>
       <Card className="mx-auto w-full max-w-sm">
         <CardHeader>
           <CardTitle>{t("examples.more.m086")}</CardTitle>
@@ -296,7 +296,7 @@ function CardMeetingNotes() {
 function CardWithImage() {
   const { t } = useTranslations()
   return (
-    <Example title="With Image">
+    <Example title={t("examples.heading.h143")}>
       <Card size="default" className="relative mx-auto w-full max-w-sm pt-0">
         <div className="absolute inset-0 z-30 aspect-video bg-primary opacity-50 mix-blend-color" />
         <img
@@ -332,7 +332,7 @@ function CardWithImage() {
 function CardWithImageSmall() {
   const { t } = useTranslations()
   return (
-    <Example title="With Image (Small)">
+    <Example title={t("examples.heading.h144")}>
       <Card size="sm" className="relative mx-auto w-full max-w-sm pt-0">
         <div className="absolute inset-0 z-30 aspect-video bg-primary opacity-50 mix-blend-color" />
         <img
@@ -369,7 +369,7 @@ function CardHeaderWithBorder() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Header with Border">
+    <Example title={t("examples.heading.h145")}>
       <Card className="mx-auto w-full max-w-sm">
         <CardHeader className="border-b">
           <CardTitle>{t("examples.item.headerWithBorder")}</CardTitle>
@@ -468,7 +468,7 @@ function CardHeaderWithBorderSmall() {
   const { t } = useTranslations()
 
   return (
-    <Example title="Header with Border (Small)">
+    <Example title={t("examples.heading.h146")}>
       <Card size="sm" className="mx-auto w-full max-w-sm">
         <CardHeader className="border-b">
           <CardTitle>{t("examples.item.headerWithBorder")}</CardTitle>

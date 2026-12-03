@@ -117,7 +117,7 @@ function InputDisabled() {
 function InputTypes() {
   const { t } = useTranslations()
   return (
-    <Example title="Input Types">
+    <Example title={t("examples.heading.h138")}>
       <div className="flex w-full flex-col gap-6">
         <Field>
           <FieldLabel htmlFor="input-demo-password">{t("examples.password")}</FieldLabel>
@@ -204,8 +204,10 @@ function InputWithButton() {
 }
 
 function InputWithNativeSelect() {
+  const { t } = useTranslations()
+
   return (
-    <Example title="With Native Select">
+    <Example title={t("examples.heading.h139")}>
       <div className="flex w-full gap-2">
         <Input type="tel" placeholder="(555) 123-4567" className="flex-1" />
         <NativeSelect defaultValue="+1">

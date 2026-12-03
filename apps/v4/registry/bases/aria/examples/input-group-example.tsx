@@ -116,7 +116,7 @@ function InputGroupBasic() {
 function InputGroupWithAddons() {
   const { t } = useTranslations()
   return (
-    <Example title="With Addons">
+    <Example title={t("examples.heading.h006")}>
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="input-icon-left-05">
@@ -293,7 +293,7 @@ function InputGroupWithAddons() {
 function InputGroupWithButtons() {
   const { t } = useTranslations()
   return (
-    <Example title="With Buttons">
+    <Example title={t("examples.heading.h007")}>
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="input-button-13">{t("examples.button")}</FieldLabel>
@@ -365,7 +365,7 @@ function InputGroupWithTooltip({
   const { t } = useTranslations()
 
   return (
-    <Example title="With Tooltip, Dropdown, Popover">
+    <Example title={t("examples.heading.h008")}>
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="input-tooltip-20">Tooltip</FieldLabel>
@@ -506,7 +506,7 @@ function InputGroupWithTooltip({
 function InputGroupWithKbd() {
   const { t } = useTranslations()
   return (
-    <Example title="With Kbd">
+    <Example title={t("examples.heading.h009")}>
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="input-kbd-22">{t("examples.inputGroup.withKbd")}</FieldLabel>

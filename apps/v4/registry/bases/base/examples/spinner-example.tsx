@@ -52,7 +52,7 @@ function SpinnerBasic() {
 function SpinnerInButtons() {
   const { t } = useTranslations()
   return (
-    <Example title="In Buttons">
+    <Example title={t("examples.heading.h030")}>
       <div className="flex flex-wrap items-center gap-4">
         <Button>
           <Spinner data-icon="inline-start" /> Submit
@@ -75,7 +75,7 @@ function SpinnerInButtons() {
 function SpinnerInBadges() {
   const { t } = useTranslations()
   return (
-    <Example title="In Badges" className="items-center justify-center">
+    <Example title={t("examples.heading.h031")} className="items-center justify-center">
       <div className="flex flex-wrap items-center justify-center gap-4">
         <Badge>
           <Spinner data-icon="inline-start" />
@@ -101,7 +101,7 @@ function SpinnerInBadges() {
 function SpinnerInInputGroup() {
   const { t } = useTranslations()
   return (
-    <Example title="In Input Group">
+    <Example title={t("examples.heading.h032")}>
       <Field>
         <FieldLabel htmlFor="input-group-spinner">{t("examples.inputGroup.inputGroup")}</FieldLabel>
         <InputGroup>
@@ -118,7 +118,7 @@ function SpinnerInInputGroup() {
 function SpinnerInEmpty() {
   const { t } = useTranslations()
   return (
-    <Example title="In Empty State" containerClassName="lg:col-span-full">
+    <Example title={t("examples.heading.h033")} containerClassName="lg:col-span-full">
       <Empty className="min-h-[300px]">
         <EmptyHeader>
           <EmptyMedia variant="icon">

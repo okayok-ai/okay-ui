@@ -26,7 +26,7 @@ export default function LabelExample() {
 function LabelWithCheckbox() {
   const { t } = useTranslations()
   return (
-    <Example title="With Checkbox">
+    <Example title={t("examples.heading.h004")}>
       <Field orientation="horizontal">
         <Checkbox id="label-demo-terms" />
         <Label htmlFor="label-demo-terms">{t("examples.shared.acceptTermsAndConditions")}</Label>
@@ -62,7 +62,7 @@ function LabelDisabled() {
 function LabelWithTextarea() {
   const { t } = useTranslations()
   return (
-    <Example title="With Textarea">
+    <Example title={t("examples.heading.h005")}>
       <Field>
         <Label htmlFor="label-demo-message">{t("examples.message")}</Label>
         <Textarea id="label-demo-message" placeholder={t("examples.message")} />

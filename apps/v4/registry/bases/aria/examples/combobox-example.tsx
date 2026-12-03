@@ -630,7 +630,7 @@ const disabledFrameworks = ["Nuxt.js", "Remix"]
 function ComboboxDisabledItems() {
   const { t } = useTranslations()
   return (
-    <Example title="Disabled Items">
+    <Example title={t("examples.heading.h066")}>
       <Combobox allowsEmptyCollection>
         <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} />
         <ComboboxContent>
@@ -710,7 +710,7 @@ function ComboboxInvalid() {
 function ComboboxWithClear() {
   const { t } = useTranslations()
   return (
-    <Example title="With Clear Button">
+    <Example title={t("examples.heading.h067")}>
       <Combobox defaultValue={frameworks[0]} allowsEmptyCollection>
         <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} showClear />
         <ComboboxContent>
@@ -764,7 +764,7 @@ function ComboboxWithGroups() {
 function ComboboxWithGroupsAndSeparator() {
   const { t } = useTranslations()
   return (
-    <Example title="With Groups and Separator">
+    <Example title={t("examples.heading.h068")}>
       <Combobox allowsEmptyCollection>
         <ComboboxInput placeholder={t("examples.shared.selectATimezone")} />
         <ComboboxContent>
@@ -802,7 +802,7 @@ function ComboboxWithForm() {
   }
 
   return (
-    <Example title="Form with Combobox">
+    <Example title={t("examples.heading.h069")}>
       <Card className="w-full max-w-sm" size="sm">
         <CardContent>
           <form
@@ -853,7 +853,7 @@ const largeListItems = Array.from({ length: 100 }, (_, i) => `Item ${i + 1}`)
 function ComboboxLargeList() {
   const { t } = useTranslations()
   return (
-    <Example title="Large List (100 items)">
+    <Example title={t("examples.heading.h070")}>
       <Combobox allowsEmptyCollection>
         <ComboboxInput placeholder="Search from 100 items" />
         <ComboboxContent>
@@ -877,7 +877,7 @@ function ComboboxLargeList() {
 function ComboboxAutoHighlight() {
   const { t } = useTranslations()
   return (
-    <Example title="With Auto Highlight">
+    <Example title={t("examples.heading.h071")}>
       <Combobox allowsEmptyCollection>
         <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} />
         <ComboboxContent>
@@ -901,7 +901,7 @@ function ComboboxAutoHighlight() {
 function ComboxboxInputAddon() {
   const { t } = useTranslations()
   return (
-    <Example title="With Icon Addon">
+    <Example title={t("examples.heading.h072")}>
       <Combobox allowsEmptyCollection>
         <ComboboxInput placeholder={t("examples.shared.selectATimezone")}>
           <InputGroupAddon>
@@ -941,7 +941,7 @@ function ComboxboxInputAddon() {
 function ComboboxMultiple() {
   const { t } = useTranslations()
   return (
-    <Example title="Combobox Multiple">
+    <Example title={t("examples.heading.h073")}>
       <Combobox
         selectionMode="multiple"
         defaultValue={[frameworks[0]]}
@@ -976,7 +976,7 @@ function ComboboxMultiple() {
 function ComboboxMultipleDisabled() {
   const { t } = useTranslations()
   return (
-    <Example title="Combobox Multiple Disabled">
+    <Example title={t("examples.heading.h074")}>
       <Combobox
         selectionMode="multiple"
         defaultValue={[frameworks[0], frameworks[1]]}
@@ -1012,7 +1012,7 @@ function ComboboxMultipleDisabled() {
 function ComboboxMultipleInvalid() {
   const { t } = useTranslations()
   return (
-    <Example title="Combobox Multiple Invalid">
+    <Example title={t("examples.heading.h075")}>
       <div className="flex flex-col gap-4">
         <Combobox
           selectionMode="multiple"
@@ -1087,7 +1087,7 @@ function ComboboxMultipleInvalid() {
 function ComboboxMultipleNoRemove() {
   const { t } = useTranslations()
   return (
-    <Example title="Combobox Multiple (No Remove)">
+    <Example title={t("examples.heading.h076")}>
       <Combobox
         selectionMode="multiple"
         defaultValue={[frameworks[0], frameworks[1]]}
@@ -1124,7 +1124,7 @@ function ComboboxMultipleNoRemove() {
 function ComboboxWithCustomItems() {
   const { t } = useTranslations()
   return (
-    <Example title="With Custom Item Rendering">
+    <Example title={t("examples.heading.h077")}>
       <Combobox allowsEmptyCollection>
         <ComboboxInput placeholder={t("examples.combobox.searchCountries")} />
         <ComboboxContent>
@@ -1165,7 +1165,7 @@ function ComboboxInDialog() {
   const [open, setOpen] = React.useState(false)
 
   return (
-    <Example title="Combobox in Dialog">
+    <Example title={t("examples.heading.h078")}>
       <DialogTrigger isOpen={open} onOpenChange={setOpen}>
         <Button variant="outline">{t("examples.openDialog")}</Button>
         <Dialog className="sm:max-w-[425px]">
@@ -1254,7 +1254,7 @@ const items = [
 function ComboboxWithOtherInputs() {
   const { t } = useTranslations()
   return (
-    <Example title="With Other Inputs">
+    <Example title={t("examples.heading.h079")}>
       <Combobox allowsEmptyCollection>
         <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} className="w-52" />
         <ComboboxContent>
