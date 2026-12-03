@@ -3831,5 +3831,16 @@
   "common.toggle": "Toggle",
   "common.format": "Format:",
   "examples.table.paid": "Paid",
-  "examples.table.unpaid": "Unpaid"
+  "examples.table.unpaid": "Unpaid",
+  "examples.status.s01": "Preferences",
+  "examples.status.s02": "Active",
+  "examples.status.s03": "Ready",
+  "examples.status.s04": "Uploading",
+  "examples.status.s05": "Failed",
+  "examples.status.s06": "Disable",
+  "examples.status.s07": "Assignee",
+  "examples.status.s08": "Quantity",
+  "examples.status.s09": "Docs",
+  "examples.status.s10": "You",
+  "examples.status.s11": "Text"
 }

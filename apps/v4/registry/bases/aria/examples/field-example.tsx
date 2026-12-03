@@ -473,7 +473,7 @@ function CheckboxFields() {
           </Field>
         </FieldLabel>
         <FieldSet>
-          <FieldLegend variant="label">Preferences</FieldLegend>
+          <FieldLegend variant="label">{t("examples.status.s01")}</FieldLegend>
           <FieldDescription>
             {t("examples.phrase.p073")}
           </FieldDescription>

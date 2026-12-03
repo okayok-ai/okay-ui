@@ -105,7 +105,7 @@ function ButtonGroupWithText() {
     <Example title={t("examples.heading.h092")}>
       <div className="flex flex-col gap-4">
         <ButtonGroup>
-          <ButtonGroupText>Text</ButtonGroupText>
+          <ButtonGroupText>{t("examples.status.s11")}</ButtonGroupText>
           <Button variant="outline">{t("examples.item.anotherButton")}</Button>
         </ButtonGroup>
         <ButtonGroup>
@@ -143,7 +143,7 @@ function ButtonGroupWithDropdown() {
               />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>Disable</DropdownMenuItem>
+              <DropdownMenuItem>{t("examples.status.s06")}</DropdownMenuItem>
               <DropdownMenuItem variant="destructive">
                 Uninstall
               </DropdownMenuItem>

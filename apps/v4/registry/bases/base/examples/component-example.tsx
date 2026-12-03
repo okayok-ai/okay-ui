@@ -455,7 +455,7 @@ function FormExample() {
                     <DropdownMenuPortal>
                       <DropdownMenuSubContent>
                         <DropdownMenuGroup>
-                          <DropdownMenuLabel>Preferences</DropdownMenuLabel>
+                          <DropdownMenuLabel>{t("examples.status.s01")}</DropdownMenuLabel>
                           <DropdownMenuItem>
                             <IconPlaceholder
                               lucide="KeyboardIcon"

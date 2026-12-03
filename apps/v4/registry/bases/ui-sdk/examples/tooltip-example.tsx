@@ -162,7 +162,7 @@ function TooltipFormatted() {
         </TooltipTrigger>
         <TooltipContent>
           <div className="flex flex-col gap-1">
-            <p className="font-semibold">Active</p>
+            <p className="font-semibold">{t("examples.status.s02")}</p>
             <p className="text-xs opacity-80">{t("examples.phrase.p023")}</p>
           </div>
         </TooltipContent>

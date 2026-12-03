@@ -439,7 +439,7 @@ function SelectInline() {
           <SelectContent>
             <SelectGroup>
               <SelectItem value="all">{t("visitor.all")}</SelectItem>
-              <SelectItem value="active">Active</SelectItem>
+              <SelectItem value="active">{t("examples.status.s02")}</SelectItem>
               <SelectItem value="inactive">Inactive</SelectItem>
             </SelectGroup>
           </SelectContent>

@@ -556,7 +556,7 @@ function AttachmentStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>selected-file.pdf</AttachmentTitle>
-              <AttachmentDescription>Ready</AttachmentDescription>
+              <AttachmentDescription>{t("examples.status.s03")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label={t("examples.attachment.removeSelectedFilePdf")}>
@@ -576,7 +576,7 @@ function AttachmentStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>design-system.zip</AttachmentTitle>
-              <AttachmentDescription>Uploading</AttachmentDescription>
+              <AttachmentDescription>{t("examples.status.s04")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label={t("examples.aria.a076")}>
@@ -628,7 +628,7 @@ function AttachmentStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>financial-model.xlsx</AttachmentTitle>
-              <AttachmentDescription>Failed</AttachmentDescription>
+              <AttachmentDescription>{t("examples.status.s05")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label={t("examples.aria.a090")}>
@@ -1103,7 +1103,7 @@ function AttachmentImageStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>office-reference.jpg</AttachmentTitle>
-              <AttachmentDescription>Ready</AttachmentDescription>
+              <AttachmentDescription>{t("examples.status.s03")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label={t("examples.aria.a082")}>
@@ -1126,7 +1126,7 @@ function AttachmentImageStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>workspace.png</AttachmentTitle>
-              <AttachmentDescription>Uploading</AttachmentDescription>
+              <AttachmentDescription>{t("examples.status.s04")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label={t("examples.aria.a089")}>
@@ -1172,7 +1172,7 @@ function AttachmentImageStates() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>office-reference.jpg</AttachmentTitle>
-              <AttachmentDescription>Failed</AttachmentDescription>
+              <AttachmentDescription>{t("examples.status.s05")}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction aria-label={t("examples.aria.a091")}>

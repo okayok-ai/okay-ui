@@ -501,7 +501,7 @@ function MessageHeaderFooter() {
       <div className="flex w-full max-w-md flex-col gap-12">
         <Message align="end">
           <MessageContent>
-            <MessageHeader className="justify-end">You</MessageHeader>
+            <MessageHeader className="justify-end">{t("examples.status.s10")}</MessageHeader>
             <Bubble>
               <BubbleContent>
                 {t("examples.phrase.p038")}

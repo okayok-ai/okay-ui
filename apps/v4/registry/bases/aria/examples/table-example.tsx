@@ -398,7 +398,7 @@ function TableWithSelect() {
       <Table>
         <TableHeader>
           <TableHead isRowHeader>{t("ui.tasks.task")}</TableHead>
-          <TableHead>Assignee</TableHead>
+          <TableHead>{t("examples.status.s07")}</TableHead>
           <TableHead>{t("examples.status")}</TableHead>
         </TableHeader>
         <TableBody>
@@ -437,7 +437,7 @@ function TableWithInput() {
       <Table>
         <TableHeader>
           <TableHead isRowHeader>{t("examples.table.product")}</TableHead>
-          <TableHead>Quantity</TableHead>
+          <TableHead>{t("examples.status.s08")}</TableHead>
           <TableHead>{t("examples.table.price")}</TableHead>
         </TableHeader>
         <TableBody>

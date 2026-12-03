@@ -3831,5 +3831,16 @@
   "common.toggle": "切换",
   "common.format": "格式：",
   "examples.table.paid": "已支付",
-  "examples.table.unpaid": "未支付"
+  "examples.table.unpaid": "未支付",
+  "examples.status.s01": "偏好",
+  "examples.status.s02": "进行中",
+  "examples.status.s03": "就绪",
+  "examples.status.s04": "上传中",
+  "examples.status.s05": "失败",
+  "examples.status.s06": "禁用",
+  "examples.status.s07": "负责人",
+  "examples.status.s08": "数量",
+  "examples.status.s09": "文档",
+  "examples.status.s10": "你",
+  "examples.status.s11": "文本"
 }
