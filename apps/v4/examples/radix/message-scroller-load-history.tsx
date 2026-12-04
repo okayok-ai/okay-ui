@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { RotateCwIcon } from "lucide-react"
@@ -59,6 +60,7 @@ const history = chat.get()
 const INITIAL_VISIBLE_COUNT = 5
 
 export function MessageScrollerLoadHistory() {
+  const copyText = useCopy()
   const { t } = useTranslations()
 
   const [demoKey, setDemoKey] = React.useState(0)
@@ -123,7 +125,7 @@ export function MessageScrollerLoadHistory() {
                                       key={index}
                                       className="whitespace-pre-wrap"
                                     >
-                                      {paragraph}
+                                      {copyText(paragraph)}
                                     </p>
                                   ))}
                               </BubbleContent>

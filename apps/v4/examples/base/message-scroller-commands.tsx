@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -65,6 +66,7 @@ const messages = chat.get()
 const userMessages = messages.filter((message) => message.role === "user")
 
 export function MessageScrollerCommands() {
+  const copyText = useCopy()
   const { t } = useTranslations()
   return (
     <MessageScrollerProvider defaultScrollPosition="end">
@@ -106,7 +108,7 @@ export function MessageScrollerCommands() {
                                       key={index}
                                       className="whitespace-pre-wrap"
                                     >
-                                      {paragraph}
+                                      {copyText(paragraph)}
                                     </p>
                                   ))}
                               </BubbleContent>
@@ -131,6 +133,7 @@ export function MessageScrollerCommands() {
 }
 
 function CommandMenu() {
+  const copyText = useCopy()
   const { t } = useTranslations()
   const { scrollToMessage } = useMessageScroller()
 
@@ -155,7 +158,7 @@ function CommandMenu() {
               }
             >
               <span className="line-clamp-1 min-w-0">
-                {getTrimmedMessageText(message)}
+                {getTrimmedMessageText(copyText(getMessageText(message)))}
               </span>
             </DropdownMenuItem>
           ))}
@@ -165,8 +168,6 @@ function CommandMenu() {
   )
 }
 
-function getTrimmedMessageText(message: (typeof userMessages)[number]) {
-  const text = getMessageText(message)
-
+function getTrimmedMessageText(text: string) {
   return text.length > 42 ? `${text.slice(0, 39)}...` : text
 }
