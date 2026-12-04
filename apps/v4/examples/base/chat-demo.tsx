@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -164,6 +166,7 @@ const MotionMessageScrollerItem = motion.create(MessageScrollerItem)
 
 export function ChatDemo() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: initialMessages,
     transport,
@@ -173,7 +176,7 @@ export function ChatDemo() {
   const shouldReduceMotion = useReducedMotion()
   const nextMessage = chat.next(messages)
   const busy = status === "submitted" || status === "streaming"
-  const text = draft ?? (nextMessage ? getMessageText(nextMessage) : "")
+  const text = draft ?? (nextMessage ? copyText(getMessageText(nextMessage)) : "")
   const canSend = text.trim().length > 0 && !busy
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -258,7 +261,7 @@ export function ChatDemo() {
                               <MessageContent>
                                 <Bubble align="end" variant="muted">
                                   <BubbleContent>
-                                    {getMessageText(message)}
+                                    {copyText(getMessageText(message))}
                                   </BubbleContent>
                                 </Bubble>
                               </MessageContent>
@@ -273,7 +276,7 @@ export function ChatDemo() {
                           part.type === "reasoning" ||
                           part.type === "tool-runCommand"
                       )
-                      const reply = getMessageText(message)
+                      const reply = copyText(getMessageText(message))
 
                       return (
                         <MessageScrollerItem
@@ -390,6 +393,8 @@ function StepRow({ part, streaming }: { part: ChatPart; streaming: boolean }) {
 }
 
 function ReasoningRow({ text, running }: { text: string; running: boolean }) {
+  const { t } = useTranslations()
+  const copyText = useCopy()
   const [open, setOpen] = React.useState<boolean>()
 
   return (
@@ -403,11 +408,11 @@ function ReasoningRow({ text, running }: { text: string; running: boolean }) {
               <CircleCheckIcon />
             )}
           </TraceIcon>
-          <TraceTitle>{running ? "Thinking" : "Thought"}</TraceTitle>
+          <TraceTitle>{running ? t("examples.heading.h034") : t("examples.shared.thought")}</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent className="whitespace-pre-wrap">
-        {text}
+        {copyText(text)}
       </TraceCollapsibleContent>
     </TraceCollapsible>
   )

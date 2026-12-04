@@ -2252,5 +2252,15 @@
   "examples.trace.slowFix": "Image optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash.",
   "examples.trace.rerunAsk": "Why does image optimization rerun on every deploy?",
   "examples.trace.rerunReport": "The cache is keyed on the commit SHA, so every deploy misses it and optimizes all 1,240 images again.",
-  "examples.trace.rerunAnswer": "Image optimization reruns because its cache is keyed on the commit SHA, which changes on every deploy. Key the cache on a hash of public/images instead, and unchanged images will be skipped."
+  "examples.trace.rerunAnswer": "Image optimization reruns because its cache is keyed on the commit SHA, which changes on every deploy. Key the cache on a hash of public/images instead, and unchanged images will be skipped.",
+  "examples.chat.addToggle": "Add a dark mode toggle to the settings page.",
+  "examples.chat.toggleReason": "I need to know how themes are set up before I add a toggle. If next-themes is already in the layout, the toggle only has to call setTheme.",
+  "examples.chat.toggleReply": "next-themes is already set up in `app/layout.tsx`, so the toggle only has to call `setTheme`.\n\n**Changes**\n\n- Added `components/mode-toggle.tsx` with a Light and Dark option.\n- Put `<ModeToggle />` next to the Appearance heading in `app/settings/page.tsx`.\n\n```tsx\nconst { setTheme } = useTheme()\n```\n",
+  "examples.chat.systemAsk": "Make it follow the system setting by default.",
+  "examples.chat.systemReason": "The default theme lives on the ThemeProvider. I should check what it is set to now.",
+  "examples.chat.systemReply": "It was set to `light`. I updated the `ThemeProvider` in `app/layout.tsx`:\n\n```tsx\n<ThemeProvider attribute=\"class\" defaultTheme=\"system\" enableSystem>\n```\n\nNew visitors now get the theme from their OS. The toggle also has a **System** option, so anyone who picked Light or Dark can switch back.\n",
+  "examples.chat.buildAsk": "Run the build before I ship it.",
+  "examples.chat.buildReply": "The build passes, so it is ready to ship.\n\n- Compiled in **4.2s**.\n- No lint or type errors.\n- Generated all **12** static pages.\n",
+  "examples.chat.debounceAsk": "How do I debounce a search input in React?",
+  "examples.chat.debounceReply": "Wrap the value in a `useDebounce` hook. It returns the latest value once it stops changing for `delay` milliseconds.\n\n```tsx\nexport function useDebounce<T>(value: T, delay = 300) {\n  const [debounced, setDebounced] = React.useState(value)\n\n  React.useEffect(() => {\n    const timeout = setTimeout(() => setDebounced(value), delay)\n    return () => clearTimeout(timeout)\n  }, [value, delay])\n\n  return debounced\n}\n``\\"
 }

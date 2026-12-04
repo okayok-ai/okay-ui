@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
@@ -109,6 +111,7 @@ const components = { code: MarkdownCode }
 
 export function CodeBlockMarkdown() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
@@ -123,7 +126,7 @@ export function CodeBlockMarkdown() {
           <Message key={message.id} align="end">
             <MessageContent>
               <Bubble align="end" variant="muted">
-                <BubbleContent>{getMessageText(message)}</BubbleContent>
+                <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
               </Bubble>
             </MessageContent>
           </Message>
@@ -135,7 +138,7 @@ export function CodeBlockMarkdown() {
                 components={components}
                 isAnimating={busy && message === messages.at(-1)}
               >
-                {getMessageText(message)}
+                {copyText(getMessageText(message))}
               </Streamdown>
             </MessageContent>
           </Message>

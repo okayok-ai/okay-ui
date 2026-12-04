@@ -2252,5 +2252,15 @@
   "examples.trace.slowFix": "瓶颈是图片优化。把缓存键改成锁文件和图片目录，不要用提交哈希。",
   "examples.trace.rerunAsk": "为什么每次部署都会重新做图片优化？",
   "examples.trace.rerunReport": "缓存键用的是提交 SHA，所以每次部署都未命中，1,240 张图片会全部再优化一遍。",
-  "examples.trace.rerunAnswer": "图片优化会重跑，是因为缓存键用了每次部署都会变的提交 SHA。改成对 public/images 做哈希，没变的图片就会跳过。"
+  "examples.trace.rerunAnswer": "图片优化会重跑，是因为缓存键用了每次部署都会变的提交 SHA。改成对 public/images 做哈希，没变的图片就会跳过。",
+  "examples.chat.addToggle": "给设置页加上深色模式开关。",
+  "examples.chat.toggleReason": "加开关之前我得先看主题是怎么接的。如果布局里已经有 next-themes，开关只要调用 setTheme。",
+  "examples.chat.toggleReply": "next-themes 已经在 `app/layout.tsx` 里接好了，所以开关只要调用 `setTheme`。\n\n**改动**\n\n- 新增 `components/mode-toggle.tsx`，带浅色和深色选项。\n- 把 `<ModeToggle />` 放在 `app/settings/page.tsx` 的外观标题旁边。\n\n```tsx\nconst { setTheme } = useTheme()\n```\n",
+  "examples.chat.systemAsk": "默认跟随系统设置。",
+  "examples.chat.systemReason": "默认主题写在 ThemeProvider 上。我应该先看它现在设成了什么。",
+  "examples.chat.systemReply": "原来设的是 `light`。我改了 `app/layout.tsx` 里的 `ThemeProvider`：\n\n```tsx\n<ThemeProvider attribute=\"class\" defaultTheme=\"system\" enableSystem>\n```\n\n新访客现在会用操作系统的主题。开关也加了 **系统** 选项，选过浅色或深色的人可以切回去。\n",
+  "examples.chat.buildAsk": "发布前先跑一遍构建。",
+  "examples.chat.buildReply": "构建通过了，可以发布。\n\n- **4.2 秒**内编译完成。\n- 没有 lint 或类型错误。\n- 生成了全部 **12** 个静态页面。\n",
+  "examples.chat.debounceAsk": "如何在 React 里给搜索输入做防抖？",
+  "examples.chat.debounceReply": "把值包进 `useDebounce`。它会在值停止变化 `delay` 毫秒后返回最新值。\n\n```tsx\nexport function useDebounce<T>(value: T, delay = 300) {\n  const [debounced, setDebounced] = React.useState(value)\n\n  React.useEffect(() => {\n    const timeout = setTimeout(() => setDebounced(value), delay)\n    return () => clearTimeout(timeout)\n  }, [value, delay])\n\n  return debounced\n}\n```\n\n把防抖后的值传给请求，不要传原始输入。"
 }
