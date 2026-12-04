@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 
 
 import { useCopy } from "@/lib/i18n/use-copy"
@@ -112,7 +113,7 @@ export function StockPerformance() {
           </Field>
         </FieldGroup>
         <Separator className="style-sera:hidden" />
-        <ChartContainer config={chartConfig} className="h-[200px] w-full">
+        <ChartContainer config={withChartLabels(chartConfig, t)} className="h-[200px] w-full">
           <AreaChart
             accessibilityLayer
             data={data}

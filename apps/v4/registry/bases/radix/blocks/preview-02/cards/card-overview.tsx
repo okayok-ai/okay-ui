@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 
 
 import { useCopy } from "@/lib/i18n/use-copy"
@@ -74,7 +75,7 @@ export function CardOverview() {
             <CardDescription>{copyText("Yearly Activity")}</CardDescription>
             <Badge variant="secondary">{copyText("+US$0.25 Daily Cash")}</Badge>
           </div>
-          <ChartContainer config={chartConfig} className="h-20 w-full">
+          <ChartContainer config={withChartLabels(chartConfig, t)} className="h-20 w-full">
             <BarChart
               data={activityData}
               margin={{ top: 4, right: 0, bottom: 0, left: 0 }}

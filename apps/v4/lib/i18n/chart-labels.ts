@@ -16,6 +16,11 @@ const CHART_LABEL_KEYS: Record<string, string> = {
   March: "charts.label.march",
   April: "charts.label.april",
   May: "charts.label.may",
+  Activity: "charts.label.activity",
+  Contribution: "charts.label.contribution",
+  Dividend: "charts.label.dividend",
+  Price: "charts.label.price",
+  "Usage (kW)": "charts.label.usageKw",
 }
 
 function hasStringLabel(value: object): value is { label: string } {

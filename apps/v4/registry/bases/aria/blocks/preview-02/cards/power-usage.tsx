@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 
 
 import { useCopy } from "@/lib/i18n/use-copy"
@@ -56,7 +57,7 @@ export function PowerUsage() {
         <CardDescription>{copyText("Whole Home")}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <ChartContainer config={chartConfig} className="h-[140px] w-full">
+        <ChartContainer config={withChartLabels(chartConfig, t)} className="h-[140px] w-full">
           <BarChart
             data={chartData}
             margin={{ left: 0, right: 0, top: 4, bottom: 0 }}

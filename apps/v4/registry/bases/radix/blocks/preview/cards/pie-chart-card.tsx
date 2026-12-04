@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 
 
 import { useCopy } from "@/lib/i18n/use-copy"
@@ -70,9 +71,10 @@ export function PieChartCard() {
   const topBrowserShare = Math.round(
     (topBrowser.visitors / totalVisitors) * 100
   )
+  const chartLabels = withChartLabels(pieChartConfig, t)
   const topBrowserLabel =
-    pieChartConfig[topBrowser.browser as keyof typeof pieChartConfig]?.label ??
-    "Top"
+    chartLabels[topBrowser.browser as keyof typeof pieChartConfig]?.label ??
+    t("examples.chart.top")
 
   return (
     <Card>
@@ -85,7 +87,7 @@ export function PieChartCard() {
       </CardHeader>
       <CardContent className="pt-0">
         <ChartContainer
-          config={pieChartConfig}
+          config={chartLabels}
           className="mx-auto aspect-square max-h-[190px]"
         >
           <PieChart>

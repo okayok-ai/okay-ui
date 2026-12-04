@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 
 import * as React from "react"
 import {
@@ -85,7 +86,7 @@ function ChartAreaExample() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={areaChartConfig}>
+          <ChartContainer config={withChartLabels(areaChartConfig, t)}>
             <AreaChart
               accessibilityLayer
               data={areaChartData}
@@ -171,7 +172,7 @@ function ChartBarExample() {
           <CardDescription>January - June 2024</CardDescription>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={barChartConfig}>
+          <ChartContainer config={withChartLabels(barChartConfig, t)}>
             <BarChart accessibilityLayer data={barChartData}>
               <CartesianGrid vertical={false} />
               <XAxis
@@ -241,7 +242,7 @@ function ChartLineExample() {
           <CardDescription>January - June 2024</CardDescription>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={lineChartConfig}>
+          <ChartContainer config={withChartLabels(lineChartConfig, t)}>
             <LineChart
               accessibilityLayer
               data={lineChartData}
@@ -350,7 +351,7 @@ function ChartPieExample() {
         </CardHeader>
         <CardContent className="flex-1 pb-0">
           <ChartContainer
-            config={pieChartConfig}
+            config={withChartLabels(pieChartConfig, t)}
             className="mx-auto aspect-square max-h-[250px]"
           >
             <PieChart>
@@ -452,7 +453,7 @@ function ChartRadarExample() {
         </CardHeader>
         <CardContent className="pb-0">
           <ChartContainer
-            config={radarChartConfig}
+            config={withChartLabels(radarChartConfig, t)}
             className="mx-auto aspect-square max-h-[250px]"
           >
             <RadarChart data={radarChartData}>
@@ -517,7 +518,7 @@ function ChartRadialExample() {
         </CardHeader>
         <CardContent className="flex-1 pb-0">
           <ChartContainer
-            config={radialChartConfig}
+            config={withChartLabels(radialChartConfig, t)}
             className="mx-auto aspect-square max-h-[210px]"
           >
             <RadialBarChart

@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 
 
 import { useCopy } from "@/lib/i18n/use-copy"
@@ -64,7 +65,7 @@ export function Visitors() {
         </CardAction>
       </CardHeader>
       <CardContent className="px-0">
-        <ChartContainer config={areaChartConfig} className="h-48 w-full">
+        <ChartContainer config={withChartLabels(areaChartConfig, t)} className="h-48 w-full">
           <AreaChart
             accessibilityLayer
             data={areaChartData}

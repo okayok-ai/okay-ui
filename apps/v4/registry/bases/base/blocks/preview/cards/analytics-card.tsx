@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 
 
 import { useCopy } from "@/lib/i18n/use-copy"
@@ -57,7 +58,7 @@ export function AnalyticsCard() {
             {copyText("View Analytics")} </Button>
         </CardAction>
       </CardHeader>
-      <ChartContainer config={chartConfig} className="aspect-[1/0.35]">
+      <ChartContainer config={withChartLabels(chartConfig, t)} className="aspect-[1/0.35]">
         <AreaChart
           accessibilityLayer
           data={chartData}

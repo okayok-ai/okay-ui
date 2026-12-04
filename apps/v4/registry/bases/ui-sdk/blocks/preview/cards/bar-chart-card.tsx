@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 
 
 import { useCopy } from "@/lib/i18n/use-copy"
@@ -70,7 +71,7 @@ export function BarChartCard() {
       </CardHeader>
       <CardContent className="flex flex-col gap-4 pt-0">
         <ChartContainer
-          config={barChartConfig}
+          config={withChartLabels(barChartConfig, t)}
           className="max-h-[180px] w-full"
         >
           <BarChart

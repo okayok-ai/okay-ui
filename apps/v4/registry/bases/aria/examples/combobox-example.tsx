@@ -733,14 +733,20 @@ function ComboboxWithClear() {
 }
 
 function ComboboxWithGroups() {
-  const { t } = useTranslations()
+  const { locale, t } = useTranslations()
+  const copyText = useCopy()
+  const timezoneItems = React.useMemo(
+    () => localizedTimezones(copyText),
+    [locale],
+  )
+
   return (
     <Example title={t("examples.section.s020")}>
       <Combobox allowsEmptyCollection>
         <ComboboxInput placeholder={t("examples.shared.selectATimezone")} />
         <ComboboxContent>
           <ComboboxList
-            items={timezones}
+            items={timezoneItems}
             renderEmptyState={() => (
               <ComboboxEmpty>{t("examples.combobox.noTimezonesFound")}</ComboboxEmpty>
             )}
@@ -763,14 +769,20 @@ function ComboboxWithGroups() {
 }
 
 function ComboboxWithGroupsAndSeparator() {
-  const { t } = useTranslations()
+  const { locale, t } = useTranslations()
+  const copyText = useCopy()
+  const timezoneItems = React.useMemo(
+    () => localizedTimezones(copyText),
+    [locale],
+  )
+
   return (
     <Example title={t("examples.heading.h068")}>
       <Combobox allowsEmptyCollection>
         <ComboboxInput placeholder={t("examples.shared.selectATimezone")} />
         <ComboboxContent>
           <ComboboxList
-            items={timezones}
+            items={timezoneItems}
             renderEmptyState={() => (
               <ComboboxEmpty>{t("examples.combobox.noTimezonesFound")}</ComboboxEmpty>
             )}
@@ -900,7 +912,13 @@ function ComboboxAutoHighlight() {
 }
 
 function ComboxboxInputAddon() {
-  const { t } = useTranslations()
+  const { locale, t } = useTranslations()
+  const copyText = useCopy()
+  const timezoneItems = React.useMemo(
+    () => localizedTimezones(copyText),
+    [locale],
+  )
+
   return (
     <Example title={t("examples.heading.h072")}>
       <Combobox allowsEmptyCollection>
@@ -917,7 +935,7 @@ function ComboxboxInputAddon() {
         </ComboboxInput>
         <ComboboxContent crossOffset={-28} className="w-60">
           <ComboboxList
-            items={timezones}
+            items={timezoneItems}
             renderEmptyState={() => (
               <ComboboxEmpty>{t("examples.combobox.noTimezonesFound")}</ComboboxEmpty>
             )}
@@ -1329,5 +1347,13 @@ function localizedCountries(copyText: (text: string) => string) {
     continent: country.continent
       ? copyText(country.continent)
       : country.continent,
+  }))
+}
+
+/** 显示时把时区城市名换成当前语言。GMT 偏移保持原文。 */
+function localizedTimezones(copyText: (text: string) => string) {
+  return timezones.map((group) => ({
+    value: copyText(group.value),
+    items: group.items.map((item) => copyText(item)),
   }))
 }

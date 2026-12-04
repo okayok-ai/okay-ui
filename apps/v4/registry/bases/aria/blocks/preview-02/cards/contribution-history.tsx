@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 
 
 import { useCopy } from "@/lib/i18n/use-copy"
@@ -58,7 +59,7 @@ export function ContributionHistory() {
         <CardDescription>{copyText("Last 6 months of activity")}</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="h-[200px] w-full">
+        <ChartContainer config={withChartLabels(chartConfig, t)} className="h-[200px] w-full">
           <BarChart
             accessibilityLayer
             data={chartData}

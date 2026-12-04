@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 
 
 import { useCopy } from "@/lib/i18n/use-copy"
@@ -119,7 +120,7 @@ export function DividendIncome() {
                 <ItemDescription>{holding.shares}</ItemDescription>
               </ItemContent>
               <ChartContainer
-                config={miniChartConfig}
+                config={withChartLabels(miniChartConfig, t)}
                 className="hidden h-8 w-24 md:block"
               >
                 <BarChart
