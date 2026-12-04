@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getTranslator()
 
   return {
-    title: "Typeset",
+    title: t("nav.typeset"),
     description: t("typeset.description"),
   }
 }

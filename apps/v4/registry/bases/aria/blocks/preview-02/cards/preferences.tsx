@@ -44,6 +44,10 @@ export function Preferences() {
   const { t } = useTranslations()
 
   const copyText = useCopy()
+  const currencies = CURRENCIES.map((item) => ({
+    value: item.value,
+    label: copyText(item.label),
+  }))
 
   return (
     <Card>
@@ -67,13 +71,13 @@ export function Preferences() {
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="default-currency">{copyText("Default Currency")}</FieldLabel>
-            <Select defaultValue="usd">
+            <Select items={currencies} defaultValue="usd">
               <SelectTrigger id="default-currency" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  {CURRENCIES.map((item) => (
+                  {currencies.map((item) => (
                     <SelectItem key={item.value} id={item.value}>
                       {copyText(item.label)}
                     </SelectItem>

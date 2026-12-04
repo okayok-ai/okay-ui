@@ -590,5 +590,6 @@
   "visitor.yourMessage2": "Your Message",
   "visitor.yourMessageWillBeCopiedTo": "Your message will be copied to the support team.",
   "visitor.star": "Star",
-  "visitor.heart": "Heart"
+  "visitor.heart": "Heart",
+  "visitor.rtlPageDescription": "RTL example page with right-to-left language support."
 }

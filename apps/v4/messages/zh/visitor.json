@@ -590,5 +590,6 @@
   "visitor.yourMessage2": "你的消息",
   "visitor.yourMessageWillBeCopiedTo": "你的消息会抄送给支持团队。",
   "visitor.star": "星标",
-  "visitor.heart": "爱心"
+  "visitor.heart": "爱心",
+  "visitor.rtlPageDescription": "从右到左（RTL）语言支持的示例页。"
 }

@@ -45,6 +45,10 @@ export function PayoutThreshold() {
   const { t } = useTranslations()
 
   const copyText = useCopy()
+  const currencies = CURRENCIES.map((item) => ({
+    value: item.value,
+    label: copyText(item.label),
+  }))
 
   const [amount, setAmount] = React.useState([2500])
 
@@ -71,13 +75,13 @@ export function PayoutThreshold() {
           <Field>
             <FieldLabel htmlFor="preferred-currency">
               {copyText("Preferred Currency")} </FieldLabel>
-            <Select defaultValue="usd">
+            <Select items={currencies} defaultValue="usd">
               <SelectTrigger id="preferred-currency" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  {CURRENCIES.map((item) => (
+                  {currencies.map((item) => (
                     <SelectItem key={item.value} id={item.value}>
                       {copyText(item.label)}
                     </SelectItem>
