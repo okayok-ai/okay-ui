@@ -50,8 +50,8 @@ export function TypographySpecimen() {
   const headingLabel =
     currentFontHeading?.name && currentFontHeading.name !== currentFont?.name
       ? currentFontHeading.name
-      : "Inherit"
-  const bodyLabel = currentFont?.name ?? "Default"
+      : t("create.inherit")
+  const bodyLabel = currentFont?.name ?? t("create.default")
 
   return (
     <Card>
