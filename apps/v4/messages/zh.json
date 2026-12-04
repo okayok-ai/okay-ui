@@ -4333,5 +4333,7 @@
   "examples.toast.creatingEvent": "正在创建活动…",
   "examples.toast.eventName": "活动",
   "examples.toast.namedCreated": "{name}已创建。",
-  "examples.toast.couldNotCreate": "无法创建活动。"
+  "examples.toast.couldNotCreate": "无法创建活动。",
+  "examples.select.selectFruits": "选择水果",
+  "examples.select.fruitsSelected": "已选择 {count} 种水果"
 }

@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import {
@@ -684,12 +685,14 @@ function SelectMultiple() {
           <SelectValue>
             {(value: string[]) => {
               if (value.length === 0) {
-                return "Select fruits"
+                return t("examples.select.selectFruits")
               }
               if (value.length === 1) {
                 return items.find((item) => item.value === value[0])?.label
               }
-              return `${value.length} fruits selected`
+              return fillMessage(t("examples.select.fruitsSelected"), {
+                count: value.length,
+              })
             }}
           </SelectValue>
         </SelectTrigger>

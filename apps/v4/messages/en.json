@@ -4333,5 +4333,7 @@
   "examples.toast.creatingEvent": "Creating event…",
   "examples.toast.eventName": "Event",
   "examples.toast.namedCreated": "{name} created.",
-  "examples.toast.couldNotCreate": "Could not create event."
+  "examples.toast.couldNotCreate": "Could not create event.",
+  "examples.select.selectFruits": "Select fruits",
+  "examples.select.fruitsSelected": "{count} fruits selected"
 }

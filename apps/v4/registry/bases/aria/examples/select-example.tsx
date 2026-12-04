@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
@@ -677,10 +678,12 @@ function SelectMultiple() {
           <SelectValue<(typeof items)[0]>>
             {({ selectedItems }) =>
               selectedItems.length === 0
-                ? "Select fruits"
+                ? t("examples.select.selectFruits")
                 : selectedItems.length === 1
                   ? (selectedItems[0]?.label ?? "")
-                  : `${selectedItems.length} fruits selected`
+                  : fillMessage(t("examples.select.fruitsSelected"), {
+                      count: selectedItems.length,
+                    })
             }
           </SelectValue>
         </SelectTrigger>
