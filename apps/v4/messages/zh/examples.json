@@ -2308,6 +2308,7 @@
   "examples.thread.p29": "如果下一批窗口里这些都保持安静，就可以把这次收成内部降级并关闭。",
   "examples.stream.p01": "我在给应用做聊天，滚动行为快把我逼疯了。每次 AI 流式输出回复，整条对话都会跳来跳去。",
   "examples.stream.p02": "这是典型的流式滚动问题。把消息列表包进 `MessageScroller`，并打开 `autoScroll`。视口会在 token 到来时钉在底部，用户总能看到最新文字落在原位。",
+  "examples.stream.p02Reason": "他们在描述一段不断抢占视口的流式对话。我需要说明自动滚动何时跟随、何时停止。",
   "examples.stream.p03": "关键是：只有读者已经在底部时才会自动滚动。他们一旦向上翻看更早的内容，自动滚动就会让开，位置得以保留。流式输出很顺，又不会跟用户的意图对着干。",
   "examples.stream.p04": "好，但有人发新消息时，画面还是很突兀，像整段对话从顶部重新加载。",
   "examples.stream.p05": "`MessageScrollerItem` 用回合锚定解决这个问题。给应该停在顶部附近的那一轮设置 `scrollAnchor`，不要盲目跳到文档底部。",

@@ -2,11 +2,16 @@
 
 import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
 import type { UIDataTypes, UIMessage } from "ai"
 import { TerminalIcon } from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createToolDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+} from "@/lib/ai"
 import { Bubble, BubbleContent } from "@/styles/base-rhea/ui/bubble"
 import { Button } from "@/styles/base-rhea/ui/button"
 import { CodeBlock, CodeBlockContent } from "@/styles/base-rhea/ui/code-block"
@@ -36,28 +41,6 @@ type ToolPart = Extract<
   ChatMessage["parts"][number],
   { type: "tool-runCommand" }
 >
-
-const chat = createChat<ChatMessage>()
-  .user("Which package managers are installed?")
-  .assistant(({ writer }) => {
-    writer
-      .tool("runCommand", { input: { command: "node --version" } })
-      .sleep(900)
-      .output({ stdout: "v24.18.0" })
-    writer
-      .tool("runCommand", { input: { command: "npm --version" } })
-      .sleep(900)
-      .output({ stdout: "11.6.2" })
-    writer
-      .tool("runCommand", { input: { command: "pnpm --version" } })
-      .sleep(900)
-      .error("command not found: pnpm")
-    writer.text("Node 24 and npm 11 are installed. pnpm is not.")
-  })
-
-const transcript = chat.get()
-const [question] = chat.get(1)
-const transport = chat.transport({ delayMs: 20 })
 
 function ToolRow({
   part,
@@ -111,7 +94,14 @@ function ToolRow({
 
 export function ToolDemo() {
   const copyText = useCopy()
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
+  const chat = useMemo(
+    () => createToolDemoChat(demoCopyForLocale(locale)),
+    [locale]
+  )
+  const transcript = chat.get()
+  const [question] = chat.get(1)
+  const transport = chat.transport({ delayMs: 20 })
 
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,

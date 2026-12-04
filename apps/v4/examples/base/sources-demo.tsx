@@ -3,11 +3,16 @@
 import { fillMessage } from "@/lib/i18n/messages"
 import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
 import type { UIMessage } from "ai"
 import { ArrowUpRightIcon, GlobeIcon } from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createSourcesDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+} from "@/lib/ai"
 import { Bubble, BubbleContent } from "@/styles/base-rhea/ui/bubble"
 import { Button } from "@/styles/base-rhea/ui/button"
 import { Message, MessageContent } from "@/styles/base-rhea/ui/message"
@@ -20,34 +25,6 @@ import {
   TraceLine,
   TraceTitle,
 } from "@/styles/base-rhea/ui/trace"
-
-const chat = createChat()
-  .user("How do I start an Astro project with pnpm?")
-  .assistant(({ writer }) => {
-    writer.text(
-      "Run pnpm create astro@latest and follow the prompts. It scaffolds the project and installs the dependencies."
-    )
-    writer.sourceUrl({
-      url: "https://docs.astro.build/en/install-and-setup/",
-      title: "Install Astro | docs.astro.build",
-    })
-    writer.sourceUrl({
-      url: "https://www.npmjs.com/package/create-astro",
-      title: "create-astro | npmjs.com",
-    })
-    writer.sourceUrl({
-      url: "https://docs.astro.build/en/install-and-setup/",
-      title: "Install Astro | docs.astro.build",
-    })
-    writer.sourceUrl({
-      url: "https://pnpm.io/cli/create",
-      title: "pnpm create | pnpm.io",
-    })
-  })
-
-const transcript = chat.get()
-const [question] = chat.get(1)
-const transport = chat.transport({ delayMs: 20 })
 
 type SourcePart = Extract<UIMessage["parts"][number], { type: "source-url" }>
 
@@ -94,8 +71,15 @@ function Sources({ sources }: { sources: SourcePart[] }) {
 }
 
 export function SourcesDemo() {
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
   const copyText = useCopy()
+  const chat = useMemo(
+    () => createSourcesDemoChat(demoCopyForLocale(locale)),
+    [locale]
+  )
+  const transcript = chat.get()
+  const [question] = chat.get(1)
+  const transport = chat.transport({ delayMs: 20 })
 
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,

@@ -1,11 +1,16 @@
 "use client"
 
 import * as React from "react"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
 import type { UIMessage } from "ai"
 import { BrainIcon } from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createTraceThinkingDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+} from "@/lib/ai"
 import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/base-rhea/ui/bubble"
@@ -20,22 +25,6 @@ import {
   TraceLine,
   TraceTitle,
 } from "@/styles/base-rhea/ui/trace"
-
-const chat = createChat()
-  .user("Why is the checkout deploy so slow?")
-  .assistant(({ writer }) => {
-    writer.reasoning(
-      "The build log shows install and compile finish in under a minute. Image optimization takes almost four, and it reruns on every deploy because the cache key includes the commit hash.",
-      { delayMs: 60 }
-    )
-    writer.sleep(400)
-    writer.text(
-      "Image optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash."
-    )
-  })
-
-const initialMessages = chat.get(0)
-const transport = chat.transport({ delayMs: 20 })
 
 function ThinkingTrace({ text, running }: { text: string; running: boolean }) {
   const { t } = useTranslations()
@@ -89,6 +78,13 @@ function groupParts(parts: UIMessage["parts"]) {
 
 export function TraceThinking() {
   const copyText = useCopy()
+  const { t, locale } = useTranslations()
+  const chat = useMemo(
+    () => createTraceThinkingDemoChat(demoCopyForLocale(locale)),
+    [locale]
+  )
+  const initialMessages = chat.get(0)
+  const transport = chat.transport({ delayMs: 20 })
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: initialMessages,
     transport,

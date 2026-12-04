@@ -6,8 +6,17 @@ import type { UIMessage } from "ai"
 export * from "@shadcn/helpers/ai-sdk"
 
 export {
+  CODE_BLOCK_DEBOUNCE_RESPONSE,
+  createAiSdkHelperDemoChat,
+  createTanStackHelperDemoChat,
   createAnimationDemoChat,
+  createCodeBlockMarkdownDemoChat,
+  createReasoningDemoChat,
+  createSourcesDemoChat,
   createStreamingScrollDemoChat,
+  createTraceThinkingDemoChat,
+  createToolDemoChat,
+  createTraceToolCallsDemoChat,
   demoCopyForLocale,
   type DemoCopy,
 } from "@/lib/ai/message-scroller-transcripts"

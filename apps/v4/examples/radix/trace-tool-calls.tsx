@@ -5,11 +5,16 @@ import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
 import type { DynamicToolUIPart, UIMessage } from "ai"
 import { TerminalIcon } from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createTraceToolCallsDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+} from "@/lib/ai"
 import { Bubble, BubbleContent } from "@/styles/radix-rhea/ui/bubble"
 import { Button } from "@/styles/radix-rhea/ui/button"
 import { CodeBlock, CodeBlockContent } from "@/styles/radix-rhea/ui/code-block"
@@ -23,36 +28,6 @@ import {
   TraceLine,
   TraceTitle,
 } from "@/styles/radix-rhea/ui/trace"
-
-const chat = createChat()
-  .user("Which package managers are installed?")
-  .assistant(({ writer }) => {
-    writer
-      .tool("runCommand", {
-        dynamic: true,
-        input: { command: "node --version" },
-      })
-      .sleep(900)
-      .output({ stdout: "v24.18.0" })
-    writer
-      .tool("runCommand", {
-        dynamic: true,
-        input: { command: "npm --version" },
-      })
-      .sleep(900)
-      .output({ stdout: "11.6.2" })
-    writer
-      .tool("runCommand", {
-        dynamic: true,
-        input: { command: "pnpm --version" },
-      })
-      .sleep(900)
-      .error("command not found: pnpm")
-    writer.text("Node 24 and npm 11 are installed. pnpm is not.")
-  })
-
-const initialMessages = chat.get(0)
-const transport = chat.transport({ delayMs: 20 })
 
 function ToolTrace({ part, live }: { part: DynamicToolUIPart; live: boolean }) {
   const { t } = useTranslations()
@@ -133,6 +108,13 @@ function groupParts(parts: UIMessage["parts"]) {
 
 export function TraceToolCalls() {
   const copyText = useCopy()
+  const { t, locale } = useTranslations()
+  const chat = useMemo(
+    () => createTraceToolCallsDemoChat(demoCopyForLocale(locale)),
+    [locale]
+  )
+  const initialMessages = chat.get(0)
+  const transport = chat.transport({ delayMs: 20 })
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: initialMessages,
     transport,

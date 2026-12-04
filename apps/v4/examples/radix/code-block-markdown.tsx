@@ -4,6 +4,7 @@ import { useCopy } from "@/lib/i18n/use-copy"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
 import {
   Streamdown,
@@ -11,7 +12,11 @@ import {
   type ExtraProps,
 } from "streamdown"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createCodeBlockMarkdownDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+} from "@/lib/ai"
 import { useHighlightedCode } from "@/registry/bases/radix/hooks/use-highlighted-code"
 import { Bubble, BubbleContent } from "@/styles/radix-rhea/ui/bubble"
 import { Button } from "@/styles/radix-rhea/ui/button"
@@ -25,33 +30,6 @@ import {
   CodeBlockTitle,
 } from "@/styles/radix-rhea/ui/code-block"
 import { Message, MessageContent } from "@/styles/radix-rhea/ui/message"
-
-const response = `Wrap the value in a \`useDebounce\` hook. It returns the latest value once it stops changing for \`delay\` milliseconds.
-
-\`\`\`tsx
-export function useDebounce<T>(value: T, delay = 300) {
-  const [debounced, setDebounced] = React.useState(value)
-
-  React.useEffect(() => {
-    const timeout = setTimeout(() => setDebounced(value), delay)
-    return () => clearTimeout(timeout)
-  }, [value, delay])
-
-  return debounced
-}
-\`\`\`
-
-Pass the debounced value to your fetch instead of the raw input.`
-
-const chat = createChat()
-  .user("How do I debounce a search input in React?")
-  .assistant(({ writer }) => {
-    writer.text(response)
-  })
-
-const transcript = chat.get()
-const [question] = chat.get(1)
-const transport = chat.transport({ delayMs: 30 })
 
 function MarkdownCodeBlock({
   code,
@@ -110,8 +88,15 @@ function MarkdownCode({
 const components = { code: MarkdownCode }
 
 export function CodeBlockMarkdown() {
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
   const copyText = useCopy()
+  const chat = useMemo(
+    () => createCodeBlockMarkdownDemoChat(demoCopyForLocale(locale)),
+    [locale]
+  )
+  const transcript = chat.get()
+  const [question] = chat.get(1)
+  const transport = chat.transport({ delayMs: 30 })
 
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,

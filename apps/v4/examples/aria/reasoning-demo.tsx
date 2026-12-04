@@ -3,9 +3,14 @@
 import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createReasoningDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+} from "@/lib/ai"
 import { Bubble, BubbleContent } from "@/styles/aria-rhea/ui/bubble"
 import { Button } from "@/styles/aria-rhea/ui/button"
 import { Message, MessageContent } from "@/styles/aria-rhea/ui/message"
@@ -17,23 +22,6 @@ import {
   TraceLine,
   TraceTitle,
 } from "@/styles/aria-rhea/ui/trace"
-
-const chat = createChat()
-  .user("Why is the checkout deploy so slow?")
-  .assistant(({ writer }) => {
-    writer.reasoning(
-      "The deploy log has three phases. Install takes 38s and next build takes 52s, both normal for this repo.\n\nImage optimization takes 3m 50s. It reruns on every deploy because its cache key includes the commit hash, so the cache never hits.",
-      { delayMs: 40 }
-    )
-    writer.sleep(400)
-    writer.text(
-      "Image optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash, and the deploy should take under two minutes."
-    )
-  })
-
-const transcript = chat.get()
-const [question] = chat.get(1)
-const transport = chat.transport({ delayMs: 20 })
 
 function ReasoningRow({
   text,
@@ -70,7 +58,14 @@ function ReasoningRow({
 
 export function ReasoningDemo() {
   const copyText = useCopy()
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
+  const chat = useMemo(
+    () => createReasoningDemoChat(demoCopyForLocale(locale)),
+    [locale]
+  )
+  const transcript = chat.get()
+  const [question] = chat.get(1)
+  const transport = chat.transport({ delayMs: 20 })
 
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
