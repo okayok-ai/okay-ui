@@ -6,6 +6,7 @@ import { cn } from "cn"
 import { CheckIcon, CopyIcon } from "lucide-react"
 
 import { trackEvent } from "@/lib/events"
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { absoluteUrl } from "@/lib/utils"
 import { useConfig } from "@/hooks/use-config"
@@ -114,44 +115,44 @@ ${presetCss}`
 
   const fontStep =
     framework === "next"
-      ? `Load the fonts in the root layout and update the HTML element:
+      ? `${t("typeset.prompt.step3Next")}
 
 ${getNextFontCode(pickedFonts)}`
-      : `Install the fonts:
+      : `${t("typeset.prompt.step3Install")}
 
 ${getFontsourceCommand(pickedFonts)}
 
-Then import them in the main CSS file:
+${t("typeset.prompt.step3Import")}
 
 ${getFontsourceCss(pickedFonts)}`
 
-  const prompt = `Install shadcn/typeset in this project.
+  const prompt = `${t("typeset.prompt.install")}
 
-Typeset is a single stylesheet that styles rendered markdown: wrap the output in a \`typeset\` container and everything inside (headings, lists, tables, code, blockquotes, math) is styled. Everything outside is untouched.
+${t("typeset.prompt.intro")}
 
-1. Download ${absoluteUrl("/typeset.css")} and save it as typeset.css next to the project's main CSS file (where Tailwind is imported). If the file already exists, replace it with the downloaded copy.
+${fillMessage(t("typeset.prompt.step1"), { url: absoluteUrl("/typeset.css") })}
 
-2. Import it in the main CSS file, after the Tailwind import:
+${t("typeset.prompt.step2")}
 
 @import "./typeset.css";
 
 3. ${fontStep}
 
-4. Add this preset to the main CSS file, after the typeset import. If a class named .${presetName} already exists, update its values in place. Leave any other typeset-* presets untouched: they are separate surfaces:
+${fillMessage(t("typeset.prompt.step4"), { name: presetName })}
 
 ${presetCss}
 
-5. Do not apply the class anywhere yet. Search the project for surfaces that render markdown or rich content: react-markdown, Streamdown, or MDX components, dangerouslySetInnerHTML with parsed markdown, prose classes, CMS content renderers. Present the candidates you find as a short list and ask the user which surface should use typeset. Then wrap only the surface they pick:
+${t("typeset.prompt.step5")}
 
 ${usage}
 
-If the picked surface already has its own typography (a prose class, styled markdown components), list those styles and let the user decide what to remove before wrapping.
+${t("typeset.prompt.existing")}
 
-Notes:
+${t("typeset.prompt.notesTitle")}
 
-- To exclude an embedded component from typeset styles, add the not-typeset class or the data-not-typeset attribute to it.
-- Verify on the surface the user picked: headings, lists, tables, and code inside the container should be styled with no classes on the content itself.
-- Docs: ${absoluteUrl("/docs/typeset")}`
+${t("typeset.prompt.noteExclude")}
+${t("typeset.prompt.noteVerify")}
+${fillMessage(t("typeset.prompt.noteDocs"), { url: absoluteUrl("/docs/typeset") })}`
 
   return (
     <Tabs defaultValue="docs" className="flex min-h-0 flex-1 flex-col gap-0">

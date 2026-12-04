@@ -35,7 +35,7 @@ function SheetWithForm() {
   return (
     <Example title={t("examples.section.s016")}>
       <Sheet>
-        <SheetTrigger render={<Button variant="outline" />}>Open</SheetTrigger>
+        <SheetTrigger render={<Button variant="outline" />}>{t("create.open")}</SheetTrigger>
         <SheetContent>
           <SheetHeader>
             <SheetTitle>{t("examples.editProfile")}</SheetTitle>
@@ -57,7 +57,7 @@ function SheetWithForm() {
           </div>
           <SheetFooter>
             <Button type="submit">{t("examples.saveChanges")}</Button>
-            <SheetClose render={<Button variant="outline" />}>Close</SheetClose>
+            <SheetClose render={<Button variant="outline" />}>{t("examples.close")}</SheetClose>
           </SheetFooter>
         </SheetContent>
       </Sheet>

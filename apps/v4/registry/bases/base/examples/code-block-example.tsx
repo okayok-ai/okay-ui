@@ -928,7 +928,7 @@ function CodeBlockSmallest() {
       <div className="flex flex-col gap-4">
         <CodeBlock>
           <CodeBlockHeader>
-            <CodeBlockTitle>Install</CodeBlockTitle>
+            <CodeBlockTitle>{t("examples.code.install")}</CodeBlockTitle>
             <CodeBlockActions>
               <CodeBlockCopyButton value="pnpm dlx shadcn@latest add code-block" />
             </CodeBlockActions>

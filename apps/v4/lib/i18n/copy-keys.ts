@@ -1,6 +1,6 @@
-import en from "@/messages/en.json"
+import { enCatalog as en } from "@/lib/i18n/catalogs"
 
-/** 示例里要翻译的英文原文。键从 messages/en.json 按这句话反查，不再手写一份键名。 */
+/** 示例里要翻译的英文原文。键从英文文案按这句话反查，不再手写一份键名。 */
 const translatedEnglish = new Set<string>([
   ": he would tax the jokes in the kingdom.",
   "\"After all,\" he said, \"everyone enjoys a good joke, so it's only fair that they should pay for the privilege.\"",

@@ -161,7 +161,7 @@ function RadioGroupGrid() {
         <FieldLabel htmlFor="size-xlarge">
           <Field orientation="horizontal">
             <RadioGroupItem value="xlarge" id="size-xlarge" />
-            <div className="font-medium">X-Large</div>
+            <div className="font-medium">{t("examples.size.xLarge")}</div>
           </Field>
         </FieldLabel>
       </RadioGroup>

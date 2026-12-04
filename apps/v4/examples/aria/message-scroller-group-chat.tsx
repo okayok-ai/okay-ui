@@ -39,21 +39,21 @@ const initialItems = [
     type: "message",
     sender: "Grace",
     role: "participant",
-    text: "@mary, the astrophage line keeps matching Venus energy output. Can you check my math?",
+    text: "examples.chat.graceMath",
   },
   {
     id: "group-2",
     type: "message",
     sender: "Mary (Agent)",
     role: "assistant",
-    text: "Yes. Confirmed. The curve points to a microorganism harvesting stellar energy and breeding near carbon dioxide. If @rocky agrees, this is the clue we need.",
+    text: "examples.chat.maryConfirm",
   },
   {
     id: "group-3",
     type: "message",
     sender: "Grace",
     role: "participant",
-    text: "ping @rocky",
+    text: "examples.chat.pingRocky",
     scrollAnchor: true,
   },
 ] satisfies GroupChatItem[]
@@ -61,7 +61,7 @@ const initialItems = [
 const rockyMarker = {
   id: "group-4",
   type: "event",
-  text: "Rocky has joined the chat",
+  text: "examples.chat.rockyJoined",
   scrollAnchor: true,
 } satisfies GroupChatItem
 
@@ -70,7 +70,7 @@ const rockyMessage = {
   type: "message",
   sender: "Rocky",
   role: "participant",
-  text: "Amaze. Astrophage eats light, makes heat, goes to carbon dioxide. Rocky has fuel model. Grace is smart.",
+  text: "examples.chat.rockyReply",
 } satisfies GroupChatItem
 
 type GroupChatItem =
@@ -103,7 +103,7 @@ export function MessageScrollerGroupChat() {
         ? [...initialItems, rockyMarker]
         : initialItems
   const buttonLabel =
-    rockyTurn === "idle" ? "Add Rocky" : "Send Message as Rocky"
+    rockyTurn === "idle" ? t("examples.chat.addRocky") : t("examples.chat.sendAsRocky")
   const isComplete = rockyTurn === "message"
 
   return (
@@ -172,8 +172,8 @@ export function MessageScrollerGroupChat() {
             </Button>
             <p className="text-xs text-muted-foreground">
               {rockyTurn === "idle"
-                ? "This will create a marker and make it the anchor"
-                : "Now send Rocky's reply into the conversation"}
+                ? t("examples.chat.createAnchor")
+                : t("examples.chat.sendReply")}
             </p>
           </CardFooter>
         </Card>
@@ -190,6 +190,7 @@ function GroupChatMessage({
 }: {
   item: Extract<GroupChatItem, { type: "message" }>
 }) {
+  const { t } = useTranslations()
   const isCurrentUser = item.sender === currentUser
   const variant = isCurrentUser
     ? "muted"
@@ -203,7 +204,7 @@ function GroupChatMessage({
         <MessageContent>
           {!isCurrentUser && <MessageHeader>{item.sender}</MessageHeader>}
           <Bubble variant={variant}>
-            <BubbleContent>{item.text}</BubbleContent>
+            <BubbleContent>{t(item.text)}</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -218,10 +219,11 @@ function GroupChatMarker({
   item: Extract<GroupChatItem, { type: "event" }>
   scrollAnchor?: boolean
 }) {
+  const { t } = useTranslations()
   return (
     <MessageScrollerItem scrollAnchor={scrollAnchor}>
       <Marker variant="separator">
-        <MarkerContent>{item.text}</MarkerContent>
+        <MarkerContent>{t(item.text)}</MarkerContent>
       </Marker>
     </MessageScrollerItem>
   )

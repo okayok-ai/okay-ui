@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 
@@ -319,10 +320,16 @@ export function GroupChat() {
                               >
                                 <MarkerContent>
                                   {event.type === "user-joined"
-                                    ? `${event.name} joined the chat`
+                                    ? fillMessage(t("examples.marker.joined"), {
+                                        name: event.name,
+                                      })
                                     : event.type === "user-left"
-                                      ? `${event.name} left the chat`
-                                      : `${event.name} is typing...`}
+                                      ? fillMessage(t("examples.marker.left"), {
+                                          name: event.name,
+                                        })
+                                      : fillMessage(t("examples.marker.typing"), {
+                                          name: event.name,
+                                        })}
                                 </MarkerContent>
                               </Marker>
                             </MessageScrollerItem>

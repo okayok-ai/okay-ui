@@ -135,7 +135,7 @@ function MarkerExample() {
       </Marker>
       <Marker className="justify-center">
         <MarkerContent>
-          <strong className="font-medium">Olivia Rose</strong> left the chat
+          <strong className="font-medium">Olivia Rose</strong> {t("examples.marker.leftAction")}
         </MarkerContent>
       </Marker>
       <Marker className="flex-col">

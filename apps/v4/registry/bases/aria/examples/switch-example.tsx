@@ -47,7 +47,7 @@ function SwitchWithLabel() {
     <Example title={t("examples.section.s009")}>
       <div className="flex items-center gap-2">
         <Switch id="switch-bluetooth" defaultSelected />
-        <Label htmlFor="switch-bluetooth">Bluetooth</Label>
+        <Label htmlFor="switch-bluetooth">{t("examples.switch.bluetooth")}</Label>
       </div>
     </Example>
   )

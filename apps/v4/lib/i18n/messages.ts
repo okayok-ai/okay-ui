@@ -1,6 +1,4 @@
-import en from "@/messages/en.json"
-import zh from "@/messages/zh.json"
-
+import { enCatalog, zhCatalog } from "@/lib/i18n/catalogs"
 import { type Locale } from "@/lib/i18n/locales"
 
 export type MessageTree = {
@@ -27,11 +25,11 @@ function readMessageTree(value: unknown): MessageTree {
 }
 
 const catalogs: Record<Locale, MessageTree> = {
-  en: readMessageTree(en),
-  zh: readMessageTree(zh),
+  en: readMessageTree(enCatalog),
+  zh: readMessageTree(zhCatalog),
 }
 
-/** Message catalog for locale. Reads messages/en.json or messages/zh.json. */
+/** Message catalog for locale. Reads messages/en and messages/zh by key prefix. */
 export function getMessages(locale: Locale): MessageTree {
   return catalogs[locale]
 }

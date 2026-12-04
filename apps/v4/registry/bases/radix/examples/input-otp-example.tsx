@@ -133,7 +133,7 @@ function InputOTPAlphanumeric() {
   return (
     <Example title={t("examples.heading.h160")}>
       <Field>
-        <FieldLabel htmlFor="alphanumeric">Alphanumeric</FieldLabel>
+        <FieldLabel htmlFor="alphanumeric">{t("examples.heading.h160")}</FieldLabel>
         <FieldDescription>{t("examples.more.m095")}</FieldDescription>
         <InputOTP
           id="alphanumeric"

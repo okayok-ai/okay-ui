@@ -56,7 +56,7 @@ export default async function ChangelogPage() {
               <Button variant="secondary" size="sm" asChild>
                 <a href="/rss.xml" target="_blank" rel="noopener noreferrer">
                   <IconRss />
-                  RSS
+                  {t("docs.rss")}
                 </a>
               </Button>
             </div>

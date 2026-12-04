@@ -89,7 +89,7 @@ export function MessageDemo() {
       </Message>
       <Marker role="status">
         <MarkerContent className="shimmer">
-          <span className="font-medium">Oliver</span> is typing...
+          <span className="font-medium">Oliver</span> {t("examples.marker.typingAction")}
         </MarkerContent>
       </Marker>
     </div>

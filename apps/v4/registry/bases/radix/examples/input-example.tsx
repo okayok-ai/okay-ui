@@ -136,7 +136,7 @@ function InputTypes() {
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-demo-url">URL</FieldLabel>
+          <FieldLabel htmlFor="input-demo-url">{t("examples.input.url")}</FieldLabel>
           <Input
             id="input-demo-url"
             type="url"
@@ -148,7 +148,7 @@ function InputTypes() {
           <Input id="input-demo-search" type="search" placeholder={t("create.search")} />
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-demo-number">Number</FieldLabel>
+          <FieldLabel htmlFor="input-demo-number">{t("examples.input.number")}</FieldLabel>
           <Input id="input-demo-number" type="number" placeholder="123" />
         </Field>
         <Field>
@@ -156,7 +156,7 @@ function InputTypes() {
           <Input id="input-demo-date" type="date" />
         </Field>
         <Field>
-          <FieldLabel htmlFor="input-demo-time">Time</FieldLabel>
+          <FieldLabel htmlFor="input-demo-time">{t("examples.datePicker.time")}</FieldLabel>
           <Input id="input-demo-time" type="time" />
         </Field>
         <Field>

@@ -1,0 +1,14 @@
+{
+  "command.searchDocumentation": "搜索文档…",
+  "command.search": "搜索…",
+  "command.searchForCommand": "搜索要运行的命令…",
+  "command.searching": "正在搜索…",
+  "command.noResults": "没有找到结果。",
+  "command.pages": "页面",
+  "command.styles": "样式",
+  "command.openStyleInCreate": "在 shadcn/create 中打开样式",
+  "command.goToPage": "前往页面",
+  "command.copyOklch": "复制 OKLCH",
+  "command.openInCreate": "在 shadcn/create 中打开",
+  "command.searchResults": "搜索结果"
+}

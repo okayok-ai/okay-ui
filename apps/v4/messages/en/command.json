@@ -1,0 +1,14 @@
+{
+  "command.searchDocumentation": "Search documentation...",
+  "command.search": "Search...",
+  "command.searchForCommand": "Search for a command to run...",
+  "command.searching": "Searching...",
+  "command.noResults": "No results found.",
+  "command.pages": "Pages",
+  "command.styles": "Styles",
+  "command.openStyleInCreate": "Open style in shadcn/create",
+  "command.goToPage": "Go to Page",
+  "command.copyOklch": "Copy OKLCH",
+  "command.openInCreate": "Open in shadcn/create",
+  "command.searchResults": "Search Results"
+}
