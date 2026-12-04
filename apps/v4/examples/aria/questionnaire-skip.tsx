@@ -29,6 +29,45 @@ const items = [
   { name: "review", required: true },
 ] as const
 
+const choiceKeyByField: Record<string, Record<string, string>> = {
+  task: {
+    "feature": "examples.questionnaire.newFeature",
+    "fix": "examples.questionnaire.bugFix",
+    "refactor": "examples.questionnaire.refactor",
+  },
+  constraints: {
+    "no-dependencies": "visitor.doNotAddDependencies",
+    "no-migrations": "visitor.doNotChangeTheDatabase",
+    "preserve-api": "visitor.preserveThePublicApi",
+  },
+  review: {
+    "tests": "visitor.runTheTestSuite",
+    "diff": "visitor.reviewTheFinalDiff",
+    "both": "visitor.testsAndDiffReview",
+  },
+}
+
+function submittedChoice(
+  translate: (key: string, fallback?: string) => string,
+  value: FormDataEntryValue | readonly FormDataEntryValue[] | null,
+  field: string
+) {
+  const labels = choiceKeyByField[field] ?? {}
+  if (Array.isArray(value)) {
+    const picked = value.flatMap((item) => {
+      if (typeof item !== "string") return []
+      const key = labels[item]
+      return key ? [translate(key)] : [item]
+    })
+    return picked.length > 0 ? picked.join("、") : translate("examples.questionnaire.none")
+  }
+  if (typeof value !== "string" || value === "") {
+    return translate("examples.questionnaire.none")
+  }
+  const choiceKey = labels[value]
+  return choiceKey ? translate(choiceKey) : value
+}
+
 export function QuestionnaireSkipExample() {
   const { t } = useTranslations()
   const [constraintStatus, setConstraintStatus] =
@@ -46,11 +85,11 @@ export function QuestionnaireSkipExample() {
     }
 
     toast(t("examples.toast.briefSubmitted"), {
-      description: `${t("examples.questionnaire.taskLabel")}: ${answers.task ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.constraintsLabel")}: ${
+      description: `${t("examples.questionnaire.taskLabel")}: ${submittedChoice(t, answers.task, "task")} · ${t("examples.questionnaire.constraintsLabel")}: ${
         answers.constraintStatus === "skipped"
           ? t("examples.questionnaire.skipped")
-          : (answers.constraints ?? t("examples.questionnaire.none"))
-      } · ${t("examples.questionnaire.reviewLabel")}: ${answers.review ?? t("examples.questionnaire.none")}`,
+          : (submittedChoice(t, answers.constraints, "constraints"))
+      } · ${t("examples.questionnaire.reviewLabel")}: ${submittedChoice(t, answers.review, "review")}`,
     })
   }
 

@@ -30,6 +30,35 @@ const items = [
   },
 ] as const
 
+const choiceKeyByField: Record<string, Record<string, string>> = {
+  approach: {
+    "incremental": "visitor.makeTheSmallestSafeChange",
+    "module": "visitor.refactorOneModuleAtATime",
+    "rewrite": "visitor.replaceTheImplementationCompletely",
+  },
+}
+
+function submittedChoice(
+  translate: (key: string, fallback?: string) => string,
+  value: FormDataEntryValue | readonly FormDataEntryValue[] | null,
+  field: string
+) {
+  const labels = choiceKeyByField[field] ?? {}
+  if (Array.isArray(value)) {
+    const picked = value.flatMap((item) => {
+      if (typeof item !== "string") return []
+      const key = labels[item]
+      return key ? [translate(key)] : [item]
+    })
+    return picked.length > 0 ? picked.join("、") : translate("examples.questionnaire.none")
+  }
+  if (typeof value !== "string" || value === "") {
+    return translate("examples.questionnaire.none")
+  }
+  const choiceKey = labels[value]
+  return choiceKey ? translate(choiceKey) : value
+}
+
 export function QuestionnaireFreeform() {
   const { t } = useTranslations()
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -38,7 +67,7 @@ export function QuestionnaireFreeform() {
     const approach = new FormData(event.currentTarget).get("approach")
 
     toast(t("examples.toast.approachSelected"), {
-      description: `${t("examples.questionnaire.approachLabel")}: ${approach ?? t("examples.questionnaire.none")}`,
+      description: `${t("examples.questionnaire.approachLabel")}: ${submittedChoice(t, approach, "approach")}`,
     })
   }
 

@@ -35,6 +35,40 @@ const items = [
   { name: "tests", required: true },
 ] as const
 
+const choiceKeyByField: Record<string, Record<string, string>> = {
+  scope: {
+    "component": "visitor.componentOnly",
+    "feature": "visitor.completeFeatureDirectory",
+    "workspace": "visitor.anyRelatedWorkspaceFile",
+  },
+  tests: {
+    "targeted": "examples.questionnaire.targetedTests",
+    "package": "visitor.packageTests",
+    "full": "visitor.fullWorkspaceVerification",
+  },
+}
+
+function submittedChoice(
+  translate: (key: string, fallback?: string) => string,
+  value: FormDataEntryValue | readonly FormDataEntryValue[] | null,
+  field: string
+) {
+  const labels = choiceKeyByField[field] ?? {}
+  if (Array.isArray(value)) {
+    const picked = value.flatMap((item) => {
+      if (typeof item !== "string") return []
+      const key = labels[item]
+      return key ? [translate(key)] : [item]
+    })
+    return picked.length > 0 ? picked.join("、") : translate("examples.questionnaire.none")
+  }
+  if (typeof value !== "string" || value === "") {
+    return translate("examples.questionnaire.none")
+  }
+  const choiceKey = labels[value]
+  return choiceKey ? translate(choiceKey) : value
+}
+
 export function QuestionnaireDialog() {
   const { t } = useTranslations()
   const [open, setOpen] = React.useState(false)
@@ -46,7 +80,7 @@ export function QuestionnaireDialog() {
 
     setOpen(false)
     toast(t("examples.toast.clarificationSent"), {
-      description: `${t("examples.questionnaire.scopeLabel")}: ${formData.get("scope") ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.verificationLabel")}: ${formData.get("tests") ?? t("examples.questionnaire.none")}`,
+      description: `${t("examples.questionnaire.scopeLabel")}: ${submittedChoice(t, formData.get("scope"), "scope")} · ${t("examples.questionnaire.verificationLabel")}: ${submittedChoice(t, formData.get("tests"), "tests")}`,
     })
   }
 

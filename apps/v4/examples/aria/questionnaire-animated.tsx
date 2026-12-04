@@ -29,6 +29,45 @@ const items = [
 const itemClassName =
   "data-active:animate-in data-active:fade-in-0 data-active:slide-in-from-bottom-2 data-active:duration-300 motion-reduce:animate-none"
 
+const choiceKeyByField: Record<string, Record<string, string>> = {
+  task: {
+    "implement": "visitor.implementTheRequestedChange",
+    "debug": "visitor.debugTheCurrentBehavior",
+    "review": "visitor.reviewTheImplementation",
+  },
+  review: {
+    "targeted": "visitor.targetedChecks",
+    "complete": "visitor.completeTestSuite",
+    "manual": "visitor.testsAndManualQa",
+  },
+  delivery: {
+    "summary": "visitor.conciseSummary",
+    "diff": "visitor.summaryAndChangedFiles",
+    "handoff": "visitor.detailedReviewHandoff",
+  },
+}
+
+function submittedChoice(
+  translate: (key: string, fallback?: string) => string,
+  value: FormDataEntryValue | readonly FormDataEntryValue[] | null,
+  field: string
+) {
+  const labels = choiceKeyByField[field] ?? {}
+  if (Array.isArray(value)) {
+    const picked = value.flatMap((item) => {
+      if (typeof item !== "string") return []
+      const key = labels[item]
+      return key ? [translate(key)] : [item]
+    })
+    return picked.length > 0 ? picked.join("、") : translate("examples.questionnaire.none")
+  }
+  if (typeof value !== "string" || value === "") {
+    return translate("examples.questionnaire.none")
+  }
+  const choiceKey = labels[value]
+  return choiceKey ? translate(choiceKey) : value
+}
+
 export function QuestionnaireAnimated() {
   const { t } = useTranslations()
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -37,7 +76,7 @@ export function QuestionnaireAnimated() {
     const formData = new FormData(event.currentTarget)
 
     toast(t("examples.toast.workflowSaved"), {
-      description: `${t("examples.questionnaire.taskLabel")}: ${formData.get("task") ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.reviewLabel")}: ${formData.get("review") ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.deliveryLabel")}: ${formData.get("delivery") ?? t("examples.questionnaire.none")}`,
+      description: `${t("examples.questionnaire.taskLabel")}: ${submittedChoice(t, formData.get("task"), "task")} · ${t("examples.questionnaire.reviewLabel")}: ${submittedChoice(t, formData.get("review"), "review")} · ${t("examples.questionnaire.deliveryLabel")}: ${submittedChoice(t, formData.get("delivery"), "delivery")}`,
     })
   }
 

@@ -67,6 +67,38 @@ function ValidationProgress() {
   )
 }
 
+const choiceKeyByField: Record<string, Record<string, string>> = {
+  detail: {
+    "summary": "visitor.conciseSummary",
+    "complete": "visitor.completeAnswer",
+  },
+  audience: {
+    "team": "visitor.myTeam",
+    "public": "visitor.publicAudience",
+  },
+}
+
+function submittedChoice(
+  translate: (key: string, fallback?: string) => string,
+  value: FormDataEntryValue | readonly FormDataEntryValue[] | null,
+  field: string
+) {
+  const labels = choiceKeyByField[field] ?? {}
+  if (Array.isArray(value)) {
+    const picked = value.flatMap((item) => {
+      if (typeof item !== "string") return []
+      const key = labels[item]
+      return key ? [translate(key)] : [item]
+    })
+    return picked.length > 0 ? picked.join("、") : translate("examples.questionnaire.none")
+  }
+  if (typeof value !== "string" || value === "") {
+    return translate("examples.questionnaire.none")
+  }
+  const choiceKey = labels[value]
+  return choiceKey ? translate(choiceKey) : value
+}
+
 export function QuestionnaireValidation() {
   const { t } = useTranslations()
   const copyText = useCopy()
@@ -95,7 +127,7 @@ export function QuestionnaireValidation() {
     if (result.success) {
       setErrors({})
       toast(t("examples.toast.agentResponse"), {
-        description: `${t("examples.questionnaire.detailLabel")}: ${result.data.detail} · ${t("examples.questionnaire.audienceLabel")}: ${result.data.audience}`,
+        description: `${t("examples.questionnaire.detailLabel")}: ${submittedChoice(t, result.data.detail, "detail")} · ${t("examples.questionnaire.audienceLabel")}: ${submittedChoice(t, result.data.audience, "audience")}`,
       })
       return
     }

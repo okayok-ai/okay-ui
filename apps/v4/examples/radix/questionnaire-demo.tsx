@@ -48,6 +48,46 @@ const items = [
   },
 ] as const
 
+const choiceKeyByField: Record<string, Record<string, string>> = {
+  direction: {
+    "tool-calls": "examples.questionnaire.toolCallTimeline",
+    "approvals": "examples.questionnaire.approvalCheckpoints",
+    "handoffs": "examples.questionnaire.subAgentHandoffs",
+  },
+  signals: {
+    "progress": "examples.shared.progress",
+    "decisions": "examples.questionnaire.decisions",
+    "risks": "examples.questionnaire.risks",
+    "next-step": "examples.questionnaire.nextStep",
+  },
+  timing: {
+    "now": "examples.questionnaire.startNow",
+    "next-cycle": "visitor.nextDevelopmentCycle",
+    "backlog": "visitor.addItToTheBacklog",
+  },
+}
+
+function submittedChoice(
+  translate: (key: string, fallback?: string) => string,
+  value: FormDataEntryValue | readonly FormDataEntryValue[] | null,
+  field: string
+) {
+  const labels = choiceKeyByField[field] ?? {}
+  if (Array.isArray(value)) {
+    const picked = value.flatMap((item) => {
+      if (typeof item !== "string") return []
+      const key = labels[item]
+      return key ? [translate(key)] : [item]
+    })
+    return picked.length > 0 ? picked.join("、") : translate("examples.questionnaire.none")
+  }
+  if (typeof value !== "string" || value === "") {
+    return translate("examples.questionnaire.none")
+  }
+  const choiceKey = labels[value]
+  return choiceKey ? translate(choiceKey) : value
+}
+
 export function QuestionnaireDemo() {
   const { t } = useTranslations()
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -61,7 +101,7 @@ export function QuestionnaireDemo() {
     }
 
     toast(t("examples.questionnaire.planSaved"), {
-      description: `${t("examples.questionnaire.directionLabel")}: ${answers.direction ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.progressSignals")}: ${answers.signals.join(", ") || t("examples.questionnaire.none")} · ${t("examples.questionnaire.timingLabel")}: ${answers.timing ?? t("examples.questionnaire.none")}`,
+      description: `${t("examples.questionnaire.directionLabel")}: ${submittedChoice(t, answers.direction, "direction")} · ${t("examples.questionnaire.progressSignals")}: ${submittedChoice(t, answers.signals, "signals")} · ${t("examples.questionnaire.timingLabel")}: ${submittedChoice(t, answers.timing, "timing")}`,
     })
   }
 

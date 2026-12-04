@@ -30,6 +30,36 @@ const items = [
   },
 ] as const
 
+const choiceKeyByField: Record<string, Record<string, string>> = {
+  context: {
+    "source": "visitor.relevantSourceFiles",
+    "tests": "visitor.existingTests",
+    "docs": "visitor.architectureDocumentation",
+    "history": "visitor.recentCommitHistory",
+  },
+}
+
+function submittedChoice(
+  translate: (key: string, fallback?: string) => string,
+  value: FormDataEntryValue | readonly FormDataEntryValue[] | null,
+  field: string
+) {
+  const labels = choiceKeyByField[field] ?? {}
+  if (Array.isArray(value)) {
+    const picked = value.flatMap((item) => {
+      if (typeof item !== "string") return []
+      const key = labels[item]
+      return key ? [translate(key)] : [item]
+    })
+    return picked.length > 0 ? picked.join("、") : translate("examples.questionnaire.none")
+  }
+  if (typeof value !== "string" || value === "") {
+    return translate("examples.questionnaire.none")
+  }
+  const choiceKey = labels[value]
+  return choiceKey ? translate(choiceKey) : value
+}
+
 export function QuestionnaireMultiple() {
   const { t } = useTranslations()
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -38,7 +68,7 @@ export function QuestionnaireMultiple() {
     const context = new FormData(event.currentTarget).getAll("context")
 
     toast(t("examples.toast.contextSelected"), {
-      description: `${t("examples.questionnaire.contextLabel")}: ${context.join(", ") || t("examples.questionnaire.none")}`,
+      description: `${t("examples.questionnaire.contextLabel")}: ${submittedChoice(t, context, "context")}`,
     })
   }
 

@@ -28,6 +28,40 @@ const items = [
 
 type ItemName = "permission" | "verification"
 
+const choiceKeyByField: Record<string, Record<string, string>> = {
+  permission: {
+    "files": "examples.questionnaire.projectFiles",
+    "tests": "visitor.projectFilesAndTests",
+    "config": "visitor.filesTestsAndConfiguration",
+  },
+  verification: {
+    "tests": "examples.questionnaire.tests",
+    "types": "visitor.testsAndTypes",
+    "all": "visitor.testsTypesAndVisualQa",
+  },
+}
+
+function submittedChoice(
+  translate: (key: string, fallback?: string) => string,
+  value: FormDataEntryValue | readonly FormDataEntryValue[] | null,
+  field: string
+) {
+  const labels = choiceKeyByField[field] ?? {}
+  if (Array.isArray(value)) {
+    const picked = value.flatMap((item) => {
+      if (typeof item !== "string") return []
+      const key = labels[item]
+      return key ? [translate(key)] : [item]
+    })
+    return picked.length > 0 ? picked.join("、") : translate("examples.questionnaire.none")
+  }
+  if (typeof value !== "string" || value === "") {
+    return translate("examples.questionnaire.none")
+  }
+  const choiceKey = labels[value]
+  return choiceKey ? translate(choiceKey) : value
+}
+
 export function QuestionnaireNavigationState() {
   const { t } = useTranslations()
   const [item, setItem] = React.useState<ItemName>("permission")
@@ -49,7 +83,7 @@ export function QuestionnaireNavigationState() {
     const formData = new FormData(event.currentTarget)
 
     toast(t("examples.toast.permissionsSaved"), {
-      description: `${t("examples.questionnaire.permissionLabel")}: ${formData.get("permission") ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.verificationLabel")}: ${formData.get("verification") ?? t("examples.questionnaire.none")}`,
+      description: `${t("examples.questionnaire.permissionLabel")}: ${submittedChoice(t, formData.get("permission"), "permission")} · ${t("examples.questionnaire.verificationLabel")}: ${submittedChoice(t, formData.get("verification"), "verification")}`,
     })
   }
 

@@ -32,6 +32,45 @@ const itemLabels: Record<string, string> = {
   output: "Final output",
 }
 
+const choiceKeyByField: Record<string, Record<string, string>> = {
+  scope: {
+    "component": "visitor.onlyTheTargetComponent",
+    "tests": "visitor.componentAndRelatedTests",
+    "feature": "visitor.theCompleteFeatureArea",
+  },
+  checks: {
+    "targeted": "examples.questionnaire.targetedTests",
+    "package": "visitor.packageTestsAndTypecheck",
+    "full": "visitor.fullWorkspaceVerification",
+  },
+  output: {
+    "summary": "visitor.conciseSummary",
+    "diff": "visitor.summaryWithChangedFiles",
+    "handoff": "visitor.detailedImplementationHandoff",
+  },
+}
+
+function submittedChoice(
+  translate: (key: string, fallback?: string) => string,
+  value: FormDataEntryValue | readonly FormDataEntryValue[] | null,
+  field: string
+) {
+  const labels = choiceKeyByField[field] ?? {}
+  if (Array.isArray(value)) {
+    const picked = value.flatMap((item) => {
+      if (typeof item !== "string") return []
+      const key = labels[item]
+      return key ? [translate(key)] : [item]
+    })
+    return picked.length > 0 ? picked.join("、") : translate("examples.questionnaire.none")
+  }
+  if (typeof value !== "string" || value === "") {
+    return translate("examples.questionnaire.none")
+  }
+  const choiceKey = labels[value]
+  return choiceKey ? translate(choiceKey) : value
+}
+
 export function QuestionnaireControlled() {
   const { t } = useTranslations()
   const [item, setItem] = React.useState("scope")
@@ -42,7 +81,7 @@ export function QuestionnaireControlled() {
     const formData = new FormData(event.currentTarget)
 
     toast(t("examples.toast.workflowConfigured"), {
-      description: `${t("examples.questionnaire.scopeLabel")}: ${formData.get("scope") ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.verificationLabel")}: ${formData.get("checks") ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.outputLabel")}: ${formData.get("output") ?? t("examples.questionnaire.none")}`,
+      description: `${t("examples.questionnaire.scopeLabel")}: ${submittedChoice(t, formData.get("scope"), "scope")} · ${t("examples.questionnaire.verificationLabel")}: ${submittedChoice(t, formData.get("checks"), "checks")} · ${t("examples.questionnaire.outputLabel")}: ${submittedChoice(t, formData.get("output"), "output")}`,
     })
   }
 

@@ -28,6 +28,39 @@ const items = [
   { name: "notes" },
 ] as const
 
+const choiceKeyByField: Record<string, Record<string, string>> = {
+  change: {
+    "incremental": "visitor.incrementalMigration",
+    "cutover": "visitor.singleCutover",
+  },
+  verification: {
+    "tests": "visitor.runMigrationTests",
+    "typecheck": "visitor.runTheTypecheck",
+    "manual": "visitor.performAManualSmokeTest",
+  },
+}
+
+function submittedChoice(
+  translate: (key: string, fallback?: string) => string,
+  value: FormDataEntryValue | readonly FormDataEntryValue[] | null,
+  field: string
+) {
+  const labels = choiceKeyByField[field] ?? {}
+  if (Array.isArray(value)) {
+    const picked = value.flatMap((item) => {
+      if (typeof item !== "string") return []
+      const key = labels[item]
+      return key ? [translate(key)] : [item]
+    })
+    return picked.length > 0 ? picked.join("、") : translate("examples.questionnaire.none")
+  }
+  if (typeof value !== "string" || value === "") {
+    return translate("examples.questionnaire.none")
+  }
+  const choiceKey = labels[value]
+  return choiceKey ? translate(choiceKey) : value
+}
+
 export function QuestionnaireResume() {
   const { t } = useTranslations()
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -41,7 +74,7 @@ export function QuestionnaireResume() {
     }
 
     toast(t("examples.toast.draftUpdated"), {
-      description: `${t("examples.questionnaire.migrationLabel")}: ${answers.change ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.verificationLabel")}: ${answers.verification.join(", ") || t("examples.questionnaire.none")} · ${t("examples.questionnaire.notesLabel")}: ${answers.notes || t("examples.questionnaire.none")}`,
+      description: `${t("examples.questionnaire.migrationLabel")}: ${submittedChoice(t, answers.change, "change")} · ${t("examples.questionnaire.verificationLabel")}: ${submittedChoice(t, answers.verification, "verification")} · ${t("examples.questionnaire.notesLabel")}: ${submittedChoice(t, answers.notes, "notes")}`,
     })
   }
 

@@ -20,6 +20,44 @@ import {
   QuestionnaireTitle,
 } from "@/styles/base-nova/ui/questionnaire"
 
+const choiceKeyByField: Record<string, Record<string, string>> = {
+  runtime: {
+    "local": "visitor.localWorkspace",
+    "cloud": "visitor.cloudWorkspace",
+  },
+  environment: {
+    "preview": "common.preview",
+    "staging": "examples.questionnaire.staging",
+    "isolated": "visitor.isolatedSandbox",
+  },
+  approval: {
+    "writes": "visitor.beforeWritingFiles",
+    "commands": "visitor.beforeRunningCommands",
+    "sensitive": "visitor.onlyForSensitiveActions",
+  },
+}
+
+function submittedChoice(
+  translate: (key: string, fallback?: string) => string,
+  value: FormDataEntryValue | readonly FormDataEntryValue[] | null,
+  field: string
+) {
+  const labels = choiceKeyByField[field] ?? {}
+  if (Array.isArray(value)) {
+    const picked = value.flatMap((item) => {
+      if (typeof item !== "string") return []
+      const key = labels[item]
+      return key ? [translate(key)] : [item]
+    })
+    return picked.length > 0 ? picked.join("、") : translate("examples.questionnaire.none")
+  }
+  if (typeof value !== "string" || value === "") {
+    return translate("examples.questionnaire.none")
+  }
+  const choiceKey = labels[value]
+  return choiceKey ? translate(choiceKey) : value
+}
+
 export function QuestionnaireConditional() {
   const { t } = useTranslations()
   const [runtime, setRuntime] = React.useState("local")
@@ -42,7 +80,7 @@ export function QuestionnaireConditional() {
     const formData = new FormData(event.currentTarget)
 
     toast(t("examples.toast.executionSaved"), {
-      description: `${t("examples.questionnaire.runtimeLabel")}: ${formData.get("runtime") ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.environmentLabel")}: ${formData.get("environment") ?? t("examples.questionnaire.notApplicable")} · ${t("examples.questionnaire.approvalLabel")}: ${formData.get("approval") ?? t("examples.questionnaire.none")}`,
+      description: `${t("examples.questionnaire.runtimeLabel")}: ${submittedChoice(t, formData.get("runtime"), "runtime")} · ${t("examples.questionnaire.environmentLabel")}: ${formData.get("environment") ? submittedChoice(t, formData.get("environment"), "environment") : t("examples.questionnaire.notApplicable")} · ${t("examples.questionnaire.approvalLabel")}: ${submittedChoice(t, formData.get("approval"), "approval")}`,
     })
   }
 

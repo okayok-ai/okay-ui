@@ -31,6 +31,35 @@ const items = [
 
 type ShortcutMode = React.ComponentProps<typeof Questionnaire>["shortcuts"]
 
+const choiceKeyByField: Record<string, Record<string, string>> = {
+  action: {
+    "inspect": "visitor.inspectTheImplementation",
+    "tests": "visitor.runTheRelevantTests",
+    "patch": "visitor.prepareThePatch",
+  },
+}
+
+function submittedChoice(
+  translate: (key: string, fallback?: string) => string,
+  value: FormDataEntryValue | readonly FormDataEntryValue[] | null,
+  field: string
+) {
+  const labels = choiceKeyByField[field] ?? {}
+  if (Array.isArray(value)) {
+    const picked = value.flatMap((item) => {
+      if (typeof item !== "string") return []
+      const key = labels[item]
+      return key ? [translate(key)] : [item]
+    })
+    return picked.length > 0 ? picked.join("、") : translate("examples.questionnaire.none")
+  }
+  if (typeof value !== "string" || value === "") {
+    return translate("examples.questionnaire.none")
+  }
+  const choiceKey = labels[value]
+  return choiceKey ? translate(choiceKey) : value
+}
+
 export function QuestionnaireShortcuts() {
   const { t } = useTranslations()
   const [shortcuts, setShortcuts] = React.useState<ShortcutMode>("letters")
@@ -41,7 +70,7 @@ export function QuestionnaireShortcuts() {
     const action = new FormData(event.currentTarget).get("action")
 
     toast(t("examples.toast.nextAction"), {
-      description: `${t("examples.questionnaire.actionLabel")}: ${action ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.shortcutsLabel")}: ${shortcuts ?? t("examples.questionnaire.none")}`,
+      description: `${t("examples.questionnaire.actionLabel")}: ${submittedChoice(t, action, "action")} · ${t("examples.questionnaire.shortcutsLabel")}: ${shortcuts === "letters" ? t("examples.questionnaire.letters") : shortcuts === "numbers" ? t("examples.questionnaire.numbers") : t("examples.questionnaire.noShortcuts")}`,
     })
   }
 
@@ -50,7 +79,7 @@ export function QuestionnaireShortcuts() {
       <NativeSelect
         aria-label={t("examples.questionnaire.shortcutStyle")}
         className="absolute end-0 top-0"
-        value={shortcuts ?? t("examples.questionnaire.none")}
+        value={shortcuts ?? "none"}
         onChange={(event) => {
           const value = event.target.value
           setShortcuts(

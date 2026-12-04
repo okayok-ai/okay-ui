@@ -42,6 +42,40 @@ const items = [
   },
 ] as const
 
+const choiceKeyByField: Record<string, Record<string, string>> = {
+  task: {
+    "fix": "visitor.fixTheFailingTests",
+    "refactor": "visitor.refactorTheDataLayer",
+    "docs": "visitor.updateTheIntegrationGuide",
+  },
+  output: {
+    "summary": "visitor.summaryOnly",
+    "files": "visitor.summaryAndChangedFiles",
+    "review": "visitor.fullReviewHandoff",
+  },
+}
+
+function submittedChoice(
+  translate: (key: string, fallback?: string) => string,
+  value: FormDataEntryValue | readonly FormDataEntryValue[] | null,
+  field: string
+) {
+  const labels = choiceKeyByField[field] ?? {}
+  if (Array.isArray(value)) {
+    const picked = value.flatMap((item) => {
+      if (typeof item !== "string") return []
+      const key = labels[item]
+      return key ? [translate(key)] : [item]
+    })
+    return picked.length > 0 ? picked.join("、") : translate("examples.questionnaire.none")
+  }
+  if (typeof value !== "string" || value === "") {
+    return translate("examples.questionnaire.none")
+  }
+  const choiceKey = labels[value]
+  return choiceKey ? translate(choiceKey) : value
+}
+
 export function QuestionnaireCard() {
   const { t } = useTranslations()
   const taskTitleId = React.useId()
@@ -53,7 +87,7 @@ export function QuestionnaireCard() {
     const formData = new FormData(event.currentTarget)
 
     toast(t("examples.toast.taskCreated"), {
-      description: `${t("examples.questionnaire.taskLabel")}: ${formData.get("task") ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.handoffLabel")}: ${formData.get("output") ?? t("examples.questionnaire.none")}`,
+      description: `${t("examples.questionnaire.taskLabel")}: ${submittedChoice(t, formData.get("task"), "task")} · ${t("examples.questionnaire.handoffLabel")}: ${submittedChoice(t, formData.get("output"), "output")}`,
     })
   }
 
