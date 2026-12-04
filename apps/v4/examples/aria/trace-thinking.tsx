@@ -152,7 +152,7 @@ export function TraceThinking() {
               : setMessages(initialMessages)
           }
         >
-          {nextMessage ? "Send message" : "Reset"}
+          {nextMessage ? t("examples.textarea.sendMessage") : t("create.reset")}
         </Button>
       )}
     </div>

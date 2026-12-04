@@ -114,6 +114,7 @@ function TaskRow({
   task: TaskPart["data"]
   streaming: boolean
 }) {
+  const copyText = useCopy()
   const [open, setOpen] = React.useState<boolean>()
   const steps = task.steps.map((step) => ({
     title: step.title,
@@ -135,14 +136,14 @@ function TaskRow({
           <TraceIcon>
             <StatusIcon status={status} />
           </TraceIcon>
-          <TraceTitle>{task.title}</TraceTitle>
+          <TraceTitle>{copyText(task.title)}</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
         <Trace>
           {steps.map((step) => (
             <TraceLine key={step.title} status={step.status}>
-              <TraceTitle>{step.title}</TraceTitle>
+              <TraceTitle>{copyText(step.title)}</TraceTitle>
             </TraceLine>
           ))}
         </Trace>

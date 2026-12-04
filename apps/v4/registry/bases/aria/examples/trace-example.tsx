@@ -290,7 +290,7 @@ function TraceChat() {
           isDisabled={isBusy}
           onPress={handleClick}
         >
-          {nextMessage ? "Send message" : "Reset"}
+          {nextMessage ? t("examples.textarea.sendMessage") : t("create.reset")}
         </Button>
       </div>
     </Example>
@@ -1139,7 +1139,7 @@ function TraceReasoning() {
             isDisabled={isBusy}
             onPress={handleClick}
           >
-            {nextMessage ? "Send message" : "Reset"}
+            {nextMessage ? t("examples.textarea.sendMessage") : t("create.reset")}
           </Button>
         </div>
       </div>

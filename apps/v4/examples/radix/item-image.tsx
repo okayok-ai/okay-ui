@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import Image from "next/image"
 
 import {
@@ -31,6 +34,8 @@ const music = [
 ]
 
 export function ItemImage() {
+  const copyText = useCopy()
+
   return (
     <div className="flex w-full max-w-md flex-col gap-6">
       <ItemGroup className="gap-4">
@@ -40,7 +45,7 @@ export function ItemImage() {
               <ItemMedia variant="image">
                 <Image
                   src={`https://avatar.vercel.sh/${song.title}`}
-                  alt={song.title}
+                  alt={copyText(song.title)}
                   width={32}
                   height={32}
                   className="object-cover grayscale"
