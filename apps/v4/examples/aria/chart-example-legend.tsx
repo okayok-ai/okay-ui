@@ -1,5 +1,8 @@
 "use client"
 
+import { withChartLabels } from "@/lib/i18n/chart-labels"
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
 import {
@@ -32,8 +35,10 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartBarDemoLegend() {
+  const { t } = useTranslations()
+
   return (
-    <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+    <ChartContainer config={withChartLabels(chartConfig, t)} className="min-h-[200px] w-full">
       <BarChart accessibilityLayer data={chartData}>
         <CartesianGrid vertical={false} />
         <XAxis

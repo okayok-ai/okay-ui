@@ -1,5 +1,8 @@
 "use client"
 
+import { withChartLabels } from "@/lib/i18n/chart-labels"
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import { Bar, BarChart } from "recharts"
 
 import { ChartContainer, type ChartConfig } from "@/styles/aria-nova/ui/chart"
@@ -25,8 +28,10 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartExample() {
+  const { t } = useTranslations()
+
   return (
-    <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+    <ChartContainer config={withChartLabels(chartConfig, t)} className="min-h-[200px] w-full">
       <BarChart accessibilityLayer data={chartData}>
         <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
         <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />

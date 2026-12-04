@@ -1,5 +1,6 @@
 "use client"
 
+import { withChartLabels } from "@/lib/i18n/chart-labels"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -113,7 +114,7 @@ export function ChartDemo() {
       </CardHeader>
       <CardContent className="px-2 sm:p-6">
         <ChartContainer
-          config={chartConfig}
+          config={withChartLabels(chartConfig, t)}
           className="aspect-auto h-[250px] w-full"
         >
           <BarChart
