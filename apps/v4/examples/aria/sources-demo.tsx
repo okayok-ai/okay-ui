@@ -1,8 +1,5 @@
 "use client"
 
-import { fillMessage } from "@/lib/i18n/messages"
-import { useCopy } from "@/lib/i18n/use-copy"
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
 import type { UIMessage } from "ai"
@@ -13,6 +10,9 @@ import {
   demoCopyForLocale,
   getMessageText,
 } from "@/lib/ai"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/aria-rhea/ui/bubble"
 import { Button } from "@/styles/aria-rhea/ui/button"
 import { Message, MessageContent } from "@/styles/aria-rhea/ui/message"
@@ -40,7 +40,11 @@ function Sources({ sources }: { sources: SourcePart[] }) {
             <TraceIcon>
               <GlobeIcon />
             </TraceIcon>
-            <TraceTitle>{fillMessage(t("examples.trace.usedSources"), { count: sources.length })}</TraceTitle>
+            <TraceTitle>
+              {fillMessage(t("examples.trace.usedSources"), {
+                count: sources.length,
+              })}
+            </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -54,8 +58,13 @@ function Sources({ sources }: { sources: SourcePart[] }) {
               >
                 <TraceLine>
                   <TraceTitle>
-                    {source.title ? copyText(source.title) : new URL(source.url).hostname}
-                    <span className="sr-only"> {t("examples.opensInNewTab")}</span>
+                    {source.title
+                      ? copyText(source.title)
+                      : new URL(source.url).hostname}
+                    <span className="sr-only">
+                      {" "}
+                      {t("examples.opensInNewTab")}
+                    </span>
                   </TraceTitle>
                   <TraceIcon>
                     <ArrowUpRightIcon />
@@ -82,6 +91,7 @@ export function SourcesDemo() {
   const transport = chat.transport({ delayMs: 20 })
 
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: transcript,
     transport,
   })
@@ -95,7 +105,9 @@ export function SourcesDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                  <BubbleContent>
+                    {copyText(getMessageText(message))}
+                  </BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>

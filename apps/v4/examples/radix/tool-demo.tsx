@@ -1,17 +1,13 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
 import type { UIDataTypes, UIMessage } from "ai"
 import { TerminalIcon } from "lucide-react"
 
-import {
-  createToolDemoChat,
-  demoCopyForLocale,
-  getMessageText,
-} from "@/lib/ai"
+import { createToolDemoChat, demoCopyForLocale, getMessageText } from "@/lib/ai"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/radix-rhea/ui/bubble"
 import { Button } from "@/styles/radix-rhea/ui/button"
 import { CodeBlock, CodeBlockContent } from "@/styles/radix-rhea/ui/code-block"
@@ -65,7 +61,10 @@ function ToolRow({
               <TerminalIcon />
             </TraceIcon>
             <TraceTitle>
-              {failed ? t("examples.trace.failedToRun") : t("examples.trace.ran")} {command}
+              {failed
+                ? t("examples.trace.failedToRun")
+                : t("examples.trace.ran")}{" "}
+              {command}
             </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
@@ -86,7 +85,10 @@ function ToolRow({
         <TerminalIcon />
       </TraceIcon>
       <TraceTitle>
-        {streaming ? t("examples.trace.running") : t("examples.trace.failedToRun")} {command}
+        {streaming
+          ? t("examples.trace.running")
+          : t("examples.trace.failedToRun")}{" "}
+        {command}
       </TraceTitle>
     </TraceLine>
   )
@@ -104,6 +106,7 @@ export function ToolDemo() {
   const transport = chat.transport({ delayMs: 20 })
 
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: transcript,
     transport,
   })
@@ -117,7 +120,9 @@ export function ToolDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                  <BubbleContent>
+                    {copyText(getMessageText(message))}
+                  </BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>

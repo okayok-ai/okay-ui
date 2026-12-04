@@ -1,13 +1,11 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
-
-
-import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 
 import { createChat, getMessageText } from "@/lib/ai"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { PartSource } from "@/registry/bases/radix/blocks/preview-03/components/part-source"
 import { PartText } from "@/registry/bases/radix/blocks/preview-03/components/part-text"
 import { PromptInput } from "@/registry/bases/radix/blocks/preview-03/components/prompt-input"
@@ -74,9 +72,10 @@ export function SourcesChat() {
       initialMessages: chat.get(0),
       transport: chat.transport(),
     }
-  }, [locale])
+  }, [t])
 
   const { status, messages, sendMessage, setMessages } = useChat({
+    id: locale,
     messages: script.initialMessages,
     transport: script.transport,
   })
@@ -88,7 +87,11 @@ export function SourcesChat() {
       return
     }
 
-    if (nextMessage && (input === getMessageText(nextMessage) || input === copyText(getMessageText(nextMessage)))) {
+    if (
+      nextMessage &&
+      (input === getMessageText(nextMessage) ||
+        input === copyText(getMessageText(nextMessage)))
+    ) {
       void sendMessage(nextMessage)
       return
     }
@@ -106,7 +109,8 @@ export function SourcesChat() {
         <CardHeader>
           <CardTitle>{copyText("Reading list")}</CardTitle>
           <CardDescription>
-            {copyText("Source URL and source document parts.")} </CardDescription>
+            {copyText("Source URL and source document parts.")}{" "}
+          </CardDescription>
           <CardAction>
             <Button
               variant="outline"
@@ -188,7 +192,11 @@ export function SourcesChat() {
             onSubmit={onSubmit}
             status={status}
             defaultValue={
-              isBusy ? "" : nextMessage ? copyText(getMessageText(nextMessage)) : ""
+              isBusy
+                ? ""
+                : nextMessage
+                  ? copyText(getMessageText(nextMessage))
+                  : ""
             }
           />
         </CardFooter>

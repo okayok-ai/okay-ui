@@ -2603,5 +2603,6 @@
   "examples.trace.readmeChatRoute": "Chat route",
   "examples.trace.readmeChatRouteNote": "{path} streams responses through the AI Gateway.\nSet {env} in .env.local.",
   "examples.trace.showPnpmOutput": "Show the pnpm output",
-  "examples.tz.europe": "Europe"
+  "examples.tz.europe": "Europe",
+  "examples.questionnaire.progressLabel": "Questionnaire progress"
 }

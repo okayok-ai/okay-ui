@@ -1,13 +1,11 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
-
-
-import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 
 import { createChat, getMessageText } from "@/lib/ai"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { PartFile } from "@/registry/bases/radix/blocks/preview-03/components/part-file"
 import { PartText } from "@/registry/bases/radix/blocks/preview-03/components/part-text"
 import { PromptInput } from "@/registry/bases/radix/blocks/preview-03/components/prompt-input"
@@ -42,34 +40,33 @@ import { IconPlaceholder } from "@/app/(app)/create/components/icon-placeholder"
 function createFilesChat(t: (key: string) => string) {
   return createChat()
     .user(t("chatPreview.files.ask"), {
-    files: [
-      {
-        filename: "workspace.png",
+      files: [
+        {
+          filename: "workspace.png",
+          mediaType: "image/png",
+          url: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80",
+        },
+        {
+          filename: "research-brief.pdf",
+          mediaType: "application/pdf",
+          url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+        },
+      ],
+    })
+    .sleep(1000)
+    .assistant(({ writer }) => {
+      writer.text(t("chatPreview.files.reply"))
+      writer.file({
+        filename: "annotated-workspace.png",
         mediaType: "image/png",
-        url: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80",
-      },
-      {
-        filename: "research-brief.pdf",
+        url: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80",
+      })
+      writer.file({
+        filename: "file-review-notes.pdf",
         mediaType: "application/pdf",
-        url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
-      },
-    ],
-  })
-  .sleep(1000)
-  .assistant(({ writer }) => {
-    writer.text(t("chatPreview.files.reply"))
-    writer.file({
-      filename: "annotated-workspace.png",
-      mediaType: "image/png",
-      url: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80",
+        url: "https://example.com/file-review-notes.pdf",
+      })
     })
-    writer.file({
-      filename: "file-review-notes.pdf",
-      mediaType: "application/pdf",
-      url: "https://example.com/file-review-notes.pdf",
-    })
-  })
-
 }
 
 export function FilesChat() {
@@ -82,9 +79,10 @@ export function FilesChat() {
       initialMessages: chat.get(0),
       transport: chat.transport(),
     }
-  }, [locale])
+  }, [t])
 
   const { status, messages, sendMessage, setMessages } = useChat({
+    id: locale,
     messages: script.initialMessages,
     transport: script.transport,
   })
@@ -96,7 +94,11 @@ export function FilesChat() {
       return
     }
 
-    if (nextMessage && (input === getMessageText(nextMessage) || input === copyText(getMessageText(nextMessage)))) {
+    if (
+      nextMessage &&
+      (input === getMessageText(nextMessage) ||
+        input === copyText(getMessageText(nextMessage)))
+    ) {
       void sendMessage(nextMessage)
       return
     }
@@ -113,7 +115,9 @@ export function FilesChat() {
       <Card className="max-h-140 min-h-0 flex-1">
         <CardHeader>
           <CardTitle>{copyText("File review")}</CardTitle>
-          <CardDescription>{copyText("Image and document file parts.")}</CardDescription>
+          <CardDescription>
+            {copyText("Image and document file parts.")}
+          </CardDescription>
           <CardAction>
             <Button
               variant="outline"
@@ -197,7 +201,11 @@ export function FilesChat() {
             onSubmit={onSubmit}
             status={status}
             defaultValue={
-              isBusy ? "" : nextMessage ? copyText(getMessageText(nextMessage)) : ""
+              isBusy
+                ? ""
+                : nextMessage
+                  ? copyText(getMessageText(nextMessage))
+                  : ""
             }
           />
         </CardFooter>

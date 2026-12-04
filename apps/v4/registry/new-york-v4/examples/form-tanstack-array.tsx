@@ -147,7 +147,11 @@ export default function FormTanstackArray() {
                                 </InputGroup>
                                 {isSubFieldInvalid && (
                                   <FieldError
-                                    errors={subField.state.meta.errors}
+                                    errors={subField.state.meta.errors.map(
+                                      (error) => ({
+                                        message: copyText(error?.message ?? ""),
+                                      })
+                                    )}
                                   />
                                 )}
                               </FieldContent>

@@ -1,9 +1,5 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
 import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
@@ -13,10 +9,9 @@ import {
   RotateCwIcon,
 } from "lucide-react"
 
-import {
-  createAnimationDemoChat,
-  demoCopyForLocale,
-} from "@/lib/ai"
+import { createAnimationDemoChat, demoCopyForLocale } from "@/lib/ai"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   MESSAGE_ANIMATIONS,
   type MessageAnimationId,
@@ -55,7 +50,6 @@ import {
   SelectValue,
 } from "@/styles/radix-rhea/ui/select"
 
-
 export function MessageScrollerAnimation() {
   const { t, locale } = useTranslations()
   const copyText = useCopy()
@@ -67,6 +61,7 @@ export function MessageScrollerAnimation() {
   const transport = chat.transport({ delayMs: 15 })
 
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: initialMessages,
     transport,
   })
@@ -103,7 +98,9 @@ export function MessageScrollerAnimation() {
                 <EmptyMedia variant="icon">
                   <MessageCircleDashedIcon />
                 </EmptyMedia>
-                <EmptyTitle>{t("examples.messageScroller.noMessagesYet")}</EmptyTitle>
+                <EmptyTitle>
+                  {t("examples.messageScroller.noMessagesYet")}
+                </EmptyTitle>
                 <EmptyDescription>
                   {t("visitor.clickTheButtonBelowToSend")}
                 </EmptyDescription>
@@ -140,7 +137,9 @@ export function MessageScrollerAnimation() {
               setPresetId(value as MessageAnimationId)
             }}
           >
-            <SelectTrigger aria-label={t("examples.messageScroller.animationPreset")}>
+            <SelectTrigger
+              aria-label={t("examples.messageScroller.animationPreset")}
+            >
               <SelectValue>{copyText(preset.name)}</SelectValue>
             </SelectTrigger>
             <SelectContent align="start" side="top" position="popper">
@@ -167,7 +166,9 @@ export function MessageScrollerAnimation() {
             }}
           >
             <ArrowUpIcon />
-            <span className="sr-only">{t("examples.messageScroller.sendMessage")}</span>
+            <span className="sr-only">
+              {t("examples.messageScroller.sendMessage")}
+            </span>
           </Button>
         </CardFooter>
       </Card>

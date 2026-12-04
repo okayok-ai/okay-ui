@@ -1,8 +1,5 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
@@ -17,6 +14,8 @@ import {
   demoCopyForLocale,
   getMessageText,
 } from "@/lib/ai"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useHighlightedCode } from "@/registry/bases/aria/hooks/use-highlighted-code"
 import { Bubble, BubbleContent } from "@/styles/aria-rhea/ui/bubble"
 import { Button } from "@/styles/aria-rhea/ui/button"
@@ -99,6 +98,7 @@ export function CodeBlockMarkdown() {
   const transport = chat.transport({ delayMs: 30 })
 
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: transcript,
     transport,
   })
@@ -111,7 +111,9 @@ export function CodeBlockMarkdown() {
           <Message key={message.id} align="end">
             <MessageContent>
               <Bubble align="end" variant="muted">
-                <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                <BubbleContent>
+                  {copyText(getMessageText(message))}
+                </BubbleContent>
               </Bubble>
             </MessageContent>
           </Message>

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { parseDate } from "chrono-node"
+import { en, zh } from "chrono-node"
 import { CalendarIcon } from "lucide-react"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
@@ -19,9 +19,6 @@ import {
   PopoverTrigger,
 } from "@/styles/base-nova/ui/popover"
 
-// chrono-node's default parser only understands English.
-const DEFAULT_NATURAL_LANGUAGE_INPUT = "In 2 days"
-
 function formatDate(date: Date | undefined) {
   if (!date) {
     return ""
@@ -35,11 +32,19 @@ function formatDate(date: Date | undefined) {
 }
 
 export function DatePickerNaturalLanguage() {
-  const { t } = useTranslations()
+  const { locale } = useTranslations()
+
+  return <DatePickerNaturalLanguageContent key={locale} />
+}
+
+function DatePickerNaturalLanguageContent() {
+  const { locale, t } = useTranslations()
+  const parser = locale === "zh" ? zh : en
+  const seed = t("examples.datePicker.in2Days")
   const [open, setOpen] = React.useState(false)
-  const [value, setValue] = React.useState(t("examples.datePicker.in2Days"))
+  const [value, setValue] = React.useState(seed)
   const [date, setDate] = React.useState<Date | undefined>(
-    parseDate(DEFAULT_NATURAL_LANGUAGE_INPUT) || undefined
+    parser.parseDate(seed) || undefined
   )
   const [publishedOnBefore, publishedOnAfter] = t(
     "examples.datePicker.yourPostWillBePublishedOn"
@@ -57,7 +62,7 @@ export function DatePickerNaturalLanguage() {
           placeholder={t("examples.datePicker.tomorrowOrNextWeek")}
           onChange={(e) => {
             setValue(e.target.value)
-            const date = parseDate(e.target.value)
+            const date = parser.parseDate(e.target.value)
             if (date) {
               setDate(date)
             }

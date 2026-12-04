@@ -1,13 +1,11 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
-
-
-import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 
 import { createChat, getMessageText } from "@/lib/ai"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Example } from "@/registry/bases/base/components/example"
 import { PartText } from "@/registry/bases/radix/blocks/preview-03/components/part-text"
 import { PromptInput } from "@/registry/bases/radix/blocks/preview-03/components/prompt-input"
@@ -64,9 +62,10 @@ export function SimpleChat() {
       initialMessages: chat.get(0),
       transport: chat.transport(),
     }
-  }, [locale])
+  }, [t])
 
   const { status, messages, sendMessage, setMessages } = useChat({
+    id: locale,
     messages: script.initialMessages,
     transport: script.transport,
   })
@@ -91,7 +90,9 @@ export function SimpleChat() {
       <Card className="max-h-140 min-h-0 flex-1">
         <CardHeader>
           <CardTitle>{copyText("What can I help you with today?")}</CardTitle>
-          <CardDescription>{copyText("A simple chat example.")}</CardDescription>
+          <CardDescription>
+            {copyText("A simple chat example.")}
+          </CardDescription>
           <CardAction>
             <Button
               variant="outline"
@@ -158,7 +159,11 @@ export function SimpleChat() {
             onSubmit={onSubmit}
             status={status}
             defaultValue={
-              isBusy ? "" : nextMessage ? copyText(getMessageText(nextMessage)) : ""
+              isBusy
+                ? ""
+                : nextMessage
+                  ? copyText(getMessageText(nextMessage))
+                  : ""
             }
           />
         </CardFooter>

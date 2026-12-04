@@ -1,8 +1,6 @@
 "use client"
 
 import { useMemo } from "react"
-
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { useChat } from "@ai-sdk/react"
 import {
   ArrowUpIcon,
@@ -20,6 +18,7 @@ import {
   demoCopyForLocale,
   getMessageText,
 } from "@/lib/ai"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { MessageAnimated } from "@/components/message-animated"
 import { Button } from "@/styles/base-rhea/ui/button"
 import {
@@ -73,6 +72,7 @@ export function MessageScrollerDemo() {
   const transport = chat.transport({ delayMs: 20 })
 
   const { messages, sendMessage, status, setMessages } = useChat({
+    id: locale,
     messages: initialMessages,
     transport,
   })

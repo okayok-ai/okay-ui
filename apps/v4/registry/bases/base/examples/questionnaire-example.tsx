@@ -165,9 +165,14 @@ function LocalizedQuestionnaireProgress(
           current: String(state.current),
           total: String(state.total),
         })
+        const progressLabel = copyText("Questionnaire progress")
 
         return (
-          <span {...renderProps} aria-valuetext={label}>
+          <span
+            {...renderProps}
+            aria-label={progressLabel}
+            aria-valuetext={label}
+          >
             {label}
           </span>
         )
@@ -363,9 +368,14 @@ function QuestionnaireDialog() {
                       total: String(state.total),
                     }
                   )
+                  const progressLabel = copyText("Questionnaire progress")
 
                   return (
-                    <span {...props} aria-valuetext={label}>
+                    <span
+                      {...props}
+                      aria-label={progressLabel}
+                      aria-valuetext={label}
+                    >
                       {label}
                     </span>
                   )

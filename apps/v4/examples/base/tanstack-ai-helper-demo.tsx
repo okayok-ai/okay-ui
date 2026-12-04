@@ -1,8 +1,6 @@
 "use client"
 
 import { useMemo } from "react"
-
-import { useTranslations } from "@/lib/i18n/use-translations"
 import type { UIMessage } from "@tanstack/ai-client"
 import { useChat } from "@tanstack/ai-react"
 import {
@@ -16,10 +14,8 @@ import {
   TelescopeIcon,
 } from "lucide-react"
 
-import {
-  createTanStackHelperDemoChat,
-  demoCopyForLocale,
-} from "@/lib/ai"
+import { createTanStackHelperDemoChat, demoCopyForLocale } from "@/lib/ai"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { MessageAnimated } from "@/components/message-animated"
 import { Button } from "@/styles/base-rhea/ui/button"
 import {
@@ -71,6 +67,12 @@ function getMessageText(message: UIMessage) {
 }
 
 export function TanStackAiHelperDemo() {
+  const { locale } = useTranslations()
+
+  return <TanStackAiHelperDemoContent key={locale} />
+}
+
+function TanStackAiHelperDemoContent() {
   const { t, locale } = useTranslations()
   const chat = useMemo(
     () => createTanStackHelperDemoChat(demoCopyForLocale(locale)),

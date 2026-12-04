@@ -1,7 +1,5 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
@@ -11,6 +9,8 @@ import {
   demoCopyForLocale,
   getMessageText,
 } from "@/lib/ai"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/radix-rhea/ui/bubble"
 import { Button } from "@/styles/radix-rhea/ui/button"
 import { Message, MessageContent } from "@/styles/radix-rhea/ui/message"
@@ -38,7 +38,11 @@ function ReasoningRow({
 
   const line = (
     <TraceLine status={running ? "running" : undefined}>
-      <TraceTitle>{running ? t("examples.heading.h034") : t("examples.trace.thoughtFor5s")}</TraceTitle>
+      <TraceTitle>
+        {running
+          ? t("examples.heading.h034")
+          : t("examples.trace.thoughtFor5s")}
+      </TraceTitle>
     </TraceLine>
   )
 
@@ -68,6 +72,7 @@ export function ReasoningDemo() {
   const transport = chat.transport({ delayMs: 20 })
 
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: transcript,
     transport,
   })
@@ -81,7 +86,9 @@ export function ReasoningDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                  <BubbleContent>
+                    {copyText(getMessageText(message))}
+                  </BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>

@@ -72,6 +72,7 @@ export function MessageScrollerStreaming() {
   const transport = chat.transport({ delayMs: 20 })
 
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: initialMessages,
     transport,
   })

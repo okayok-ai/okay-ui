@@ -36,7 +36,9 @@ function ThinkingTrace({ text, running }: { text: string; running: boolean }) {
       <TraceIcon>
         <BrainIcon />
       </TraceIcon>
-      <TraceTitle>{running ? t("examples.heading.h034") : t("examples.shared.thought")}</TraceTitle>
+      <TraceTitle>
+        {running ? t("examples.heading.h034") : t("examples.shared.thought")}
+      </TraceTitle>
     </TraceLine>
   )
 
@@ -86,6 +88,7 @@ export function TraceThinking() {
   const initialMessages = chat.get(0)
   const transport = chat.transport({ delayMs: 20 })
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: initialMessages,
     transport,
   })
@@ -100,7 +103,9 @@ export function TraceThinking() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                  <BubbleContent>
+                    {copyText(getMessageText(message))}
+                  </BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>

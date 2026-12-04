@@ -1,13 +1,11 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
-
-
-import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 
 import { createChat, getMessageText } from "@/lib/ai"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   getReasoningLevelLabel,
   PartReasoning,
@@ -44,35 +42,22 @@ import { IconPlaceholder } from "@/app/(app)/create/components/icon-placeholder"
 
 function createReasoningChat(t: (key: string) => string) {
   return createChat()
-  .user(t("chatPreview.reason.ask"))
-  .sleep(1000)
-  .assistant(({ writer }) => {
-    writer.reasoning(
-      t("chatPreview.reason.r1")
-    )
-    writer.sleep(600)
-    writer.reasoning(
-      t("chatPreview.reason.r2")
-    )
-    writer.sleep(600)
-    writer.reasoning(
-      t("chatPreview.reason.r3")
-    )
-    writer.text(
-      t("chatPreview.reason.answer1")
-    )
-  })
-  .user(t("chatPreview.reason.ask2"))
-  .sleep(1000)
-  .assistant(({ writer }) => {
-    writer.reasoning(
-      t("chatPreview.reason.r4")
-    )
-    writer.text(
-      t("chatPreview.reason.answer2")
-    )
-  })
-
+    .user(t("chatPreview.reason.ask"))
+    .sleep(1000)
+    .assistant(({ writer }) => {
+      writer.reasoning(t("chatPreview.reason.r1"))
+      writer.sleep(600)
+      writer.reasoning(t("chatPreview.reason.r2"))
+      writer.sleep(600)
+      writer.reasoning(t("chatPreview.reason.r3"))
+      writer.text(t("chatPreview.reason.answer1"))
+    })
+    .user(t("chatPreview.reason.ask2"))
+    .sleep(1000)
+    .assistant(({ writer }) => {
+      writer.reasoning(t("chatPreview.reason.r4"))
+      writer.text(t("chatPreview.reason.answer2"))
+    })
 }
 
 export function ReasoningChat() {
@@ -85,9 +70,10 @@ export function ReasoningChat() {
       initialMessages: chat.get(0),
       transport: chat.transport(),
     }
-  }, [locale])
+  }, [t])
 
   const { status, messages, sendMessage, setMessages } = useChat({
+    id: locale,
     messages: script.initialMessages,
     transport: script.transport,
   })
@@ -99,7 +85,11 @@ export function ReasoningChat() {
       return
     }
 
-    if (nextMessage && (input === getMessageText(nextMessage) || input === copyText(getMessageText(nextMessage)))) {
+    if (
+      nextMessage &&
+      (input === getMessageText(nextMessage) ||
+        input === copyText(getMessageText(nextMessage)))
+    ) {
       void sendMessage(nextMessage)
       return
     }
@@ -117,7 +107,10 @@ export function ReasoningChat() {
         <CardHeader>
           <CardTitle>{copyText("Reasoning trace")}</CardTitle>
           <CardDescription>
-            {copyText("Layered reasoning traces across multiple assistant turns.")} </CardDescription>
+            {copyText(
+              "Layered reasoning traces across multiple assistant turns."
+            )}{" "}
+          </CardDescription>
           <CardAction>
             <Button
               variant="outline"
@@ -182,9 +175,9 @@ export function ReasoningChat() {
                                 ) : part.type === "reasoning" ? (
                                   <PartReasoning
                                     part={part}
-                                    label={copyText(getReasoningLevelLabel(
-                                      reasoningIndex
-                                    ))}
+                                    label={copyText(
+                                      getReasoningLevelLabel(reasoningIndex)
+                                    )}
                                   />
                                 ) : null}
                               </React.Fragment>
@@ -215,7 +208,11 @@ export function ReasoningChat() {
             onSubmit={onSubmit}
             status={status}
             defaultValue={
-              isBusy ? "" : nextMessage ? copyText(getMessageText(nextMessage)) : ""
+              isBusy
+                ? ""
+                : nextMessage
+                  ? copyText(getMessageText(nextMessage))
+                  : ""
             }
           />
         </CardFooter>

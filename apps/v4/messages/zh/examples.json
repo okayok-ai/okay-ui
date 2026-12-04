@@ -2603,5 +2603,6 @@
   "examples.trace.readmeChatRoute": "聊天路由",
   "examples.trace.readmeChatRouteNote": "{path} 通过 AI Gateway 流式返回响应。\n在 .env.local 中设置 {env}。",
   "examples.trace.showPnpmOutput": "显示 pnpm 输出",
-  "examples.tz.europe": "欧洲"
+  "examples.tz.europe": "欧洲",
+  "examples.questionnaire.progressLabel": "问卷进度"
 }

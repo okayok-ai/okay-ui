@@ -1,15 +1,13 @@
 "use client"
 
-import { fillMessage } from "@/lib/i18n/messages"
-import { useTranslations } from "@/lib/i18n/use-translations"
-
-
-import { useCopy } from "@/lib/i18n/use-copy"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import type { UIMessage } from "ai"
 
 import { createChat, getMessageText } from "@/lib/ai"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { PartText } from "@/registry/bases/radix/blocks/preview-03/components/part-text"
 import { PromptInput } from "@/registry/bases/radix/blocks/preview-03/components/prompt-input"
 import { Example } from "@/registry/bases/radix/components/example"
@@ -107,7 +105,7 @@ function createGroupChat(t: (key: string) => string) {
       },
     })
     .user(t("chatPreview.group.menuAsk"))
-  .sleep(1000)
+    .sleep(1000)
     .assistant(t("chatPreview.group.menu"))
 }
 
@@ -123,13 +121,14 @@ export function GroupChat() {
       initialMessages: chat.get(INITIAL_MESSAGE_COUNT),
       transport: chat.transport(),
     }
-  }, [locale])
+  }, [t])
 
   const eventRunRef = React.useRef(0)
   const [events, setEvents] = React.useState<ScriptedChatEvent[]>(() =>
     scriptedEvents.filter((event) => event.order < INITIAL_MESSAGE_COUNT)
   )
   const { status, messages, sendMessage, setMessages } = useChat<ChatMessage>({
+    id: locale,
     messages: script.initialMessages,
     transport: script.transport,
   })
@@ -142,7 +141,11 @@ export function GroupChat() {
       return
     }
 
-    if (nextMessage && (input === getMessageText(nextMessage) || input === copyText(getMessageText(nextMessage)))) {
+    if (
+      nextMessage &&
+      (input === getMessageText(nextMessage) ||
+        input === copyText(getMessageText(nextMessage)))
+    ) {
       const message = nextMessage
       const messageIndex = messages.length
       const eventRun = eventRunRef.current + 1
@@ -222,7 +225,10 @@ export function GroupChat() {
         <CardHeader>
           <CardTitle>{copyText("Saturday dinner plans")}</CardTitle>
           <CardDescription className="leading-relaxed">
-            {copyText("A group chat with multiple users. Includes tinted bubbles for user messages.")} </CardDescription>
+            {copyText(
+              "A group chat with multiple users. Includes tinted bubbles for user messages."
+            )}{" "}
+          </CardDescription>
           <CardAction>
             <Button
               variant="outline"
@@ -276,7 +282,8 @@ export function GroupChat() {
                               <MessageHeader>
                                 {message.role === "assistant"
                                   ? copyText("Chat")
-                                  : message.metadata?.name || copyText("Unknown")}
+                                  : message.metadata?.name ||
+                                    copyText("Unknown")}
                               </MessageHeader>
                             )}
                             <MessageContent>
@@ -327,9 +334,12 @@ export function GroupChat() {
                                       ? fillMessage(t("examples.marker.left"), {
                                           name: event.name,
                                         })
-                                      : fillMessage(t("examples.marker.typing"), {
-                                          name: event.name,
-                                        })}
+                                      : fillMessage(
+                                          t("examples.marker.typing"),
+                                          {
+                                            name: event.name,
+                                          }
+                                        )}
                                 </MarkerContent>
                               </Marker>
                             </MessageScrollerItem>
@@ -361,7 +371,11 @@ export function GroupChat() {
             onSubmit={onSubmit}
             status={status}
             defaultValue={
-              isBusy ? "" : nextMessage ? copyText(getMessageText(nextMessage)) : ""
+              isBusy
+                ? ""
+                : nextMessage
+                  ? copyText(getMessageText(nextMessage))
+                  : ""
             }
           />
         </CardFooter>

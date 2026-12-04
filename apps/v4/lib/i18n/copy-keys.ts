@@ -1330,6 +1330,7 @@ const translatedEnglish = new Set<string>([
   "Slide {current} of {count}",
   "Checkpoint {current} of {total}",
   "Question {current} of {total}",
+  "Questionnaire progress",
   "Feature-sized change",
   "Cross-package change",
   "How should commits be organized?",
@@ -2057,6 +2058,7 @@ const copyKeyChoice: Record<string, string> = {
   "Adjust how much you can send from your balance.":
     "ui.payments.adjustHowMuchSend",
   "Battery Level": "ui.powerUsage.batteryLevel",
+  Bold: "examples.toggleGroup.bold",
   "Change transfer limit": "ui.payments.changeTransferLimit",
   "Contribution History": "ui.contributionHistory.contributionHistory",
   "Currently Using": "ui.powerUsage.currentlyUsing",
@@ -2068,6 +2070,7 @@ const copyKeyChoice: Record<string, string> = {
   "Estimated arrival": "ui.transferFunds.estimatedArrival",
   Group: "ui.uiElements.group",
   "Last 6 months of activity": "ui.contributionHistory.last6MonthsActivity",
+  Medium: "examples.shared.medium",
   "Mute Conversation": "ui.uiElements.muteConversation",
   Notes: "homeCards.notes",
   "Once your bank is connected, balances over $10.00 are automatically eligible for monthly distribution on the 15th of each month.":

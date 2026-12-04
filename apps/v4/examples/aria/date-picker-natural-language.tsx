@@ -7,7 +7,7 @@ import {
   toCalendarDate,
   type CalendarDate,
 } from "@internationalized/date"
-import { parseDate as parseNaturalLanguage } from "chrono-node"
+import { en, zh } from "chrono-node"
 import { CalendarIcon } from "lucide-react"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
@@ -21,11 +21,12 @@ import {
 } from "@/styles/aria-nova/ui/input-group"
 import { Popover, PopoverTrigger } from "@/styles/aria-nova/ui/popover"
 
-// chrono-node's default parser only understands English.
-const DEFAULT_NATURAL_LANGUAGE_INPUT = "In 2 days"
+type NaturalLanguageParser = {
+  parseDate: (text: string) => Date | null
+}
 
-function parseDate(value: string) {
-  const date = parseNaturalLanguage(value)
+function parseDate(value: string, parser: NaturalLanguageParser) {
+  const date = parser.parseDate(value)
   return date ? toCalendarDate(fromDate(date, getLocalTimeZone())) : undefined
 }
 
@@ -43,11 +44,19 @@ function formatDate(calendarDate: CalendarDate | undefined) {
 }
 
 export function DatePickerNaturalLanguage() {
-  const { t } = useTranslations()
+  const { locale } = useTranslations()
+
+  return <DatePickerNaturalLanguageContent key={locale} />
+}
+
+function DatePickerNaturalLanguageContent() {
+  const { locale, t } = useTranslations()
+  const parser = locale === "zh" ? zh : en
+  const seed = t("examples.datePicker.in2Days")
   const [open, setOpen] = React.useState(false)
-  const [value, setValue] = React.useState(t("examples.datePicker.in2Days"))
+  const [value, setValue] = React.useState(seed)
   const [date, setDate] = React.useState<CalendarDate | undefined>(
-    parseDate(DEFAULT_NATURAL_LANGUAGE_INPUT)
+    parseDate(seed, parser)
   )
   const [publishedOnBefore, publishedOnAfter] = t(
     "examples.datePicker.yourPostWillBePublishedOn"
@@ -65,7 +74,7 @@ export function DatePickerNaturalLanguage() {
           placeholder={t("examples.datePicker.tomorrowOrNextWeek")}
           onChange={(e) => {
             setValue(e.target.value)
-            const date = parseDate(e.target.value)
+            const date = parseDate(e.target.value, parser)
             if (date) {
               setDate(date)
             }

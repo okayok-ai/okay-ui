@@ -967,44 +967,10 @@ export function createTestResultsDemoChat(copy: DemoCopy) {
     })
 }
 
-export type ToolApprovalDemoMessage = UIMessage<
-  unknown,
-  UIDataTypes,
-  {
-    runCommand: {
-      input: { command: string }
-      output: { stdout: string }
-    }
-  }
->
+export type ToolApprovalDemoMessage = ConfirmationDemoMessage
 
-/** Scripted tool-approval conversation used by the tool-approval demo. */
-export function createToolApprovalDemoChat(copy: DemoCopy) {
-  return createChat<ToolApprovalDemoMessage>()
-    .user(copy("Clean up the build folder."))
-    .sleep(600)
-    .assistant(({ writer }) => {
-      writer.reasoning(
-        copy(
-          "The build output lives in dist. Deleting it cannot be undone, so I should ask before I run the command."
-        )
-      )
-      writer.sleep(400)
-      writer.tool("runCommand", {
-        input: { command: "rm -rf dist" },
-        needsApproval: true,
-        output: { stdout: "" },
-      })
-    })
-    .assistant(({ writer, toolCall }) => {
-      writer.sleep(600)
-      writer.text(
-        toolCall?.approved
-          ? copy("Removed the dist folder.")
-          : copy("Okay, I left the dist folder in place.")
-      )
-    })
-}
+/** Same scripted approval conversation as the confirmation demo. */
+export const createToolApprovalDemoChat = createConfirmationDemoChat
 
 export type ToolSheetDemoMessage = UIMessage<
   unknown,

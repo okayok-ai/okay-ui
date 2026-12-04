@@ -1,6 +1,5 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
@@ -19,6 +18,7 @@ import {
   demoCopyForLocale,
   getMessageText,
 } from "@/lib/ai"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { MessageAnimated } from "@/components/message-animated"
 import { Button } from "@/styles/radix-rhea/ui/button"
 import {
@@ -58,7 +58,6 @@ import {
 
 const DEFAULT_PEEK = 64
 
-
 export function MessageScrollerPreviousContext() {
   const { t, locale } = useTranslations()
   const chat = useMemo(
@@ -71,6 +70,7 @@ export function MessageScrollerPreviousContext() {
   const [demoKey, setDemoKey] = React.useState(0)
   const [peek, setPeek] = React.useState(DEFAULT_PEEK)
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: initialMessages,
     transport,
   })
@@ -86,7 +86,9 @@ export function MessageScrollerPreviousContext() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>{t("examples.messageScroller.keepingContextVisible")}</CardTitle>
+            <CardTitle>
+              {t("examples.messageScroller.keepingContextVisible")}
+            </CardTitle>
             <CardDescription>
               {t("visitor.newTurnsKeepPartOfThe")}
             </CardDescription>
@@ -96,7 +98,9 @@ export function MessageScrollerPreviousContext() {
                   <Button
                     variant="outline"
                     size="icon"
-                    aria-label={t("examples.messageScroller.resetContextExample")}
+                    aria-label={t(
+                      "examples.messageScroller.resetContextExample"
+                    )}
                     disabled={isBusy}
                     onClick={() => {
                       setMessages(initialMessages)
@@ -199,7 +203,9 @@ export function MessageScrollerPreviousContext() {
                       {peek}px
                     </span>
                     <Slider
-                      aria-label={t("examples.messageScroller.previousContextPeek")}
+                      aria-label={t(
+                        "examples.messageScroller.previousContextPeek"
+                      )}
                       value={[peek]}
                       min={64}
                       max={128}

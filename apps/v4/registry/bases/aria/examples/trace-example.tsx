@@ -247,6 +247,7 @@ function TraceChat() {
     status,
     addToolApprovalResponse,
   } = useChat<ChatbotMessage>({
+    id: locale,
     messages: script.chatbot.get(0),
     transport: script.transport,
     sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
@@ -1127,6 +1128,7 @@ function TraceReasoning() {
     }
   }, [t])
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: script.initialMessages,
     transport: script.transport,
   })

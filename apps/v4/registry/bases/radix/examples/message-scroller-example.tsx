@@ -1,12 +1,11 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
-import { fillMessage } from "@/lib/i18n/messages"
-
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 
 import { createChat, getMessageText } from "@/lib/ai"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Example,
   ExampleWrapper,
@@ -77,16 +76,19 @@ function createScrollerChat(t: (key: string) => string) {
 /** 把聊天状态值显示成当前语言。 */
 function scrollerStatus(status: string, t: (key: string) => string) {
   if (status === "ready") return t("examples.messageScroller.statusReady")
-  if (status === "submitted") return t("examples.messageScroller.statusSubmitted")
-  if (status === "streaming") return t("examples.messageScroller.statusStreaming")
+  if (status === "submitted")
+    return t("examples.messageScroller.statusSubmitted")
+  if (status === "streaming")
+    return t("examples.messageScroller.statusStreaming")
   if (status === "error") return t("examples.messageScroller.statusError")
   return status
 }
 
 function MessageScrollerDemo() {
   const { locale, t } = useTranslations()
-  const script = React.useMemo(() => createScrollerChat(t), [locale])
+  const script = React.useMemo(() => createScrollerChat(t), [t])
   const { messages, sendMessage, status, stop } = useChat({
+    id: locale,
     messages: script.initialMessages,
     transport: script.transport,
   })
@@ -107,7 +109,11 @@ function MessageScrollerDemo() {
       <Card className="h-140">
         <CardHeader>
           <CardTitle>{t("examples.helpToday")}</CardTitle>
-          <CardDescription>{fillMessage(t("examples.messageScroller.status"), { status: scrollerStatus(status, t) })}</CardDescription>
+          <CardDescription>
+            {fillMessage(t("examples.messageScroller.status"), {
+              status: scrollerStatus(status, t),
+            })}
+          </CardDescription>
         </CardHeader>
         <CardContent className="min-h-0 flex-1 overflow-hidden p-0">
           <MessageScrollerProvider>
