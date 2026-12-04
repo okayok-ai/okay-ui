@@ -143,15 +143,14 @@ const frameworks = [
   "Astro",
 ] as const
 
-const roleItems = [
-  { label: "Developer", value: "developer" },
-  { label: "Designer", value: "designer" },
-  { label: "Manager", value: "manager" },
-  { label: "Other", value: "other" },
-]
-
 function FormExample() {
   const { t } = useTranslations()
+  const roleItems = [
+    { label: t("examples.option.developer"), value: "developer" },
+    { label: t("examples.option.designer"), value: "designer" },
+    { label: t("examples.option.manager"), value: "manager" },
+    { label: t("charts.label.other"), value: "other" },
+  ]
   const [notifications, setNotifications] = React.useState<Selection>(
     new Set(["email", "push"])
   )
