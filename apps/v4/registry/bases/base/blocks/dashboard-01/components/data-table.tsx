@@ -862,17 +862,17 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                 <Select
                   defaultValue={item.type}
                   items={[
-                    { label: "Table of Contents", value: "Table of Contents" },
-                    { label: "Executive Summary", value: "Executive Summary" },
+                    { label: copyText("Table of Contents"), value: "Table of Contents" },
+                    { label: copyText("Executive Summary"), value: "Executive Summary" },
                     {
-                      label: "Technical Approach",
+                      label: copyText("Technical Approach"),
                       value: "Technical Approach",
                     },
-                    { label: "Design", value: "Design" },
-                    { label: "Capabilities", value: "Capabilities" },
-                    { label: "Focus Documents", value: "Focus Documents" },
-                    { label: "Narrative", value: "Narrative" },
-                    { label: "Cover Page", value: "Cover Page" },
+                    { label: copyText("Design"), value: "Design" },
+                    { label: copyText("Capabilities"), value: "Capabilities" },
+                    { label: copyText("Focus Documents"), value: "Focus Documents" },
+                    { label: copyText("Narrative"), value: "Narrative" },
+                    { label: copyText("Cover Page"), value: "Cover Page" },
                   ]}
                 >
                   <SelectTrigger id="type" className="w-full">
@@ -904,9 +904,9 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                 <Select
                   defaultValue={item.status}
                   items={[
-                    { label: "Done", value: "Done" },
-                    { label: "In Progress", value: "In Progress" },
-                    { label: "Not Started", value: "Not Started" },
+                    { label: copyText("Done"), value: "Done" },
+                    { label: copyText("In Progress"), value: "In Progress" },
+                    { label: copyText("Not Started"), value: "Not Started" },
                   ]}
                 >
                   <SelectTrigger id="status" className="w-full">
