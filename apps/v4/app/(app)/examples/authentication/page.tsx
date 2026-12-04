@@ -84,7 +84,8 @@ export default async function AuthenticationPage() {
             <UserAuthForm />
             <FieldDescription className="px-6 text-center">
               {copyText("By clicking continue, you agree to our")}{" "}
-              <Link href="/terms">{copyText("Terms of Service")}</Link> and{" "}
+              <Link href="/terms">{copyText("Terms of Service")}</Link>{" "}
+              {copyText("and")}{" "}
               <Link href="/privacy">{copyText("Privacy Policy")}</Link>.
             </FieldDescription>
           </div>
