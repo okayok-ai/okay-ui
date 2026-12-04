@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import Link from "next/link"
@@ -59,6 +60,7 @@ const components: { title: string; href: string; description: string }[] = [
 
 export default function NavigationMenuDemo() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   return (
     <NavigationMenu>
@@ -89,7 +91,7 @@ export default function NavigationMenuDemo() {
                   title={component.title}
                   href={component.href}
                 >
-                  {component.description}
+                  {copyText(component.description)}
                 </ListItem>
               ))}
             </ul>

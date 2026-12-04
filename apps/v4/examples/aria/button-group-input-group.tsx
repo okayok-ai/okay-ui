@@ -30,7 +30,7 @@ export default function ButtonGroupInputGroup() {
         <InputGroup>
           <InputGroupInput
             placeholder={
-              voiceEnabled ? "Record and send audio..." : "Send a message..."
+              voiceEnabled ? t("examples.buttonGroup.recordAudio") : t("examples.buttonGroup.sendMessage")
             }
             disabled={voiceEnabled}
           />

@@ -60,8 +60,8 @@ export function QuestionnaireDemo() {
       timing: formData.get("timing"),
     }
 
-    toast("Agent plan saved", {
-      description: `Direction: ${answers.direction ?? "None"} · Progress signals: ${answers.signals.join(", ") || "None"} · Timing: ${answers.timing ?? "None"}`,
+    toast(t("examples.questionnaire.planSaved"), {
+      description: `${t("examples.questionnaire.directionLabel")}: ${answers.direction ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.progressSignals")}: ${answers.signals.join(", ") || t("examples.questionnaire.none")} · ${t("examples.questionnaire.timingLabel")}: ${answers.timing ?? t("examples.questionnaire.none")}`,
     })
   }
 

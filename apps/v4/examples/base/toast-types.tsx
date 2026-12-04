@@ -11,7 +11,7 @@ export function ToastTypes() {
     <div className="flex flex-wrap gap-2">
       <Button
         variant="outline"
-        onClick={() => toast.add({ description: "Event has been created." })}
+        onClick={() => toast.add({ description: t("examples.toast.eventCreated") })}
       >
         {t("create.default")}</Button>
       <Button
@@ -19,7 +19,7 @@ export function ToastTypes() {
         onClick={() =>
           toast.add({
             type: "success",
-            description: "Event has been created.",
+            description: t("examples.toast.eventCreated"),
           })
         }
       >
@@ -30,7 +30,7 @@ export function ToastTypes() {
         onClick={() =>
           toast.add({
             type: "info",
-            description: "Arrive 10 minutes before the event.",
+            description: t("examples.toast.arriveEarly"),
           })
         }
       >
@@ -41,7 +41,7 @@ export function ToastTypes() {
         onClick={() =>
           toast.add({
             type: "warning",
-            description: "The event cannot start before 8:00 AM.",
+            description: t("examples.toast.notBefore"),
           })
         }
       >
@@ -52,7 +52,7 @@ export function ToastTypes() {
         onClick={() =>
           toast.add({
             type: "error",
-            description: "The event could not be created.",
+            description: t("examples.toast.couldNotCreate"),
             priority: "high",
           })
         }

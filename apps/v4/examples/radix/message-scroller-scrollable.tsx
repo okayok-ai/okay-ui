@@ -78,9 +78,10 @@ function Transcript() {
 }
 
 function ScrollStateFooter() {
+  const { t } = useTranslations()
   const { start, end } = useMessageScrollerScrollable()
 
-  const status = getScrollStatus({ start, end })
+  const status = getScrollStatus({ start, end }, t)
 
   return (
     <CardFooter className="justify-center border-t text-center text-sm text-muted-foreground">
@@ -89,18 +90,21 @@ function ScrollStateFooter() {
   )
 }
 
-function getScrollStatus({ start, end }: { start: boolean; end: boolean }) {
+function getScrollStatus(
+  { start, end }: { start: boolean; end: boolean },
+  t: (key: string) => string
+) {
   if (start && end) {
-    return "You can scroll both ways."
+    return t("examples.scroller.bothWays")
   }
 
   if (end) {
-    return "You are at the top. You can only scroll down."
+    return t("examples.scroller.onlyDown")
   }
 
   if (start) {
-    return "You are at the bottom. You can only scroll up."
+    return t("examples.scroller.onlyUp")
   }
 
-  return "All messages fit in the viewport."
+  return t("examples.scroller.allFit")
 }
