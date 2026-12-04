@@ -1,9 +1,9 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   InputOTP,
   InputOTPGroup,
@@ -34,7 +34,7 @@ export default function InputOTPControlled() {
         {value === "" ? (
           <>{t("examples.inputOtp.enterOneTimePassword")}</>
         ) : (
-          <>You entered: {value}</>
+          <>{fillMessage(t("examples.inputOtp.youEntered"), { value })}</>
         )}
       </div>
     </div>

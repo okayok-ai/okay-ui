@@ -33,13 +33,15 @@ export default function InputGroupTextExample() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Enter your username" />
+        <InputGroupInput placeholder={t("examples.input.enterYourUsername")} />
         <InputGroupAddon align="inline-end">
           <InputGroupText>@company.com</InputGroupText>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupTextarea placeholder="Enter your message" />
+        <InputGroupTextarea
+          placeholder={t("examples.inputGroup.enterYourMessage")}
+        />
         <InputGroupAddon align="block-end">
           <InputGroupText className="text-xs text-muted-foreground">
             {t("visitor.label120CharactersLeft")}

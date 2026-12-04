@@ -1,9 +1,9 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { TerminalIcon } from "lucide-react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-rhea/ui/button"
 import { CodeBlock, CodeBlockContent } from "@/styles/radix-rhea/ui/code-block"
 import {
@@ -57,7 +57,9 @@ export function TraceOpen() {
         </TraceCollapsibleContent>
       </TraceCollapsible>
       <Button variant="outline" size="sm" onClick={() => setOpen(!open)}>
-        {open ? "Hide" : "Show"} the pnpm output
+        {open
+          ? t("examples.trace.hidePnpmOutput")
+          : t("examples.trace.showPnpmOutput")}
       </Button>
     </div>
   )

@@ -1,5 +1,9 @@
+"use client"
+
 import { CircleXIcon, FileCodeIcon, LayersIcon } from "lucide-react"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Trace,
   TraceCollapsible,
@@ -36,6 +40,7 @@ const appFrames = frames.filter((frame) => !frame.internal)
 const internalFrames = frames.filter((frame) => frame.internal)
 
 export function StackTraceFrames() {
+  const { t } = useTranslations()
   return (
     <Trace className="max-w-sm">
       <TraceCollapsible defaultExpanded>
@@ -44,7 +49,9 @@ export function StackTraceFrames() {
             <TraceIcon>
               <CircleXIcon />
             </TraceIcon>
-            <TraceTitle>Failed: {error}</TraceTitle>
+            <TraceTitle>
+              {fillMessage(t("examples.stackTrace.failed"), { error })}
+            </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent className="flex flex-col gap-2">
@@ -57,7 +64,11 @@ export function StackTraceFrames() {
                     <FileCodeIcon />
                   </TraceIcon>
                   <TraceTitle>
-                    {frame.name} in {frame.file}:{frame.lineNumber}
+                    {fillMessage(t("examples.stackTrace.frameIn"), {
+                      name: frame.name ?? "",
+                      file: frame.file ?? "",
+                      line: frame.lineNumber ?? "",
+                    })}
                   </TraceTitle>
                 </TraceLine>
               </a>
@@ -69,7 +80,9 @@ export function StackTraceFrames() {
                     <LayersIcon />
                   </TraceIcon>
                   <TraceTitle>
-                    {internalFrames.length} framework frames
+                    {fillMessage(t("examples.stackTrace.frameworkFrames"), {
+                      count: internalFrames.length,
+                    })}
                   </TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>

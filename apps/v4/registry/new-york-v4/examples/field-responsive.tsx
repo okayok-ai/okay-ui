@@ -23,7 +23,9 @@ export default function FieldResponsive() {
       <form>
         <FieldSet>
           <FieldLegend>{t("examples.profile")}</FieldLegend>
-          <FieldDescription>{t("examples.field.fillProfileInformation")}</FieldDescription>
+          <FieldDescription>
+            {t("examples.field.fillProfileInformation")}
+          </FieldDescription>
           <FieldSeparator />
           <FieldGroup>
             <Field orientation="responsive">
@@ -38,14 +40,16 @@ export default function FieldResponsive() {
             <FieldSeparator />
             <Field orientation="responsive">
               <FieldContent>
-                <FieldLabel htmlFor="lastName">{t("examples.message")}</FieldLabel>
+                <FieldLabel htmlFor="lastName">
+                  {t("examples.message")}
+                </FieldLabel>
                 <FieldDescription>
                   {t("visitor.youCanWriteYourMessageHere")}
                 </FieldDescription>
               </FieldContent>
               <Textarea
                 id="message"
-                placeholder="Hello, world!"
+                placeholder={t("examples.field.messagePlaceholder")}
                 required
                 className="min-h-[100px] resize-none sm:min-w-[300px]"
               />

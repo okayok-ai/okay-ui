@@ -1,3 +1,10 @@
 {
-  "theme.select": "选择主题"
+  "theme.select": "选择主题",
+  "theme.blue": "蓝色",
+  "theme.green": "绿色",
+  "theme.orange": "橙色",
+  "theme.red": "红色",
+  "theme.rose": "玫瑰色",
+  "theme.violet": "紫罗兰色",
+  "theme.yellow": "黄色"
 }

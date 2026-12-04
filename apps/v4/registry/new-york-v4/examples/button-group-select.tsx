@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ArrowRightIcon } from "lucide-react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import { ButtonGroup } from "@/registry/new-york-v4/ui/button-group"
 import { Input } from "@/registry/new-york-v4/ui/input"
@@ -16,19 +17,20 @@ import {
 const CURRENCIES = [
   {
     value: "$",
-    label: "US Dollar",
+    labelKey: "examples.currency.usDollar",
   },
   {
     value: "€",
-    label: "Euro",
+    labelKey: "examples.currency.euro",
   },
   {
     value: "£",
-    label: "British Pound",
+    labelKey: "examples.currency.britishPound",
   },
-]
+] as const
 
 export default function ButtonGroupSelect() {
+  const { t } = useTranslations()
   const [currency, setCurrency] = React.useState("$")
 
   return (
@@ -40,7 +42,9 @@ export default function ButtonGroupSelect() {
             {CURRENCIES.map((currency) => (
               <SelectItem key={currency.value} value={currency.value}>
                 {currency.value}{" "}
-                <span className="text-muted-foreground">{currency.label}</span>
+                <span className="text-muted-foreground">
+                  {t(currency.labelKey)}
+                </span>
               </SelectItem>
             ))}
           </SelectContent>
@@ -48,7 +52,7 @@ export default function ButtonGroupSelect() {
         <Input placeholder="10.00" pattern="[0-9]*" />
       </ButtonGroup>
       <ButtonGroup>
-        <Button aria-label="Send" size="icon" variant="outline">
+        <Button aria-label={t("examples.send")} size="icon" variant="outline">
           <ArrowRightIcon />
         </Button>
       </ButtonGroup>

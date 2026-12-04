@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
@@ -21,12 +22,18 @@ export function HoverCardSides() {
             closeDelay={100}
             render={<Button variant="outline" className="capitalize" />}
           >
-            {side}
+            {t(`examples.side.${side}`)}
           </HoverCardTrigger>
           <HoverCardContent side={side}>
             <div className="flex flex-col gap-1">
-              <h4 className="font-medium">{t("examples.hoverCard.hoverCard")}</h4>
-              <p>This hover card appears on the {side} side of the trigger.</p>
+              <h4 className="font-medium">
+                {t("examples.hoverCard.hoverCard")}
+              </h4>
+              <p>
+                {fillMessage(t("examples.hoverCard.appearsOnSide"), {
+                  side: t(`examples.side.${side}`),
+                })}
+              </p>
             </div>
           </HoverCardContent>
         </HoverCard>

@@ -1,12 +1,13 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Form, Field as FormischField, reset, useForm } from "@formisch/react"
 import type { SubmitHandler } from "@formisch/react"
 import { toast } from "sonner"
 import * as v from "valibot"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Card,
@@ -35,18 +36,18 @@ import {
 const plans = [
   {
     id: "starter",
-    title: "Starter (100K tokens/month)",
-    description: "For everyday use with basic features.",
+    titleKey: "examples.form.planStarterTitle",
+    descriptionKey: "examples.form.planStarterDescription",
   },
   {
     id: "pro",
-    title: "Pro (1M tokens/month)",
-    description: "For advanced AI usage with more features.",
+    titleKey: "examples.form.planProTitle",
+    descriptionKey: "examples.form.planProDescription",
   },
   {
     id: "enterprise",
-    title: "Enterprise (Unlimited tokens)",
-    description: "For large teams and heavy usage.",
+    titleKey: "examples.form.planEnterpriseTitle",
+    descriptionKey: "examples.form.planEnterpriseDescription",
   },
 ] as const
 
@@ -59,6 +60,7 @@ const FormSchema = v.object({
 
 export default function FormFormischRadioGroup() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm({
     schema: FormSchema,
@@ -68,7 +70,7 @@ export default function FormFormischRadioGroup() {
   })
 
   const handleSubmit: SubmitHandler<typeof FormSchema> = (output) => {
-    toast("You submitted the following values:", {
+    toast(t("examples.form.submittedValues"), {
       description: (
         <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
           <code>{JSON.stringify(output, null, 2)}</code>
@@ -117,9 +119,9 @@ export default function FormFormischRadioGroup() {
                           data-invalid={field.errors !== null}
                         >
                           <FieldContent>
-                            <FieldTitle>{plan.title}</FieldTitle>
+                            <FieldTitle>{t(plan.titleKey)}</FieldTitle>
                             <FieldDescription>
-                              {plan.description}
+                              {t(plan.descriptionKey)}
                             </FieldDescription>
                           </FieldContent>
                           <RadioGroupItem
@@ -133,7 +135,9 @@ export default function FormFormischRadioGroup() {
                   </RadioGroup>
                   {field.errors && (
                     <FieldError
-                      errors={field.errors.map((message) => ({ message }))}
+                      errors={field.errors.map((message) => ({
+                        message: copyText(message),
+                      }))}
                     />
                   )}
                 </FieldSet>

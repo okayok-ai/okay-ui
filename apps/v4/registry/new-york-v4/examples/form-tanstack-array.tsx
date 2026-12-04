@@ -1,14 +1,14 @@
 "use client"
 
 /* eslint-disable react/no-children-prop */
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
 import { useForm } from "@tanstack/react-form"
 import { XIcon } from "lucide-react"
 import { toast } from "sonner"
 import { z } from "zod"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Card,
@@ -47,6 +47,7 @@ const formSchema = z.object({
 
 export default function FormTanstackArray() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm({
     defaultValues: {
@@ -56,7 +57,7 @@ export default function FormTanstackArray() {
       onBlur: formSchema,
     },
     onSubmit: async ({ value }) => {
-      toast("You submitted the following values:", {
+      toast(t("examples.form.submittedValues"), {
         description: (
           <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
             <code>{JSON.stringify(value, null, 2)}</code>
@@ -77,7 +78,9 @@ export default function FormTanstackArray() {
     <Card className="w-full sm:max-w-md">
       <CardHeader className="border-b">
         <CardTitle>{t("visitor.contactEmails")}</CardTitle>
-        <CardDescription>{t("visitor.manageYourContactEmailAddresses")}</CardDescription>
+        <CardDescription>
+          {t("visitor.manageYourContactEmailAddresses")}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <form
@@ -93,7 +96,9 @@ export default function FormTanstackArray() {
                 field.state.meta.isTouched && !field.state.meta.isValid
               return (
                 <FieldSet className="gap-4">
-                  <FieldLegend variant="label">{t("visitor.emailAddresses")}</FieldLegend>
+                  <FieldLegend variant="label">
+                    {t("visitor.emailAddresses")}
+                  </FieldLegend>
                   <FieldDescription>
                     {t("visitor.addUpTo5EmailAddresses")}
                   </FieldDescription>
@@ -161,7 +166,13 @@ export default function FormTanstackArray() {
                       {t("visitor.addEmailAddress")}
                     </Button>
                   </FieldGroup>
-                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                  {isInvalid && (
+                    <FieldError
+                      errors={field.state.meta.errors.map((error) => ({
+                        message: copyText(error?.message ?? ""),
+                      }))}
+                    />
+                  )}
                 </FieldSet>
               )
             }}

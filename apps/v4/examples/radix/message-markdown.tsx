@@ -5,13 +5,6 @@ import { Markdown } from "@/components/markdown"
 import { Bubble, BubbleContent } from "@/styles/radix-rhea/ui/bubble"
 import { Message, MessageContent } from "@/styles/radix-rhea/ui/message"
 
-const response = `Here's how to render markdown in a message:
-
-1. Render assistant text through **Markdown**.
-2. Keep user messages as plain text.
-3. Use a \`ghost\` bubble so the response is unframed.
-`
-
 export function MessageMarkdownDemo() {
   const { t } = useTranslations()
 
@@ -20,9 +13,7 @@ export function MessageMarkdownDemo() {
       <Message align="end">
         <MessageContent>
           <Bubble>
-            <BubbleContent>
-              {t("visitor.howDoIRenderMarkdownIn")}
-            </BubbleContent>
+            <BubbleContent>{t("visitor.howDoIRenderMarkdownIn")}</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
@@ -30,7 +21,7 @@ export function MessageMarkdownDemo() {
         <MessageContent>
           <Bubble variant="ghost">
             <BubbleContent>
-              <Markdown>{response}</Markdown>
+              <Markdown>{t("examples.messageMarkdown.response")}</Markdown>
             </BubbleContent>
           </Bubble>
         </MessageContent>

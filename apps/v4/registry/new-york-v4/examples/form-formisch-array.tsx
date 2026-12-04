@@ -1,6 +1,5 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   FieldArray,
@@ -16,6 +15,8 @@ import { XIcon } from "lucide-react"
 import { toast } from "sonner"
 import * as v from "valibot"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Card,
@@ -59,6 +60,7 @@ const FormSchema = v.object({
 
 export default function FormFormischArray() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm({
     schema: FormSchema,
@@ -68,7 +70,7 @@ export default function FormFormischArray() {
   })
 
   const handleSubmit: SubmitHandler<typeof FormSchema> = (output) => {
-    toast("You submitted the following values:", {
+    toast(t("examples.form.submittedValues"), {
       description: (
         <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
           <code>{JSON.stringify(output, null, 2)}</code>
@@ -88,14 +90,18 @@ export default function FormFormischArray() {
     <Card className="w-full sm:max-w-md">
       <CardHeader className="border-b">
         <CardTitle>{t("visitor.contactEmails")}</CardTitle>
-        <CardDescription>{t("visitor.manageYourContactEmailAddresses")}</CardDescription>
+        <CardDescription>
+          {t("visitor.manageYourContactEmailAddresses")}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <Form of={form} id="form-formisch-array" onSubmit={handleSubmit}>
           <FieldArray of={form} path={["emails"]}>
             {(fieldArray) => (
               <FieldSet className="gap-4">
-                <FieldLegend variant="label">{t("visitor.emailAddresses")}</FieldLegend>
+                <FieldLegend variant="label">
+                  {t("visitor.emailAddresses")}
+                </FieldLegend>
                 <FieldDescription>
                   {t("visitor.addUpTo5EmailAddresses")}
                 </FieldDescription>
@@ -144,7 +150,7 @@ export default function FormFormischArray() {
                             {field.errors && (
                               <FieldError
                                 errors={field.errors.map((message) => ({
-                                  message,
+                                  message: copyText(message),
                                 }))}
                               />
                             )}
@@ -170,7 +176,9 @@ export default function FormFormischArray() {
                 </FieldGroup>
                 {fieldArray.errors && (
                   <FieldError
-                    errors={fieldArray.errors.map((message) => ({ message }))}
+                    errors={fieldArray.errors.map((message) => ({
+                      message: copyText(message),
+                    }))}
                   />
                 )}
               </FieldSet>

@@ -1,8 +1,9 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { FilePenIcon, SearchIcon, TerminalIcon } from "lucide-react"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Trace,
   TraceDescription,
@@ -20,7 +21,9 @@ export function TraceDescriptionDemo() {
           <FilePenIcon />
         </TraceIcon>
         <TraceTitle>
-          Edited components/settings/notification-preferences-form.tsx
+          {fillMessage(t("examples.trace.editedFile"), {
+            path: "components/settings/notification-preferences-form.tsx",
+          })}
         </TraceTitle>
         <TraceDescription className="font-mono">+48 −12</TraceDescription>
       </TraceLine>

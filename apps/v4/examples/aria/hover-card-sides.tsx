@@ -1,7 +1,7 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
-
 import { Button } from "@/styles/aria-nova/ui/button"
 import { HoverCard, HoverCardTrigger } from "@/styles/aria-nova/ui/hover-card"
 
@@ -14,13 +14,17 @@ export function HoverCardSides() {
       {HOVER_CARD_PLACEMENTS.map((placement) => (
         <HoverCardTrigger key={placement} delay={100} closeDelay={100}>
           <Button variant="outline" className="capitalize">
-            {placement}
+            {t(`examples.side.${placement}`)}
           </Button>
           <HoverCard placement={placement}>
             <div className="flex flex-col gap-1">
-              <h4 className="font-medium">{t("examples.hoverCard.hoverCard")}</h4>
+              <h4 className="font-medium">
+                {t("examples.hoverCard.hoverCard")}
+              </h4>
               <p>
-                This hover card appears on the {placement} side of the trigger.
+                {fillMessage(t("examples.hoverCard.appearsOnSide"), {
+                  side: t(`examples.side.${placement}`),
+                })}
               </p>
             </div>
           </HoverCard>

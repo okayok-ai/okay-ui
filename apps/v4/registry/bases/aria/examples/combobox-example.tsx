@@ -3,6 +3,7 @@
 import * as React from "react"
 import { toast } from "sonner"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import {
@@ -824,7 +825,7 @@ function ComboboxWithForm() {
     event.preventDefault()
     const formData = new FormData(event.target as HTMLFormElement)
     const framework = formData.get("framework") as string
-    toast(`You selected ${framework} as your framework.`)
+    toast(fillMessage(t("examples.combobox.frameworkSelected"), { framework }))
   }
 
   return (

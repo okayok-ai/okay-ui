@@ -1,12 +1,12 @@
 "use client"
 
 /* eslint-disable react/no-children-prop */
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import { useForm } from "@tanstack/react-form"
 import { toast } from "sonner"
 import * as z from "zod"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Card,
@@ -35,18 +35,18 @@ import {
 const plans = [
   {
     id: "starter",
-    title: "Starter (100K tokens/month)",
-    description: "For everyday use with basic features.",
+    titleKey: "examples.form.planStarterTitle",
+    descriptionKey: "examples.form.planStarterDescription",
   },
   {
     id: "pro",
-    title: "Pro (1M tokens/month)",
-    description: "For advanced AI usage with more features.",
+    titleKey: "examples.form.planProTitle",
+    descriptionKey: "examples.form.planProDescription",
   },
   {
     id: "enterprise",
-    title: "Enterprise (Unlimited tokens)",
-    description: "For large teams and heavy usage.",
+    titleKey: "examples.form.planEnterpriseTitle",
+    descriptionKey: "examples.form.planEnterpriseDescription",
   },
 ] as const
 
@@ -56,6 +56,7 @@ const formSchema = z.object({
 
 export default function FormTanstackRadioGroup() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm({
     defaultValues: {
@@ -65,7 +66,7 @@ export default function FormTanstackRadioGroup() {
       onSubmit: formSchema,
     },
     onSubmit: async ({ value }) => {
-      toast("You submitted the following values:", {
+      toast(t("examples.form.submittedValues"), {
         description: (
           <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
             <code>{JSON.stringify(value, null, 2)}</code>
@@ -125,9 +126,9 @@ export default function FormTanstackRadioGroup() {
                             data-invalid={isInvalid}
                           >
                             <FieldContent>
-                              <FieldTitle>{plan.title}</FieldTitle>
+                              <FieldTitle>{t(plan.titleKey)}</FieldTitle>
                               <FieldDescription>
-                                {plan.description}
+                                {t(plan.descriptionKey)}
                               </FieldDescription>
                             </FieldContent>
                             <RadioGroupItem
@@ -140,7 +141,11 @@ export default function FormTanstackRadioGroup() {
                       ))}
                     </RadioGroup>
                     {isInvalid && (
-                      <FieldError errors={field.state.meta.errors} />
+                      <FieldError
+                        errors={field.state.meta.errors.map((error) => ({
+                          message: copyText(error?.message ?? ""),
+                        }))}
+                      />
                     )}
                   </FieldSet>
                 )

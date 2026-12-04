@@ -8,12 +8,12 @@ export default function KbdGroupExample() {
   return (
     <div className="flex flex-col items-center gap-4">
       <p className="text-sm text-muted-foreground">
-        Use{" "}
+        {t("examples.kbdGroup.use")}{" "}
         <KbdGroup>
           <Kbd>{t("examples.kbd.ctrlB")}</Kbd>
           <Kbd>{t("examples.kbd.ctrlK")}</Kbd>
         </KbdGroup>{" "}
-        to open the command palette
+        {t("examples.kbdGroup.toOpenCommandPalette")}
       </p>
     </div>
   )

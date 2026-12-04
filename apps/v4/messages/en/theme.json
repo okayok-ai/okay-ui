@@ -1,3 +1,10 @@
 {
-  "theme.select": "Select a theme"
+  "theme.select": "Select a theme",
+  "theme.blue": "Blue",
+  "theme.green": "Green",
+  "theme.orange": "Orange",
+  "theme.red": "Red",
+  "theme.rose": "Rose",
+  "theme.violet": "Violet",
+  "theme.yellow": "Yellow"
 }

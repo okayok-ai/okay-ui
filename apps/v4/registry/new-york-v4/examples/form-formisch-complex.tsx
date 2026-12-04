@@ -1,12 +1,13 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Form, Field as FormischField, reset, useForm } from "@formisch/react"
 import type { SubmitHandler } from "@formisch/react"
 import { toast } from "sonner"
 import * as v from "valibot"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Card,
@@ -45,18 +46,18 @@ import { Switch } from "@/registry/new-york-v4/ui/switch"
 const addons = [
   {
     id: "analytics",
-    title: "Analytics",
-    description: "Advanced analytics and reporting",
+    titleKey: "examples.analytics",
+    descriptionKey: "examples.form.addonAnalyticsDescription",
   },
   {
     id: "backup",
-    title: "Backup",
-    description: "Automated daily backups",
+    titleKey: "examples.form.addonBackupTitle",
+    descriptionKey: "examples.form.addonBackupDescription",
   },
   {
     id: "support",
-    title: "Priority Support",
-    description: "24/7 premium customer support",
+    titleKey: "ui.invoice.prioritySupport",
+    descriptionKey: "examples.form.addonSupportDescription",
   },
 ] as const
 
@@ -87,6 +88,7 @@ const FormSchema = v.object({
 
 export default function FormFormischComplex() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm({
     schema: FormSchema,
@@ -99,7 +101,7 @@ export default function FormFormischComplex() {
   })
 
   const handleSubmit: SubmitHandler<typeof FormSchema> = (output) => {
-    toast("You submitted the following values:", {
+    toast(t("examples.form.submittedValues"), {
       description: (
         <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
           <code>{JSON.stringify(output, null, 2)}</code>
@@ -129,7 +131,9 @@ export default function FormFormischComplex() {
             <FormischField of={form} path={["plan"]}>
               {(field) => (
                 <FieldSet data-invalid={field.errors !== null}>
-                  <FieldLegend variant="label">{t("examples.subscriptionPlan")}</FieldLegend>
+                  <FieldLegend variant="label">
+                    {t("examples.subscriptionPlan")}
+                  </FieldLegend>
                   <FieldDescription>
                     {t("visitor.chooseYourSubscriptionPlan")}
                   </FieldDescription>
@@ -155,7 +159,9 @@ export default function FormFormischComplex() {
                     <FieldLabel htmlFor="form-formisch-complex-pro">
                       <Field orientation="horizontal">
                         <FieldContent>
-                          <FieldTitle>{t("examples.radioGroup.pro")}</FieldTitle>
+                          <FieldTitle>
+                            {t("examples.radioGroup.pro")}
+                          </FieldTitle>
                           <FieldDescription>
                             {t("visitor.forBusinessesWithHigherDemands")}
                           </FieldDescription>
@@ -169,7 +175,9 @@ export default function FormFormischComplex() {
                   </RadioGroup>
                   {field.errors && (
                     <FieldError
-                      errors={field.errors.map((message) => ({ message }))}
+                      errors={field.errors.map((message) => ({
+                        message: copyText(message),
+                      }))}
                     />
                   )}
                 </FieldSet>
@@ -190,11 +198,15 @@ export default function FormFormischComplex() {
                       id="form-formisch-complex-billingPeriod"
                       aria-invalid={field.errors !== null}
                     >
-                      <SelectValue placeholder="Select" />
+                      <SelectValue placeholder={t("ui.select")} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="monthly">{t("visitor.monthly")}</SelectItem>
-                      <SelectItem value="yearly">{t("visitor.yearly")}</SelectItem>
+                      <SelectItem value="monthly">
+                        {t("visitor.monthly")}
+                      </SelectItem>
+                      <SelectItem value="yearly">
+                        {t("visitor.yearly")}
+                      </SelectItem>
                     </SelectContent>
                   </Select>
                   <FieldDescription>
@@ -202,7 +214,9 @@ export default function FormFormischComplex() {
                   </FieldDescription>
                   {field.errors && (
                     <FieldError
-                      errors={field.errors.map((message) => ({ message }))}
+                      errors={field.errors.map((message) => ({
+                        message: copyText(message),
+                      }))}
                     />
                   )}
                 </Field>
@@ -243,10 +257,10 @@ export default function FormFormischComplex() {
                             <FieldLabel
                               htmlFor={`form-formisch-complex-${addon.id}`}
                             >
-                              {addon.title}
+                              {t(addon.titleKey)}
                             </FieldLabel>
                             <FieldDescription>
-                              {addon.description}
+                              {t(addon.descriptionKey)}
                             </FieldDescription>
                           </FieldContent>
                         </Field>
@@ -254,7 +268,9 @@ export default function FormFormischComplex() {
                     </FieldGroup>
                     {field.errors && (
                       <FieldError
-                        errors={field.errors.map((message) => ({ message }))}
+                        errors={field.errors.map((message) => ({
+                          message: copyText(message),
+                        }))}
                       />
                     )}
                   </FieldSet>
@@ -284,7 +300,9 @@ export default function FormFormischComplex() {
                   />
                   {field.errors && (
                     <FieldError
-                      errors={field.errors.map((message) => ({ message }))}
+                      errors={field.errors.map((message) => ({
+                        message: copyText(message),
+                      }))}
                     />
                   )}
                 </Field>

@@ -1,8 +1,9 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { CircleCheckIcon, LoaderCircleIcon } from "lucide-react"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Trace,
   TraceCollapsible,
@@ -23,7 +24,9 @@ export function SubagentRunning() {
             <TraceIcon>
               <LoaderCircleIcon className="animate-spin" />
             </TraceIcon>
-            <TraceTitle>{t("examples.subagent.runningTheResearchAgent")}</TraceTitle>
+            <TraceTitle>
+              {t("examples.subagent.runningTheResearchAgent")}
+            </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent keepMounted>
@@ -39,7 +42,9 @@ export function SubagentRunning() {
                 <LoaderCircleIcon className="animate-spin" />
               </TraceIcon>
               <TraceTitle>
-                Running sed -n 13,15p scripts/optimize-images.ts
+                {fillMessage(t("examples.trace.runningCommand"), {
+                  command: "sed -n 13,15p scripts/optimize-images.ts",
+                })}
               </TraceTitle>
             </TraceLine>
           </Trace>

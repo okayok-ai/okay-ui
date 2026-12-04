@@ -1,8 +1,8 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { toast } from "sonner"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 
 export default function SonnerDemo() {
@@ -15,7 +15,7 @@ export default function SonnerDemo() {
         toast(t("visitor.eventHasBeenCreated"), {
           description: "Sunday, December 03, 2023 at 9:00 AM",
           action: {
-            label: "Undo",
+            label: t("create.undo"),
             onClick: () => console.log("Undo"),
           },
         })

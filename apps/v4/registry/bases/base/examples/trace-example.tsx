@@ -1,9 +1,5 @@
 "use client"
 
-import { fillMessage } from "@/lib/i18n/messages"
-import { useCopy } from "@/lib/i18n/use-copy"
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import {
@@ -14,6 +10,9 @@ import {
 } from "ai"
 
 import { createChat } from "@/lib/ai"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Example,
   ExampleWrapper,
@@ -121,113 +120,116 @@ type ToolPart = Extract<ChatbotPart, { toolCallId: string }>
 
 type ApprovalResponse = { id: string; approved: boolean }
 
-const README = `# Acme Chat
+function readmeText(t: (key: string) => string) {
+  return `# Acme Chat
 
-A chat app built with Next.js and the AI SDK.
+${t("examples.phrase.p020")}
 
-## Getting started
+## ${t("examples.navigationMenu.gettingStarted")}
 
 pnpm install
 pnpm dev
 
-## Chat route
+## ${t("examples.trace.readmeChatRoute")}
 
-app/api/chat/route.ts streams responses through the AI Gateway.
-Set AI_GATEWAY_API_KEY in .env.local.`
+${fillMessage(t("examples.trace.readmeChatRouteNote"), {
+  path: "app/api/chat/route.ts",
+  env: "AI_GATEWAY_API_KEY",
+})}`
+}
 
 function createTraceChat(t: (key: string) => string) {
   return createChat<ChatbotMessage>()
-  .user(t("chatPreview.trace.weatherAsk"))
-  .sleep(800)
-  .assistant(({ writer }) => {
-    writer.reasoning(t("chatPreview.trace.weatherReason"))
-    writer
-      .tool("getWeather", { input: { city: "Lisbon" } })
-      .sleep(1200)
-      .output({
-        location: "Lisbon, Portugal",
-        temperature: 18,
-        condition: t("chatPreview.trace.clear"),
-      })
-    writer
-      .tool("getWeather", { input: { city: "Tokyo" } })
-      .sleep(600)
-      .output({
-        location: "Tokyo, Japan",
-        temperature: 26,
-        condition: t("chatPreview.trace.clearSky"),
-      })
-    writer.text(t("chatPreview.trace.weatherReply"))
-  })
-  .user(t("chatPreview.trace.wikiAsk"))
-  .sleep(800)
-  .assistant(({ writer }) => {
-    writer.reasoning(t("chatPreview.trace.wikiReason"))
-    writer
-      .tool("searchWikipedia", { input: { query: "Voyager probes" } })
-      .sleep(1000)
-      .output({
-        results: [
-          {
-            title: "Voyager program",
-            url: "https://en.wikipedia.org/wiki/Voyager_program",
-          },
-          {
-            title: "Voyager 1",
-            url: "https://en.wikipedia.org/wiki/Voyager_1",
-          },
-          {
-            title: "Voyager 2",
-            url: "https://en.wikipedia.org/wiki/Voyager_2",
-          },
-        ],
-      })
-    writer
-      .tool("fetchPage", {
-        input: { url: "https://en.wikipedia.org/wiki/Voyager_1" },
-      })
-      .sleep(900)
-      .output({
-        status: 200,
-        title: "Voyager 1 - Wikipedia",
-        excerpt: t("chatPreview.trace.wikiExcerpt"),
-      })
-    writer.text(t("chatPreview.trace.wikiReply"))
-    writer.sourceUrl({
-      url: "https://en.wikipedia.org/wiki/Voyager_program",
-      title: "Voyager program",
+    .user(t("chatPreview.trace.weatherAsk"))
+    .sleep(800)
+    .assistant(({ writer }) => {
+      writer.reasoning(t("chatPreview.trace.weatherReason"))
+      writer
+        .tool("getWeather", { input: { city: "Lisbon" } })
+        .sleep(1200)
+        .output({
+          location: "Lisbon, Portugal",
+          temperature: 18,
+          condition: t("chatPreview.trace.clear"),
+        })
+      writer
+        .tool("getWeather", { input: { city: "Tokyo" } })
+        .sleep(600)
+        .output({
+          location: "Tokyo, Japan",
+          temperature: 26,
+          condition: t("chatPreview.trace.clearSky"),
+        })
+      writer.text(t("chatPreview.trace.weatherReply"))
     })
-    writer.sourceUrl({
-      url: "https://en.wikipedia.org/wiki/Voyager_1",
-      title: "Voyager 1",
+    .user(t("chatPreview.trace.wikiAsk"))
+    .sleep(800)
+    .assistant(({ writer }) => {
+      writer.reasoning(t("chatPreview.trace.wikiReason"))
+      writer
+        .tool("searchWikipedia", { input: { query: "Voyager probes" } })
+        .sleep(1000)
+        .output({
+          results: [
+            {
+              title: "Voyager program",
+              url: "https://en.wikipedia.org/wiki/Voyager_program",
+            },
+            {
+              title: "Voyager 1",
+              url: "https://en.wikipedia.org/wiki/Voyager_1",
+            },
+            {
+              title: "Voyager 2",
+              url: "https://en.wikipedia.org/wiki/Voyager_2",
+            },
+          ],
+        })
+      writer
+        .tool("fetchPage", {
+          input: { url: "https://en.wikipedia.org/wiki/Voyager_1" },
+        })
+        .sleep(900)
+        .output({
+          status: 200,
+          title: "Voyager 1 - Wikipedia",
+          excerpt: t("chatPreview.trace.wikiExcerpt"),
+        })
+      writer.text(t("chatPreview.trace.wikiReply"))
+      writer.sourceUrl({
+        url: "https://en.wikipedia.org/wiki/Voyager_program",
+        title: "Voyager program",
+      })
+      writer.sourceUrl({
+        url: "https://en.wikipedia.org/wiki/Voyager_1",
+        title: "Voyager 1",
+      })
     })
-  })
-  .user(t("chatPreview.trace.readmeAsk"))
-  .sleep(800)
-  .assistant(({ writer }) => {
-    writer.reasoning(t("chatPreview.trace.readmeReason"))
-    writer
-      .tool("readFile", { input: { path: "README.md" } })
-      .sleep(700)
-      .output({ path: "README.md", content: README })
-    writer
-      .tool("readFile", { input: { path: "CHANGELOG.md" } })
-      .sleep(500)
-      .error("ENOENT: no such file or directory, open 'CHANGELOG.md'")
-    writer.tool("runCommand", {
-      input: { command: "node --version" },
-      needsApproval: true,
-      output: { stdout: "v24.18.0" },
+    .user(t("chatPreview.trace.readmeAsk"))
+    .sleep(800)
+    .assistant(({ writer }) => {
+      writer.reasoning(t("chatPreview.trace.readmeReason"))
+      writer
+        .tool("readFile", { input: { path: "README.md" } })
+        .sleep(700)
+        .output({ path: "README.md", content: readmeText(t) })
+      writer
+        .tool("readFile", { input: { path: "CHANGELOG.md" } })
+        .sleep(500)
+        .error("ENOENT: no such file or directory, open 'CHANGELOG.md'")
+      writer.tool("runCommand", {
+        input: { command: "node --version" },
+        needsApproval: true,
+        output: { stdout: "v24.18.0" },
+      })
     })
-  })
-  .assistant(({ writer, toolCall }) => {
-    writer.text(
-      toolCall?.approved
-        ? t("chatPreview.trace.readmeYes")
-        : t("chatPreview.trace.readmeNo")
-    )
-  })
-
+    .assistant(({ writer, toolCall }) => {
+      writer.text(
+        toolCall?.approved
+          ? t("chatPreview.trace.readmeYes")
+          : t("chatPreview.trace.readmeNo")
+      )
+    })
 }
 
 function TraceChat() {
@@ -238,7 +240,7 @@ function TraceChat() {
       chatbot,
       transport: chatbot.transport({ delayMs: 20 }),
     }
-  }, [locale])
+  }, [t])
   const {
     messages,
     sendMessage,
@@ -375,7 +377,9 @@ function ChatbotMessageItem({
           <Trace>
             <ActivityRow
               icon={<LinkGlyph />}
-              title={fillMessage(t("examples.trace.usedSources"), { count: sources.length })}
+              title={fillMessage(t("examples.trace.usedSources"), {
+                count: sources.length,
+              })}
             >
               <Trace>
                 {sources.map((source) => (
@@ -447,6 +451,7 @@ function ReasoningActivity({
   part: ReasoningPart
   isStreaming: boolean
 }) {
+  const { t } = useTranslations()
   const running = isStreaming && part.state === "streaming"
   const text = part.text.trim()
   const [open, setOpen] = React.useState<boolean>()
@@ -456,7 +461,11 @@ function ReasoningActivity({
       <ActivityRow
         status={running ? "running" : undefined}
         icon={<BrainGlyph />}
-        title={running ? t("chatPreview.slow.thinking") : t("chatPreview.slow.thought")}
+        title={
+          running
+            ? t("chatPreview.slow.thinking")
+            : t("chatPreview.slow.thought")
+        }
       />
     )
   }
@@ -468,7 +477,11 @@ function ReasoningActivity({
           <TraceIcon>
             <BrainGlyph />
           </TraceIcon>
-          <TraceTitle>{running ? t("chatPreview.slow.thinking") : t("chatPreview.slow.thought")}</TraceTitle>
+          <TraceTitle>
+            {running
+              ? t("chatPreview.slow.thinking")
+              : t("chatPreview.slow.thought")}
+          </TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent className="whitespace-pre-wrap">
@@ -497,9 +510,15 @@ function ToolActivity({
           {...props}
           icon={<SunGlyph />}
           title={{
-            running: fillMessage(t("examples.trace.gettingWeather"), { city: city ?? "" }),
-            done: fillMessage(t("examples.trace.gotWeather"), { city: city ?? "" }),
-            failed: fillMessage(t("examples.trace.weatherFailed"), { city: city ?? "" }),
+            running: fillMessage(t("examples.trace.gettingWeather"), {
+              city: city ?? "",
+            }),
+            done: fillMessage(t("examples.trace.gotWeather"), {
+              city: city ?? "",
+            }),
+            failed: fillMessage(t("examples.trace.weatherFailed"), {
+              city: city ?? "",
+            }),
           }}
         >
           {part.state === "output-available" && (
@@ -520,9 +539,15 @@ function ToolActivity({
           {...props}
           icon={<BookGlyph />}
           title={{
-            running: fillMessage(t("examples.trace.searchingWiki"), { query: query ?? "" }),
-            done: fillMessage(t("examples.trace.searchedWiki"), { query: query ?? "" }),
-            failed: fillMessage(t("examples.trace.wikiFailed"), { query: query ?? "" }),
+            running: fillMessage(t("examples.trace.searchingWiki"), {
+              query: query ?? "",
+            }),
+            done: fillMessage(t("examples.trace.searchedWiki"), {
+              query: query ?? "",
+            }),
+            failed: fillMessage(t("examples.trace.wikiFailed"), {
+              query: query ?? "",
+            }),
           }}
         >
           {part.state === "output-available" && (
@@ -548,9 +573,13 @@ function ToolActivity({
           {...props}
           icon={<GlobeGlyph />}
           title={{
-            running: fillMessage(t("examples.trace.fetching"), { url: url ?? "" }),
+            running: fillMessage(t("examples.trace.fetching"), {
+              url: url ?? "",
+            }),
             done: fillMessage(t("examples.trace.fetched"), { url: url ?? "" }),
-            failed: fillMessage(t("examples.trace.fetchFailed"), { url: url ?? "" }),
+            failed: fillMessage(t("examples.trace.fetchFailed"), {
+              url: url ?? "",
+            }),
           }}
         >
           {part.state === "output-available" && (
@@ -577,9 +606,15 @@ function ToolActivity({
           {...props}
           icon={<FileGlyph />}
           title={{
-            running: fillMessage(t("examples.tool.readingPath"), { path: path ?? "" }),
-            done: fillMessage(t("examples.tool.readPath"), { path: path ?? "" }),
-            failed: fillMessage(t("examples.tool.failedReadPath"), { path: path ?? "" }),
+            running: fillMessage(t("examples.tool.readingPath"), {
+              path: path ?? "",
+            }),
+            done: fillMessage(t("examples.tool.readPath"), {
+              path: path ?? "",
+            }),
+            failed: fillMessage(t("examples.tool.failedReadPath"), {
+              path: path ?? "",
+            }),
           }}
         />
       )
@@ -593,10 +628,18 @@ function ToolActivity({
           {...props}
           icon={<TerminalGlyph />}
           title={{
-            running: fillMessage(t("examples.trace.runningCommand"), { command: command ?? "" }),
-            done: fillMessage(t("examples.trace.ranCommand"), { command: command ?? "" }),
-            failed: fillMessage(t("examples.trace.failedToRunCommand"), { command: command ?? "" }),
-            denied: fillMessage(t("examples.trace.deniedCommand"), { command: command ?? "" }),
+            running: fillMessage(t("examples.trace.runningCommand"), {
+              command: command ?? "",
+            }),
+            done: fillMessage(t("examples.trace.ranCommand"), {
+              command: command ?? "",
+            }),
+            failed: fillMessage(t("examples.trace.failedToRunCommand"), {
+              command: command ?? "",
+            }),
+            denied: fillMessage(t("examples.trace.deniedCommand"), {
+              command: command ?? "",
+            }),
           }}
         >
           {part.state === "output-available" && (
@@ -637,7 +680,9 @@ function ToolRow({
 }) {
   const { t } = useTranslations()
   const running = isStreaming ? "running" : undefined
-  const denied = title.denied ?? fillMessage(t("examples.trace.deniedAction"), { action: title.running })
+  const denied =
+    title.denied ??
+    fillMessage(t("examples.trace.deniedAction"), { action: title.running })
 
   switch (part.state) {
     case "input-streaming":
@@ -731,8 +776,14 @@ function ToolApproval({
         <TerminalGlyph />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle>Run {part.input.command}?</ItemTitle>
-        <ItemDescription>{t("visitor.theCommandRunsInThisProject")}</ItemDescription>
+        <ItemTitle>
+          {fillMessage(t("examples.tool.runCommand"), {
+            command: part.input.command,
+          })}
+        </ItemTitle>
+        <ItemDescription>
+          {t("visitor.theCommandRunsInThisProject")}
+        </ItemDescription>
       </ItemContent>
       <ItemActions>
         <Button
@@ -782,7 +833,9 @@ function FileActivity({ path, content }: { path: string; content: string }) {
           <TraceIcon>
             <FileGlyph />
           </TraceIcon>
-          <TraceTitle>{fillMessage(t("examples.tool.readPath"), { path: path ?? "" })}</TraceTitle>
+          <TraceTitle>
+            {fillMessage(t("examples.tool.readPath"), { path: path ?? "" })}
+          </TraceTitle>
           <TraceIcon>
             <ChevronRightGlyph />
           </TraceIcon>
@@ -792,7 +845,9 @@ function FileActivity({ path, content }: { path: string; content: string }) {
         <SheetHeader>
           <SheetTitle className="font-mono">{path}</SheetTitle>
           <SheetDescription>
-            {content.split("\n").length} lines
+            {fillMessage(t("examples.tool.lineCount"), {
+              count: content.split("\n").length,
+            })}
           </SheetDescription>
         </SheetHeader>
         <CodeBlock className="mx-4 mb-4 min-h-0 w-auto flex-1">
@@ -905,7 +960,9 @@ function TraceRows() {
               <TraceIcon>
                 <GlobeGlyph />
               </TraceIcon>
-              <TraceTitle>{t("examples.trace.searchedWebCacheKeys")}</TraceTitle>
+              <TraceTitle>
+                {t("examples.trace.searchedWebCacheKeys")}
+              </TraceTitle>
               <TraceIcon>
                 <ChevronRightGlyph />
               </TraceIcon>
@@ -913,7 +970,9 @@ function TraceRows() {
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>{t("examples.trace.searchedWebCacheKeys")}</DialogTitle>
+              <DialogTitle>
+                {t("examples.trace.searchedWebCacheKeys")}
+              </DialogTitle>
               <DialogDescription>
                 {t("visitor.threeResultsWereUsedInThe")}
               </DialogDescription>
@@ -941,7 +1000,11 @@ function TraceToolCalls() {
               <TraceIcon>
                 <TerminalGlyph />
               </TraceIcon>
-              <TraceTitle>{fillMessage(t("examples.trace.runningCommand"), { command: "npm --version" })}</TraceTitle>
+              <TraceTitle>
+                {fillMessage(t("examples.trace.runningCommand"), {
+                  command: "npm --version",
+                })}
+              </TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
@@ -959,7 +1022,9 @@ function TraceToolCalls() {
                 <GlobeGlyph />
               </TraceIcon>
               <TraceTitle>
-                Searched the web for app getting started installation
+                {fillMessage(t("examples.chain.searchedWeb"), {
+                  query: "app getting started installation",
+                })}
               </TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
@@ -972,7 +1037,9 @@ function TraceToolCalls() {
           <TraceIcon>
             <SearchGlyph />
           </TraceIcon>
-          <TraceTitle>{t("examples.trace.searchedMinimumReleaseAge")}</TraceTitle>
+          <TraceTitle>
+            {t("examples.trace.searchedMinimumReleaseAge")}
+          </TraceTitle>
         </TraceLine>
         <TraceCollapsible defaultOpen>
           <TraceCollapsibleTrigger>
@@ -997,7 +1064,9 @@ function TraceToolCalls() {
               <TraceIcon>
                 <TerminalGlyph />
               </TraceIcon>
-              <TraceTitle>{t("examples.trace.failedRunPnpmVersion")}</TraceTitle>
+              <TraceTitle>
+                {t("examples.trace.failedRunPnpmVersion")}
+              </TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
@@ -1034,7 +1103,11 @@ function ThinkingTrace({ text, running }: { text: string; running: boolean }) {
     >
       <TraceCollapsibleTrigger>
         <TraceLine status={running ? "running" : undefined}>
-          <TraceTitle>{running ? t("chatPreview.slow.thinking") : t("chatPreview.slow.thought")}</TraceTitle>
+          <TraceTitle>
+            {running
+              ? t("chatPreview.slow.thinking")
+              : t("chatPreview.slow.thought")}
+          </TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent className="whitespace-pre-wrap">
@@ -1053,7 +1126,7 @@ function TraceReasoning() {
       initialMessages: chat.get(0),
       transport: chat.transport({ delayMs: 20 }),
     }
-  }, [locale])
+  }, [t])
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: script.initialMessages,
     transport: script.transport,
@@ -1146,7 +1219,9 @@ function TraceReasoning() {
             disabled={isBusy}
             onClick={handleClick}
           >
-            {nextMessage ? t("examples.textarea.sendMessage") : t("create.reset")}
+            {nextMessage
+              ? t("examples.textarea.sendMessage")
+              : t("create.reset")}
           </Button>
         </div>
       </div>
@@ -1172,7 +1247,9 @@ function TraceChainOfThought() {
                   <TraceIcon>
                     <SearchGlyph />
                   </TraceIcon>
-                  <TraceTitle>{t("examples.trace.searchedCheckoutBuildLog")}</TraceTitle>
+                  <TraceTitle>
+                    {t("examples.trace.searchedCheckoutBuildLog")}
+                  </TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent className="flex flex-wrap gap-1.5">
@@ -1187,7 +1264,9 @@ function TraceChainOfThought() {
                   <TraceIcon>
                     <FileGlyph />
                   </TraceIcon>
-                  <TraceTitle>{t("examples.trace.readLastTwelveDeploys")}</TraceTitle>
+                  <TraceTitle>
+                    {t("examples.trace.readLastTwelveDeploys")}
+                  </TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent>
@@ -1201,7 +1280,9 @@ function TraceChainOfThought() {
                   <TraceIcon>
                     <SearchGlyph />
                   </TraceIcon>
-                  <TraceTitle>{t("examples.trace.searchingCacheKey")}</TraceTitle>
+                  <TraceTitle>
+                    {t("examples.trace.searchingCacheKey")}
+                  </TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent>
@@ -1295,7 +1376,11 @@ function TraceSources() {
       <TraceCollapsible className="max-w-md" defaultOpen>
         <TraceCollapsibleTrigger>
           <TraceLine>
-            <TraceTitle>{fillMessage(t("examples.trace.usedSources"), { count: SOURCES.length })}</TraceTitle>
+            <TraceTitle>
+              {fillMessage(t("examples.trace.usedSources"), {
+                count: SOURCES.length,
+              })}
+            </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -1313,7 +1398,9 @@ function TraceSources() {
                   </TraceIcon>
                   <TraceTitle>
                     {copyText(source.title)}
-                    <span className="sr-only">{t("examples.opensInNewTab")}</span>
+                    <span className="sr-only">
+                      {t("examples.opensInNewTab")}
+                    </span>
                   </TraceTitle>
                   <TraceIcon>
                     <ArrowUpRightGlyph />
@@ -1331,7 +1418,10 @@ function TraceSources() {
 function TraceTurn() {
   const { t } = useTranslations()
   return (
-    <Example title={t("examples.heading.h038")} containerClassName="md:col-span-2">
+    <Example
+      title={t("examples.heading.h038")}
+      containerClassName="md:col-span-2"
+    >
       <TraceCollapsible className="max-w-md" defaultOpen>
         <TraceCollapsibleTrigger>
           <TraceLine status="error">
@@ -1385,7 +1475,11 @@ function TraceTurn() {
                     <TraceIcon>
                       <TerminalGlyph />
                     </TraceIcon>
-                    <TraceTitle>{fillMessage(t("examples.trace.ranCommand"), { command: "mkdir -p dist" })}</TraceTitle>
+                    <TraceTitle>
+                      {fillMessage(t("examples.trace.ranCommand"), {
+                        command: "mkdir -p dist",
+                      })}
+                    </TraceTitle>
                   </TraceLine>
                   <TraceCollapsible>
                     <TraceCollapsibleTrigger>
@@ -1393,7 +1487,9 @@ function TraceTurn() {
                         <TraceIcon>
                           <TerminalGlyph />
                         </TraceIcon>
-                        <TraceTitle>{t("examples.trace.failedRunPnpmVersion")}</TraceTitle>
+                        <TraceTitle>
+                          {t("examples.trace.failedRunPnpmVersion")}
+                        </TraceTitle>
                       </TraceLine>
                     </TraceCollapsibleTrigger>
                     <TraceCollapsibleContent>

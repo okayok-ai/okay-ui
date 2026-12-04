@@ -1,9 +1,9 @@
 "use client"
-import { useCopy } from "@/lib/i18n/use-copy"
 
 import * as React from "react"
 import { ChevronDownIcon, DownloadIcon } from "lucide-react"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { Button } from "@/styles/base-sera/ui/button"
 import { ButtonGroup } from "@/styles/base-sera/ui/button-group"
 import {
@@ -46,20 +46,22 @@ export function PreviewHeader() {
     )
 
     if (!selectedOption) {
-      return "Last 30 days"
+      return copyText("Last 30 days")
     }
 
-    return selectedOption.label
-  }, [selectedDateRange])
+    return copyText(selectedOption.label)
+  }, [selectedDateRange, copyText])
 
   return (
     <header>
       <div className="container flex flex-col items-center justify-center gap-(--gap) py-(--gap) sm:flex-row sm:justify-between">
         <div className="flex flex-col gap-2 text-center sm:text-left">
           <h1 className="line-clamp-1 font-heading text-3xl tracking-wide uppercase md:text-3xl lg:text-4xl">
-            {copyText("Audience Analytics")}</h1>
+            {copyText("Audience Analytics")}
+          </h1>
           <div className="line-clamp-1 text-sm font-medium tracking-wider text-muted-foreground uppercase">
-            {copyText("Editorial Performance Dashboard")}</div>
+            {copyText("Editorial Performance Dashboard")}
+          </div>
         </div>
         <ButtonGroup className="gap-2 sm:ml-auto md:gap-4">
           <DropdownMenu>
@@ -95,7 +97,9 @@ export function PreviewHeader() {
           <Button>
             <DownloadIcon data-icon="inline-start" />
             <span className="lg:hidden">{copyText("Export")}</span>
-            <span className="hidden lg:inline">{copyText("Export Report")}</span>
+            <span className="hidden lg:inline">
+              {copyText("Export Report")}
+            </span>
           </Button>
         </ButtonGroup>
       </div>

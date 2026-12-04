@@ -1,6 +1,5 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   FrameIcon,
@@ -10,6 +9,8 @@ import {
   SendIcon,
 } from "lucide-react"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Sidebar,
   SidebarContent,
@@ -98,13 +99,28 @@ function NavProjectsSkeleton() {
 async function NavProjects() {
   const projects = await fetchProjects()
 
+  return <NavProjectsMenu projects={projects} />
+}
+
+function NavProjectsMenu({
+  projects,
+}: {
+  projects: {
+    name: string
+    url: string
+    icon: React.ElementType
+    badge: string
+  }[]
+}) {
+  const copyText = useCopy()
+
   return (
     <SidebarMenu>
       {projects.map((project) => (
         <SidebarMenuItem key={project.name}>
           <SidebarMenuButton render={<a href={project.url} />}>
             <project.icon />
-            <span>{project.name}</span>
+            <span>{copyText(project.name)}</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
       ))}

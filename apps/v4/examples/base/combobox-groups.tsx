@@ -1,7 +1,6 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
-
 import {
   Combobox,
   ComboboxCollection,
@@ -18,6 +17,7 @@ import {
 const timezones = [
   {
     value: "Americas",
+    labelKey: "examples.tz.americas",
     items: [
       "(GMT-5) New York",
       "(GMT-8) Los Angeles",
@@ -29,6 +29,7 @@ const timezones = [
   },
   {
     value: "Europe",
+    labelKey: "examples.tz.europe",
     items: [
       "(GMT+0) London",
       "(GMT+1) Paris",
@@ -40,6 +41,7 @@ const timezones = [
   },
   {
     value: "Asia/Pacific",
+    labelKey: "examples.tz.asiaPacific",
     items: [
       "(GMT+9) Tokyo",
       "(GMT+8) Shanghai",
@@ -61,7 +63,7 @@ export function ComboboxWithGroupsAndSeparator() {
         <ComboboxList>
           {(group, index) => (
             <ComboboxGroup key={group.value} items={group.items}>
-              <ComboboxLabel>{group.value}</ComboboxLabel>
+              <ComboboxLabel>{t(group.labelKey)}</ComboboxLabel>
               <ComboboxCollection>
                 {(item) => (
                   <ComboboxItem key={item} value={item}>

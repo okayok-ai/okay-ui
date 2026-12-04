@@ -1,6 +1,4 @@
 "use client"
-import { useCopy } from "@/lib/i18n/use-copy"
-import { useTranslations } from "@/lib/i18n/use-translations"
 
 import {
   AlignCenterIcon,
@@ -24,6 +22,8 @@ import {
   UndoIcon,
 } from "lucide-react"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-sera/ui/button"
 import {
   ButtonGroup,
@@ -106,6 +106,11 @@ export function EditorWorkspace() {
   const copyText = useCopy()
   const { t } = useTranslations()
 
+  const issueItems = ISSUES.map((issue) => ({
+    ...issue,
+    label: copyText(issue.label),
+  }))
+
   return (
     <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
       <section className="flex flex-col border border-border/70 bg-background">
@@ -115,39 +120,58 @@ export function EditorWorkspace() {
               <DropdownMenuTrigger
                 render={
                   <Button variant="ghost" size="sm">
-                    {copyText("Normal Text")}<ChevronDownIcon data-icon="inline-end" />
+                    {copyText("Normal Text")}
+                    <ChevronDownIcon data-icon="inline-end" />
                   </Button>
                 }
               />
               <DropdownMenuContent>
                 <DropdownMenuItem>
                   <TypeIcon />
-                  {copyText("Normal Text")}</DropdownMenuItem>
+                  {copyText("Normal Text")}
+                </DropdownMenuItem>
                 <DropdownMenuItem>
                   <Heading1Icon />
-                  {copyText("Heading 1")}</DropdownMenuItem>
+                  {copyText("Heading 1")}
+                </DropdownMenuItem>
                 <DropdownMenuItem>
                   <Heading2Icon />
-                  {copyText("Heading 2")}</DropdownMenuItem>
+                  {copyText("Heading 2")}
+                </DropdownMenuItem>
                 <DropdownMenuItem>
                   <Heading3Icon />
-                  {copyText("Heading 3")}</DropdownMenuItem>
+                  {copyText("Heading 3")}
+                </DropdownMenuItem>
                 <DropdownMenuItem>
                   <ListIcon />
-                  {copyText("Bullet List")}</DropdownMenuItem>
+                  {copyText("Bullet List")}
+                </DropdownMenuItem>
                 <DropdownMenuItem>
                   <ListOrderedIcon />
-                  {copyText("Numbered List")}</DropdownMenuItem>
+                  {copyText("Numbered List")}
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <ButtonGroupSeparator className="mx-2 data-vertical:h-4 data-vertical:self-center" />
-            <Button variant="ghost" size="icon-sm" aria-label={copyText("Bold")}>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={copyText("Bold")}
+            >
               <BoldIcon />
             </Button>
-            <Button variant="ghost" size="icon-sm" aria-label={copyText("Italic")}>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={copyText("Italic")}
+            >
               <ItalicIcon />
             </Button>
-            <Button variant="ghost" size="icon-sm" aria-label={copyText("Underline")}>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={copyText("Underline")}
+            >
               <UnderlineIcon />
             </Button>
             <Button
@@ -210,29 +234,54 @@ export function EditorWorkspace() {
             </Button>
           </ButtonGroup>
           <ButtonGroup className="ml-auto">
-            <Button variant="ghost" size="icon-sm" aria-label={copyText("Undo")}>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={copyText("Undo")}
+            >
               <UndoIcon />
             </Button>
-            <Button variant="ghost" size="icon-sm" aria-label={copyText("Redo")}>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={copyText("Redo")}
+            >
               <RedoIcon />
             </Button>
           </ButtonGroup>
         </div>
         <div className="mx-auto flex max-w-2xl flex-1 flex-col gap-8 px-10 py-10 leading-loose md:px-14 lg:py-18">
           <h1 className="font-heading text-4xl leading-12 font-medium tracking-wide uppercase">
-            {copyText("The Future of Sustainable Architecture")}</h1>
+            {copyText("The Future of Sustainable Architecture")}
+          </h1>
           <p>
-            {copyText("As cities continue to expand at an unprecedented rate, the architectural paradigm is shifting from mere expansion to sustainable integration. The concrete jungles of the 20th century are making way for structures that breathe, adapt, and give back to their environments.")}</p>
+            {copyText(
+              "As cities continue to expand at an unprecedented rate, the architectural paradigm is shifting from mere expansion to sustainable integration. The concrete jungles of the 20th century are making way for structures that breathe, adapt, and give back to their environments."
+            )}
+          </p>
           <p>
-            {copyText("Historically, urban development has been a zero-sum game with nature.")}</p>
+            {copyText(
+              "Historically, urban development has been a zero-sum game with nature."
+            )}
+          </p>
           <h2 className="font-heading text-2xl tracking-wide uppercase">
-            {copyText("The Living Building Challenge")}</h2>
+            {copyText("The Living Building Challenge")}
+          </h2>
           <p>
-            {copyText("Sterling's latest project in downtown Seattle is a testament to this new philosophy. \"We are no longer designing static structures,\" Sterling explained during a recent site visit. \"We are engineering localized ecosystems.\"")}</p>
+            {copyText(
+              'Sterling\'s latest project in downtown Seattle is a testament to this new philosophy. "We are no longer designing static structures," Sterling explained during a recent site visit. "We are engineering localized ecosystems."'
+            )}
+          </p>
           <p>
-            {copyText("The building features a facade of responsive biomaterials that adjust their porosity based on humidity and temperature, significantly reducing the need for artificial climate control. Rainwater is not merely channeled away but captured, filtered through a series of integrated rooftop wetlands, and reused within the building's greywater system.")}</p>
+            {copyText(
+              "The building features a facade of responsive biomaterials that adjust their porosity based on humidity and temperature, significantly reducing the need for artificial climate control. Rainwater is not merely channeled away but captured, filtered through a series of integrated rooftop wetlands, and reused within the building's greywater system."
+            )}
+          </p>
           <p className="text-sm text-muted-foreground">
-            {copyText("This shift requires more than just innovative materials; it demands a fundamental change in how we value space. Check with engineering team for specific stats.")}</p>
+            {copyText(
+              "This shift requires more than just innovative materials; it demands a fundamental change in how we value space. Check with engineering team for specific stats."
+            )}
+          </p>
         </div>
       </section>
       <aside className="grid grid-cols-12 gap-(--gap) xl:flex xl:flex-col">
@@ -244,15 +293,15 @@ export function EditorWorkspace() {
             <FieldGroup>
               <Field>
                 <FieldLabel>{copyText("Issue")}</FieldLabel>
-                <Select items={ISSUES} defaultValue="summer-2024">
+                <Select items={issueItems} defaultValue="summer-2024">
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      {ISSUES.map((issue) => (
+                      {issueItems.map((issue) => (
                         <SelectItem key={issue.value} value={issue.value}>
-                          {copyText(issue.label)}
+                          {issue.label}
                         </SelectItem>
                       ))}
                     </SelectGroup>
@@ -291,7 +340,11 @@ export function EditorWorkspace() {
               </FieldSet>
               <Field>
                 <FieldLabel>{copyText("Add note for editor")}</FieldLabel>
-                <Textarea placeholder={copyText("This article needs to be revised for clarity and accuracy.")} />
+                <Textarea
+                  placeholder={copyText(
+                    "This article needs to be revised for clarity and accuracy."
+                  )}
+                />
               </Field>
             </FieldGroup>
           </CardContent>

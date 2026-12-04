@@ -1,8 +1,6 @@
 "use client"
 
 import { useMemo } from "react"
-
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { useChat } from "@ai-sdk/react"
 import {
   ArrowUpIcon,
@@ -20,6 +18,7 @@ import {
   demoCopyForLocale,
   getMessageText,
 } from "@/lib/ai"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { MessageAnimated } from "@/components/message-animated"
 import { Button } from "@/styles/aria-rhea/ui/button"
 import {
@@ -58,7 +57,6 @@ import {
 } from "@/styles/aria-rhea/ui/message-scroller"
 import { Tooltip, TooltipTrigger } from "@/styles/aria-rhea/ui/tooltip"
 
-
 export function MessageScrollerStreaming() {
   const { t, locale } = useTranslations()
   const chat = useMemo(
@@ -80,7 +78,9 @@ export function MessageScrollerStreaming() {
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="gap-1 border-b">
-            <CardTitle>{t("examples.messageScroller.streamingMessages")}</CardTitle>
+            <CardTitle>
+              {t("examples.messageScroller.streamingMessages")}
+            </CardTitle>
             <CardDescription>
               {t("visitor.autoScrollFollowsTheLiveEdge")}
             </CardDescription>
@@ -108,7 +108,9 @@ export function MessageScrollerStreaming() {
                   <EmptyMedia variant="icon">
                     <MessageCircleDashedIcon />
                   </EmptyMedia>
-                  <EmptyTitle>{t("examples.messageScroller.readyToStream")}</EmptyTitle>
+                  <EmptyTitle>
+                    {t("examples.messageScroller.readyToStream")}
+                  </EmptyTitle>
                   <EmptyDescription>
                     {t("visitor.pressSendToStreamAScripted")}
                   </EmptyDescription>
@@ -206,7 +208,7 @@ export function MessageScrollerStreaming() {
           </CardFooter>
         </Card>
         <div className="px-0.5 text-center text-xs text-muted-foreground">
-          Streaming is simulated. `autoScroll` is enabled.
+          {t("examples.messageScroller.streamingSimulated")}
         </div>
       </div>
     </MessageScrollerProvider>

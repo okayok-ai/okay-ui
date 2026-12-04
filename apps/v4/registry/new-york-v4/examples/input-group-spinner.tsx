@@ -1,8 +1,8 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { LoaderIcon } from "lucide-react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   InputGroup,
   InputGroupAddon,
@@ -17,26 +17,35 @@ export default function InputGroupSpinner() {
   return (
     <div className="grid w-full max-w-sm gap-4">
       <InputGroup data-disabled>
-        <InputGroupInput placeholder="Searching..." disabled />
+        <InputGroupInput placeholder={t("command.searching")} disabled />
         <InputGroupAddon align="inline-end">
           <Spinner />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup data-disabled>
-        <InputGroupInput placeholder="Processing..." disabled />
+        <InputGroupInput
+          placeholder={t("examples.inputGroup.processing")}
+          disabled
+        />
         <InputGroupAddon>
           <Spinner />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup data-disabled>
-        <InputGroupInput placeholder="Saving changes..." disabled />
+        <InputGroupInput
+          placeholder={t("examples.inputGroup.savingChanges")}
+          disabled
+        />
         <InputGroupAddon align="inline-end">
           <InputGroupText>{t("examples.inputGroup.saving")}</InputGroupText>
           <Spinner />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup data-disabled>
-        <InputGroupInput placeholder="Refreshing data..." disabled />
+        <InputGroupInput
+          placeholder={t("examples.inputGroup.refreshingData")}
+          disabled
+        />
         <InputGroupAddon>
           <LoaderIcon className="animate-spin" />
         </InputGroupAddon>

@@ -33,7 +33,7 @@ export default function FieldGroupExample() {
       <FieldSet>
         <FieldLabel>{t("pages.tasks")}</FieldLabel>
         <FieldDescription>
-          Get notified when tasks you&apos;ve created have updates.{" "}
+          {t("visitor.getNotifiedWhenTasksYouVe")}{" "}
           <a href="#">{t("examples.field.manageTasks")}</a>
         </FieldDescription>
         <FieldGroup data-slot="checkbox-group">

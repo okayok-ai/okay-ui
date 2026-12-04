@@ -1,11 +1,11 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
 import { toast } from "sonner"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Example,
   ExampleWrapper,
@@ -575,7 +575,10 @@ function ComboboxDisabled() {
   return (
     <Example title={t("examples.disabled")}>
       <Combobox items={frameworks}>
-        <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} disabled />
+        <ComboboxInput
+          placeholder={t("examples.combobox.selectAFramework")}
+          disabled
+        />
         <ComboboxContent>
           <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
@@ -624,7 +627,10 @@ function ComboboxInvalid() {
     <Example title={t("examples.inputGroup.invalid")}>
       <div className="flex flex-col gap-4">
         <Combobox items={frameworks}>
-          <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} aria-invalid="true" />
+          <ComboboxInput
+            placeholder={t("examples.combobox.selectAFramework")}
+            aria-invalid="true"
+          />
           <ComboboxContent>
             <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
             <ComboboxList>
@@ -658,7 +664,9 @@ function ComboboxInvalid() {
             </ComboboxContent>
           </Combobox>
           <FieldDescription>{t("examples.more.m053")}</FieldDescription>
-          <FieldError errors={[{ message: t("examples.input.thisFieldIsRequired") }]} />
+          <FieldError
+            errors={[{ message: t("examples.input.thisFieldIsRequired") }]}
+          />
         </Field>
       </div>
     </Example>
@@ -670,7 +678,10 @@ function ComboboxWithClear() {
   return (
     <Example title={t("examples.heading.h067")}>
       <Combobox items={frameworks} defaultValue={frameworks[0]}>
-        <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} showClear />
+        <ComboboxInput
+          placeholder={t("examples.combobox.selectAFramework")}
+          showClear
+        />
         <ComboboxContent>
           <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
@@ -691,7 +702,7 @@ function ComboboxWithGroups() {
   const copyText = useCopy()
   const timezoneItems = React.useMemo(
     () => localizedTimezones(copyText),
-    [locale],
+    [copyText]
   )
 
   return (
@@ -699,7 +710,9 @@ function ComboboxWithGroups() {
       <Combobox items={timezoneItems}>
         <ComboboxInput placeholder={t("examples.shared.selectATimezone")} />
         <ComboboxContent>
-          <ComboboxEmpty>{t("examples.combobox.noTimezonesFound")}</ComboboxEmpty>
+          <ComboboxEmpty>
+            {t("examples.combobox.noTimezonesFound")}
+          </ComboboxEmpty>
           <ComboboxList>
             {(group) => (
               <ComboboxGroup key={group.value} items={group.items}>
@@ -725,7 +738,7 @@ function ComboboxWithGroupsAndSeparator() {
   const copyText = useCopy()
   const timezoneItems = React.useMemo(
     () => localizedTimezones(copyText),
-    [locale],
+    [copyText]
   )
 
   return (
@@ -733,7 +746,9 @@ function ComboboxWithGroupsAndSeparator() {
       <Combobox items={timezoneItems}>
         <ComboboxInput placeholder={t("examples.shared.selectATimezone")} />
         <ComboboxContent>
-          <ComboboxEmpty>{t("examples.combobox.noTimezonesFound")}</ComboboxEmpty>
+          <ComboboxEmpty>
+            {t("examples.combobox.noTimezonesFound")}
+          </ComboboxEmpty>
           <ComboboxList>
             {(group) => (
               <ComboboxGroup key={group.value} items={group.items}>
@@ -761,7 +776,7 @@ function ComboboxWithForm() {
     event.preventDefault()
     const formData = new FormData(event.target as HTMLFormElement)
     const framework = formData.get("framework") as string
-    toast(`You selected ${framework} as your framework.`)
+    toast(fillMessage(t("examples.combobox.frameworkSelected"), { framework }))
   }
 
   return (
@@ -775,7 +790,9 @@ function ComboboxWithForm() {
           >
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="framework">{t("examples.combobox.framework")}</FieldLabel>
+                <FieldLabel htmlFor="framework">
+                  {t("examples.combobox.framework")}
+                </FieldLabel>
                 <Combobox items={frameworks}>
                   <ComboboxInput
                     id="framework"
@@ -857,7 +874,7 @@ function ComboxboxInputAddon() {
   const copyText = useCopy()
   const timezoneItems = React.useMemo(
     () => localizedTimezones(copyText),
-    [locale],
+    [copyText]
   )
 
   return (
@@ -875,7 +892,9 @@ function ComboxboxInputAddon() {
           </InputGroupAddon>
         </ComboboxInput>
         <ComboboxContent alignOffset={-28} className="w-60">
-          <ComboboxEmpty>{t("examples.combobox.noTimezonesFound")}</ComboboxEmpty>
+          <ComboboxEmpty>
+            {t("examples.combobox.noTimezonesFound")}
+          </ComboboxEmpty>
           <ComboboxList>
             {(group) => (
               <ComboboxGroup key={group.value} items={group.items}>
@@ -901,7 +920,7 @@ function ComboboxInPopup() {
   const copyText = useCopy()
   const countryItems = React.useMemo(
     () => localizedCountries(copyText),
-    [locale],
+    [copyText]
   )
   return (
     <Example title={t("examples.heading.h198")}>
@@ -1084,10 +1103,10 @@ function ComboboxMultipleInvalid() {
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
-          <FieldDescription>
-            {t("examples.phrase.p034")}
-          </FieldDescription>
-          <FieldError errors={[{ message: t("examples.input.thisFieldIsRequired") }]} />
+          <FieldDescription>{t("examples.phrase.p034")}</FieldDescription>
+          <FieldError
+            errors={[{ message: t("examples.input.thisFieldIsRequired") }]}
+          />
         </Field>
       </div>
     </Example>
@@ -1140,7 +1159,7 @@ function ComboboxWithCustomItems() {
   const copyText = useCopy()
   const countryItems = React.useMemo(
     () => localizedCountries(copyText),
-    [locale],
+    [copyText]
   )
   return (
     <Example title={t("examples.heading.h077")}>
@@ -1152,7 +1171,9 @@ function ComboboxWithCustomItems() {
       >
         <ComboboxInput placeholder={t("examples.combobox.searchCountries")} />
         <ComboboxContent>
-          <ComboboxEmpty>{t("examples.combobox.noCountriesFound")}</ComboboxEmpty>
+          <ComboboxEmpty>
+            {t("examples.combobox.noCountriesFound")}
+          </ComboboxEmpty>
           <ComboboxList>
             {(country) => (
               <ComboboxItem key={country.code} value={country}>
@@ -1188,9 +1209,7 @@ function ComboboxInDialog() {
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>{t("examples.more.m054")}</DialogTitle>
-            <DialogDescription>
-              {t("examples.phrase.p035")}
-            </DialogDescription>
+            <DialogDescription>{t("examples.phrase.p035")}</DialogDescription>
           </DialogHeader>
           <Field>
             <FieldLabel htmlFor="framework-dialog" className="sr-only">
@@ -1242,7 +1261,10 @@ function ComboboxWithOtherInputs() {
   return (
     <Example title={t("examples.heading.h079")}>
       <Combobox items={frameworks}>
-        <ComboboxInput placeholder={t("examples.combobox.selectAFramework")} className="w-52" />
+        <ComboboxInput
+          placeholder={t("examples.combobox.selectAFramework")}
+          className="w-52"
+        />
         <ComboboxContent>
           <ComboboxEmpty>{t("create.noItems")}</ComboboxEmpty>
           <ComboboxList>
@@ -1281,9 +1303,14 @@ function ComboboxWithOtherInputs() {
           remixicon="RiArrowDownSLine"
         />
       </Button>
-      <Input placeholder={t("examples.combobox.selectAFramework")} className="w-52" />
+      <Input
+        placeholder={t("examples.combobox.selectAFramework")}
+        className="w-52"
+      />
       <InputGroup className="w-52">
-        <InputGroupInput placeholder={t("examples.combobox.selectAFramework")} />
+        <InputGroupInput
+          placeholder={t("examples.combobox.selectAFramework")}
+        />
         <InputGroupAddon align="inline-end">
           <IconPlaceholder
             lucide="ChevronDownIcon"

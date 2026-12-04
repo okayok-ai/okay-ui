@@ -1,7 +1,6 @@
 "use client"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
-
 import {
   Combobox,
   ComboboxCollection,
@@ -18,6 +17,7 @@ import {
 const timezones = [
   {
     value: "Americas",
+    labelKey: "examples.tz.americas",
     items: [
       "(GMT-5) New York",
       "(GMT-8) Los Angeles",
@@ -29,6 +29,7 @@ const timezones = [
   },
   {
     value: "Europe",
+    labelKey: "examples.aria.a011",
     items: [
       "(GMT+0) London",
       "(GMT+1) Paris",
@@ -40,6 +41,7 @@ const timezones = [
   },
   {
     value: "Asia/Pacific",
+    labelKey: "examples.tz.asiaPacific",
     items: [
       "(GMT+9) Tokyo",
       "(GMT+8) Shanghai",
@@ -54,17 +56,22 @@ const timezones = [
 export function ComboboxWithGroupsAndSeparator() {
   const { t } = useTranslations()
   return (
-    <Combobox allowsEmptyCollection aria-label={t("examples.combobox.timezone")}>
+    <Combobox
+      allowsEmptyCollection
+      aria-label={t("examples.combobox.timezone")}
+    >
       <ComboboxInput placeholder={t("examples.shared.selectATimezone")} />
       <ComboboxContent>
         <ComboboxList
           renderEmptyState={() => (
-            <ComboboxEmpty>{t("examples.combobox.noTimezonesFound")}</ComboboxEmpty>
+            <ComboboxEmpty>
+              {t("examples.combobox.noTimezonesFound")}
+            </ComboboxEmpty>
           )}
         >
           {timezones.map((group, index) => (
             <ComboboxGroup key={group.value} id={group.value}>
-              <ComboboxLabel>{group.value}</ComboboxLabel>
+              <ComboboxLabel>{t(group.labelKey)}</ComboboxLabel>
               {group.items.map((item) => (
                 <ComboboxItem key={item} id={item}>
                   {item}

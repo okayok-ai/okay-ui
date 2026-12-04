@@ -1,13 +1,14 @@
 "use client"
 
 /* eslint-disable react/no-children-prop */
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
 import { useForm } from "@tanstack/react-form"
 import { toast } from "sonner"
 import * as z from "zod"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Card,
@@ -45,6 +46,7 @@ const formSchema = z.object({
 
 export default function BugReportForm() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm({
     defaultValues: {
@@ -55,7 +57,7 @@ export default function BugReportForm() {
       onSubmit: formSchema,
     },
     onSubmit: async ({ value }) => {
-      toast("You submitted the following values:", {
+      toast(t("examples.form.submittedValues"), {
         description: (
           <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
             <code>{JSON.stringify(value, null, 2)}</code>
@@ -96,7 +98,9 @@ export default function BugReportForm() {
                   field.state.meta.isTouched && !field.state.meta.isValid
                 return (
                   <Field data-invalid={isInvalid}>
-                    <FieldLabel htmlFor={field.name}>Bug Title</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>
+                      {t("examples.form.bugTitle")}
+                    </FieldLabel>
                     <Input
                       id={field.name}
                       name={field.name}
@@ -104,11 +108,15 @@ export default function BugReportForm() {
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
-                      placeholder="Login button not working on mobile"
+                      placeholder={t("examples.form.bugTitlePlaceholder")}
                       autoComplete="off"
                     />
                     {isInvalid && (
-                      <FieldError errors={field.state.meta.errors} />
+                      <FieldError
+                        errors={field.state.meta.errors.map((error) => ({
+                          message: copyText(error?.message ?? ""),
+                        }))}
+                      />
                     )}
                   </Field>
                 )
@@ -121,7 +129,9 @@ export default function BugReportForm() {
                   field.state.meta.isTouched && !field.state.meta.isValid
                 return (
                   <Field data-invalid={isInvalid}>
-                    <FieldLabel htmlFor={field.name}>{t("examples.description")}</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>
+                      {t("examples.description")}
+                    </FieldLabel>
                     <InputGroup>
                       <InputGroupTextarea
                         id={field.name}
@@ -129,14 +139,18 @@ export default function BugReportForm() {
                         value={field.state.value}
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
-                        placeholder="I'm having an issue with the login button on mobile."
+                        placeholder={t(
+                          "examples.form.bugDescriptionPlaceholder"
+                        )}
                         rows={6}
                         className="min-h-24 resize-none"
                         aria-invalid={isInvalid}
                       />
                       <InputGroupAddon align="block-end">
                         <InputGroupText className="tabular-nums">
-                          {field.state.value.length}/100 characters
+                          {fillMessage(t("examples.form.charactersCount"), {
+                            count: field.state.value.length,
+                          })}
                         </InputGroupText>
                       </InputGroupAddon>
                     </InputGroup>
@@ -144,7 +158,11 @@ export default function BugReportForm() {
                       {t("visitor.includeStepsToReproduceExpectedBehavior")}
                     </FieldDescription>
                     {isInvalid && (
-                      <FieldError errors={field.state.meta.errors} />
+                      <FieldError
+                        errors={field.state.meta.errors.map((error) => ({
+                          message: copyText(error?.message ?? ""),
+                        }))}
+                      />
                     )}
                   </Field>
                 )

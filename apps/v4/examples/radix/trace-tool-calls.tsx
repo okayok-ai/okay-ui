@@ -1,9 +1,5 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
 import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
@@ -15,6 +11,9 @@ import {
   demoCopyForLocale,
   getMessageText,
 } from "@/lib/ai"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/radix-rhea/ui/bubble"
 import { Button } from "@/styles/radix-rhea/ui/button"
 import { CodeBlock, CodeBlockContent } from "@/styles/radix-rhea/ui/code-block"
@@ -44,7 +43,10 @@ function ToolTrace({ part, live }: { part: DynamicToolUIPart; live: boolean }) {
               <TerminalIcon />
             </TraceIcon>
             <TraceTitle>
-              {failed ? t("examples.trace.failedToRun") : t("examples.trace.ran")} {command}
+              {failed
+                ? t("examples.trace.failedToRun")
+                : t("examples.trace.ran")}{" "}
+              {command}
             </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
@@ -67,7 +69,11 @@ function ToolTrace({ part, live }: { part: DynamicToolUIPart; live: boolean }) {
         <TraceIcon>
           <TerminalIcon />
         </TraceIcon>
-        <TraceTitle>Denied {command}</TraceTitle>
+        <TraceTitle>
+          {fillMessage(t("examples.trace.deniedCommand"), {
+            command: command ?? "",
+          })}
+        </TraceTitle>
       </TraceLine>
     )
   }
@@ -78,7 +84,8 @@ function ToolTrace({ part, live }: { part: DynamicToolUIPart; live: boolean }) {
         <TerminalIcon />
       </TraceIcon>
       <TraceTitle>
-        {live ? t("examples.trace.running") : t("examples.trace.failedToRun")} {command}
+        {live ? t("examples.trace.running") : t("examples.trace.failedToRun")}{" "}
+        {command}
       </TraceTitle>
     </TraceLine>
   )
@@ -130,7 +137,9 @@ export function TraceToolCalls() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                  <BubbleContent>
+                    {copyText(getMessageText(message))}
+                  </BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>

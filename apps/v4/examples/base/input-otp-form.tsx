@@ -1,8 +1,8 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { RefreshCwIcon } from "lucide-react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
   Card,
@@ -31,7 +31,7 @@ export function InputOTPForm() {
       <CardHeader>
         <CardTitle>{t("examples.inputOtp.verifyYourLogin")}</CardTitle>
         <CardDescription>
-          Enter the verification code we sent to your email address:{" "}
+          {t("examples.inputOtp.sentToEmail")}{" "}
           <span className="font-medium">m@example.com</span>.
         </CardDescription>
       </CardHeader>
@@ -70,7 +70,7 @@ export function InputOTPForm() {
             {t("visitor.verify")}
           </Button>
           <div className="text-sm text-muted-foreground">
-            Having trouble signing in?{" "}
+            {t("examples.inputOtp.havingTroubleSigningIn")}{" "}
             <a
               href="#"
               className="underline underline-offset-4 transition-colors hover:text-primary"

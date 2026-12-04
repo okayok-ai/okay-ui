@@ -1,11 +1,10 @@
 "use client"
 
-import { fillMessage } from "@/lib/i18n/messages"
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
 import { ArrowUpIcon, ChevronDownIcon, PlusIcon } from "lucide-react"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   DropdownMenu,
   DropdownMenuGroup,
@@ -41,9 +40,9 @@ const providers = [
 const models = providers.flatMap((provider) => provider.models)
 
 const efforts = [
-  { id: "low", name: "Low" },
-  { id: "medium", name: "Medium" },
-  { id: "high", name: "High" },
+  { id: "low", nameKey: "examples.radio.low" },
+  { id: "medium", nameKey: "examples.shared.medium" },
+  { id: "high", nameKey: "examples.radio.high" },
 ]
 
 export function ModelSelectorDemo() {
@@ -100,7 +99,9 @@ export function ModelSelectorDemo() {
               <InputGroupButton
                 size="sm"
                 variant="outline"
-                aria-label={fillMessage(t("examples.model.modelLabel"), { name: currentModel.name })}
+                aria-label={fillMessage(t("examples.model.modelLabel"), {
+                  name: currentModel.name,
+                })}
                 className="ml-auto"
               >
                 {currentModel.name}
@@ -132,10 +133,14 @@ export function ModelSelectorDemo() {
               <InputGroupButton
                 size="sm"
                 variant="outline"
-                aria-label={fillMessage(t("examples.model.effortLabel"), { name: currentEffort.name })}
+                aria-label={fillMessage(t("examples.model.effortLabel"), {
+                  name: t(currentEffort.nameKey),
+                })}
               >
-                <span className="text-muted-foreground">{t("examples.effort")}</span>
-                {currentEffort.name}
+                <span className="text-muted-foreground">
+                  {t("examples.effort")}
+                </span>
+                {t(currentEffort.nameKey)}
                 <ChevronDownIcon />
               </InputGroupButton>
               <DropdownMenu
@@ -149,7 +154,7 @@ export function ModelSelectorDemo() {
                   <DropdownMenuLabel>{t("examples.effort")}</DropdownMenuLabel>
                   {efforts.map((item) => (
                     <DropdownMenuItem key={item.id} id={item.id}>
-                      {item.name}
+                      {t(item.nameKey)}
                     </DropdownMenuItem>
                   ))}
                 </DropdownMenuGroup>

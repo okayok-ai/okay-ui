@@ -595,5 +595,8 @@
   "visitor.languageOptionEn": "英语",
   "visitor.languageOptionZh": "中文",
   "visitor.languageOptionAr": "阿拉伯语（العربية）",
-  "visitor.languageOptionHe": "希伯来语（עברית）"
+  "visitor.languageOptionHe": "希伯来语（עברית）",
+  "visitor.codeReviewContext": "可结合完整代码库上下文，找出",
+  "visitor.hardToFind": "难以发现的",
+  "visitor.productionContext": "针对生产问题，结合部署上下文。"
 }

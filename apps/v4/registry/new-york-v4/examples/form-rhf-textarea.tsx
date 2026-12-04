@@ -1,12 +1,13 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import * as z from "zod"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Card,
@@ -34,6 +35,7 @@ const formSchema = z.object({
 
 export default function FormRhfTextarea() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -43,7 +45,7 @@ export default function FormRhfTextarea() {
   })
 
   function onSubmit(data: z.infer<typeof formSchema>) {
-    toast("You submitted the following values:", {
+    toast(t("examples.form.submittedValues"), {
       description: (
         <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
           <code>{JSON.stringify(data, null, 2)}</code>
@@ -82,14 +84,22 @@ export default function FormRhfTextarea() {
                     {...field}
                     id="form-rhf-textarea-about"
                     aria-invalid={fieldState.invalid}
-                    placeholder="I'm a software engineer..."
+                    placeholder={t("examples.aria.a013")}
                     className="min-h-[120px]"
                   />
                   <FieldDescription>
                     {t("visitor.tellUsMoreAboutYourselfThis")}
                   </FieldDescription>
                   {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
+                    <FieldError
+                      errors={[
+                        fieldState.error
+                          ? {
+                              message: copyText(fieldState.error.message ?? ""),
+                            }
+                          : undefined,
+                      ]}
+                    />
                   )}
                 </Field>
               )}

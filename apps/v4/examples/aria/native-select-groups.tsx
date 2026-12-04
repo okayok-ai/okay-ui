@@ -11,19 +11,29 @@ export default function NativeSelectGroups() {
   const { t } = useTranslations()
   return (
     <NativeSelect>
-      <NativeSelectOption value="">{t("examples.nativeSelect.selectDepartment")}</NativeSelectOption>
+      <NativeSelectOption value="">
+        {t("examples.nativeSelect.selectDepartment")}
+      </NativeSelectOption>
       <NativeSelectOptGroup label={t("examples.field.engineering")}>
-        <NativeSelectOption value="frontend">{t("examples.nativeSelect.frontend")}</NativeSelectOption>
-        <NativeSelectOption value="backend">{t("examples.nativeSelect.backend")}</NativeSelectOption>
-        <NativeSelectOption value="devops">{t("examples.nativeSelect.devOps")}</NativeSelectOption>
+        <NativeSelectOption value="frontend">
+          {t("examples.nativeSelect.frontend")}
+        </NativeSelectOption>
+        <NativeSelectOption value="backend">
+          {t("examples.nativeSelect.backend")}
+        </NativeSelectOption>
+        <NativeSelectOption value="devops">
+          {t("examples.nativeSelect.devOps")}
+        </NativeSelectOption>
       </NativeSelectOptGroup>
       <NativeSelectOptGroup label={t("examples.field.sales")}>
-        <NativeSelectOption value="sales-rep">{t("examples.nativeSelect.salesRep")}</NativeSelectOption>
+        <NativeSelectOption value="sales-rep">
+          {t("examples.nativeSelect.salesRep")}
+        </NativeSelectOption>
         <NativeSelectOption value="account-manager">
-          Account Manager
+          {t("examples.nativeSelect.accountManager")}
         </NativeSelectOption>
         <NativeSelectOption value="sales-director">
-          Sales Director
+          {t("examples.nativeSelect.salesDirector")}
         </NativeSelectOption>
       </NativeSelectOptGroup>
       <NativeSelectOptGroup label={t("examples.field.operations")}>
@@ -31,10 +41,10 @@ export default function NativeSelectGroups() {
           {t("examples.field.customerSupport")}
         </NativeSelectOption>
         <NativeSelectOption value="product-manager">
-          Product Manager
+          {t("examples.nativeSelect.productManager")}
         </NativeSelectOption>
         <NativeSelectOption value="ops-manager">
-          Operations Manager
+          {t("examples.nativeSelect.operationsManager")}
         </NativeSelectOption>
       </NativeSelectOptGroup>
     </NativeSelect>

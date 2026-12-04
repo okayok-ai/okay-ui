@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { RADII, type RadiusValue } from "@/registry/config"
 import { LockButton } from "@/app/(app)/(create)/components/lock-button"
 import {
@@ -14,8 +15,19 @@ import {
   PickerTrigger,
 } from "@/app/(app)/(create)/components/picker"
 import { usePreviewOverride } from "@/app/(app)/(create)/components/preview-override"
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
+
+const RADIUS_LABEL_KEYS: Record<RadiusValue, string> = {
+  default: "create.default",
+  none: "create.none",
+  small: "create.small",
+  medium: "create.medium",
+  large: "create.large",
+}
+
+function radiusLabel(t: (key: string) => string, name: RadiusValue) {
+  return t(RADIUS_LABEL_KEYS[name])
+}
 
 export function RadiusPicker({
   isMobile,
@@ -51,7 +63,7 @@ export function RadiusPicker({
               {t("create.radius")}
             </div>
             <div className="text-sm font-medium text-foreground">
-              {currentRadius?.label}
+              {currentRadius ? radiusLabel(t, currentRadius.name) : null}
             </div>
           </div>
           <div className="pointer-events-none absolute top-1/2 right-4 flex size-4 -translate-y-1/2 rotate-90 items-center justify-center text-base text-foreground select-none md:right-2.5">
@@ -100,7 +112,7 @@ export function RadiusPicker({
                   value={defaultRadius.name}
                   closeOnClick={isMobile}
                 >
-                  {defaultRadius.label}
+                  {radiusLabel(t, defaultRadius.name)}
                 </PickerRadioItem>
               )}
             </PickerGroup>
@@ -113,7 +125,7 @@ export function RadiusPicker({
                   closeOnClick={isMobile}
                   disabled={params.style === "rhea" && radius.name === "large"}
                 >
-                  {radius.label}
+                  {radiusLabel(t, radius.name)}
                 </PickerRadioItem>
               ))}
             </PickerGroup>

@@ -1,10 +1,10 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { cn } from "cn"
 import { Check, ChevronsUpDown } from "lucide-react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Command,
@@ -60,13 +60,16 @@ export default function ComboboxDemo() {
         >
           {value
             ? frameworks.find((framework) => framework.value === value)?.label
-            : "Select framework..."}
+            : t("examples.combobox.selectFramework")}
           <ChevronsUpDown className="opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">
         <Command>
-          <CommandInput placeholder="Search framework..." className="h-9" />
+          <CommandInput
+            placeholder={t("examples.combobox.searchFramework")}
+            className="h-9"
+          />
           <CommandList>
             <CommandEmpty>{t("visitor.noFrameworkFound")}</CommandEmpty>
             <CommandGroup>

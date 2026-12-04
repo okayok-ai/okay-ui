@@ -1,12 +1,13 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import * as z from "zod"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Card,
@@ -45,18 +46,18 @@ import { Switch } from "@/registry/new-york-v4/ui/switch"
 const addons = [
   {
     id: "analytics",
-    title: "Analytics",
-    description: "Advanced analytics and reporting",
+    titleKey: "examples.analytics",
+    descriptionKey: "examples.form.addonAnalyticsDescription",
   },
   {
     id: "backup",
-    title: "Backup",
-    description: "Automated daily backups",
+    titleKey: "examples.form.addonBackupTitle",
+    descriptionKey: "examples.form.addonBackupDescription",
   },
   {
     id: "support",
-    title: "Priority Support",
-    description: "24/7 premium customer support",
+    titleKey: "ui.invoice.prioritySupport",
+    descriptionKey: "examples.form.addonSupportDescription",
   },
 ] as const
 
@@ -89,6 +90,7 @@ const formSchema = z.object({
 
 export default function FormRhfComplex() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -101,7 +103,7 @@ export default function FormRhfComplex() {
   })
 
   function onSubmit(data: z.infer<typeof formSchema>) {
-    toast("You submitted the following values:", {
+    toast(t("examples.form.submittedValues"), {
       description: (
         <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
           <code>{JSON.stringify(data, null, 2)}</code>
@@ -135,7 +137,9 @@ export default function FormRhfComplex() {
                 const isInvalid = fieldState.invalid
                 return (
                   <FieldSet data-invalid={isInvalid}>
-                    <FieldLegend variant="label">{t("examples.subscriptionPlan")}</FieldLegend>
+                    <FieldLegend variant="label">
+                      {t("examples.subscriptionPlan")}
+                    </FieldLegend>
                     <FieldDescription>
                       {t("visitor.chooseYourSubscriptionPlan")}
                     </FieldDescription>
@@ -150,7 +154,9 @@ export default function FormRhfComplex() {
                           <FieldContent>
                             <FieldTitle>{t("visitor.basic")}</FieldTitle>
                             <FieldDescription>
-                              {t("examples.questionnaire.individualsSmallTeams")}
+                              {t(
+                                "examples.questionnaire.individualsSmallTeams"
+                              )}
                             </FieldDescription>
                           </FieldContent>
                           <RadioGroupItem
@@ -162,7 +168,9 @@ export default function FormRhfComplex() {
                       <FieldLabel htmlFor="form-rhf-complex-pro">
                         <Field orientation="horizontal">
                           <FieldContent>
-                            <FieldTitle>{t("examples.radioGroup.pro")}</FieldTitle>
+                            <FieldTitle>
+                              {t("examples.radioGroup.pro")}
+                            </FieldTitle>
                             <FieldDescription>
                               {t("visitor.forBusinessesWithHigherDemands")}
                             </FieldDescription>
@@ -174,7 +182,19 @@ export default function FormRhfComplex() {
                         </Field>
                       </FieldLabel>
                     </RadioGroup>
-                    {isInvalid && <FieldError errors={[fieldState.error]} />}
+                    {isInvalid && (
+                      <FieldError
+                        errors={[
+                          fieldState.error
+                            ? {
+                                message: copyText(
+                                  fieldState.error.message ?? ""
+                                ),
+                              }
+                            : undefined,
+                        ]}
+                      />
+                    )}
                   </FieldSet>
                 )
               }}
@@ -197,18 +217,30 @@ export default function FormRhfComplex() {
                       id="form-rhf-complex-billingPeriod"
                       aria-invalid={fieldState.invalid}
                     >
-                      <SelectValue placeholder="Select" />
+                      <SelectValue placeholder={t("ui.select")} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="monthly">{t("visitor.monthly")}</SelectItem>
-                      <SelectItem value="yearly">{t("visitor.yearly")}</SelectItem>
+                      <SelectItem value="monthly">
+                        {t("visitor.monthly")}
+                      </SelectItem>
+                      <SelectItem value="yearly">
+                        {t("visitor.yearly")}
+                      </SelectItem>
                     </SelectContent>
                   </Select>
                   <FieldDescription>
                     {t("visitor.chooseHowOftenYouWantTo")}
                   </FieldDescription>
                   {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
+                    <FieldError
+                      errors={[
+                        fieldState.error
+                          ? {
+                              message: copyText(fieldState.error.message ?? ""),
+                            }
+                          : undefined,
+                      ]}
+                    />
                   )}
                 </Field>
               )}
@@ -247,17 +279,25 @@ export default function FormRhfComplex() {
                         />
                         <FieldContent>
                           <FieldLabel htmlFor={`form-rhf-complex-${addon.id}`}>
-                            {addon.title}
+                            {t(addon.titleKey)}
                           </FieldLabel>
                           <FieldDescription>
-                            {addon.description}
+                            {t(addon.descriptionKey)}
                           </FieldDescription>
                         </FieldContent>
                       </Field>
                     ))}
                   </FieldGroup>
                   {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
+                    <FieldError
+                      errors={[
+                        fieldState.error
+                          ? {
+                              message: copyText(fieldState.error.message ?? ""),
+                            }
+                          : undefined,
+                      ]}
+                    />
                   )}
                 </FieldSet>
               )}
@@ -287,7 +327,15 @@ export default function FormRhfComplex() {
                     aria-invalid={fieldState.invalid}
                   />
                   {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
+                    <FieldError
+                      errors={[
+                        fieldState.error
+                          ? {
+                              message: copyText(fieldState.error.message ?? ""),
+                            }
+                          : undefined,
+                      ]}
+                    />
                   )}
                 </Field>
               )}

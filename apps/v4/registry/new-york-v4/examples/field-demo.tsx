@@ -137,7 +137,7 @@ export default function FieldDemo() {
                 </FieldLabel>
                 <Textarea
                   id="checkout-7j9-optional-comments"
-                  placeholder="Add any additional comments"
+                  placeholder={t("examples.field.addAnyAdditionalComments")}
                   className="resize-none"
                 />
               </Field>

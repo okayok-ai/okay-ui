@@ -1,13 +1,13 @@
 "use client"
 
 /* eslint-disable react/no-children-prop */
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
 import { useForm } from "@tanstack/react-form"
 import { toast } from "sonner"
 import * as z from "zod"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import { Card, CardContent, CardFooter } from "@/registry/new-york-v4/ui/card"
 import { Checkbox } from "@/registry/new-york-v4/ui/checkbox"
@@ -39,18 +39,18 @@ import { Switch } from "@/registry/new-york-v4/ui/switch"
 const addons = [
   {
     id: "analytics",
-    title: "Analytics",
-    description: "Advanced analytics and reporting",
+    titleKey: "examples.analytics",
+    descriptionKey: "examples.form.addonAnalyticsDescription",
   },
   {
     id: "backup",
-    title: "Backup",
-    description: "Automated daily backups",
+    titleKey: "examples.form.addonBackupTitle",
+    descriptionKey: "examples.form.addonBackupDescription",
   },
   {
     id: "support",
-    title: "Priority Support",
-    description: "24/7 premium customer support",
+    titleKey: "ui.invoice.prioritySupport",
+    descriptionKey: "examples.form.addonSupportDescription",
   },
 ] as const
 
@@ -83,6 +83,7 @@ const formSchema = z.object({
 
 export default function FormTanstackComplex() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm({
     defaultValues: {
@@ -95,7 +96,7 @@ export default function FormTanstackComplex() {
       onSubmit: formSchema,
     },
     onSubmit: async ({ value }) => {
-      toast("You submitted the following values:", {
+      toast(t("examples.form.submittedValues"), {
         description: (
           <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
             <code>{JSON.stringify(value, null, 2)}</code>
@@ -147,7 +148,9 @@ export default function FormTanstackComplex() {
                           <FieldContent>
                             <FieldTitle>{t("visitor.basic")}</FieldTitle>
                             <FieldDescription>
-                              {t("examples.questionnaire.individualsSmallTeams")}
+                              {t(
+                                "examples.questionnaire.individualsSmallTeams"
+                              )}
                             </FieldDescription>
                           </FieldContent>
                           <RadioGroupItem
@@ -163,7 +166,9 @@ export default function FormTanstackComplex() {
                           data-invalid={isInvalid}
                         >
                           <FieldContent>
-                            <FieldTitle>{t("examples.radioGroup.pro")}</FieldTitle>
+                            <FieldTitle>
+                              {t("examples.radioGroup.pro")}
+                            </FieldTitle>
                             <FieldDescription>
                               {t("visitor.forBusinessesWithHigherDemands")}
                             </FieldDescription>
@@ -177,7 +182,11 @@ export default function FormTanstackComplex() {
                       </FieldLabel>
                     </RadioGroup>
                     {isInvalid && (
-                      <FieldError errors={field.state.meta.errors} />
+                      <FieldError
+                        errors={field.state.meta.errors.map((error) => ({
+                          message: copyText(error?.message ?? ""),
+                        }))}
+                      />
                     )}
                   </FieldSet>
                 )
@@ -191,7 +200,9 @@ export default function FormTanstackComplex() {
                   field.state.meta.isTouched && !field.state.meta.isValid
                 return (
                   <Field data-invalid={isInvalid}>
-                    <FieldLabel htmlFor={field.name}>{t("visitor.billingPeriod")}</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>
+                      {t("visitor.billingPeriod")}
+                    </FieldLabel>
                     <Select
                       name={field.name}
                       value={field.state.value}
@@ -199,18 +210,26 @@ export default function FormTanstackComplex() {
                       aria-invalid={isInvalid}
                     >
                       <SelectTrigger id={field.name}>
-                        <SelectValue placeholder="Select" />
+                        <SelectValue placeholder={t("ui.select")} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="monthly">{t("visitor.monthly")}</SelectItem>
-                        <SelectItem value="yearly">{t("visitor.yearly")}</SelectItem>
+                        <SelectItem value="monthly">
+                          {t("visitor.monthly")}
+                        </SelectItem>
+                        <SelectItem value="yearly">
+                          {t("visitor.yearly")}
+                        </SelectItem>
                       </SelectContent>
                     </Select>
                     <FieldDescription>
                       {t("visitor.chooseHowOftenYouWantTo")}
                     </FieldDescription>
                     {isInvalid && (
-                      <FieldError errors={field.state.meta.errors} />
+                      <FieldError
+                        errors={field.state.meta.errors.map((error) => ({
+                          message: copyText(error?.message ?? ""),
+                        }))}
+                      />
                     )}
                   </Field>
                 )
@@ -256,17 +275,21 @@ export default function FormTanstackComplex() {
                           />
                           <FieldContent>
                             <FieldLabel htmlFor={addon.id}>
-                              {addon.title}
+                              {t(addon.titleKey)}
                             </FieldLabel>
                             <FieldDescription>
-                              {addon.description}
+                              {t(addon.descriptionKey)}
                             </FieldDescription>
                           </FieldContent>
                         </Field>
                       ))}
                     </FieldGroup>
                     {isInvalid && (
-                      <FieldError errors={field.state.meta.errors} />
+                      <FieldError
+                        errors={field.state.meta.errors.map((error) => ({
+                          message: copyText(error?.message ?? ""),
+                        }))}
+                      />
                     )}
                   </FieldSet>
                 )
@@ -296,7 +319,11 @@ export default function FormTanstackComplex() {
                       aria-invalid={isInvalid}
                     />
                     {isInvalid && (
-                      <FieldError errors={field.state.meta.errors} />
+                      <FieldError
+                        errors={field.state.meta.errors.map((error) => ({
+                          message: copyText(error?.message ?? ""),
+                        }))}
+                      />
                     )}
                   </Field>
                 )

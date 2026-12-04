@@ -1,8 +1,9 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { CircleCheckIcon } from "lucide-react"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Badge } from "@/styles/base-rhea/ui/badge"
 import {
   Trace,
@@ -25,7 +26,9 @@ export function SubagentDetails() {
             <TraceIcon>
               <CircleCheckIcon />
             </TraceIcon>
-            <TraceTitle>{t("examples.subagent.ranTheResearchAgent")}</TraceTitle>
+            <TraceTitle>
+              {t("examples.subagent.ranTheResearchAgent")}
+            </TraceTitle>
             <TraceDescription>48s</TraceDescription>
           </TraceLine>
         </TraceCollapsibleTrigger>
@@ -49,7 +52,9 @@ export function SubagentDetails() {
                 <CircleCheckIcon />
               </TraceIcon>
               <TraceTitle>
-                Ran sed -n 13,15p scripts/optimize-images.ts
+                {fillMessage(t("examples.trace.ranCommand"), {
+                  command: "sed -n 13,15p scripts/optimize-images.ts",
+                })}
               </TraceTitle>
             </TraceLine>
           </Trace>

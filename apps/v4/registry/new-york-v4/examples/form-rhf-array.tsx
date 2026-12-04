@@ -1,6 +1,5 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { XIcon } from "lucide-react"
@@ -8,6 +7,8 @@ import { Controller, useFieldArray, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import * as z from "zod"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Card,
@@ -46,6 +47,7 @@ const formSchema = z.object({
 
 export default function FormRhfArray() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -60,7 +62,7 @@ export default function FormRhfArray() {
   })
 
   function onSubmit(data: z.infer<typeof formSchema>) {
-    toast("You submitted the following values:", {
+    toast(t("examples.form.submittedValues"), {
       description: (
         <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
           <code>{JSON.stringify(data, null, 2)}</code>
@@ -80,12 +82,16 @@ export default function FormRhfArray() {
     <Card className="w-full sm:max-w-md">
       <CardHeader className="border-b">
         <CardTitle>{t("visitor.contactEmails")}</CardTitle>
-        <CardDescription>{t("visitor.manageYourContactEmailAddresses")}</CardDescription>
+        <CardDescription>
+          {t("visitor.manageYourContactEmailAddresses")}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <form id="form-rhf-array" onSubmit={form.handleSubmit(onSubmit)}>
           <FieldSet className="gap-4">
-            <FieldLegend variant="label">{t("visitor.emailAddresses")}</FieldLegend>
+            <FieldLegend variant="label">
+              {t("visitor.emailAddresses")}
+            </FieldLegend>
             <FieldDescription>
               {t("visitor.addUpTo5EmailAddresses")}
             </FieldDescription>
@@ -125,7 +131,17 @@ export default function FormRhfArray() {
                           )}
                         </InputGroup>
                         {fieldState.invalid && (
-                          <FieldError errors={[fieldState.error]} />
+                          <FieldError
+                            errors={[
+                              fieldState.error
+                                ? {
+                                    message: copyText(
+                                      fieldState.error.message ?? ""
+                                    ),
+                                  }
+                                : undefined,
+                            ]}
+                          />
                         )}
                       </FieldContent>
                     </Field>
@@ -143,7 +159,15 @@ export default function FormRhfArray() {
               </Button>
             </FieldGroup>
             {form.formState.errors.emails?.root && (
-              <FieldError errors={[form.formState.errors.emails.root]} />
+              <FieldError
+                errors={[
+                  {
+                    message: copyText(
+                      form.formState.errors.emails.root.message ?? ""
+                    ),
+                  },
+                ]}
+              />
             )}
           </FieldSet>
         </form>

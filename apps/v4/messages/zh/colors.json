@@ -1,4 +1,5 @@
 {
   "colors.title": "各种格式的 Tailwind 颜色",
-  "colors.description": "完整的 Tailwind 调色板，涵盖 HEX、RGB、HSL、CSS 变量和类名。可直接复制到你的项目中。"
+  "colors.description": "完整的 Tailwind 调色板，涵盖 HEX、RGB、HSL、CSS 变量和类名。可直接复制到你的项目中。",
+  "colors.copiedToClipboard": "已将 {value} 复制到剪贴板。"
 }

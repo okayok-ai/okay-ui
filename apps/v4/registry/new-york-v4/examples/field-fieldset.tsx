@@ -23,8 +23,14 @@ export default function FieldFieldset() {
         </FieldDescription>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="street">{t("examples.field.streetAddress")}</FieldLabel>
-            <Input id="street" type="text" placeholder="123 Main St" />
+            <FieldLabel htmlFor="street">
+              {t("examples.field.streetAddress")}
+            </FieldLabel>
+            <Input
+              id="street"
+              type="text"
+              placeholder={t("examples.field.streetAddressPlaceholder")}
+            />
           </Field>
           <div className="grid grid-cols-2 gap-4">
             <Field>
@@ -32,7 +38,9 @@ export default function FieldFieldset() {
               <Input id="city" type="text" placeholder="New York" />
             </Field>
             <Field>
-              <FieldLabel htmlFor="zip">{t("examples.field.postalCode")}</FieldLabel>
+              <FieldLabel htmlFor="zip">
+                {t("examples.field.postalCode")}
+              </FieldLabel>
               <Input id="zip" type="text" placeholder="90502" />
             </Field>
           </div>

@@ -1,6 +1,5 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   FrameIcon,
   LifeBuoyIcon,
@@ -9,6 +8,8 @@ import {
   SendIcon,
 } from "lucide-react"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Sidebar,
   SidebarContent,
@@ -51,6 +52,7 @@ const projects = [
 
 export default function AppSidebar() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   return (
     <SidebarProvider>
@@ -65,7 +67,7 @@ export default function AppSidebar() {
                     <SidebarMenuButton asChild>
                       <a href={project.url}>
                         <project.icon />
-                        <span>{project.name}</span>
+                        <span>{copyText(project.name)}</span>
                       </a>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

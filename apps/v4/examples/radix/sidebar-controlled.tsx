@@ -1,6 +1,5 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   FrameIcon,
@@ -12,6 +11,8 @@ import {
   SendIcon,
 } from "lucide-react"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-nova/ui/button"
 import {
   Sidebar,
@@ -56,6 +57,7 @@ const projects = [
 
 export default function AppSidebar() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const [open, setOpen] = React.useState(true)
 
@@ -72,7 +74,7 @@ export default function AppSidebar() {
                     <SidebarMenuButton asChild>
                       <a href={project.url}>
                         <project.icon />
-                        <span>{project.name}</span>
+                        <span>{copyText(project.name)}</span>
                       </a>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -90,7 +92,11 @@ export default function AppSidebar() {
             variant="ghost"
           >
             {open ? <PanelLeftCloseIcon /> : <PanelLeftOpenIcon />}
-            <span>{open ? "Close" : "Open"} Sidebar</span>
+            <span>
+              {open
+                ? t("examples.sidebar.closeSidebar")
+                : t("examples.sidebar.openSidebar")}
+            </span>
           </Button>
         </header>
       </SidebarInset>

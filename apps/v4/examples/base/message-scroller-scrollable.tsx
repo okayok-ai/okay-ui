@@ -1,7 +1,7 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
-
 import { MessageAnimated } from "@/components/message-animated"
 import {
   Card,
@@ -22,15 +22,12 @@ import {
 
 const messages = Array.from({ length: 12 }, (_, index) => ({
   id: `scrollable-${index + 1}`,
+  index,
   role: index % 2 === 0 ? "user" : "assistant",
-  text:
-    index % 2 === 0
-      ? `Review scroll checkpoint ${index + 1}.`
-      : `Checkpoint ${index + 1} is synced. The scrollable hook updates as the viewport moves.\n\nWhen the reader is at the first message, the footer should only point them down. Once they move into the middle of the transcript, it should explain that both directions are available.\n\nAt the latest message, the footer should switch again and only point them back up.`,
 })) satisfies Array<{
   id: string
+  index: number
   role: "user" | "assistant"
-  text: string
 }>
 
 export function MessageScrollerScrollable() {
@@ -66,10 +63,23 @@ export function MessageScrollerScrollable() {
 }
 
 function Transcript() {
+  const { t } = useTranslations()
+
   return messages.map((message) => (
     <MessageAnimated
       key={message.id}
-      message={message}
+      message={{
+        id: message.id,
+        role: message.role,
+        text: fillMessage(
+          t(
+            message.role === "user"
+              ? "examples.messageScroller.reviewScrollCheckpoint"
+              : "examples.messageScroller.checkpointSynced"
+          ),
+          { count: message.index + 1 }
+        ),
+      }}
       scrollAnchor={message.role === "user"}
       userVariant="muted"
       assistantVariant="ghost"

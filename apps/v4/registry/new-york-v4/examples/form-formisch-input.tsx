@@ -1,12 +1,13 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Form, Field as FormischField, reset, useForm } from "@formisch/react"
 import type { SubmitHandler } from "@formisch/react"
 import { toast } from "sonner"
 import * as v from "valibot"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Card,
@@ -39,6 +40,7 @@ const FormSchema = v.object({
 
 export default function FormFormischInput() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm({
     schema: FormSchema,
@@ -48,7 +50,7 @@ export default function FormFormischInput() {
   })
 
   const handleSubmit: SubmitHandler<typeof FormSchema> = (output) => {
-    toast("You submitted the following values:", {
+    toast(t("examples.form.submittedValues"), {
       description: (
         <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
           <code>{JSON.stringify(output, null, 2)}</code>
@@ -94,7 +96,9 @@ export default function FormFormischInput() {
                   </FieldDescription>
                   {field.errors && (
                     <FieldError
-                      errors={field.errors.map((message) => ({ message }))}
+                      errors={field.errors.map((message) => ({
+                        message: copyText(message),
+                      }))}
                     />
                   )}
                 </Field>

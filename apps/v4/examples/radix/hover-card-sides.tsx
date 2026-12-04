@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-nova/ui/button"
 import {
@@ -18,13 +19,19 @@ export function HoverCardSides() {
         <HoverCard key={side} openDelay={100} closeDelay={100}>
           <HoverCardTrigger asChild>
             <Button variant="outline" className="capitalize">
-              {side}
+              {t(`examples.side.${side}`)}
             </Button>
           </HoverCardTrigger>
           <HoverCardContent side={side}>
             <div className="flex flex-col gap-1">
-              <h4 className="font-medium">{t("examples.hoverCard.hoverCard")}</h4>
-              <p>This hover card appears on the {side} side of the trigger.</p>
+              <h4 className="font-medium">
+                {t("examples.hoverCard.hoverCard")}
+              </h4>
+              <p>
+                {fillMessage(t("examples.hoverCard.appearsOnSide"), {
+                  side: t(`examples.side.${side}`),
+                })}
+              </p>
             </div>
           </HoverCardContent>
         </HoverCard>

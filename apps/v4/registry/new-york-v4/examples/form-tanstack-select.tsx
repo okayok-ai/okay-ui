@@ -1,12 +1,12 @@
 "use client"
 
 /* eslint-disable react/no-children-prop */
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import { useForm } from "@tanstack/react-form"
 import { toast } from "sonner"
 import * as z from "zod"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Card,
@@ -34,13 +34,13 @@ import {
 } from "@/registry/new-york-v4/ui/select"
 
 const spokenLanguages = [
-  { label: "English", value: "en" },
-  { label: "Spanish", value: "es" },
-  { label: "French", value: "fr" },
-  { label: "German", value: "de" },
-  { label: "Italian", value: "it" },
-  { label: "Chinese", value: "zh" },
-  { label: "Japanese", value: "ja" },
+  { labelKey: "examples.language.english", value: "en" },
+  { labelKey: "examples.language.spanish", value: "es" },
+  { labelKey: "examples.language.french", value: "fr" },
+  { labelKey: "examples.language.german", value: "de" },
+  { labelKey: "examples.language.italian", value: "it" },
+  { labelKey: "examples.language.chinese", value: "zh" },
+  { labelKey: "examples.language.japanese", value: "ja" },
 ] as const
 
 const formSchema = z.object({
@@ -55,6 +55,7 @@ const formSchema = z.object({
 
 export default function FormTanstackSelect() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm({
     defaultValues: {
@@ -64,7 +65,7 @@ export default function FormTanstackSelect() {
       onSubmit: formSchema,
     },
     onSubmit: async ({ value }) => {
-      toast("You submitted the following values:", {
+      toast(t("examples.form.submittedValues"), {
         description: (
           <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
             <code>{JSON.stringify(value, null, 2)}</code>
@@ -113,7 +114,11 @@ export default function FormTanstackSelect() {
                         {t("visitor.forBestResultsSelectTheLanguage")}
                       </FieldDescription>
                       {isInvalid && (
-                        <FieldError errors={field.state.meta.errors} />
+                        <FieldError
+                          errors={field.state.meta.errors.map((error) => ({
+                            message: copyText(error?.message ?? ""),
+                          }))}
+                        />
                       )}
                     </FieldContent>
                     <Select
@@ -126,17 +131,19 @@ export default function FormTanstackSelect() {
                         aria-invalid={isInvalid}
                         className="min-w-[120px]"
                       >
-                        <SelectValue placeholder="Select" />
+                        <SelectValue placeholder={t("ui.select")} />
                       </SelectTrigger>
                       <SelectContent position="item-aligned">
-                        <SelectItem value="auto">{t("visitor.auto")}</SelectItem>
+                        <SelectItem value="auto">
+                          {t("visitor.auto")}
+                        </SelectItem>
                         <SelectSeparator />
                         {spokenLanguages.map((language) => (
                           <SelectItem
                             key={language.value}
                             value={language.value}
                           >
-                            {language.label}
+                            {t(language.labelKey)}
                           </SelectItem>
                         ))}
                       </SelectContent>

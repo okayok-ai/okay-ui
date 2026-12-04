@@ -1,12 +1,13 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Form, Field as FormischField, reset, useForm } from "@formisch/react"
 import type { SubmitHandler } from "@formisch/react"
 import { toast } from "sonner"
 import * as v from "valibot"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Card,
@@ -31,11 +32,11 @@ import {
 const tasks = [
   {
     id: "push",
-    label: "Push notifications",
+    labelKey: "visitor.pushNotifications",
   },
   {
     id: "email",
-    label: "Email notifications",
+    labelKey: "visitor.emailNotifications",
   },
 ] as const
 
@@ -53,6 +54,7 @@ const FormSchema = v.object({
 
 export default function FormFormischCheckbox() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm({
     schema: FormSchema,
@@ -63,7 +65,7 @@ export default function FormFormischCheckbox() {
   })
 
   const handleSubmit: SubmitHandler<typeof FormSchema> = (output) => {
-    toast("You submitted the following values:", {
+    toast(t("examples.form.submittedValues"), {
       description: (
         <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
           <code>{JSON.stringify(output, null, 2)}</code>
@@ -83,7 +85,9 @@ export default function FormFormischCheckbox() {
     <Card className="w-full sm:max-w-md">
       <CardHeader>
         <CardTitle>{t("examples.notifications")}</CardTitle>
-        <CardDescription>{t("visitor.manageYourNotificationPreferences")}</CardDescription>
+        <CardDescription>
+          {t("visitor.manageYourNotificationPreferences")}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <Form of={form} id="form-formisch-checkbox" onSubmit={handleSubmit}>
@@ -92,7 +96,9 @@ export default function FormFormischCheckbox() {
               {(field) => (
                 <div>
                   <FieldSet data-invalid={field.errors !== null}>
-                    <FieldLegend variant="label">{t("examples.field.responses")}</FieldLegend>
+                    <FieldLegend variant="label">
+                      {t("examples.field.responses")}
+                    </FieldLegend>
                     <FieldDescription>
                       {t("visitor.getNotifiedForRequestsThatTake")}
                     </FieldDescription>
@@ -117,7 +123,9 @@ export default function FormFormischCheckbox() {
                   </FieldSet>
                   {field.errors && (
                     <FieldError
-                      errors={field.errors.map((message) => ({ message }))}
+                      errors={field.errors.map((message) => ({
+                        message: copyText(message),
+                      }))}
                     />
                   )}
                 </div>
@@ -128,7 +136,9 @@ export default function FormFormischCheckbox() {
               {(field) => (
                 <FieldGroup>
                   <FieldSet data-invalid={field.errors !== null}>
-                    <FieldLegend variant="label">{t("pages.tasks")}</FieldLegend>
+                    <FieldLegend variant="label">
+                      {t("pages.tasks")}
+                    </FieldLegend>
                     <FieldDescription>
                       {t("visitor.getNotifiedWhenTasksYouVe")}
                     </FieldDescription>
@@ -159,7 +169,7 @@ export default function FormFormischCheckbox() {
                               htmlFor={`form-formisch-checkbox-${task.id}`}
                               className="font-normal"
                             >
-                              {task.label}
+                              {t(task.labelKey)}
                             </FieldLabel>
                           </Field>
                         )
@@ -168,7 +178,9 @@ export default function FormFormischCheckbox() {
                   </FieldSet>
                   {field.errors && (
                     <FieldError
-                      errors={field.errors.map((message) => ({ message }))}
+                      errors={field.errors.map((message) => ({
+                        message: copyText(message),
+                      }))}
                     />
                   )}
                 </FieldGroup>

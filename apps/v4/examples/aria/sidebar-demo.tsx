@@ -1,6 +1,5 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   AudioWaveform,
@@ -27,6 +26,8 @@ import {
   Trash2,
 } from "lucide-react"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Avatar,
   AvatarFallback,
@@ -197,6 +198,31 @@ const data = {
   ],
 }
 
+// Sample labels that are not in the shared copy set, mapped to catalog keys.
+const labelKeys: Record<string, string> = {
+  "Acme Inc": "examples.sidebar.acmeInc",
+  "Acme Corp.": "examples.sidebar.acmeCorp",
+  "Evil Corp.": "examples.sidebar.evilCorp",
+  Enterprise: "examples.plan.enterprise",
+  Startup: "examples.sidebar.startup",
+  Free: "examples.sidebar.free",
+  Genesis: "examples.sidebar.genesis",
+  Quantum: "examples.sidebar.quantum",
+  Limits: "examples.sidebar.limits",
+}
+
+function useLocalizedLabels() {
+  const { t } = useTranslations()
+  const copyText = useCopy()
+
+  function label(text: string) {
+    const key = labelKeys[text]
+    return key ? t(key) : copyText(text)
+  }
+
+  return { t, label }
+}
+
 function TeamSwitcher({
   teams,
 }: {
@@ -206,7 +232,7 @@ function TeamSwitcher({
     plan: string
   }[]
 }) {
-  const { t } = useTranslations()
+  const { t, label } = useLocalizedLabels()
 
   const { isMobile } = useSidebar()
   const [activeTeam, setActiveTeam] = React.useState(teams[0])
@@ -227,8 +253,10 @@ function TeamSwitcher({
               <activeTeam.logo className="size-4" />
             </div>
             <div className="grid flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-medium">{activeTeam.name}</span>
-              <span className="truncate text-xs">{activeTeam.plan}</span>
+              <span className="truncate font-medium">
+                {label(activeTeam.name)}
+              </span>
+              <span className="truncate text-xs">{label(activeTeam.plan)}</span>
             </div>
             <ChevronsUpDown className="ml-auto" />
           </SidebarMenuButton>
@@ -250,7 +278,7 @@ function TeamSwitcher({
                   <div className="flex size-6 items-center justify-center rounded-md border">
                     <team.logo className="size-3.5 shrink-0" />
                   </div>
-                  {team.name}
+                  {label(team.name)}
                   <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
                 </DropdownMenuItem>
               ))}
@@ -287,7 +315,7 @@ function NavMain({
     }[]
   }[]
 }) {
-  const { t } = useTranslations()
+  const { t, label } = useLocalizedLabels()
 
   return (
     <SidebarGroup>
@@ -300,9 +328,9 @@ function NavMain({
             className="group/collapsible"
           >
             <SidebarMenuItem>
-              <SidebarMenuButton slot="trigger" tooltip={item.title}>
+              <SidebarMenuButton slot="trigger" tooltip={label(item.title)}>
                 {item.icon && <item.icon />}
-                <span>{item.title}</span>
+                <span>{label(item.title)}</span>
                 <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
               </SidebarMenuButton>
               <CollapsibleContent>
@@ -310,7 +338,7 @@ function NavMain({
                   {item.items?.map((subItem) => (
                     <SidebarMenuSubItem key={subItem.title}>
                       <SidebarMenuSubButton href={subItem.url}>
-                        <span>{subItem.title}</span>
+                        <span>{label(subItem.title)}</span>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                   ))}
@@ -334,6 +362,7 @@ function NavProjects({
   }[]
 }) {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const { isMobile } = useSidebar()
 
@@ -345,7 +374,7 @@ function NavProjects({
           <SidebarMenuItem key={item.name}>
             <SidebarMenuButton href={item.url}>
               <item.icon />
-              <span>{item.name}</span>
+              <span>{copyText(item.name)}</span>
             </SidebarMenuButton>
             <DropdownMenuTrigger>
               <SidebarMenuAction showOnHover>
@@ -445,19 +474,23 @@ function NavUser({
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <BadgeCheck />
-                {t("examples.account")}</DropdownMenuItem>
+                {t("examples.account")}
+              </DropdownMenuItem>
               <DropdownMenuItem>
                 <CreditCard />
-                {t("examples.billing")}</DropdownMenuItem>
+                {t("examples.billing")}
+              </DropdownMenuItem>
               <DropdownMenuItem>
                 <Bell />
-                {t("examples.notifications")}</DropdownMenuItem>
+                {t("examples.notifications")}
+              </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <LogOut />
-                {t("examples.logOut")}</DropdownMenuItem>
+                {t("examples.logOut")}
+              </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenu>
         </DropdownMenuTrigger>

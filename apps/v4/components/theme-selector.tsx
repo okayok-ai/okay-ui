@@ -18,6 +18,17 @@ import {
 
 import { CopyCodeButton } from "./theme-customizer"
 
+const THEME_LABEL_KEYS: Record<string, string> = {
+  blue: "theme.blue",
+  green: "theme.green",
+  neutral: "sera.theme.neutral",
+  orange: "theme.orange",
+  red: "theme.red",
+  rose: "theme.rose",
+  violet: "theme.violet",
+  yellow: "theme.yellow",
+}
+
 export function ThemeSelector({ className }: React.ComponentProps<"div">) {
   const { activeTheme, setActiveTheme } = useThemeConfig()
   const { t } = useTranslations()
@@ -25,7 +36,9 @@ export function ThemeSelector({ className }: React.ComponentProps<"div">) {
   const value = activeTheme === "default" ? "neutral" : activeTheme
 
   const items = THEMES.map((theme) => ({
-    label: theme.label,
+    label: THEME_LABEL_KEYS[theme.name]
+      ? t(THEME_LABEL_KEYS[theme.name])
+      : theme.label,
     value: theme.name,
   }))
 

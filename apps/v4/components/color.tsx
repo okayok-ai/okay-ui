@@ -5,10 +5,13 @@ import { toast } from "sonner"
 
 import { type Color } from "@/lib/colors"
 import { trackEvent } from "@/lib/events"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useColors } from "@/hooks/use-colors"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 
 export function Color({ color }: { color: Color }) {
+  const { t } = useTranslations()
   const { format, setLastCopied, lastCopied } = useColors()
   const { isCopied, copyToClipboard } = useCopyToClipboard({ timeout: 0 })
 
@@ -34,7 +37,11 @@ export function Color({ color }: { color: Color }) {
           },
         })
         setLastCopied(color[format])
-        toast.success(`Copied ${color[format]} to clipboard.`)
+        toast.success(
+          fillMessage(t("colors.copiedToClipboard"), {
+            value: color[format],
+          })
+        )
       }}
     >
       {isCopied ? (

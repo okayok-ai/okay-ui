@@ -75,5 +75,11 @@
   "create.laravel": "Laravel",
   "create.reactRouter": "React Router",
   "create.astro": "Astro",
-  "create.openDocs": "打开文档"
+  "create.openDocs": "打开文档",
+  "create.bold": "醒目",
+  "create.large": "大",
+  "create.medium": "中",
+  "create.none": "无",
+  "create.small": "小",
+  "create.subtle": "淡雅"
 }

@@ -595,5 +595,8 @@
   "visitor.languageOptionEn": "English",
   "visitor.languageOptionZh": "中文",
   "visitor.languageOptionAr": "Arabic (العربية)",
-  "visitor.languageOptionHe": "Hebrew (עברית)"
+  "visitor.languageOptionHe": "Hebrew (עברית)",
+  "visitor.codeReviewContext": "with full codebase context to catch",
+  "visitor.hardToFind": "hard-to-find",
+  "visitor.productionContext": "for production issues with deployment context."
 }

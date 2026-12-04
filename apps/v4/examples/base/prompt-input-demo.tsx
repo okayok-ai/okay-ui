@@ -1,8 +1,5 @@
 "use client"
 
-import { fillMessage } from "@/lib/i18n/messages"
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
 import {
   ArrowUpIcon,
@@ -12,6 +9,8 @@ import {
   XIcon,
 } from "lucide-react"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Attachment,
   AttachmentAction,
@@ -62,9 +61,9 @@ const providers = [
 const models = providers.flatMap((provider) => provider.models)
 
 const efforts = [
-  { id: "low", name: "Low" },
-  { id: "medium", name: "Medium" },
-  { id: "high", name: "High" },
+  { id: "low", labelKey: "examples.radio.low" },
+  { id: "medium", labelKey: "examples.shared.medium" },
+  { id: "high", labelKey: "examples.radio.high" },
 ]
 
 export function PromptInputDemo() {
@@ -129,7 +128,9 @@ export function PromptInputDemo() {
                   </AttachmentContent>
                   <AttachmentActions>
                     <AttachmentAction
-                      aria-label={fillMessage(t("examples.attachment.remove"), { name: file.name })}
+                      aria-label={fillMessage(t("examples.attachment.remove"), {
+                        name: file.name,
+                      })}
                       onClick={() =>
                         setFiles((current) =>
                           current.filter((item) => item.id !== file.id)
@@ -171,7 +172,9 @@ export function PromptInputDemo() {
                   <InputGroupButton
                     size="sm"
                     variant="outline"
-                    aria-label={fillMessage(t("examples.model.modelLabel"), { name: currentModel.name })}
+                    aria-label={fillMessage(t("examples.model.modelLabel"), {
+                      name: currentModel.name,
+                    })}
                     className="ml-auto"
                   />
                 }
@@ -207,12 +210,16 @@ export function PromptInputDemo() {
                   <InputGroupButton
                     size="sm"
                     variant="outline"
-                    aria-label={fillMessage(t("examples.model.effortLabel"), { name: currentEffort.name })}
+                    aria-label={fillMessage(t("examples.model.effortLabel"), {
+                      name: t(currentEffort.labelKey),
+                    })}
                   />
                 }
               >
-                <span className="text-muted-foreground">{t("examples.effort")}</span>
-                {currentEffort.name}
+                <span className="text-muted-foreground">
+                  {t("examples.effort")}
+                </span>
+                {t(currentEffort.labelKey)}
                 <ChevronDownIcon />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-36">
@@ -228,7 +235,7 @@ export function PromptInputDemo() {
                         value={item.id}
                         closeOnClick
                       >
-                        {item.name}
+                        {t(item.labelKey)}
                       </DropdownMenuRadioItem>
                     ))}
                   </DropdownMenuRadioGroup>

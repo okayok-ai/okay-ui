@@ -1,11 +1,10 @@
 "use client"
 
-import { fillMessage } from "@/lib/i18n/messages"
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
 import { ArrowUpIcon, ChevronDownIcon, PlusIcon } from "lucide-react"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -43,9 +42,9 @@ const providers = [
 const models = providers.flatMap((provider) => provider.models)
 
 const efforts = [
-  { id: "low", name: "Low" },
-  { id: "medium", name: "Medium" },
-  { id: "high", name: "High" },
+  { id: "low", labelKey: "examples.radio.low" },
+  { id: "medium", labelKey: "examples.shared.medium" },
+  { id: "high", labelKey: "examples.radio.high" },
 ]
 
 export function ModelSelectorDemo() {
@@ -100,7 +99,9 @@ export function ModelSelectorDemo() {
                   <InputGroupButton
                     size="sm"
                     variant="outline"
-                    aria-label={fillMessage(t("examples.model.modelLabel"), { name: currentModel.name })}
+                    aria-label={fillMessage(t("examples.model.modelLabel"), {
+                      name: currentModel.name,
+                    })}
                     className="ml-auto"
                   />
                 }
@@ -136,12 +137,16 @@ export function ModelSelectorDemo() {
                   <InputGroupButton
                     size="sm"
                     variant="outline"
-                    aria-label={fillMessage(t("examples.model.effortLabel"), { name: currentEffort.name })}
+                    aria-label={fillMessage(t("examples.model.effortLabel"), {
+                      name: t(currentEffort.labelKey),
+                    })}
                   />
                 }
               >
-                <span className="text-muted-foreground">{t("examples.effort")}</span>
-                {currentEffort.name}
+                <span className="text-muted-foreground">
+                  {t("examples.effort")}
+                </span>
+                {t(currentEffort.labelKey)}
                 <ChevronDownIcon />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-36">
@@ -157,7 +162,7 @@ export function ModelSelectorDemo() {
                         value={item.id}
                         closeOnClick
                       >
-                        {item.name}
+                        {t(item.labelKey)}
                       </DropdownMenuRadioItem>
                     ))}
                   </DropdownMenuRadioGroup>

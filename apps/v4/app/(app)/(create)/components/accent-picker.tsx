@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { MENU_ACCENTS, type MenuAccentValue } from "@/registry/config"
 import { LockButton } from "@/app/(app)/(create)/components/lock-button"
 import {
@@ -11,8 +12,16 @@ import {
   PickerTrigger,
 } from "@/app/(app)/(create)/components/picker"
 import { usePreviewOverride } from "@/app/(app)/(create)/components/preview-override"
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
+
+const MENU_ACCENT_LABEL_KEYS: Record<MenuAccentValue, string> = {
+  subtle: "create.subtle",
+  bold: "create.bold",
+}
+
+function menuAccentLabel(t: (key: string) => string, value: MenuAccentValue) {
+  return t(MENU_ACCENT_LABEL_KEYS[value])
+}
 
 export function MenuAccentPicker({
   isMobile,
@@ -44,7 +53,7 @@ export function MenuAccentPicker({
               {t("create.menuAccent")}
             </div>
             <div className="text-sm font-medium text-foreground">
-              {currentAccent?.label}
+              {currentAccent ? menuAccentLabel(t, currentAccent.value) : null}
             </div>
           </div>
           <div className="pointer-events-none absolute top-1/2 right-4 flex size-4 -translate-y-1/2 items-center justify-center text-base text-foreground select-none md:right-2.5">
@@ -107,7 +116,7 @@ export function MenuAccentPicker({
                       params.menuColor === "inverted-translucent")
                   }
                 >
-                  {accent.label}
+                  {menuAccentLabel(t, accent.value)}
                 </PickerRadioItem>
               ))}
             </PickerGroup>

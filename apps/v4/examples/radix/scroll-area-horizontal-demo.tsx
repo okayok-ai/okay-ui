@@ -1,6 +1,9 @@
+"use client"
+
 import * as React from "react"
 import Image from "next/image"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { ScrollArea, ScrollBar } from "@/styles/radix-nova/ui/scroll-area"
 
 export interface Artwork {
@@ -24,6 +27,11 @@ export const works: Artwork[] = [
 ]
 
 export function ScrollAreaHorizontalDemo() {
+  const { t } = useTranslations()
+  const [photoByBefore, photoByAfter] = t("examples.scrollArea.photoBy").split(
+    "{artist}"
+  )
+
   return (
     <ScrollArea className="w-96 rounded-md border whitespace-nowrap">
       <div className="flex w-max space-x-4 p-4">
@@ -32,17 +40,18 @@ export function ScrollAreaHorizontalDemo() {
             <div className="overflow-hidden rounded-md">
               <Image
                 src={artwork.art}
-                alt={`Photo by ${artwork.artist}`}
+                alt={`${photoByBefore}${artwork.artist}${photoByAfter}`}
                 className="aspect-[3/4] h-fit w-fit object-cover"
                 width={300}
                 height={400}
               />
             </div>
             <figcaption className="pt-2 text-xs text-muted-foreground">
-              Photo by{" "}
+              {photoByBefore}
               <span className="font-semibold text-foreground">
                 {artwork.artist}
               </span>
+              {photoByAfter}
             </figcaption>
           </figure>
         ))}

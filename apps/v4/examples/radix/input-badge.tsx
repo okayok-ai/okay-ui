@@ -11,7 +11,7 @@ export function InputBadge() {
   return (
     <Field>
       <FieldLabel htmlFor="input-badge">
-        Webhook URL{" "}
+        {t("examples.inputBadge.webhookUrl")}{" "}
         <Badge variant="secondary" className="ml-auto">
           {t("visitor.beta")}
         </Badge>

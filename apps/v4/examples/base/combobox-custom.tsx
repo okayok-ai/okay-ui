@@ -1,11 +1,9 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-
 import { useMemo } from "react"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
-
 import {
   Combobox,
   ComboboxContent,
@@ -75,7 +73,7 @@ const countries = [
 ]
 
 export function ComboboxWithCustomItems() {
-  const { locale, t } = useTranslations()
+  const { t } = useTranslations()
   const copyText = useCopy()
   const localizedCountries = useMemo(
     () =>
@@ -84,12 +82,14 @@ export function ComboboxWithCustomItems() {
         label: copyText(country.label),
         continent: copyText(country.continent),
       })),
-    [locale]
+    [copyText]
   )
   return (
     <Combobox
       items={localizedCountries.filter((country) => country.code !== "")}
-      itemToStringValue={(country: (typeof localizedCountries)[number]) => country.label}
+      itemToStringValue={(country: (typeof localizedCountries)[number]) =>
+        country.label
+      }
     >
       <ComboboxInput placeholder={t("examples.combobox.searchCountries")} />
       <ComboboxContent>

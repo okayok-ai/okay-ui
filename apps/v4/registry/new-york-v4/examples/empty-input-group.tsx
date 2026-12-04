@@ -1,8 +1,8 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { SearchIcon } from "lucide-react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Empty,
   EmptyContent,
@@ -30,7 +30,9 @@ export default function EmptyInputGroup() {
       </EmptyHeader>
       <EmptyContent>
         <InputGroup className="sm:w-3/4">
-          <InputGroupInput placeholder="Try searching for pages..." />
+          <InputGroupInput
+            placeholder={t("examples.empty.trySearchingForPages")}
+          />
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
@@ -39,7 +41,8 @@ export default function EmptyInputGroup() {
           </InputGroupAddon>
         </InputGroup>
         <EmptyDescription>
-          {t("visitor.needHelp")} <a href="#">{t("examples.empty.contactSupport")}</a>
+          {t("visitor.needHelp")}{" "}
+          <a href="#">{t("examples.empty.contactSupport")}</a>
         </EmptyDescription>
       </EmptyContent>
     </Empty>

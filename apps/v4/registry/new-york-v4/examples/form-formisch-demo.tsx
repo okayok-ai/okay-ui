@@ -1,12 +1,14 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { Form, Field as FormischField, reset, useForm } from "@formisch/react"
 import type { SubmitHandler } from "@formisch/react"
 import { toast } from "sonner"
 import * as v from "valibot"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Card,
@@ -46,6 +48,7 @@ const FormSchema = v.object({
 
 export default function BugReportForm() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm({
     schema: FormSchema,
@@ -56,7 +59,7 @@ export default function BugReportForm() {
   })
 
   const handleSubmit: SubmitHandler<typeof FormSchema> = (output) => {
-    toast("You submitted the following values:", {
+    toast(t("examples.form.submittedValues"), {
       description: (
         <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
           <code>{JSON.stringify(output, null, 2)}</code>
@@ -87,19 +90,21 @@ export default function BugReportForm() {
               {(field) => (
                 <Field data-invalid={field.errors !== null}>
                   <FieldLabel htmlFor="form-formisch-demo-title">
-                    Bug Title
+                    {t("examples.form.bugTitle")}
                   </FieldLabel>
                   <Input
                     {...field.props}
                     id="form-formisch-demo-title"
                     value={field.input ?? ""}
                     aria-invalid={field.errors !== null}
-                    placeholder="Login button not working on mobile"
+                    placeholder={t("examples.form.bugTitlePlaceholder")}
                     autoComplete="off"
                   />
                   {field.errors && (
                     <FieldError
-                      errors={field.errors.map((message) => ({ message }))}
+                      errors={field.errors.map((message) => ({
+                        message: copyText(message),
+                      }))}
                     />
                   )}
                 </Field>
@@ -116,14 +121,16 @@ export default function BugReportForm() {
                       {...field.props}
                       id="form-formisch-demo-description"
                       value={field.input ?? ""}
-                      placeholder="I'm having an issue with the login button on mobile."
+                      placeholder={t("examples.form.bugDescriptionPlaceholder")}
                       rows={6}
                       className="min-h-24 resize-none"
                       aria-invalid={field.errors !== null}
                     />
                     <InputGroupAddon align="block-end">
                       <InputGroupText className="tabular-nums">
-                        {(field.input ?? "").length}/100 characters
+                        {fillMessage(t("examples.form.charactersCount"), {
+                          count: (field.input ?? "").length,
+                        })}
                       </InputGroupText>
                     </InputGroupAddon>
                   </InputGroup>
@@ -132,7 +139,9 @@ export default function BugReportForm() {
                   </FieldDescription>
                   {field.errors && (
                     <FieldError
-                      errors={field.errors.map((message) => ({ message }))}
+                      errors={field.errors.map((message) => ({
+                        message: copyText(message),
+                      }))}
                     />
                   )}
                 </Field>

@@ -1,6 +1,5 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import {
   IconCheck,
@@ -9,6 +8,7 @@ import {
   IconStar,
 } from "@tabler/icons-react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import {
   InputGroup,
@@ -34,8 +34,8 @@ export default function InputGroupButtonExample() {
         <InputGroupInput placeholder="https://x.com/shadcn" readOnly />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
-            aria-label="Copy"
-            title="Copy"
+            aria-label={t("common.copy")}
+            title={t("common.copy")}
             size="icon-xs"
             onClick={() => {
               copyToClipboard("https://x.com/shadcn")
@@ -58,7 +58,9 @@ export default function InputGroupButtonExample() {
             align="start"
             className="flex flex-col gap-1 rounded-xl text-sm"
           >
-            <p className="font-medium">{t("examples.inputGroup.connectionIsNotSecure")}</p>
+            <p className="font-medium">
+              {t("examples.inputGroup.connectionIsNotSecure")}
+            </p>
             <p>{t("examples.inputGroup.enterAnySensitiveInformation")}</p>
           </PopoverContent>
         </Popover>
@@ -79,9 +81,11 @@ export default function InputGroupButtonExample() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Type to search..." />
+        <InputGroupInput placeholder={t("examples.input.typeToSearch")} />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton variant="secondary">{t("create.search")}</InputGroupButton>
+          <InputGroupButton variant="secondary">
+            {t("create.search")}
+          </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
     </div>

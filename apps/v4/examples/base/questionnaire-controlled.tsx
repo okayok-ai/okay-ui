@@ -1,10 +1,10 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
 import { toast } from "sonner"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Questionnaire,
   QuestionnaireActions,
@@ -26,27 +26,27 @@ const items = [
   { name: "output", required: true },
 ] as const
 
-const itemLabels: Record<string, string> = {
-  scope: "Change scope",
-  checks: "Verification",
-  output: "Final output",
+const itemLabelKeys: Record<string, string> = {
+  scope: "examples.questionnaire.changeScope",
+  checks: "examples.questionnaire.verificationLabel",
+  output: "examples.questionnaire.finalOutput",
 }
 
 const choiceKeyByField: Record<string, Record<string, string>> = {
   scope: {
-    "component": "visitor.onlyTheTargetComponent",
-    "tests": "visitor.componentAndRelatedTests",
-    "feature": "visitor.theCompleteFeatureArea",
+    component: "visitor.onlyTheTargetComponent",
+    tests: "visitor.componentAndRelatedTests",
+    feature: "visitor.theCompleteFeatureArea",
   },
   checks: {
-    "targeted": "examples.questionnaire.targetedTests",
-    "package": "visitor.packageTestsAndTypecheck",
-    "full": "visitor.fullWorkspaceVerification",
+    targeted: "examples.questionnaire.targetedTests",
+    package: "visitor.packageTestsAndTypecheck",
+    full: "visitor.fullWorkspaceVerification",
   },
   output: {
-    "summary": "visitor.conciseSummary",
-    "diff": "visitor.summaryWithChangedFiles",
-    "handoff": "visitor.detailedImplementationHandoff",
+    summary: "visitor.conciseSummary",
+    diff: "visitor.summaryWithChangedFiles",
+    handoff: "visitor.detailedImplementationHandoff",
   },
 }
 
@@ -62,7 +62,9 @@ function submittedChoice(
       const key = labels[item]
       return key ? [translate(key)] : [item]
     })
-    return picked.length > 0 ? picked.join("、") : translate("examples.questionnaire.none")
+    return picked.length > 0
+      ? picked.join("、")
+      : translate("examples.questionnaire.none")
   }
   if (typeof value !== "string" || value === "") {
     return translate("examples.questionnaire.none")
@@ -91,7 +93,9 @@ export function QuestionnaireControlled() {
         className="absolute end-0 top-0 text-sm text-muted-foreground"
         role="status"
       >
-        Current checkpoint: {itemLabels[item]}
+        {fillMessage(t("examples.questionnaire.currentCheckpoint"), {
+          name: t(itemLabelKeys[item]),
+        })}
       </p>
 
       <Questionnaire
@@ -101,10 +105,25 @@ export function QuestionnaireControlled() {
         onItemChange={setItem}
         onSubmit={handleSubmit}
       >
-        <QuestionnaireProgress />
+        <QuestionnaireProgress
+          render={(props, state) => {
+            const label = fillMessage(
+              t("ui.questionnaireProgress.checkpointOfTotal"),
+              { current: state.current, total: state.total }
+            )
+
+            return (
+              <div {...props} aria-valuetext={label}>
+                {label}
+              </div>
+            )
+          }}
+        />
 
         <QuestionnaireItem name="scope" required>
-          <QuestionnaireTitle>{t("examples.questionnaire.mayTheAgentChange")}</QuestionnaireTitle>
+          <QuestionnaireTitle>
+            {t("examples.questionnaire.mayTheAgentChange")}
+          </QuestionnaireTitle>
           <QuestionnaireDescription>
             {t("visitor.theHostStoresTheActiveCheckpoint")}
           </QuestionnaireDescription>
@@ -119,7 +138,9 @@ export function QuestionnaireControlled() {
               {t("visitor.theCompleteFeatureArea")}
             </QuestionnaireChoice>
           </QuestionnaireChoices>
-          <QuestionnaireError />
+          <QuestionnaireError>
+            {t("examples.questionnaire.chooseAnswerContinue")}
+          </QuestionnaireError>
         </QuestionnaireItem>
 
         <QuestionnaireItem name="checks" required>
@@ -137,12 +158,14 @@ export function QuestionnaireControlled() {
               {t("visitor.fullWorkspaceVerification")}
             </QuestionnaireChoice>
           </QuestionnaireChoices>
-          <QuestionnaireError />
+          <QuestionnaireError>
+            {t("examples.questionnaire.chooseAnswerContinue")}
+          </QuestionnaireError>
         </QuestionnaireItem>
 
         <QuestionnaireItem name="output" required>
           <QuestionnaireTitle>
-            What should the agent return when finished?
+            {t("examples.questionnaire.whatShouldTheAgentReturn")}
           </QuestionnaireTitle>
           <QuestionnaireChoices>
             <QuestionnaireChoice value="summary">
@@ -155,13 +178,19 @@ export function QuestionnaireControlled() {
               {t("visitor.detailedImplementationHandoff")}
             </QuestionnaireChoice>
           </QuestionnaireChoices>
-          <QuestionnaireError />
+          <QuestionnaireError>
+            {t("examples.questionnaire.chooseAnswerContinue")}
+          </QuestionnaireError>
         </QuestionnaireItem>
 
         <QuestionnaireActions>
-          <QuestionnairePrevious />
+          <QuestionnairePrevious>
+            {t("examples.previous")}
+          </QuestionnairePrevious>
           <QuestionnaireNext>{t("common.next")}</QuestionnaireNext>
-          <QuestionnaireSubmit>{t("examples.questionnaire.saveWorkflow")}</QuestionnaireSubmit>
+          <QuestionnaireSubmit>
+            {t("examples.questionnaire.saveWorkflow")}
+          </QuestionnaireSubmit>
         </QuestionnaireActions>
       </Questionnaire>
     </div>

@@ -85,20 +85,19 @@ export function InlineCitationDemo() {
   return (
     <div className="mx-auto flex max-w-sm flex-col gap-3 py-6 text-sm leading-relaxed">
       <p>
-        {t("visitor.nextJsStreamsARouteIn")} <Citation source={sources.streaming} />
+        {t("visitor.nextJsStreamsARouteIn")}{" "}
+        <Citation source={sources.streaming} />
       </p>
       <p>
-        Wrap a slow part of the page in a Suspense boundary and React sends the
-        fallback first. When the data resolves, the finished HTML streams into
-        the same response and replaces the fallback, with no extra request from
-        the browser. <Citation source={sources.suspense} /> Server Components
-        help here, because their code never ships to the browser.{" "}
+        {t("examples.citation.suspenseParagraph")}{" "}
+        <Citation source={sources.suspense} />{" "}
+        {t("examples.citation.serverComponentsParagraph")}{" "}
         <Citation source={sources.serverComponents} />
       </p>
       <p>
-        A loading.tsx file does the same for a whole route segment.{" "}
-        <Citation source={sources.loading} /> It all runs over chunked transfer
-        encoding, so there is nothing extra to set up.{" "}
+        {t("examples.citation.loadingParagraph")}{" "}
+        <Citation source={sources.loading} />{" "}
+        {t("examples.citation.chunkedParagraph")}{" "}
         <Citation source={sources.chunked} />
       </p>
     </div>

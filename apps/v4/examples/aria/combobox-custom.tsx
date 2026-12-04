@@ -72,7 +72,7 @@ const countries = [
 ]
 
 export function ComboboxWithCustomItems() {
-  const { locale, t } = useTranslations()
+  const { t } = useTranslations()
   const copyText = useCopy()
   const localizedCountries = useMemo(
     () =>

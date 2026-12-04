@@ -1,12 +1,14 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import * as z from "zod"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
   Card,
@@ -44,6 +46,7 @@ const formSchema = z.object({
 
 export default function BugReportForm() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -54,7 +57,7 @@ export default function BugReportForm() {
   })
 
   function onSubmit(data: z.infer<typeof formSchema>) {
-    toast("You submitted the following values:", {
+    toast(t("examples.form.submittedValues"), {
       description: (
         <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
           <code>{JSON.stringify(data, null, 2)}</code>
@@ -87,17 +90,25 @@ export default function BugReportForm() {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="form-rhf-demo-title">
-                    Bug Title
+                    {t("examples.form.bugTitle")}
                   </FieldLabel>
                   <Input
                     {...field}
                     id="form-rhf-demo-title"
                     aria-invalid={fieldState.invalid}
-                    placeholder="Login button not working on mobile"
+                    placeholder={t("examples.form.bugTitlePlaceholder")}
                     autoComplete="off"
                   />
                   {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
+                    <FieldError
+                      errors={[
+                        fieldState.error
+                          ? {
+                              message: copyText(fieldState.error.message ?? ""),
+                            }
+                          : undefined,
+                      ]}
+                    />
                   )}
                 </Field>
               )}
@@ -114,14 +125,16 @@ export default function BugReportForm() {
                     <InputGroupTextarea
                       {...field}
                       id="form-rhf-demo-description"
-                      placeholder="I'm having an issue with the login button on mobile."
+                      placeholder={t("examples.form.bugDescriptionPlaceholder")}
                       rows={6}
                       className="min-h-24 resize-none"
                       aria-invalid={fieldState.invalid}
                     />
                     <InputGroupAddon align="block-end">
                       <InputGroupText className="tabular-nums">
-                        {field.value.length}/100 characters
+                        {fillMessage(t("examples.form.charactersCount"), {
+                          count: field.value.length,
+                        })}
                       </InputGroupText>
                     </InputGroupAddon>
                   </InputGroup>
@@ -129,7 +142,15 @@ export default function BugReportForm() {
                     {t("visitor.includeStepsToReproduceExpectedBehavior")}
                   </FieldDescription>
                   {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
+                    <FieldError
+                      errors={[
+                        fieldState.error
+                          ? {
+                              message: copyText(fieldState.error.message ?? ""),
+                            }
+                          : undefined,
+                      ]}
+                    />
                   )}
                 </Field>
               )}

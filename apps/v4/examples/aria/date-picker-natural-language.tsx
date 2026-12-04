@@ -1,7 +1,5 @@
 "use client"
 
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
 import {
   fromDate,
@@ -12,6 +10,7 @@ import {
 import { parseDate as parseNaturalLanguage } from "chrono-node"
 import { CalendarIcon } from "lucide-react"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Calendar } from "@/styles/aria-nova/ui/calendar"
 import { Field, FieldLabel } from "@/styles/aria-nova/ui/field"
 import {
@@ -21,6 +20,9 @@ import {
   InputGroupInput,
 } from "@/styles/aria-nova/ui/input-group"
 import { Popover, PopoverTrigger } from "@/styles/aria-nova/ui/popover"
+
+// chrono-node's default parser only understands English.
+const DEFAULT_NATURAL_LANGUAGE_INPUT = "In 2 days"
 
 function parseDate(value: string) {
   const date = parseNaturalLanguage(value)
@@ -43,14 +45,19 @@ function formatDate(calendarDate: CalendarDate | undefined) {
 export function DatePickerNaturalLanguage() {
   const { t } = useTranslations()
   const [open, setOpen] = React.useState(false)
-  const [value, setValue] = React.useState("In 2 days")
-  const [date, setDate] = React.useState<CalendarDate | undefined>(() =>
-    parseDate(value)
+  const [value, setValue] = React.useState(t("examples.datePicker.in2Days"))
+  const [date, setDate] = React.useState<CalendarDate | undefined>(
+    parseDate(DEFAULT_NATURAL_LANGUAGE_INPUT)
   )
+  const [publishedOnBefore, publishedOnAfter] = t(
+    "examples.datePicker.yourPostWillBePublishedOn"
+  ).split("{date}")
 
   return (
     <Field className="mx-auto max-w-xs">
-      <FieldLabel htmlFor="date-optional">{t("examples.datePicker.scheduleDate")}</FieldLabel>
+      <FieldLabel htmlFor="date-optional">
+        {t("examples.datePicker.scheduleDate")}
+      </FieldLabel>
       <InputGroup>
         <InputGroupInput
           id="date-optional"
@@ -79,7 +86,9 @@ export function DatePickerNaturalLanguage() {
               aria-label={t("examples.datePicker.selectDate")}
             >
               <CalendarIcon />
-              <span className="sr-only">{t("examples.datePicker.selectDate")}</span>
+              <span className="sr-only">
+                {t("examples.datePicker.selectDate")}
+              </span>
             </InputGroupButton>
             <Popover
               className="w-auto overflow-hidden p-0"
@@ -100,8 +109,9 @@ export function DatePickerNaturalLanguage() {
         </InputGroupAddon>
       </InputGroup>
       <div className="px-1 text-sm text-muted-foreground">
-        Your post will be published on{" "}
-        <span className="font-medium">{formatDate(date)}</span>.
+        {publishedOnBefore}
+        <span className="font-medium">{formatDate(date)}</span>
+        {publishedOnAfter}
       </div>
     </Field>
   )

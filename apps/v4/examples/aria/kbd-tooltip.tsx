@@ -21,7 +21,7 @@ export default function KbdTooltip() {
         <TooltipTrigger>
           <Button variant="outline">{t("examples.kbd.print")}</Button>
           <Tooltip>
-            Print Document{" "}
+            {t("examples.kbd.printDocument")}{" "}
             <KbdGroup>
               <Kbd>{t("examples.shared.ctrl")}</Kbd>
               <Kbd>P</Kbd>

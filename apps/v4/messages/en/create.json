@@ -75,5 +75,11 @@
   "create.laravel": "Laravel",
   "create.reactRouter": "React Router",
   "create.astro": "Astro",
-  "create.openDocs": "Open Docs"
+  "create.openDocs": "Open Docs",
+  "create.bold": "Bold",
+  "create.large": "Large",
+  "create.medium": "Medium",
+  "create.none": "None",
+  "create.small": "Small",
+  "create.subtle": "Subtle"
 }
