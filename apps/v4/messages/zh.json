@@ -4343,5 +4343,6 @@
   "examples.drawer.footer": "页脚",
   "examples.message.pin": "固定",
   "examples.item.createdBy": "由 {name} 创建",
-  "examples.align.justify": "两端对齐"
+  "examples.align.justify": "两端对齐",
+  "create.openDocs": "打开文档"
 }

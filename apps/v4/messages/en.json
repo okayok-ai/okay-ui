@@ -4343,5 +4343,6 @@
   "examples.drawer.footer": "Footer",
   "examples.message.pin": "Pin",
   "examples.item.createdBy": "Created by {name}",
-  "examples.align.justify": "Justify"
+  "examples.align.justify": "Justify",
+  "create.openDocs": "Open Docs"
 }

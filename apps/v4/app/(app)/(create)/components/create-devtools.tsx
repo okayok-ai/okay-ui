@@ -66,7 +66,7 @@ export function CreateDevtools() {
         className="h-7 rounded-lg px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground"
       >
         <a href={docsUrl} target="_blank" rel="noreferrer">
-          Open Docs
+          {t("create.openDocs")}
         </a>
       </Button>
     </div>
