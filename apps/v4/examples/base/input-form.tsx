@@ -22,9 +22,9 @@ export function InputForm() {
   const { t } = useTranslations()
 
   const countries = [
-    { label: "United States", value: "us" },
-    { label: "United Kingdom", value: "uk" },
-    { label: "Canada", value: "ca" },
+    { label: t("examples.input.unitedStates"), value: "us" },
+    { label: t("examples.input.unitedKingdom"), value: "uk" },
+    { label: t("examples.input.canada"), value: "ca" },
   ]
   return (
     <form className="w-full max-w-sm">
