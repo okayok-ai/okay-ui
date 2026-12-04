@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { toast } from "sonner"
 
@@ -49,9 +50,9 @@ export function SonnerTypes() {
                 setTimeout(() => resolve({ name: "Event" }), 2000)
               ),
             {
-              loading: "Loading...",
-              success: (data) => `${data.name} has been created`,
-              error: "Error",
+              loading: t("visitor.loading"),
+              success: (data) => fillMessage(t("examples.toast.namedCreated"), { name: data.name }),
+              error: t("examples.shared.error"),
             }
           )
         }}

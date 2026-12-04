@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -99,7 +100,7 @@ export function ModelSelectorDemo() {
                   <InputGroupButton
                     size="sm"
                     variant="outline"
-                    aria-label={`Model: ${currentModel.name}`}
+                    aria-label={fillMessage(t("examples.model.modelLabel"), { name: currentModel.name })}
                     className="ml-auto"
                   />
                 }
@@ -135,7 +136,7 @@ export function ModelSelectorDemo() {
                   <InputGroupButton
                     size="sm"
                     variant="outline"
-                    aria-label={`Effort: ${currentEffort.name}`}
+                    aria-label={fillMessage(t("examples.model.effortLabel"), { name: currentEffort.name })}
                   />
                 }
               >

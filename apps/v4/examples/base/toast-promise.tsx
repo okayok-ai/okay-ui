@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/base-nova/ui/button"
 import { toast } from "@/styles/base-nova/ui/toast"
@@ -13,9 +14,9 @@ export function ToastPromise() {
         window.setTimeout(() => resolve({ name: "Event" }), 2000)
       }),
       {
-        loading: "Creating event…",
-        success: (data) => `${data.name} created.`,
-        error: "Could not create event.",
+        loading: t("examples.toast.creatingEvent"),
+        success: (data) => fillMessage(t("examples.toast.namedCreatedShort"), { name: data.name }),
+        error: t("examples.toast.couldNotCreateEvent"),
       }
     )
   }

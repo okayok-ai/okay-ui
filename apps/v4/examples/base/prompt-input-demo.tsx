@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -128,7 +129,7 @@ export function PromptInputDemo() {
                   </AttachmentContent>
                   <AttachmentActions>
                     <AttachmentAction
-                      aria-label={`Remove ${file.name}`}
+                      aria-label={fillMessage(t("examples.attachment.remove"), { name: file.name })}
                       onClick={() =>
                         setFiles((current) =>
                           current.filter((item) => item.id !== file.id)
@@ -170,7 +171,7 @@ export function PromptInputDemo() {
                   <InputGroupButton
                     size="sm"
                     variant="outline"
-                    aria-label={`Model: ${currentModel.name}`}
+                    aria-label={fillMessage(t("examples.model.modelLabel"), { name: currentModel.name })}
                     className="ml-auto"
                   />
                 }
@@ -206,7 +207,7 @@ export function PromptInputDemo() {
                   <InputGroupButton
                     size="sm"
                     variant="outline"
-                    aria-label={`Effort: ${currentEffort.name}`}
+                    aria-label={fillMessage(t("examples.model.effortLabel"), { name: currentEffort.name })}
                   />
                 }
               >

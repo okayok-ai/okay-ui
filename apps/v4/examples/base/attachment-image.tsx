@@ -1,3 +1,7 @@
+"use client"
+
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { XIcon } from "lucide-react"
 
 import {
@@ -34,6 +38,7 @@ const images = [
 ]
 
 export function AttachmentImage() {
+  const { t } = useTranslations()
   return (
     <div className="mx-auto w-full max-w-sm py-12">
       <AttachmentGroup className="w-full">
@@ -47,7 +52,7 @@ export function AttachmentImage() {
               <AttachmentDescription>{image.meta}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label={`Remove ${image.name}`}>
+              <AttachmentAction aria-label={fillMessage(t("examples.attachment.remove"), { name: image.name })}>
                 <XIcon />
               </AttachmentAction>
             </AttachmentActions>
@@ -57,7 +62,7 @@ export function AttachmentImage() {
                   href={image.src}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Open ${image.name}`}
+                  aria-label={fillMessage(t("examples.attachment.open"), { name: image.name })}
                 />
               }
             />

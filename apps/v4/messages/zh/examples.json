@@ -2077,7 +2077,7 @@
   "examples.toast.eventUndone": "已撤销创建活动。",
   "examples.toast.creatingEvent": "正在创建活动…",
   "examples.toast.eventName": "活动",
-  "examples.toast.namedCreated": "{name}已创建。",
+  "examples.toast.namedCreated": "{name} 已创建",
   "examples.toast.couldNotCreate": "活动未能创建。",
   "examples.select.selectFruits": "选择水果",
   "examples.select.fruitsSelected": "已选择 {count} 种水果",
@@ -2438,5 +2438,11 @@
   "examples.toast.workflowConfigured": "智能体工作流已配置",
   "examples.toast.executionSaved": "执行计划已保存",
   "examples.toast.taskCreated": "智能体任务已创建",
-  "examples.toast.workflowSaved": "智能体工作流已保存"
+  "examples.toast.workflowSaved": "智能体工作流已保存",
+  "examples.toast.namedCreatedShort": "已创建 {name}。",
+  "examples.toast.couldNotCreateEvent": "未能创建活动。",
+  "examples.attachment.remove": "移除 {name}",
+  "examples.attachment.open": "打开 {name}",
+  "examples.model.modelLabel": "模型：{name}",
+  "examples.model.effortLabel": "投入：{name}"
 }

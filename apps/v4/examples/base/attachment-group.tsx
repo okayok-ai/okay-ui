@@ -1,3 +1,7 @@
+"use client"
+
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   FileCodeIcon,
   FileTextIcon,
@@ -36,6 +40,7 @@ const items: Item[] = [
 ]
 
 export function AttachmentGroupDemo() {
+  const { t } = useTranslations()
   return (
     <div className="mx-auto w-full max-w-sm py-12">
       <AttachmentGroup className="w-full">
@@ -58,7 +63,7 @@ export function AttachmentGroupDemo() {
                 <AttachmentDescription>{item.meta}</AttachmentDescription>
               </AttachmentContent>
               <AttachmentActions>
-                <AttachmentAction aria-label={`Remove ${item.name}`}>
+                <AttachmentAction aria-label={fillMessage(t("examples.attachment.remove"), { name: item.name })}>
                   <XIcon />
                 </AttachmentAction>
               </AttachmentActions>

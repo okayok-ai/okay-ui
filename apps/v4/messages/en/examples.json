@@ -2077,7 +2077,7 @@
   "examples.toast.eventUndone": "Event creation undone.",
   "examples.toast.creatingEvent": "Creating event…",
   "examples.toast.eventName": "Event",
-  "examples.toast.namedCreated": "{name} created.",
+  "examples.toast.namedCreated": "{name} has been created",
   "examples.toast.couldNotCreate": "The event could not be created.",
   "examples.select.selectFruits": "Select fruits",
   "examples.select.fruitsSelected": "{count} fruits selected",
@@ -2438,5 +2438,11 @@
   "examples.toast.workflowConfigured": "Agent workflow configured",
   "examples.toast.executionSaved": "Execution plan saved",
   "examples.toast.taskCreated": "Agent task created",
-  "examples.toast.workflowSaved": "Agent workflow saved"
+  "examples.toast.workflowSaved": "Agent workflow saved",
+  "examples.toast.namedCreatedShort": "{name} created.",
+  "examples.toast.couldNotCreateEvent": "Could not create event.",
+  "examples.attachment.remove": "Remove {name}",
+  "examples.attachment.open": "Open {name}",
+  "examples.model.modelLabel": "Model: {name}",
+  "examples.model.effortLabel": "Effort: {name}"
 }
