@@ -17,6 +17,7 @@
   "common.copyCommandTitle": "Copy Command",
   "common.copyTheme": "Copy theme",
   "common.copyThemeTitle": "Copy Theme",
+  "common.copyThemeCss": "Copy and paste the following code into your CSS file.",
   "common.viewCode": "View Code",
   "common.viewChartCode": "View the code for the chart.",
   "common.viewAsMarkdown": "View as Markdown",

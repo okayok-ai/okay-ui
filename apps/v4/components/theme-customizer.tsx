@@ -117,6 +117,7 @@ export function CopyCodeButton({
   className,
   ...props
 }: React.ComponentProps<typeof Button>) {
+  const { t } = useTranslations()
   let { activeTheme: activeThemeName = "neutral" } = useThemeConfig()
   activeThemeName = activeThemeName === "default" ? "neutral" : activeThemeName
 
@@ -125,14 +126,14 @@ export function CopyCodeButton({
       <Drawer>
         <DrawerTrigger asChild>
           <Button className={cn("sm:hidden", className)} {...props}>
-            Copy Code
+            {t("common.copyCode")}
           </Button>
         </DrawerTrigger>
         <DrawerContent className="h-auto rounded-t-2xl">
           <DrawerHeader>
             <DrawerTitle className="capitalize">{activeThemeName}</DrawerTitle>
             <DrawerDescription>
-              Copy and paste the following code into your CSS file.
+              {t("common.copyThemeCss")}
             </DrawerDescription>
           </DrawerHeader>
           <CustomizerCode themeName={activeThemeName} />
@@ -147,7 +148,7 @@ export function CopyCodeButton({
           >
             <IconCopy />
             <span className="group-data-[size=icon-sm]/button:sr-only">
-              Copy Code
+              {t("common.copyCode")}
             </span>
           </Button>
         </DialogTrigger>
@@ -155,7 +156,7 @@ export function CopyCodeButton({
           <DialogHeader>
             <DialogTitle className="capitalize">{activeThemeName}</DialogTitle>
             <DialogDescription>
-              Copy and paste the following code into your CSS file.
+              {t("common.copyThemeCss")}
             </DialogDescription>
           </DialogHeader>
           <CustomizerCode themeName={activeThemeName} />

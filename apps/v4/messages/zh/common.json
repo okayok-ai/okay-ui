@@ -17,6 +17,7 @@
   "common.copyCommandTitle": "复制命令",
   "common.copyTheme": "复制主题",
   "common.copyThemeTitle": "复制主题",
+  "common.copyThemeCss": "把下面的代码复制到你的 CSS 文件里。",
   "common.viewCode": "查看代码",
   "common.viewChartCode": "查看此图表的代码。",
   "common.viewAsMarkdown": "以 Markdown 查看",
