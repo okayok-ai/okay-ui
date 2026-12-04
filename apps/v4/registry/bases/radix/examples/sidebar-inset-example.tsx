@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -31,6 +32,7 @@ import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export default function SidebarInsetExample() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const data = {
     navMain: [
       {
@@ -216,12 +218,12 @@ export default function SidebarInsetExample() {
                   <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
-                      tooltip={item.title}
+                      tooltip={copyText(item.title)}
                       isActive={item.isActive}
                     >
                       <a href={item.url}>
                         {item.icon}
-                        <span>{item.title}</span>
+                        <span>{copyText(item.title)}</span>
                       </a>
                     </SidebarMenuButton>
                     {item.items?.length ? (
@@ -266,7 +268,7 @@ export default function SidebarInsetExample() {
                     <SidebarMenuButton asChild size="sm">
                       <a href={item.url}>
                         {item.icon}
-                        <span>{item.title}</span>
+                        <span>{copyText(item.title)}</span>
                       </a>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

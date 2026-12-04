@@ -4317,5 +4317,21 @@
   "sera.theme.zinc": "Zinc",
   "sera.theme.mauve": "Mauve",
   "sera.theme.olive": "Olive",
-  "sera.theme.mist": "Mist"
+  "sera.theme.mist": "Mist",
+  "examples.nav.metrics": "Metrics",
+  "examples.nav.orders": "Orders",
+  "examples.nav.allOrders": "All Orders",
+  "examples.nav.allProducts": "All Products",
+  "examples.nav.categories": "Categories",
+  "examples.nav.customers": "Customers",
+  "examples.calendar.in3Days": "In 3 days",
+  "examples.calendar.inAWeek": "In a week",
+  "examples.calendar.in2Weeks": "In 2 weeks",
+  "examples.toast.eventCreatedShort": "Event created",
+  "examples.toast.undoAction": "You can undo this action.",
+  "examples.toast.eventUndone": "Event creation undone.",
+  "examples.toast.creatingEvent": "Creating event…",
+  "examples.toast.eventName": "Event",
+  "examples.toast.namedCreated": "{name} created.",
+  "examples.toast.couldNotCreate": "Could not create event."
 }

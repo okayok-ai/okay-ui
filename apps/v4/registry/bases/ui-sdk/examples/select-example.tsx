@@ -116,9 +116,9 @@ function SelectWithIcons() {
   const { t } = useTranslations()
 
   const items = [
-    { label: "Line", value: "line" },
-    { label: "Bar", value: "bar" },
-    { label: "Pie", value: "pie" },
+    { label: t("examples.chart.line"), value: "line" },
+    { label: t("charts.kind.bar"), value: "bar" },
+    { label: t("charts.kind.pie"), value: "pie" },
   ]
   const icons: Record<string, React.ReactNode> = {
     line: (

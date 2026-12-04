@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import {
@@ -28,7 +29,7 @@ function ToastBasic() {
         className="w-fit"
         onClick={() =>
           toast.add({
-            title: "Event created",
+            title: t("examples.toast.eventCreatedShort"),
             description: "Sunday, December 3 at 9:00 AM",
           })
         }
@@ -43,14 +44,14 @@ function ToastWithAction() {
   const { t } = useTranslations()
   function showToast() {
     const id = toast.add({
-      title: "Event created",
-      description: "You can undo this action.",
+      title: t("examples.toast.eventCreatedShort"),
+      description: t("examples.toast.undoAction"),
       actionProps: {
-        children: "Undo",
+        children: t("create.undo"),
         onClick() {
           toast.close(id)
           toast.add({
-            description: "Event creation undone.",
+            description: t("examples.toast.eventUndone"),
           })
         },
       },
@@ -71,12 +72,13 @@ function ToastPromise() {
   function showToast() {
     toast.promise(
       new Promise<{ name: string }>((resolve) => {
-        window.setTimeout(() => resolve({ name: "Event" }), 2000)
+        window.setTimeout(() => resolve({ name: t("examples.toast.eventName") }), 2000)
       }),
       {
-        loading: "Creating event…",
-        success: (data) => `${data.name} created.`,
-        error: "Could not create event.",
+        loading: t("examples.toast.creatingEvent"),
+        success: (data) =>
+          fillMessage(t("examples.toast.namedCreated"), { name: data.name }),
+        error: t("examples.toast.couldNotCreate"),
       }
     )
   }

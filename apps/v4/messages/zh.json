@@ -4317,5 +4317,21 @@
   "sera.theme.zinc": "锌灰",
   "sera.theme.mauve": "淡紫",
   "sera.theme.olive": "橄榄",
-  "sera.theme.mist": "薄雾"
+  "sera.theme.mist": "薄雾",
+  "examples.nav.metrics": "指标",
+  "examples.nav.orders": "订单",
+  "examples.nav.allOrders": "全部订单",
+  "examples.nav.allProducts": "全部产品",
+  "examples.nav.categories": "分类",
+  "examples.nav.customers": "客户",
+  "examples.calendar.in3Days": "3 天后",
+  "examples.calendar.inAWeek": "一周后",
+  "examples.calendar.in2Weeks": "两周后",
+  "examples.toast.eventCreatedShort": "活动已创建",
+  "examples.toast.undoAction": "你可以撤销这个操作。",
+  "examples.toast.eventUndone": "已撤销创建活动。",
+  "examples.toast.creatingEvent": "正在创建活动…",
+  "examples.toast.eventName": "活动",
+  "examples.toast.namedCreated": "{name}已创建。",
+  "examples.toast.couldNotCreate": "无法创建活动。"
 }
