@@ -151,14 +151,14 @@ export function MessageScrollerLoadHistory() {
               disabled={!canLoadHistory}
               onClick={() => {
                 setVisibleCount(history.length)
-                toast("History loaded", {
-                  description: "Scroll up to see earlier messages.",
+                toast(t("examples.messageScroller.historyLoaded"), {
+                  description: t("examples.messageScroller.scrollEarlier"),
                 })
               }}
               className="w-full"
               variant="secondary"
             >
-              {canLoadHistory ? "Load History" : "History Loaded"}
+              {canLoadHistory ? t("examples.messageScroller.loadHistory") : t("examples.messageScroller.historyLoadedDone")}
             </Button>
             <p className="text-xs text-muted-foreground">
               {t("visitor.restoreEarlierMessagesWhileKeepingYour")}

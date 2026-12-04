@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { ArrowUpRightIcon, GlobeIcon } from "lucide-react"
 
@@ -30,6 +32,7 @@ const sources = [
 
 export function SourcesBasic() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   return (
     <Trace className="max-w-sm">
@@ -39,7 +42,7 @@ export function SourcesBasic() {
             <TraceIcon>
               <GlobeIcon />
             </TraceIcon>
-            <TraceTitle>Used {sources.length} sources</TraceTitle>
+            <TraceTitle>{fillMessage(t("examples.trace.usedSources"), { count: sources.length })}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -56,7 +59,7 @@ export function SourcesBasic() {
                     <GlobeIcon />
                   </TraceIcon>
                   <TraceTitle>
-                    {source.title}
+                    {copyText(source.title)}
                     <span className="sr-only"> {t("examples.opensInNewTab")}</span>
                   </TraceTitle>
                   <TraceIcon>

@@ -1870,6 +1870,22 @@ const translatedEnglish = new Set<string>([
   "A left and right sidebar.",
   "A sidebar with a sticky site header.",
   "Top P",
+  "History loaded",
+  "History Loaded",
+  "Scroll up to see earlier messages.",
+  "Button renamed",
+  "Restore to {label}",
+  "Image component | nextjs.org",
+  "Build cache | vercel.com",
+  "Install Astro | docs.astro.build",
+  "Settings: minimumReleaseAge | pnpm.io",
+  "A Studio Visit with Milan's Most Elusive Lighting Designer",
+  "Plan: migrate to Base UI",
+  "Select a framework",
+  "Inherit",
+  "Other",
+  "Starter",
+  "Professional",
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */

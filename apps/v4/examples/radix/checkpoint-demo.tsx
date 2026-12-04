@@ -1,6 +1,7 @@
 "use client"
 
 import { useCopy } from "@/lib/i18n/use-copy"
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
@@ -94,12 +95,12 @@ export function CheckpointDemo() {
             {checkpoint && (
               <Marker variant="separator">
                 <MarkerContent className="inline-flex items-center gap-2">
-                  {checkpoint.data.label}
+                  {copyText(checkpoint.data.label)}
                   {canRestore && (
                     <Button
                       size="xs"
                       variant="outline"
-                      aria-label={`Restore to ${checkpoint.data.label}`}
+                      aria-label={fillMessage(t("examples.checkpoint.restoreTo"), { label: copyText(checkpoint.data.label) })}
                       onClick={() => restore(message.id)}
                     >
                       {t("visitor.restore")}

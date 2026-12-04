@@ -135,6 +135,7 @@ function Step({
 
 function StepRow({ part, streaming }: { part: StepPart; streaming: boolean }) {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const status =
     part.state === "output-available"
@@ -180,7 +181,7 @@ function StepRow({ part, streaming }: { part: StepPart; streaming: boolean }) {
                       <GlobeIcon />
                     </TraceIcon>
                     <TraceTitle>
-                      {result.title}
+                      {copyText(result.title)}
                       <span className="sr-only"> {t("examples.opensInNewTab")}</span>
                     </TraceTitle>
                     <TraceIcon>

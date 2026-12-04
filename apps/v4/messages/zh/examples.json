@@ -2331,5 +2331,15 @@
   "examples.alt.file": "文件",
   "examples.album.syntheticHorizons": "合成地平线 EP",
   "examples.code.weatherOutput": "getWeather 输出",
-  "examples.playground.topP": "核采样"
+  "examples.playground.topP": "核采样",
+  "examples.messageScroller.historyLoaded": "历史已加载",
+  "examples.messageScroller.historyLoadedDone": "历史已加载",
+  "examples.messageScroller.scrollEarlier": "向上滚动查看更早的消息。",
+  "examples.checkpoint.buttonRenamed": "按钮已重命名",
+  "examples.checkpoint.restoreTo": "恢复到{label}",
+  "examples.sources.imageComponent": "图片组件 | nextjs.org",
+  "examples.sources.buildCache": "构建缓存 | vercel.com",
+  "examples.sources.installAstroDocs": "安装 Astro | docs.astro.build",
+  "examples.sources.minReleaseAge": "设置：minimumReleaseAge | pnpm.io",
+  "examples.editorial.studioVisit": "造访米兰最难寻的灯光设计师工作室"
 }

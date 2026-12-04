@@ -2331,5 +2331,15 @@
   "examples.alt.file": "File",
   "examples.album.syntheticHorizons": "Synthetic Horizons EP",
   "examples.code.weatherOutput": "getWeather output",
-  "examples.playground.topP": "Top P"
+  "examples.playground.topP": "Top P",
+  "examples.messageScroller.historyLoaded": "History loaded",
+  "examples.messageScroller.historyLoadedDone": "History Loaded",
+  "examples.messageScroller.scrollEarlier": "Scroll up to see earlier messages.",
+  "examples.checkpoint.buttonRenamed": "Button renamed",
+  "examples.checkpoint.restoreTo": "Restore to {label}",
+  "examples.sources.imageComponent": "Image component | nextjs.org",
+  "examples.sources.buildCache": "Build cache | vercel.com",
+  "examples.sources.installAstroDocs": "Install Astro | docs.astro.build",
+  "examples.sources.minReleaseAge": "Settings: minimumReleaseAge | pnpm.io",
+  "examples.editorial.studioVisit": "A Studio Visit with Milan's Most Elusive Lighting Designer"
 }
