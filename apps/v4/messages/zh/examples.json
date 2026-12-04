@@ -2330,5 +2330,6 @@
   "examples.alt.document": "文档",
   "examples.alt.file": "文件",
   "examples.album.syntheticHorizons": "合成地平线 EP",
-  "examples.code.weatherOutput": "getWeather 输出"
+  "examples.code.weatherOutput": "getWeather 输出",
+  "examples.playground.topP": "核采样"
 }

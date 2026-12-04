@@ -2330,5 +2330,6 @@
   "examples.alt.document": "Document",
   "examples.alt.file": "File",
   "examples.album.syntheticHorizons": "Synthetic Horizons EP",
-  "examples.code.weatherOutput": "getWeather output"
+  "examples.code.weatherOutput": "getWeather output",
+  "examples.playground.topP": "Top P"
 }
