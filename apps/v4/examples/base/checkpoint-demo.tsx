@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
@@ -44,6 +45,7 @@ const transcript = chat.get()
 const transport = chat.transport({ delayMs: 20 })
 
 export function CheckpointDemo() {
+  const copyText = useCopy()
   const { t } = useTranslations()
 
   const { messages, sendMessage, setMessages, status } = useChat({
@@ -78,14 +80,14 @@ export function CheckpointDemo() {
               <Message align="end">
                 <MessageContent>
                   <Bubble align="end" variant="muted">
-                    <BubbleContent>{getMessageText(message)}</BubbleContent>
+                    <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                   </Bubble>
                 </MessageContent>
               </Message>
             ) : (
               <Message>
                 <MessageContent>
-                  <p>{getMessageText(message)}</p>
+                  <p>{copyText(getMessageText(message))}</p>
                 </MessageContent>
               </Message>
             )}

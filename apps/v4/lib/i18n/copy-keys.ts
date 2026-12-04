@@ -1784,6 +1784,20 @@ const translatedEnglish = new Set<string>([
   "The build passes, so it is ready to ship.\n\n- Compiled in **4.2s**.\n- No lint or type errors.\n- Generated all **12** static pages.\n",
   "How do I debounce a search input in React?",
   "Wrap the value in a `useDebounce` hook. It returns the latest value once it stops changing for `delay` milliseconds.\n\n```tsx\nexport function useDebounce<T>(value: T, delay = 300) {\n  const [debounced, setDebounced] = React.useState(value)\n\n  React.useEffect(() => {\n    const timeout = setTimeout(() => setDebounced(value), delay)\n    return () => clearTimeout(timeout)\n  }, [value, delay])\n\n  return debounced\n}\n``\\",
+  "Reset the database and seed it.",
+  "The migrations ran, but the seed failed in seedUsers. One fixture has no profile, so profile.email is undefined.",
+  "Rename the button component to action.",
+  "Renamed Button to Action in components/ui/button.tsx.",
+  "Update the docs to match.",
+  "Updated the Button page to say Action.",
+  "Which AI SDK version does this app use?",
+  "It uses ai 7 with @ai-sdk/react 4.",
+  "The deploy log has three phases. Install takes 38s and next build takes 52s, both normal for this repo.\n\nImage optimization takes 3m 50s. It reruns on every deploy because its cache key includes the commit hash, so the cache never hits.",
+  "Image optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash, and the deploy should take under two minutes.",
+  "Migrate the dialog components to Base UI.",
+  "Migrated Dialog and AlertDialog. The type checker passes.",
+  "Add Open Graph metadata to the home page.",
+  "Added Open Graph defaults to app/layout.tsx and a title, description and image for the home page in app/page.tsx.",
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */

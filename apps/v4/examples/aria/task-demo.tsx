@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
@@ -151,6 +152,7 @@ function TaskRow({
 }
 
 export function TaskDemo() {
+  const copyText = useCopy()
   const { t } = useTranslations()
 
   const { messages, sendMessage, setMessages, status } = useChat({
@@ -167,7 +169,7 @@ export function TaskDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -176,7 +178,7 @@ export function TaskDemo() {
 
         const streaming = busy && message === messages.at(-1)
         const tasks = message.parts.filter((part) => part.type === "data-task")
-        const text = getMessageText(message)
+        const text = copyText(getMessageText(message))
 
         return (
           <Message key={message.id}>
@@ -192,7 +194,7 @@ export function TaskDemo() {
                   ))}
                 </Trace>
               )}
-              {text && <p>{text}</p>}
+              {text && <p>{copyText(text)}</p>}
             </MessageContent>
           </Message>
         )

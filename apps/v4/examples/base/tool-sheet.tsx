@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import { fillMessage } from "@/lib/i18n/messages"
@@ -63,6 +64,7 @@ const initialMessages = chat.get(0)
 const transport = chat.transport({ delayMs: 20 })
 
 export function ToolSheet() {
+  const copyText = useCopy()
   const { t } = useTranslations()
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: initialMessages,
@@ -79,7 +81,7 @@ export function ToolSheet() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>

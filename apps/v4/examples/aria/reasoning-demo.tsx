@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
@@ -43,6 +44,7 @@ function ReasoningRow({
   running: boolean
   defaultExpanded?: boolean
 }) {
+  const copyText = useCopy()
   const { t } = useTranslations()
   const [open, setOpen] = React.useState(defaultExpanded)
 
@@ -60,13 +62,14 @@ function ReasoningRow({
     <TraceCollapsible isExpanded={open ?? running} onExpandedChange={setOpen}>
       <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
       <TraceCollapsibleContent className="whitespace-pre-wrap">
-        {text}
+        {copyText(text)}
       </TraceCollapsibleContent>
     </TraceCollapsible>
   )
 }
 
 export function ReasoningDemo() {
+  const copyText = useCopy()
   const { t } = useTranslations()
 
   const { messages, sendMessage, setMessages, status } = useChat({
@@ -83,7 +86,7 @@ export function ReasoningDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -94,7 +97,7 @@ export function ReasoningDemo() {
         const reasoning = message.parts.filter(
           (part) => part.type === "reasoning"
         )
-        const text = getMessageText(message)
+        const text = copyText(getMessageText(message))
 
         return (
           <Message key={message.id}>
@@ -111,7 +114,7 @@ export function ReasoningDemo() {
                   ))}
                 </Trace>
               )}
-              {text && <p>{text}</p>}
+              {text && <p>{copyText(text)}</p>}
             </MessageContent>
           </Message>
         )

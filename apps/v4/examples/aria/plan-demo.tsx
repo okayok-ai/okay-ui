@@ -10,6 +10,7 @@ import {
 } from "lucide-react"
 
 import { createChat, getMessageText } from "@/lib/ai"
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { fillMessage } from "@/lib/i18n/messages"
 import { Bubble, BubbleContent } from "@/styles/aria-rhea/ui/bubble"
@@ -131,6 +132,7 @@ function PlanRow({
 }
 
 export function PlanDemo() {
+  const copyText = useCopy()
   const { t } = useTranslations()
 
   const { messages, sendMessage, setMessages, status } = useChat({
@@ -147,7 +149,7 @@ export function PlanDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -156,7 +158,7 @@ export function PlanDemo() {
 
         const streaming = busy && message === messages.at(-1)
         const plan = message.parts.find((part) => part.type === "data-plan")
-        const text = getMessageText(message)
+        const text = copyText(getMessageText(message))
 
         return (
           <Message key={message.id}>
@@ -166,7 +168,7 @@ export function PlanDemo() {
                   <PlanRow plan={plan.data} streaming={streaming} />
                 </Trace>
               )}
-              {text && <p>{text}</p>}
+              {text && <p>{copyText(text)}</p>}
             </MessageContent>
           </Message>
         )
