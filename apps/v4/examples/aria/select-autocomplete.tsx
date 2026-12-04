@@ -1,6 +1,8 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
+import * as React from "react"
 import { Autocomplete, useFilter } from "react-aria-components"
 
 import { Button } from "@/styles/aria-nova/ui/button"
@@ -69,7 +71,16 @@ const countries = [
 ]
 
 export function SelectAutocomplete() {
-  const { t } = useTranslations()
+  const { locale, t } = useTranslations()
+  const copyText = useCopy()
+  const localizedCountries = React.useMemo(
+    () =>
+      countries.map((country) => ({
+        ...country,
+        label: copyText(country.label),
+      })),
+    [locale],
+  )
 
   const { contains } = useFilter({ sensitivity: "base" })
   return (
@@ -83,7 +94,7 @@ export function SelectAutocomplete() {
           <SelectList
             renderEmptyState={() => <SelectEmpty>{t("create.noItems")}</SelectEmpty>}
           >
-            <SelectGroup items={countries}>
+            <SelectGroup items={localizedCountries}>
               {(item) => <SelectItem id={item.value}>{item.label}</SelectItem>}
             </SelectGroup>
           </SelectList>
