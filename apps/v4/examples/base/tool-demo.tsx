@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { useChat } from "@ai-sdk/react"
 import type { UIDataTypes, UIMessage } from "ai"
@@ -109,6 +110,7 @@ function ToolRow({
 }
 
 export function ToolDemo() {
+  const copyText = useCopy()
   const { t } = useTranslations()
 
   const { messages, sendMessage, setMessages, status } = useChat({
@@ -125,7 +127,7 @@ export function ToolDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -136,7 +138,7 @@ export function ToolDemo() {
         const tools = message.parts.filter(
           (part) => part.type === "tool-runCommand"
         )
-        const text = getMessageText(message)
+        const text = copyText(getMessageText(message))
 
         return (
           <Message key={message.id}>
@@ -155,7 +157,7 @@ export function ToolDemo() {
                   ))}
                 </Trace>
               )}
-              {text && <p>{text}</p>}
+              {text && <p>{copyText(text)}</p>}
             </MessageContent>
           </Message>
         )

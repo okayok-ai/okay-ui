@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
@@ -70,6 +71,7 @@ const initialMessages = chat.get(0)
 const transport = chat.transport({ delayMs: 20 })
 
 export function ConfirmationDemo() {
+  const copyText = useCopy()
   const { t } = useTranslations()
 
   const {
@@ -94,7 +96,7 @@ export function ConfirmationDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -106,14 +108,14 @@ export function ConfirmationDemo() {
             <MessageContent className="gap-4">
               {message.parts.map((part, index) => {
                 if (part.type === "text") {
-                  return <p key={index}>{part.text}</p>
+                  return <p key={index}>{copyText(part.text)}</p>
                 }
 
                 if (part.type === "reasoning") {
                   return (
                     <Trace key={index}>
                       <ReasoningRow
-                        text={part.text}
+                        text={copyText(part.text)}
                         running={part.state === "streaming"}
                       />
                     </Trace>
@@ -218,6 +220,8 @@ export function ConfirmationDemo() {
 }
 
 function ReasoningRow({ text, running }: { text: string; running: boolean }) {
+  const { t } = useTranslations()
+  const copyText = useCopy()
   const [open, setOpen] = React.useState<boolean>()
 
   return (
@@ -231,11 +235,11 @@ function ReasoningRow({ text, running }: { text: string; running: boolean }) {
               <CircleCheckIcon />
             )}
           </TraceIcon>
-          <TraceTitle>{running ? "Thinking" : "Thought"}</TraceTitle>
+          <TraceTitle>{running ? t("examples.heading.h034") : t("examples.shared.thought")}</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent className="whitespace-pre-wrap">
-        {text}
+        {copyText(text)}
       </TraceCollapsibleContent>
     </TraceCollapsible>
   )
