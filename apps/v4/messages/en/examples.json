@@ -2320,5 +2320,15 @@
   "examples.stream.p12": "The scroll button is a real `<button>` with an sr-only label, and it's removed from the tab order when you're already at the bottom — no ghost focus stops.",
   "examples.chart.interactiveArea": "An interactive area chart",
   "examples.attachment.outdoorPatio": "Outdoor patio",
-  "examples.attachment.houseExterior": "House exterior"
+  "examples.attachment.houseExterior": "House exterior",
+  "examples.alt.workspace": "Workspace",
+  "examples.alt.desk": "Desk",
+  "examples.alt.office": "Office",
+  "examples.alt.photo": "Photo",
+  "examples.alt.eventCover": "Event cover",
+  "examples.alt.project": "Project",
+  "examples.alt.document": "Document",
+  "examples.alt.file": "File",
+  "examples.album.syntheticHorizons": "Synthetic Horizons EP",
+  "examples.code.weatherOutput": "getWeather output"
 }

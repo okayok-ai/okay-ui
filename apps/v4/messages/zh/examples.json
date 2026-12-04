@@ -2320,5 +2320,15 @@
   "examples.stream.p12": "滚动按钮是真正的 `<button>`，带仅供屏幕阅读器的标签。你已经在底部时，它会从 Tab 顺序里拿掉，不会留下幽灵焦点。",
   "examples.chart.interactiveArea": "可交互的面积图",
   "examples.attachment.outdoorPatio": "户外露台",
-  "examples.attachment.houseExterior": "房屋外观"
+  "examples.attachment.houseExterior": "房屋外观",
+  "examples.alt.workspace": "工作区",
+  "examples.alt.desk": "书桌",
+  "examples.alt.office": "办公室",
+  "examples.alt.photo": "照片",
+  "examples.alt.eventCover": "活动封面",
+  "examples.alt.project": "项目",
+  "examples.alt.document": "文档",
+  "examples.alt.file": "文件",
+  "examples.album.syntheticHorizons": "合成地平线 EP",
+  "examples.code.weatherOutput": "getWeather 输出"
 }

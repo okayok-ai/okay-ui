@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useHighlightedCode } from "@/registry/bases/base/hooks/use-highlighted-code"
 import {
   CodeBlock,
@@ -17,13 +18,14 @@ const code = `{
 }`
 
 export function CodeBlockHighlighting() {
+  const { t } = useTranslations()
   const lines = useHighlightedCode(code, "json")
 
   return (
     <div className="w-full max-w-md">
       <CodeBlock>
         <CodeBlockHeader>
-          <CodeBlockTitle>getWeather output</CodeBlockTitle>
+          <CodeBlockTitle>{t("examples.code.weatherOutput")}</CodeBlockTitle>
         </CodeBlockHeader>
         <CodeBlockContent>
           {lines.map((line, index) => (

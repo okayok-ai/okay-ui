@@ -607,7 +607,7 @@ function MessageAttachment() {
               <AttachmentMedia variant="image">
                 <img
                   src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
-                  alt="Workspace"
+                  alt={t("examples.alt.workspace")}
                 />
               </AttachmentMedia>
             </Attachment>
@@ -683,7 +683,7 @@ function MessageAttachmentGroup() {
                 <AttachmentMedia variant="image">
                   <img
                     src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
-                    alt="Workspace"
+                    alt={t("examples.alt.workspace")}
                   />
                 </AttachmentMedia>
               </Attachment>
@@ -691,7 +691,7 @@ function MessageAttachmentGroup() {
                 <AttachmentMedia variant="image">
                   <img
                     src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80"
-                    alt="Desk"
+                    alt={t("examples.alt.desk")}
                   />
                 </AttachmentMedia>
               </Attachment>
@@ -699,7 +699,7 @@ function MessageAttachmentGroup() {
                 <AttachmentMedia variant="image">
                   <img
                     src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80"
-                    alt="Office"
+                    alt={t("examples.alt.office")}
                   />
                 </AttachmentMedia>
               </Attachment>

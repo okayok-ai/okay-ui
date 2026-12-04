@@ -1728,7 +1728,7 @@ function DefaultVariantItemsWithImage() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/Project"
-            alt="Project"
+            alt={t("examples.alt.project")}
             width={40}
             height={40}
             className="object-cover grayscale"
@@ -1745,7 +1745,7 @@ function DefaultVariantItemsWithImage() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/Document"
-            alt="Document"
+            alt={t("examples.alt.document")}
             width={40}
             height={40}
             className="object-cover grayscale"
@@ -1765,7 +1765,7 @@ function DefaultVariantItemsWithImage() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/File"
-            alt="File"
+            alt={t("examples.alt.file")}
             width={40}
             height={40}
             className="object-cover grayscale"
@@ -1793,7 +1793,7 @@ function OutlineVariantItemsWithImage() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/Project"
-            alt="Project"
+            alt={t("examples.alt.project")}
             width={40}
             height={40}
             className="object-cover grayscale"
@@ -1810,7 +1810,7 @@ function OutlineVariantItemsWithImage() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/Document"
-            alt="Document"
+            alt={t("examples.alt.document")}
             width={40}
             height={40}
             className="object-cover grayscale"
@@ -1830,7 +1830,7 @@ function OutlineVariantItemsWithImage() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/File"
-            alt="File"
+            alt={t("examples.alt.file")}
             width={40}
             height={40}
             className="object-cover grayscale"
@@ -1858,7 +1858,7 @@ function OutlineVariantItemsWithImageSmall() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/Project"
-            alt="Project"
+            alt={t("examples.alt.project")}
             width={40}
             height={40}
             className="object-cover grayscale"
@@ -1875,7 +1875,7 @@ function OutlineVariantItemsWithImageSmall() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/Document"
-            alt="Document"
+            alt={t("examples.alt.document")}
             width={40}
             height={40}
             className="object-cover grayscale"
@@ -1895,7 +1895,7 @@ function OutlineVariantItemsWithImageSmall() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/File"
-            alt="File"
+            alt={t("examples.alt.file")}
             width={40}
             height={40}
             className="object-cover grayscale"
@@ -1923,7 +1923,7 @@ function OutlineVariantItemsWithImageExtraSmall() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/Project"
-            alt="Project"
+            alt={t("examples.alt.project")}
             width={40}
             height={40}
             className="object-cover grayscale"
@@ -1937,7 +1937,7 @@ function OutlineVariantItemsWithImageExtraSmall() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/Document"
-            alt="Document"
+            alt={t("examples.alt.document")}
             width={40}
             height={40}
             className="object-cover grayscale"
@@ -1956,7 +1956,7 @@ function OutlineVariantItemsWithImageExtraSmall() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/File"
-            alt="File"
+            alt={t("examples.alt.file")}
             width={40}
             height={40}
             className="object-cover grayscale"
@@ -1981,7 +1981,7 @@ function MutedVariantItemsWithImage() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/Project"
-            alt="Project"
+            alt={t("examples.alt.project")}
             width={40}
             height={40}
             className="object-cover grayscale"
@@ -1998,7 +1998,7 @@ function MutedVariantItemsWithImage() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/Document"
-            alt="Document"
+            alt={t("examples.alt.document")}
             width={40}
             height={40}
             className="object-cover grayscale"
@@ -2018,7 +2018,7 @@ function MutedVariantItemsWithImage() {
         <ItemMedia variant="image">
           <Image
             src="https://avatar.vercel.sh/File"
-            alt="File"
+            alt={t("examples.alt.file")}
             width={40}
             height={40}
             className="object-cover grayscale"

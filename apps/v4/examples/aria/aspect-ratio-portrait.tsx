@@ -1,8 +1,13 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import Image from "next/image"
 
 import { AspectRatio } from "@/styles/aria-nova/ui/aspect-ratio"
 
 export function AspectRatioPortrait() {
+  const { t } = useTranslations()
   return (
     <AspectRatio
       ratio={9 / 16}
@@ -10,7 +15,7 @@ export function AspectRatioPortrait() {
     >
       <Image
         src="https://avatar.vercel.sh/shadcn1"
-        alt="Photo"
+        alt={t("examples.alt.photo")}
         fill
         className="rounded-lg object-cover grayscale dark:brightness-20"
       />

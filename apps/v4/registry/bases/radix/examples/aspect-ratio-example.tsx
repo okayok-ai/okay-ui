@@ -1,3 +1,7 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import Image from "next/image"
 
 import {
@@ -18,6 +22,7 @@ export default function AspectRatioExample() {
 }
 
 function AspectRatio16x9() {
+  const { t } = useTranslations()
   return (
     <Example title="16:9" className="items-center justify-center">
       <AspectRatio
@@ -26,7 +31,7 @@ function AspectRatio16x9() {
       >
         <Image
           src="https://avatar.vercel.sh/shadcn1"
-          alt="Photo"
+          alt={t("examples.alt.photo")}
           fill
           className="h-full w-full rounded-lg object-cover grayscale dark:brightness-20 style-lyra:rounded-none style-luma:rounded-3xl style-sera:rounded-none"
         />
@@ -36,6 +41,7 @@ function AspectRatio16x9() {
 }
 
 function AspectRatio1x1() {
+  const { t } = useTranslations()
   return (
     <Example title="1:1" className="items-start">
       <AspectRatio
@@ -44,7 +50,7 @@ function AspectRatio1x1() {
       >
         <Image
           src="https://avatar.vercel.sh/shadcn1"
-          alt="Photo"
+          alt={t("examples.alt.photo")}
           fill
           className="h-full w-full rounded-lg object-cover grayscale dark:brightness-20 style-lyra:rounded-none style-luma:rounded-3xl style-sera:rounded-none"
         />
@@ -54,6 +60,7 @@ function AspectRatio1x1() {
 }
 
 function AspectRatio9x16() {
+  const { t } = useTranslations()
   return (
     <Example title="9:16" className="items-center justify-center">
       <AspectRatio
@@ -62,7 +69,7 @@ function AspectRatio9x16() {
       >
         <Image
           src="https://avatar.vercel.sh/shadcn1"
-          alt="Photo"
+          alt={t("examples.alt.photo")}
           fill
           className="h-full w-full rounded-lg object-cover grayscale dark:brightness-20 style-lyra:rounded-none style-luma:rounded-3xl style-sera:rounded-none"
         />
@@ -72,6 +79,7 @@ function AspectRatio9x16() {
 }
 
 function AspectRatio21x9() {
+  const { t } = useTranslations()
   return (
     <Example title="21:9" className="items-center justify-center">
       <AspectRatio
@@ -80,7 +88,7 @@ function AspectRatio21x9() {
       >
         <Image
           src="https://avatar.vercel.sh/shadcn1"
-          alt="Photo"
+          alt={t("examples.alt.photo")}
           fill
           className="h-full w-full rounded-lg object-cover grayscale dark:brightness-20 style-lyra:rounded-none style-luma:rounded-3xl style-sera:rounded-none"
         />

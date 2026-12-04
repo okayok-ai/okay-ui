@@ -31,7 +31,7 @@ export function AlbumCard() {
           <Badge className="absolute top-3 right-3">$26,033.79</Badge>
         </div>
         <div className="flex flex-col gap-1">
-          <CardTitle>Synthetic Horizons EP</CardTitle>
+          <CardTitle>{t("examples.album.syntheticHorizons")}</CardTitle>
           <CardDescription className="text-xs tracking-wider uppercase">
             {copyText("Released Aug 14, 2023")} </CardDescription>
         </div>
