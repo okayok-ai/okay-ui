@@ -1660,6 +1660,15 @@ const translatedEnglish = new Set<string>([
   "Completed",
   "Products",
   "Invoices",
+  "Apple",
+  "Banana",
+  "Blueberry",
+  "Grapes",
+  "Pineapple",
+  "Select a fruit",
+  "Carrot",
+  "Broccoli",
+  "Spinach",
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */

@@ -1,5 +1,9 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
+import { useMemo } from "react"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import {
@@ -70,7 +74,17 @@ const countries = [
 ]
 
 export function ComboboxWithCustomItems() {
-  const { t } = useTranslations()
+  const { locale, t } = useTranslations()
+  const copyText = useCopy()
+  const localizedCountries = useMemo(
+    () =>
+      countries.map((country) => ({
+        ...country,
+        label: copyText(country.label),
+        continent: copyText(country.continent),
+      })),
+    [locale]
+  )
   return (
     <Combobox allowsEmptyCollection aria-label={t("examples.shared.country")}>
       <ComboboxInput placeholder={t("examples.combobox.searchCountries")} />
@@ -80,8 +94,8 @@ export function ComboboxWithCustomItems() {
             <ComboboxEmpty>{t("examples.combobox.noCountriesFound")}</ComboboxEmpty>
           )}
         >
-          {countries
-            .filter((country) => country.code !== "")
+          {localizedCountries
+            .filter((country) => country.code !== "")}
             .map((country) => (
               <ComboboxItem
                 key={country.code}

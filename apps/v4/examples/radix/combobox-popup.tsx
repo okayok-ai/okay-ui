@@ -1,5 +1,9 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
+import { useMemo } from "react"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/radix-nova/ui/button"
 import {
@@ -67,11 +71,21 @@ const countries = [
 ]
 
 export function ComboboxPopup() {
-  const { t } = useTranslations()
+  const { locale, t } = useTranslations()
+  const copyText = useCopy()
+  const localizedCountries = useMemo(
+    () =>
+      countries.map((country) => ({
+        ...country,
+        label: copyText(country.label),
+        continent: copyText(country.continent),
+      })),
+    [locale]
+  )
 
   return (
     <>
-      <Combobox items={countries} defaultValue={countries[0]}>
+      <Combobox items={localizedCountries} defaultValue={localizedCountries[0]}>
         <ComboboxTrigger
           render={
             <Button

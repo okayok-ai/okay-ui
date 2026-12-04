@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -33,6 +35,7 @@ const items = [
 
 export function SelectAlignItem() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const [alignItemWithTrigger, setAlignItemWithTrigger] = React.useState(true)
 
   return (
@@ -51,7 +54,7 @@ export function SelectAlignItem() {
         />
       </Field>
       <Field>
-        <Select items={items} defaultValue="banana">
+        <Select items={items.map((item) => ({ ...item, label: copyText(item.label) }))} defaultValue="banana">
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>
@@ -59,7 +62,7 @@ export function SelectAlignItem() {
             <SelectGroup>
               {items.map((item) => (
                 <SelectItem key={item.value} value={item.value}>
-                  {item.label}
+                  {copyText(item.label)}
                 </SelectItem>
               ))}
             </SelectGroup>

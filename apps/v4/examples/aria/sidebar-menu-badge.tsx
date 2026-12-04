@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   FrameIcon,
@@ -56,6 +58,7 @@ const projects = [
 ]
 
 export default function AppSidebar() {
+  const copyText = useCopy()
   const { t } = useTranslations()
 
   return (
@@ -67,13 +70,13 @@ export default function AppSidebar() {
             <SidebarGroupContent>
               <SidebarMenu>
                 {projects.map((project) => (
-                  <SidebarMenuItem key={project.name}>
+                  <SidebarMenuItem key={copyText(project.name)}>
                     <SidebarMenuButton
                       href={project.url}
                       className="group-has-[[data-state=open]]/menu-item:bg-sidebar-accent"
                     >
                       <project.icon />
-                      <span>{project.name}</span>
+                      <span>{copyText(project.name)}</span>
                     </SidebarMenuButton>
                     <SidebarMenuBadge>{project.badge}</SidebarMenuBadge>
                   </SidebarMenuItem>

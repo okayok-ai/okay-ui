@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Select,
@@ -12,6 +14,7 @@ import {
 
 export function SelectDisabled() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const items = [
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
@@ -32,7 +35,7 @@ export function SelectDisabled() {
               id={item.value}
               isDisabled={item.disabled}
             >
-              {item.label}
+              {copyText(item.label)}
             </SelectItem>
           ))}
         </SelectGroup>

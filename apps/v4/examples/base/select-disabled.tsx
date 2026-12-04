@@ -1,3 +1,7 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import {
   Select,
   SelectContent,
@@ -8,6 +12,7 @@ import {
 } from "@/styles/base-nova/ui/select"
 
 export function SelectDisabled() {
+  const copyText = useCopy()
   const items = [
     { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
@@ -17,7 +22,7 @@ export function SelectDisabled() {
     { label: "Pineapple", value: "pineapple" },
   ]
   return (
-    <Select items={items} disabled>
+    <Select items={items.map((item) => ({ ...item, label: copyText(item.label) }))} disabled>
       <SelectTrigger className="w-full max-w-48">
         <SelectValue />
       </SelectTrigger>
@@ -29,7 +34,7 @@ export function SelectDisabled() {
               value={item.value}
               disabled={item.disabled}
             >
-              {item.label}
+              {copyText(item.label)}
             </SelectItem>
           ))}
         </SelectGroup>

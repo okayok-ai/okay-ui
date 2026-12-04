@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import {
   Sidebar,
   SidebarContent,
@@ -143,6 +145,7 @@ const items = [
 ]
 
 export default function AppSidebar() {
+  const copyText = useCopy()
   return (
     <SidebarProvider>
       <Sidebar>
@@ -154,7 +157,7 @@ export default function AppSidebar() {
                   <SidebarMenuItem key={index}>
                     <SidebarMenuButton asChild>
                       <a href={item.url}>
-                        <span>{item.title}</span>
+                        <span>{copyText(item.title)}</span>
                       </a>
                     </SidebarMenuButton>
                     <SidebarMenuSub>
@@ -162,7 +165,7 @@ export default function AppSidebar() {
                         <SidebarMenuSubItem key={subIndex}>
                           <SidebarMenuSubButton asChild>
                             <a href={subItem.url}>
-                              <span>{subItem.title}</span>
+                              <span>{copyText(subItem.title)}</span>
                             </a>
                           </SidebarMenuSubButton>
                         </SidebarMenuSubItem>

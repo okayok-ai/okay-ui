@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { ChevronRightIcon } from "lucide-react"
 
 import {
@@ -150,6 +152,7 @@ const items = [
 ]
 
 export default function AppSidebar() {
+  const copyText = useCopy()
   return (
     <SidebarProvider>
       <Sidebar>
@@ -165,7 +168,7 @@ export default function AppSidebar() {
                   >
                     <SidebarMenuItem>
                       <SidebarMenuButton slot="trigger">
-                        <span>{item.title}</span>
+                        <span>{copyText(item.title)}</span>
                         <ChevronRightIcon className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
                       </SidebarMenuButton>
                       <CollapsibleContent>
@@ -173,7 +176,7 @@ export default function AppSidebar() {
                           {item.items.map((subItem, subIndex) => (
                             <SidebarMenuSubItem key={subIndex}>
                               <SidebarMenuSubButton href={subItem.url}>
-                                <span>{subItem.title}</span>
+                                <span>{copyText(subItem.title)}</span>
                               </SidebarMenuSubButton>
                             </SidebarMenuSubItem>
                           ))}

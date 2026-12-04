@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Field, FieldError, FieldLabel } from "@/styles/aria-nova/ui/field"
 import {
@@ -19,6 +21,7 @@ const items = [
 
 export function SelectInvalid() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   return (
     <Field data-invalid className="w-full max-w-48">
       <FieldLabel>{t("examples.select.fruit")}</FieldLabel>
@@ -30,7 +33,7 @@ export function SelectInvalid() {
           <SelectGroup>
             {items.map((item) => (
               <SelectItem key={item.value} id={item.value}>
-                {item.label}
+                {copyText(item.label)}
               </SelectItem>
             ))}
           </SelectGroup>

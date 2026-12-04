@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Field, FieldError, FieldLabel } from "@/styles/base-nova/ui/field"
 import {
@@ -20,10 +22,11 @@ const items = [
 
 export function SelectInvalid() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   return (
     <Field data-invalid className="w-full max-w-48">
       <FieldLabel>{t("examples.select.fruit")}</FieldLabel>
-      <Select items={items}>
+      <Select items={items.map((item) => ({ ...item, label: copyText(item.label) }))}>
         <SelectTrigger aria-invalid>
           <SelectValue />
         </SelectTrigger>
@@ -31,7 +34,7 @@ export function SelectInvalid() {
           <SelectGroup>
             {items.map((item) => (
               <SelectItem key={item.value} value={item.value}>
-                {item.label}
+                {copyText(item.label)}
               </SelectItem>
             ))}
           </SelectGroup>
