@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -41,6 +43,7 @@ const replies: Record<string, string> = {
 
 export function SuggestionDemo() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const [text, setText] = React.useState("")
   const [turn, setTurn] = React.useState<{
     prompt: string
@@ -74,13 +77,13 @@ export function SuggestionDemo() {
           <Message align="end">
             <MessageContent>
               <Bubble align="end" variant="muted">
-                <BubbleContent>{turn.prompt}</BubbleContent>
+                <BubbleContent>{copyText(turn.prompt)}</BubbleContent>
               </Bubble>
             </MessageContent>
           </Message>
           <Message>
             <MessageContent>
-              <p>{turn.reply}</p>
+              <p>{copyText(turn.reply)}</p>
             </MessageContent>
           </Message>
         </div>
@@ -89,13 +92,13 @@ export function SuggestionDemo() {
         <div className="flex scroll-fade-x scrollbar-none gap-2 overflow-x-auto overscroll-x-contain">
           {suggestions.map((suggestion) => (
             <Button
-              key={suggestion}
+              key={copyText(suggestion)}
               variant="outline"
               size="sm"
               className="shrink-0"
               onClick={() => send(suggestion)}
             >
-              {suggestion}
+              {copyText(suggestion)}
             </Button>
           ))}
         </div>

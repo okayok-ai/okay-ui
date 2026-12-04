@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { useChat } from "@ai-sdk/react"
 import type { UIDataTypes, UIMessage } from "ai"
@@ -88,6 +90,7 @@ const [question] = chat.get(1)
 const transport = chat.transport({ delayMs: 20 })
 
 function TodoLine({ todo, streaming }: { todo: Todo; streaming: boolean }) {
+  const copyText = useCopy()
   return (
     <TraceLine
       status={
@@ -103,7 +106,7 @@ function TodoLine({ todo, streaming }: { todo: Todo; streaming: boolean }) {
           <CircleIcon />
         )}
       </TraceIcon>
-      <TraceTitle>{todo.content}</TraceTitle>
+      <TraceTitle>{copyText(todo.content)}</TraceTitle>
     </TraceLine>
   )
 }
@@ -134,7 +137,7 @@ function TodoQueue({
             <Trace>
               {pending.map((todo) => (
                 <TodoLine
-                  key={todo.content}
+                  key={copyText(todo.content)}
                   todo={todo}
                   streaming={streaming}
                 />
@@ -157,7 +160,7 @@ function TodoQueue({
             <Trace>
               {completed.map((todo) => (
                 <TodoLine
-                  key={todo.content}
+                  key={copyText(todo.content)}
                   todo={todo}
                   streaming={streaming}
                 />
@@ -172,6 +175,7 @@ function TodoQueue({
 
 export function QueueDemo() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
@@ -187,7 +191,7 @@ export function QueueDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -205,7 +209,7 @@ export function QueueDemo() {
           <Message key={message.id}>
             <MessageContent className="gap-4">
               {todos && <TodoQueue todos={todos} streaming={streaming} />}
-              {text && <p>{text}</p>}
+              {text && <p>{copyText(text)}</p>}
             </MessageContent>
           </Message>
         )

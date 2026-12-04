@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { CircleCheckIcon, CircleIcon, RouteIcon } from "lucide-react"
 
 import { useTranslations } from "@/lib/i18n/use-translations"
@@ -24,6 +26,7 @@ const steps = [
 
 export function PlanDescription() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   return (
     <Trace className="max-w-sm">
       <TraceCollapsible defaultExpanded>
@@ -47,11 +50,11 @@ export function PlanDescription() {
           </p>
           <Trace>
             {steps.map((step, index) => (
-              <TraceLine key={step} status={index > 0 ? "pending" : undefined}>
+              <TraceLine key={copyText(step)} status={index > 0 ? "pending" : undefined}>
                 <TraceIcon>
                   {index === 0 ? <CircleCheckIcon /> : <CircleIcon />}
                 </TraceIcon>
-                <TraceTitle>{step}</TraceTitle>
+                <TraceTitle>{copyText(step)}</TraceTitle>
               </TraceLine>
             ))}
           </Trace>

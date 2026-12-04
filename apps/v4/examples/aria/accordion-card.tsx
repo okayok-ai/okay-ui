@@ -53,8 +53,8 @@ export default function AccordionCard() {
         <Accordion defaultExpandedKeys={["plans"]}>
           {items.map((item) => (
             <AccordionItem key={item.value} id={item.value}>
-              <AccordionTrigger>{item.trigger}</AccordionTrigger>
-              <AccordionContent>{item.content}</AccordionContent>
+              <AccordionTrigger>{copyText(item.trigger)}</AccordionTrigger>
+              <AccordionContent>{copyText(item.content)}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
