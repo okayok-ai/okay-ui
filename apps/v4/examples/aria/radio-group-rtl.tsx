@@ -21,6 +21,7 @@ const translations: Translations = {
   en: {
     dir: "ltr",
     values: {
+      density: "Density",
       default: "Default",
       defaultDescription: "Standard spacing for most use cases.",
       comfortable: "Comfortable",
@@ -32,6 +33,7 @@ const translations: Translations = {
   zh: {
     dir: "ltr",
     values: {
+      density: "密度",
       default: "默认",
       defaultDescription: "适合大多数场景的标准间距。",
       comfortable: "舒适",
@@ -43,6 +45,7 @@ const translations: Translations = {
   ar: {
     dir: "rtl",
     values: {
+      density: "الكثافة",
       default: "افتراضي",
       defaultDescription: "تباعد قياسي لمعظم حالات الاستخدام.",
       comfortable: "مريح",
@@ -54,6 +57,7 @@ const translations: Translations = {
   he: {
     dir: "rtl",
     values: {
+      density: "צפיפות",
       default: "ברירת מחדל",
       defaultDescription: "ריווח סטנדרטי לרוב מקרי השימוש.",
       comfortable: "נוח",
@@ -69,7 +73,7 @@ export function RadioGroupRtl() {
 
   return (
     <RadioGroup
-      aria-label="Density"
+      aria-label={t.density}
       defaultValue="comfortable"
       className="w-fit"
       dir={dir}

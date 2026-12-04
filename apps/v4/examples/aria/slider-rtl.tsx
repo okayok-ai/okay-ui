@@ -11,28 +11,36 @@ import { Slider } from "@/styles/aria-nova/ui-rtl/slider"
 const translations: Translations = {
   en: {
     dir: "ltr",
-    values: {},
+    values: {
+      label: "RTL slider",
+    },
   },
   zh: {
     dir: "ltr",
-    values: {},
+    values: {
+      label: "从右到左滑块",
+    },
   },
   ar: {
     dir: "rtl",
-    values: {},
+    values: {
+      label: "شريط تمرير من اليمين إلى اليسار",
+    },
   },
   he: {
     dir: "rtl",
-    values: {},
+    values: {
+      label: "מחוון מימין לשמאל",
+    },
   },
 }
 
 export function SliderRtl() {
-  const { dir } = useTranslation(translations, "ar")
+  const { dir, t } = useTranslation(translations, "ar")
 
   return (
     <Slider
-      aria-label="RTL slider"
+      aria-label={t.label}
       defaultValue={[75]}
       maxValue={100}
       step={1}

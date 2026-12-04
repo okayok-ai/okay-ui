@@ -72,6 +72,7 @@ const translations: Translations = {
       processing: "Processing",
       failed: "Failed",
       pending: "Pending",
+      tasks: "Tasks",
     },
   },
   zh: {
@@ -98,6 +99,7 @@ const translations: Translations = {
       processing: "处理中",
       failed: "失败",
       pending: "待处理",
+      tasks: "任务",
     },
   },
   ar: {
@@ -124,6 +126,7 @@ const translations: Translations = {
       processing: "قيد المعالجة",
       failed: "فشل",
       pending: "قيد الانتظار",
+      tasks: "المهام",
     },
   },
   he: {
@@ -150,6 +153,7 @@ const translations: Translations = {
       processing: "מעבד",
       failed: "נכשל",
       pending: "ממתין",
+      tasks: "משימות",
     },
   },
 }
@@ -375,7 +379,13 @@ export function DataTableRtl() {
                       id={column.id}
                       className="capitalize"
                     >
-                      {column.id}
+                      {column.id === "status"
+                        ? t.status
+                        : column.id === "email"
+                          ? t.email
+                          : column.id === "amount"
+                            ? t.amount
+                            : column.id}
                     </DropdownMenuItem>
                   )
                 })}
@@ -385,7 +395,7 @@ export function DataTableRtl() {
       </div>
       <div className="overflow-hidden rounded-md border">
         <Table
-          aria-label="Tasks"
+          aria-label={t.tasks}
           selectionMode="multiple"
           onSelectionChange={(selection) => {
             if (selection === "all") {
