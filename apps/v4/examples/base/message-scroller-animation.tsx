@@ -4,6 +4,7 @@ import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
 import {
   ArrowUpIcon,
@@ -11,7 +12,10 @@ import {
   RotateCwIcon,
 } from "lucide-react"
 
-import { createChat } from "@/lib/ai"
+import {
+  createAnimationDemoChat,
+  demoCopyForLocale,
+} from "@/lib/ai"
 import {
   MESSAGE_ANIMATIONS,
   type MessageAnimationId,
@@ -50,29 +54,17 @@ import {
   SelectValue,
 } from "@/styles/base-rhea/ui/select"
 
-const chat = createChat()
-  .user("Can user messages pop in like iMessage without breaking anchoring?")
-  .sleep(1000)
-  .assistant(
-    "Yes. Animate the user row with transform and opacity, and let the assistant response stream normally below it.\n\nThat keeps the row measurement predictable while still giving the newly sent bubble a more tactile entrance."
-  )
-  .user("What makes the animation feel more like iMessage?")
-  .sleep(1000)
-  .assistant(
-    "Use a quick spring from the trailing edge: a little scale, a small upward move, and no layout animation.\n\nThe bubble feels tactile, but the measured row stays predictable, so anchoring and auto-scroll do not have to fight a changing layout."
-  )
-  .user("Can I switch between presets while testing the same thread?")
-  .sleep(1000)
-  .assistant(
-    "Yes. Keep the conversation in place while you change the preset, then send the next message to compare the new entrance against the same context.\n\nThat makes it easier to judge the difference between a subtle fade, a snappy pop, and a more dramatic 3D tilt without rebuilding the scenario each time."
-  )
-
-const initialMessages = chat.get(0)
-const transport = chat.transport({ delayMs: 15 })
 
 export function MessageScrollerAnimation() {
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
   const copyText = useCopy()
+  const chat = useMemo(
+    () => createAnimationDemoChat(demoCopyForLocale(locale)),
+    [locale]
+  )
+  const initialMessages = chat.get(0)
+  const transport = chat.transport({ delayMs: 15 })
+
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: initialMessages,
     transport,

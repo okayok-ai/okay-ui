@@ -5,6 +5,13 @@ import type { UIMessage } from "ai"
 
 export * from "@shadcn/helpers/ai-sdk"
 
+export {
+  createAnimationDemoChat,
+  createStreamingScrollDemoChat,
+  demoCopyForLocale,
+  type DemoCopy,
+} from "@/lib/ai/message-scroller-transcripts"
+
 export function getMessageText(message: Pick<UIMessage, "parts">) {
   return message.parts.reduce(
     (text, part) => (part.type === "text" ? text + part.text : text),
