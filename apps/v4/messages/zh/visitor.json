@@ -591,5 +591,9 @@
   "visitor.yourMessageWillBeCopiedTo": "你的消息会抄送给支持团队。",
   "visitor.star": "星标",
   "visitor.heart": "爱心",
-  "visitor.rtlPageDescription": "从右到左（RTL）语言支持的示例页。"
+  "visitor.rtlPageDescription": "从右到左（RTL）语言支持的示例页。",
+  "visitor.languageOptionEn": "英语",
+  "visitor.languageOptionZh": "中文",
+  "visitor.languageOptionAr": "阿拉伯语（العربية）",
+  "visitor.languageOptionHe": "希伯来语（עברית）"
 }

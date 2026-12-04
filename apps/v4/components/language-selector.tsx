@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "cn"
 
 import { useLocale } from "@/components/locale-provider"
+import { useTranslations } from "@/lib/i18n/use-translations"
 
 import {
   Select,
@@ -29,12 +30,12 @@ export type Translations<
   }
 >
 
-export const languageOptions = [
-  { value: "en", label: "English" },
-  { value: "zh", label: "中文" },
-  { value: "ar", label: "Arabic (العربية)" },
-  { value: "he", label: "Hebrew (עברית)" },
-] as const
+const languageOptionKeys = {
+  en: "visitor.languageOptionEn",
+  zh: "visitor.languageOptionZh",
+  ar: "visitor.languageOptionAr",
+  he: "visitor.languageOptionHe",
+} as const satisfies Record<Language, string>
 
 type LanguageContextType = {
   language: Language
@@ -102,11 +103,21 @@ export function LanguageSelector({
   className?: string
   languages?: Language[]
 }) {
+  const { locale, t } = useTranslations()
+  const languageOptions = React.useMemo(
+    () =>
+      (["en", "zh", "ar", "he"] as const).map((code) => ({
+        value: code,
+        label: t(languageOptionKeys[code]),
+      })),
+    [locale, t]
+  )
+
   return (
     <Select
       items={languageOptions}
       value={value}
-      onValueChange={(value) => onValueChange(value as Language)}
+      onValueChange={(nextValue) => onValueChange(nextValue as Language)}
     >
       <SelectTrigger
         size="sm"

@@ -591,5 +591,9 @@
   "visitor.yourMessageWillBeCopiedTo": "Your message will be copied to the support team.",
   "visitor.star": "Star",
   "visitor.heart": "Heart",
-  "visitor.rtlPageDescription": "RTL example page with right-to-left language support."
+  "visitor.rtlPageDescription": "RTL example page with right-to-left language support.",
+  "visitor.languageOptionEn": "English",
+  "visitor.languageOptionZh": "中文",
+  "visitor.languageOptionAr": "Arabic (العربية)",
+  "visitor.languageOptionHe": "Hebrew (עברית)"
 }
