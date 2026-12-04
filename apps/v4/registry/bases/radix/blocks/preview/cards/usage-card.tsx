@@ -126,7 +126,7 @@ export function UsageCard() {
                   <CircularGauge percentage={item.percentage} />
                 </ItemMedia>
                 <ItemContent className="inline-block truncate">
-                  <ItemTitle className="inline">{item.name}</ItemTitle>
+                  <ItemTitle className="inline">{copyText(item.name)}</ItemTitle>
                 </ItemContent>
                 <ItemActions>
                   <span className="font-mono text-xs font-medium text-muted-foreground tabular-nums">

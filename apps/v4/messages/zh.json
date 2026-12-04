@@ -4260,5 +4260,13 @@
   "examples.geo.zimbabwe": "津巴布韦",
   "examples.geo.africa": "非洲",
   "examples.geo.oceania": "大洋洲",
-  "examples.geo.italy": "意大利"
+  "examples.geo.italy": "意大利",
+  "examples.usage.edgeRequests": "边缘请求",
+  "examples.usage.fastDataTransfer": "快速数据传输",
+  "examples.usage.monitoringPoints": "监控数据点",
+  "examples.usage.webAnalytics": "网站分析事件",
+  "examples.usage.isrWrites": "ISR 写入",
+  "examples.usage.functionDuration": "函数时长",
+  "ui.sidebar.viewAnalytics": "查看分析",
+  "examples.sleep.rem": "快速眼动"
 }

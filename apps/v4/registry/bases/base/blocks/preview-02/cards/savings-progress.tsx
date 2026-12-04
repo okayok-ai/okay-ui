@@ -20,21 +20,22 @@ const chartData = [
   { name: "remaining", value: 6000, fill: "var(--color-remaining)" },
 ]
 
-const chartConfig = {
-  saved: {
-    label: "Saved",
-    color: "var(--chart-2)",
-  },
-  remaining: {
-    label: "Remaining",
-    color: "var(--chart-1)",
-  },
-} satisfies ChartConfig
-
 export function SavingsProgress() {
   const { t } = useTranslations()
 
   const copyText = useCopy()
+
+  const chartConfig = {
+    saved: {
+      label: copyText("Saved"),
+      color: "var(--chart-2)",
+    },
+    remaining: {
+      label: copyText("Remaining"),
+      color: "var(--chart-1)",
+    },
+  } satisfies ChartConfig
+
 
   return (
     <Card>

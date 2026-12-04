@@ -4260,5 +4260,13 @@
   "examples.geo.zimbabwe": "Zimbabwe",
   "examples.geo.africa": "Africa",
   "examples.geo.oceania": "Oceania",
-  "examples.geo.italy": "Italy"
+  "examples.geo.italy": "Italy",
+  "examples.usage.edgeRequests": "Edge Requests",
+  "examples.usage.fastDataTransfer": "Fast Data Transfer",
+  "examples.usage.monitoringPoints": "Monitoring data points",
+  "examples.usage.webAnalytics": "Web Analytics Events",
+  "examples.usage.isrWrites": "ISR Writes",
+  "examples.usage.functionDuration": "Function Duration",
+  "ui.sidebar.viewAnalytics": "View analytics",
+  "examples.sleep.rem": "REM"
 }

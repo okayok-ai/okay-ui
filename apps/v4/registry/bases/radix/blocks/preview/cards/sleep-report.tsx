@@ -33,25 +33,26 @@ const sleepChartData = [
   { hour: "6am", deep: 0, light: 20, rem: 25 },
 ]
 
-const sleepChartConfig = {
-  deep: {
-    label: "Deep",
-    color: "var(--chart-1)",
-  },
-  light: {
-    label: "Light",
-    color: "var(--chart-2)",
-  },
-  rem: {
-    label: "REM",
-    color: "var(--chart-3)",
-  },
-} satisfies ChartConfig
-
 export function SleepReport() {
   const { t } = useTranslations()
 
   const copyText = useCopy()
+
+  const sleepChartConfig = {
+    deep: {
+      label: copyText("Deep"),
+      color: "var(--chart-1)",
+    },
+    light: {
+      label: copyText("Light"),
+      color: "var(--chart-2)",
+    },
+    rem: {
+      label: copyText("REM"),
+      color: "var(--chart-3)",
+    },
+  } satisfies ChartConfig
+
 
   return (
     <Card>

@@ -1600,6 +1600,14 @@ const translatedEnglish = new Set<string>([
   "Mexico",
   "Australia",
   "North America",
+  "Edge Requests",
+  "Fast Data Transfer",
+  "Monitoring data points",
+  "Web Analytics Events",
+  "ISR Writes",
+  "Function Duration",
+  "View analytics",
+  "REM",
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */
