@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import Image from "next/image"
@@ -1638,7 +1639,7 @@ function ItemFooterExamples() {
         </ItemContent>
         <ItemFooter>
           <span className="text-sm text-muted-foreground">
-            Created by Sarah Chen
+            {fillMessage(t("examples.item.createdBy"), { name: "Sarah Chen" })}
           </span>
         </ItemFooter>
       </Item>

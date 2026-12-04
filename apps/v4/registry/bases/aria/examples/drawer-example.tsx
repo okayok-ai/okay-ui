@@ -81,7 +81,7 @@ function DrawerDemo() {
         </Drawer>
         <Drawer>
           <DrawerTrigger render={<Button variant="outline" />}>
-            Footer
+            {t("examples.drawer.footer")}
           </DrawerTrigger>
           <DrawerContent>
             <div className="p-4">

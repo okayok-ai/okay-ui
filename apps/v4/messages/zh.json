@@ -4335,5 +4335,12 @@
   "examples.toast.namedCreated": "{name}已创建。",
   "examples.toast.couldNotCreate": "无法创建活动。",
   "examples.select.selectFruits": "选择水果",
-  "examples.select.fruitsSelected": "已选择 {count} 种水果"
+  "examples.select.fruitsSelected": "已选择 {count} 种水果",
+  "examples.hover.me": "悬停查看",
+  "examples.card.transcribe": "转写",
+  "examples.field.recommended": "推荐",
+  "examples.field.inputWithBadge": "带徽章的输入",
+  "examples.drawer.footer": "页脚",
+  "examples.message.pin": "固定",
+  "examples.item.createdBy": "由 {name} 创建"
 }

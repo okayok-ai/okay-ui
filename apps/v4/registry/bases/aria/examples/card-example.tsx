@@ -243,7 +243,7 @@ function CardMeetingNotes() {
                 remixicon="RiTextWrap"
                 data-icon="inline-start"
               />
-              Transcribe
+              {t("examples.card.transcribe")}
             </Button>
           </CardAction>
         </CardHeader>

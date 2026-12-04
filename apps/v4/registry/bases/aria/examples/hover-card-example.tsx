@@ -78,7 +78,7 @@ function HoverCardInDialog() {
           </DialogHeader>
           <HoverCardTrigger delay={100} closeDelay={100}>
             <Button variant="outline" className="w-fit">
-              Hover me
+              {t("examples.hover.me")}
             </Button>
             <HoverCard>
               <div className="flex flex-col style-vega:gap-2 style-nova:gap-1.5 style-lyra:gap-1 style-maia:gap-2 style-mira:gap-1 style-luma:gap-2">

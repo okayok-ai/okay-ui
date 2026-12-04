@@ -133,7 +133,7 @@ function SelectWithIcons() {
                   phosphor="ChartBarIcon"
                   remixicon="RiBarChartLine"
                 />
-                Bar
+                {t("charts.kind.bar")}
               </SelectItem>
               <SelectItem value="pie">
                 <IconPlaceholder
@@ -143,7 +143,7 @@ function SelectWithIcons() {
                   phosphor="ChartPieIcon"
                   remixicon="RiPieChartLine"
                 />
-                Pie
+                {t("charts.kind.pie")}
               </SelectItem>
             </SelectGroup>
           </SelectContent>
@@ -185,7 +185,7 @@ function SelectWithIcons() {
                   phosphor="ChartBarIcon"
                   remixicon="RiBarChartLine"
                 />
-                Bar
+                {t("charts.kind.bar")}
               </SelectItem>
               <SelectItem value="pie">
                 <IconPlaceholder
@@ -195,7 +195,7 @@ function SelectWithIcons() {
                   phosphor="ChartPieIcon"
                   remixicon="RiPieChartLine"
                 />
-                Pie
+                {t("charts.kind.pie")}
               </SelectItem>
             </SelectGroup>
           </SelectContent>

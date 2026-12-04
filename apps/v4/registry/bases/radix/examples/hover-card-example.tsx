@@ -83,7 +83,7 @@ function HoverCardInDialog() {
           <HoverCard openDelay={100} closeDelay={100}>
             <HoverCardTrigger asChild>
               <Button variant="outline" className="w-fit">
-                Hover me
+                {t("examples.hover.me")}
               </Button>
             </HoverCardTrigger>
             <HoverCardContent className="w-64">

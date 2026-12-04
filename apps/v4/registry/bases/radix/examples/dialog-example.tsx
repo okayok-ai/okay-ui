@@ -348,7 +348,7 @@ function DialogChatSettings() {
                               </SelectItem>
                               <SelectItem value="pink">
                                 <div className="size-3 rounded-full bg-pink-500 dark:bg-pink-400" />
-                                Pink
+                                {t("examples.accent.pink")}
                               </SelectItem>
                             </SelectGroup>
                           </SelectContent>

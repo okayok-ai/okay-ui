@@ -568,7 +568,7 @@ function MessageHeaderFooter() {
             <MessageFooter className="gap-2">
               <span>{t("examples.more.m065")}</span>
               <Button variant="ghost" size="xs">
-                Pin
+                {t("examples.message.pin")}
               </Button>
             </MessageFooter>
           </MessageContent>

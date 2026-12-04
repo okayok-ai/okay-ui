@@ -166,7 +166,7 @@ function SelectWithIcons() {
             phosphor="ChartBarIcon"
             remixicon="RiBarChartLine"
           />
-          Bar
+          {t("charts.kind.bar")}
         </>
       ),
       value: "bar",
@@ -181,7 +181,7 @@ function SelectWithIcons() {
             phosphor="ChartPieIcon"
             remixicon="RiPieChartLine"
           />
-          Pie
+          {t("charts.kind.pie")}
         </>
       ),
       value: "pie",

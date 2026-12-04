@@ -177,7 +177,7 @@ function RadioGroupDisabled() {
         <Field orientation="horizontal">
           <RadioGroupItem value="option1" id="disabled-1" />
           <FieldLabel htmlFor="disabled-1" className="font-normal">
-            Option 1
+            {t("examples.item.option1")}
           </FieldLabel>
         </Field>
         <Field orientation="horizontal">

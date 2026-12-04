@@ -90,7 +90,7 @@ function HoverCardInDialog() {
               closeDelay={100}
               render={<Button variant="outline" className="w-fit" />}
             >
-              Hover me
+              {t("examples.hover.me")}
             </HoverCardTrigger>
             <HoverCardContent>
               <div className="flex flex-col style-vega:gap-2 style-nova:gap-1.5 style-lyra:gap-1 style-maia:gap-2 style-mira:gap-1 style-luma:gap-2">

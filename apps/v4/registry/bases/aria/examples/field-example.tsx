@@ -114,9 +114,9 @@ function InputFields() {
         </Field>
         <Field>
           <FieldLabel htmlFor="input-badge">
-            Input with Badge{" "}
+            {t("examples.field.inputWithBadge")}{" "}
             <Badge variant="secondary" className="ml-auto">
-              Recommended
+              {t("examples.field.recommended")}
             </Badge>
           </FieldLabel>
           <Input id="input-badge" placeholder={t("examples.aria.a010")} />

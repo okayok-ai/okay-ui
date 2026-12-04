@@ -4335,5 +4335,12 @@
   "examples.toast.namedCreated": "{name} created.",
   "examples.toast.couldNotCreate": "Could not create event.",
   "examples.select.selectFruits": "Select fruits",
-  "examples.select.fruitsSelected": "{count} fruits selected"
+  "examples.select.fruitsSelected": "{count} fruits selected",
+  "examples.hover.me": "Hover me",
+  "examples.card.transcribe": "Transcribe",
+  "examples.field.recommended": "Recommended",
+  "examples.field.inputWithBadge": "Input with Badge",
+  "examples.drawer.footer": "Footer",
+  "examples.message.pin": "Pin",
+  "examples.item.createdBy": "Created by {name}"
 }
