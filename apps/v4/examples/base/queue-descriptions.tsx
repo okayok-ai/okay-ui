@@ -1,3 +1,11 @@
+"use client"
+
+import { fillMessage } from "@/lib/i18n/messages"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import {
   CircleCheckIcon,
   CircleIcon,
@@ -36,10 +44,11 @@ const todos: { title: string; description?: string; done: boolean }[] = [
 ]
 
 function TodoRow({ todo }: { todo: (typeof todos)[number] }) {
+  const copyText = useCopy()
   const line = (
     <TraceLine>
       <TraceIcon>{todo.done ? <CircleCheckIcon /> : <CircleIcon />}</TraceIcon>
-      <TraceTitle>{todo.title}</TraceTitle>
+      <TraceTitle>{copyText(todo.title)}</TraceTitle>
     </TraceLine>
   )
 
@@ -50,12 +59,13 @@ function TodoRow({ todo }: { todo: (typeof todos)[number] }) {
   return (
     <TraceCollapsible>
       <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
-      <TraceCollapsibleContent>{todo.description}</TraceCollapsibleContent>
+      <TraceCollapsibleContent>{copyText(todo.description)}</TraceCollapsibleContent>
     </TraceCollapsible>
   )
 }
 
 export function QueueDescriptions() {
+  const { t } = useTranslations()
   const pending = todos.filter((todo) => !todo.done)
   const completed = todos.filter((todo) => todo.done)
 
@@ -67,7 +77,7 @@ export function QueueDescriptions() {
             <TraceIcon>
               <ListTodoIcon />
             </TraceIcon>
-            <TraceTitle>{pending.length} to do</TraceTitle>
+            <TraceTitle>{fillMessage(t("examples.queue.toDo"), { count: pending.length })}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent keepMounted>
@@ -84,7 +94,7 @@ export function QueueDescriptions() {
             <TraceIcon>
               <ListChecksIcon />
             </TraceIcon>
-            <TraceTitle>{completed.length} completed</TraceTitle>
+            <TraceTitle>{fillMessage(t("examples.queue.completedCount"), { count: completed.length })}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent keepMounted>

@@ -1695,6 +1695,23 @@ const translatedEnglish = new Set<string>([
   "Updated the todo list.",
   "Add dark mode to the settings page.",
   "Dark mode is in. The toggle is under Settings, Appearance.",
+  "Install @base-ui/react",
+  "Replace the Radix imports",
+  "Rename asChild to render",
+  "Update the data-state selectors",
+  "Run the type checker",
+  "Write the migration guide",
+  "Cover the renamed props and the new data attributes.",
+  "Add a changeset",
+  "Fix the focus ring on the select trigger",
+  "It is clipped by overflow-hidden on the field.",
+  "Update the registry snapshots",
+  "Add tests for the combobox",
+  "Typing, clearing and keyboard selection.",
+  "Clean up the build folder.",
+  "The build output lives in dist. Deleting it cannot be undone, so I should ask before I run the command.",
+  "Removed the dist folder.",
+  "Okay, I left the dist folder in place.",
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */

@@ -1,5 +1,9 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
+
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
@@ -71,6 +75,7 @@ const transport = chat.transport({ delayMs: 20 })
 
 export function ToolApproval() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const {
     messages,
@@ -94,7 +99,7 @@ export function ToolApproval() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -106,14 +111,14 @@ export function ToolApproval() {
             <MessageContent className="gap-4">
               {message.parts.map((part, index) => {
                 if (part.type === "text") {
-                  return <p key={index}>{part.text}</p>
+                  return <p key={index}>{copyText(part.text)}</p>
                 }
 
                 if (part.type === "reasoning") {
                   return (
                     <Trace key={index}>
                       <ReasoningLine
-                        text={part.text}
+                        text={copyText(part.text)}
                         running={part.state === "streaming"}
                       />
                     </Trace>
@@ -132,7 +137,7 @@ export function ToolApproval() {
                         <TerminalIcon />
                       </ItemMedia>
                       <ItemContent>
-                        <ItemTitle>Run {part.input.command}?</ItemTitle>
+                        <ItemTitle>{fillMessage(t("examples.tool.runCommand"), { command: part.input.command })}</ItemTitle>
                         <ItemDescription>
                           {t("visitor.theCommandRunsInThisProject")}
                         </ItemDescription>
@@ -210,7 +215,7 @@ export function ToolApproval() {
               : setMessages(initialMessages)
           }
         >
-          {nextMessage ? "Send message" : "Reset"}
+          {nextMessage ? t("examples.textarea.sendMessage") : t("create.reset")}
         </Button>
       )}
     </div>
@@ -218,6 +223,7 @@ export function ToolApproval() {
 }
 
 function ReasoningLine({ text, running }: { text: string; running: boolean }) {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState<boolean>()
 
   return (
@@ -231,7 +237,7 @@ function ReasoningLine({ text, running }: { text: string; running: boolean }) {
               <CircleCheckIcon />
             )}
           </TraceIcon>
-          <TraceTitle>{running ? "Thinking" : "Thought"}</TraceTitle>
+          <TraceTitle>{running ? t("examples.heading.h034") : t("examples.shared.thought")}</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent className="whitespace-pre-wrap">

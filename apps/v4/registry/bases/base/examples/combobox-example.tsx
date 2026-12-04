@@ -696,7 +696,7 @@ function ComboboxInvalid() {
             </ComboboxContent>
           </Combobox>
           <FieldDescription>{t("examples.more.m053")}</FieldDescription>
-          <FieldError errors={[{ message: "This field is required." }]} />
+          <FieldError errors={[{ message: t("examples.input.thisFieldIsRequired") }]} />
         </Field>
       </div>
     </Example>
@@ -1125,7 +1125,7 @@ function ComboboxMultipleInvalid() {
           <FieldDescription>
             {t("examples.phrase.p034")}
           </FieldDescription>
-          <FieldError errors={[{ message: "This field is required." }]} />
+          <FieldError errors={[{ message: t("examples.input.thisFieldIsRequired") }]} />
         </Field>
       </div>
     </Example>

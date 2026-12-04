@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import {
   CircleCheckIcon,
   CircleDotIcon,
@@ -30,6 +32,7 @@ const steps: { title: string; status: "done" | "running" | "pending" }[] = [
 
 export function PlanBasic() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const done = steps.filter((step) => step.status === "done").length
 
   return (
@@ -65,7 +68,7 @@ export function PlanBasic() {
                     <CircleIcon />
                   )}
                 </TraceIcon>
-                <TraceTitle>{step.title}</TraceTitle>
+                <TraceTitle>{copyText(step.title)}</TraceTitle>
               </TraceLine>
             ))}
           </Trace>
