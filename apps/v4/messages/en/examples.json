@@ -2171,5 +2171,19 @@
   "examples.trace.ranResearch": "Ran the research subagent",
   "examples.trace.runningResearch": "Running the research subagent",
   "examples.trace.failedResearch": "Failed to run the research subagent",
-  "examples.trace.thoughtFor5s": "Thought for 5s"
+  "examples.trace.thoughtFor5s": "Thought for 5s",
+  "examples.chain.searchingWeb": "Searching the web for {query}",
+  "examples.chain.searchedWeb": "Searched the web for {query}",
+  "examples.chain.failedSearchWeb": "Failed to search the web for {query}",
+  "examples.chain.readingLog": "Reading the build log for {deployment}",
+  "examples.chain.readLog": "Read the build log for {deployment}",
+  "examples.chain.failedReadLog": "Failed to read the build log for {deployment}",
+  "examples.chain.searchingCode": "Searching the code for {query}",
+  "examples.chain.searchedCode": "Searched the code for {query}",
+  "examples.chain.failedSearchCode": "Failed to search the code for {query}",
+  "examples.chain.slowAnswer": "Image optimization takes almost four minutes because its cache key includes the commit hash. Key it on the image directory instead.",
+  "examples.tool.readingPath": "Reading {path}",
+  "examples.tool.failedReadPath": "Failed to read {path}",
+  "examples.tool.readPath": "Read {path}",
+  "examples.tool.lineCount": "{count} lines"
 }

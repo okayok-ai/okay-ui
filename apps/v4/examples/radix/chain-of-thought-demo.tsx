@@ -1,5 +1,9 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
+import { fillMessage } from "@/lib/i18n/messages"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
@@ -138,8 +142,6 @@ function StepRow({ part, streaming }: { part: StepPart; streaming: boolean }) {
       : part.state === "output-error" || !streaming
         ? "error"
         : "running"
-  const verb = (running: string, done: string, failed: string) =>
-    status === "running" ? running : status === "error" ? failed : done
   const error = part.state === "output-error" && (
     <CodeBlock size="sm" variant="destructive">
       <CodeBlockContent wrap className="max-h-64">
@@ -152,7 +154,16 @@ function StepRow({ part, streaming }: { part: StepPart; streaming: boolean }) {
     return (
       <Step
         status={status}
-        title={`${verb("Searching", "Searched", "Failed to search")} the web for ${part.input?.query}`}
+        title={fillMessage(
+          t(
+            status === "running"
+              ? "examples.chain.searchingWeb"
+              : status === "error"
+                ? "examples.chain.failedSearchWeb"
+                : "examples.chain.searchedWeb"
+          ),
+          { query: part.input?.query ?? "" }
+        )}
       >
         {error ||
           (part.state === "output-available" && (
@@ -189,7 +200,16 @@ function StepRow({ part, streaming }: { part: StepPart; streaming: boolean }) {
       <Step
         status={status}
         defaultOpen
-        title={`${verb("Reading", "Read", "Failed to read")} the build log for ${part.input?.deployment}`}
+        title={fillMessage(
+          t(
+            status === "running"
+              ? "examples.chain.readingLog"
+              : status === "error"
+                ? "examples.chain.failedReadLog"
+                : "examples.chain.readLog"
+          ),
+          { deployment: part.input?.deployment ?? "" }
+        )}
       >
         {error ||
           (part.state === "output-available" && (
@@ -206,7 +226,16 @@ function StepRow({ part, streaming }: { part: StepPart; streaming: boolean }) {
   return (
     <Step
       status={status}
-      title={`${verb("Searching", "Searched", "Failed to search")} the code for ${part.input?.query}`}
+      title={fillMessage(
+        t(
+          status === "running"
+            ? "examples.chain.searchingCode"
+            : status === "error"
+              ? "examples.chain.failedSearchCode"
+              : "examples.chain.searchedCode"
+        ),
+        { query: part.input?.query ?? "" }
+      )}
     >
       {error ||
         (part.state === "output-available" && (
@@ -269,6 +298,7 @@ function ChainOfThought({
 
 export function ChainOfThoughtDemo() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
@@ -284,7 +314,7 @@ export function ChainOfThoughtDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -310,7 +340,7 @@ export function ChainOfThoughtDemo() {
                   answering={text.length > 0}
                 />
               )}
-              {text && <p>{text}</p>}
+              {text && <p>{copyText(text)}</p>}
             </MessageContent>
           </Message>
         )

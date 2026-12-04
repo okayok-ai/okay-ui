@@ -1,5 +1,9 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
+import { fillMessage } from "@/lib/i18n/messages"
+
 import { useChat } from "@ai-sdk/react"
 import type { UIDataTypes, UIMessage } from "ai"
 import { ChevronRightIcon, FileTextIcon } from "lucide-react"
@@ -59,6 +63,7 @@ const initialMessages = chat.get(0)
 const transport = chat.transport({ delayMs: 20 })
 
 export function ToolSheet() {
+  const { t } = useTranslations()
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: initialMessages,
     transport,
@@ -108,8 +113,13 @@ export function ToolSheet() {
                           <FileTextIcon />
                         </TraceIcon>
                         <TraceTitle>
-                          {running ? "Reading" : "Failed to read"}{" "}
-                          {part.input?.path}
+                          {running
+                          ? fillMessage(t("examples.tool.readingPath"), {
+                              path: part.input?.path ?? "",
+                            })
+                          : fillMessage(t("examples.tool.failedReadPath"), {
+                              path: part.input?.path ?? "",
+                            })}
                         </TraceTitle>
                       </TraceLine>
                     </Trace>
@@ -124,7 +134,7 @@ export function ToolSheet() {
                           <TraceIcon>
                             <FileTextIcon />
                           </TraceIcon>
-                          <TraceTitle>Read {part.output.path}</TraceTitle>
+                          <TraceTitle>{fillMessage(t("examples.tool.readPath"), { path: part.output.path })}</TraceTitle>
                           <TraceIcon>
                             <ChevronRightIcon />
                           </TraceIcon>
@@ -136,7 +146,7 @@ export function ToolSheet() {
                             {part.output.path}
                           </SheetTitle>
                           <SheetDescription>
-                            {part.output.content.split("\n").length} lines
+                            {fillMessage(t("examples.tool.lineCount"), { count: part.output.content.split("\n").length })}
                           </SheetDescription>
                         </SheetHeader>
                         <CodeBlock className="mx-6 mb-6 w-auto">

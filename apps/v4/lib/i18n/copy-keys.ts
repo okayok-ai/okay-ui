@@ -1712,6 +1712,8 @@ const translatedEnglish = new Set<string>([
   "The build output lives in dist. Deleting it cannot be undone, so I should ask before I run the command.",
   "Removed the dist folder.",
   "Okay, I left the dist folder in place.",
+  "Why is the checkout deploy so slow?",
+  "Image optimization takes almost four minutes because its cache key includes the commit hash. Key it on the image directory instead.",
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */

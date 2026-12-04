@@ -2171,5 +2171,19 @@
   "examples.trace.ranResearch": "已运行研究子代理",
   "examples.trace.runningResearch": "正在运行研究子代理",
   "examples.trace.failedResearch": "运行研究子代理失败",
-  "examples.trace.thoughtFor5s": "思考了 5 秒"
+  "examples.trace.thoughtFor5s": "思考了 5 秒",
+  "examples.chain.searchingWeb": "正在网上搜索 {query}",
+  "examples.chain.searchedWeb": "已在网上搜索 {query}",
+  "examples.chain.failedSearchWeb": "搜索网页失败：{query}",
+  "examples.chain.readingLog": "正在阅读 {deployment} 的构建日志",
+  "examples.chain.readLog": "已阅读 {deployment} 的构建日志",
+  "examples.chain.failedReadLog": "阅读 {deployment} 的构建日志失败",
+  "examples.chain.searchingCode": "正在代码里搜索 {query}",
+  "examples.chain.searchedCode": "已在代码里搜索 {query}",
+  "examples.chain.failedSearchCode": "搜索代码失败：{query}",
+  "examples.chain.slowAnswer": "图片优化花了将近四分钟，因为缓存键包含了提交哈希。改成按图片目录作为键。",
+  "examples.tool.readingPath": "正在阅读 {path}",
+  "examples.tool.failedReadPath": "阅读 {path} 失败",
+  "examples.tool.readPath": "已阅读 {path}",
+  "examples.tool.lineCount": "{count} 行"
 }
