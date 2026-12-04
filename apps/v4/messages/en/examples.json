@@ -2422,5 +2422,21 @@
   "examples.trace.fetched": "Fetched {url}",
   "examples.trace.fetchFailed": "Couldn't fetch {url}",
   "examples.trace.deniedCommand": "Denied {command}",
-  "examples.trace.deniedAction": "Denied: {action}"
+  "examples.trace.deniedAction": "Denied: {action}",
+  "examples.chain.researching": "Researching",
+  "examples.chain.researchedSteps": "Researched in {count} steps",
+  "examples.chain.researchedFailed": "Researched in {count} steps, {failed} failed",
+  "examples.toast.deliveryConfirmed": "Delivery time confirmed",
+  "examples.toast.agentResponse": "Agent response configured",
+  "examples.toast.draftUpdated": "Draft updated",
+  "examples.toast.briefSubmitted": "Agent brief submitted",
+  "examples.toast.nextAction": "Next action selected",
+  "examples.toast.permissionsSaved": "Permissions saved",
+  "examples.toast.contextSelected": "Context selected",
+  "examples.toast.approachSelected": "Approach selected",
+  "examples.toast.clarificationSent": "Clarification sent",
+  "examples.toast.workflowConfigured": "Agent workflow configured",
+  "examples.toast.executionSaved": "Execution plan saved",
+  "examples.toast.taskCreated": "Agent task created",
+  "examples.toast.workflowSaved": "Agent workflow saved"
 }

@@ -2422,5 +2422,21 @@
   "examples.trace.fetched": "已获取 {url}",
   "examples.trace.fetchFailed": "未能获取 {url}",
   "examples.trace.deniedCommand": "已拒绝 {command}",
-  "examples.trace.deniedAction": "已拒绝：{action}"
+  "examples.trace.deniedAction": "已拒绝：{action}",
+  "examples.chain.researching": "正在研究",
+  "examples.chain.researchedSteps": "用 {count} 步完成研究",
+  "examples.chain.researchedFailed": "用 {count} 步完成研究，{failed} 步失败",
+  "examples.toast.deliveryConfirmed": "送达时间已确认",
+  "examples.toast.agentResponse": "智能体回复已配置",
+  "examples.toast.draftUpdated": "草稿已更新",
+  "examples.toast.briefSubmitted": "智能体简报已提交",
+  "examples.toast.nextAction": "已选择下一步",
+  "examples.toast.permissionsSaved": "权限已保存",
+  "examples.toast.contextSelected": "已选择上下文",
+  "examples.toast.approachSelected": "已选择方案",
+  "examples.toast.clarificationSent": "澄清已发送",
+  "examples.toast.workflowConfigured": "智能体工作流已配置",
+  "examples.toast.executionSaved": "执行计划已保存",
+  "examples.toast.taskCreated": "智能体任务已创建",
+  "examples.toast.workflowSaved": "智能体工作流已保存"
 }

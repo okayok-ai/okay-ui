@@ -45,7 +45,7 @@ export function QuestionnaireSkipExample() {
       review: formData.get("review"),
     }
 
-    toast("Agent brief submitted", {
+    toast(t("examples.toast.briefSubmitted"), {
       description: `Task: ${answers.task ?? "None"} · Constraints: ${
         answers.constraintStatus === "skipped"
           ? "Skipped"

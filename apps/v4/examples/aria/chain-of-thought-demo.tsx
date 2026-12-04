@@ -261,6 +261,7 @@ function ChainOfThought({
   streaming: boolean
   answering: boolean
 }) {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState<boolean>()
   const running = streaming && !answering
   const failed = steps.filter((part) => part.state === "output-error").length
@@ -276,8 +277,11 @@ function ChainOfThought({
             </TraceIcon>
             <TraceTitle>
               {running
-                ? "Researching"
-                : `Researched in ${steps.length} steps${failed > 0 ? `, ${failed} failed` : ""}`}
+                ? t("examples.chain.researching")
+                : fillMessage(
+                    t(failed > 0 ? "examples.chain.researchedFailed" : "examples.chain.researchedSteps"),
+                    { count: steps.length, failed }
+                  )}
             </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>

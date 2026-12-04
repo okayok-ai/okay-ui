@@ -36,7 +36,7 @@ export function QuestionnaireAnimated() {
 
     const formData = new FormData(event.currentTarget)
 
-    toast("Agent workflow saved", {
+    toast(t("examples.toast.workflowSaved"), {
       description: `Task: ${formData.get("task") ?? "None"} · Review: ${formData.get("review") ?? "None"} · Delivery: ${formData.get("delivery") ?? "None"}`,
     })
   }

@@ -40,7 +40,7 @@ export function QuestionnaireShortcuts() {
 
     const action = new FormData(event.currentTarget).get("action")
 
-    toast("Next action selected", {
+    toast(t("examples.toast.nextAction"), {
       description: `Action: ${action ?? "None"} · Shortcuts: ${shortcuts ?? "none"}`,
     })
   }

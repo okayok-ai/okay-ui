@@ -41,7 +41,7 @@ export function QuestionnaireConditional() {
 
     const formData = new FormData(event.currentTarget)
 
-    toast("Execution plan saved", {
+    toast(t("examples.toast.executionSaved"), {
       description: `Runtime: ${formData.get("runtime") ?? "None"} · Environment: ${formData.get("environment") ?? "Not applicable"} · Approval: ${formData.get("approval") ?? "None"}`,
     })
   }

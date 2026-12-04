@@ -94,7 +94,7 @@ export function QuestionnaireValidation() {
 
     if (result.success) {
       setErrors({})
-      toast("Agent response configured", {
+      toast(t("examples.toast.agentResponse"), {
         description: `Detail: ${result.data.detail} · Audience: ${result.data.audience}`,
       })
       return

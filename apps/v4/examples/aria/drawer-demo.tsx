@@ -77,8 +77,8 @@ export function DrawerDemo() {
     }
 
     setOpen(false)
-    toast("Delivery time confirmed", {
-      description: selected.label,
+    toast(t("examples.toast.deliveryConfirmed"), {
+      description: copyText(selected.label),
     })
   }
 
