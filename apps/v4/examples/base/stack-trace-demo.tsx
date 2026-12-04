@@ -1,12 +1,18 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-import { useTranslations } from "@/lib/i18n/use-translations"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
-import type { UIDataTypes, UIMessage } from "ai"
 import { FileCodeIcon, LayersIcon, TerminalIcon } from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createStackTraceDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+  type StackTraceDemoMessage,
+} from "@/lib/ai"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/base-rhea/ui/bubble"
 import { Button } from "@/styles/base-rhea/ui/button"
 import { CodeBlock, CodeBlockContent } from "@/styles/base-rhea/ui/code-block"
@@ -21,59 +27,10 @@ import {
   TraceTitle,
 } from "@/styles/base-rhea/ui/trace"
 
-type ChatMessage = UIMessage<
-  unknown,
-  UIDataTypes,
-  {
-    runCommand: {
-      input: { command: string }
-      output: { stdout: string }
-    }
-  }
->
-
 type ToolPart = Extract<
-  ChatMessage["parts"][number],
+  StackTraceDemoMessage["parts"][number],
   { type: "tool-runCommand" }
 >
-
-const STACK = `TypeError: Cannot read properties of undefined (reading 'email')
-    at seedUsers (prisma/seed.ts:27:34)
-    at main (prisma/seed.ts:51:9)
-    at Module._compile (node:internal/modules/cjs/loader:1554:14)
-    at Object.transformer (node_modules/tsx/dist/register.cjs:3:1104)
-    at Module.load (node:internal/modules/cjs/loader:1289:32)
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)`
-
-const chat = createChat<ChatMessage>()
-  .user("Reset the database and seed it.")
-  .assistant(({ writer }) => {
-    writer
-      .tool("runCommand", {
-        input: { command: "pnpm prisma migrate reset --skip-seed" },
-      })
-      .sleep(900)
-      .output({
-        stdout: `Database reset successful
-
-The following migrations have been applied:
-
-migrations/
-  └─ 20260912_init/
-  └─ 20260920_add_profiles/`,
-      })
-    writer
-      .tool("runCommand", { input: { command: "pnpm prisma db seed" } })
-      .sleep(1200)
-      .error(STACK)
-    writer.text(
-      "The migrations ran, but the seed failed in seedUsers. One fixture has no profile, so profile.email is undefined."
-    )
-  })
-
-const transcript = chat.get()
-const [question] = chat.get(1)
-const transport = chat.transport({ delayMs: 20 })
 
 function parseFrame(line: string) {
   const match = line.match(/^at (.+) \((.+):(\d+):(\d+)\)$/)
@@ -88,6 +45,7 @@ function parseFrame(line: string) {
 }
 
 function StackTrace({ stack }: { stack: string }) {
+  const { t } = useTranslations()
   const [error, ...lines] = stack.split("\n").map((line) => line.trim())
   const frames = lines.map(parseFrame)
   const appFrames = frames.filter((frame) => !frame.internal)
@@ -100,7 +58,9 @@ function StackTrace({ stack }: { stack: string }) {
           <TraceIcon>
             <TerminalIcon />
           </TraceIcon>
-          <TraceTitle>Failed: {error}</TraceTitle>
+          <TraceTitle>
+            {fillMessage(t("examples.stackTrace.failed"), { error })}
+          </TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent className="flex flex-col gap-2">
@@ -113,7 +73,11 @@ function StackTrace({ stack }: { stack: string }) {
                   <FileCodeIcon />
                 </TraceIcon>
                 <TraceTitle>
-                  {frame.name} in {frame.file}:{frame.lineNumber}
+                  {fillMessage(t("examples.stackTrace.frameIn"), {
+                    name: frame.name ?? "",
+                    file: frame.file ?? "",
+                    line: frame.lineNumber ?? "",
+                  })}
                 </TraceTitle>
               </TraceLine>
             </a>
@@ -125,7 +89,9 @@ function StackTrace({ stack }: { stack: string }) {
                   <LayersIcon />
                 </TraceIcon>
                 <TraceTitle>
-                  {internalFrames.length} framework frames
+                  {fillMessage(t("examples.stackTrace.frameworkFrames"), {
+                    count: internalFrames.length,
+                  })}
                 </TraceTitle>
               </TraceLine>
             </TraceCollapsibleTrigger>
@@ -153,7 +119,7 @@ function CommandRow({
   streaming: boolean
 }) {
   const { t } = useTranslations()
-  const command = part.input?.command
+  const command = part.input?.command ?? ""
 
   if (part.state === "output-error") {
     return <StackTrace stack={part.errorText} />
@@ -167,7 +133,9 @@ function CommandRow({
             <TraceIcon>
               <TerminalIcon />
             </TraceIcon>
-            <TraceTitle>Ran {command}</TraceTitle>
+            <TraceTitle>
+              {fillMessage(t("examples.trace.ranCommand"), { command })}
+            </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -187,7 +155,10 @@ function CommandRow({
         <TerminalIcon />
       </TraceIcon>
       <TraceTitle>
-        {streaming ? t("examples.trace.running") : t("examples.trace.failedToRun")} {command}
+        {streaming
+          ? t("examples.trace.running")
+          : t("examples.trace.failedToRun")}{" "}
+        {command}
       </TraceTitle>
     </TraceLine>
   )
@@ -195,9 +166,15 @@ function CommandRow({
 
 export function StackTraceDemo() {
   const copyText = useCopy()
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
+  const copy = useMemo(() => demoCopyForLocale(locale), [locale])
+  const chat = useMemo(() => createStackTraceDemoChat(copy), [copy])
+  const transcript = useMemo(() => chat.get(), [chat])
+  const [question] = useMemo(() => chat.get(1), [chat])
+  const transport = useMemo(() => chat.transport({ delayMs: 20 }), [chat])
 
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: transcript,
     transport,
   })
@@ -211,7 +188,9 @@ export function StackTraceDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                  <BubbleContent>
+                    {copyText(getMessageText(message))}
+                  </BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>

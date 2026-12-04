@@ -1,13 +1,8 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-
-import { fillMessage } from "@/lib/i18n/messages"
-
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
-import type { UIDataTypes, UIMessage } from "ai"
 import {
   ArrowUpRightIcon,
   CircleAlertIcon,
@@ -16,7 +11,15 @@ import {
   LoaderCircleIcon,
 } from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createChainOfThoughtDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+  type ChainOfThoughtMessage,
+} from "@/lib/ai"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Badge } from "@/styles/aria-rhea/ui/badge"
 import { Bubble, BubbleContent } from "@/styles/aria-rhea/ui/bubble"
 import { Button } from "@/styles/aria-rhea/ui/button"
@@ -32,66 +35,10 @@ import {
   TraceTitle,
 } from "@/styles/aria-rhea/ui/trace"
 
-type ChatMessage = UIMessage<
-  unknown,
-  UIDataTypes,
-  {
-    searchWeb: {
-      input: { query: string }
-      output: { results: { title: string; url: string }[] }
-    }
-    readBuildLog: {
-      input: { deployment: string }
-      output: { log: string }
-    }
-    searchCode: {
-      input: { query: string }
-      output: { files: string[] }
-    }
-  }
->
-
 type StepPart = Extract<
-  ChatMessage["parts"][number],
+  ChainOfThoughtMessage["parts"][number],
   { type: "tool-searchWeb" | "tool-readBuildLog" | "tool-searchCode" }
 >
-
-const chat = createChat<ChatMessage>()
-  .user("Why is the checkout deploy so slow?")
-  .assistant(({ writer }) => {
-    writer
-      .tool("readBuildLog", { input: { deployment: "dpl_8Kx2" } })
-      .sleep(900)
-      .output({
-        log: "install    41s\ncompile    38s\nimages   3m 52s",
-      })
-    writer
-      .tool("searchWeb", { input: { query: "next.js image cache key" } })
-      .sleep(900)
-      .output({
-        results: [
-          {
-            title: "Image component | nextjs.org",
-            url: "https://nextjs.org/docs/app/api-reference/components/image",
-          },
-          {
-            title: "Build cache | vercel.com",
-            url: "https://vercel.com/docs/deployments/troubleshoot-a-build",
-          },
-        ],
-      })
-    writer
-      .tool("searchCode", { input: { query: "cacheKey" } })
-      .sleep(900)
-      .output({ files: ["next.config.ts", "scripts/optimize-images.ts"] })
-    writer.text(
-      "Image optimization takes almost four minutes because its cache key includes the commit hash. Key it on the image directory instead."
-    )
-  })
-
-const transcript = chat.get()
-const [question] = chat.get(1)
-const transport = chat.transport({ delayMs: 20 })
 
 function StatusIcon({ status }: { status?: "running" | "error" }) {
   if (status === "running") {
@@ -182,7 +129,10 @@ function StepRow({ part, streaming }: { part: StepPart; streaming: boolean }) {
                     </TraceIcon>
                     <TraceTitle>
                       {copyText(result.title)}
-                      <span className="sr-only"> {t("examples.opensInNewTab")}</span>
+                      <span className="sr-only">
+                        {" "}
+                        {t("examples.opensInNewTab")}
+                      </span>
                     </TraceTitle>
                     <TraceIcon>
                       <ArrowUpRightIcon />
@@ -279,7 +229,11 @@ function ChainOfThought({
               {running
                 ? t("examples.chain.researching")
                 : fillMessage(
-                    t(failed > 0 ? "examples.chain.researchedFailed" : "examples.chain.researchedSteps"),
+                    t(
+                      failed > 0
+                        ? "examples.chain.researchedFailed"
+                        : "examples.chain.researchedSteps"
+                    ),
                     { count: steps.length, failed }
                   )}
             </TraceTitle>
@@ -302,10 +256,16 @@ function ChainOfThought({
 }
 
 export function ChainOfThoughtDemo() {
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
   const copyText = useCopy()
+  const copy = useMemo(() => demoCopyForLocale(locale), [locale])
+  const chat = useMemo(() => createChainOfThoughtDemoChat(copy), [copy])
+  const transcript = useMemo(() => chat.get(), [chat])
+  const [question] = useMemo(() => chat.get(1), [chat])
+  const transport = useMemo(() => chat.transport({ delayMs: 20 }), [chat])
 
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: transcript,
     transport,
   })
@@ -319,7 +279,9 @@ export function ChainOfThoughtDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                  <BubbleContent>
+                    {copyText(getMessageText(message))}
+                  </BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>

@@ -1,17 +1,22 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
-import type { UIMessage } from "ai"
 import {
   CircleAlertIcon,
   CircleCheckIcon,
   LoaderCircleIcon,
 } from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createTaskDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+  type TaskDemoMessage,
+} from "@/lib/ai"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/aria-rhea/ui/bubble"
 import { Button } from "@/styles/aria-rhea/ui/button"
 import { Message, MessageContent } from "@/styles/aria-rhea/ui/message"
@@ -25,68 +30,9 @@ import {
   TraceTitle,
 } from "@/styles/aria-rhea/ui/trace"
 
-type ChatMessage = UIMessage<
-  unknown,
-  {
-    task: {
-      title: string
-      steps: { title: string; status: "done" | "running" | "error" }[]
-    }
-  }
->
-
-type TaskPart = Extract<ChatMessage["parts"][number], { type: "data-task" }>
+type TaskPart = Extract<TaskDemoMessage["parts"][number], { type: "data-task" }>
 
 type Status = "running" | "error" | undefined
-
-const TASKS = [
-  {
-    id: "find",
-    title: ["Finding the project files", "Found the project files"],
-    steps: [
-      ["Searching for generateMetadata", "Searched for generateMetadata"],
-      ["Reading app/layout.tsx", "Read app/layout.tsx"],
-      ["Reading app/page.tsx", "Read app/page.tsx"],
-    ],
-  },
-  {
-    id: "update",
-    title: ["Updating the page metadata", "Updated the page metadata"],
-    steps: [
-      ["Editing app/layout.tsx", "Edited app/layout.tsx"],
-      ["Editing app/page.tsx", "Edited app/page.tsx"],
-    ],
-  },
-]
-
-function taskAt(task: (typeof TASKS)[number], done: number) {
-  return {
-    title: task.title[done < task.steps.length ? 0 : 1],
-    steps: task.steps.slice(0, done + 1).map(([running, finished], index) => ({
-      title: index < done ? finished : running,
-      status: index < done ? "done" : "running",
-    })),
-  } satisfies TaskPart["data"]
-}
-
-const chat = createChat<ChatMessage>()
-  .user("Add Open Graph metadata to the home page.")
-  .assistant(({ writer }) => {
-    TASKS.forEach((task) => {
-      for (let done = 0; done <= task.steps.length; done++) {
-        writer
-          .data({ type: "data-task", id: task.id, data: taskAt(task, done) })
-          .sleep(900)
-      }
-    })
-    writer.text(
-      "Added Open Graph defaults to app/layout.tsx and a title, description and image for the home page in app/page.tsx."
-    )
-  })
-
-const transcript = chat.get()
-const [question] = chat.get(1)
-const transport = chat.transport({ delayMs: 20 })
 
 function getStepStatus(
   status: TaskPart["data"]["steps"][number]["status"],
@@ -154,9 +100,16 @@ function TaskRow({
 
 export function TaskDemo() {
   const copyText = useCopy()
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
+
+  const copy = useMemo(() => demoCopyForLocale(locale), [locale])
+  const chat = useMemo(() => createTaskDemoChat(copy), [copy])
+  const transcript = useMemo(() => chat.get(), [chat])
+  const [question] = useMemo(() => chat.get(1), [chat])
+  const transport = useMemo(() => chat.transport({ delayMs: 20 }), [chat])
 
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: transcript,
     transport,
   })
@@ -170,7 +123,9 @@ export function TaskDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                  <BubbleContent>
+                    {copyText(getMessageText(message))}
+                  </BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>

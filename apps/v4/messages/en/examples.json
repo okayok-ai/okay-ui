@@ -2493,5 +2493,12 @@
   "examples.messageScroller.anchorPrompt2": "What changes when assistant messages are the anchor?",
   "examples.messageScroller.anchorReply2": "Now each assistant response is the item `MessageScroller` keeps in view. This is useful when the reply is the moment you want readers to land on after each turn.",
   "examples.messageScroller.anchorPrompt3": "Can I switch roles and keep adding turns?",
-  "examples.messageScroller.anchorReply3": "Yes. The next appended message with the selected role becomes the anchor, so you can compare user and assistant anchoring without resetting the demo."
+  "examples.messageScroller.anchorReply3": "Yes. The next appended message with the selected role becomes the anchor, so you can compare user and assistant anchoring without resetting the demo.",
+  "examples.chat.scriptedTurnsFallback": "This demo only knows the scripted turns. Press reset to start over.",
+  "examples.stackTrace.failed": "Failed: {error}",
+  "examples.stackTrace.frameworkFrames": "{count} framework frames",
+  "examples.animation.replyOne": "Yes. Animate the user row with transform and opacity, and let the assistant response stream normally below it.\n\nThat keeps the row measurement predictable while still giving the newly sent bubble a more tactile entrance.",
+  "examples.animation.replyTwo": "Use a quick spring from the trailing edge: a little scale, a small upward move, and no layout animation.\n\nThe bubble feels tactile, but the measured row stays predictable, so anchoring and auto-scroll do not have to fight a changing layout.",
+  "examples.animation.replyThree": "Yes. Keep the conversation in place while you change the preset, then send the next message to compare the new entrance against the same context.\n\nThat makes it easier to judge the difference between a subtle fade, a snappy pop, and a more dramatic 3D tilt without rebuilding the scenario each time.",
+  "examples.stackTrace.frameIn": "{name} in {file}:{line}"
 }

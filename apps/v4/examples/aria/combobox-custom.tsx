@@ -1,11 +1,9 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-
 import { useMemo } from "react"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
-
 import {
   Combobox,
   ComboboxContent,
@@ -83,7 +81,7 @@ export function ComboboxWithCustomItems() {
         label: copyText(country.label),
         continent: copyText(country.continent),
       })),
-    [locale]
+    [copyText]
   )
   return (
     <Combobox allowsEmptyCollection aria-label={t("examples.shared.country")}>
@@ -91,11 +89,13 @@ export function ComboboxWithCustomItems() {
       <ComboboxContent>
         <ComboboxList
           renderEmptyState={() => (
-            <ComboboxEmpty>{t("examples.combobox.noCountriesFound")}</ComboboxEmpty>
+            <ComboboxEmpty>
+              {t("examples.combobox.noCountriesFound")}
+            </ComboboxEmpty>
           )}
         >
           {localizedCountries
-            .filter((country) => country.code !== "")}
+            .filter((country) => country.code !== "")
             .map((country) => (
               <ComboboxItem
                 key={country.code}

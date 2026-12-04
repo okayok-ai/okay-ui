@@ -2493,5 +2493,12 @@
   "examples.messageScroller.anchorPrompt2": "以助手消息为锚时会有什么变化？",
   "examples.messageScroller.anchorReply2": "此时每条助手回复都是 `MessageScroller` 保持在视野内的项。适合你想让读者在每轮结束后落在回复上的场景。",
   "examples.messageScroller.anchorPrompt3": "可以切换角色并继续追加多轮吗？",
-  "examples.messageScroller.anchorReply3": "可以。下一条按所选角色追加的消息会成为锚点，便于对比用户与助手锚定，无需重置演示。"
+  "examples.messageScroller.anchorReply3": "可以。下一条按所选角色追加的消息会成为锚点，便于对比用户与助手锚定，无需重置演示。",
+  "examples.chat.scriptedTurnsFallback": "这个演示只支持脚本中的对话。点击重置重新开始。",
+  "examples.stackTrace.failed": "失败：{error}",
+  "examples.stackTrace.frameworkFrames": "{count} 个框架栈帧",
+  "examples.animation.replyOne": "可以。用 transform 和 opacity 给用户那一行做动画，助手回复照常在下面流式输出。\n\n这样行高仍然可预测，刚发出的气泡也有更明确的入场。",
+  "examples.animation.replyTwo": "从行尾用一个短弹簧：略微缩放、向上移一点，不要做布局动画。\n\n气泡有触感，测量到的行高仍然稳定，锚定和自动滚动就不用跟变化的布局抢。",
+  "examples.animation.replyThree": "可以。切换预设时对话留在原地，再发下一条消息，用同样的上下文比较新的入场。\n\n这样更容易比较轻微淡入、干脆弹出和更明显的 3D 倾斜，不必每次重建场景。",
+  "examples.stackTrace.frameIn": "{name}，位于 {file}:{line}"
 }

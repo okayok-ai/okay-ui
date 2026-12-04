@@ -1,10 +1,7 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-
-import { useTranslations } from "@/lib/i18n/use-translations"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
-import type { UIDataTypes, UIMessage } from "ai"
 import {
   CircleCheckIcon,
   CircleDotIcon,
@@ -13,7 +10,15 @@ import {
   ListTodoIcon,
 } from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createQueueDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+  type QueueDemoMessage,
+} from "@/lib/ai"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/base-rhea/ui/bubble"
 import { Button } from "@/styles/base-rhea/ui/button"
 import { Message, MessageContent } from "@/styles/base-rhea/ui/message"
@@ -27,67 +32,10 @@ import {
   TraceTitle,
 } from "@/styles/base-rhea/ui/trace"
 
-type ChatMessage = UIMessage<
-  unknown,
-  UIDataTypes,
-  {
-    writeTodos: {
-      input: {
-        todos: {
-          content: string
-          status: "pending" | "in_progress" | "completed"
-        }[]
-      }
-      output: string
-    }
-  }
->
-
 type Todo = Extract<
-  ChatMessage["parts"][number],
+  QueueDemoMessage["parts"][number],
   { type: "tool-writeTodos"; state: "input-available" }
 >["input"]["todos"][number]
-
-const TODOS = [
-  "Add a dark variant to the theme tokens",
-  "Read the theme from a cookie",
-  "Add a toggle to the settings page",
-  "Check contrast on the charts",
-]
-
-function todosAt(current: number) {
-  return TODOS.map(
-    (content, index) =>
-      ({
-        content,
-        status:
-          index < current
-            ? "completed"
-            : index === current
-              ? "in_progress"
-              : "pending",
-      }) satisfies Todo
-  )
-}
-
-const chat = createChat<ChatMessage>()
-  .user("Add dark mode to the settings page.")
-  .assistant(({ writer }) => {
-    TODOS.forEach((_, index) => {
-      writer
-        .tool("writeTodos", { input: { todos: todosAt(index) } })
-        .output("Updated the todo list.")
-      writer.sleep(1400)
-    })
-    writer
-      .tool("writeTodos", { input: { todos: todosAt(TODOS.length) } })
-      .output("Updated the todo list.")
-    writer.text("Dark mode is in. The toggle is under Settings, Appearance.")
-  })
-
-const transcript = chat.get()
-const [question] = chat.get(1)
-const transport = chat.transport({ delayMs: 20 })
 
 function TodoLine({ todo, streaming }: { todo: Todo; streaming: boolean }) {
   const copyText = useCopy()
@@ -118,6 +66,8 @@ function TodoQueue({
   todos: Todo[]
   streaming: boolean
 }) {
+  const { t } = useTranslations()
+  const copyText = useCopy()
   const pending = todos.filter((todo) => todo.status !== "completed")
   const completed = todos.filter((todo) => todo.status === "completed")
 
@@ -130,7 +80,11 @@ function TodoQueue({
               <TraceIcon>
                 <ListTodoIcon />
               </TraceIcon>
-              <TraceTitle>{pending.length} to do</TraceTitle>
+              <TraceTitle>
+                {fillMessage(t("examples.queue.toDo"), {
+                  count: pending.length,
+                })}
+              </TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
@@ -153,7 +107,11 @@ function TodoQueue({
               <TraceIcon>
                 <ListChecksIcon />
               </TraceIcon>
-              <TraceTitle>{completed.length} completed</TraceTitle>
+              <TraceTitle>
+                {fillMessage(t("examples.queue.completedCount"), {
+                  count: completed.length,
+                })}
+              </TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
@@ -174,10 +132,17 @@ function TodoQueue({
 }
 
 export function QueueDemo() {
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
   const copyText = useCopy()
 
+  const copy = useMemo(() => demoCopyForLocale(locale), [locale])
+  const chat = useMemo(() => createQueueDemoChat(copy), [copy])
+  const transcript = useMemo(() => chat.get(), [chat])
+  const [question] = useMemo(() => chat.get(1), [chat])
+  const transport = useMemo(() => chat.transport({ delayMs: 20 }), [chat])
+
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: transcript,
     transport,
   })
@@ -191,7 +156,9 @@ export function QueueDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                  <BubbleContent>
+                    {copyText(getMessageText(message))}
+                  </BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>

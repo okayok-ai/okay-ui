@@ -3,9 +3,9 @@ import { enCatalog as en } from "@/lib/i18n/catalogs"
 /** 示例里要翻译的英文原文。键从英文文案按这句话反查，不再手写一份键名。 */
 const translatedEnglish = new Set<string>([
   ": he would tax the jokes in the kingdom.",
-  "\"After all,\" he said, \"everyone enjoys a good joke, so it's only fair that they should pay for the privilege.\"",
+  '"After all," he said, "everyone enjoys a good joke, so it\'s only fair that they should pay for the privilege."',
   "“This library has saved me countless hours of work and helped me deliver stunning designs to my clients faster than ever before.” - Sofia Davis",
-  "`MessageScrollerContent` sets `role=\"log\"` and `aria-relevant=\"additions\"` by default, so screen readers announce new messages as they stream in.\n\nThe scroll button is a real `<button>` with an sr-only label, and it's removed from the tab order when you're already at the bottom — no ghost focus stops.",
+  '`MessageScrollerContent` sets `role="log"` and `aria-relevant="additions"` by default, so screen readers announce new messages as they stream in.\n\nThe scroll button is a real `<button>` with an sr-only label, and it\'s removed from the tab order when you\'re already at the bottom — no ghost focus stops.',
   "1,402 / 2,000 words",
   "1st level of puns: 5 gold coins",
   "2 minutes ago",
@@ -528,7 +528,7 @@ const translatedEnglish = new Set<string>([
   "Start the writing process. Articles here are works in progress, visible only to editors and authors.",
   "Status",
   "Steady performance increase",
-  "Sterling's latest project in downtown Seattle is a testament to this new philosophy. \"We are no longer designing static structures,\" Sterling explained during a recent site visit. \"We are engineering localized ecosystems.\"",
+  'Sterling\'s latest project in downtown Seattle is a testament to this new philosophy. "We are no longer designing static structures," Sterling explained during a recent site visit. "We are engineering localized ecosystems."',
   "Strengths",
   "Strikethrough",
   "Strong user retention",
@@ -967,7 +967,7 @@ const translatedEnglish = new Set<string>([
   "Feature Request",
   "File Upload",
   "File review",
-  "Fix **immediate feedback** first.\n\nWhen someone clicks \"Refresh\", the button should disable and show a spinner within one frame — before the network round trip. That single change often cuts perceived latency in half.\n\nMeasure it with a screen recording and count frames between click and visual response.",
+  'Fix **immediate feedback** first.\n\nWhen someone clicks "Refresh", the button should disable and show a spinner within one frame — before the network round trip. That single change often cuts perceived latency in half.\n\nMeasure it with a screen recording and count frames between click and visual response.',
   "Focus",
   "Food & Drink",
   "Forgot?",
@@ -1779,7 +1779,7 @@ const translatedEnglish = new Set<string>([
   "next-themes is already set up in `app/layout.tsx`, so the toggle only has to call `setTheme`.\n\n**Changes**\n\n- Added `components/mode-toggle.tsx` with a Light and Dark option.\n- Put `<ModeToggle />` next to the Appearance heading in `app/settings/page.tsx`.\n\n```tsx\nconst { setTheme } = useTheme()\n```\n",
   "Make it follow the system setting by default.",
   "The default theme lives on the ThemeProvider. I should check what it is set to now.",
-  "It was set to `light`. I updated the `ThemeProvider` in `app/layout.tsx`:\n\n```tsx\n<ThemeProvider attribute=\"class\" defaultTheme=\"system\" enableSystem>\n```\n\nNew visitors now get the theme from their OS. The toggle also has a **System** option, so anyone who picked Light or Dark can switch back.\n",
+  'It was set to `light`. I updated the `ThemeProvider` in `app/layout.tsx`:\n\n```tsx\n<ThemeProvider attribute="class" defaultTheme="system" enableSystem>\n```\n\nNew visitors now get the theme from their OS. The toggle also has a **System** option, so anyone who picked Light or Dark can switch back.\n',
   "Run the build before I ship it.",
   "The build passes, so it is ready to ship.\n\n- Compiled in **4.2s**.\n- No lint or type errors.\n- Generated all **12** static pages.\n",
   "How do I debounce a search input in React?",
@@ -1837,7 +1837,7 @@ const translatedEnglish = new Set<string>([
   "You won't. Auto-scroll only runs when the viewport is already pinned to the bottom, so scrolling up is a deliberate opt-out — their place in the thread stays put even as new tokens keep arriving below.",
   "When there is content they haven't seen yet, `MessageScrollerButton` appears at the bottom of the viewport. One tap jumps them back to the newest message and re-engages auto-scroll. Same pattern as Slack or iMessage: quiet when you're caught up, helpful when you're not.",
   "Last one — does this work with assistive tech?",
-  "`MessageScrollerContent` sets `role=\"log\"` and `aria-relevant=\"additions\"` by default, so screen readers announce new messages as they stream in.",
+  '`MessageScrollerContent` sets `role="log"` and `aria-relevant="additions"` by default, so screen readers announce new messages as they stream in.',
   "The scroll button is a real `<button>` with an sr-only label, and it's removed from the tab order when you're already at the bottom — no ghost focus stops.",
   "They are describing a streaming transcript that keeps taking control of the viewport. I should explain when auto-scroll follows and when it stops.",
   "An interactive area chart",
@@ -2007,32 +2007,42 @@ const translatedEnglish = new Set<string>([
   "Can I switch roles and keep adding turns?",
   "Yes. The next appended message with the selected role becomes the anchor, so you can compare user and assistant anchoring without resetting the demo.",
 
+  "This demo only knows the scripted turns. Press reset to start over.",
+  "Find out why image optimization reruns on every deploy.",
+  "Yes. Animate the user row with transform and opacity, and let the assistant response stream normally below it.\n\nThat keeps the row measurement predictable while still giving the newly sent bubble a more tactile entrance.",
+  "Use a quick spring from the trailing edge: a little scale, a small upward move, and no layout animation.\n\nThe bubble feels tactile, but the measured row stays predictable, so anchoring and auto-scroll do not have to fight a changing layout.",
+  "Yes. Keep the conversation in place while you change the preset, then send the next message to compare the new entrance against the same context.\n\nThat makes it easier to judge the difference between a subtle fade, a snappy pop, and a more dramatic 3D tilt without rebuilding the scenario each time.",
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */
 const copyKeyChoice: Record<string, string> = {
-  "Mobile": "common.mobile",
+  Mobile: "common.mobile",
   "Full Name": "ui.signup.fullName",
-  "Accelerated": "ui.contributionHistory.accelerated",
-  "Adjust how much you can send from your balance.": "ui.payments.adjustHowMuchSend",
+  Accelerated: "ui.contributionHistory.accelerated",
+  "Adjust how much you can send from your balance.":
+    "ui.payments.adjustHowMuchSend",
   "Battery Level": "ui.powerUsage.batteryLevel",
   "Change transfer limit": "ui.payments.changeTransferLimit",
   "Contribution History": "ui.contributionHistory.contributionHistory",
   "Currently Using": "ui.powerUsage.currentlyUsing",
   "Danger Zone": "ui.accountAccess.dangerZone",
-  "Define your financial target and we'll help you pace your savings.": "ui.newMilestone.defineFinancialTargetWell",
+  "Define your financial target and we'll help you pace your savings.":
+    "ui.newMilestone.defineFinancialTargetWell",
   "Delete Conversation": "ui.uiElements.deleteConversation",
   "Email Address": "ui.accountAccess.emailAddress",
   "Estimated arrival": "ui.transferFunds.estimatedArrival",
-  "Group": "ui.uiElements.group",
+  Group: "ui.uiElements.group",
   "Last 6 months of activity": "ui.contributionHistory.last6MonthsActivity",
   "Mute Conversation": "ui.uiElements.muteConversation",
-  "Notes": "homeCards.notes",
-  "Once your bank is connected, balances over $10.00 are automatically eligible for monthly distribution on the 15th of each month.": "ui.claimableBalance.onceBankConnectedBalances",
-  "Open the Ledger mobile app and scan this code to link your device.": "ui.qrConnect.openLedgerMobileApp",
+  Notes: "homeCards.notes",
+  "Once your bank is connected, balances over $10.00 are automatically eligible for monthly distribution on the 15th of each month.":
+    "ui.claimableBalance.onceBankConnectedBalances",
+  "Open the Ledger mobile app and scan this code to link your device.":
+    "ui.qrConnect.openLedgerMobileApp",
   "Pending Setup": "ui.claimableBalance.pendingSetup",
-  "Preferences": "ui.preferences.preferences",
-  "Quarterly dividend payouts across your portfolio holdings.": "ui.dividendIncome.quarterlyDividendPayoutsAcross",
+  Preferences: "ui.preferences.preferences",
+  "Quarterly dividend payouts across your portfolio holdings.":
+    "ui.dividendIncome.quarterlyDividendPayoutsAcross",
   "Recurring card payments": "ui.payments.recurringCardPayments",
   "Scan to connect your mobile device": "ui.qrConnect.scanConnectMobileDevice",
   "Scheduled transfers": "ui.payments.scheduledTransfers",
@@ -2041,13 +2051,16 @@ const copyKeyChoice: Record<string, string> = {
   "Total Ready to Claim": "ui.claimableBalance.totalReadyToClaim",
   "Total amount": "ui.transferFunds.totalAmount",
   "Transaction fee": "ui.transferFunds.transactionFee",
-  "Update your credentials or re-authenticate.": "ui.accountAccess.updateCredentialsReAuthenticate",
-  "Upload your first master to start reaching listeners on Spotify, Apple Music, and more.": "ui.emptyDistributeTrack.uploadFirstMasterStart",
-  "You have not met your targets for this year.": "ui.savingsTargets.haveMetTargetsYear",
+  "Update your credentials or re-authenticate.":
+    "ui.accountAccess.updateCredentialsReAuthenticate",
+  "Upload your first master to start reaching listeners on Spotify, Apple Music, and more.":
+    "ui.emptyDistributeTrack.uploadFirstMasterStart",
+  "You have not met your targets for this year.":
+    "ui.savingsTargets.haveMetTargetsYear",
   "Your feedback helps us improve...": "ui.feedbackForm.feedbackHelpsUsImprove",
   "e.g. New Car, Home Downpayment": "ui.newMilestone.eGNewCar",
-  "Previous": "examples.previous",
-  "Next": "examples.next",
+  Previous: "examples.previous",
+  Next: "examples.next",
 }
 
 const keysByEnglish = new Map<string, string[]>()

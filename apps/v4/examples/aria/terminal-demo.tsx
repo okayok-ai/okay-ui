@@ -1,15 +1,19 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-
-import { fillMessage } from "@/lib/i18n/messages"
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
-import type { UIMessage } from "ai"
 import { TerminalIcon } from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createTerminalDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+  type TerminalDemoMessage,
+} from "@/lib/ai"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/aria-rhea/ui/bubble"
 import { Button } from "@/styles/aria-rhea/ui/button"
 import { CodeBlock, CodeBlockContent } from "@/styles/aria-rhea/ui/code-block"
@@ -24,92 +28,12 @@ import {
   TraceTitle,
 } from "@/styles/aria-rhea/ui/trace"
 
-type ChatMessage = UIMessage<
-  unknown,
-  {
-    terminal: { output: string }
-  },
-  {
-    runCommand: {
-      input: { command: string }
-      output: { exitCode: number }
-    }
-  }
->
+type ChatMessage = TerminalDemoMessage
 
 type ToolPart = Extract<
   ChatMessage["parts"][number],
   { type: "tool-runCommand" }
 >
-
-const COMMANDS = [
-  {
-    id: "lint",
-    command: "pnpm lint",
-    output: ["> acme-chat@0.1.0 lint", "> eslint ."],
-  },
-  {
-    id: "test",
-    command: "pnpm test",
-    output: [
-      "> acme-chat@0.1.0 test",
-      "> vitest run",
-      "",
-      " ✓ lib/ai.test.ts (6 tests) 41ms",
-      " ✓ components/chat.test.tsx (9 tests) 212ms",
-      "",
-      " Test Files  2 passed (2)",
-      "      Tests  15 passed (15)",
-    ],
-  },
-  {
-    id: "build",
-    command: "pnpm build",
-    output: [
-      "> acme-chat@0.1.0 build",
-      "> next build",
-      "",
-      "   ▲ Next.js 16.3.0",
-      "   Creating an optimized production build ...",
-      " ✓ Compiled successfully in 4.2s",
-      " ✓ Generating static pages (12/12)",
-      "",
-      "Route (app)                Size  First Load JS",
-      "┌ ○ /                     1.9 kB       112 kB",
-      "└ ƒ /api/chat              141 B       102 kB",
-    ],
-  },
-]
-
-const chat = createChat<ChatMessage>()
-  .user("Run the checks, then build the app.")
-  .assistant(({ writer }) => {
-    for (const { id, command, output } of COMMANDS) {
-      const tool = writer.tool("runCommand", {
-        toolCallId: id,
-        input: { command },
-      })
-
-      // The tool streams its output as a data part with the tool call's id.
-      output.forEach((_, index) => {
-        writer
-          .data({
-            type: "data-terminal",
-            id,
-            data: { output: output.slice(0, index + 1).join("\n") },
-          })
-          .sleep(200)
-      })
-
-      tool.output({ exitCode: 0 })
-    }
-
-    writer.text("Lint and tests pass, and the build compiled both routes.")
-  })
-
-const transcript = chat.get()
-const [question] = chat.get(1)
-const transport = chat.transport({ delayMs: 20 })
 
 function getTitle(
   part: ToolPart,
@@ -187,11 +111,17 @@ function CommandRow({
 }
 
 export function TerminalDemo() {
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
   const copyText = useCopy()
+  const copy = useMemo(() => demoCopyForLocale(locale), [locale])
+  const chat = useMemo(() => createTerminalDemoChat(copy), [copy])
+  const initialMessages = useMemo(() => chat.get(), [chat])
+  const [question] = useMemo(() => chat.get(1), [chat])
+  const transport = useMemo(() => chat.transport({ delayMs: 20 }), [chat])
 
   const { messages, sendMessage, setMessages, status } = useChat({
-    messages: transcript,
+    id: locale,
+    messages: initialMessages,
     transport,
   })
   const busy = status === "submitted" || status === "streaming"
@@ -204,7 +134,9 @@ export function TerminalDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                  <BubbleContent>
+                    {copyText(getMessageText(message))}
+                  </BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>

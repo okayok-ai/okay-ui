@@ -1,12 +1,8 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-
-import { useTranslations } from "@/lib/i18n/use-translations"
-
 import * as React from "react"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
-import type { UIDataTypes, UIMessage } from "ai"
 import {
   ArrowUpIcon,
   CircleCheckIcon,
@@ -21,7 +17,14 @@ import {
 } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createChatDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+  type ChatDemoMessage,
+} from "@/lib/ai"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { MESSAGE_ANIMATIONS } from "@/lib/message-animations"
 import { Markdown } from "@/components/markdown"
 import { Bubble, BubbleContent } from "@/styles/base-rhea/ui/bubble"
@@ -71,103 +74,30 @@ import {
   TraceTitle,
 } from "@/styles/base-rhea/ui/trace"
 
-type ChatMessage = UIMessage<
-  unknown,
-  UIDataTypes,
-  {
-    runCommand: {
-      input: { command: string }
-      output: { stdout: string }
-    }
-  }
->
-
-type ChatPart = ChatMessage["parts"][number]
+type ChatPart = ChatDemoMessage["parts"][number]
 
 type ToolPart = Extract<ChatPart, { type: "tool-runCommand" }>
-
-const chat = createChat<ChatMessage>()
-  .user("Add a dark mode toggle to the settings page.")
-  .sleep(600)
-  .assistant(({ writer }) => {
-    writer.reasoning(
-      "I need to know how themes are set up before I add a toggle. If next-themes is already in the layout, the toggle only has to call setTheme."
-    )
-    writer.sleep(400)
-    writer
-      .tool("runCommand", { input: { command: "rg -l ThemeProvider app" } })
-      .sleep(800)
-      .output({ stdout: "app/layout.tsx" })
-    writer.sleep(500)
-    writer.text(`next-themes is already set up in \`app/layout.tsx\`, so the toggle only has to call \`setTheme\`.
-
-**Changes**
-
-- Added \`components/mode-toggle.tsx\` with a Light and Dark option.
-- Put \`<ModeToggle />\` next to the Appearance heading in \`app/settings/page.tsx\`.
-
-\`\`\`tsx
-const { setTheme } = useTheme()
-\`\`\`
-`)
-  })
-  .user("Make it follow the system setting by default.")
-  .sleep(600)
-  .assistant(({ writer }) => {
-    writer.reasoning(
-      "The default theme lives on the ThemeProvider. I should check what it is set to now."
-    )
-    writer.sleep(400)
-    writer
-      .tool("runCommand", {
-        input: { command: "rg -n defaultTheme app/layout.tsx" },
-      })
-      .sleep(800)
-      .output({
-        stdout: '12:  <ThemeProvider attribute="class" defaultTheme="light">',
-      })
-    writer.sleep(500)
-    writer.text(`It was set to \`light\`. I updated the \`ThemeProvider\` in \`app/layout.tsx\`:
-
-\`\`\`tsx
-<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-\`\`\`
-
-New visitors now get the theme from their OS. The toggle also has a **System** option, so anyone who picked Light or Dark can switch back.
-`)
-  })
-  .user("Run the build before I ship it.")
-  .sleep(600)
-  .assistant(({ writer }) => {
-    writer
-      .tool("runCommand", { input: { command: "pnpm build" } })
-      .sleep(1600)
-      .output({
-        stdout:
-          "▲ Next.js 16.0.0\n\n✓ Compiled successfully in 4.2s\n✓ Linting and checking validity of types\n✓ Generating static pages (12/12)",
-      })
-    writer.sleep(500)
-    writer.text(`The build passes, so it is ready to ship.
-
-- Compiled in **4.2s**.
-- No lint or type errors.
-- Generated all **12** static pages.
-`)
-  })
-
-const initialMessages = chat.get(0)
-const transport = chat.transport({
-  delayMs: 16,
-  fallback:
-    "This demo only knows the scripted turns. Press reset to start over.",
-})
 
 const MotionMessageScrollerItem = motion.create(MessageScrollerItem)
 
 export function ChatDemo() {
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
   const copyText = useCopy()
+  const copy = useMemo(() => demoCopyForLocale(locale), [locale])
+  const chat = useMemo(() => createChatDemoChat(copy), [copy])
+  const initialMessages = useMemo(() => chat.get(0), [chat])
+  const transport = useMemo(
+    () =>
+      chat.transport({
+        delayMs: 16,
+        fallback: copy(
+          "This demo only knows the scripted turns. Press reset to start over."
+        ),
+      }),
+    [chat, copy]
+  )
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: initialMessages,
     transport,
   })
@@ -176,7 +106,8 @@ export function ChatDemo() {
   const shouldReduceMotion = useReducedMotion()
   const nextMessage = chat.next(messages)
   const busy = status === "submitted" || status === "streaming"
-  const text = draft ?? (nextMessage ? copyText(getMessageText(nextMessage)) : "")
+  const text =
+    draft ?? (nextMessage ? copyText(getMessageText(nextMessage)) : "")
   const canSend = text.trim().length > 0 && !busy
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -408,7 +339,11 @@ function ReasoningRow({ text, running }: { text: string; running: boolean }) {
               <CircleCheckIcon />
             )}
           </TraceIcon>
-          <TraceTitle>{running ? t("examples.heading.h034") : t("examples.shared.thought")}</TraceTitle>
+          <TraceTitle>
+            {running
+              ? t("examples.heading.h034")
+              : t("examples.shared.thought")}
+          </TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent className="whitespace-pre-wrap">
@@ -433,7 +368,10 @@ function ToolRow({ part, streaming }: { part: ToolPart; streaming: boolean }) {
               <TerminalIcon />
             </TraceIcon>
             <TraceTitle>
-              {failed ? t("examples.trace.failedToRun") : t("examples.trace.ran")} {command}
+              {failed
+                ? t("examples.trace.failedToRun")
+                : t("examples.trace.ran")}{" "}
+              {command}
             </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
@@ -454,7 +392,10 @@ function ToolRow({ part, streaming }: { part: ToolPart; streaming: boolean }) {
         <TerminalIcon />
       </TraceIcon>
       <TraceTitle>
-        {streaming ? t("examples.trace.running") : t("examples.trace.failedToRun")} {command}
+        {streaming
+          ? t("examples.trace.running")
+          : t("examples.trace.failedToRun")}{" "}
+        {command}
       </TraceTitle>
     </TraceLine>
   )

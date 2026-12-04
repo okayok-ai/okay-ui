@@ -1,17 +1,19 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
-import {
-  lastAssistantMessageIsCompleteWithApprovalResponses,
-  type UIDataTypes,
-  type UIMessage,
-} from "ai"
+import { lastAssistantMessageIsCompleteWithApprovalResponses } from "ai"
 import { CircleCheckIcon, LoaderCircleIcon, TerminalIcon } from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createConfirmationDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+} from "@/lib/ai"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/base-rhea/ui/bubble"
 import { Button } from "@/styles/base-rhea/ui/button"
 import {
@@ -33,46 +35,13 @@ import {
   TraceTitle,
 } from "@/styles/base-rhea/ui/trace"
 
-type ChatMessage = UIMessage<
-  unknown,
-  UIDataTypes,
-  {
-    runCommand: {
-      input: { command: string }
-      output: { stdout: string }
-    }
-  }
->
-
-const chat = createChat<ChatMessage>()
-  .user("Clean up the build folder.")
-  .sleep(600)
-  .assistant(({ writer }) => {
-    writer.reasoning(
-      "The build output lives in dist. Deleting it cannot be undone, so I should ask before I run the command."
-    )
-    writer.sleep(400)
-    writer.tool("runCommand", {
-      input: { command: "rm -rf dist" },
-      needsApproval: true,
-      output: { stdout: "" },
-    })
-  })
-  .assistant(({ writer, toolCall }) => {
-    writer.sleep(600)
-    writer.text(
-      toolCall?.approved
-        ? "Removed the dist folder."
-        : "Okay, I left the dist folder in place."
-    )
-  })
-
-const initialMessages = chat.get(0)
-const transport = chat.transport({ delayMs: 20 })
-
 export function ConfirmationDemo() {
   const copyText = useCopy()
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
+  const copy = useMemo(() => demoCopyForLocale(locale), [locale])
+  const chat = useMemo(() => createConfirmationDemoChat(copy), [copy])
+  const initialMessages = useMemo(() => chat.get(0), [chat])
+  const transport = useMemo(() => chat.transport({ delayMs: 20 }), [chat])
 
   const {
     messages,
@@ -81,6 +50,7 @@ export function ConfirmationDemo() {
     status,
     addToolApprovalResponse,
   } = useChat({
+    id: locale,
     messages: initialMessages,
     transport,
     sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
@@ -96,7 +66,9 @@ export function ConfirmationDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                  <BubbleContent>
+                    {copyText(getMessageText(message))}
+                  </BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -134,7 +106,11 @@ export function ConfirmationDemo() {
                         <TerminalIcon />
                       </ItemMedia>
                       <ItemContent>
-                        <ItemTitle>Run {part.input.command}?</ItemTitle>
+                        <ItemTitle>
+                          {fillMessage(t("examples.tool.runCommand"), {
+                            command: part.input.command,
+                          })}
+                        </ItemTitle>
                         <ItemDescription>
                           {t("visitor.theCommandRunsInThisProject")}
                         </ItemDescription>
@@ -235,7 +211,11 @@ function ReasoningRow({ text, running }: { text: string; running: boolean }) {
               <CircleCheckIcon />
             )}
           </TraceIcon>
-          <TraceTitle>{running ? t("examples.heading.h034") : t("examples.shared.thought")}</TraceTitle>
+          <TraceTitle>
+            {running
+              ? t("examples.heading.h034")
+              : t("examples.shared.thought")}
+          </TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent className="whitespace-pre-wrap">

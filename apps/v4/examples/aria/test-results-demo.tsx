@@ -1,10 +1,7 @@
 "use client"
 
-import { fillMessage } from "@/lib/i18n/messages"
-import { useCopy } from "@/lib/i18n/use-copy"
-import { useTranslations } from "@/lib/i18n/use-translations"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
-import type { UIDataTypes, UIMessage } from "ai"
 import {
   CheckIcon,
   CircleDashedIcon,
@@ -13,7 +10,15 @@ import {
   XIcon,
 } from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createTestResultsDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+  type TestResultsDemoMessage,
+} from "@/lib/ai"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/aria-rhea/ui/bubble"
 import { Button } from "@/styles/aria-rhea/ui/button"
 import { CodeBlock, CodeBlockContent } from "@/styles/aria-rhea/ui/code-block"
@@ -34,58 +39,9 @@ type Test = {
   error?: string
 }
 
-type ChatMessage = UIMessage<
-  unknown,
-  UIDataTypes,
-  {
-    runTests: {
-      input: { command: string }
-      output: { suites: { name: string; tests: Test[] }[] }
-    }
-  }
->
+type ChatMessage = TestResultsDemoMessage
 
 type ToolPart = Extract<ChatMessage["parts"][number], { type: "tool-runTests" }>
-
-const chat = createChat<ChatMessage>()
-  .user("Run the checkout tests.")
-  .assistant(({ writer }) => {
-    writer
-      .tool("runTests", { input: { command: "pnpm test checkout" } })
-      .sleep(1500)
-      .output({
-        suites: [
-          {
-            name: "cart.test.ts",
-            tests: [
-              { name: "adds an item", status: "passed" },
-              { name: "removes an item", status: "passed" },
-              { name: "applies a discount code", status: "passed" },
-            ],
-          },
-          {
-            name: "payment.test.ts",
-            tests: [
-              { name: "charges the saved card", status: "passed" },
-              {
-                name: "retries a declined card",
-                status: "failed",
-                error: `Expected 2 charge attempts, received 1
-
-  at Object.<anonymous> (src/payment.test.ts:58:22)`,
-              },
-            ],
-          },
-        ],
-      })
-    writer.text(
-      "One test failed. The payment client does not retry a declined card, so the second charge attempt never happens."
-    )
-  })
-
-const transcript = chat.get()
-const [question] = chat.get(1)
-const transport = chat.transport({ delayMs: 20 })
 
 function countTests(tests: Test[]) {
   return {
@@ -141,7 +97,11 @@ function TestRow({ test }: { test: Test }) {
         {test.status === "skipped" ? <CircleDashedIcon /> : <CheckIcon />}
       </TraceIcon>
       <TraceTitle>
-        {test.status === "skipped" ? fillMessage(t("examples.test.skippedName"), { name: copyText(test.name) }) : copyText(test.name)}
+        {test.status === "skipped"
+          ? fillMessage(t("examples.test.skippedName"), {
+              name: copyText(test.name),
+            })
+          : copyText(test.name)}
       </TraceTitle>
     </TraceLine>
   )
@@ -166,7 +126,10 @@ function TestResultsRow({
           <FlaskConicalIcon />
         </TraceIcon>
         <TraceTitle>
-          {running ? t("examples.trace.running") : t("examples.trace.failedToRun")} {command}
+          {running
+            ? t("examples.trace.running")
+            : t("examples.trace.failedToRun")}{" "}
+          {command}
         </TraceTitle>
       </TraceLine>
     )
@@ -182,7 +145,11 @@ function TestResultsRow({
           <TraceIcon>
             <FlaskConicalIcon />
           </TraceIcon>
-          <TraceTitle>{fillMessage(t("examples.test.ran"), { summary: formatCounts(summary, t) })}</TraceTitle>
+          <TraceTitle>
+            {fillMessage(t("examples.test.ran"), {
+              summary: formatCounts(summary, t),
+            })}
+          </TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
@@ -222,11 +189,17 @@ function TestResultsRow({
 }
 
 export function TestResultsDemo() {
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
   const copyText = useCopy()
+  const copy = useMemo(() => demoCopyForLocale(locale), [locale])
+  const chat = useMemo(() => createTestResultsDemoChat(copy), [copy])
+  const initialMessages = useMemo(() => chat.get(), [chat])
+  const [question] = useMemo(() => chat.get(1), [chat])
+  const transport = useMemo(() => chat.transport({ delayMs: 20 }), [chat])
 
   const { messages, sendMessage, setMessages, status } = useChat({
-    messages: transcript,
+    id: locale,
+    messages: initialMessages,
     transport,
   })
   const busy = status === "submitted" || status === "streaming"
@@ -239,7 +212,9 @@ export function TestResultsDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                  <BubbleContent>
+                    {copyText(getMessageText(message))}
+                  </BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>

@@ -1,7 +1,7 @@
 "use client"
 
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
-import type { UIMessage } from "ai"
 import {
   CircleCheckIcon,
   CircleDotIcon,
@@ -9,10 +9,15 @@ import {
   RouteIcon,
 } from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createPlanDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+  type PlanDemoMessage,
+} from "@/lib/ai"
+import { fillMessage } from "@/lib/i18n/messages"
 import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
-import { fillMessage } from "@/lib/i18n/messages"
 import { Bubble, BubbleContent } from "@/styles/base-rhea/ui/bubble"
 import { Button } from "@/styles/base-rhea/ui/button"
 import { Message, MessageContent } from "@/styles/base-rhea/ui/message"
@@ -27,51 +32,7 @@ import {
   TraceTitle,
 } from "@/styles/base-rhea/ui/trace"
 
-type ChatMessage = UIMessage<
-  unknown,
-  {
-    plan: {
-      title: string
-      steps: { title: string; status: "done" | "running" | "pending" }[]
-    }
-  }
->
-
-type PlanPart = Extract<ChatMessage["parts"][number], { type: "data-plan" }>
-
-const STEPS = [
-  "Install @base-ui/react",
-  "Replace the Radix imports",
-  "Rename asChild to render",
-  "Run the type checker",
-]
-
-function planAt(current: number) {
-  return {
-    title: "Plan: migrate to Base UI",
-    steps: STEPS.map((title, index) => ({
-      title,
-      status:
-        index < current ? "done" : index === current ? "running" : "pending",
-    })),
-  } satisfies PlanPart["data"]
-}
-
-const chat = createChat<ChatMessage>()
-  .user("Migrate the dialog components to Base UI.")
-  .assistant(({ writer }) => {
-    STEPS.forEach((_, index) => {
-      writer
-        .data({ type: "data-plan", id: "plan", data: planAt(index) })
-        .sleep(1200)
-    })
-    writer.data({ type: "data-plan", id: "plan", data: planAt(STEPS.length) })
-    writer.text("Migrated Dialog and AlertDialog. The type checker passes.")
-  })
-
-const transcript = chat.get()
-const [question] = chat.get(1)
-const transport = chat.transport({ delayMs: 20 })
+type PlanPart = Extract<PlanDemoMessage["parts"][number], { type: "data-plan" }>
 
 function PlanRow({
   plan,
@@ -81,6 +42,7 @@ function PlanRow({
   streaming: boolean
 }) {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const done = plan.steps.filter((step) => step.status === "done").length
   const running = streaming && done < plan.steps.length
 
@@ -91,7 +53,7 @@ function PlanRow({
           <TraceIcon>
             <RouteIcon />
           </TraceIcon>
-          <TraceTitle>{plan.title}</TraceTitle>
+          <TraceTitle>{copyText(plan.title)}</TraceTitle>
           <TraceDescription>
             {fillMessage(t("examples.plan.stepsProgress"), {
               done: String(done),
@@ -122,7 +84,7 @@ function PlanRow({
                   <CircleIcon />
                 )}
               </TraceIcon>
-              <TraceTitle>{step.title}</TraceTitle>
+              <TraceTitle>{copyText(step.title)}</TraceTitle>
             </TraceLine>
           ))}
         </Trace>
@@ -133,9 +95,15 @@ function PlanRow({
 
 export function PlanDemo() {
   const copyText = useCopy()
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
+  const copy = useMemo(() => demoCopyForLocale(locale), [locale])
+  const chat = useMemo(() => createPlanDemoChat(copy), [copy])
+  const transcript = useMemo(() => chat.get(), [chat])
+  const [question] = useMemo(() => chat.get(1), [chat])
+  const transport = useMemo(() => chat.transport({ delayMs: 20 }), [chat])
 
   const { messages, sendMessage, setMessages, status } = useChat({
+    id: locale,
     messages: transcript,
     transport,
   })
@@ -149,7 +117,9 @@ export function PlanDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                  <BubbleContent>
+                    {copyText(getMessageText(message))}
+                  </BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>

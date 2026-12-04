@@ -1,13 +1,8 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-
-import { fillMessage } from "@/lib/i18n/messages"
-
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
-import type { UIDataTypes, UIMessage } from "ai"
 import {
   ArrowUpRightIcon,
   CircleAlertIcon,
@@ -16,7 +11,15 @@ import {
   LoaderCircleIcon,
 } from "lucide-react"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createTraceDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+  type TraceDemoMessage,
+} from "@/lib/ai"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/base-rhea/ui/bubble"
 import { Button } from "@/styles/base-rhea/ui/button"
 import { CodeBlock, CodeBlockContent } from "@/styles/base-rhea/ui/code-block"
@@ -31,66 +34,7 @@ import {
   TraceTitle,
 } from "@/styles/base-rhea/ui/trace"
 
-type ChatMessage = UIMessage<
-  unknown,
-  UIDataTypes,
-  {
-    runCommand: {
-      input: { command: string }
-      output: { stdout: string }
-    }
-  }
->
-
-type Part = ChatMessage["parts"][number]
-
-const chat = createChat<ChatMessage>()
-  .user("Why does pnpm install fail in CI?")
-  .assistant(({ writer }) => {
-    writer.reasoning(
-      "CI installs with a frozen lockfile, so the install stops when package.json and pnpm-lock.yaml disagree. I should check what the last commit changed, then reproduce the install.",
-      { delayMs: 40 }
-    )
-    writer
-      .tool("runCommand", { input: { command: "pnpm --version" } })
-      .sleep(700)
-      .output({ stdout: "10.18.0" })
-    writer
-      .tool("runCommand", {
-        input: {
-          command: "git diff --stat HEAD~1 -- package.json pnpm-lock.yaml",
-        },
-      })
-      .sleep(900)
-      .output({
-        stdout:
-          " package.json | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)",
-      })
-    writer
-      .tool("runCommand", {
-        input: { command: "pnpm install --frozen-lockfile" },
-      })
-      .sleep(1200)
-      .error(
-        'ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with "frozen-lockfile" because pnpm-lock.yaml is not up to date with package.json'
-      )
-    writer.sourceUrl({
-      url: "https://pnpm.io/cli/install#--frozen-lockfile",
-      title: "pnpm install | pnpm.io",
-    })
-    writer.sourceUrl({
-      url: "https://pnpm.io/continuous-integration",
-      title: "Continuous Integration | pnpm.io",
-    })
-    writer.sleep(1000)
-    writer.text(
-      "The last commit bumped a version in package.json without updating pnpm-lock.yaml, so the frozen install fails. Run pnpm install locally and commit the lockfile."
-    )
-  })
-
-const transcript = chat.get()
-const [question] = chat.get(1)
-const transport = chat.transport({ delayMs: 20 })
+type Part = TraceDemoMessage["parts"][number]
 
 function ThinkingRow({ text, running }: { text: string; running: boolean }) {
   const { t } = useTranslations()
@@ -106,7 +50,11 @@ function ThinkingRow({ text, running }: { text: string; running: boolean }) {
           <CircleCheckIcon />
         )}
       </TraceIcon>
-      <TraceTitle>{running ? t("examples.heading.h034") : t("examples.trace.thoughtFor5s")}</TraceTitle>
+      <TraceTitle>
+        {running
+          ? t("examples.heading.h034")
+          : t("examples.trace.thoughtFor5s")}
+      </TraceTitle>
     </TraceLine>
   )
 
@@ -147,7 +95,10 @@ function ToolRow({
               {failed ? <CircleAlertIcon /> : <CircleCheckIcon />}
             </TraceIcon>
             <TraceTitle>
-              {failed ? t("examples.trace.failedToRun") : t("examples.trace.ran")} {command}
+              {failed
+                ? t("examples.trace.failedToRun")
+                : t("examples.trace.ran")}{" "}
+              {command}
             </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
@@ -180,7 +131,10 @@ function ToolRow({
         )}
       </TraceIcon>
       <TraceTitle>
-        {streaming ? t("examples.trace.running") : t("examples.trace.failedToRun")} {command}
+        {streaming
+          ? t("examples.trace.running")
+          : t("examples.trace.failedToRun")}{" "}
+        {command}
       </TraceTitle>
     </TraceLine>
   )
@@ -207,7 +161,14 @@ function SourcesRow({
             )}
           </TraceIcon>
           <TraceTitle>
-            {fillMessage(t(running ? "examples.trace.usingSources" : "examples.trace.usedSources"), { count: sources.length })}
+            {fillMessage(
+              t(
+                running
+                  ? "examples.trace.usingSources"
+                  : "examples.trace.usedSources"
+              ),
+              { count: sources.length }
+            )}
           </TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
@@ -225,8 +186,13 @@ function SourcesRow({
                   <GlobeIcon />
                 </TraceIcon>
                 <TraceTitle>
-                  {source.title ? copyText(source.title) : new URL(source.url).hostname}
-                  <span className="sr-only"> {t("examples.opensInNewTab")}</span>
+                  {source.title
+                    ? copyText(source.title)
+                    : new URL(source.url).hostname}
+                  <span className="sr-only">
+                    {" "}
+                    {t("examples.opensInNewTab")}
+                  </span>
                 </TraceTitle>
                 <TraceIcon>
                   <ArrowUpRightIcon />
@@ -241,11 +207,17 @@ function SourcesRow({
 }
 
 export function TraceDemo() {
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
   const copyText = useCopy()
+  const copy = useMemo(() => demoCopyForLocale(locale), [locale])
+  const chat = useMemo(() => createTraceDemoChat(copy), [copy])
+  const initialMessages = useMemo(() => chat.get(), [chat])
+  const [question] = useMemo(() => chat.get(1), [chat])
+  const transport = useMemo(() => chat.transport({ delayMs: 20 }), [chat])
 
   const { messages, sendMessage, setMessages, status } = useChat({
-    messages: transcript,
+    id: locale,
+    messages: initialMessages,
     transport,
   })
   const busy = status === "submitted" || status === "streaming"
@@ -258,7 +230,9 @@ export function TraceDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                  <BubbleContent>
+                    {copyText(getMessageText(message))}
+                  </BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>

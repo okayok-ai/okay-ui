@@ -1,56 +1,39 @@
 "use client"
 
-import { useCopy } from "@/lib/i18n/use-copy"
-import { fillMessage } from "@/lib/i18n/messages"
-import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
+import { useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
-import type { UIMessage } from "ai"
 
-import { createChat, getMessageText } from "@/lib/ai"
+import {
+  createCheckpointDemoChat,
+  demoCopyForLocale,
+  getMessageText,
+  type CheckpointDemoMessage,
+} from "@/lib/ai"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/aria-rhea/ui/bubble"
 import { Button } from "@/styles/aria-rhea/ui/button"
 import { Marker, MarkerContent } from "@/styles/aria-rhea/ui/marker"
 import { Message, MessageContent } from "@/styles/aria-rhea/ui/message"
 
-type ChatMessage = UIMessage<
-  unknown,
-  {
-    checkpoint: {
-      label: string
-    }
-  }
->
-
 type CheckpointPart = Extract<
-  ChatMessage["parts"][number],
+  CheckpointDemoMessage["parts"][number],
   { type: "data-checkpoint" }
 >
 
-const chat = createChat<ChatMessage>()
-  .user("Rename the button component to action.")
-  .assistant(({ writer }) => {
-    writer.text("Renamed Button to Action in components/ui/button.tsx.")
-    writer.data({
-      type: "data-checkpoint",
-      id: "rename",
-      data: { label: "Button renamed" },
-    })
-  })
-  .user("Update the docs to match.")
-  .assistant(({ writer }) => {
-    writer.text("Updated the Button page to say Action.")
-  })
-
-const transcript = chat.get()
-const transport = chat.transport({ delayMs: 20 })
-
 export function CheckpointDemo() {
   const copyText = useCopy()
-  const { t } = useTranslations()
+  const { t, locale } = useTranslations()
+  const copy = useMemo(() => demoCopyForLocale(locale), [locale])
+  const chat = useMemo(() => createCheckpointDemoChat(copy), [copy])
+  const initialMessages = useMemo(() => chat.get(), [chat])
+  const transport = useMemo(() => chat.transport({ delayMs: 20 }), [chat])
 
   const { messages, sendMessage, setMessages, status } = useChat({
-    messages: transcript,
+    id: locale,
+    messages: initialMessages,
     transport,
   })
   const nextMessage = chat.next(messages)
@@ -81,7 +64,9 @@ export function CheckpointDemo() {
               <Message align="end">
                 <MessageContent>
                   <Bubble align="end" variant="muted">
-                    <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
+                    <BubbleContent>
+                      {copyText(getMessageText(message))}
+                    </BubbleContent>
                   </Bubble>
                 </MessageContent>
               </Message>
@@ -100,7 +85,10 @@ export function CheckpointDemo() {
                     <Button
                       size="xs"
                       variant="outline"
-                      aria-label={fillMessage(t("examples.checkpoint.restoreTo"), { label: copyText(checkpoint.data.label) })}
+                      aria-label={fillMessage(
+                        t("examples.checkpoint.restoreTo"),
+                        { label: copyText(checkpoint.data.label) }
+                      )}
                       onPress={() => restore(message.id)}
                     >
                       {t("visitor.restore")}
