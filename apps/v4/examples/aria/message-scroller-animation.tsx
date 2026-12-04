@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -71,6 +73,7 @@ const transport = chat.transport({ delayMs: 15 })
 
 export function MessageScrollerAnimation() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: initialMessages,
     transport,
@@ -146,13 +149,13 @@ export function MessageScrollerAnimation() {
             }}
           >
             <SelectTrigger aria-label={t("examples.messageScroller.animationPreset")}>
-              <SelectValue>{preset.name}</SelectValue>
+              <SelectValue>{copyText(preset.name)}</SelectValue>
             </SelectTrigger>
             <SelectContent placement="top start">
               <SelectGroup>
                 {Object.values(MESSAGE_ANIMATIONS).map((animation) => (
                   <SelectItem key={animation.id} id={animation.id}>
-                    {animation.name}
+                    {copyText(animation.name)}
                   </SelectItem>
                 ))}
               </SelectGroup>

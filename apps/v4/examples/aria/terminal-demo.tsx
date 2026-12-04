@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
@@ -186,6 +188,7 @@ function CommandRow({
 
 export function TerminalDemo() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
@@ -201,7 +204,7 @@ export function TerminalDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -230,7 +233,7 @@ export function TerminalDemo() {
                   ))}
                 </Trace>
               )}
-              {text && <p>{text}</p>}
+              {text && <p>{copyText(text)}</p>}
             </MessageContent>
           </Message>
         )

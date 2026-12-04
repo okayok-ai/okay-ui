@@ -4,6 +4,7 @@ import * as React from "react"
 import { BrainIcon } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import type { MessageAnimationPreset } from "@/lib/message-animations"
 import { MESSAGE_ANIMATIONS } from "@/lib/message-animations"
 import { Bubble, BubbleContent } from "@/styles/radix-rhea/ui/bubble"
@@ -89,6 +90,7 @@ function MessageAnimatedRow({
   message: MessageAnimatedMessage
   userVariant: React.ComponentProps<typeof Bubble>["variant"]
 }) {
+  const copyText = useCopy()
   const isUserMessage = message.role === "user"
   const parts = getMessageAnimatedContentParts(message)
 
@@ -109,7 +111,7 @@ function MessageAnimatedRow({
               >
                 <div className="mb-1 flex items-center gap-1.5 text-xs font-medium">
                   <BrainIcon className="size-3.5" />
-                  Reasoning
+                  {copyText("Reasoning")}
                 </div>
                 <div className="space-y-1.5 text-sm">
                   {paragraphs.map((paragraph, paragraphIndex) => (
@@ -117,7 +119,7 @@ function MessageAnimatedRow({
                       key={`${part.key}-${paragraphIndex}`}
                       className="whitespace-pre-wrap"
                     >
-                      {paragraph}
+                      {copyText(paragraph)}
                     </p>
                   ))}
                 </div>
@@ -136,7 +138,7 @@ function MessageAnimatedRow({
                     key={`${part.key}-${paragraphIndex}`}
                     className="whitespace-pre-wrap"
                   >
-                    {paragraph}
+                    {copyText(paragraph)}
                   </p>
                 ))}
               </BubbleContent>

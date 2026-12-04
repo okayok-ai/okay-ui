@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -67,6 +69,7 @@ function ValidationProgress() {
 
 export function QuestionnaireValidation() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const [item, setItem] = React.useState("detail")
   const [errors, setErrors] = React.useState<QuestionnaireErrors>({})
 
@@ -156,7 +159,7 @@ export function QuestionnaireValidation() {
                 {t("visitor.completeAnswer")}
               </QuestionnaireChoice>
             </QuestionnaireChoices>
-            <QuestionnaireError>{errors.detail}</QuestionnaireError>
+            <QuestionnaireError>{errors.detail && copyText(errors.detail)}</QuestionnaireError>
           </CardContent>
         </QuestionnaireItem>
 
@@ -189,7 +192,7 @@ export function QuestionnaireValidation() {
                 {t("visitor.publicAudience")}
               </QuestionnaireChoice>
             </QuestionnaireChoices>
-            <QuestionnaireError>{errors.audience}</QuestionnaireError>
+            <QuestionnaireError>{errors.audience && copyText(errors.audience)}</QuestionnaireError>
           </CardContent>
         </QuestionnaireItem>
 
