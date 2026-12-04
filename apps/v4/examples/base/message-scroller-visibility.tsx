@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import { createChat, getMessageText } from "@/lib/ai"
@@ -59,6 +61,7 @@ const userMessages = messages.filter((message) => message.role === "user")
 
 export function MessageScrollerVisibility() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   return (
     <MessageScrollerProvider scrollMargin={12}>
       <div className="relative flex flex-col gap-4">
@@ -99,7 +102,7 @@ export function MessageScrollerVisibility() {
                                         key={index}
                                         className="whitespace-pre-wrap"
                                       >
-                                        {paragraph}
+                                        {copyText(paragraph)}
                                       </p>
                                     ))}
                                 </BubbleContent>
@@ -129,6 +132,7 @@ export function MessageScrollerVisibility() {
 
 function TranscriptOutline() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const { scrollToMessage } = useMessageScroller()
   const { currentAnchorId } = useMessageScrollerVisibility()
 
@@ -173,7 +177,7 @@ function TranscriptOutline() {
             }
           >
             <span className="line-clamp-1 min-w-0">
-              {getTrimmedMessageText(message)}
+              {getTrimmedMessageText(copyText(getMessageText(message)))}
             </span>
           </button>
         ))}
@@ -182,8 +186,6 @@ function TranscriptOutline() {
   )
 }
 
-function getTrimmedMessageText(message: (typeof userMessages)[number]) {
-  const text = getMessageText(message)
-
+function getTrimmedMessageText(text: string) {
   return text.length > 42 ? `${text.slice(0, 39)}...` : text
 }

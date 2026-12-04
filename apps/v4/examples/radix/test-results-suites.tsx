@@ -1,3 +1,10 @@
+"use client"
+
+import { useTranslations } from "@/lib/i18n/use-translations"
+
+import { useCopy } from "@/lib/i18n/use-copy"
+
+import { fillMessage } from "@/lib/i18n/messages"
 import {
   CheckIcon,
   CircleDashedIcon,
@@ -69,21 +76,24 @@ function countTests(tests: Test[]) {
   }
 }
 
-function formatCounts({
-  total,
-  failed,
-  skipped,
-}: ReturnType<typeof countTests>) {
+function formatCounts(
+  counts: ReturnType<typeof countTests>,
+  t: (key: string) => string
+) {
   return [
-    `${total} tests`,
-    failed > 0 && `${failed} failed`,
-    skipped > 0 && `${skipped} skipped`,
+    fillMessage(t("examples.test.count"), { count: counts.total }),
+    counts.failed > 0 &&
+      fillMessage(t("examples.test.failed"), { count: counts.failed }),
+    counts.skipped > 0 &&
+      fillMessage(t("examples.test.skipped"), { count: counts.skipped }),
   ]
     .filter(Boolean)
     .join(", ")
 }
 
 function TestRow({ test }: { test: Test }) {
+  const { t } = useTranslations()
+  const copyText = useCopy()
   if (test.status === "failed") {
     return (
       <TraceCollapsible>
@@ -92,7 +102,7 @@ function TestRow({ test }: { test: Test }) {
             <TraceIcon>
               <XIcon />
             </TraceIcon>
-            <TraceTitle>{test.name}</TraceTitle>
+            <TraceTitle>{copyText(test.name)}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -112,13 +122,14 @@ function TestRow({ test }: { test: Test }) {
         {test.status === "skipped" ? <CircleDashedIcon /> : <CheckIcon />}
       </TraceIcon>
       <TraceTitle>
-        {test.status === "skipped" ? `Skipped ${test.name}` : test.name}
+        {test.status === "skipped" ? fillMessage(t("examples.test.skippedName"), { name: copyText(test.name) }) : copyText(test.name)}
       </TraceTitle>
     </TraceLine>
   )
 }
 
 export function TestResultsSuites() {
+  const { t } = useTranslations()
   const summary = countTests(suites.flatMap((suite) => suite.tests))
 
   return (
@@ -129,7 +140,7 @@ export function TestResultsSuites() {
             <TraceIcon>
               <FlaskConicalIcon />
             </TraceIcon>
-            <TraceTitle>Ran {formatCounts(summary)}</TraceTitle>
+            <TraceTitle>{fillMessage(t("examples.test.ran"), { summary: formatCounts(summary, t) })}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -148,7 +159,7 @@ export function TestResultsSuites() {
                         <FileCodeIcon />
                       </TraceIcon>
                       <TraceTitle>
-                        {suite.name}, {formatCounts(counts)}
+                        {suite.name}, {formatCounts(counts, t)}
                       </TraceTitle>
                     </TraceLine>
                   </TraceCollapsibleTrigger>
