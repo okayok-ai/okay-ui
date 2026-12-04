@@ -43,11 +43,12 @@ function ReasoningRow({
   running: boolean
   defaultOpen?: boolean
 }) {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState(defaultOpen)
 
   const line = (
     <TraceLine status={running ? "running" : undefined}>
-      <TraceTitle>{running ? "Thinking" : "Thought for 5s"}</TraceTitle>
+      <TraceTitle>{running ? t("examples.heading.h034") : t("examples.trace.thoughtFor5s")}</TraceTitle>
     </TraceLine>
   )
 

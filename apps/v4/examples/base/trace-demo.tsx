@@ -89,6 +89,7 @@ const [question] = chat.get(1)
 const transport = chat.transport({ delayMs: 20 })
 
 function ThinkingRow({ text, running }: { text: string; running: boolean }) {
+  const { t } = useTranslations()
   const [open, setOpen] = React.useState<boolean>()
 
   const line = (
@@ -100,7 +101,7 @@ function ThinkingRow({ text, running }: { text: string; running: boolean }) {
           <CircleCheckIcon />
         )}
       </TraceIcon>
-      <TraceTitle>{running ? "Thinking" : "Thought for 5s"}</TraceTitle>
+      <TraceTitle>{running ? t("examples.heading.h034") : t("examples.trace.thoughtFor5s")}</TraceTitle>
     </TraceLine>
   )
 
@@ -127,6 +128,7 @@ function ToolRow({
   streaming: boolean
   defaultOpen?: boolean
 }) {
+  const { t } = useTranslations()
   const command = part.input?.command
 
   if (part.state === "output-available" || part.state === "output-error") {
@@ -140,7 +142,7 @@ function ToolRow({
               {failed ? <CircleAlertIcon /> : <CircleCheckIcon />}
             </TraceIcon>
             <TraceTitle>
-              {failed ? "Failed to run" : "Ran"} {command}
+              {failed ? t("examples.trace.failedToRun") : t("examples.trace.ran")} {command}
             </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
@@ -173,7 +175,7 @@ function ToolRow({
         )}
       </TraceIcon>
       <TraceTitle>
-        {streaming ? "Running" : "Failed to run"} {command}
+        {streaming ? t("examples.trace.running") : t("examples.trace.failedToRun")} {command}
       </TraceTitle>
     </TraceLine>
   )
@@ -186,8 +188,6 @@ function SourcesRow({
   sources: Extract<Part, { type: "source-url" }>[]
   running: boolean
 }) {
-  const { t } = useTranslations()
-
   return (
     <TraceCollapsible>
       <TraceCollapsibleTrigger>

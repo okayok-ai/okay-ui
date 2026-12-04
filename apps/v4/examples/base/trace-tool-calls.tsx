@@ -1,5 +1,7 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
+
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
 import type { DynamicToolUIPart, UIMessage } from "ai"
@@ -51,6 +53,7 @@ const initialMessages = chat.get(0)
 const transport = chat.transport({ delayMs: 20 })
 
 function ToolTrace({ part, live }: { part: DynamicToolUIPart; live: boolean }) {
+  const { t } = useTranslations()
   const command = (part.input as { command?: string } | undefined)?.command
 
   if (part.state === "output-available" || part.state === "output-error") {
@@ -64,7 +67,7 @@ function ToolTrace({ part, live }: { part: DynamicToolUIPart; live: boolean }) {
               <TerminalIcon />
             </TraceIcon>
             <TraceTitle>
-              {failed ? "Failed to run" : "Ran"} {command}
+              {failed ? t("examples.trace.failedToRun") : t("examples.trace.ran")} {command}
             </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
@@ -98,7 +101,7 @@ function ToolTrace({ part, live }: { part: DynamicToolUIPart; live: boolean }) {
         <TerminalIcon />
       </TraceIcon>
       <TraceTitle>
-        {live ? "Running" : "Failed to run"} {command}
+        {live ? t("examples.trace.running") : t("examples.trace.failedToRun")} {command}
       </TraceTitle>
     </TraceLine>
   )

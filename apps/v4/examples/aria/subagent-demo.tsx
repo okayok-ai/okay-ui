@@ -134,6 +134,7 @@ function StepRow({
   part: Extract<SubagentPart, { type: "tool-runCommand" }>
   running: boolean
 }) {
+  const { t } = useTranslations()
   const command = part.input?.command
 
   if (part.state === "output-available") {
@@ -168,7 +169,7 @@ function StepRow({
         )}
       </TraceIcon>
       <TraceTitle>
-        {running ? "Running" : "Failed to run"} {command}
+        {running ? t("examples.trace.running") : t("examples.trace.failedToRun")} {command}
       </TraceTitle>
     </TraceLine>
   )
@@ -181,6 +182,7 @@ function SubagentRow({
   part: Extract<Part, { type: "tool-researchAgent" }>
   streaming: boolean
 }) {
+  const { t } = useTranslations()
   const done = part.state === "output-available" && !part.preliminary
   const running = !done && part.state !== "output-error" && streaming
   const parts = part.state === "output-available" ? part.output.parts : []
@@ -200,8 +202,7 @@ function SubagentRow({
         )}
       </TraceIcon>
       <TraceTitle>
-        {done ? "Ran" : running ? "Running" : "Failed to run"} the research
-        subagent
+        {done ? t("examples.trace.ranResearch") : running ? t("examples.trace.runningResearch") : t("examples.trace.failedResearch")}
       </TraceTitle>
     </TraceLine>
   )

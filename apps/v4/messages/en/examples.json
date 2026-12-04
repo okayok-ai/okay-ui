@@ -2159,5 +2159,17 @@
   "examples.tool.reasoningDist": "The build output lives in dist. Deleting it cannot be undone, so I should ask before I run the command.",
   "examples.tool.removedDist": "Removed the dist folder.",
   "examples.tool.leftDist": "Okay, I left the dist folder in place.",
-  "examples.tool.runCommand": "Run {command}?"
+  "examples.tool.runCommand": "Run {command}?",
+  "examples.trace.failedToRun": "Failed to run",
+  "examples.trace.ran": "Ran",
+  "examples.trace.running": "Running",
+  "examples.trace.denied": "Denied",
+  "examples.trace.ranCommand": "Ran {command}",
+  "examples.trace.runningCommand": "Running {command}",
+  "examples.trace.failedToRunCommand": "Failed to run {command}",
+  "examples.trace.exitedWithCode": "{command} exited with code {code}",
+  "examples.trace.ranResearch": "Ran the research subagent",
+  "examples.trace.runningResearch": "Running the research subagent",
+  "examples.trace.failedResearch": "Failed to run the research subagent",
+  "examples.trace.thoughtFor5s": "Thought for 5s"
 }

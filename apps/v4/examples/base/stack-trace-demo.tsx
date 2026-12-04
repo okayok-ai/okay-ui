@@ -151,6 +151,7 @@ function CommandRow({
   part: ToolPart
   streaming: boolean
 }) {
+  const { t } = useTranslations()
   const command = part.input?.command
 
   if (part.state === "output-error") {
@@ -185,7 +186,7 @@ function CommandRow({
         <TerminalIcon />
       </TraceIcon>
       <TraceTitle>
-        {streaming ? "Running" : "Failed to run"} {command}
+        {streaming ? t("examples.trace.running") : t("examples.trace.failedToRun")} {command}
       </TraceTitle>
     </TraceLine>
   )

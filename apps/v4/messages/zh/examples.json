@@ -2159,5 +2159,17 @@
   "examples.tool.reasoningDist": "构建产物在 dist。删掉之后无法恢复，所以运行命令前应该先问一声。",
   "examples.tool.removedDist": "已删除 dist 目录。",
   "examples.tool.leftDist": "好的，dist 目录先留着。",
-  "examples.tool.runCommand": "运行 {command}？"
+  "examples.tool.runCommand": "运行 {command}？",
+  "examples.trace.failedToRun": "运行失败",
+  "examples.trace.ran": "已运行",
+  "examples.trace.running": "运行中",
+  "examples.trace.denied": "已拒绝",
+  "examples.trace.ranCommand": "已运行 {command}",
+  "examples.trace.runningCommand": "正在运行 {command}",
+  "examples.trace.failedToRunCommand": "运行 {command} 失败",
+  "examples.trace.exitedWithCode": "{command} 以代码 {code} 退出",
+  "examples.trace.ranResearch": "已运行研究子代理",
+  "examples.trace.runningResearch": "正在运行研究子代理",
+  "examples.trace.failedResearch": "运行研究子代理失败",
+  "examples.trace.thoughtFor5s": "思考了 5 秒"
 }

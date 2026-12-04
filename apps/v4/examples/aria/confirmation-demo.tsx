@@ -185,10 +185,10 @@ export function ConfirmationDemo() {
                       </TraceIcon>
                       <TraceTitle>
                         {denied
-                          ? "Denied"
+                          ? t("examples.trace.denied")
                           : part.state === "output-available"
-                            ? "Ran"
-                            : "Running"}{" "}
+                            ? t("examples.trace.ran")
+                            : t("examples.trace.running")}{" "}
                         {part.input?.command}
                       </TraceTitle>
                     </TraceLine>

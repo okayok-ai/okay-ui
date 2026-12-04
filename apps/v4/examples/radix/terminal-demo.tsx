@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
@@ -108,16 +109,25 @@ const transcript = chat.get()
 const [question] = chat.get(1)
 const transport = chat.transport({ delayMs: 20 })
 
-function getTitle(part: ToolPart, running: boolean) {
-  const command = part.input?.command
+function getTitle(
+  part: ToolPart,
+  running: boolean,
+  t: (key: string) => string
+) {
+  const command = part.input?.command ?? ""
 
   if (part.state === "output-available") {
     return part.output.exitCode === 0
-      ? `Ran ${command}`
-      : `${command} exited with code ${part.output.exitCode}`
+      ? fillMessage(t("examples.trace.ranCommand"), { command })
+      : fillMessage(t("examples.trace.exitedWithCode"), {
+          command,
+          code: part.output.exitCode,
+        })
   }
 
-  return running ? `Running ${command}` : `Failed to run ${command}`
+  return running
+    ? fillMessage(t("examples.trace.runningCommand"), { command })
+    : fillMessage(t("examples.trace.failedToRunCommand"), { command })
 }
 
 function getOutput(message: ChatMessage, toolCallId: string) {
@@ -142,6 +152,7 @@ function CommandRow({
   defaultOpen?: boolean
 }) {
   const [open, setOpen] = React.useState(defaultOpen)
+  const { t } = useTranslations()
   const running =
     streaming &&
     (part.state === "input-streaming" || part.state === "input-available")
@@ -159,7 +170,7 @@ function CommandRow({
           <TraceIcon>
             <TerminalIcon />
           </TraceIcon>
-          <TraceTitle>{getTitle(part, running)}</TraceTitle>
+          <TraceTitle>{getTitle(part, running, t)}</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent>

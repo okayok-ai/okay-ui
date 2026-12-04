@@ -410,6 +410,7 @@ function ReasoningRow({ text, running }: { text: string; running: boolean }) {
 }
 
 function ToolRow({ part, streaming }: { part: ToolPart; streaming: boolean }) {
+  const { t } = useTranslations()
   const command = part.input?.command
 
   if (part.state === "output-available" || part.state === "output-error") {
@@ -423,7 +424,7 @@ function ToolRow({ part, streaming }: { part: ToolPart; streaming: boolean }) {
               <TerminalIcon />
             </TraceIcon>
             <TraceTitle>
-              {failed ? "Failed to run" : "Ran"} {command}
+              {failed ? t("examples.trace.failedToRun") : t("examples.trace.ran")} {command}
             </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
@@ -444,7 +445,7 @@ function ToolRow({ part, streaming }: { part: ToolPart; streaming: boolean }) {
         <TerminalIcon />
       </TraceIcon>
       <TraceTitle>
-        {streaming ? "Running" : "Failed to run"} {command}
+        {streaming ? t("examples.trace.running") : t("examples.trace.failedToRun")} {command}
       </TraceTitle>
     </TraceLine>
   )

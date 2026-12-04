@@ -149,6 +149,7 @@ function TestResultsRow({
   part: ToolPart
   streaming: boolean
 }) {
+  const { t } = useTranslations()
   const command = part.input?.command
 
   if (part.state !== "output-available") {
@@ -160,7 +161,7 @@ function TestResultsRow({
           <FlaskConicalIcon />
         </TraceIcon>
         <TraceTitle>
-          {running ? "Running" : "Failed to run"} {command}
+          {running ? t("examples.trace.running") : t("examples.trace.failedToRun")} {command}
         </TraceTitle>
       </TraceLine>
     )
