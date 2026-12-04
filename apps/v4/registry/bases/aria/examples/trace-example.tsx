@@ -484,6 +484,7 @@ function ToolActivity({
   part: ToolPart
   isStreaming: boolean
 }) {
+  const { t } = useTranslations()
   const props = { part, isStreaming }
 
   switch (part.type) {
@@ -495,9 +496,9 @@ function ToolActivity({
           {...props}
           icon={<SunGlyph />}
           title={{
-            running: `Getting weather for ${city}`,
-            done: `Got weather for ${city}`,
-            failed: `Couldn't get weather for ${city}`,
+            running: fillMessage(t("examples.trace.gettingWeather"), { city: city ?? "" }),
+            done: fillMessage(t("examples.trace.gotWeather"), { city: city ?? "" }),
+            failed: fillMessage(t("examples.trace.weatherFailed"), { city: city ?? "" }),
           }}
         >
           {part.state === "output-available" && (
@@ -518,9 +519,9 @@ function ToolActivity({
           {...props}
           icon={<BookGlyph />}
           title={{
-            running: `Searching Wikipedia for “${query}”`,
-            done: `Searched Wikipedia for “${query}”`,
-            failed: `Couldn't search Wikipedia for “${query}”`,
+            running: fillMessage(t("examples.trace.searchingWiki"), { query: query ?? "" }),
+            done: fillMessage(t("examples.trace.searchedWiki"), { query: query ?? "" }),
+            failed: fillMessage(t("examples.trace.wikiFailed"), { query: query ?? "" }),
           }}
         >
           {part.state === "output-available" && (
@@ -546,9 +547,9 @@ function ToolActivity({
           {...props}
           icon={<GlobeGlyph />}
           title={{
-            running: `Fetching ${url}`,
-            done: `Fetched ${url}`,
-            failed: `Couldn't fetch ${url}`,
+            running: fillMessage(t("examples.trace.fetching"), { url: url ?? "" }),
+            done: fillMessage(t("examples.trace.fetched"), { url: url ?? "" }),
+            failed: fillMessage(t("examples.trace.fetchFailed"), { url: url ?? "" }),
           }}
         >
           {part.state === "output-available" && (
@@ -575,9 +576,9 @@ function ToolActivity({
           {...props}
           icon={<FileGlyph />}
           title={{
-            running: `Reading ${path}`,
-            done: `Read ${path}`,
-            failed: `Couldn't read ${path}`,
+            running: fillMessage(t("examples.tool.readingPath"), { path: path ?? "" }),
+            done: fillMessage(t("examples.tool.readPath"), { path: path ?? "" }),
+            failed: fillMessage(t("examples.tool.failedReadPath"), { path: path ?? "" }),
           }}
         />
       )
@@ -591,10 +592,10 @@ function ToolActivity({
           {...props}
           icon={<TerminalGlyph />}
           title={{
-            running: `Running ${command}`,
-            done: `Ran ${command}`,
-            failed: `Couldn't run ${command}`,
-            denied: `Denied ${command}`,
+            running: fillMessage(t("examples.trace.runningCommand"), { command: command ?? "" }),
+            done: fillMessage(t("examples.trace.ranCommand"), { command: command ?? "" }),
+            failed: fillMessage(t("examples.trace.failedToRunCommand"), { command: command ?? "" }),
+            denied: fillMessage(t("examples.trace.deniedCommand"), { command: command ?? "" }),
           }}
         >
           {part.state === "output-available" && (
@@ -633,8 +634,9 @@ function ToolRow({
   }
   children?: React.ReactNode
 }) {
+  const { t } = useTranslations()
   const running = isStreaming ? "running" : undefined
-  const denied = title.denied ?? `Denied: ${title.running}`
+  const denied = title.denied ?? fillMessage(t("examples.trace.deniedAction"), { action: title.running })
 
   switch (part.state) {
     case "input-streaming":
@@ -779,7 +781,7 @@ function FileActivity({ path, content }: { path: string; content: string }) {
           <TraceIcon>
             <FileGlyph />
           </TraceIcon>
-          <TraceTitle>{fillMessage(t("examples.tool.readPath"), { path })}</TraceTitle>
+          <TraceTitle>{fillMessage(t("examples.tool.readPath"), { path: path ?? "" })}</TraceTitle>
           <TraceIcon>
             <ChevronRightGlyph />
           </TraceIcon>

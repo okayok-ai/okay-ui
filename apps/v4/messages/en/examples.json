@@ -2411,5 +2411,16 @@
   "examples.trace.cacheOutputsExample": "Caching build outputs | example.com",
   "examples.trace.imageOptExample": "Image optimization reference | example.com",
   "examples.trace.deployHooksExample": "Deploy hooks and cache keys | example.com",
-  "examples.inputOtp.invalidCode": "Invalid code. Please try again."
+  "examples.inputOtp.invalidCode": "Invalid code. Please try again.",
+  "examples.trace.gettingWeather": "Getting weather for {city}",
+  "examples.trace.gotWeather": "Got weather for {city}",
+  "examples.trace.weatherFailed": "Couldn't get weather for {city}",
+  "examples.trace.searchingWiki": "Searching Wikipedia for “{query}”",
+  "examples.trace.searchedWiki": "Searched Wikipedia for “{query}”",
+  "examples.trace.wikiFailed": "Couldn't search Wikipedia for “{query}”",
+  "examples.trace.fetching": "Fetching {url}",
+  "examples.trace.fetched": "Fetched {url}",
+  "examples.trace.fetchFailed": "Couldn't fetch {url}",
+  "examples.trace.deniedCommand": "Denied {command}",
+  "examples.trace.deniedAction": "Denied: {action}"
 }

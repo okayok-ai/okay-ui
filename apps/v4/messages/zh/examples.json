@@ -2411,5 +2411,16 @@
   "examples.trace.cacheOutputsExample": "正在缓存构建产物 | example.com",
   "examples.trace.imageOptExample": "图片优化参考 | example.com",
   "examples.trace.deployHooksExample": "部署钩子和缓存键 | example.com",
-  "examples.inputOtp.invalidCode": "验证码无效，请再试一次。"
+  "examples.inputOtp.invalidCode": "验证码无效，请再试一次。",
+  "examples.trace.gettingWeather": "正在获取 {city} 的天气",
+  "examples.trace.gotWeather": "已获取 {city} 的天气",
+  "examples.trace.weatherFailed": "未能获取 {city} 的天气",
+  "examples.trace.searchingWiki": "正在 Wikipedia 搜索「{query}」",
+  "examples.trace.searchedWiki": "已在 Wikipedia 搜索「{query}」",
+  "examples.trace.wikiFailed": "未能在 Wikipedia 搜索「{query}」",
+  "examples.trace.fetching": "正在获取 {url}",
+  "examples.trace.fetched": "已获取 {url}",
+  "examples.trace.fetchFailed": "未能获取 {url}",
+  "examples.trace.deniedCommand": "已拒绝 {command}",
+  "examples.trace.deniedAction": "已拒绝：{action}"
 }
