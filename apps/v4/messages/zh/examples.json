@@ -2305,5 +2305,17 @@
   "examples.thread.p26": "如果队列再次上升，回滚方案要准备好，但目前的趋势是在恢复。",
   "examples.thread.p27": "继续留意客户能看到的问题。",
   "examples.thread.p28": "我会再看 15 分钟队列和支持标签。我在跟踪导出失败、下载请求延迟，以及任何提到报告缺失的支持讨论。",
-  "examples.thread.p29": "如果下一批窗口里这些都保持安静，就可以把这次收成内部降级并关闭。"
+  "examples.thread.p29": "如果下一批窗口里这些都保持安静，就可以把这次收成内部降级并关闭。",
+  "examples.stream.p01": "我在给应用做聊天，滚动行为快把我逼疯了。每次 AI 流式输出回复，整条对话都会跳来跳去。",
+  "examples.stream.p02": "这是典型的流式滚动问题。把消息列表包进 `MessageScroller`，并打开 `autoScroll`。视口会在 token 到来时钉在底部，用户总能看到最新文字落在原位。",
+  "examples.stream.p03": "关键是：只有读者已经在底部时才会自动滚动。他们一旦向上翻看更早的内容，自动滚动就会让开，位置得以保留。流式输出很顺，又不会跟用户的意图对着干。",
+  "examples.stream.p04": "好，但有人发新消息时，画面还是很突兀，像整段对话从顶部重新加载。",
+  "examples.stream.p05": "`MessageScrollerItem` 用回合锚定解决这个问题。给应该停在顶部附近的那一轮设置 `scrollAnchor`，不要盲目跳到文档底部。",
+  "examples.stream.p06": "锚点上方还会留出上一轮对话的一小截，上下文不会丢。回复出现在视野里，不会像普通溢出容器那样突然跳一下。",
+  "examples.stream.p07": "如果他们向上翻去重读更早的回答呢？我不想把他们拽回底部。",
+  "examples.stream.p08": "不会。自动滚动只在视口已经钉在底部时运行，所以向上滚动是明确的退出。即使下面还在继续出字，他们在对话里的位置也保持不动。",
+  "examples.stream.p09": "当还有他们没看到的内容时，`MessageScrollerButton` 会出现在视口底部。点一下就跳到最新消息，并重新打开自动滚动。和 Slack 或 iMessage 一样：跟上了就安静，没跟上才帮忙。",
+  "examples.stream.p10": "最后一个：这对辅助技术有效吗？",
+  "examples.stream.p11": "`MessageScrollerContent` 默认设置 `role=\"log\"` 和 `aria-relevant=\"additions\"`，所以屏幕阅读器会在新消息流入时读出来。",
+  "examples.stream.p12": "滚动按钮是真正的 `<button>`，带仅供屏幕阅读器的标签。你已经在底部时，它会从 Tab 顺序里拿掉，不会留下幽灵焦点。"
 }
