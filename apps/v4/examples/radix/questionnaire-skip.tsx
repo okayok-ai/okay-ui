@@ -46,11 +46,11 @@ export function QuestionnaireSkipExample() {
     }
 
     toast(t("examples.toast.briefSubmitted"), {
-      description: `Task: ${answers.task ?? "None"} · Constraints: ${
+      description: `${t("examples.questionnaire.taskLabel")}: ${answers.task ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.constraintsLabel")}: ${
         answers.constraintStatus === "skipped"
-          ? "Skipped"
-          : (answers.constraints ?? "None")
-      } · Review: ${answers.review ?? "None"}`,
+          ? t("examples.questionnaire.skipped")
+          : (answers.constraints ?? t("examples.questionnaire.none"))
+      } · ${t("examples.questionnaire.reviewLabel")}: ${answers.review ?? t("examples.questionnaire.none")}`,
     })
   }
 

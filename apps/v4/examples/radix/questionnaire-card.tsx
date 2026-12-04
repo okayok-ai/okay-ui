@@ -53,7 +53,7 @@ export function QuestionnaireCard() {
     const formData = new FormData(event.currentTarget)
 
     toast(t("examples.toast.taskCreated"), {
-      description: `Task: ${formData.get("task") ?? "None"} · Handoff: ${formData.get("output") ?? "None"}`,
+      description: `${t("examples.questionnaire.taskLabel")}: ${formData.get("task") ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.handoffLabel")}: ${formData.get("output") ?? t("examples.questionnaire.none")}`,
     })
   }
 

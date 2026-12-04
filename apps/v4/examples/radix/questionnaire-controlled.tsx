@@ -42,7 +42,7 @@ export function QuestionnaireControlled() {
     const formData = new FormData(event.currentTarget)
 
     toast(t("examples.toast.workflowConfigured"), {
-      description: `Scope: ${formData.get("scope") ?? "None"} · Verification: ${formData.get("checks") ?? "None"} · Output: ${formData.get("output") ?? "None"}`,
+      description: `${t("examples.questionnaire.scopeLabel")}: ${formData.get("scope") ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.verificationLabel")}: ${formData.get("checks") ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.outputLabel")}: ${formData.get("output") ?? t("examples.questionnaire.none")}`,
     })
   }
 

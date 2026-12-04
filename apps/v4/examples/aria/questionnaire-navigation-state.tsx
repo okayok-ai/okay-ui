@@ -49,7 +49,7 @@ export function QuestionnaireNavigationState() {
     const formData = new FormData(event.currentTarget)
 
     toast(t("examples.toast.permissionsSaved"), {
-      description: `Permission: ${formData.get("permission") ?? "None"} · Verification: ${formData.get("verification") ?? "None"}`,
+      description: `${t("examples.questionnaire.permissionLabel")}: ${formData.get("permission") ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.verificationLabel")}: ${formData.get("verification") ?? t("examples.questionnaire.none")}`,
     })
   }
 

@@ -41,7 +41,7 @@ export function QuestionnaireShortcuts() {
     const action = new FormData(event.currentTarget).get("action")
 
     toast(t("examples.toast.nextAction"), {
-      description: `Action: ${action ?? "None"} · Shortcuts: ${shortcuts ?? "none"}`,
+      description: `${t("examples.questionnaire.actionLabel")}: ${action ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.shortcutsLabel")}: ${shortcuts ?? t("examples.questionnaire.none")}`,
     })
   }
 
@@ -50,7 +50,7 @@ export function QuestionnaireShortcuts() {
       <NativeSelect
         aria-label={t("examples.questionnaire.shortcutStyle")}
         className="absolute end-0 top-0"
-        value={shortcuts ?? "none"}
+        value={shortcuts ?? t("examples.questionnaire.none")}
         onChange={(event) => {
           const value = event.target.value
           setShortcuts(

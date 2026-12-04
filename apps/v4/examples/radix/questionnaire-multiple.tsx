@@ -38,7 +38,7 @@ export function QuestionnaireMultiple() {
     const context = new FormData(event.currentTarget).getAll("context")
 
     toast(t("examples.toast.contextSelected"), {
-      description: `Context: ${context.join(", ") || "None"}`,
+      description: `${t("examples.questionnaire.contextLabel")}: ${context.join(", ") || t("examples.questionnaire.none")}`,
     })
   }
 

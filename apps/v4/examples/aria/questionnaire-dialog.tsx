@@ -46,7 +46,7 @@ export function QuestionnaireDialog() {
 
     setOpen(false)
     toast(t("examples.toast.clarificationSent"), {
-      description: `Scope: ${formData.get("scope") ?? "None"} · Verification: ${formData.get("tests") ?? "None"}`,
+      description: `${t("examples.questionnaire.scopeLabel")}: ${formData.get("scope") ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.verificationLabel")}: ${formData.get("tests") ?? t("examples.questionnaire.none")}`,
     })
   }
 

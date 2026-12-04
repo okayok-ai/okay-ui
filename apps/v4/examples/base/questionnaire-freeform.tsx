@@ -38,7 +38,7 @@ export function QuestionnaireFreeform() {
     const approach = new FormData(event.currentTarget).get("approach")
 
     toast(t("examples.toast.approachSelected"), {
-      description: `Approach: ${approach ?? "None"}`,
+      description: `${t("examples.questionnaire.approachLabel")}: ${approach ?? t("examples.questionnaire.none")}`,
     })
   }
 

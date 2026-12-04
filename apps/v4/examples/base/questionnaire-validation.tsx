@@ -95,7 +95,7 @@ export function QuestionnaireValidation() {
     if (result.success) {
       setErrors({})
       toast(t("examples.toast.agentResponse"), {
-        description: `Detail: ${result.data.detail} · Audience: ${result.data.audience}`,
+        description: `${t("examples.questionnaire.detailLabel")}: ${result.data.detail} · ${t("examples.questionnaire.audienceLabel")}: ${result.data.audience}`,
       })
       return
     }

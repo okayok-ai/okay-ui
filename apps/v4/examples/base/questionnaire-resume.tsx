@@ -41,7 +41,7 @@ export function QuestionnaireResume() {
     }
 
     toast(t("examples.toast.draftUpdated"), {
-      description: `Migration: ${answers.change ?? "None"} · Verification: ${answers.verification.join(", ") || "None"} · Notes: ${answers.notes || "None"}`,
+      description: `${t("examples.questionnaire.migrationLabel")}: ${answers.change ?? t("examples.questionnaire.none")} · ${t("examples.questionnaire.verificationLabel")}: ${answers.verification.join(", ") || t("examples.questionnaire.none")} · ${t("examples.questionnaire.notesLabel")}: ${answers.notes || t("examples.questionnaire.none")}`,
     })
   }
 
