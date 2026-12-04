@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import Image from "next/image"
 
 import {
@@ -34,6 +37,8 @@ const models = [
 ]
 
 export function ItemHeaderDemo() {
+  const copyText = useCopy()
+
   return (
     <div className="flex w-full max-w-xl flex-col gap-6">
       <ItemGroup className="grid grid-cols-3 gap-4">
@@ -50,7 +55,7 @@ export function ItemHeaderDemo() {
             </ItemHeader>
             <ItemContent>
               <ItemTitle>{model.name}</ItemTitle>
-              <ItemDescription>{model.description}</ItemDescription>
+              <ItemDescription>{copyText(model.description)}</ItemDescription>
             </ItemContent>
           </Item>
         ))}

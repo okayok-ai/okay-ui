@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   Accordion,
   AccordionContent,
@@ -27,6 +30,8 @@ const items = [
 ]
 
 export default function AccordionBorders() {
+  const copyText = useCopy()
+
   return (
     <Accordion
       type="single"
@@ -40,8 +45,8 @@ export default function AccordionBorders() {
           value={item.value}
           className="border-b px-4 last:border-b-0"
         >
-          <AccordionTrigger>{item.trigger}</AccordionTrigger>
-          <AccordionContent>{item.content}</AccordionContent>
+          <AccordionTrigger>{copyText(item.trigger)}</AccordionTrigger>
+          <AccordionContent>{copyText(item.content)}</AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>

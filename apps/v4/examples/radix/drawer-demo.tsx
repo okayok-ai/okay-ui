@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -62,6 +63,7 @@ const data = [
 
 export function DrawerDemo() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const [goal, setGoal] = React.useState(350)
 
   function onClick(adjustment: number) {

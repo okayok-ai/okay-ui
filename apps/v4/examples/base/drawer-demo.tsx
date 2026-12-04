@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -63,6 +64,7 @@ const deliveryTimes = [
 
 export function DrawerDemo() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const [open, setOpen] = React.useState(false)
   const [deliveryTime, setDeliveryTime] = React.useState("asap")
   const isMobile = useIsMobile()
@@ -108,12 +110,12 @@ export function DrawerDemo() {
                 <Field orientation="horizontal">
                   <FieldContent>
                     <FieldTitle className="flex items-center gap-2">
-                      {time.label}
+                      {copyText(time.label)}
                       {time.badge ? (
-                        <Badge variant="secondary">{time.badge}</Badge>
+                        <Badge variant="secondary">{copyText(time.badge)}</Badge>
                       ) : null}
                     </FieldTitle>
-                    <FieldDescription>{time.description}</FieldDescription>
+                    <FieldDescription>{copyText(time.description)}</FieldDescription>
                   </FieldContent>
                   <RadioGroupItem value={time.value} id={time.id} />
                 </Field>

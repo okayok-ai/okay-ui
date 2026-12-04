@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/styles/aria-rhea/ui/button"
 import { HoverCard, HoverCardTrigger } from "@/styles/aria-rhea/ui/hover-card"
@@ -44,6 +45,7 @@ function hostname(url: string) {
 
 function Citation({ source }: { source: Source }) {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const host = hostname(source.url)
 
@@ -53,8 +55,8 @@ function Citation({ source }: { source: Source }) {
         {host}
       </Button>
       <HoverCard className="flex w-64 flex-col gap-1">
-        <div className="font-medium">{source.title}</div>
-        <p className="text-muted-foreground">{source.description}</p>
+        <div className="font-medium">{copyText(source.title)}</div>
+        <p className="text-muted-foreground">{copyText(source.description)}</p>
         <a
           href={source.url}
           target="_blank"

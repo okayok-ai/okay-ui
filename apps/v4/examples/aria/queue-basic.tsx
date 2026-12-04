@@ -1,3 +1,8 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
+import { fillMessage } from "@/lib/i18n/messages"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   CircleCheckIcon,
   CircleIcon,
@@ -24,15 +29,17 @@ const todos = [
 ]
 
 function TodoLine({ todo }: { todo: (typeof todos)[number] }) {
+  const copyText = useCopy()
   return (
     <TraceLine>
       <TraceIcon>{todo.done ? <CircleCheckIcon /> : <CircleIcon />}</TraceIcon>
-      <TraceTitle>{todo.title}</TraceTitle>
+      <TraceTitle>{copyText(todo.title)}</TraceTitle>
     </TraceLine>
   )
 }
 
 export function QueueBasic() {
+  const { t } = useTranslations()
   const pending = todos.filter((todo) => !todo.done)
   const completed = todos.filter((todo) => todo.done)
 
@@ -44,7 +51,7 @@ export function QueueBasic() {
             <TraceIcon>
               <ListTodoIcon />
             </TraceIcon>
-            <TraceTitle>{pending.length} to do</TraceTitle>
+            <TraceTitle>{fillMessage(t("examples.queue.toDo"), { count: pending.length })}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -61,7 +68,7 @@ export function QueueBasic() {
             <TraceIcon>
               <ListChecksIcon />
             </TraceIcon>
-            <TraceTitle>{completed.length} completed</TraceTitle>
+            <TraceTitle>{fillMessage(t("examples.queue.completedCount"), { count: completed.length })}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>

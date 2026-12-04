@@ -1,3 +1,6 @@
+"use client"
+
+import { useCopy } from "@/lib/i18n/use-copy"
 import {
   Accordion,
   AccordionContent,
@@ -27,6 +30,8 @@ const items = [
 ]
 
 export function AccordionBasic() {
+  const copyText = useCopy()
+
   return (
     <Accordion
       type="single"
@@ -36,8 +41,8 @@ export function AccordionBasic() {
     >
       {items.map((item) => (
         <AccordionItem key={item.value} value={item.value}>
-          <AccordionTrigger>{item.trigger}</AccordionTrigger>
-          <AccordionContent>{item.content}</AccordionContent>
+          <AccordionTrigger>{copyText(item.trigger)}</AccordionTrigger>
+          <AccordionContent>{copyText(item.content)}</AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>
