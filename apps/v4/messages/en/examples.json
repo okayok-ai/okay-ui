@@ -2472,5 +2472,8 @@
   "examples.messageScroller.olderAbove": "Older above",
   "examples.messageScroller.newerBelow": "Newer below",
   "examples.messageScroller.checkSection": "Check section {index} of the transcript.",
-  "examples.messageScroller.sectionReady": "Section {index} is ready. Scroll state updates without rerendering the rows."
+  "examples.messageScroller.sectionReady": "Section {index} is ready. Scroll state updates without rerendering the rows.",
+  "examples.currency.usDollar": "US Dollar",
+  "examples.currency.euro": "Euro",
+  "examples.currency.britishPound": "British Pound"
 }

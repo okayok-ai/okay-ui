@@ -2472,5 +2472,8 @@
   "examples.messageScroller.olderAbove": "上方有更早的消息",
   "examples.messageScroller.newerBelow": "下方有更新的消息",
   "examples.messageScroller.checkSection": "查看记录的第 {index} 节。",
-  "examples.messageScroller.sectionReady": "第 {index} 节已就绪。滚动状态会更新，不必重新渲染这些行。"
+  "examples.messageScroller.sectionReady": "第 {index} 节已就绪。滚动状态会更新，不必重新渲染这些行。",
+  "examples.currency.usDollar": "美元",
+  "examples.currency.euro": "欧元",
+  "examples.currency.britishPound": "英镑"
 }

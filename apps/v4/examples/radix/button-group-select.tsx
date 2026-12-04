@@ -16,24 +16,14 @@ import {
   SelectTrigger,
 } from "@/styles/radix-nova/ui/select"
 
-const CURRENCIES = [
-  {
-    value: "$",
-    label: "US Dollar",
-  },
-  {
-    value: "€",
-    label: "Euro",
-  },
-  {
-    value: "£",
-    label: "British Pound",
-  },
-]
-
 export default function ButtonGroupSelect() {
   const { t } = useTranslations()
   const [currency, setCurrency] = React.useState("$")
+  const currencies = [
+    { value: "$", label: t("examples.currency.usDollar") },
+    { value: "€", label: t("examples.currency.euro") },
+    { value: "£", label: t("examples.currency.britishPound") },
+  ]
 
   return (
     <ButtonGroup>
@@ -42,7 +32,7 @@ export default function ButtonGroupSelect() {
           <SelectTrigger className="font-mono">{currency}</SelectTrigger>
           <SelectContent className="min-w-24">
             <SelectGroup>
-              {CURRENCIES.map((currency) => (
+              {currencies.map((currency) => (
                 <SelectItem key={currency.value} value={currency.value}>
                   {currency.value}{" "}
                   <span className="text-muted-foreground">

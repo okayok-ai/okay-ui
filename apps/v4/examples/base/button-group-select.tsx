@@ -16,28 +16,27 @@ import {
   SelectTrigger,
 } from "@/styles/base-nova/ui/select"
 
-const CURRENCIES = [
-  { label: "US Dollar", value: "$" },
-  { label: "Euro", value: "€" },
-  { label: "British Pound", value: "£" },
-]
-
 export default function ButtonGroupSelect() {
   const { t } = useTranslations()
   const [currency, setCurrency] = React.useState("$")
+  const currencies = [
+    { label: t("examples.currency.usDollar"), value: "$" },
+    { label: t("examples.currency.euro"), value: "€" },
+    { label: t("examples.currency.britishPound"), value: "£" },
+  ]
 
   return (
     <ButtonGroup>
       <ButtonGroup>
         <Select
-          items={CURRENCIES}
+          items={currencies}
           value={currency}
           onValueChange={(value) => setCurrency(value as string)}
         >
           <SelectTrigger className="font-mono">{currency}</SelectTrigger>
           <SelectContent alignItemWithTrigger={false} align="start">
             <SelectGroup>
-              {CURRENCIES.map((item) => (
+              {currencies.map((item) => (
                 <SelectItem key={item.value} value={item.value}>
                   {item.value}{" "}
                   <span className="text-muted-foreground">{item.label}</span>

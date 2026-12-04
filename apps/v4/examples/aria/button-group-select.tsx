@@ -16,15 +16,14 @@ import {
   SelectTrigger,
 } from "@/styles/aria-nova/ui/select"
 
-const CURRENCIES = [
-  { label: "US Dollar", value: "$" },
-  { label: "Euro", value: "€" },
-  { label: "British Pound", value: "£" },
-]
-
 export default function ButtonGroupSelect() {
   const { t } = useTranslations()
   const [currency, setCurrency] = React.useState("$")
+  const currencies = [
+    { label: t("examples.currency.usDollar"), value: "$" },
+    { label: t("examples.currency.euro"), value: "€" },
+    { label: t("examples.currency.britishPound"), value: "£" },
+  ]
 
   return (
     <ButtonGroup>
@@ -36,7 +35,7 @@ export default function ButtonGroupSelect() {
           <SelectTrigger className="font-mono">{currency}</SelectTrigger>
           <SelectContent placement="bottom start">
             <SelectGroup>
-              {CURRENCIES.map((item) => (
+              {currencies.map((item) => (
                 <SelectItem key={item.value} id={item.value}>
                   {item.value}{" "}
                   <span className="text-muted-foreground">{item.label}</span>
