@@ -1628,6 +1628,22 @@ const translatedEnglish = new Set<string>([
   "(GMT+4) Dubai",
   "(GMT+11) Sydney",
   "(GMT+9) Seoul",
+  "architecture",
+  "brutalism",
+  "ceramics",
+  "design-week",
+  "editorial",
+  "exterior",
+  "film",
+  "food",
+  "furniture",
+  "interior",
+  "kyoto",
+  "minimalism",
+  "print",
+  "sustainability",
+  "summer-issue",
+  "video",
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */

@@ -4294,5 +4294,21 @@
   "charts.label.dividend": "Dividend",
   "charts.label.price": "Price",
   "charts.label.usageKw": "Usage (kW)",
-  "examples.chart.top": "Top"
+  "examples.chart.top": "Top",
+  "sera.tag.architecture": "architecture",
+  "sera.tag.brutalism": "brutalism",
+  "sera.tag.ceramics": "ceramics",
+  "sera.tag.designWeek": "design-week",
+  "sera.tag.editorial": "editorial",
+  "sera.tag.exterior": "exterior",
+  "sera.tag.film": "film",
+  "sera.tag.food": "food",
+  "sera.tag.furniture": "furniture",
+  "sera.tag.interior": "interior",
+  "sera.tag.kyoto": "kyoto",
+  "sera.tag.minimalism": "minimalism",
+  "sera.tag.print": "print",
+  "sera.tag.sustainability": "sustainability",
+  "sera.tag.summerIssue": "summer-issue",
+  "sera.tag.video": "video"
 }

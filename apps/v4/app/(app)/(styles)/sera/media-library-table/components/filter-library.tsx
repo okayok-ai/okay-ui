@@ -203,7 +203,7 @@ export function FilterLibrary() {
                     {(values) => (
                       <React.Fragment>
                         {values.map((value: string) => (
-                          <ComboboxChip key={value}>{value}</ComboboxChip>
+                          <ComboboxChip key={value}>{copyText(value)}</ComboboxChip>
                         ))}
                         <ComboboxChipsInput placeholder={copyText("Filter by tag...")} />
                       </React.Fragment>
@@ -215,7 +215,7 @@ export function FilterLibrary() {
                   <ComboboxList>
                     {(item) => (
                       <ComboboxItem key={item} value={item}>
-                        {item}
+                        {copyText(item)}
                       </ComboboxItem>
                     )}
                   </ComboboxList>

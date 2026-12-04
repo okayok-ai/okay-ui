@@ -4294,5 +4294,21 @@
   "charts.label.dividend": "股息",
   "charts.label.price": "价格",
   "charts.label.usageKw": "用量（kW）",
-  "examples.chart.top": "最高"
+  "examples.chart.top": "最高",
+  "sera.tag.architecture": "建筑",
+  "sera.tag.brutalism": "粗野主义",
+  "sera.tag.ceramics": "陶瓷",
+  "sera.tag.designWeek": "设计周",
+  "sera.tag.editorial": "编辑",
+  "sera.tag.exterior": "外观",
+  "sera.tag.film": "影像",
+  "sera.tag.food": "美食",
+  "sera.tag.furniture": "家具",
+  "sera.tag.interior": "室内",
+  "sera.tag.kyoto": "京都",
+  "sera.tag.minimalism": "极简",
+  "sera.tag.print": "印刷",
+  "sera.tag.sustainability": "可持续",
+  "sera.tag.summerIssue": "夏季刊",
+  "sera.tag.video": "视频"
 }
