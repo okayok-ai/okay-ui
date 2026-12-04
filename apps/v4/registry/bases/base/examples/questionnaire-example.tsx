@@ -3,8 +3,8 @@
 import * as React from "react"
 import { toast } from "sonner"
 
-import { useCopy } from "@/lib/i18n/use-copy"
 import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Example,
@@ -129,8 +129,6 @@ function useQuestionnaireForm() {
   const { locale, t } = useTranslations()
 
   function submitQuestionnaire(event: React.FormEvent<HTMLFormElement>) {
-  const { t } = useTranslations()
-
     event.preventDefault()
 
     const formData = new FormData(event.currentTarget)
@@ -142,13 +140,40 @@ function useQuestionnaireForm() {
     toast(t("examples.questionnaire.submitted"), {
       description: fillMessage(t("examples.questionnaire.answerSummary"), {
         direction: answerLabel(t, formData.get("direction")),
-        signals: signals.length > 0 ? signals.join(separator) : t("examples.questionnaire.none"),
+        signals:
+          signals.length > 0
+            ? signals.join(separator)
+            : t("examples.questionnaire.none"),
         timing: answerLabel(t, formData.get("timing")),
       }),
     })
   }
 
   return { submitQuestionnaire, t }
+}
+
+function LocalizedQuestionnaireProgress(
+  props: React.ComponentProps<typeof QuestionnaireProgress>
+) {
+  const copyText = useCopy()
+
+  return (
+    <QuestionnaireProgress
+      {...props}
+      render={(renderProps, state) => {
+        const label = fillMessage(copyText("Question {current} of {total}"), {
+          current: String(state.current),
+          total: String(state.total),
+        })
+
+        return (
+          <span {...renderProps} aria-valuetext={label}>
+            {label}
+          </span>
+        )
+      }}
+    />
+  )
 }
 
 export default function QuestionnaireExample() {
@@ -164,7 +189,6 @@ export default function QuestionnaireExample() {
 }
 
 function QuestionnaireDisabled() {
-  const { t } = useTranslations()
   const { t, submitQuestionnaire } = useQuestionnaireForm()
 
   return (
@@ -176,31 +200,41 @@ function QuestionnaireDisabled() {
         onSubmit={submitQuestionnaire}
       >
         <QuestionnaireItem name="plan" required>
-          <QuestionnaireTitle>{t("examples.questionnaire.chooseAPlan")}</QuestionnaireTitle>
+          <QuestionnaireTitle>
+            {t("examples.questionnaire.chooseAPlan")}
+          </QuestionnaireTitle>
           <QuestionnaireDescription>
             {t("examples.questionnaire.enterpriseAvailableAccount")}
           </QuestionnaireDescription>
           <QuestionnaireChoices>
             <QuestionnaireChoice value="plus">
-              <span className="font-medium">{t("examples.radioGroup.plus")}</span>
+              <span className="font-medium">
+                {t("examples.radioGroup.plus")}
+              </span>
               <QuestionnaireChoiceDescription>
                 {t("examples.questionnaire.individualsSmallTeams")}
               </QuestionnaireChoiceDescription>
             </QuestionnaireChoice>
             <QuestionnaireChoice value="pro">
-              <span className="font-medium">{t("examples.radioGroup.pro")}</span>
+              <span className="font-medium">
+                {t("examples.radioGroup.pro")}
+              </span>
               <QuestionnaireChoiceDescription>
                 {t("examples.questionnaire.forGrowingBusinesses")}
               </QuestionnaireChoiceDescription>
             </QuestionnaireChoice>
             <QuestionnaireChoice value="enterprise" disabled>
-              <span className="font-medium">{t("examples.radioGroup.enterprise")}</span>
+              <span className="font-medium">
+                {t("examples.radioGroup.enterprise")}
+              </span>
               <QuestionnaireChoiceDescription>
                 {t("examples.questionnaire.largeTeamsEnterprises")}
               </QuestionnaireChoiceDescription>
             </QuestionnaireChoice>
           </QuestionnaireChoices>
-          <QuestionnaireError>{t("examples.questionnaire.chooseAnswerContinue")}</QuestionnaireError>
+          <QuestionnaireError>
+            {t("examples.questionnaire.chooseAnswerContinue")}
+          </QuestionnaireError>
         </QuestionnaireItem>
         <QuestionnaireNavigation />
       </Questionnaire>
@@ -209,11 +243,13 @@ function QuestionnaireDisabled() {
 }
 
 function QuestionnaireNoDescription() {
-  const { t } = useTranslations()
   const { t, submitQuestionnaire } = useQuestionnaireForm()
 
   return (
-    <Example title={t("examples.questionnaire.noDescription")} containerClassName="md:col-span-2">
+    <Example
+      title={t("examples.questionnaire.noDescription")}
+      containerClassName="md:col-span-2"
+    >
       <Questionnaire
         className="mx-auto max-w-lg"
         defaultItem="task"
@@ -221,9 +257,11 @@ function QuestionnaireNoDescription() {
         shortcuts="letters"
         onSubmit={submitQuestionnaire}
       >
-        <QuestionnaireProgress />
+        <LocalizedQuestionnaireProgress />
         <QuestionnaireItem name="task" required>
-          <QuestionnaireTitle>{t("examples.questionnaire.agentDoNext")}</QuestionnaireTitle>
+          <QuestionnaireTitle>
+            {t("examples.questionnaire.agentDoNext")}
+          </QuestionnaireTitle>
           <QuestionnaireChoices>
             <QuestionnaireChoice value="inspect">
               {t("examples.questionnaire.inspectTheCodebase")}
@@ -235,7 +273,9 @@ function QuestionnaireNoDescription() {
               {t("examples.questionnaire.reviewTheResult")}
             </QuestionnaireChoice>
           </QuestionnaireChoices>
-          <QuestionnaireError>{t("examples.questionnaire.chooseAnswerContinue")}</QuestionnaireError>
+          <QuestionnaireError>
+            {t("examples.questionnaire.chooseAnswerContinue")}
+          </QuestionnaireError>
         </QuestionnaireItem>
         <QuestionnaireNavigation />
       </Questionnaire>
@@ -244,11 +284,13 @@ function QuestionnaireNoDescription() {
 }
 
 function QuestionnaireStandalone() {
-  const { t } = useTranslations()
   const { t, submitQuestionnaire } = useQuestionnaireForm()
 
   return (
-    <Example title={t("examples.questionnaire.standalone")} containerClassName="md:col-span-2">
+    <Example
+      title={t("examples.questionnaire.standalone")}
+      containerClassName="md:col-span-2"
+    >
       <Questionnaire
         className="mx-auto max-w-lg"
         defaultItem="direction"
@@ -256,7 +298,7 @@ function QuestionnaireStandalone() {
         shortcuts="letters"
         onSubmit={submitQuestionnaire}
       >
-        <QuestionnaireProgress />
+        <LocalizedQuestionnaireProgress />
         <QuestionnaireQuestions />
         <QuestionnaireNavigation />
       </Questionnaire>
@@ -265,11 +307,13 @@ function QuestionnaireStandalone() {
 }
 
 function QuestionnaireCard() {
-  const { t } = useTranslations()
   const { t, submitQuestionnaire } = useQuestionnaireForm()
 
   return (
-    <Example title={t("examples.questionnaire.card")} containerClassName="md:col-span-2">
+    <Example
+      title={t("examples.questionnaire.card")}
+      containerClassName="md:col-span-2"
+    >
       <Questionnaire
         defaultItem="direction"
         items={questionnaireItems}
@@ -283,7 +327,6 @@ function QuestionnaireCard() {
 }
 
 function QuestionnaireDialog() {
-  const { t } = useTranslations()
   const copyText = useCopy()
   const { t, submitQuestionnaire } = useQuestionnaireForm()
 
@@ -313,10 +356,13 @@ function QuestionnaireDialog() {
               <QuestionnaireProgress
                 className="font-semibold tracking-widest text-foreground uppercase"
                 render={(props, state) => {
-                  const label = fillMessage(copyText("Question {current} of {total}"), {
-                    current: String(state.current),
-                    total: String(state.total),
-                  })
+                  const label = fillMessage(
+                    copyText("Question {current} of {total}"),
+                    {
+                      current: String(state.current),
+                      total: String(state.total),
+                    }
+                  )
 
                   return (
                     <span {...props} aria-valuetext={label}>
@@ -359,25 +405,31 @@ function QuestionnaireCardQuestions() {
               {t("examples.questionnaire.chooseOneDirectionWrite")}
             </QuestionnaireDescription>
             <CardAction>
-              <QuestionnaireProgress />
+              <LocalizedQuestionnaireProgress />
             </CardAction>
           </CardHeader>
           <CardContent>
             <QuestionnaireChoices>
               <QuestionnaireChoice value="delegation">
-                <span className="font-medium">{t("examples.questionnaire.subAgentDelegation")}</span>
+                <span className="font-medium">
+                  {t("examples.questionnaire.subAgentDelegation")}
+                </span>
                 <QuestionnaireChoiceDescription>
                   {t("examples.questionnaire.showWhenWorkDelegated")}
                 </QuestionnaireChoiceDescription>
               </QuestionnaireChoice>
               <QuestionnaireChoice value="questions">
-                <span className="font-medium">{t("examples.questionnaire.questionPrompts")}</span>
+                <span className="font-medium">
+                  {t("examples.questionnaire.questionPrompts")}
+                </span>
                 <QuestionnaireChoiceDescription>
                   {t("examples.questionnaire.showChoicesWhileAgent")}
                 </QuestionnaireChoiceDescription>
               </QuestionnaireChoice>
               <QuestionnaireChoice value="both">
-                <span className="font-medium">{t("examples.questionnaire.bothTogether")}</span>
+                <span className="font-medium">
+                  {t("examples.questionnaire.bothTogether")}
+                </span>
                 <QuestionnaireChoiceDescription>
                   {t("examples.questionnaire.exploreOneUnifiedInteraction")}
                 </QuestionnaireChoiceDescription>
@@ -387,7 +439,9 @@ function QuestionnaireCardQuestions() {
                 placeholder={t("examples.questionnaire.typeAnotherDirection")}
               />
             </QuestionnaireChoices>
-            <QuestionnaireError>{t("examples.questionnaire.chooseAnswerContinue")}</QuestionnaireError>
+            <QuestionnaireError>
+              {t("examples.questionnaire.chooseAnswerContinue")}
+            </QuestionnaireError>
           </CardContent>
           <CardFooter>
             <QuestionnaireNavigation />
@@ -408,7 +462,7 @@ function QuestionnaireCardQuestions() {
               {t("examples.questionnaire.selectAllApplySkip")}
             </QuestionnaireDescription>
             <CardAction>
-              <QuestionnaireProgress />
+              <LocalizedQuestionnaireProgress />
             </CardAction>
           </CardHeader>
           <CardContent>
@@ -423,7 +477,9 @@ function QuestionnaireCardQuestions() {
                 {t("examples.questionnaire.risks")}
               </QuestionnaireChoice>
             </QuestionnaireChoices>
-            <QuestionnaireError>{t("examples.questionnaire.chooseAnswerSkipQuestion")}</QuestionnaireError>
+            <QuestionnaireError>
+              {t("examples.questionnaire.chooseAnswerSkipQuestion")}
+            </QuestionnaireError>
           </CardContent>
           <CardFooter>
             <QuestionnaireNavigation />
@@ -440,7 +496,7 @@ function QuestionnaireCardQuestions() {
               {t("examples.questionnaire.chooseWhenShouldRevisited")}
             </QuestionnaireDescription>
             <CardAction>
-              <QuestionnaireProgress />
+              <LocalizedQuestionnaireProgress />
             </CardAction>
           </CardHeader>
           <CardContent>
@@ -455,7 +511,9 @@ function QuestionnaireCardQuestions() {
                 {t("examples.questionnaire.revisitLater")}
               </QuestionnaireChoice>
             </QuestionnaireChoices>
-            <QuestionnaireError>{t("examples.questionnaire.chooseAnswerContinue")}</QuestionnaireError>
+            <QuestionnaireError>
+              {t("examples.questionnaire.chooseAnswerContinue")}
+            </QuestionnaireError>
           </CardContent>
           <CardFooter>
             <QuestionnaireNavigation />
@@ -471,25 +529,33 @@ function QuestionnaireQuestions() {
   return (
     <>
       <QuestionnaireItem name="direction" required>
-        <QuestionnaireTitle>{t("examples.questionnaire.prototypeNext")}</QuestionnaireTitle>
+        <QuestionnaireTitle>
+          {t("examples.questionnaire.prototypeNext")}
+        </QuestionnaireTitle>
         <QuestionnaireDescription>
           {t("examples.questionnaire.chooseOneDirectionWrite")}
         </QuestionnaireDescription>
         <QuestionnaireChoices>
           <QuestionnaireChoice value="delegation">
-            <span className="font-medium">{t("examples.questionnaire.subAgentDelegation")}</span>
+            <span className="font-medium">
+              {t("examples.questionnaire.subAgentDelegation")}
+            </span>
             <QuestionnaireChoiceDescription>
               {t("examples.questionnaire.showWhenWorkDelegated")}
             </QuestionnaireChoiceDescription>
           </QuestionnaireChoice>
           <QuestionnaireChoice value="questions">
-            <span className="font-medium">{t("examples.questionnaire.questionPrompts")}</span>
+            <span className="font-medium">
+              {t("examples.questionnaire.questionPrompts")}
+            </span>
             <QuestionnaireChoiceDescription>
               {t("examples.questionnaire.showChoicesWhileAgent")}
             </QuestionnaireChoiceDescription>
           </QuestionnaireChoice>
           <QuestionnaireChoice value="both">
-            <span className="font-medium">{t("examples.questionnaire.bothTogether")}</span>
+            <span className="font-medium">
+              {t("examples.questionnaire.bothTogether")}
+            </span>
             <QuestionnaireChoiceDescription>
               {t("examples.questionnaire.exploreOneUnifiedInteraction")}
             </QuestionnaireChoiceDescription>
@@ -499,10 +565,14 @@ function QuestionnaireQuestions() {
             placeholder={t("examples.questionnaire.typeAnotherDirection")}
           />
         </QuestionnaireChoices>
-        <QuestionnaireError>{t("examples.questionnaire.chooseAnswerContinue")}</QuestionnaireError>
+        <QuestionnaireError>
+          {t("examples.questionnaire.chooseAnswerContinue")}
+        </QuestionnaireError>
       </QuestionnaireItem>
       <QuestionnaireItem name="signals" multiple>
-        <QuestionnaireTitle>{t("examples.questionnaire.everyProgressUpdateInclude")}</QuestionnaireTitle>
+        <QuestionnaireTitle>
+          {t("examples.questionnaire.everyProgressUpdateInclude")}
+        </QuestionnaireTitle>
         <QuestionnaireDescription>
           {t("examples.questionnaire.selectAllApplySkip")}
         </QuestionnaireDescription>
@@ -517,10 +587,14 @@ function QuestionnaireQuestions() {
             {t("examples.questionnaire.risks")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
-        <QuestionnaireError>{t("examples.questionnaire.chooseAnswerSkipQuestion")}</QuestionnaireError>
+        <QuestionnaireError>
+          {t("examples.questionnaire.chooseAnswerSkipQuestion")}
+        </QuestionnaireError>
       </QuestionnaireItem>
       <QuestionnaireItem name="timing" required>
-        <QuestionnaireTitle>{t("examples.questionnaire.thisBeRevisited")}</QuestionnaireTitle>
+        <QuestionnaireTitle>
+          {t("examples.questionnaire.thisBeRevisited")}
+        </QuestionnaireTitle>
         <QuestionnaireDescription>
           {t("examples.questionnaire.chooseWhenShouldRevisited")}
         </QuestionnaireDescription>
@@ -535,7 +609,9 @@ function QuestionnaireQuestions() {
             {t("examples.questionnaire.revisitLater")}
           </QuestionnaireChoice>
         </QuestionnaireChoices>
-        <QuestionnaireError>{t("examples.questionnaire.chooseAnswerContinue")}</QuestionnaireError>
+        <QuestionnaireError>
+          {t("examples.questionnaire.chooseAnswerContinue")}
+        </QuestionnaireError>
       </QuestionnaireItem>
     </>
   )
@@ -548,7 +624,9 @@ function QuestionnaireNavigation() {
       <QuestionnairePrevious>{t("examples.previous")}</QuestionnairePrevious>
       <QuestionnaireSkip>{t("examples.questionnaire.skip")}</QuestionnaireSkip>
       <QuestionnaireNext>{t("examples.next")}</QuestionnaireNext>
-      <QuestionnaireSubmit>{t("examples.questionnaire.saveAnswers")}</QuestionnaireSubmit>
+      <QuestionnaireSubmit>
+        {t("examples.questionnaire.saveAnswers")}
+      </QuestionnaireSubmit>
     </QuestionnaireActions>
   )
 }
