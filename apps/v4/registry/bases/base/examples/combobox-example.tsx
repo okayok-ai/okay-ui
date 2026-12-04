@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -916,10 +917,15 @@ function ComboxboxInputAddon() {
 }
 
 function ComboboxInPopup() {
-  const { t } = useTranslations()
+  const { locale, t } = useTranslations()
+  const copyText = useCopy()
+  const countryItems = React.useMemo(
+    () => localizedCountries(copyText),
+    [locale],
+  )
   return (
     <Example title={t("examples.heading.h198")}>
-      <Combobox items={countries} defaultValue={countries[0]}>
+      <Combobox items={countryItems} defaultValue={countryItems[0]}>
         <ComboboxTrigger
           render={
             <Button
@@ -1150,11 +1156,16 @@ function ComboboxMultipleNoRemove() {
 }
 
 function ComboboxWithCustomItems() {
-  const { t } = useTranslations()
+  const { locale, t } = useTranslations()
+  const copyText = useCopy()
+  const countryItems = React.useMemo(
+    () => localizedCountries(copyText),
+    [locale],
+  )
   return (
     <Example title={t("examples.heading.h077")}>
       <Combobox
-        items={countries.filter((country) => country.code !== "")}
+        items={countryItems.filter((country) => country.code !== "")}
         itemToStringValue={(country: (typeof countries)[number]) =>
           country.label
         }
@@ -1340,4 +1351,15 @@ function ComboboxWithOtherInputs() {
       </InputGroup>
     </Example>
   )
+}
+
+/** 显示时把国家名和洲名换成当前语言。列表数据仍用英文名。 */
+function localizedCountries(copyText: (text: string) => string) {
+  return countries.map((country) => ({
+    ...country,
+    label: copyText(country.label),
+    continent: country.continent
+      ? copyText(country.continent)
+      : country.continent,
+  }))
 }

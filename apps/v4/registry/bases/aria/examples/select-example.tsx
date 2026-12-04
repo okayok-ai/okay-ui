@@ -1,7 +1,9 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
+import { useMemo } from "react"
 import { Autocomplete, useFilter } from "react-aria-components"
 
 import {
@@ -773,19 +775,24 @@ const countries = [
   {
     code: "gb",
     value: "united-kingdom",
-    label: t("examples.input.unitedKingdom"),
+    label: "United Kingdom",
     continent: "Europe",
   },
   {
     code: "us",
     value: "united-states",
-    label: t("examples.input.unitedStates"),
+    label: "United States",
     continent: "North America",
   },
 ]
 
 function SelectAutocomplete() {
-  const { t } = useTranslations()
+  const { locale, t } = useTranslations()
+  const copyText = useCopy()
+  const countryItems = useMemo(
+    () => localizedCountries(copyText),
+    [locale],
+  )
   const { contains } = useFilter({ sensitivity: "base" })
 
   return (
@@ -802,7 +809,7 @@ function SelectAutocomplete() {
                 <SelectEmpty>{t("create.noItems")}</SelectEmpty>
               )}
             >
-              <SelectGroup items={countries}>
+              <SelectGroup items={countryItems}>
                 {(item) => (
                   <SelectItem id={item.value}>{item.label}</SelectItem>
                 )}
@@ -813,4 +820,15 @@ function SelectAutocomplete() {
       </Select>
     </Example>
   )
+}
+
+/** 显示时把国家名和洲名换成当前语言。列表数据仍用英文名。 */
+function localizedCountries(copyText: (text: string) => string) {
+  return countries.map((country) => ({
+    ...country,
+    label: copyText(country.label),
+    continent: country.continent
+      ? copyText(country.continent)
+      : country.continent,
+  }))
 }
