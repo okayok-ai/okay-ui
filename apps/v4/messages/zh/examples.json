@@ -2466,5 +2466,11 @@
   "examples.questionnaire.constraintsLabel": "约束",
   "examples.questionnaire.outputLabel": "输出",
   "examples.questionnaire.skipped": "已跳过",
-  "examples.questionnaire.notApplicable": "不适用"
+  "examples.questionnaire.notApplicable": "不适用",
+  "examples.messageScroller.atTop": "在顶部",
+  "examples.messageScroller.atBottom": "在底部",
+  "examples.messageScroller.olderAbove": "上方有更早的消息",
+  "examples.messageScroller.newerBelow": "下方有更新的消息",
+  "examples.messageScroller.checkSection": "查看记录的第 {index} 节。",
+  "examples.messageScroller.sectionReady": "第 {index} 节已就绪。滚动状态会更新，不必重新渲染这些行。"
 }

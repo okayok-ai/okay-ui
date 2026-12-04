@@ -2466,5 +2466,11 @@
   "examples.questionnaire.constraintsLabel": "Constraints",
   "examples.questionnaire.outputLabel": "Output",
   "examples.questionnaire.skipped": "Skipped",
-  "examples.questionnaire.notApplicable": "Not applicable"
+  "examples.questionnaire.notApplicable": "Not applicable",
+  "examples.messageScroller.atTop": "At top",
+  "examples.messageScroller.atBottom": "At bottom",
+  "examples.messageScroller.olderAbove": "Older above",
+  "examples.messageScroller.newerBelow": "Newer below",
+  "examples.messageScroller.checkSection": "Check section {index} of the transcript.",
+  "examples.messageScroller.sectionReady": "Section {index} is ready. Scroll state updates without rerendering the rows."
 }

@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import { Bubble, BubbleContent } from "@/styles/aria-rhea/ui/bubble"
@@ -23,16 +24,9 @@ import {
 
 const messages = Array.from({ length: 12 }, (_, index) => ({
   id: `state-${index + 1}`,
+  index,
   role: index % 2 === 0 ? "user" : "assistant",
-  text:
-    index % 2 === 0
-      ? `Check section ${index + 1} of the transcript.`
-      : `Section ${index + 1} is ready. Scroll state updates without rerendering the rows.`,
-})) satisfies Array<{
-  id: string
-  role: "user" | "assistant"
-  text: string
-}>
+}))
 
 export function MessageScrollerState() {
   const { t } = useTranslations()
@@ -63,7 +57,16 @@ export function MessageScrollerState() {
                             message.role === "user" ? "default" : "muted"
                           }
                         >
-                          <BubbleContent>{message.text}</BubbleContent>
+                          <BubbleContent>
+                            {fillMessage(
+                              t(
+                                message.role === "user"
+                                  ? "examples.messageScroller.checkSection"
+                                  : "examples.messageScroller.sectionReady"
+                              ),
+                              { index: message.index + 1 }
+                            )}
+                          </BubbleContent>
                         </Bubble>
                       </MessageContent>
                     </Message>
@@ -80,12 +83,13 @@ export function MessageScrollerState() {
 }
 
 function StatusBar() {
+  const { t } = useTranslations()
   const { start, end } = useMessageScrollerScrollable()
   const states = [
-    { label: "At top", on: !start },
-    { label: "At bottom", on: !end },
-    { label: "Older above", on: start },
-    { label: "Newer below", on: end },
+    { label: t("examples.messageScroller.atTop"), on: !start },
+    { label: t("examples.messageScroller.atBottom"), on: !end },
+    { label: t("examples.messageScroller.olderAbove"), on: start },
+    { label: t("examples.messageScroller.newerBelow"), on: end },
   ]
 
   return (
