@@ -431,14 +431,13 @@ function ButtonGroupWithLike() {
   )
 }
 
-const durationItems = [
-  { label: "Hours", value: "hours" },
-  { label: "Days", value: "days" },
-  { label: "Weeks", value: "weeks" },
-]
-
 function ButtonGroupWithSelectAndInput() {
   const { t } = useTranslations()
+  const durationItems = [
+    { label: t("examples.option.hours"), value: "hours" },
+    { label: t("examples.option.days"), value: "days" },
+    { label: t("examples.option.weeks"), value: "weeks" },
+  ]
 
   return (
     <Example title={t("examples.heading.h096")}>

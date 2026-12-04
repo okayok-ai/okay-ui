@@ -232,7 +232,7 @@ function SelectFields() {
     { label: t("visitor.option3"), value: "option3" },
   ]
   const disabledItems = [
-    { label: "Cannot select", value: null },
+    { label: t("examples.more.m108"), value: null },
     { label: t("examples.item.option1"), value: "option1" },
     { label: t("visitor.option2"), value: "option2" },
     { label: t("visitor.option3"), value: "option3" },
@@ -951,7 +951,7 @@ function HorizontalFields() {
     { label: t("examples.select.aFruit"), value: null },
     { label: t("homeCards.apple"), value: "apple" },
     { label: t("homeCards.banana"), value: "banana" },
-    { label: "Orange", value: "orange" },
+    { label: t("examples.option.orange"), value: "orange" },
   ]
 
   return (

@@ -15,19 +15,18 @@ import {
   SelectValue,
 } from "@/styles/aria-nova/ui/select"
 
-const items = [
-  { label: "Engineering", value: "engineering" },
-  { label: "Design", value: "design" },
-  { label: "Marketing", value: "marketing" },
-  { label: "Sales", value: "sales" },
-  { label: "Customer Support", value: "support" },
-  { label: "Human Resources", value: "hr" },
-  { label: "Finance", value: "finance" },
-  { label: "Operations", value: "operations" },
-]
-
 export default function FieldSelect() {
   const { t } = useTranslations()
+  const items = [
+    { label: t("examples.field.engineering"), value: "engineering" },
+    { label: t("examples.field.design"), value: "design" },
+    { label: t("examples.field.marketing"), value: "marketing" },
+    { label: t("examples.field.sales"), value: "sales" },
+    { label: t("examples.field.customerSupport"), value: "support" },
+    { label: t("examples.field.humanResources"), value: "hr" },
+    { label: t("examples.field.finance"), value: "finance" },
+    { label: t("examples.field.operations"), value: "operations" },
+  ]
   return (
     <Field className="w-full max-w-xs">
       <FieldLabel>{t("examples.field.department")}</FieldLabel>

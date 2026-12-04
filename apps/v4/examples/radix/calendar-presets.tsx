@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { addDays } from "date-fns"
 
@@ -8,6 +9,7 @@ import { Calendar } from "@/styles/radix-nova/ui/calendar"
 import { Card, CardContent, CardFooter } from "@/styles/radix-nova/ui/card"
 
 export function CalendarWithPresets() {
+  const { t } = useTranslations()
   const [date, setDate] = React.useState<Date | undefined>(
     new Date(new Date().getFullYear(), 1, 12)
   )
@@ -30,11 +32,11 @@ export function CalendarWithPresets() {
       </CardContent>
       <CardFooter className="flex flex-wrap gap-2 border-t">
         {[
-          { label: "Today", value: 0 },
-          { label: "Tomorrow", value: 1 },
-          { label: "In 3 days", value: 3 },
-          { label: "In a week", value: 7 },
-          { label: "In 2 weeks", value: 14 },
+          { label: t("examples.marker.today"), value: 0 },
+          { label: t("visitor.tomorrow"), value: 1 },
+          { label: t("examples.calendar.in3Days"), value: 3 },
+          { label: t("examples.calendar.inAWeek"), value: 7 },
+          { label: t("examples.calendar.in2Weeks"), value: 14 },
         ].map((preset) => (
           <Button
             key={preset.value}

@@ -929,7 +929,7 @@ function HorizontalFields() {
   const basicItems = [
     { label: t("homeCards.apple"), value: "apple" },
     { label: t("homeCards.banana"), value: "banana" },
-    { label: "Orange", value: "orange" },
+    { label: t("examples.option.orange"), value: "orange" },
   ]
 
   return (
