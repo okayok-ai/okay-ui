@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import { Button } from "@/registry/bases/aria/ui/button"
@@ -42,6 +43,7 @@ import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export default function SidebarFloatingExample() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const data = {
     navMain: [
       {
@@ -196,7 +198,7 @@ export default function SidebarFloatingExample() {
                 <SidebarMenuItem key={item.title}>
                   <DropdownMenuTrigger>
                     <SidebarMenuButton className="aria-expanded:bg-sidebar-accent aria-expanded:text-sidebar-accent-foreground">
-                      {item.title}{" "}
+                      {copyText(item.title)}{" "}
                       <IconPlaceholder
                         lucide="MoreHorizontalIcon"
                         tabler="IconDots"
@@ -214,7 +216,7 @@ export default function SidebarFloatingExample() {
                               href={subItem.url}
                               key={subItem.title}
                             >
-                              {subItem.title}
+                              {copyText(subItem.title)}
                             </DropdownMenuItem>
                           ))}
                         </DropdownMenuGroup>

@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -54,6 +55,7 @@ import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export default function SidebarIconExample() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const data = {
     user: {
       name: "shadcn",
@@ -328,10 +330,10 @@ export default function SidebarIconExample() {
                   className="group/collapsible"
                 >
                   <SidebarMenuItem>
-                    <SidebarMenuButton tooltip={item.title} asChild>
+                    <SidebarMenuButton tooltip={copyText(item.title)} asChild>
                       <CollapsibleTrigger>
                         {item.icon}
-                        <span>{item.title}</span>
+                        <span>{copyText(item.title)}</span>
                         <IconPlaceholder
                           lucide="ChevronRightIcon"
                           tabler="IconChevronRight"
@@ -347,7 +349,7 @@ export default function SidebarIconExample() {
                         {item.items?.map((subItem) => (
                           <SidebarMenuSubItem key={subItem.title}>
                             <SidebarMenuSubButton asChild>
-                              <a href={subItem.url}>{subItem.title}</a>
+                              <a href={subItem.url}>{copyText(subItem.title)}</a>
                             </SidebarMenuSubButton>
                           </SidebarMenuSubItem>
                         ))}

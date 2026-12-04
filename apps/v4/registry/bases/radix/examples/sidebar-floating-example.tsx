@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -46,6 +47,7 @@ import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 export default function SidebarFloatingExample() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const data = {
     navMain: [
       {
@@ -203,7 +205,7 @@ export default function SidebarFloatingExample() {
                   <SidebarMenuItem>
                     <DropdownMenuTrigger asChild>
                       <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
-                        {item.title}{" "}
+                        {copyText(item.title)}{" "}
                         <IconPlaceholder
                           lucide="MoreHorizontalIcon"
                           tabler="IconDots"
@@ -219,7 +221,7 @@ export default function SidebarFloatingExample() {
                         <DropdownMenuGroup>
                           {item.items.map((subItem) => (
                             <DropdownMenuItem asChild key={subItem.title}>
-                              <a href={subItem.url}>{subItem.title}</a>
+                              <a href={subItem.url}>{copyText(subItem.title)}</a>
                             </DropdownMenuItem>
                           ))}
                         </DropdownMenuGroup>
