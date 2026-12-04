@@ -1,5 +1,7 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -130,6 +132,7 @@ function groupParts(parts: UIMessage["parts"]) {
 }
 
 export function TraceToolCalls() {
+  const copyText = useCopy()
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: initialMessages,
     transport,
@@ -145,7 +148,7 @@ export function TraceToolCalls() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -173,7 +176,7 @@ export function TraceToolCalls() {
                 ) : (
                   run.parts.map((part, index) =>
                     part.type === "text" ? (
-                      <p key={`${runIndex}-${index}`}>{part.text}</p>
+                      <p key={`${runIndex}-${index}`}>{copyText(part.text)}</p>
                     ) : null
                   )
                 )

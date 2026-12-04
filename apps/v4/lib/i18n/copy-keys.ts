@@ -1733,6 +1733,13 @@ const translatedEnglish = new Set<string>([
   "deletes a user",
   "connects to the database",
   "times out a slow query",
+  "Why does pnpm install fail in CI?",
+  "CI installs with a frozen lockfile, so the install stops when package.json and pnpm-lock.yaml disagree. I should check what the last commit changed, then reproduce the install.",
+  "The last commit bumped a version in package.json without updating pnpm-lock.yaml, so the frozen install fails. Run pnpm install locally and commit the lockfile.",
+  "Which package managers are installed?",
+  "Node 24 and npm 11 are installed. pnpm is not.",
+  "Keep the existing public API stable.",
+  "Continuous Integration | pnpm.io",
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */

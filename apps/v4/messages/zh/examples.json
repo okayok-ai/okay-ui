@@ -2209,5 +2209,14 @@
   "examples.test.count": "{count} 项测试",
   "examples.test.failed": "{count} 项失败",
   "examples.test.skipped": "{count} 项跳过",
-  "examples.test.ran": "已运行 {summary}"
+  "examples.test.ran": "已运行 {summary}",
+  "examples.trace.pnpmCiAsk": "为什么 CI 里 pnpm install 会失败？",
+  "examples.trace.pnpmCiReason": "CI 使用冻结的锁文件安装，所以 package.json 和 pnpm-lock.yaml 不一致时安装会停下来。我应该先看上次提交改了什么，再复现这次安装。",
+  "examples.trace.pnpmCiAnswer": "上次提交只改了 package.json 里的版本，没有更新 pnpm-lock.yaml，所以冻结安装失败了。在本地运行 pnpm install，再提交锁文件。",
+  "examples.trace.whichManagers": "安装了哪些包管理器？",
+  "examples.trace.managersAnswer": "已安装 Node 24 和 npm 11。没有安装 pnpm。",
+  "examples.questionnaire.keepApi": "保持现有的公共 API 稳定。",
+  "examples.trace.pnpmCiDocs": "持续集成 | pnpm.io",
+  "examples.trace.usingSources": "正在使用 {count} 个来源",
+  "examples.trace.usedSources": "用了 {count} 个来源"
 }

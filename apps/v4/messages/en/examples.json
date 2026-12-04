@@ -2209,5 +2209,14 @@
   "examples.test.count": "{count} tests",
   "examples.test.failed": "{count} failed",
   "examples.test.skipped": "{count} skipped",
-  "examples.test.ran": "Ran {summary}"
+  "examples.test.ran": "Ran {summary}",
+  "examples.trace.pnpmCiAsk": "Why does pnpm install fail in CI?",
+  "examples.trace.pnpmCiReason": "CI installs with a frozen lockfile, so the install stops when package.json and pnpm-lock.yaml disagree. I should check what the last commit changed, then reproduce the install.",
+  "examples.trace.pnpmCiAnswer": "The last commit bumped a version in package.json without updating pnpm-lock.yaml, so the frozen install fails. Run pnpm install locally and commit the lockfile.",
+  "examples.trace.whichManagers": "Which package managers are installed?",
+  "examples.trace.managersAnswer": "Node 24 and npm 11 are installed. pnpm is not.",
+  "examples.questionnaire.keepApi": "Keep the existing public API stable.",
+  "examples.trace.pnpmCiDocs": "Continuous Integration | pnpm.io",
+  "examples.trace.usingSources": "Using {count} sources",
+  "examples.trace.usedSources": "Used {count} sources"
 }

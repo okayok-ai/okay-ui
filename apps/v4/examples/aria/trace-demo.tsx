@@ -1,5 +1,9 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
+
+import { fillMessage } from "@/lib/i18n/messages"
+
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
@@ -90,6 +94,7 @@ const transport = chat.transport({ delayMs: 20 })
 
 function ThinkingRow({ text, running }: { text: string; running: boolean }) {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const [open, setOpen] = React.useState<boolean>()
 
   const line = (
@@ -113,7 +118,7 @@ function ThinkingRow({ text, running }: { text: string; running: boolean }) {
     <TraceCollapsible isExpanded={open ?? running} onExpandedChange={setOpen}>
       <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
       <TraceCollapsibleContent className="whitespace-pre-wrap">
-        {text}
+        {copyText(text)}
       </TraceCollapsibleContent>
     </TraceCollapsible>
   )
@@ -188,6 +193,8 @@ function SourcesRow({
   sources: Extract<Part, { type: "source-url" }>[]
   running: boolean
 }) {
+  const { t } = useTranslations()
+  const copyText = useCopy()
   return (
     <TraceCollapsible>
       <TraceCollapsibleTrigger>
@@ -200,7 +207,7 @@ function SourcesRow({
             )}
           </TraceIcon>
           <TraceTitle>
-            {running ? "Using" : "Used"} {sources.length} sources
+            {fillMessage(t(running ? "examples.trace.usingSources" : "examples.trace.usedSources"), { count: sources.length })}
           </TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
@@ -218,7 +225,7 @@ function SourcesRow({
                   <GlobeIcon />
                 </TraceIcon>
                 <TraceTitle>
-                  {source.title ?? new URL(source.url).hostname}
+                  {source.title ? copyText(source.title) : new URL(source.url).hostname}
                   <span className="sr-only"> {t("examples.opensInNewTab")}</span>
                 </TraceTitle>
                 <TraceIcon>
@@ -235,6 +242,7 @@ function SourcesRow({
 
 export function TraceDemo() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
@@ -250,7 +258,7 @@ export function TraceDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -295,7 +303,7 @@ export function TraceDemo() {
                   )}
                 </Trace>
               )}
-              {text && <p>{text}</p>}
+              {text && <p>{copyText(text)}</p>}
             </MessageContent>
           </Message>
         )

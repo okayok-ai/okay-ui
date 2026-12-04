@@ -101,7 +101,7 @@ export function QuestionnaireResume() {
         </QuestionnaireDescription>
         <QuestionnaireInput
           aria-label={t("examples.questionnaire.savedMigrationNote")}
-          defaultValue="Keep the existing public API stable."
+          defaultValue={t("examples.questionnaire.keepApi")}
         />
       </QuestionnaireItem>
 
