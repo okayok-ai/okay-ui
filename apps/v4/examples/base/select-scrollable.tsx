@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import {
   Select,
@@ -64,8 +65,13 @@ const items = [
 
 export function SelectScrollable() {
   const { t } = useTranslations()
+  const copyText = useCopy()
+  const localizedItems = items.map((item) => ({
+    ...item,
+    label: copyText(item.label),
+  }))
   return (
-    <Select items={items}>
+    <Select items={localizedItems}>
       <SelectTrigger className="w-full max-w-64">
         <SelectValue />
       </SelectTrigger>
@@ -74,7 +80,7 @@ export function SelectScrollable() {
           <SelectLabel>{t("examples.select.northAmerica")}</SelectLabel>
           {northAmerica.map((item) => (
             <SelectItem key={item.value} value={item.value}>
-              {item.label}
+              {copyText(item.label)}
             </SelectItem>
           ))}
         </SelectGroup>
@@ -82,7 +88,7 @@ export function SelectScrollable() {
           <SelectLabel>{t("examples.select.europeAndAfrica")}</SelectLabel>
           {europeAfrica.map((item) => (
             <SelectItem key={item.value} value={item.value}>
-              {item.label}
+              {copyText(item.label)}
             </SelectItem>
           ))}
         </SelectGroup>
@@ -90,7 +96,7 @@ export function SelectScrollable() {
           <SelectLabel>{t("examples.select.asia")}</SelectLabel>
           {asia.map((item) => (
             <SelectItem key={item.value} value={item.value}>
-              {item.label}
+              {copyText(item.label)}
             </SelectItem>
           ))}
         </SelectGroup>
@@ -98,7 +104,7 @@ export function SelectScrollable() {
           <SelectLabel>{t("examples.select.australiaAndPacific")}</SelectLabel>
           {australiaPacific.map((item) => (
             <SelectItem key={item.value} value={item.value}>
-              {item.label}
+              {copyText(item.label)}
             </SelectItem>
           ))}
         </SelectGroup>
@@ -106,7 +112,7 @@ export function SelectScrollable() {
           <SelectLabel>{t("examples.select.southAmerica")}</SelectLabel>
           {southAmerica.map((item) => (
             <SelectItem key={item.value} value={item.value}>
-              {item.label}
+              {copyText(item.label)}
             </SelectItem>
           ))}
         </SelectGroup>
