@@ -452,10 +452,10 @@ export function DataTable({
         <Select
           defaultValue="outline"
           items={[
-            { label: "Outline", value: "outline" },
-            { label: "Past Performance", value: "past-performance" },
-            { label: "Key Personnel", value: "key-personnel" },
-            { label: "Focus Documents", value: "focus-documents" },
+            { label: copyText("Outline"), value: "outline" },
+            { label: copyText("Past Performance"), value: "past-performance" },
+            { label: copyText("Key Personnel"), value: "key-personnel" },
+            { label: copyText("Focus Documents"), value: "focus-documents" },
           ]}
         >
           <SelectTrigger

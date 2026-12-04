@@ -82,7 +82,7 @@ function SelectSides() {
   const { t } = useTranslations()
 
   const items = [
-    { label: "Select", value: null },
+    { label: t("ui.select"), value: null },
     { label: t("homeCards.apple"), value: "apple" },
     { label: t("homeCards.banana"), value: "banana" },
     { label: t("examples.shared.blueberry"), value: "blueberry" },

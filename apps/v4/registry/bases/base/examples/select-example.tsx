@@ -101,7 +101,7 @@ function SelectSides() {
   const { t } = useTranslations()
 
   const items = [
-    { label: "Select", value: null },
+    { label: t("ui.select"), value: null },
     { label: t("homeCards.apple"), value: "apple" },
     { label: t("homeCards.banana"), value: "banana" },
     { label: t("examples.shared.blueberry"), value: "blueberry" },
@@ -539,7 +539,7 @@ function SelectInvalid() {
 function SelectInline() {
   const { t } = useTranslations()
   const items = [
-    { label: "Filter", value: null },
+    { label: t("examples.filter"), value: null },
     { label: t("visitor.all"), value: "all" },
     { label: t("examples.filter.active"), value: "active" },
     { label: t("examples.option.inactive"), value: "inactive" },
