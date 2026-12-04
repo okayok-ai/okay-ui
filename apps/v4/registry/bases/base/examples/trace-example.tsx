@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -775,7 +776,7 @@ function FileActivity({ path, content }: { path: string; content: string }) {
           <TraceIcon>
             <FileGlyph />
           </TraceIcon>
-          <TraceTitle>Read {path}</TraceTitle>
+          <TraceTitle>{fillMessage(t("examples.tool.readPath"), { path })}</TraceTitle>
           <TraceIcon>
             <ChevronRightGlyph />
           </TraceIcon>
@@ -934,7 +935,7 @@ function TraceToolCalls() {
               <TraceIcon>
                 <TerminalGlyph />
               </TraceIcon>
-              <TraceTitle>Running npm --version</TraceTitle>
+              <TraceTitle>{fillMessage(t("examples.trace.runningCommand"), { command: "npm --version" })}</TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
           <TraceCollapsibleContent>
@@ -1287,7 +1288,7 @@ function TraceSources() {
       <TraceCollapsible className="max-w-md" defaultOpen>
         <TraceCollapsibleTrigger>
           <TraceLine>
-            <TraceTitle>Used {SOURCES.length} sources</TraceTitle>
+            <TraceTitle>{fillMessage(t("examples.trace.usedSources"), { count: SOURCES.length })}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -1377,7 +1378,7 @@ function TraceTurn() {
                     <TraceIcon>
                       <TerminalGlyph />
                     </TraceIcon>
-                    <TraceTitle>Ran mkdir -p dist</TraceTitle>
+                    <TraceTitle>{fillMessage(t("examples.trace.ranCommand"), { command: "mkdir -p dist" })}</TraceTitle>
                   </TraceLine>
                   <TraceCollapsible>
                     <TraceCollapsibleTrigger>

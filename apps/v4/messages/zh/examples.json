@@ -2317,5 +2317,8 @@
   "examples.stream.p09": "当还有他们没看到的内容时，`MessageScrollerButton` 会出现在视口底部。点一下就跳到最新消息，并重新打开自动滚动。和 Slack 或 iMessage 一样：跟上了就安静，没跟上才帮忙。",
   "examples.stream.p10": "最后一个：这对辅助技术有效吗？",
   "examples.stream.p11": "`MessageScrollerContent` 默认设置 `role=\"log\"` 和 `aria-relevant=\"additions\"`，所以屏幕阅读器会在新消息流入时读出来。",
-  "examples.stream.p12": "滚动按钮是真正的 `<button>`，带仅供屏幕阅读器的标签。你已经在底部时，它会从 Tab 顺序里拿掉，不会留下幽灵焦点。"
+  "examples.stream.p12": "滚动按钮是真正的 `<button>`，带仅供屏幕阅读器的标签。你已经在底部时，它会从 Tab 顺序里拿掉，不会留下幽灵焦点。",
+  "examples.chart.interactiveArea": "可交互的面积图",
+  "examples.attachment.outdoorPatio": "户外露台",
+  "examples.attachment.houseExterior": "房屋外观"
 }

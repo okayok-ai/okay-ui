@@ -1839,6 +1839,9 @@ const translatedEnglish = new Set<string>([
   "Last one — does this work with assistive tech?",
   "`MessageScrollerContent` sets `role=\"log\"` and `aria-relevant=\"additions\"` by default, so screen readers announce new messages as they stream in.",
   "The scroll button is a real `<button>` with an sr-only label, and it's removed from the tab order when you're already at the bottom — no ghost focus stops.",
+  "An interactive area chart",
+  "Outdoor patio",
+  "House exterior",
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */

@@ -890,7 +890,7 @@ function AttachmentImages() {
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&auto=format&fit=crop&q=80"
-                alt="Outdoor patio"
+                alt={t("examples.attachment.outdoorPatio")}
               />
             </AttachmentMedia>
             <AttachmentContent>
@@ -921,7 +921,7 @@ function AttachmentImages() {
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=900&auto=format&fit=crop&q=80"
-                alt="House exterior"
+                alt={t("examples.attachment.houseExterior")}
               />
             </AttachmentMedia>
             <AttachmentContent>

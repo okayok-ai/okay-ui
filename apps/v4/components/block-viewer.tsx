@@ -26,6 +26,7 @@ import {
   type FileTree,
 } from "@/lib/registry"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { getIconForLanguageExtension } from "@/components/icons"
 import { OpenInV0Button } from "@/components/open-in-v0-button"
@@ -145,6 +146,7 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
     useBlockViewer()
   const { copyToClipboard, isCopied } = useCopyToClipboard()
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   return (
     <div className="hidden w-full items-center gap-2 pl-2 md:pr-6 lg:flex">
@@ -162,7 +164,7 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
         href={`#${item.name}`}
         className="flex-1 text-center text-sm font-medium underline-offset-2 hover:underline md:flex-auto md:text-left"
       >
-        {item.description?.replace(/\.$/, "")}
+        {item.description ? copyText(item.description).replace(/\.$/, "") : null}
       </a>
       <div className="ml-auto flex items-center gap-2">
         <div className="h-8 items-center gap-1.5 rounded-md border p-[3px] shadow-none">
@@ -287,12 +289,13 @@ function BlockViewerView({ styleName }: { styleName: Style["name"] }) {
 
 function BlockViewerMobile({ children }: { children: React.ReactNode }) {
   const { item } = useBlockViewer()
+  const copyText = useCopy()
 
   return (
     <div className="flex flex-col gap-2 lg:hidden">
       <div className="flex items-center gap-2 px-2">
         <div className="line-clamp-1 text-sm font-medium">
-          {item.description}
+          {item.description ? copyText(item.description) : null}
         </div>
         <div className="ml-auto shrink-0 font-mono text-xs text-muted-foreground">
           {item.name}

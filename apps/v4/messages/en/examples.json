@@ -2317,5 +2317,8 @@
   "examples.stream.p09": "When there is content they haven't seen yet, `MessageScrollerButton` appears at the bottom of the viewport. One tap jumps them back to the newest message and re-engages auto-scroll. Same pattern as Slack or iMessage: quiet when you're caught up, helpful when you're not.",
   "examples.stream.p10": "Last one — does this work with assistive tech?",
   "examples.stream.p11": "`MessageScrollerContent` sets `role=\"log\"` and `aria-relevant=\"additions\"` by default, so screen readers announce new messages as they stream in.",
-  "examples.stream.p12": "The scroll button is a real `<button>` with an sr-only label, and it's removed from the tab order when you're already at the bottom — no ghost focus stops."
+  "examples.stream.p12": "The scroll button is a real `<button>` with an sr-only label, and it's removed from the tab order when you're already at the bottom — no ghost focus stops.",
+  "examples.chart.interactiveArea": "An interactive area chart",
+  "examples.attachment.outdoorPatio": "Outdoor patio",
+  "examples.attachment.houseExterior": "House exterior"
 }
