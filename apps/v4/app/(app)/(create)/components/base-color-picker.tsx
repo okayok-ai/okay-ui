@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { useThemeLabel } from "@/lib/i18n/use-theme-label"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useMounted } from "@/hooks/use-mounted"
 import { BASE_COLORS, type BaseColorName } from "@/registry/config"
 import { LockButton } from "@/app/(app)/(create)/components/lock-button"
@@ -14,7 +16,6 @@ import {
   PickerTrigger,
 } from "@/app/(app)/(create)/components/picker"
 import { usePreviewOverride } from "@/app/(app)/(create)/components/preview-override"
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 export function BaseColorPicker({
@@ -28,6 +29,7 @@ export function BaseColorPicker({
   const [params, setParams] = useDesignSystemSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
   const { t } = useTranslations()
+  const themeLabel = useThemeLabel()
 
   const currentBaseColor = React.useMemo(
     () => BASE_COLORS.find((baseColor) => baseColor.name === params.baseColor),
@@ -49,7 +51,7 @@ export function BaseColorPicker({
               {t("create.baseColor")}
             </div>
             <div className="text-sm font-medium text-foreground">
-              {currentBaseColor?.title}
+              {currentBaseColor ? themeLabel(currentBaseColor) : null}
             </div>
           </div>
           {mounted && (
@@ -88,7 +90,7 @@ export function BaseColorPicker({
                   value={baseColor.name}
                   closeOnClick={isMobile}
                 >
-                  {baseColor.title}
+                  {themeLabel(baseColor)}
                 </PickerRadioItem>
               ))}
             </PickerGroup>

@@ -2,6 +2,7 @@
 
 import { cn } from "cn"
 
+import { useThemeLabel } from "@/lib/i18n/use-theme-label"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { THEMES } from "@/lib/themes"
 import { useThemeConfig } from "@/components/active-theme"
@@ -18,27 +19,15 @@ import {
 
 import { CopyCodeButton } from "./theme-customizer"
 
-const THEME_LABEL_KEYS: Record<string, string> = {
-  blue: "theme.blue",
-  green: "theme.green",
-  neutral: "sera.theme.neutral",
-  orange: "theme.orange",
-  red: "theme.red",
-  rose: "theme.rose",
-  violet: "theme.violet",
-  yellow: "theme.yellow",
-}
-
 export function ThemeSelector({ className }: React.ComponentProps<"div">) {
   const { activeTheme, setActiveTheme } = useThemeConfig()
   const { t } = useTranslations()
+  const themeLabel = useThemeLabel()
 
   const value = activeTheme === "default" ? "neutral" : activeTheme
 
   const items = THEMES.map((theme) => ({
-    label: THEME_LABEL_KEYS[theme.name]
-      ? t(THEME_LABEL_KEYS[theme.name])
-      : theme.label,
+    label: themeLabel(theme),
     value: theme.name,
   }))
 

@@ -5,7 +5,7 @@ import { useForm } from "@tanstack/react-form"
 import { toast } from "sonner"
 import * as z from "zod"
 
-import { useCopy } from "@/lib/i18n/use-copy"
+import { LocalizedFieldError } from "@/lib/i18n/localized-field-error"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
@@ -19,7 +19,6 @@ import {
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/registry/new-york-v4/ui/field"
@@ -34,7 +33,6 @@ const formSchema = z.object({
 
 export default function FormTanstackTextarea() {
   const { t } = useTranslations()
-  const copyText = useCopy()
 
   const form = useForm({
     defaultValues: {
@@ -102,11 +100,7 @@ export default function FormTanstackTextarea() {
                       {t("visitor.tellUsMoreAboutYourselfThis")}
                     </FieldDescription>
                     {isInvalid && (
-                      <FieldError
-                        errors={field.state.meta.errors.map((error) => ({
-                          message: copyText(error?.message ?? ""),
-                        }))}
-                      />
+                      <LocalizedFieldError errors={field.state.meta.errors} />
                     )}
                   </Field>
                 )

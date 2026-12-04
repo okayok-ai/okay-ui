@@ -5,7 +5,7 @@ import { useForm } from "@tanstack/react-form"
 import { toast } from "sonner"
 import * as z from "zod"
 
-import { useCopy } from "@/lib/i18n/use-copy"
+import { LocalizedFieldError } from "@/lib/i18n/localized-field-error"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
@@ -20,7 +20,6 @@ import {
   Field,
   FieldContent,
   FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLabel,
   FieldLegend,
@@ -56,7 +55,6 @@ const formSchema = z.object({
 
 export default function FormTanstackRadioGroup() {
   const { t } = useTranslations()
-  const copyText = useCopy()
 
   const form = useForm({
     defaultValues: {
@@ -141,11 +139,7 @@ export default function FormTanstackRadioGroup() {
                       ))}
                     </RadioGroup>
                     {isInvalid && (
-                      <FieldError
-                        errors={field.state.meta.errors.map((error) => ({
-                          message: copyText(error?.message ?? ""),
-                        }))}
-                      />
+                      <LocalizedFieldError errors={field.state.meta.errors} />
                     )}
                   </FieldSet>
                 )

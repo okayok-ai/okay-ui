@@ -81,5 +81,15 @@
   "create.medium": "中",
   "create.none": "无",
   "create.small": "小",
-  "create.subtle": "淡雅"
+  "create.subtle": "淡雅",
+  "create.theme.amber": "琥珀",
+  "create.theme.cyan": "青色",
+  "create.theme.emerald": "翠绿",
+  "create.theme.fuchsia": "紫红",
+  "create.theme.indigo": "靛蓝",
+  "create.theme.lime": "黄绿",
+  "create.theme.pink": "粉色",
+  "create.theme.purple": "紫色",
+  "create.theme.sky": "天蓝",
+  "create.theme.teal": "蓝绿"
 }

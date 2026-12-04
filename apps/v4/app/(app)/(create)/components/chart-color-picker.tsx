@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { useThemeLabel } from "@/lib/i18n/use-theme-label"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useMounted } from "@/hooks/use-mounted"
 import {
   BASE_COLORS,
@@ -19,7 +21,6 @@ import {
   PickerTrigger,
 } from "@/app/(app)/(create)/components/picker"
 import { usePreviewOverride } from "@/app/(app)/(create)/components/preview-override"
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 export function ChartColorPicker({
@@ -33,6 +34,7 @@ export function ChartColorPicker({
   const [params, setParams] = useDesignSystemSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
   const { t } = useTranslations()
+  const themeLabel = useThemeLabel()
 
   const availableChartColors = React.useMemo(
     () => getThemesForBaseColor(params.baseColor),
@@ -65,7 +67,7 @@ export function ChartColorPicker({
               {t("create.chartColor")}
             </div>
             <div className="text-sm font-medium text-foreground">
-              {currentChartColor?.title}
+              {currentChartColor ? themeLabel(currentChartColor) : null}
             </div>
           </div>
           {mounted && (
@@ -114,7 +116,7 @@ export function ChartColorPicker({
                     value={theme.name}
                     closeOnClick={isMobile}
                   >
-                    {theme.title}
+                    {themeLabel(theme)}
                   </PickerRadioItem>
                 ))}
             </PickerGroup>
@@ -133,7 +135,7 @@ export function ChartColorPicker({
                     value={theme.name}
                     closeOnClick={isMobile}
                   >
-                    {theme.title}
+                    {themeLabel(theme)}
                   </PickerRadioItem>
                 ))}
             </PickerGroup>

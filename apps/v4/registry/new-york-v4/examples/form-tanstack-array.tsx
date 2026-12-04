@@ -7,7 +7,7 @@ import { XIcon } from "lucide-react"
 import { toast } from "sonner"
 import { z } from "zod"
 
-import { useCopy } from "@/lib/i18n/use-copy"
+import { LocalizedFieldError } from "@/lib/i18n/localized-field-error"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
@@ -22,7 +22,6 @@ import {
   Field,
   FieldContent,
   FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLegend,
   FieldSet,
@@ -47,7 +46,6 @@ const formSchema = z.object({
 
 export default function FormTanstackArray() {
   const { t } = useTranslations()
-  const copyText = useCopy()
 
   const form = useForm({
     defaultValues: {
@@ -146,12 +144,8 @@ export default function FormTanstackArray() {
                                   )}
                                 </InputGroup>
                                 {isSubFieldInvalid && (
-                                  <FieldError
-                                    errors={subField.state.meta.errors.map(
-                                      (error) => ({
-                                        message: copyText(error?.message ?? ""),
-                                      })
-                                    )}
+                                  <LocalizedFieldError
+                                    errors={subField.state.meta.errors}
                                   />
                                 )}
                               </FieldContent>
@@ -171,11 +165,7 @@ export default function FormTanstackArray() {
                     </Button>
                   </FieldGroup>
                   {isInvalid && (
-                    <FieldError
-                      errors={field.state.meta.errors.map((error) => ({
-                        message: copyText(error?.message ?? ""),
-                      }))}
-                    />
+                    <LocalizedFieldError errors={field.state.meta.errors} />
                   )}
                 </FieldSet>
               )

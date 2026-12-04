@@ -6,7 +6,7 @@ import type { SubmitHandler } from "@formisch/react"
 import { toast } from "sonner"
 import * as v from "valibot"
 
-import { useCopy } from "@/lib/i18n/use-copy"
+import { LocalizedFieldError } from "@/lib/i18n/localized-field-error"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
@@ -21,7 +21,6 @@ import { Checkbox } from "@/registry/new-york-v4/ui/checkbox"
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLabel,
   FieldLegend,
@@ -54,7 +53,6 @@ const FormSchema = v.object({
 
 export default function FormFormischCheckbox() {
   const { t } = useTranslations()
-  const copyText = useCopy()
 
   const form = useForm({
     schema: FormSchema,
@@ -122,11 +120,7 @@ export default function FormFormischCheckbox() {
                     </FieldGroup>
                   </FieldSet>
                   {field.errors && (
-                    <FieldError
-                      errors={field.errors.map((message) => ({
-                        message: copyText(message),
-                      }))}
-                    />
+                    <LocalizedFieldError errors={field.errors} />
                   )}
                 </div>
               )}
@@ -177,11 +171,7 @@ export default function FormFormischCheckbox() {
                     </FieldGroup>
                   </FieldSet>
                   {field.errors && (
-                    <FieldError
-                      errors={field.errors.map((message) => ({
-                        message: copyText(message),
-                      }))}
-                    />
+                    <LocalizedFieldError errors={field.errors} />
                   )}
                 </FieldGroup>
               )}

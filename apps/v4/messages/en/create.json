@@ -81,5 +81,15 @@
   "create.medium": "Medium",
   "create.none": "None",
   "create.small": "Small",
-  "create.subtle": "Subtle"
+  "create.subtle": "Subtle",
+  "create.theme.amber": "Amber",
+  "create.theme.cyan": "Cyan",
+  "create.theme.emerald": "Emerald",
+  "create.theme.fuchsia": "Fuchsia",
+  "create.theme.indigo": "Indigo",
+  "create.theme.lime": "Lime",
+  "create.theme.pink": "Pink",
+  "create.theme.purple": "Purple",
+  "create.theme.sky": "Sky",
+  "create.theme.teal": "Teal"
 }

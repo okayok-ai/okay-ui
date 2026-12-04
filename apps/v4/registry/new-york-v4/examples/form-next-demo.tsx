@@ -4,8 +4,8 @@ import * as React from "react"
 import Form from "next/form"
 import { toast } from "sonner"
 
+import { LocalizedFieldError } from "@/lib/i18n/localized-field-error"
 import { fillMessage } from "@/lib/i18n/messages"
-import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
@@ -19,7 +19,6 @@ import {
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/registry/new-york-v4/ui/field"
@@ -37,7 +36,6 @@ import { type FormState } from "./form-next-demo-schema"
 
 export default function FormNextDemo() {
   const { t } = useTranslations()
-  const copyText = useCopy()
 
   const [formState, formAction, pending] = React.useActionState<
     FormState,
@@ -90,9 +88,7 @@ export default function FormNextDemo() {
                 autoComplete="off"
               />
               {formState.errors?.title && (
-                <FieldError>
-                  {copyText(formState.errors.title[0] ?? "")}
-                </FieldError>
+                <LocalizedFieldError errors={formState.errors.title} />
               )}
             </Field>
             <Field data-invalid={!!formState.errors?.description?.length}>
@@ -123,9 +119,7 @@ export default function FormNextDemo() {
                 {t("visitor.includeStepsToReproduceExpectedBehavior")}
               </FieldDescription>
               {formState.errors?.description && (
-                <FieldError>
-                  {copyText(formState.errors.description[0] ?? "")}
-                </FieldError>
+                <LocalizedFieldError errors={formState.errors.description} />
               )}
             </Field>
           </FieldGroup>

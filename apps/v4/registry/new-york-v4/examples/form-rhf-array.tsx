@@ -7,7 +7,7 @@ import { Controller, useFieldArray, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import * as z from "zod"
 
-import { useCopy } from "@/lib/i18n/use-copy"
+import { LocalizedFieldError } from "@/lib/i18n/localized-field-error"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
@@ -22,7 +22,6 @@ import {
   Field,
   FieldContent,
   FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLegend,
   FieldSet,
@@ -47,7 +46,6 @@ const formSchema = z.object({
 
 export default function FormRhfArray() {
   const { t } = useTranslations()
-  const copyText = useCopy()
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -131,17 +129,7 @@ export default function FormRhfArray() {
                           )}
                         </InputGroup>
                         {fieldState.invalid && (
-                          <FieldError
-                            errors={[
-                              fieldState.error
-                                ? {
-                                    message: copyText(
-                                      fieldState.error.message ?? ""
-                                    ),
-                                  }
-                                : undefined,
-                            ]}
-                          />
+                          <LocalizedFieldError errors={[fieldState.error]} />
                         )}
                       </FieldContent>
                     </Field>
@@ -159,14 +147,8 @@ export default function FormRhfArray() {
               </Button>
             </FieldGroup>
             {form.formState.errors.emails?.root && (
-              <FieldError
-                errors={[
-                  {
-                    message: copyText(
-                      form.formState.errors.emails.root.message ?? ""
-                    ),
-                  },
-                ]}
+              <LocalizedFieldError
+                errors={[form.formState.errors.emails.root]}
               />
             )}
           </FieldSet>

@@ -6,8 +6,8 @@ import type { SubmitHandler } from "@formisch/react"
 import { toast } from "sonner"
 import * as v from "valibot"
 
+import { LocalizedFieldError } from "@/lib/i18n/localized-field-error"
 import { fillMessage } from "@/lib/i18n/messages"
-import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import {
@@ -21,7 +21,6 @@ import {
 import {
   Field,
   FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/registry/new-york-v4/ui/field"
@@ -48,7 +47,6 @@ const FormSchema = v.object({
 
 export default function BugReportForm() {
   const { t } = useTranslations()
-  const copyText = useCopy()
 
   const form = useForm({
     schema: FormSchema,
@@ -101,11 +99,7 @@ export default function BugReportForm() {
                     autoComplete="off"
                   />
                   {field.errors && (
-                    <FieldError
-                      errors={field.errors.map((message) => ({
-                        message: copyText(message),
-                      }))}
-                    />
+                    <LocalizedFieldError errors={field.errors} />
                   )}
                 </Field>
               )}
@@ -138,11 +132,7 @@ export default function BugReportForm() {
                     {t("visitor.includeStepsToReproduceExpectedBehavior")}
                   </FieldDescription>
                   {field.errors && (
-                    <FieldError
-                      errors={field.errors.map((message) => ({
-                        message: copyText(message),
-                      }))}
-                    />
+                    <LocalizedFieldError errors={field.errors} />
                   )}
                 </Field>
               )}

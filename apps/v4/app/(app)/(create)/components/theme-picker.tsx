@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { useThemeLabel } from "@/lib/i18n/use-theme-label"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { useMounted } from "@/hooks/use-mounted"
 import { BASE_COLORS, type Theme, type ThemeName } from "@/registry/config"
 import { LockButton } from "@/app/(app)/(create)/components/lock-button"
@@ -15,7 +17,6 @@ import {
   PickerTrigger,
 } from "@/app/(app)/(create)/components/picker"
 import { usePreviewOverride } from "@/app/(app)/(create)/components/preview-override"
-import { useTranslations } from "@/lib/i18n/use-translations"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 export function ThemePicker({
@@ -31,6 +32,7 @@ export function ThemePicker({
   const [params, setParams] = useDesignSystemSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
   const { t } = useTranslations()
+  const themeLabel = useThemeLabel()
 
   const currentTheme = React.useMemo(
     () => themes.find((theme) => theme.name === params.theme),
@@ -53,9 +55,11 @@ export function ThemePicker({
       >
         <PickerTrigger>
           <div className="flex flex-col justify-start text-left">
-            <div className="text-xs text-muted-foreground">{t("create.theme")}</div>
+            <div className="text-xs text-muted-foreground">
+              {t("create.theme")}
+            </div>
             <div className="text-sm font-medium text-foreground">
-              {currentTheme?.title}
+              {currentTheme ? themeLabel(currentTheme) : null}
             </div>
           </div>
           {mounted && (
@@ -102,7 +106,7 @@ export function ThemePicker({
                       value={theme.name}
                       closeOnClick={isMobile}
                     >
-                      {theme.title}
+                      {themeLabel(theme)}
                     </PickerRadioItem>
                   )
                 })}
@@ -123,7 +127,7 @@ export function ThemePicker({
                       value={theme.name}
                       closeOnClick={isMobile}
                     >
-                      {theme.title}
+                      {themeLabel(theme)}
                     </PickerRadioItem>
                   )
                 })}

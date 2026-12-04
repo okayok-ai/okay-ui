@@ -4,7 +4,7 @@ import * as React from "react"
 import Form from "next/form"
 import { toast } from "sonner"
 
-import { useCopy } from "@/lib/i18n/use-copy"
+import { LocalizedFieldError } from "@/lib/i18n/localized-field-error"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
 import { Card, CardContent, CardFooter } from "@/registry/new-york-v4/ui/card"
@@ -13,7 +13,6 @@ import {
   Field,
   FieldContent,
   FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLabel,
   FieldLegend,
@@ -55,7 +54,6 @@ const addonCopy = {
 
 export default function FormNextComplex() {
   const { t } = useTranslations()
-  const copyText = useCopy()
 
   const [formState, formAction, pending] = React.useActionState<
     FormState,
@@ -120,9 +118,7 @@ export default function FormNextComplex() {
                 </FieldLabel>
               </RadioGroup>
               {formState.errors?.plan && (
-                <FieldError>
-                  {copyText(formState.errors.plan[0] ?? "")}
-                </FieldError>
+                <LocalizedFieldError errors={formState.errors.plan} />
               )}
             </FieldSet>
             <FieldSeparator />
@@ -150,9 +146,7 @@ export default function FormNextComplex() {
                 {t("visitor.chooseHowOftenYouWantTo")}
               </FieldDescription>
               {formState.errors?.billingPeriod && (
-                <FieldError>
-                  {copyText(formState.errors.billingPeriod[0] ?? "")}
-                </FieldError>
+                <LocalizedFieldError errors={formState.errors.billingPeriod} />
               )}
             </Field>
             <FieldSeparator />
@@ -190,9 +184,7 @@ export default function FormNextComplex() {
                 ))}
               </FieldGroup>
               {formState.errors?.addons && (
-                <FieldError>
-                  {copyText(formState.errors.addons[0] ?? "")}
-                </FieldError>
+                <LocalizedFieldError errors={formState.errors.addons} />
               )}
             </FieldSet>
             <FieldSeparator />

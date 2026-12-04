@@ -7,6 +7,7 @@ import { Controller, useForm, useWatch } from "react-hook-form"
 import { toast } from "sonner"
 import * as z from "zod"
 
+import { LocalizedFieldError } from "@/lib/i18n/localized-field-error"
 import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { Button } from "@/registry/new-york-v4/ui/button"
@@ -18,12 +19,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/registry/new-york-v4/ui/card"
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/registry/new-york-v4/ui/field"
+import { Field, FieldGroup, FieldLabel } from "@/registry/new-york-v4/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
@@ -206,15 +202,7 @@ export default function FormRhfPassword() {
                   </div>
 
                   {fieldState.invalid && (
-                    <FieldError
-                      errors={[
-                        fieldState.error
-                          ? {
-                              message: copyText(fieldState.error.message ?? ""),
-                            }
-                          : undefined,
-                      ]}
-                    />
+                    <LocalizedFieldError errors={[fieldState.error]} />
                   )}
                 </Field>
               )}
