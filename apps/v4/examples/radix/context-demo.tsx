@@ -1,5 +1,6 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import { Button } from "@/styles/radix-rhea/ui/button"
@@ -28,20 +29,23 @@ function formatTokens(value: number) {
   return `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k`
 }
 
-const rows = [
-  { label: "Input", value: usage.input },
-  { label: "Output", value: usage.output },
-  { label: "Reasoning", value: usage.reasoning },
-]
-
 export function ContextDemo() {
   const { t } = useTranslations()
+  const rows = [
+    { key: "input", label: t("examples.context.input"), value: usage.input },
+    { key: "output", label: t("examples.context.output"), value: usage.output },
+    {
+      key: "reasoning",
+      label: t("examples.context.reasoning"),
+      value: usage.reasoning,
+    },
+  ]
   return (
     <div className="flex justify-center py-12">
       <HoverCard openDelay={10} closeDelay={100}>
         <HoverCardTrigger asChild>
           <Button variant="outline" size="sm">
-            {percent}% context
+            {fillMessage(t("examples.context.percentUsed"), { percent })}
           </Button>
         </HoverCardTrigger>
         <HoverCardContent className="flex w-64 flex-col gap-3">
@@ -54,7 +58,7 @@ export function ContextDemo() {
           <Progress value={percent} aria-label={t("examples.context.used")} />
           <div className="flex flex-col gap-1 text-sm">
             {rows.map((row) => (
-              <div key={row.label} className="flex justify-between gap-3">
+              <div key={row.key} className="flex justify-between gap-3">
                 <span className="text-muted-foreground">{row.label}</span>
                 <span>{formatTokens(row.value)}</span>
               </div>
