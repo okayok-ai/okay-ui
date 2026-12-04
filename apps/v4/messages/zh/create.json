@@ -37,6 +37,7 @@
   "create.resetDescription": "这会把所有定制选项恢复为默认值。",
   "create.lock": "锁定",
   "create.unlock": "解锁",
+  "create.custom": "自定义",
   "create.buildYourOwn": "打造你自己的 shadcn/ui",
   "create.customizeEverything": "从零开始定制一切。选择组件库、字体、配色等。",
   "create.availableFrameworks": "适用于所有主流 React 框架。",

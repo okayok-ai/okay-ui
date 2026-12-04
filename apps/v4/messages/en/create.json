@@ -37,6 +37,7 @@
   "create.resetDescription": "This will reset all customization options to their default values.",
   "create.lock": "Lock",
   "create.unlock": "Unlock",
+  "create.custom": "Custom",
   "create.buildYourOwn": "Build your own shadcn/ui",
   "create.customizeEverything": "Customize everything from the ground up. Pick your component library, font, color scheme, and more.",
   "create.availableFrameworks": "Available for all major React frameworks.",

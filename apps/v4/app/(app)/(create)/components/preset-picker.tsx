@@ -92,7 +92,7 @@ export function PresetPicker({
             {t("create.preset")}
           </div>
           <div className="line-clamp-1 text-sm font-medium text-foreground">
-            {currentPreset?.description ?? "Custom"}
+            {currentPreset?.description ?? t("create.custom")}
           </div>
         </div>
       </PickerTrigger>
