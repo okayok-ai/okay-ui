@@ -639,7 +639,7 @@ function ButtonGroupTextAlignment() {
             {t("examples.dropdownMenu.right")}
           </Button>
           <Button variant="outline" size="sm">
-            Justify
+            {t("examples.align.justify")}
           </Button>
         </ButtonGroup>
       </Field>

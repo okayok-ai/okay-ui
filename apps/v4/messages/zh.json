@@ -4342,5 +4342,6 @@
   "examples.field.inputWithBadge": "带徽章的输入",
   "examples.drawer.footer": "页脚",
   "examples.message.pin": "固定",
-  "examples.item.createdBy": "由 {name} 创建"
+  "examples.item.createdBy": "由 {name} 创建",
+  "examples.align.justify": "两端对齐"
 }

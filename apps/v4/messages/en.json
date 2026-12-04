@@ -4342,5 +4342,6 @@
   "examples.field.inputWithBadge": "Input with Badge",
   "examples.drawer.footer": "Footer",
   "examples.message.pin": "Pin",
-  "examples.item.createdBy": "Created by {name}"
+  "examples.item.createdBy": "Created by {name}",
+  "examples.align.justify": "Justify"
 }
