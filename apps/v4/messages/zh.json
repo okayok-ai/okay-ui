@@ -4310,5 +4310,12 @@
   "sera.tag.print": "印刷",
   "sera.tag.sustainability": "可持续",
   "sera.tag.summerIssue": "夏季刊",
-  "sera.tag.video": "视频"
+  "sera.tag.video": "视频",
+  "sera.theme.taupe": "灰褐",
+  "sera.theme.neutral": "中性",
+  "sera.theme.stone": "石色",
+  "sera.theme.zinc": "锌灰",
+  "sera.theme.mauve": "淡紫",
+  "sera.theme.olive": "橄榄",
+  "sera.theme.mist": "薄雾"
 }

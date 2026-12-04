@@ -4310,5 +4310,12 @@
   "sera.tag.print": "print",
   "sera.tag.sustainability": "sustainability",
   "sera.tag.summerIssue": "summer-issue",
-  "sera.tag.video": "video"
+  "sera.tag.video": "video",
+  "sera.theme.taupe": "Taupe",
+  "sera.theme.neutral": "Neutral",
+  "sera.theme.stone": "Stone",
+  "sera.theme.zinc": "Zinc",
+  "sera.theme.mauve": "Mauve",
+  "sera.theme.olive": "Olive",
+  "sera.theme.mist": "Mist"
 }

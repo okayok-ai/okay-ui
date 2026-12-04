@@ -1644,6 +1644,13 @@ const translatedEnglish = new Set<string>([
   "sustainability",
   "summer-issue",
   "video",
+  "Taupe",
+  "Neutral",
+  "Stone",
+  "Zinc",
+  "Mauve",
+  "Olive",
+  "Mist",
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */
