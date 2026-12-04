@@ -21,9 +21,9 @@ const translations: Translations = {
   zh: {
     dir: "ltr",
     values: {
-      list: "List",
-      grid: "Grid",
-      cards: "Cards",
+      list: "列表",
+      grid: "网格",
+      cards: "卡片",
     },
   },
   ar: {

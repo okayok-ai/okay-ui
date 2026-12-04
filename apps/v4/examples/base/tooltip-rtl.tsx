@@ -28,12 +28,12 @@ const translations: Translations = {
     dir: "ltr",
     values: {
       content: "加入资料库",
-      "inline-start": "Inline Start",
-      left: "Left",
+      "inline-start": "行首",
+      left: "向左",
       top: "顶部",
       bottom: "底部",
       right: "右侧",
-      "inline-end": "Inline End",
+      "inline-end": "行尾",
     },
   },
   ar: {

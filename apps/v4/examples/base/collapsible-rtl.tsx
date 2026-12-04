@@ -37,7 +37,7 @@ const translations: Translations = {
       shippingAddress: "收货地址",
       address: "100 Market St, San Francisco",
       items: "条目",
-      itemsDescription: "2x Studio Headphones",
+      itemsDescription: "2x Studio 耳机",
     },
   },
   ar: {

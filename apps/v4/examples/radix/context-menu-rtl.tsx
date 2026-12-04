@@ -50,9 +50,9 @@ const translations: Translations = {
   zh: {
     dir: "ltr",
     values: {
-      rightClick: "Right click here",
-      longPress: "Long press here",
-      navigation: "Navigation",
+      rightClick: "在这里右键",
+      longPress: "在这里长按",
+      navigation: "导航",
       back: "返回",
       forward: "前进",
       reload: "重新加载",

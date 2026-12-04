@@ -43,15 +43,15 @@ const translations: Translations = {
     dir: "ltr",
     values: {
       placeholder: "搜索…",
-      results: "12 results",
+      results: "12 条结果",
       searching: "正在搜索…",
       saving: "保存中…",
       savingChanges: "正在保存更改…",
       textareaLabel: "文本框",
       textareaPlaceholder: "写一条评论…",
       characterCount: "0/280",
-      post: "Post",
-      textareaDescription: "Footer positioned below the textarea.",
+      post: "发布",
+      textareaDescription: "页脚位于文本域下方。",
     },
   },
   ar: {

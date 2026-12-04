@@ -35,7 +35,7 @@ const translations: Translations = {
     values: {
       title: "还没有项目",
       description:
-        "You haven't created any projects yet. Get started by creating your first project.",
+        "你还没有创建任何项目。创建第一个项目即可开始。",
       createProject: "创建项目",
       importProject: "导入项目",
       learnMore: "了解更多",

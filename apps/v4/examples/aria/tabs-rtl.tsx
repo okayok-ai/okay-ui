@@ -55,20 +55,20 @@ const translations: Translations = {
       settings: "设置",
       overviewTitle: "概览",
       overviewDesc:
-        "View your key metrics and recent project activity. Track progress across all your active projects.",
-      overviewContent: "You have 12 active projects and 3 pending tasks.",
+        "查看关键指标和近期项目活动。跟踪所有进行中项目的进度。",
+      overviewContent: "你有 12 个进行中的项目和 3 个待处理任务。",
       analyticsTitle: "分析",
       analyticsDesc:
-        "Track performance and user engagement metrics. Monitor trends and identify growth opportunities.",
-      analyticsContent: "Page views are up 25% compared to last month.",
+        "查看关键指标和近期项目活动。跟踪所有进行中项目的进度。",
+      analyticsContent: "页面浏览量比上个月上升了 25%。",
       reportsTitle: "报告",
       reportsDesc:
-        "Generate and download your detailed reports. Export data in multiple formats for analysis.",
-      reportsContent: "You have 5 reports ready and available to export.",
+        "生成并下载详细报告。可将数据导出为多种格式以便分析。",
+      reportsContent: "你有 5 份报告可以导出。",
       settingsTitle: "设置",
       settingsDesc:
-        "Manage your account preferences and options. Customize your experience to fit your needs.",
-      settingsContent: "Configure notifications, security, and themes.",
+        "管理账户偏好和选项。按你的需要定制体验。",
+      settingsContent: "配置通知、安全和主题。",
     },
   },
   ar: {

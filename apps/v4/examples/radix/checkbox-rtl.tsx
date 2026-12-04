@@ -34,10 +34,10 @@ const translations: Translations = {
     values: {
       acceptTerms: "接受条款和条件",
       acceptTermsDescription:
-        "By clicking this checkbox, you agree to the terms.",
+        "勾选此框即表示你同意这些条款。",
       enableNotifications: "启用通知",
       enableNotificationsDescription:
-        "You can enable or disable notifications at any time.",
+        "你可以随时开启或关闭通知。",
     },
   },
   ar: {

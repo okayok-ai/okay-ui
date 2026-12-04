@@ -2107,5 +2107,13 @@
   "examples.chat.addRocky": "添加 Rocky",
   "examples.chat.sendAsRocky": "以 Rocky 的身份发送",
   "examples.chat.createAnchor": "这会创建一个标记，并把它设为锚点",
-  "examples.chat.sendReply": "现在把 Rocky 的回复发进对话"
+  "examples.chat.sendReply": "现在把 Rocky 的回复发进对话",
+  "examples.command.suggestions": "建议",
+  "examples.command.press": "按下",
+  "examples.message.goodResponse": "回答不错",
+  "examples.message.badResponse": "回答不好",
+  "examples.nativeSelect.accountManager": "客户经理",
+  "examples.nativeSelect.salesDirector": "销售总监",
+  "examples.nativeSelect.productManager": "产品经理",
+  "examples.nativeSelect.operationsManager": "运营经理"
 }

@@ -27,10 +27,10 @@ const translations: Translations = {
   zh: {
     dir: "ltr",
     values: {
-      trigger: "Wireless Headphones",
-      name: "Wireless Headphones",
+      trigger: "无线耳机",
+      name: "无线耳机",
       price: "$99.99",
-      left: "Left",
+      left: "向左",
       top: "顶部",
       bottom: "底部",
       right: "右侧",

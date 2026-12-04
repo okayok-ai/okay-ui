@@ -58,7 +58,7 @@ export function CommandManyItems() {
               <CommandEmpty>{t("command.noResults")}</CommandEmpty>
             )}
           >
-            <CommandGroup heading="Navigation">
+            <CommandGroup heading={t("ui.sidebar.navigation")}>
               <CommandItem textValue="Home">
                 <HomeIcon />
                 <span>{t("nav.home")}</span>
@@ -81,7 +81,7 @@ export function CommandManyItems() {
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
-            <CommandGroup heading="Actions">
+            <CommandGroup heading={t("examples.actions")}>
               <CommandItem textValue="New File">
                 <PlusIcon />
                 <span>{t("examples.command.newFile")}</span>
@@ -114,7 +114,7 @@ export function CommandManyItems() {
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
-            <CommandGroup heading="View">
+            <CommandGroup heading={t("examples.view")}>
               <CommandItem textValue="Grid View">
                 <LayoutGridIcon />
                 <span>{t("examples.command.gridView")}</span>
@@ -135,7 +135,7 @@ export function CommandManyItems() {
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
-            <CommandGroup heading="Account">
+            <CommandGroup heading={t("examples.account")}>
               <CommandItem textValue="Profile">
                 <UserIcon />
                 <span>{t("examples.profile")}</span>
@@ -161,7 +161,7 @@ export function CommandManyItems() {
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
-            <CommandGroup heading="Tools">
+            <CommandGroup heading={t("examples.menubar.tools")}>
               <CommandItem textValue="Calculator">
                 <CalculatorIcon />
                 <span>{t("examples.calculator")}</span>

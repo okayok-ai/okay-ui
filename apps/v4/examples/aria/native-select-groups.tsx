@@ -12,12 +12,12 @@ export default function NativeSelectGroups() {
   return (
     <NativeSelect>
       <NativeSelectOption value="">{t("examples.nativeSelect.selectDepartment")}</NativeSelectOption>
-      <NativeSelectOptGroup label="Engineering">
+      <NativeSelectOptGroup label={t("examples.field.engineering")}>
         <NativeSelectOption value="frontend">{t("examples.nativeSelect.frontend")}</NativeSelectOption>
         <NativeSelectOption value="backend">{t("examples.nativeSelect.backend")}</NativeSelectOption>
         <NativeSelectOption value="devops">{t("examples.nativeSelect.devOps")}</NativeSelectOption>
       </NativeSelectOptGroup>
-      <NativeSelectOptGroup label="Sales">
+      <NativeSelectOptGroup label={t("examples.field.sales")}>
         <NativeSelectOption value="sales-rep">{t("examples.nativeSelect.salesRep")}</NativeSelectOption>
         <NativeSelectOption value="account-manager">
           Account Manager
@@ -26,7 +26,7 @@ export default function NativeSelectGroups() {
           Sales Director
         </NativeSelectOption>
       </NativeSelectOptGroup>
-      <NativeSelectOptGroup label="Operations">
+      <NativeSelectOptGroup label={t("examples.field.operations")}>
         <NativeSelectOption value="support">
           {t("examples.field.customerSupport")}
         </NativeSelectOption>

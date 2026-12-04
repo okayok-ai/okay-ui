@@ -2107,5 +2107,13 @@
   "examples.chat.addRocky": "Add Rocky",
   "examples.chat.sendAsRocky": "Send Message as Rocky",
   "examples.chat.createAnchor": "This will create a marker and make it the anchor",
-  "examples.chat.sendReply": "Now send Rocky's reply into the conversation"
+  "examples.chat.sendReply": "Now send Rocky's reply into the conversation",
+  "examples.command.suggestions": "Suggestions",
+  "examples.command.press": "Press",
+  "examples.message.goodResponse": "Good response",
+  "examples.message.badResponse": "Bad response",
+  "examples.nativeSelect.accountManager": "Account Manager",
+  "examples.nativeSelect.salesDirector": "Sales Director",
+  "examples.nativeSelect.productManager": "Product Manager",
+  "examples.nativeSelect.operationsManager": "Operations Manager"
 }

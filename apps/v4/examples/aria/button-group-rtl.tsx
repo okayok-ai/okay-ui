@@ -45,6 +45,8 @@ const translations: Translations = {
       work: "Work",
       other: "Other",
       trash: "Trash",
+      goBack: "Go Back",
+      moreOptions: "More Options",
     },
   },
   zh: {
@@ -53,14 +55,16 @@ const translations: Translations = {
       archive: "归档",
       report: "举报",
       snooze: "稍后提醒",
-      markAsRead: "Mark as Read",
-      addToCalendar: "Add to Calendar",
-      addToList: "Add to List",
-      labelAs: "Label As...",
+      markAsRead: "标为已读",
+      addToCalendar: "添加到日历",
+      addToList: "添加到列表",
+      labelAs: "标记为…",
       personal: "个人",
       work: "工作",
       other: "其他",
-      trash: "Trash",
+      trash: "废纸篓",
+      goBack: "返回",
+      moreOptions: "更多选项",
     },
   },
   ar: {
@@ -77,6 +81,8 @@ const translations: Translations = {
       work: "عمل",
       other: "آخر",
       trash: "سلة المهملات",
+      goBack: "رجوع",
+      moreOptions: "المزيد من الخيارات",
     },
   },
   he: {
@@ -93,6 +99,8 @@ const translations: Translations = {
       work: "עבודה",
       other: "אחר",
       trash: "פח",
+      goBack: "חזרה",
+      moreOptions: "אפשרויות נוספות",
     },
   },
 }
@@ -105,7 +113,7 @@ export function ButtonGroupRtl() {
     <div dir={dir}>
       <ButtonGroup>
         <ButtonGroup className="hidden sm:flex">
-          <Button variant="outline" size="icon" aria-label="Go Back">
+          <Button variant="outline" size="icon" aria-label={t.goBack}>
             <ArrowLeftIcon className="rtl:rotate-180" />
           </Button>
         </ButtonGroup>
@@ -116,7 +124,7 @@ export function ButtonGroupRtl() {
         <ButtonGroup>
           <Button variant="outline">{t.snooze}</Button>
           <DropdownMenuTrigger>
-            <Button variant="outline" size="icon" aria-label="More Options">
+            <Button variant="outline" size="icon" aria-label={t.moreOptions}>
               <MoreHorizontalIcon />
             </Button>
             <DropdownMenu

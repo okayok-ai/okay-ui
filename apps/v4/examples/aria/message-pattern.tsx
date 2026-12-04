@@ -56,10 +56,10 @@ export function MessagePattern() {
             </BubbleContent>
           </Bubble>
           <MessageFooter>
-            <MessageAction label="Copy">
+            <MessageAction label={t("common.copy")}>
               <CopyIcon />
             </MessageAction>
-            <MessageAction label="Edit">
+            <MessageAction label={t("examples.edit")}>
               <PencilIcon />
             </MessageAction>
           </MessageFooter>
@@ -70,7 +70,7 @@ export function MessagePattern() {
           <Markdown>{reply}</Markdown>
           <MessageFooter className="px-0">
             <MessageAction
-              label={copied ? "Copied" : "Copy"}
+              label={copied ? t("common.copied") : t("common.copy")}
               onPress={() => {
                 navigator.clipboard.writeText(reply)
                 setCopied(true)
@@ -79,7 +79,7 @@ export function MessagePattern() {
               {copied ? <CheckIcon /> : <CopyIcon />}
             </MessageAction>
             <MessageAction
-              label="Good response"
+              label={t("examples.message.goodResponse")}
               aria-pressed={feedback === "like"}
               onPress={() => setFeedback(feedback === "like" ? null : "like")}
             >
@@ -88,7 +88,7 @@ export function MessagePattern() {
               />
             </MessageAction>
             <MessageAction
-              label="Bad response"
+              label={t("examples.message.badResponse")}
               aria-pressed={feedback === "dislike"}
               onPress={() =>
                 setFeedback(feedback === "dislike" ? null : "dislike")
@@ -98,7 +98,7 @@ export function MessagePattern() {
                 className={feedback === "dislike" ? "fill-current" : undefined}
               />
             </MessageAction>
-            <MessageAction label="Retry">
+            <MessageAction label={t("examples.retry")}>
               <RefreshCcwIcon />
             </MessageAction>
           </MessageFooter>

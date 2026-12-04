@@ -30,7 +30,7 @@ export function CommandWithShortcuts() {
           <CommandInput placeholder={t("examples.command.typeCommandSearch")} />
           <CommandList>
             <CommandEmpty>{t("command.noResults")}</CommandEmpty>
-            <CommandGroup heading="Settings">
+            <CommandGroup heading={t("examples.settings")}>
               <CommandItem>
                 <UserIcon />
                 <span>{t("examples.profile")}</span>

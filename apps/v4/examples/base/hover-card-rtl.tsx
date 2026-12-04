@@ -29,15 +29,15 @@ const translations: Translations = {
   zh: {
     dir: "ltr",
     values: {
-      trigger: "Wireless Headphones",
-      name: "Wireless Headphones",
+      trigger: "无线耳机",
+      name: "无线耳机",
       price: "$99.99",
-      "inline-start": "Inline Start",
-      left: "Left",
+      "inline-start": "行首",
+      left: "向左",
       top: "顶部",
       bottom: "底部",
       right: "右侧",
-      "inline-end": "Inline End",
+      "inline-end": "行尾",
     },
   },
   ar: {

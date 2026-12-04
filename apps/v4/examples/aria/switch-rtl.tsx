@@ -28,7 +28,7 @@ const translations: Translations = {
     values: {
       label: "跨设备分享",
       description:
-        "Focus is shared across devices, and turns off when you leave the app.",
+        "专注模式会在设备间同步，离开应用后关闭。",
     },
   },
   ar: {

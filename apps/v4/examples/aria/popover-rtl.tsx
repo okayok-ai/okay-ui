@@ -31,13 +31,13 @@ const translations: Translations = {
     dir: "ltr",
     values: {
       title: "尺寸",
-      description: "Set the dimensions for the layer.",
-      start: "Start",
-      left: "Left",
+      description: "设置图层的尺寸。",
+      start: "起点",
+      left: "向左",
       top: "顶部",
       bottom: "底部",
       right: "右侧",
-      end: "End",
+      end: "终点",
     },
   },
   ar: {

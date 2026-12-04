@@ -31,8 +31,8 @@ const translations: Translations = {
     dir: "ltr",
     values: {
       basicItem: "基础项目",
-      basicItemDesc: "A simple item with title and description.",
-      action: "Action",
+      basicItemDesc: "带标题和描述的简单条目。",
+      action: "操作",
       verifiedTitle: "你的资料已通过验证。",
     },
   },

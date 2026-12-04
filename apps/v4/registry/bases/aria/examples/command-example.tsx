@@ -48,7 +48,7 @@ function CommandInline() {
                 <CommandEmpty>{t("command.noResults")}</CommandEmpty>
               )}
             >
-              <CommandGroup heading="Suggestions">
+              <CommandGroup heading={t("examples.command.suggestions")}>
                 <CommandItem textValue="Calendar">
                   <IconPlaceholder
                     lucide="CalendarIcon"
@@ -81,7 +81,7 @@ function CommandInline() {
                 </CommandItem>
               </CommandGroup>
               <CommandSeparator />
-              <CommandGroup heading="Settings">
+              <CommandGroup heading={t("examples.settings")}>
                 <CommandItem textValue="Profile">
                   <IconPlaceholder
                     lucide="UserIcon"
@@ -146,7 +146,7 @@ function CommandBasic() {
                 <CommandEmpty>{t("command.noResults")}</CommandEmpty>
               )}
             >
-              <CommandGroup heading="Suggestions">
+              <CommandGroup heading={t("examples.command.suggestions")}>
                 <CommandItem>{t("examples.calendar")}</CommandItem>
                 <CommandItem>{t("examples.searchEmoji")}</CommandItem>
                 <CommandItem>{t("examples.calculator")}</CommandItem>
@@ -181,7 +181,7 @@ function CommandWithShortcuts() {
                 <CommandEmpty>{t("command.noResults")}</CommandEmpty>
               )}
             >
-              <CommandGroup heading="Settings">
+              <CommandGroup heading={t("examples.settings")}>
                 <CommandItem textValue="Profile">
                   <IconPlaceholder
                     lucide="UserIcon"
@@ -246,7 +246,7 @@ function CommandWithGroups() {
                 <CommandEmpty>{t("command.noResults")}</CommandEmpty>
               )}
             >
-              <CommandGroup heading="Suggestions">
+              <CommandGroup heading={t("examples.command.suggestions")}>
                 <CommandItem textValue="Calendar">
                   <IconPlaceholder
                     lucide="CalendarIcon"
@@ -279,7 +279,7 @@ function CommandWithGroups() {
                 </CommandItem>
               </CommandGroup>
               <CommandSeparator />
-              <CommandGroup heading="Settings">
+              <CommandGroup heading={t("examples.settings")}>
                 <CommandItem textValue="Profile">
                   <IconPlaceholder
                     lucide="UserIcon"
@@ -344,7 +344,7 @@ function CommandManyItems() {
                 <CommandEmpty>{t("command.noResults")}</CommandEmpty>
               )}
             >
-              <CommandGroup heading="Navigation">
+              <CommandGroup heading={t("ui.sidebar.navigation")}>
                 <CommandItem textValue="Home">
                   <IconPlaceholder
                     lucide="HomeIcon"
@@ -391,7 +391,7 @@ function CommandManyItems() {
                 </CommandItem>
               </CommandGroup>
               <CommandSeparator />
-              <CommandGroup heading="Actions">
+              <CommandGroup heading={t("examples.actions")}>
                 <CommandItem textValue="New File">
                   <IconPlaceholder
                     lucide="PlusIcon"
@@ -460,7 +460,7 @@ function CommandManyItems() {
                 </CommandItem>
               </CommandGroup>
               <CommandSeparator />
-              <CommandGroup heading="View">
+              <CommandGroup heading={t("examples.view")}>
                 <CommandItem textValue="Grid View">
                   <IconPlaceholder
                     lucide="LayoutGridIcon"
@@ -505,7 +505,7 @@ function CommandManyItems() {
                 </CommandItem>
               </CommandGroup>
               <CommandSeparator />
-              <CommandGroup heading="Account">
+              <CommandGroup heading={t("examples.account")}>
                 <CommandItem textValue="Profile">
                   <IconPlaceholder
                     lucide="UserIcon"
@@ -561,7 +561,7 @@ function CommandManyItems() {
                 </CommandItem>
               </CommandGroup>
               <CommandSeparator />
-              <CommandGroup heading="Tools">
+              <CommandGroup heading={t("examples.menubar.tools")}>
                 <CommandItem textValue="Calculator">
                   <IconPlaceholder
                     lucide="CalculatorIcon"

@@ -41,7 +41,7 @@ export function CommandWithGroups() {
               <CommandEmpty>{t("command.noResults")}</CommandEmpty>
             )}
           >
-            <CommandGroup heading="Suggestions">
+            <CommandGroup heading={t("examples.command.suggestions")}>
               <CommandItem textValue="Calendar">
                 <CalendarIcon />
                 <span>{t("examples.calendar")}</span>
@@ -56,7 +56,7 @@ export function CommandWithGroups() {
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
-            <CommandGroup heading="Settings">
+            <CommandGroup heading={t("examples.settings")}>
               <CommandItem textValue="Profile">
                 <UserIcon />
                 <span>{t("examples.profile")}</span>

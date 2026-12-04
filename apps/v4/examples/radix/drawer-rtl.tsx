@@ -84,7 +84,7 @@ const translations: Translations = {
       trigger: "打开抽屉",
       title: "移动目标",
       description: "设置你的每日活动目标。",
-      caloriesPerDay: "Calories/day",
+      caloriesPerDay: "卡路里/天",
       decrease: "减少",
       increase: "增加",
       submit: "提交",

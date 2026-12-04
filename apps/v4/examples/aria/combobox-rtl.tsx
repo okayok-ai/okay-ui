@@ -46,15 +46,15 @@ const translations: Translations = {
   zh: {
     dir: "ltr",
     values: {
-      label: "Categories",
-      placeholder: "Add categories",
-      empty: "No categories found.",
-      technology: "Technology",
+      label: "分类",
+      placeholder: "添加分类",
+      empty: "没有找到分类。",
+      technology: "科技",
       design: "设计",
-      business: "Business",
+      business: "商业",
       marketing: "市场",
-      education: "Education",
-      health: "Health",
+      education: "教育",
+      health: "健康",
     },
   },
   ar: {

@@ -33,7 +33,7 @@ export function CommandWithShortcuts() {
               <CommandEmpty>{t("command.noResults")}</CommandEmpty>
             )}
           >
-            <CommandGroup heading="Settings">
+            <CommandGroup heading={t("examples.settings")}>
               <CommandItem textValue="Profile">
                 <UserIcon />
                 <span>{t("examples.profile")}</span>

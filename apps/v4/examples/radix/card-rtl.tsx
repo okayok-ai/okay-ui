@@ -38,14 +38,14 @@ const translations: Translations = {
     dir: "ltr",
     values: {
       title: "登录你的账户",
-      description: "Enter your email below to login to your account",
+      description: "在下面输入邮箱以登录账户",
       signUp: "注册",
       email: "邮箱",
       emailPlaceholder: "m@example.com",
       password: "密码",
-      forgotPassword: "Forgot your password?",
+      forgotPassword: "忘记密码？",
       login: "登录",
-      loginWithGoogle: "Login with Google",
+      loginWithGoogle: "使用 Google 登录",
     },
   },
   ar: {

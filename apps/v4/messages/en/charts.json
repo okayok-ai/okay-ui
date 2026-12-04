@@ -115,5 +115,6 @@
   "charts.label.contribution": "Contribution",
   "charts.label.dividend": "Dividend",
   "charts.label.price": "Price",
-  "charts.label.usageKw": "Usage (kW)"
+  "charts.label.usageKw": "Usage (kW)",
+  "charts.label.browser": "Browser"
 }

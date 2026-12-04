@@ -31,7 +31,7 @@ export function CommandBasic() {
               <CommandEmpty>{t("command.noResults")}</CommandEmpty>
             )}
           >
-            <CommandGroup heading="Suggestions">
+            <CommandGroup heading={t("examples.command.suggestions")}>
               <CommandItem>{t("examples.calendar")}</CommandItem>
               <CommandItem>{t("examples.searchEmoji")}</CommandItem>
               <CommandItem>{t("examples.calculator")}</CommandItem>

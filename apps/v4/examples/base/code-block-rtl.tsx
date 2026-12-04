@@ -28,8 +28,8 @@ const translations: Translations = {
   zh: {
     dir: "ltr",
     values: {
-      description: "Install the packages, then start the dev server.",
-      title: "Terminal",
+      description: "先安装依赖，再启动开发服务器。",
+      title: "终端",
     },
   },
   ar: {

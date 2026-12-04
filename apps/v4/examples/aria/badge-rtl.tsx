@@ -28,8 +28,8 @@ const translations: Translations = {
       secondary: "次要",
       destructive: "危险",
       outline: "描边",
-      verified: "Verified",
-      bookmark: "Bookmark",
+      verified: "已验证",
+      bookmark: "书签",
     },
   },
   ar: {

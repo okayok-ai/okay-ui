@@ -27,7 +27,7 @@ const translations: Translations = {
     values: {
       apiKey: "API 密钥",
       placeholder: "sk-...",
-      description: "Your API key is encrypted and stored securely.",
+      description: "你的 API 密钥已加密并安全存储。",
     },
   },
   ar: {

@@ -17,6 +17,7 @@ const translations: Translations = {
       submit: "Submit",
       delete: "Delete",
       loading: "Loading",
+      add: "Add",
     },
   },
   zh: {
@@ -26,6 +27,7 @@ const translations: Translations = {
       submit: "提交",
       delete: "删除",
       loading: "加载中",
+      add: "添加",
     },
   },
   ar: {
@@ -35,6 +37,7 @@ const translations: Translations = {
       submit: "إرسال",
       delete: "حذف",
       loading: "جاري التحميل",
+      add: "إضافة",
     },
   },
   he: {
@@ -44,6 +47,7 @@ const translations: Translations = {
       submit: "שלח",
       delete: "מחק",
       loading: "טוען",
+      add: "הוסף",
     },
   },
 }
@@ -59,7 +63,7 @@ export function ButtonRtl() {
         {t.submit}{" "}
         <ArrowRightIcon className="rtl:rotate-180" data-icon="inline-end" />
       </Button>
-      <Button variant="outline" size="icon" aria-label="Add">
+      <Button variant="outline" size="icon" aria-label={t.add}>
         <PlusIcon />
       </Button>
       <Button variant="secondary" isDisabled>

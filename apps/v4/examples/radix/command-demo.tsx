@@ -29,7 +29,7 @@ export function CommandDemo() {
       <CommandInput placeholder={t("examples.command.typeCommandSearch")} />
       <CommandList>
         <CommandEmpty>{t("command.noResults")}</CommandEmpty>
-        <CommandGroup heading="Suggestions">
+        <CommandGroup heading={t("examples.command.suggestions")}>
           <CommandItem>
             <Calendar />
             <span>{t("examples.calendar")}</span>
@@ -44,7 +44,7 @@ export function CommandDemo() {
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading="Settings">
+        <CommandGroup heading={t("examples.settings")}>
           <CommandItem>
             <User />
             <span>{t("examples.profile")}</span>

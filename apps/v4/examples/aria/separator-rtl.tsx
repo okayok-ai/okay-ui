@@ -24,7 +24,7 @@ const translations: Translations = {
       title: "shadcn/ui",
       subtitle: "你的设计系统的基础",
       description:
-        "A set of beautifully designed components that you can customize, extend, and build on.",
+        "一套可以定制、扩展并在此基础上构建的精致组件。",
     },
   },
   ar: {

@@ -45,7 +45,7 @@ const translations: Translations = {
     values: {
       placeholder: "输入命令或搜索…",
       empty: "没有找到结果。",
-      suggestions: "Suggestions",
+      suggestions: "建议",
       calendar: "日历",
       searchEmoji: "搜索表情",
       calculator: "计算器",

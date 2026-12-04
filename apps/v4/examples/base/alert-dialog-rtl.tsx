@@ -42,14 +42,14 @@ const translations: Translations = {
     dir: "ltr",
     values: {
       showDialog: "显示对话框",
-      showDialogSm: "Show Dialog (sm)",
+      showDialogSm: "显示对话框 (sm)",
       title: "你确定要这样做吗？",
       description: "此操作无法撤销。这将从我们的服务器上永久删除你的账户。",
       cancel: "取消",
       continue: "继续",
       smallTitle: "允许配件连接？",
       smallDescription:
-        "Do you want to allow the USB accessory to connect to this device?",
+        "要允许这个 USB 配件连接到此设备吗？",
       dontAllow: "不允许",
       allow: "允许",
     },

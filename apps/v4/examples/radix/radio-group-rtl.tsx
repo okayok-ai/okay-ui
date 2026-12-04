@@ -33,11 +33,11 @@ const translations: Translations = {
     dir: "ltr",
     values: {
       default: "默认",
-      defaultDescription: "Standard spacing for most use cases.",
+      defaultDescription: "适合大多数场景的标准间距。",
       comfortable: "舒适",
       comfortableDescription: "元素之间留出更多空间。",
       compact: "紧凑",
-      compactDescription: "Minimal spacing for dense layouts.",
+      compactDescription: "适合紧凑布局的最小间距。",
     },
   },
   ar: {

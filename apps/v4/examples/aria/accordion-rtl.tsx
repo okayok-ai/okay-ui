@@ -31,15 +31,15 @@ const translations: Translations = {
   zh: {
     dir: "ltr",
     values: {
-      question1: "How do I reset my password?",
+      question1: "如何重置密码？",
       answer1:
-        "Click on 'Forgot Password' on the login page, enter your email address, and we'll send you a link to reset your password.",
-      question2: "Can I change my subscription plan?",
+        "在登录页点击「忘记密码」，填入邮箱，我们会发一封重置链接。",
+      question2: "可以更改订阅方案吗？",
       answer2:
-        "Yes, you can upgrade or downgrade your plan at any time from your account settings. Changes will be reflected in your next billing cycle.",
-      question3: "What payment methods do you accept?",
+        "可以。你可以随时在账户设置里升级或降级，变更会在下一个账单周期生效。",
+      question3: "接受哪些付款方式？",
       answer3:
-        "We accept all major credit cards, PayPal, and bank transfers. All payments are processed securely through our payment partners.",
+        "我们接受主流信用卡、PayPal 和银行转账。付款由合作方安全处理。",
     },
   },
   ar: {

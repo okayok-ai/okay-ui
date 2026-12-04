@@ -27,7 +27,7 @@ const translations: Translations = {
     values: {
       label: "反馈",
       placeholder: "你的反馈帮助我们改进…",
-      description: "Share your thoughts about our service.",
+      description: "分享你对我们服务的看法。",
     },
   },
   ar: {

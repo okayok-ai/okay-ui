@@ -115,5 +115,6 @@
   "charts.label.contribution": "投入",
   "charts.label.dividend": "股息",
   "charts.label.price": "价格",
-  "charts.label.usageKw": "用量（kW）"
+  "charts.label.usageKw": "用量（kW）",
+  "charts.label.browser": "浏览器"
 }

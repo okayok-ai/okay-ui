@@ -23,7 +23,7 @@ const translations: Translations = {
   zh: {
     dir: "ltr",
     values: {
-      verificationCode: "Verification code",
+      verificationCode: "验证码",
     },
   },
   ar: {

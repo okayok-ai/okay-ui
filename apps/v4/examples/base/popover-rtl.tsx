@@ -32,13 +32,13 @@ const translations: Translations = {
     dir: "ltr",
     values: {
       title: "尺寸",
-      description: "Set the dimensions for the layer.",
-      "inline-start": "Inline Start",
-      left: "Left",
+      description: "设置图层的尺寸。",
+      "inline-start": "行首",
+      left: "向左",
       top: "顶部",
       bottom: "底部",
       right: "右侧",
-      "inline-end": "Inline End",
+      "inline-end": "行尾",
     },
   },
   ar: {

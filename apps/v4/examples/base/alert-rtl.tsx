@@ -30,10 +30,10 @@ const translations: Translations = {
     values: {
       paymentTitle: "付款成功",
       paymentDescription:
-        "Your payment of $29.99 has been processed. A receipt has been sent to your email address.",
+        "你的 $29.99 付款已处理。收据已发送到你的邮箱。",
       featureTitle: "有新功能可用",
       featureDescription:
-        "We've added dark mode support. You can enable it in your account settings.",
+        "我们已支持深色模式。你可以在账户设置里启用。",
     },
   },
   ar: {

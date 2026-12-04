@@ -19,7 +19,7 @@ const translations: Translations = {
   zh: {
     dir: "ltr",
     values: {
-      caption: "Beautiful landscape",
+      caption: "漂亮的风景",
     },
   },
   ar: {
