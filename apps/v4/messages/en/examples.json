@@ -2237,5 +2237,12 @@
   "examples.animation.scaleFade": "Scale Fade",
   "examples.terminal.runChecks": "Run the checks, then build the app.",
   "examples.terminal.checksPass": "Lint and tests pass, and the build compiled both routes.",
-  "examples.questionnaire.publicContext": "Public answers need enough context. Choose a complete answer."
+  "examples.questionnaire.publicContext": "Public answers need enough context. Choose a complete answer.",
+  "examples.test.runCheckout": "Run the checkout tests.",
+  "examples.test.addItem": "adds an item",
+  "examples.test.removeItem": "removes an item",
+  "examples.test.discount": "applies a discount code",
+  "examples.test.chargeCard": "charges the saved card",
+  "examples.test.retryCard": "retries a declined card",
+  "examples.test.checkoutFailed": "One test failed. The payment client does not retry a declined card, so the second charge attempt never happens."
 }

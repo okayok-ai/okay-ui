@@ -1,5 +1,7 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { useChat } from "@ai-sdk/react"
 import type { UIDataTypes, UIMessage } from "ai"
@@ -93,21 +95,24 @@ function countTests(tests: Test[]) {
   }
 }
 
-function formatCounts({
-  total,
-  failed,
-  skipped,
-}: ReturnType<typeof countTests>) {
+function formatCounts(
+  counts: ReturnType<typeof countTests>,
+  t: (key: string) => string
+) {
   return [
-    `${total} tests`,
-    failed > 0 && `${failed} failed`,
-    skipped > 0 && `${skipped} skipped`,
+    fillMessage(t("examples.test.count"), { count: counts.total }),
+    counts.failed > 0 &&
+      fillMessage(t("examples.test.failed"), { count: counts.failed }),
+    counts.skipped > 0 &&
+      fillMessage(t("examples.test.skipped"), { count: counts.skipped }),
   ]
     .filter(Boolean)
     .join(", ")
 }
 
 function TestRow({ test }: { test: Test }) {
+  const { t } = useTranslations()
+  const copyText = useCopy()
   if (test.status === "failed") {
     return (
       <TraceCollapsible defaultOpen>
@@ -116,7 +121,7 @@ function TestRow({ test }: { test: Test }) {
             <TraceIcon>
               <XIcon />
             </TraceIcon>
-            <TraceTitle>{test.name}</TraceTitle>
+            <TraceTitle>{copyText(test.name)}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -136,7 +141,7 @@ function TestRow({ test }: { test: Test }) {
         {test.status === "skipped" ? <CircleDashedIcon /> : <CheckIcon />}
       </TraceIcon>
       <TraceTitle>
-        {test.status === "skipped" ? `Skipped ${test.name}` : test.name}
+        {test.status === "skipped" ? fillMessage(t("examples.test.skippedName"), { name: copyText(test.name) }) : copyText(test.name)}
       </TraceTitle>
     </TraceLine>
   )
@@ -177,7 +182,7 @@ function TestResultsRow({
           <TraceIcon>
             <FlaskConicalIcon />
           </TraceIcon>
-          <TraceTitle>Ran {formatCounts(summary)}</TraceTitle>
+          <TraceTitle>{fillMessage(t("examples.test.ran"), { summary: formatCounts(summary, t) })}</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
       <TraceCollapsibleContent keepMounted>
@@ -196,7 +201,7 @@ function TestResultsRow({
                       <FileCodeIcon />
                     </TraceIcon>
                     <TraceTitle>
-                      {suite.name}, {formatCounts(counts)}
+                      {suite.name}, {formatCounts(counts, t)}
                     </TraceTitle>
                   </TraceLine>
                 </TraceCollapsibleTrigger>
@@ -218,6 +223,7 @@ function TestResultsRow({
 
 export function TestResultsDemo() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
@@ -233,7 +239,7 @@ export function TestResultsDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -260,7 +266,7 @@ export function TestResultsDemo() {
                   ))}
                 </Trace>
               )}
-              {text && <p>{text}</p>}
+              {text && <p>{copyText(text)}</p>}
             </MessageContent>
           </Message>
         )

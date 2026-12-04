@@ -2237,5 +2237,12 @@
   "examples.animation.scaleFade": "缩放淡入",
   "examples.terminal.runChecks": "先跑检查，再构建应用。",
   "examples.terminal.checksPass": "检查和测试都通过了，构建也编译了这两条路由。",
-  "examples.questionnaire.publicContext": "公开回答需要足够的上下文。请选择完整回答。"
+  "examples.questionnaire.publicContext": "公开回答需要足够的上下文。请选择完整回答。",
+  "examples.test.runCheckout": "运行结账测试。",
+  "examples.test.addItem": "添加一件商品",
+  "examples.test.removeItem": "移除一件商品",
+  "examples.test.discount": "使用折扣码",
+  "examples.test.chargeCard": "用已保存的卡扣款",
+  "examples.test.retryCard": "重试被拒的卡",
+  "examples.test.checkoutFailed": "有一项测试失败了。支付客户端不会重试被拒的卡，所以第二次扣款没有发生。"
 }

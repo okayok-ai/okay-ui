@@ -1759,6 +1759,13 @@ const translatedEnglish = new Set<string>([
   "Run the checks, then build the app.",
   "Lint and tests pass, and the build compiled both routes.",
   "Public answers need enough context. Choose a complete answer.",
+  "Run the checkout tests.",
+  "adds an item",
+  "removes an item",
+  "applies a discount code",
+  "charges the saved card",
+  "retries a declined card",
+  "One test failed. The payment client does not retry a declined card, so the second charge attempt never happens.",
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */
