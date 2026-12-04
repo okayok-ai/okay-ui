@@ -187,7 +187,7 @@ function InputOTPFourDigits() {
   return (
     <Example title={t("examples.heading.h161")}>
       <Field>
-        <FieldLabel htmlFor="four-digits">4 Digits</FieldLabel>
+        <FieldLabel htmlFor="four-digits">{t("examples.heading.h161")}</FieldLabel>
         <FieldDescription>{t("examples.more.m096")}</FieldDescription>
         <InputOTP id="four-digits" maxLength={4} pattern={REGEXP_ONLY_DIGITS}>
           <InputOTPGroup>
@@ -230,7 +230,7 @@ function InputOTPInvalid() {
             <InputOTPSlot index={5} aria-invalid />
           </InputOTPGroup>
         </InputOTP>
-        <FieldError errors={[{ message: "Invalid code. Please try again." }]} />
+        <FieldError errors={[{ message: t("examples.inputOtp.invalidCode") }]} />
       </Field>
     </Example>
   )

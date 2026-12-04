@@ -1,6 +1,7 @@
 "use client"
 
 import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 
 import * as React from "react"
@@ -307,6 +308,9 @@ function ChatbotMessageItem({
   isStreaming: boolean
   onApprovalResponse: (response: ApprovalResponse) => void
 }) {
+  const { t } = useTranslations()
+  const copyText = useCopy()
+
   if (message.role === "user") {
     return (
       <Message align="end">
@@ -371,14 +375,14 @@ function ChatbotMessageItem({
           <Trace>
             <ActivityRow
               icon={<LinkGlyph />}
-              title={`Used ${sources.length} sources`}
+              title={fillMessage(t("examples.trace.usedSources"), { count: sources.length })}
             >
               <Trace>
                 {sources.map((source) => (
                   <LinkActivity
                     key={source.url}
                     href={source.url}
-                    title={source.title ?? source.url}
+                    title={copyText(source.title ?? source.url)}
                   />
                 ))}
               </Trace>
@@ -1283,6 +1287,7 @@ const SOURCES = [
 
 function TraceSources() {
   const { t } = useTranslations()
+  const copyText = useCopy()
   return (
     <Example title={t("ui.sourcesChat.sources")}>
       <TraceCollapsible className="max-w-md" defaultOpen>
@@ -1305,7 +1310,7 @@ function TraceSources() {
                     <GlobeGlyph />
                   </TraceIcon>
                   <TraceTitle>
-                    {source.title}
+                    {copyText(source.title)}
                     <span className="sr-only">{t("examples.opensInNewTab")}</span>
                   </TraceTitle>
                   <TraceIcon>

@@ -2407,5 +2407,9 @@
   "examples.questionnaire.planSaved": "Agent plan saved",
   "examples.questionnaire.directionLabel": "Direction",
   "examples.questionnaire.progressSignals": "Progress signals",
-  "examples.questionnaire.timingLabel": "Timing"
+  "examples.questionnaire.timingLabel": "Timing",
+  "examples.trace.cacheOutputsExample": "Caching build outputs | example.com",
+  "examples.trace.imageOptExample": "Image optimization reference | example.com",
+  "examples.trace.deployHooksExample": "Deploy hooks and cache keys | example.com",
+  "examples.inputOtp.invalidCode": "Invalid code. Please try again."
 }

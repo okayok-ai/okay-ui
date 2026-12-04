@@ -1964,6 +1964,13 @@ const translatedEnglish = new Set<string>([
   "Direction",
   "Progress signals",
   "Timing",
+  "Caching build outputs | example.com",
+  "Image optimization reference | example.com",
+  "Deploy hooks and cache keys | example.com",
+  "Invalid code. Please try again.",
+  "Caching build outputs",
+  "Image optimization reference",
+  "Deploy hooks and cache keys",
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */

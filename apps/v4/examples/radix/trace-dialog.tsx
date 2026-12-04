@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { ArrowUpRightIcon, ChevronRightIcon, GlobeIcon } from "lucide-react"
 
@@ -35,6 +36,7 @@ const results = [
 
 export function TraceDialog() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   return (
     <Trace className="max-w-sm">
@@ -70,7 +72,7 @@ export function TraceDialog() {
                     <GlobeIcon />
                   </TraceIcon>
                   <TraceTitle>
-                    {result.title}
+                    {copyText(result.title)}
                     <span className="sr-only"> {t("examples.opensInNewTab")}</span>
                   </TraceTitle>
                   <TraceIcon>

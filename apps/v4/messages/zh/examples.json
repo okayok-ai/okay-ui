@@ -2407,5 +2407,9 @@
   "examples.questionnaire.planSaved": "智能体计划已保存",
   "examples.questionnaire.directionLabel": "方向",
   "examples.questionnaire.progressSignals": "进度信号",
-  "examples.questionnaire.timingLabel": "时间"
+  "examples.questionnaire.timingLabel": "时间",
+  "examples.trace.cacheOutputsExample": "正在缓存构建产物 | example.com",
+  "examples.trace.imageOptExample": "图片优化参考 | example.com",
+  "examples.trace.deployHooksExample": "部署钩子和缓存键 | example.com",
+  "examples.inputOtp.invalidCode": "验证码无效，请再试一次。"
 }
