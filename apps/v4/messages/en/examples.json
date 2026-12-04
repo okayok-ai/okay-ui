@@ -2244,5 +2244,13 @@
   "examples.test.discount": "applies a discount code",
   "examples.test.chargeCard": "charges the saved card",
   "examples.test.retryCard": "retries a declined card",
-  "examples.test.checkoutFailed": "One test failed. The payment client does not retry a declined card, so the second charge attempt never happens."
+  "examples.test.checkoutFailed": "One test failed. The payment client does not retry a declined card, so the second charge attempt never happens.",
+  "examples.sources.astroAsk": "How do I start an Astro project with pnpm?",
+  "examples.sources.astroAnswer": "Run pnpm create astro@latest and follow the prompts. It scaffolds the project and installs the dependencies.",
+  "examples.sources.installAstro": "Install Astro | docs.astro.build",
+  "examples.trace.slowReason": "The build log shows install and compile finish in under a minute. Image optimization takes almost four, and it reruns on every deploy because the cache key includes the commit hash.",
+  "examples.trace.slowFix": "Image optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash.",
+  "examples.trace.rerunAsk": "Why does image optimization rerun on every deploy?",
+  "examples.trace.rerunReport": "The cache is keyed on the commit SHA, so every deploy misses it and optimizes all 1,240 images again.",
+  "examples.trace.rerunAnswer": "Image optimization reruns because its cache is keyed on the commit SHA, which changes on every deploy. Key the cache on a hash of public/images instead, and unchanged images will be skipped."
 }

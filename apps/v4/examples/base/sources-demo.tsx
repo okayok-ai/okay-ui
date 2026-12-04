@@ -1,5 +1,7 @@
 "use client"
 
+import { fillMessage } from "@/lib/i18n/messages"
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import { useChat } from "@ai-sdk/react"
 import type { UIMessage } from "ai"
@@ -51,6 +53,7 @@ type SourcePart = Extract<UIMessage["parts"][number], { type: "source-url" }>
 
 function Sources({ sources }: { sources: SourcePart[] }) {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   return (
     <Trace>
@@ -60,7 +63,7 @@ function Sources({ sources }: { sources: SourcePart[] }) {
             <TraceIcon>
               <GlobeIcon />
             </TraceIcon>
-            <TraceTitle>Used {sources.length} sources</TraceTitle>
+            <TraceTitle>{fillMessage(t("examples.trace.usedSources"), { count: sources.length })}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -74,7 +77,7 @@ function Sources({ sources }: { sources: SourcePart[] }) {
               >
                 <TraceLine>
                   <TraceTitle>
-                    {source.title ?? new URL(source.url).hostname}
+                    {source.title ? copyText(source.title) : new URL(source.url).hostname}
                     <span className="sr-only"> {t("examples.opensInNewTab")}</span>
                   </TraceTitle>
                   <TraceIcon>
@@ -92,6 +95,7 @@ function Sources({ sources }: { sources: SourcePart[] }) {
 
 export function SourcesDemo() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
@@ -107,7 +111,7 @@ export function SourcesDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -125,7 +129,7 @@ export function SourcesDemo() {
         return (
           <Message key={message.id}>
             <MessageContent className="gap-4">
-              {text && <p>{text}</p>}
+              {text && <p>{copyText(text)}</p>}
               {sources.length > 0 && <Sources sources={sources} />}
             </MessageContent>
           </Message>

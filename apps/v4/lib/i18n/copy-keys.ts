@@ -1766,6 +1766,14 @@ const translatedEnglish = new Set<string>([
   "charges the saved card",
   "retries a declined card",
   "One test failed. The payment client does not retry a declined card, so the second charge attempt never happens.",
+  "How do I start an Astro project with pnpm?",
+  "Run pnpm create astro@latest and follow the prompts. It scaffolds the project and installs the dependencies.",
+  "Install Astro | docs.astro.build",
+  "The build log shows install and compile finish in under a minute. Image optimization takes almost four, and it reruns on every deploy because the cache key includes the commit hash.",
+  "Image optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash.",
+  "Why does image optimization rerun on every deploy?",
+  "The cache is keyed on the commit SHA, so every deploy misses it and optimizes all 1,240 images again.",
+  "Image optimization reruns because its cache is keyed on the commit SHA, which changes on every deploy. Key the cache on a hash of public/images instead, and unchanged images will be skipped.",
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */

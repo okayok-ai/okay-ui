@@ -1,5 +1,6 @@
 "use client"
 
+import { useCopy } from "@/lib/i18n/use-copy"
 import { useTranslations } from "@/lib/i18n/use-translations"
 import * as React from "react"
 import { useChat } from "@ai-sdk/react"
@@ -183,6 +184,7 @@ function SubagentRow({
   streaming: boolean
 }) {
   const { t } = useTranslations()
+  const copyText = useCopy()
   const done = part.state === "output-available" && !part.preliminary
   const running = !done && part.state !== "output-error" && streaming
   const parts = part.state === "output-available" ? part.output.parts : []
@@ -226,7 +228,7 @@ function SubagentRow({
             ) : null
           )}
         </Trace>
-        {report && <p>{report}</p>}
+        {report && <p>{copyText(report)}</p>}
       </TraceCollapsibleContent>
     </TraceCollapsible>
   )
@@ -234,6 +236,7 @@ function SubagentRow({
 
 export function SubagentDemo() {
   const { t } = useTranslations()
+  const copyText = useCopy()
 
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: transcript,
@@ -249,7 +252,7 @@ export function SubagentDemo() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -276,7 +279,7 @@ export function SubagentDemo() {
                   ))}
                 </Trace>
               )}
-              {text && <p>{text}</p>}
+              {text && <p>{copyText(text)}</p>}
             </MessageContent>
           </Message>
         )

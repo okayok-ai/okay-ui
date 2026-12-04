@@ -2244,5 +2244,13 @@
   "examples.test.discount": "使用折扣码",
   "examples.test.chargeCard": "用已保存的卡扣款",
   "examples.test.retryCard": "重试被拒的卡",
-  "examples.test.checkoutFailed": "有一项测试失败了。支付客户端不会重试被拒的卡，所以第二次扣款没有发生。"
+  "examples.test.checkoutFailed": "有一项测试失败了。支付客户端不会重试被拒的卡，所以第二次扣款没有发生。",
+  "examples.sources.astroAsk": "如何用 pnpm 开始一个 Astro 项目？",
+  "examples.sources.astroAnswer": "运行 pnpm create astro@latest 并按提示操作。它会搭建项目并安装依赖。",
+  "examples.sources.installAstro": "安装 Astro | docs.astro.build",
+  "examples.trace.slowReason": "构建日志显示安装和编译不到一分钟就结束了。图片优化花了将近四分钟，而且每次部署都会重跑，因为缓存键包含了提交哈希。",
+  "examples.trace.slowFix": "瓶颈是图片优化。把缓存键改成锁文件和图片目录，不要用提交哈希。",
+  "examples.trace.rerunAsk": "为什么每次部署都会重新做图片优化？",
+  "examples.trace.rerunReport": "缓存键用的是提交 SHA，所以每次部署都未命中，1,240 张图片会全部再优化一遍。",
+  "examples.trace.rerunAnswer": "图片优化会重跑，是因为缓存键用了每次部署都会变的提交 SHA。改成对 public/images 做哈希，没变的图片就会跳过。"
 }

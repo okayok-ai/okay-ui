@@ -6,6 +6,8 @@ import type { UIMessage } from "ai"
 import { BrainIcon } from "lucide-react"
 
 import { createChat, getMessageText } from "@/lib/ai"
+import { useCopy } from "@/lib/i18n/use-copy"
+import { useTranslations } from "@/lib/i18n/use-translations"
 import { Bubble, BubbleContent } from "@/styles/base-rhea/ui/bubble"
 import { Button } from "@/styles/base-rhea/ui/button"
 import { Message, MessageContent } from "@/styles/base-rhea/ui/message"
@@ -36,6 +38,8 @@ const initialMessages = chat.get(0)
 const transport = chat.transport({ delayMs: 20 })
 
 function ThinkingTrace({ text, running }: { text: string; running: boolean }) {
+  const { t } = useTranslations()
+  const copyText = useCopy()
   const [open, setOpen] = React.useState<boolean>()
 
   const line = (
@@ -43,7 +47,7 @@ function ThinkingTrace({ text, running }: { text: string; running: boolean }) {
       <TraceIcon>
         <BrainIcon />
       </TraceIcon>
-      <TraceTitle>{running ? "Thinking" : "Thought"}</TraceTitle>
+      <TraceTitle>{running ? t("examples.heading.h034") : t("examples.shared.thought")}</TraceTitle>
     </TraceLine>
   )
 
@@ -55,7 +59,7 @@ function ThinkingTrace({ text, running }: { text: string; running: boolean }) {
     <TraceCollapsible open={open ?? running} onOpenChange={setOpen}>
       <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
       <TraceCollapsibleContent className="whitespace-pre-wrap">
-        {text}
+        {copyText(text)}
       </TraceCollapsibleContent>
     </TraceCollapsible>
   )
@@ -84,6 +88,7 @@ function groupParts(parts: UIMessage["parts"]) {
 }
 
 export function TraceThinking() {
+  const copyText = useCopy()
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: initialMessages,
     transport,
@@ -99,7 +104,7 @@ export function TraceThinking() {
             <Message key={message.id} align="end">
               <MessageContent>
                 <Bubble align="end" variant="muted">
-                  <BubbleContent>{getMessageText(message)}</BubbleContent>
+                  <BubbleContent>{copyText(getMessageText(message))}</BubbleContent>
                 </Bubble>
               </MessageContent>
             </Message>
@@ -118,7 +123,7 @@ export function TraceThinking() {
                       part.type === "reasoning" ? (
                         <ThinkingTrace
                           key={index}
-                          text={part.text}
+                          text={copyText(part.text)}
                           running={live && part.state === "streaming"}
                         />
                       ) : null
@@ -127,7 +132,7 @@ export function TraceThinking() {
                 ) : (
                   run.parts.map((part, index) =>
                     part.type === "text" ? (
-                      <p key={`${runIndex}-${index}`}>{part.text}</p>
+                      <p key={`${runIndex}-${index}`}>{copyText(part.text)}</p>
                     ) : null
                   )
                 )
