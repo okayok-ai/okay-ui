@@ -26,44 +26,52 @@ import {
 } from "@/styles/aria-rhea/ui/message-scroller"
 import { Tabs, TabsList, TabsTrigger } from "@/styles/aria-rhea/ui/tabs"
 
-const messages = [
+const messageDefs = [
   {
     id: "open-1",
     role: "user",
-    text: "This is the first message the user sent in the conversation.",
+    textKey: "examples.messageScroller.openFirstUser",
   },
   {
     id: "open-2",
     role: "assistant",
-    text: "Workspace creation rose 8%, but first invite completion only rose 2%.",
+    textKey: "examples.messageScroller.openAssistantMetrics",
   },
   {
     id: "open-3",
     role: "user",
-    text: "This is the last message the user sent in the conversation.",
+    textKey: "examples.messageScroller.openLastUser",
   },
   {
     id: "open-4",
     role: "assistant",
-    text: "Start with the invite step. Teams are creating workspaces but waiting to add collaborators.\n\nRecommended follow-up:\n\n1. Compare invite drop-off by account size.\n2. Check whether users who skip invites still return within 24 hours.\n3. Review the empty-state copy on the first project screen.\n4. Segment activation by template, since template users may not need invites right away.\n\nIf that pattern holds, the next experiment should make collaboration useful earlier instead of prompting for invites harder.",
+    textKey: "examples.messageScroller.openAssistantFollowUp",
   },
 ] satisfies Array<{
   id: string
   role: "user" | "assistant"
-  text: string
-}>
-
-const positions = [
-  { value: "start", label: "start" },
-  { value: "end", label: "end" },
-  { value: "last-anchor", label: "last-anchor" },
-] satisfies Array<{
-  value: "start" | "end" | "last-anchor"
-  label: string
+  textKey: string
 }>
 
 export function MessageScrollerOpeningPosition() {
-  const { t } = useTranslations()
+  const { locale, t } = useTranslations()
+  const positions = React.useMemo(
+    () => [
+      {
+        value: "start" as const,
+        label: t("examples.messageScroller.positionStart"),
+      },
+      {
+        value: "end" as const,
+        label: t("examples.messageScroller.positionEnd"),
+      },
+      {
+        value: "last-anchor" as const,
+        label: t("examples.messageScroller.positionLastAnchor"),
+      },
+    ],
+    [locale, t]
+  )
   const [positionKey, setPositionKey] = React.useState(0)
   const [position, setPosition] = React.useState<
     "start" | "end" | "last-anchor"
@@ -125,6 +133,7 @@ function OpeningPositionScroller({
   position: "start" | "end" | "last-anchor"
   positionKey: number
 }) {
+  const { t } = useTranslations()
   const { scrollToEnd, scrollToMessage, scrollToStart } = useMessageScroller()
 
   React.useLayoutEffect(() => {
@@ -155,8 +164,9 @@ function OpeningPositionScroller({
     <MessageScroller>
       <MessageScrollerViewport>
         <MessageScrollerContent className="p-(--card-spacing)">
-          {messages.map((message) => {
+          {messageDefs.map((message) => {
             const isUserMessage = message.role === "user"
+            const messageText = t(message.textKey)
 
             return (
               <MessageScrollerItem
@@ -168,7 +178,7 @@ function OpeningPositionScroller({
                   <MessageContent>
                     <Bubble variant={isUserMessage ? "muted" : "ghost"}>
                       <BubbleContent className="space-y-2">
-                        {message.text
+                        {messageText
                           .split(/\n\s*\n/)
                           .map((paragraph) => paragraph.trim())
                           .filter(Boolean)

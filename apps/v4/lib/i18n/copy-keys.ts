@@ -1999,6 +1999,13 @@ const translatedEnglish = new Set<string>([
   "Brasilia Time",
   "Chile Standard Time",
   "Select a timezone",
+  "Can you show me how anchoring behaves when a new prompt starts the turn?",
+  "Append the user prompt first, then append the assistant response. With User selected, the prompt settles near the top and the assistant response fills in below it.",
+  "What changes when assistant messages are the anchor?",
+  "Now each assistant response is the item `MessageScroller` keeps in view. This is useful when the reply is the moment you want readers to land on after each turn.",
+  "Can I switch roles and keep adding turns?",
+  "Yes. The next appended message with the selected role becomes the anchor, so you can compare user and assistant anchoring without resetting the demo.",
+
 ])
 
 /** 同一句英文对应多条不同中文时，示例用的那一条。 */

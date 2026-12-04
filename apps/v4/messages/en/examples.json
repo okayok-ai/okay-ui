@@ -2479,5 +2479,18 @@
   "examples.context.input": "Input",
   "examples.context.output": "Output",
   "examples.context.reasoning": "Reasoning",
-  "examples.context.percentUsed": "{percent}% context"
+  "examples.context.percentUsed": "{percent}% context",
+  "examples.messageScroller.positionStart": "start",
+  "examples.messageScroller.positionEnd": "end",
+  "examples.messageScroller.positionLastAnchor": "last-anchor",
+  "examples.messageScroller.openFirstUser": "This is the first message the user sent in the conversation.",
+  "examples.messageScroller.openAssistantMetrics": "Workspace creation rose 8%, but first invite completion only rose 2%.",
+  "examples.messageScroller.openLastUser": "This is the last message the user sent in the conversation.",
+  "examples.messageScroller.openAssistantFollowUp": "Start with the invite step. Teams are creating workspaces but waiting to add collaborators.\n\nRecommended follow-up:\n\n1. Compare invite drop-off by account size.\n2. Check whether users who skip invites still return within 24 hours.\n3. Review the empty-state copy on the first project screen.\n4. Segment activation by template, since template users may not need invites right away.\n\nIf that pattern holds, the next experiment should make collaboration useful earlier instead of prompting for invites harder.",
+  "examples.messageScroller.anchorPrompt1": "Can you show me how anchoring behaves when a new prompt starts the turn?",
+  "examples.messageScroller.anchorReply1": "Append the user prompt first, then append the assistant response. With User selected, the prompt settles near the top and the assistant response fills in below it.",
+  "examples.messageScroller.anchorPrompt2": "What changes when assistant messages are the anchor?",
+  "examples.messageScroller.anchorReply2": "Now each assistant response is the item `MessageScroller` keeps in view. This is useful when the reply is the moment you want readers to land on after each turn.",
+  "examples.messageScroller.anchorPrompt3": "Can I switch roles and keep adding turns?",
+  "examples.messageScroller.anchorReply3": "Yes. The next appended message with the selected role becomes the anchor, so you can compare user and assistant anchoring without resetting the demo."
 }

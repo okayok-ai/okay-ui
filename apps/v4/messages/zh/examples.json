@@ -2479,5 +2479,18 @@
   "examples.context.input": "输入",
   "examples.context.output": "输出",
   "examples.context.reasoning": "推理",
-  "examples.context.percentUsed": "上下文 {percent}%"
+  "examples.context.percentUsed": "上下文 {percent}%",
+  "examples.messageScroller.positionStart": "开头",
+  "examples.messageScroller.positionEnd": "末尾",
+  "examples.messageScroller.positionLastAnchor": "最后锚点",
+  "examples.messageScroller.openFirstUser": "这是对话里用户发送的第一条消息。",
+  "examples.messageScroller.openAssistantMetrics": "工作区创建量增长了 8%，但首次邀请完成率只增长了 2%。",
+  "examples.messageScroller.openLastUser": "这是对话里用户发送的最后一条消息。",
+  "examples.messageScroller.openAssistantFollowUp": "从邀请步骤入手。团队会创建工作区，但迟迟不添加协作者。\n\n建议后续：\n\n1. 按账户规模对比邀请流失。\n2. 查看跳过邀请的用户是否会在 24 小时内回归。\n3. 检查首个项目页的空状态文案。\n4. 按模板做激活分层，因为用模板的用户未必立刻需要邀请。\n\n若模式成立，下一轮实验应更早让协作有价值，而不是更强硬地催邀请。",
+  "examples.messageScroller.anchorPrompt1": "新的一条提示开启一轮对话时，锚定是怎么表现的？",
+  "examples.messageScroller.anchorReply1": "先追加用户提示，再追加助手回复。选中「用户」时，提示会靠近顶部停下，助手回复在它下方填入。",
+  "examples.messageScroller.anchorPrompt2": "以助手消息为锚时会有什么变化？",
+  "examples.messageScroller.anchorReply2": "此时每条助手回复都是 `MessageScroller` 保持在视野内的项。适合你想让读者在每轮结束后落在回复上的场景。",
+  "examples.messageScroller.anchorPrompt3": "可以切换角色并继续追加多轮吗？",
+  "examples.messageScroller.anchorReply3": "可以。下一条按所选角色追加的消息会成为锚点，便于对比用户与助手锚定，无需重置演示。"
 }
